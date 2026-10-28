@@ -4,7 +4,7 @@
    is allowed; its initial states live here too so nothing flashes before section.js mounts. html.js is removed again
    (index.html load check, main.js catch) if the module never boots or the lanes mount throws, so a failed script
    always falls back to this complete poster (law 1). */
-.lanes { position: relative; }
+.lanes { position: relative; overflow-x: clip; }
 .lanes__track { position: relative; }
 .lanes__stage {
   position: relative;
@@ -23,7 +23,41 @@
   opacity: var(--field-max);
 }
 .lanes__col { position: relative; z-index: 1; width: min(100%, 440px); margin-inline: auto; }
-.lanes__canvas { position: relative; aspect-ratio: 390 / 560; }
+.lanes__canvas { position: relative; aspect-ratio: 390 / 560; isolation: isolate; }
+/* Round 2 hero field (generated H1): behind the lanes only, so they read as light on the kit glow. Its bottom glow
+   sits where the lanes meet the node. Edges masked to nothing, so it never shows a box or reaches the hero text
+   (law 7). Underneath: a 0-byte CSS glow (the LQIP) that paints at once; the webp is lazy and low priority, so the
+   H1 stays the LCP element (law 13). Static picture: identical under reduced motion. */
+.lanes__hfield {
+  position: absolute; z-index: -1; inset: 2% -9% -7%; display: block; pointer-events: none;
+  background: radial-gradient(ellipse 62% 40% at 50% 100%, rgb(103 223 159 / .42), rgb(57 149 100 / .16) 55%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+.lanes__hfield img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%;
+  opacity: 0; transition: opacity 900ms var(--ease-out);
+}
+/* html.seen = first input (index.html). Before it the image never paints, so it can never be the LCP element. */
+html.seen .lanes__hfield img { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .lanes__hfield img { transition: none; } }
+@media (min-width: 1024px) { .lanes__hfield { inset: 0 -16% -8%; } }
+
+/* V1 glow breath (DD §4.11) behind the plan card, desktop only: the poster (= video frame 0) is the wrapper
+   background; lib/motion.js loopVideo plays the loop after load + idle, in view only, never on phones,
+   reduced motion, Motion off or lite. */
+.plan__glow { display: none; }
+@media (min-width: 1024px) {
+  .plan__glow {
+    display: block; position: absolute; z-index: -1; inset: 12% -34% -30%; pointer-events: none; overflow: hidden;
+    background: #0A0B0A url("/img/hero-field.webp") 50% 100% / cover no-repeat;
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  }
+  .plan__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+}
 .lanes__canvas .lanes__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lanes .lane__glow { transition: none; }
 
@@ -31,11 +65,17 @@
    The night background masks the lane stroke behind the text (DD §4.2). */
 .lanes__label, .lanes__check {
   position: absolute; margin: 0; transform: translateX(-50%);
-  text-align: center; background: var(--bg);
+  text-align: center;
 }
+/* The words mask the lane stroke behind them with a night band that fades out sideways, so they read on the glow
+   field without a hard box. */
+.lanes__label .t-lane, .lanes__sub, .lanes__check .check__name, .lanes__check .check__word:not(:empty) {
+  padding: 1px 14px;
+  background: linear-gradient(to right, rgb(10 11 10 / 0), var(--bg) 14px, var(--bg) calc(100% - 14px), rgb(10 11 10 / 0));
+}
+.lanes__label .t-lane { display: inline-block; }
 .lanes__label { width: 30%; padding: 3px 0; }
-.lanes__label .t-lane { display: block; }
-.lanes__sub { display: block; margin: 4px auto 0; max-width: 104px; font: 400 11px/1.3 var(--body); color: var(--mute-dark); }
+.lanes__sub { display: block; margin: 4px auto 0; max-width: 132px; box-sizing: border-box; font: 400 11px/1.3 var(--body); color: var(--mute-dark); }
 .lanes__check {
   width: 27%; padding: 2px 0 4px;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -138,6 +178,7 @@
   html.js:not([data-motion="off"]) .lanes .lanes__check[data-lane="store"][data-check="0"] { opacity: 1; }
   /* Node and card enter together during the converge (law 6). */
   html.js:not([data-motion="off"]) .lanes .plan { opacity: 0; }
+  html.js:not([data-motion="off"]) .lanes .plan__glow { opacity: 0; }
   html.js:not([data-motion="off"]) .lanes .human-node__fill { opacity: 0; }
   html.js:not([data-motion="off"]) .lanes .human-node__stroke { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
   html.js:not([data-motion="off"]) .lanes .human-node__mono,

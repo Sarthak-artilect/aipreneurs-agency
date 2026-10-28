@@ -28,26 +28,45 @@
 .chapter__hint { margin-bottom: var(--s-2); }
 .chapter__lane-row { display: flex; align-items: flex-start; gap: var(--s-3); }
 .chapter__seg { flex: none; width: 24px; height: auto; }
-.chapter__check-list { list-style: none; padding: 0; flex: 1; min-width: 0; }
+.chapter__check-list { list-style: none; padding: 0; flex: 1; min-width: 0; max-width: 420px; }
+/* One row per lane ring (ROW = 52 in section.js): a 48 px bordered button, 2 px above and below. */
+.chapter__check-list > li { padding-block: 2px; }
+/* Add-to-plan checks (r1 review, MED): they look tappable at rest (border, glass, a "+" ring at the end) and only
+   the visitor's tap changes them (mint border, tick, "in your plan"). The M3 light never touches the buttons. */
 .chapter__check {
   display: flex; align-items: center; gap: var(--s-3);
-  width: 100%; min-height: 52px; padding: 0 var(--s-2) 0 0;
-  text-align: left; border-radius: 8px; border: 1px solid transparent; padding-left: var(--s-2); margin-left: calc(-1 * var(--s-2));
-  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  width: 100%; min-height: 48px; padding: 0 10px 0 14px;
+  text-align: left; border-radius: 10px;
+  border: 1px solid rgb(183 226 199 / .3); background: rgb(183 226 199 / .04); color: var(--ink);
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
 }
-.chapter__check:hover, .chapter__check:focus-visible { border-color: var(--glass-line); color: var(--ink); }
-/* "Add" affordance on hover/focus when not picked; "in your plan" (check__word) replaces it once pressed. */
-.chapter__add { display: none; color: var(--taps-mint); white-space: nowrap; }
-.chapter__check:is(:hover, :focus-visible):not([aria-pressed="true"]):not(.is-reviewing) .chapter__add { display: inline; }
-.chapter__check:not(.is-reviewing):not(.is-plan) .check__word { display: none; }
-.chapter__check:active { transform: scale(.97); }
-.chapter__check .check__name { flex: 1; color: inherit; font-size: var(--fs-base); }
+.chapter__check:hover, .chapter__check:focus-visible { border-color: rgb(183 226 199 / .6); background: rgb(183 226 199 / .08); }
+.chapter__check:active { transform: scale(.98); }
+.chapter__check .check__name { flex: 1; min-width: 0; color: inherit; font-size: var(--fs-base); }
 .chapter__check .check__word { color: var(--glow); white-space: nowrap; }
-/* the lane ring already carries idle/found; the button's own glyph shows only the "in your plan" tick */
-.chapter__check:not(.is-plan) .check__glyph { display: none; }
+.chapter__check:not(.is-plan) .check__word { display: none; }
+.chapter__mark {
+  position: relative; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--taps-mint);
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.chapter__mark::before, .chapter__mark::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; border-radius: 1px;
+  background: var(--taps-mint); transform: translate(-50%, -50%);
+}
+.chapter__mark::after { transform: translate(-50%, -50%) rotate(90deg); }
+.chapter__check[aria-pressed="true"] { border-color: var(--glow); background: rgb(103 223 159 / .1); }
+.chapter__check[aria-pressed="true"] .chapter__mark { background: var(--glow); border-color: var(--glow); }
+.chapter__check[aria-pressed="true"] .chapter__mark::before {
+  width: 10px; height: 5px; background: none; border-radius: 0;
+  border-left: 2px solid var(--night); border-bottom: 2px solid var(--night);
+  transform: translate(-50%, -70%) rotate(-45deg);
+}
+.chapter__check[aria-pressed="true"] .chapter__mark::after { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .chapter__check:hover .check__name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--glow); }
 }
+[data-scheme="paper"] .chapter__check { border-color: var(--line); }
 
 .chapter__tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
 .chapter__tag {

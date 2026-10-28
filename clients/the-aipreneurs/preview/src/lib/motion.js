@@ -377,3 +377,43 @@ export function settleLetters(el, { jitter = 15, rotate = 2, from = 'y', start =
     scrollTrigger: { trigger: el, start, end, scrub, onLeave: lock, onUpdate: (self) => self.progress > 0.98 && lock() },
   });
 }
+
+/**
+ * Ambient video loop (DD §3.4, §4.11 V1). Markup:
+ *   <div class="x" style="background-image: <poster>"><video muted playsinline loop preload="none" data-src="…mp4"
+ *     aria-hidden="true" tabindex="-1"></video></div>
+ * The wrapper carries the poster (frame 0), so the video starts transparent and only shows once frames play.
+ * Skipped (poster stays) under reduced motion / Motion off / lite / below 1024 px (minDesktop). The src is set only
+ * after window `load` + idle AND when the wrapper is within `rootMargin`; it plays only while in view. The loop seam
+ * is hidden by a rAF opacity dip over `fade` s, starting `seam` s before the end, onto the matching poster.
+ * Returns a cleanup function.
+ */
+export function loopVideo(video, { seam = 0.55, fade = 0.5, rootMargin = '800px 0px', minDesktop = true } = {}) {
+  const noop = () => {};
+  if (!video || prefersReduced() || isLite() || !('IntersectionObserver' in window)) return noop;
+  if (minDesktop && !matchMedia('(min-width: 1024px)').matches) return noop;
+  let ready = document.readyState === 'complete', near = false, inView = false, raf = 0, dead = false;
+  video.muted = true; video.playsInline = true; video.style.opacity = '0';
+  const load = () => {
+    if (!ready || !near || video.src) return;
+    video.src = video.dataset.src;
+    video.addEventListener('playing', () => { video.style.opacity = '1'; }, { once: true });
+  };
+  const tick = () => {
+    const d = video.duration, t = video.currentTime;
+    if (d && t) { const left = d - t; video.style.opacity = String(left < seam ? Math.max(0, (left - (seam - fade)) / fade) : Math.min(1, t / fade)); }
+    raf = requestAnimationFrame(tick);
+  };
+  const play = () => {
+    if (dead || !video.src) return;
+    if (inView) { video.play().catch(() => {}); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    else { video.pause(); cancelAnimationFrame(raf); }
+  };
+  const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; load(); play(); }, { rootMargin });
+  const vio = new IntersectionObserver(([e]) => { inView = e.isIntersecting; play(); }, { threshold: 0.01 });
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  const start = () => idle(() => { ready = true; load(); play(); }, { timeout: 2000 });
+  if (ready) { ready = false; start(); } else window.addEventListener('load', start, { once: true });
+  io.observe(video.parentElement || video); vio.observe(video.parentElement || video);
+  return () => { dead = true; io.disconnect(); vio.disconnect(); cancelAnimationFrame(raf); video.pause(); };
+}

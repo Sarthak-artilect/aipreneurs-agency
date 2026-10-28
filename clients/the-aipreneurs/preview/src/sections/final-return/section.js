@@ -8,7 +8,7 @@
 import { primaryCta, policies, brand } from '../../lib/brand.js';
 import { ctaAttrs, emailAttrs } from '../../lib/track.js';
 import { iconMarkup, ICON, footAt } from '../../lib/lanes-geom.js';
-import { gsap, scrub, drawStroke, prefersReduced, dashTo } from '../../lib/motion.js';
+import { gsap, scrub, drawStroke, prefersReduced, dashTo, loopVideo } from '../../lib/motion.js';
 import { bindPicksCta } from '../../lib/plan-picks.js';
 import { CREDENTIALS } from '../../lib/offer.js';
 
@@ -28,6 +28,7 @@ function returnSvg() {
 export function render() {
   return `<section class="ret" data-section="final-return" data-cta-zone aria-labelledby="ret-title">
   <img class="ret__field" src="./img/brand-gradient-bg-02.webp" width="2000" height="1333" alt="" loading="lazy" decoding="async">
+  <div class="ret__glow" aria-hidden="true"><video class="ret__video" muted playsinline loop preload="none" data-src="./video/glow-breath.mp4" tabindex="-1"></video></div>
   <div class="container ret__inner">
     ${returnSvg()}
     <h2 class="t-h2 ret__title" id="ret-title">Bring your store. Leave with a plan.</h2>
@@ -49,6 +50,7 @@ export function mount(el) {
   bindPicksCta(el.querySelector('[data-cta-primary]'), el.querySelector('[data-picks-micro]'));
   const lanes = [...el.querySelectorAll('.ret__lane')];
   const icon = el.querySelector('.ret__icon');
+  loopVideo(el.querySelector('.ret__video')); // V1 (DD §4.11): desktop only, after load + idle, in view only
   if (prefersReduced()) { drawStroke(lanes); return; }
   // Lanes rise into the feet (Workflows leads, as in M1), then the mark lands solid in the last 20 %.
   lanes.forEach((p) => { p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1'; });

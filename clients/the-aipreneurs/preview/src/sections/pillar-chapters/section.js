@@ -6,12 +6,11 @@
 // settleLetters: mint outline → solid), one line, a short lane segment whose light walks once at M1's pace (M3,
 // playInView + lightAlong), named checks as "add to your plan" taps (owner decision 2 = yes, COPY C44:
 // plan_check_add), job tags, "Also", "Price on request" and a text link back to the audit (cta_primary_click,
-// section services, label = verb). The chapter head (verb + line) links to the same audit. The 4:5 still per chapter
-// (G2–G6) is drawn in code by scripts/stills.mjs (DD §6 shot list); phones show it as a short band.
+// section services, label = verb). The 4:5 still per chapter (G2–G6, DD §6 shot list) is the round 2 generated
+// image (source/missing.md "Generated media r2"); phones show it as a short band.
 import { primaryCta } from '../../lib/brand.js';
 import { ctaAttrs } from '../../lib/track.js';
 import { escapeHtml, img, lqipStyle } from '../../lib/data.js';
-import { gsap } from '../../lib/motion.js';
 import { planLine } from '../../lib/plan-line.js';
 import { lanesMarkup } from '../../lib/lanes-geom.js';
 import { mountLanes, lightAlong, setCheckState } from '../../lib/lanes.js';
@@ -58,7 +57,7 @@ function segment(ch) {
 function chapter(ch, i) {
   const n = String(i + 1).padStart(2, '0');
   const checks = ch.checks.map((c) => `<li><button type="button" class="chapter__check check" aria-pressed="false" data-lane="${ch.lane.toLowerCase()}" data-check="${escapeHtml(c)}" aria-label="Add ${escapeHtml(c)} to your plan">
-              <span class="check__glyph" aria-hidden="true"></span><span class="check__name t-check">${c}</span><span class="check__word t-state" aria-hidden="true"></span><span class="chapter__add t-state" aria-hidden="true">Add</span>
+              <span class="check__name t-check">${c}</span><span class="check__word t-state" aria-hidden="true"></span><span class="chapter__mark" aria-hidden="true"></span>
             </button></li>`).join('\n            ');
   return `<article class="chapter" id="pillar-${ch.id}" aria-labelledby="verb-${ch.id}">
       <div class="chapter__text">
@@ -133,17 +132,13 @@ export function mount(el) {
       });
     });
 
-    // M3: the light walks the short lane once, at M1's pace, when half in view. Each check shows "reviewing" while
-    // the light rests on it, then returns to the neutral hollow ring, so only the visitor's own picks look chosen.
+    // M3: the light walks the short lane once, at M1's pace, when half in view. It only lights the lane's own rings
+    // (reviewing while it rests); the buttons are never touched, and each ring returns to idle as the light leaves,
+    // so only the visitor's own picks ever look chosen (r1 review, MED).
     const settle = (i) => { const btn = buttons[i]; if (btn) show(btn, hasPick(btn.dataset.check)); };
     playInView(art.querySelector('.chapter__lane-row'), () => lightAlong(lane, L.dot, {
       stops: lane.rings.map((ring) => ({ at: Number(ring.getAttribute('cy')) })),
-      onState: (i, s) => {
-        const btn = buttons[i];
-        if (!btn) return;
-        if (s === 'found') { if (prefersReduced()) settle(i); else gsap.delayedCall(0.35, () => settle(i)); return; }
-        if (!hasPick(btn.dataset.check)) setCheckState(btn, s);
-      },
+      onState: (i, s) => { if (s === 'found') settle(i); },
     }), { threshold: 0.5 });
 
     // M4: the verb settles along the lane direction (from above on phones, from the left on desktop).

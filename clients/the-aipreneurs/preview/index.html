@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="The AiPreneurs">
 <meta property="og:title" content="Find out where AI fits your brand.">
 <meta property="og:description" content="Free 30-min AI growth audit for D2C brands. We review your store, ads and workflows with you; you leave with an action plan.">
-<!-- og:image = G7 (1200 x 630), produced locally later. Add og:image:alt (COPY.md Meta) only when G7 ships and the alt matches it -->
+<!-- og:image / twitter:image (G7, scripts/og.mjs) are written in by vite.config.js with client.json liveOrigin -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0B0A">
 <link rel="icon" type="image/svg+xml" href="/img/logo-3.svg">
@@ -34,6 +34,11 @@ html { background: #0A0B0A; color: #F4F6F3; }
     // Module blocked or failed to load: drop the JS layout so the complete static poster shows (law 1).
     window.addEventListener('load', function () { if (!d.classList.contains('booted')) d.classList.remove('js'); });
     try { if (localStorage.getItem('aip-motion') === 'off') d.dataset.motion = 'off'; } catch (e) {}
+    // First input (LCP stops recording here): only then does the generated hero field fade in over its CSS glow,
+    // so the H1 stays the LCP element (law 13; three-lanes/section.css).
+    var ev = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+    var seen = function () { d.classList.add('seen'); ev.forEach(function (t) { removeEventListener(t, seen, true); }); };
+    ev.forEach(function (t) { addEventListener(t, seen, { capture: true, passive: true }); });
   })(document.documentElement);
   window.dataLayer = window.dataLayer || [];
 </script>

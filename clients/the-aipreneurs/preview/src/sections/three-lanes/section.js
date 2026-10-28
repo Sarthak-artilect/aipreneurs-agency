@@ -12,7 +12,7 @@
 //   phase 6 Plan      one-shot: the glow line runs from the node down the card edge, rows write "in your plan"
 // Phones and desktop share one code path (CSS sticky stage, no GSAP pin: law 9); only ranges and the caption differ.
 // Reduced motion / Motion off: the end state in normal flow (lanes bent into the node, checks found, card written).
-import { gsap, prefersReduced, stepScenes, wordRise, mm, dashTo } from '../../lib/motion.js';
+import { gsap, prefersReduced, stepScenes, wordRise, mm, dashTo, loopVideo } from '../../lib/motion.js';
 import { mountLanes, lightAlong, resolveLight, bendLanes, easeConverge, setCheckState, LANE_IDS } from '../../lib/lanes.js';
 
 export const prerendered = '[data-section="three-lanes"]';
@@ -37,6 +37,9 @@ export function mount(root) {
   const card = $('.plan-card');
   const cap = $('.lanes__cap');
   const field = $('.lanes__field');
+  const glow = $('.plan__glow');
+  const glowVideo = $('.plan__video');
+  let stopV1 = null;
   const edge = $('.plan-card__edge');
   const rows = $$('.plan-row');
   const nodeStroke = $('.human-node__stroke');
@@ -101,6 +104,9 @@ export function mount(root) {
       });
     });
     if (isDesk) drop.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.55); // caption fills the left column as the hero text leaves
+    // Phones: the caption sits at the stage bottom, so it shows only once the stage has stuck; while the stage is
+    // still rising it would sit under the sticky ask bar (r1 review, MED).
+    else drop.fromTo(cap, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.04 }, 0.96);
     drop.set({}, {}, 1);
 
     /* Phase 5: Converge + lift (scrubbed over the hold, .62 → .86) */
@@ -118,7 +124,11 @@ export function mount(root) {
       .to(nodeText, { opacity: 1, duration: 0.03 }, 0.72)
       .to(nodeFill, { opacity: 1, duration: 0.03 }, 0.72)
       .fromTo(card, { y: () => stage.clientHeight * 0.4, opacity: 0 }, { y: 0, opacity: 1, duration: 0.12, ease: 'expo.out' }, 0.75);
-    if (!isDesk) hold.to(cap, { opacity: 0, y: -12, duration: 0.08 }, 0.62);
+    // The drop owns the caption wrapper's opacity; the hold fades its children, so rewinding one timeline never
+    // overrides the other (a shared target showed the caption over the hero text after scrolling back to the top).
+    if (!isDesk) hold.fromTo(cap.children, { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.08, immediateRender: false }, 0.62);
+    // Desktop: the caption leaves before the stage unsticks, so it never scrolls under the header pill (r1, MED).
+    else hold.fromTo(cap.children, { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.06, immediateRender: false }, 0.93);
     hold.set({}, {}, 1);
 
     /* Phases 2–4 (review) and 6 (plan): stepped, time-based scenes on the same hold range */
@@ -142,10 +152,13 @@ export function mount(root) {
     });
     const planScene = {
       from: 0.86, to: 1,
-      build: () => gsap.timeline({ paused: true })
+      // V1 glow breath behind the plan card (DD §4.11) is armed only once the card is up: desktop only, after
+      // load + idle, in view only (loopVideo gates itself).
+      build: () => (stopV1 ??= loopVideo(glowVideo), gsap.timeline({ paused: true }))
         .to(edge, { clipPath: 'inset(0% 0% 96% 0%)', duration: 0.35, ease: 'power3.inOut' })
         .to(edge, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.inOut' })
-        .to(rows, { opacity: 1, y: 0, duration: 0.6, stagger: 0.09, ease: 'expo.out' }, 0.3),
+        .to(rows, { opacity: 1, y: 0, duration: 0.6, stagger: 0.09, ease: 'expo.out' }, 0.3)
+        .to(glow, { opacity: 1, duration: 1.1, ease: 'power2.out' }, 0),
     };
     const stop = stepScenes(track, [...lanes.map((l, i) => review(l, LANE_IDS[i])), planScene], {
       start: () => ranges().holdStart, end: () => ranges().holdEnd });

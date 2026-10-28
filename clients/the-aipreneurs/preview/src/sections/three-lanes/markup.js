@@ -65,6 +65,7 @@ function planCard() {
             <span class="check__glyph" aria-hidden="true"></span><span class="plan-row__name t-lane">${l.label}</span><span class="check__word t-state">${COPY.planState}</span>
           </li>`).join('\n          ');
   return `<div class="plan">
+        <div class="plan__glow" aria-hidden="true"><video class="plan__video" muted playsinline loop preload="none" data-src="./video/glow-breath.mp4" tabindex="-1"></video></div>
         <div class="human-node">
           <span class="human-node__ring" aria-hidden="true">
             <svg viewBox="0 0 56 56" focusable="false"><circle class="human-node__fill" cx="28" cy="28" r="27"/><circle class="human-node__stroke" cx="28" cy="28" r="26.25" pathLength="1"/></svg>
@@ -82,6 +83,16 @@ function planCard() {
           <p class="plan-card__body"><span class="needs-input">[needs client input: sample action plan]</span></p>
         </article>
       </div>`;
+}
+
+/** Round 2 "make it futuristic": the generated hero field (H1, source/missing.md) behind the lanes only, so they read
+ *  as light on the kit glow (never behind the hero text: law 7). Decorative. Never the LCP element (law 13): lazy,
+ *  low priority, async decode, and a 0-byte CSS glow underneath until it arrives (section.css). */
+function heroField() {
+  return `<picture class="lanes__hfield" aria-hidden="true">
+        <source media="(min-width: 1024px)" srcset="./img/hero-field.webp" width="1600" height="1000">
+        <img src="./img/hero-field-m.webp" width="780" height="975" alt="" loading="lazy" decoding="async" fetchpriority="low">
+      </picture>`;
 }
 
 /** The accessible source of truth (COPY.md): read instead of the animation, no live-region chatter. */
@@ -105,6 +116,7 @@ export function threeLanesMarkup({ whatsapp }) {
       <img class="lanes__field" src="./img/brand-gradient-bg-02.webp" width="2000" height="1333" alt="" loading="lazy" decoding="async" fetchpriority="low">
       <div class="lanes__col">
         <div class="lanes__canvas">
+      ${heroField()}
       ${svg}
       ${overlays()}
         </div>
