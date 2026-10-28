@@ -1,0 +1,31 @@
+{
+  "name": "the-aipreneurs-site",
+  "private": true,
+  "type": "module",
+  "description": "The AiPreneurs website: brief -> conversion plan -> direction + copy -> working site -> launch.",
+  "scripts": {
+    "intake": "node engine/tools/intake.js",
+    "import": "node engine/import/index.js",
+    "new-client": "node engine/tools/new-client.js",
+    "dev": "node engine/tools/preview.js dev",
+    "build": "node engine/tools/preview.js build",
+    "snap": "node engine/tools/snap.js",
+    "shoot": "node engine/tools/shoot.js",
+    "contact-sheet": "node engine/tools/contact-sheet.js",
+    "new-site": "node engine/tools/new-site.js",
+    "catalog-sections": "node engine/tools/catalog-sections.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.11",
+    "node-html-parser": "^6.1.13",
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.1",
+    "vite": "^7.1.7"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+dist/
+*.log
+.vercel/
+# Full-resolution originals and videos stay on this machine only.
+clients/*/source/assets/originals/
+clients/*/import/assets/originals/
+clients/*/intake/**/*.mp4
+clients/*/intake/**/*.mov
+clients/*/preview/dist/
+clients/*/audit/preview-shots/

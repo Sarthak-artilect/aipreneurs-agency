@@ -1,0 +1,54 @@
+// Entry point. Routes by <body data-page> (a key of client.json "pages"), renders the shared shell
+// (header + footer sections, once built) and mounts each page's sections in order.
+// Page builders only edit src/pages/<page>.js and src/sections/.
+import './styles/tokens.css';
+import './styles/base.css';
+import { initLenis, initReveals, settle } from './lib/motion.js';
+import { initUnbuiltLinks } from './lib/ui.js';
+import { initTracking } from './lib/track.js';
+import { initForms } from './lib/forms.js';
+
+const pages = import.meta.glob('./pages/*.js');
+const shell = import.meta.glob('./sections/{header,footer}/section.js', { eager: true });
+import.meta.glob('./sections/{header,footer}/section.css', { eager: true });
+
+/** Render a section into a slot and run its mount(). Section entries: module, or { section, data }. */
+function mountSection(slot, entry, ctx) {
+  const mod = entry.section || entry;
+  const data = { ...ctx, ...(entry.data || {}) };
+  const tpl = document.createElement('template');
+  tpl.innerHTML = mod.render(data).trim();
+  const els = [...tpl.content.children];
+  slot.append(tpl.content);
+  try { els[0] && mod.mount?.(els[0], data); }
+  catch (err) { console.error(`[section mount] ${mod.name || ''}`, err); }
+  return els[0];
+}
+
+async function boot() {
+  const page = document.body.dataset.page;
+  const ctx = { page };
+  const header = shell['./sections/header/section.js'];
+  if (header) mountSection(document.getElementById('header-root'), header, ctx);
+  initUnbuiltLinks();
+  initTracking();
+  initLenis();
+
+  const app = document.getElementById('app');
+  const load = pages[`./pages/${page}.js`];
+  if (load) {
+    const mod = await load();
+    for (const entry of mod.sections || []) mountSection(app, entry, ctx);
+    mod.mount?.(app, ctx);
+  } else {
+    console.warn(`No page module for data-page="${page}"`);
+  }
+
+  const footer = shell['./sections/footer/section.js'];
+  if (footer) mountSection(document.getElementById('footer-root'), footer, ctx);
+  initForms(document);
+  initReveals(document);
+  settle();
+}
+
+boot();

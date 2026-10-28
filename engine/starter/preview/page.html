@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-IN" data-root="{{ROOT}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Staging: noindex stays until LAUNCH-CHECKLIST.md "Go-live" is ticked. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="view-transition" content="same-origin">
+<title>{{NAME}}</title>
+<meta name="description" content="{{NAME}}"><!-- the copywriter sets title + description per page (COPY.md) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts: replace with the Google Fonts URL from design/DESIGN-DIRECTION.md §2 -->
+<script>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
+</head>
+<body data-page="{{PAGE}}">
+<a class="skip-link" href="#app">Skip to content</a>
+<div id="header-root"></div>
+<main id="app" tabindex="-1"></main>
+<div id="footer-root"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
