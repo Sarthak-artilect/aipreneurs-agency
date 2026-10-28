@@ -49,15 +49,17 @@
   font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
-/* Chapter verbs (AUTOMATE … CREATE): Clash Medium, uppercase, mint outline → solid at .is-locked */
+/* Chapter verbs (AUTOMATE … CREATE): Clash Medium, uppercase, a lit mint outline while settling → solid ink with a
+   mint rim at .is-locked (r2: the sage fill read as disabled). */
 .t-verb {
   font: 500 var(--fs-verb)/0.9 var(--display);
   letter-spacing: -0.01em; text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--metal);
+  -webkit-text-stroke: 1.5px var(--glow);
   transition: color var(--t-slow) var(--ease-out);
 }
-.t-verb.is-locked { color: var(--metal); }
+.t-verb.is-locked { color: var(--ink); }
+[data-scheme="paper"] .t-verb { -webkit-text-stroke-color: var(--ink); }
 
 @media (min-width: 1024px) {
   .t-eyebrow { font-size: var(--fs-sm); }

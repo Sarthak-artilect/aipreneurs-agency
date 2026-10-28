@@ -65,8 +65,11 @@ export function setCheckState(els, state) {
  * stops = [{ at, els }] — `at` along-position of the ring, `els` = extra HTML label elements for that check.
  * Returns a paused-able gsap Timeline (for stepScenes/playInView) or null under reduced motion (end state set).
  * Call resolveLight(tl) before fast-forwarding a timeline: the dot hides instead of racing (resolve in place).
+ * from: start fraction (continue from where an earlier light rests, already visible when > 0).
+ * rest: stop ON the last check in 'reviewing' (no dwell, no exit, no fade): the M1 hero intro light (r2).
+ * tl.data.st exposes { t, o } so a later light can continue from it.
  */
-export function lightAlong(lane, dot, { stops = [], exit = 0.4, onState } = {}) {
+export function lightAlong(lane, dot, { stops = [], exit = 0.4, onState, from = 0, rest = false } = {}) {
   const ts = stops.map((s, i) => ({ t: lane.tAt(s.at), els: [lane.rings[i], ...[].concat(s.els || [])] }));
   if (prefersReduced()) {
     ts.forEach((s, i) => { setCheckState(s.els, 'found'); onState?.(i, 'found'); });
@@ -74,9 +77,9 @@ export function lightAlong(lane, dot, { stops = [], exit = 0.4, onState } = {}) 
     return null;
   }
   const travel = tokenSeconds('--t-travel', 0.7), dwell = tokenSeconds('--t-dwell', 0.5), fade = tokenSeconds('--t-fast', 0.24);
-  const st = { t: 0, o: 0, states: ts.map(() => 'idle') };
+  const st = { t: from, o: from > 0 ? 1 : 0, states: ts.map(() => 'idle') };
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
-  tl.data = { resolved: false, dot };
+  tl.data = { resolved: false, dot, st };
   const apply = () => {
     const p = pointAt(lane.points, st.t);
     if (dot) { dot.setAttribute('transform', `translate(${r(p.x)} ${r(p.y)})`); dot.style.opacity = tl.data.resolved ? 0 : st.o; }
@@ -85,15 +88,18 @@ export function lightAlong(lane, dot, { stops = [], exit = 0.4, onState } = {}) 
   };
   const setState = (i, s) => tl.call(() => { st.states[i] = s; apply(); });
   tl.to(st, { o: 1, duration: fade, ease: 'none', onUpdate: apply }, 0);
-  let prev = 0;
+  let prev = from;
   ts.forEach((s, i) => {
-    // reading pace: at least --t-travel per hop, never faster than one lane length per 1.6 s
-    tl.to(st, { t: s.t, duration: Math.max(travel, (s.t - prev) * 1.6), onUpdate: apply });
+    // reading pace: at least --t-travel per hop, never faster than one lane length per 1.6 s (no hop when the light
+    // already rests on this check)
+    if (Math.abs(s.t - prev) > 0.002) tl.to(st, { t: s.t, duration: Math.max(travel, Math.abs(s.t - prev) * 1.6), onUpdate: apply });
     setState(i, 'reviewing');
+    prev = s.t;
+    if (rest && i === ts.length - 1) return;
     tl.to({}, { duration: dwell });
     setState(i, 'found');
-    prev = s.t;
   });
+  if (rest) return tl;
   tl.to(st, { t: 1, duration: exit, ease: 'power1.in', onUpdate: apply });
   tl.to(st, { o: 0, duration: fade, ease: 'none', onUpdate: apply });
   // apply end state reliably when progress jumps to 1 (anchor jump / resolve in place)

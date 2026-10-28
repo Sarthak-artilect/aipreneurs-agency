@@ -74,6 +74,7 @@ function planCard() {
           <p class="human-node__label"><span>${COPY.nodeLines[0]}</span> <span>${COPY.nodeLines[1]}</span></p>
         </div>
         <article class="plan-card" aria-labelledby="plan-title">
+          <span class="plan-card__sheen" aria-hidden="true"><span></span></span>
           <span class="plan-card__edge" aria-hidden="true"></span>
           <h3 class="plan-card__title" id="plan-title">${COPY.planTitle}</h3>
           <p class="plan-card__lede">${COPY.planLine}</p>

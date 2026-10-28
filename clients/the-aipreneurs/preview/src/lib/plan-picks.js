@@ -1,6 +1,7 @@
 // "Add to your plan" picks (COPY C44, DD §4.4 M3; owner decision 2 = yes). UI state only, kept for the session.
-// Chapter checks call togglePick(); the final band and sticky ask call bindPicksCta() so their link switches to
-// prefill C and their micro-line to "your picks go in the message" once anything is marked.
+// Chapter checks call togglePick(); main.js calls bindAllPicksCtas() once after every section mounts, so EVERY
+// primary CTA ([data-track=cta_primary_click]: header, hero, audit, the five "Start with the audit →", team, final,
+// sticky) switches to prefill C, and any [data-picks-micro] beside it to "your picks go in the message".
 // Port: a small theme script (sessionStorage) + the same data attributes; no backend.
 import { prefill, primaryCta } from './brand.js';
 import { whatsappLink, track, EVENTS } from './track.js';
@@ -23,7 +24,10 @@ export function togglePick(check, lane = '') {
 }
 
 /** Keep a CTA link (and its micro-line element) in sync with the picks: prefill C when any are marked, else A. */
+const bound = new WeakSet();
 export function bindPicksCta(link, micro) {
+  if (!link || bound.has(link)) return () => {};
+  bound.add(link);
   const apply = () => {
     const list = getPicks();
     const href = whatsappLink(list.length ? prefill.C(list) : prefill.A);
@@ -34,4 +38,13 @@ export function bindPicksCta(link, micro) {
   apply();
   window.addEventListener('plan:change', apply);
   return () => window.removeEventListener('plan:change', apply);
+}
+
+/** Binds every primary CTA in `root` (one loop, idempotent). The micro-line is the [data-picks-micro] in the
+ *  link's own CTA wrapper, if any. Links without a WhatsApp number (data-unbuilt) are left alone. */
+export function bindAllPicksCtas(root = document) {
+  root.querySelectorAll('[data-track="cta_primary_click"]').forEach((link) => {
+    if (link.dataset.unbuilt) return;
+    bindPicksCta(link, link.parentElement?.querySelector('[data-picks-micro]') || null);
+  });
 }

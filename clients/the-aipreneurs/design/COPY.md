@@ -9,6 +9,7 @@
 |---|---|
 | 2026-10-28 | r1: copy for concept A "Hand → Flow" (commit 353dcf6) |
 | 2026-10-28 | **r2: rewritten to concept B "Three Lanes"** after owner gate round 1 (BRIEF Decisions lines 101–103). H1 locked to `Find out where AI fits your brand.` (options table removed). Comb, toggle (`By hand` / `Flowing`) and strand wording retired. New: lane labels, named checks, check states, human-node label, plan card, "illustration" caption, FAQ "Is the audit automated?", chapter lane tags + checks, optional "add to your plan" copy (DD decision 2), claims C37–C45, banned "scan" wording and numbers in visuals |
+| 2026-10-28 | r2 fix pass: C25 resolved to **Rohit Khatri** (BRIEF Decisions S2, owner): Team line `On your call: Rohit Khatri` and FAQ "Is the audit automated?" (page + FAQPage JSON-LD) now name him; only his photo stays a placeholder. Prefill C now applies to every primary CTA, not only final + sticky (CRO r2: picks were lost on the header, team and chapter links). G7 OG alt updated to the shipped wording (`The »» AiPreneurs wordmark beside lines of light meeting in a marigold point, over a black-to-green glow`) |
 
 ## Voice in three lines
 - **Sounds like:** a senior operator talking you through your own store: short sentences, plain verbs, the owner's "manual work" language ("take manual work off your team", owner wording, BRIEF Decisions line 99). The owner's three "would say" lines are not supplied yet (D2, line 47; missing M4), so every line on this page is a draft.
@@ -43,7 +44,7 @@
 | C22 | The School teaches; the agency sells services | `story.md` line 19 (verbatim); `brand.json` line 12 | verified. "Sister agency" in public = **needs client confirmation** (missing S5, line 89) |
 | C23 | "We reply on WhatsApp within [reply time]" | BRIEF C3 line 37; `policies.md` line 11; missing S6 line 90 | placeholder |
 | C24 | Booking confirmation by email (only once the calendar exists) | BRIEF C3 line 37; Decisions line 104 | verified, future state; not shown until live |
-| C25 | Who joins the call (fills the human node and the Team line) | missing S2 line 86 | placeholder |
+| C25 | Who joins the call (fills the human node and the Team line): **Rohit Khatri** | BRIEF Decisions line 107 (S2, owner 2026-10-28); his photo is still missing S2 line 86 | verified (name); photo = placeholder |
 | C26 | Sample action plan contents (plan card body) | missing S1 line 85 | placeholder |
 | C27 | Client work, case studies, client names | `proof.md` lines 3, 20–24; BRIEF F1 line 67 | placeholder (4 sealed slots) |
 | C28 | Team photos | missing S2 line 86; DD§6 ("Real photos only") | placeholder (monogram tiles) |
@@ -58,9 +59,9 @@
 | C37 | **Named checks on the hero lanes (M1):** Store → `product pages`, `checkout` · Ads → `ad creative`, `tracking` · Workflows → `order follow-up`, `support replies` | Derived from `offer.md` lines 15 (Build: "built around how people buy"), 16 (Grow: "Analytics & attribution", "measured against real orders"), 17 (Create: "AI content and video ads"), 13 (Automate: "orders, support and reporting"). Owner has only said "store, ads and workflows" (BRIEF A4 line 15) | **needs client confirmation**: DD§6 "Confirm the named checks per lane". Each is a claim that the free call looks at it |
 | C38 | **Named checks in chapters 01–05 (M3)** (table in Services chapters below) | `offer.md` lines 13–17 (each check quotes or shortens a word from that pillar's line or core services) | **needs client confirmation** (same as C37) |
 | C39 | Check states `reviewing` · `found` · `in your plan` | DD§1.3 a, §3.1 law 5 (design states, words only) | design wording; shown as an illustration (C41), never as a result |
-| C40 | Human node label `30-min call, with us` (the call is with people, not software) | BRIEF A4 line 15 ("the free 30-min call"); team = `story.md` line 7; who exactly = C25 | verified that it is a call; **who joins = placeholder** (C25) |
+| C40 | Human node label `30-min call, with us` (the call is with people, not software) | BRIEF A4 line 15 ("the free 30-min call"); team = `story.md` line 7; who exactly = C25 (Rohit Khatri) | verified |
 | C41 | Caption on the lanes: `What we look at on the call. An illustration, not your results.` | DD§1.3 a–b (no fake metrics; not a scanner); `proof.md` line 21 (no client numbers) | verified (honesty line, no fact claimed) |
-| C42 | FAQ "Is the audit automated?" → "No. It's a 30-minute call with our team." | BRIEF A4 line 15, A7 line 18 (a call); DD§1.3 b | verified that it is a call; team members on it = C25 placeholder |
+| C42 | FAQ "Is the audit automated?" → "No. It's a 30-minute call with our team." | BRIEF A4 line 15, A7 line 18 (a call); DD§1.3 b; who joins = C25 (Rohit Khatri, BRIEF Decisions line 107) | verified |
 | C43 | Lane tags on chapters: Automate + Converse = **Workflows**, Build = **Store**, Grow + Create = **Ads** | DD§1.1 row 7 ("a design grouping, not an owner claim") | design grouping; shown as a small tag only, never as "the call covers all of this" |
 | C44 | Optional tap "add to your plan" on chapter checks; marked checks go into the WhatsApp message | DD§4.4 M3, §5 row 6 ("decision 2") | **owner decision pending** (decision 2); copy ready, off by default |
 | C45 | Plan card rows `Store · Ads · Workflows`, each `in your plan` | C4 + C5 | verified as structure; contents = C26 placeholder |
@@ -98,7 +99,7 @@ Section numbers follow DD§5. `data-track` values come from `MEASUREMENT.md` §2
 **Prefilled WhatsApp texts** (needs client confirmation, C35; plain text, no emoji, under 160 characters):
 - **Prefill A (primary):** `Hi AiPreneurs, I'd like the free AI growth audit (30-min call). Brand / website: ` (79 characters)
 - **Prefill B (question):** `Hi AiPreneurs, a quick question before I book a call: ` (53 characters)
-- **Prefill C (only if decision 2 = yes and the visitor marked checks; final band + sticky only):** `Hi AiPreneurs, I'd like the free AI growth audit (30-min call). I'd like to start with: <checks, comma-separated>. Brand / website: ` (≈ 115 characters + checks; cap the list at 5 checks)
+- **Prefill C (only if decision 2 = yes and the visitor marked checks; every primary CTA once a check is marked, r2 CRO fix):** `Hi AiPreneurs, I'd like the free AI growth audit (30-min call). I'd like to start with: <checks, comma-separated>. Brand / website: ` (≈ 115 characters + checks; cap the list at 5 checks)
 
 ### Meta
 
@@ -107,7 +108,7 @@ Section numbers follow DD§5. `data-track` values come from `MEASUREMENT.md` §2
 | `<title>` | `The AiPreneurs: AI services for D2C brands · Free AI growth audit` (64 chars) |
 | Meta description | `Free 30-min AI growth audit for D2C brands. We review your store, ads and workflows with you; you leave with an action plan.` (124 chars) |
 | OG title / description | `Find out where AI fits your brand.` / same description |
-| OG image alt (G7) | `The »» AiPreneurs mark with three lines of light meeting in a marigold ring, over a black-to-green glow` |
+| OG image alt (G7) | `The »» AiPreneurs wordmark beside lines of light meeting in a marigold point, over a black-to-green glow` |
 
 ### Sections
 
@@ -120,7 +121,7 @@ Section numbers follow DD§5. `data-track` values come from `MEASUREMENT.md` §2
 | 5 | How it works (3 steps, on the Plan Line) | `How the audit works` | `Three steps. You only have to send one message.` | **1. Message us.** `Tap Book a free call. WhatsApp opens with the message written. Add your brand or website and send.` **2. A 30-min call, with us.** (marigold node) `We go through your store, ads and workflows with you. People, not software.` **3. Your action plan.** `You leave with what to fix or automate first.` Reply line (under step 3): `We reply on WhatsApp within [needs client input: reply time] to fix a time.` | — | — | C3–C6, C23, C40 |
 | 6 | Services: chapters 01–05 (`#services`) | `Five ways in. One place to start.` | `We do a lot. The audit picks the one thing to fix first.` | Chapters below (lane tag, verb, one line, checks, services). Section footer: `Price on request. Not sure which one you need? Start with the free audit.` | Per chapter: text link `Start with the audit →` → prefill A, `cta_primary_click`, section `services`, label `<verb>` | Checks are text, not buttons, unless decision 2 = yes (copy below) | C14–C17, C38, C43, C44 |
 | 7 | Work: sealed slots | `Work` | `[needs client input: work intro, after the proof pass]` | 4 cards. Each: pillar tag (`Automate` · `Build` · `Grow` · `Grow`, matching the LIVE candidates in `proof.md` lines 32–35) + `[needs client input]`. No titles, no client names. Visually hidden text per card: `Reserved for client work, pending approval.` | — (the sticky bar covers it) | — | C27; missing H4, X5 |
-| 8 | Team (`#team`, Paper) | `Who's behind The AiPreneurs` | `We help brands that are early stage and want to grow, with AI services.` (owner's words, cut from `story.md` line 7) | Tile 1: **Rohit Khatri** · `Senior PM at Microsoft (Xbox)` · photo `[needs client input: photo]` (monogram `RK`). Tile 2: **Sarthak** `[needs client input: surname, role]` · `Team from a ₹200 Cr+ D2C brand` · photo `[needs client input: photo]` (monogram `S`). Line under the tiles: `On your call: [needs client input: who joins the call]` | `Book a free call` → prefill A, `cta_primary_click`, section `team` | — | C10–C12, C25, C28, C29 |
+| 8 | Team (`#team`, Paper) | `Who's behind The AiPreneurs` | `We help brands that are early stage and want to grow, with AI services.` (owner's words, cut from `story.md` line 7) | Tile 1: **Rohit Khatri** · `Senior PM at Microsoft (Xbox)` · photo `[needs client input: photo]` (monogram `RK`). Tile 2: **Sarthak** `[needs client input: surname, role]` · `Team from a ₹200 Cr+ D2C brand` · photo `[needs client input: photo]` (monogram `S`). Line under the tiles: `On your call: Rohit Khatri` | `Book a free call` → prefill A, `cta_primary_click`, section `team` | — | C10–C12, C25, C28, C29 |
 | 9 | The Human Node (was The Gate) | `Take manual work off your team.` (owner wording) | `A person approves what matters.` | Left of the ring: `Automation does the repeat work.` Right of the ring: `You decide what goes live.` Button (ring): `Approve` (aria-label `Approve this step`; pressed: `Approved`). Caption after the tap: `A person approves this.` | — (never says "Book") | — | C13, C20, C21 (needs confirmation) |
 | 10 | FAQ (`#faq`, Paper) | `Questions founders ask first` | — | 7 Q&As below | Last answer: `Not ready for a call? Ask one question on WhatsApp` → prefill B, `whatsapp_click`, section `faq`. Each `<summary>`: `faq_open` with `question_id` | — | CP§4 |
 | 11 | Final CTA band (The Return) | `Bring your store. Leave with a plan.` | `Free AI growth audit: 30 minutes on your store, ads and workflows, with us.` | What happens next: `Tap the button and WhatsApp opens with the message ready. We reply within [needs client input: reply time] to fix a time.` Cancellation line, shown only when supplied: `[needs client input: cancellation / reschedule wording]` | Primary: `Book a free call` → prefill A (or C), `cta_primary_click`, section `final`. Secondary (text link): `Prefer email? tech@theaipreneurs.com` → `mailto:tech@theaipreneurs.com`, `email_click`, section `final` | Privacy line: `We use your details only to reply about your call.` (needs confirmation, C34) | C2–C8, C23, C33, C35 |
@@ -166,7 +167,7 @@ Each chapter ends with `Price on request` (small) and `Start with the audit →`
 | Check button (`aria-pressed="false"`) | the check name, e.g. `checkout`; aria-label `Add checkout to your plan` |
 | Pressed state | check name + `in your plan`; aria-label `Remove checkout from your plan` |
 | Polite announcement | `Checkout added to your plan.` / `Checkout removed.` |
-| Final band / sticky, when any check is marked | micro-line becomes `Free · 30 min · your picks go in the message` and the link uses prefill C |
+| Every primary CTA (micro-line where shown: team, final), when any check is marked | micro-line becomes `Free · 30 min · your picks go in the message` and the link uses prefill C |
 | `data-track` | `plan_check_add` with `lane`, `check` (DD§7; add to `MEASUREMENT.md` if approved) |
 
 ### FAQ (section 10)
@@ -176,7 +177,7 @@ Also used word for word in the FAQPage JSON-LD.
 | id | Question | Answer | Source |
 |---|---|---|---|
 | `will-ai-work` | `Will AI really work for our business?` (verbatim, B3) | `Maybe, or maybe not yet. The call is how we find out. We look at your store, ads and workflows, and you leave with an action plan of what to fix or automate first. If AI isn't the answer yet, the plan says so.` | B3; C3–C5; C19 (needs confirmation) |
-| `automated` | `Is the audit automated?` | `No. It's a 30-minute call with our team. We go through your store, ads and workflows with you and talk it through. On the call: [needs client input: who joins the call].` | C40, C42, C25 |
+| `automated` | `Is the audit automated?` | `No. It's a 30-minute call with our team. We go through your store, ads and workflows with you and talk it through. On the call: Rohit Khatri.` | C40, C42, C25 |
 | `new-agency` | `You're a new agency. Why should we trust you?` | `Fair question. Client case studies: [needs client input: proof]. Today you can judge the team: Rohit Khatri, Senior PM at Microsoft (Xbox), and a team from a ₹200 Cr+ D2C brand. The first call is free, so you can judge us on that too.` | C10, C11, C27 |
 | `too-many-services` | `You offer a lot. What are you actually good at?` | `We group the work into five: automate, converse, build, grow and create. You don't buy all five. The audit picks the one place to start.` | C14 |
 | `cost` | `What does it cost?` | `The audit call is free. Every service is priced on request, once we know what you need.` | C3, C17 |

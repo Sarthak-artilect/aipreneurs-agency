@@ -6,6 +6,11 @@
   pointer-events: none;
 }
 .nav.is-hidden { transform: translateY(calc(-100% - 12px)); }
+/* r2: a short night scrim above the floating pill, so content never shows through the gap over it. */
+.nav::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 24px; pointer-events: none;
+  background: linear-gradient(var(--bg) 14px, rgb(10 11 10 / 0));
+}
 .nav__pill {
   pointer-events: auto;
   display: flex; align-items: center; gap: var(--s-2);

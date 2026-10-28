@@ -2,8 +2,8 @@
 // Default target: static HTML on Vercel (BRIEF A8 still open).
 // Team (DD §5 row 8, COPY.md Home row 8), Paper scheme. The people at the marigold node: each tile carries a small
 // marigold ring that draws once. Photos are real-only (S2): monogram tiles + visible placeholders until supplied;
-// faces are never generated. Credential lines exact (C10, C11); Sarthak's surname/role and who joins the call are
-// placeholders (C29, C25). CTA repeat after the proof (cta_primary_click, section team).
+// faces are never generated. Credential lines exact (C10, C11); Sarthak's surname/role are
+// placeholders (C29); who joins the call = Rohit Khatri (C25, BRIEF S2). CTA repeat after the proof (cta_primary_click, section team).
 import { brand, primaryCta } from '../../lib/brand.js';
 import { needsInput } from '../../lib/data.js';
 import { ctaAttrs } from '../../lib/track.js';
@@ -31,10 +31,10 @@ export function render() {
       ${tile('RK', rohit.person, rohit.line)}
       ${tile('S', `Sarthak ${needsInput('surname, role')}`, team.line)}
     </ul>
-    <p class="team__call" data-reveal>On your call: ${needsInput('who joins the call')}</p>
+    <p class="team__call" data-reveal>On your call: ${rohit.person}</p>
     <div class="team__cta" data-reveal>
       <a class="btn btn--cta btn--lg btn--block" ${ctaAttrs('team', { primary: true })}>${primaryCta.label}</a>
-      <p class="cta-micro">${primaryCta.micro}</p>
+      <p class="cta-micro" data-picks-micro>${primaryCta.micro}</p>
     </div>
   </div>
 </section>`;

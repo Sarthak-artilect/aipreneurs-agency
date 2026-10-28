@@ -15,7 +15,7 @@ export const primaryCta = {
 export const prefill = {
   A: "Hi AiPreneurs, I'd like the free AI growth audit (30-min call). Brand / website: ",
   B: 'Hi AiPreneurs, a quick question before I book a call: ',
-  /** Prefill C: only when the visitor marked checks; final band + sticky only. Capped at 5 checks. */
+  /** Prefill C: only when the visitor marked checks; every primary CTA (lib/plan-picks.js). Capped at 5 checks. */
   C: (checks) => `Hi AiPreneurs, I'd like the free AI growth audit (30-min call). I'd like to start with: ${checks.slice(0, 5).join(', ')}. Brand / website: `,
 };
 

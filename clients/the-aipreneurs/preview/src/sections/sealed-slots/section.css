@@ -28,11 +28,19 @@
   border: 1.5px solid var(--human);
 }
 .work__dots { display: none; }
+/* Phone-only pending card (r2): one card, all four pillar tags + the rule, until the owner's proof pass. */
+.slot--pending { display: none; }
+.slot__tags { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.slot__rule { font: 500 var(--fs-base)/1.4 var(--body); color: var(--ink); max-width: 26ch; }
 /* Reduced motion: a static marigold hairline on the top edge. */
 @media (prefers-reduced-motion: reduce) { .slot { background: linear-gradient(to bottom, var(--human) 0 1px, var(--glass-line) 1px); } }
 html[data-motion="off"] .slot { background: linear-gradient(to bottom, var(--human) 0 1px, var(--glass-line) 1px); }
 
 @media (max-width: 767px) {
+  .slot--pending { display: block; }
+  .slot--pending ~ .slot, .slot--pending ~ * { display: none; }
+  .work__rail:has(.slot--pending) + .work__dots { display: none; }
+  .work .work__rail:has(.slot--pending) { grid-auto-columns: 100%; overflow-x: visible; }
   .work__rail {
     grid-auto-flow: column; grid-auto-columns: 82%;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;

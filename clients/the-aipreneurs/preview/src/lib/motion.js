@@ -369,13 +369,30 @@ export function settleLetters(el, { jitter = 15, rotate = 2, from = 'y', start =
   const prop = from === 'x' ? 'xPercent' : 'yPercent';
   // Offsets stay small (10–25 % of a letter) and start legible (opacity .55), so the word never reads as garbled;
   // the wrapper clips horizontally (overflow-x: clip) so no letter crosses the column edge.
-  return gsap.from(letters, {
+  // Lock = the finished word for good: the scrub is killed and every letter snaps to x/y 0, rotation 0, scale 1,
+  // opacity 1, so no letter is ever left mid-settle ("AUTOMA TE") after a fast scroll, an anchor jump or a late boot.
+  let tween;
+  const final = () => gsap.set(letters, { xPercent: 0, yPercent: 0, x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, clearProps: 'transform,opacity' });
+  const done = (instant) => {
+    if (locked || !tween) return;
+    const st = tween.scrollTrigger;
+    tween.scrollTrigger = null;
+    st?.kill();
+    lock();
+    // the scrub may still be catching up: finish over --t-fast (resolve in place), or at once after a jump
+    if (instant === true || tween.progress() > 0.97) { tween.progress(1).kill(); final(); }
+    else gsap.to(tween, { progress: 1, duration: tokenSeconds('--t-fast', 0.24), ease: 'power2.out', overwrite: true, onComplete: () => { tween.kill(); final(); } });
+  };
+  tween = gsap.from(letters, {
     // from the left: the first letter stays on the column edge, so nothing is clipped or hangs into the gutter
     [prop]: (i) => (from === 'x' && i === 0 ? 0 : -(10 + seed(i) * jitter)),
     rotation: (i) => (seed(i + 7) * 2 - 1) * rotate,
     opacity: 0.55, ease: 'none', stagger: 0.03,
-    scrollTrigger: { trigger: el, start, end, scrub, onLeave: lock, onUpdate: (self) => self.progress > 0.98 && lock() },
+    scrollTrigger: { trigger: el, start, end, scrub, onLeave: () => done(), onRefresh: (self) => self.progress >= 1 && done(true),
+      onUpdate: (self) => self.progress > 0.98 && done() },
   });
+  if (tween.scrollTrigger?.progress >= 1) done(true);
+  return tween;
 }
 
 /**

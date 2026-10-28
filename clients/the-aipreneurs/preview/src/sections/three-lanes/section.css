@@ -17,20 +17,33 @@
   width: 100%; height: 38%; object-fit: cover; object-position: 50% 100%;
   pointer-events: none;
   /* soft top and bottom edges: the field never shows a hard line, and hands over to night under the stage */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 62%, transparent 100%);
+  /* gradient 02 turns white in its bottom 15 %: the mask ends before it, so no grey band ever shows (r2 critic) */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 54%, transparent 82%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 54%, transparent 82%);
   --field-max: .72;
   opacity: var(--field-max);
 }
+/* Desktop: no full-width field. The payoff glow is .plan__glow, inside the card column, so nothing glows behind the
+   caption or the honest line (law 7, r2 critic HIGH). */
+@media (min-width: 1024px) { .lanes__field { display: none; } }
 .lanes__col { position: relative; z-index: 1; width: min(100%, 440px); margin-inline: auto; }
 .lanes__canvas { position: relative; aspect-ratio: 390 / 560; isolation: isolate; }
 /* Round 2 hero field (generated H1): behind the lanes only, so they read as light on the kit glow. Its bottom glow
    sits where the lanes meet the node. Edges masked to nothing, so it never shows a box or reaches the hero text
-   (law 7). Underneath: a 0-byte CSS glow (the LQIP) that paints at once; the webp is lazy and low priority, so the
-   H1 stays the LCP element (law 13). Static picture: identical under reduced motion. */
+   (law 7). Underneath: a 0-byte CSS glow that paints at FULL strength from first paint (r2 critic: the first frame
+   must already look like the concept): the convergence glow, a soft body glow mid-canvas (the part a phone sees at
+   first paint) and three faint light columns on the lanes (--lx-*). CSS gradients are never LCP candidates; only
+   the webp is gated (lazy, low priority, shown after first input), so the H1 stays the LCP element (law 13).
+   Static picture: identical under reduced motion. */
 .lanes__hfield {
-  position: absolute; z-index: -1; inset: 2% -9% -7%; display: block; pointer-events: none;
-  background: radial-gradient(ellipse 62% 40% at 50% 100%, rgb(103 223 159 / .42), rgb(57 149 100 / .16) 55%, transparent 78%);
+  --lx-1: 25.3%; --lx-2: 50%; --lx-3: 74.7%; /* lane columns 81 / 195 / 309 of 390, in this box (inset −9 %) */
+  position: absolute; z-index: -1; inset: 2% -9% -7%; display: block; max-width: none; pointer-events: none;
+  background:
+    radial-gradient(ellipse 5% 46% at var(--lx-1) 62%, rgb(103 223 159 / .16), transparent 100%),
+    radial-gradient(ellipse 5% 50% at var(--lx-2) 60%, rgb(103 223 159 / .2), transparent 100%),
+    radial-gradient(ellipse 5% 46% at var(--lx-3) 62%, rgb(103 223 159 / .16), transparent 100%),
+    radial-gradient(ellipse 64% 38% at 50% 100%, rgb(103 223 159 / .62), rgb(57 149 100 / .26) 48%, transparent 76%),
+    radial-gradient(ellipse 52% 40% at 50% 52%, rgb(57 149 100 / .3), rgb(16 52 34 / .2) 50%, transparent 78%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
@@ -43,18 +56,19 @@
 /* html.seen = first input (index.html). Before it the image never paints, so it can never be the LCP element. */
 html.seen .lanes__hfield img { opacity: .8; }
 @media (prefers-reduced-motion: reduce) { .lanes__hfield img { transition: none; } }
-@media (min-width: 1024px) { .lanes__hfield { inset: 0 -16% -8%; } }
+@media (min-width: 1024px) { .lanes__hfield { inset: 0 -16% -8%; --lx-1: 27.9%; --lx-3: 72.1%; } }
 
-/* V1 glow breath (DD §4.11) behind the plan card, desktop only: the poster (= video frame 0) is the wrapper
-   background; lib/motion.js loopVideo plays the loop after load + idle, in view only, never on phones,
-   reduced motion, Motion off or lite. */
+/* V1 glow breath (DD §4.11) behind the plan card, desktop only: the poster is gradient 02 (§4.11), sized so only its
+   green band shows (never its white base), on the wrapper background; lib/motion.js loopVideo plays the loop after
+   load + idle, in view only, never on phones, reduced motion, Motion off or lite. r2 critic HIGH: the glow stays
+   inside the card column (no full-width fog, nothing behind the caption or the honest line: law 7). */
 .plan__glow { display: none; }
 @media (min-width: 1024px) {
   .plan__glow {
-    display: block; position: absolute; z-index: -1; inset: 12% -34% -30%; pointer-events: none; overflow: hidden;
-    background: #0A0B0A url("/img/hero-field.webp") 50% 100% / cover no-repeat;
-    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+    display: block; position: absolute; z-index: -1; inset: -8% -18% -18%; pointer-events: none; overflow: hidden;
+    background: #0A0B0A url("/img/brand-gradient-bg-02.webp") 50% 0% / auto 128% no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 55% 44% at 50% 54%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 55% 44% at 50% 54%, #000 40%, transparent 100%);
   }
   .plan__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 }
@@ -73,9 +87,10 @@ html.seen .lanes__hfield img { opacity: .8; }
   padding: 1px 14px;
   background: linear-gradient(to right, rgb(10 11 10 / 0), var(--bg) 14px, var(--bg) calc(100% - 14px), rgb(10 11 10 / 0));
 }
-.lanes__label .t-lane { display: inline-block; }
+.lanes__label .t-lane { display: block; width: max-content; margin-inline: auto; }
 .lanes__label { width: 30%; padding: 3px 0; }
-.lanes__sub { display: block; margin: 4px auto 0; max-width: 132px; box-sizing: border-box; font: 400 11px/1.3 var(--body); color: var(--mute-dark); }
+/* The sub-line joins the label's band with no gap, so the Workflows lane never shows through the words (r2). */
+.lanes__label .lanes__sub { display: block; margin: 0 auto; padding-top: 4px; padding-bottom: 3px; max-width: 132px; box-sizing: border-box; font: 400 11px/1.3 var(--body); color: var(--mute-dark); }
 .lanes__check {
   width: 27%; padding: 2px 0 4px;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -108,6 +123,12 @@ html.seen .lanes__hfield img { opacity: .8; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .plan-card { background: rgb(15 23 19 / .94); }
+}
+/* One soft light across the glass as the rows write in (section.js plan scene). Clipped to the card; never repeats. */
+.plan-card__sheen { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.plan-card__sheen > span {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 42%; opacity: 0;
+  background: linear-gradient(105deg, rgb(183 226 199 / 0) 0%, rgb(183 226 199 / .07) 35%, rgb(244 246 243 / .13) 50%, rgb(183 226 199 / .07) 65%, rgb(183 226 199 / 0) 100%);
 }
 /* The glow line that leaves the node: along the top edge to the corner, then down the card's left edge. */
 .plan-card__edge {
@@ -197,11 +218,19 @@ html.seen .lanes__hfield img { opacity: .8; }
       padding-top: calc(var(--header-h) + 32px);
     }
     html.js:not([data-motion="off"]) .lanes__hold { height: 180svh; }
+    /* r2: the three lanes run to the stage bottom from first paint (no empty lower half beside the hero) */
+    html.js:not([data-motion="off"]) .lanes [data-lane] .lane__base { stroke-dashoffset: 0; }
     html.js:not([data-motion="off"]) .lanes__col { width: min(100%, calc((100svh - var(--header-h) - 100px) * 0.6964)); align-self: start; }
     html.js:not([data-motion="off"]) .lanes__cap { position: relative; bottom: auto; padding: 0; align-self: center; opacity: 0; }
     html.js:not([data-motion="off"]) .lanes__sub-copy { font-size: var(--fs-lg); }
   }
 }
+
+/* Intro (r2): the first Store check the light rests on breathes, slowly (6 s, never faster: law 8). */
+@media (prefers-reduced-motion: no-preference) {
+  .lanes .lane__ring.is-breathing { transform-box: fill-box; transform-origin: center; animation: ring-breath 6s ease-in-out infinite; }
+}
+@keyframes ring-breath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.6); } }
 
 /* The canvas scales uniformly, so strokes scale with it: non-scaling-stroke breaks pathLength dashes when the
    canvas is not 1:1 (desktop), which showed a second dash on the lanes. */

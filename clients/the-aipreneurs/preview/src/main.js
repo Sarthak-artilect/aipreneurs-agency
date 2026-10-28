@@ -10,6 +10,7 @@ import { initUnbuiltLinks } from './lib/ui.js';
 import { initTracking } from './lib/track.js';
 import { initForms } from './lib/forms.js';
 import { watchPrimaryCtas } from './lib/cta-handover.js';
+import { bindAllPicksCtas } from './lib/plan-picks.js';
 
 // Tell the index.html load check that the module ran (otherwise it drops html.js and the static poster shows).
 document.documentElement.classList.add('booted');
@@ -66,6 +67,7 @@ async function boot() {
   const footer = shell['./sections/footer/section.js'];
   if (footer) mountSection(document.getElementById('footer-root'), footer, ctx);
   initForms(document);
+  bindAllPicksCtas(document); // "add to your plan" picks reach every primary CTA (prefill C)
   watchPrimaryCtas(document);
   initReveals(document);
   settle();

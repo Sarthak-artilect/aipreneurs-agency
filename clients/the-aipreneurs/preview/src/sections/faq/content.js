@@ -10,7 +10,7 @@ export const FAQS = [
   { id: 'will-ai-work', q: 'Will AI really work for our business?',
     a: 'Maybe, or maybe not yet. The call is how we find out. We look at your store, ads and workflows, and you leave with an action plan of what to fix or automate first. If AI isn’t the answer yet, the plan says so.' },
   { id: 'automated', q: 'Is the audit automated?',
-    a: 'No. It’s a 30-minute call with our team. We go through your store, ads and workflows with you and talk it through. On the call: {{who joins the call}}.' },
+    a: 'No. It’s a 30-minute call with our team. We go through your store, ads and workflows with you and talk it through. On the call: Rohit Khatri.' },
   { id: 'new-agency', q: 'You’re a new agency. Why should we trust you?',
     a: 'Fair question. Client case studies: {{proof}}. Today you can judge the team: Rohit Khatri, Senior PM at Microsoft (Xbox), and a team from a ₹200 Cr+ D2C brand. The first call is free, so you can judge us on that too.' },
   { id: 'too-many-services', q: 'You offer a lot. What are you actually good at?',
