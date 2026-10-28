@@ -20,7 +20,6 @@
 }
 /* Chapter head (verb + line) is one link to the audit. overflow-x: clip keeps settling letters inside the column. */
 .chapter__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); color: inherit; text-decoration: none; overflow-x: clip; border-radius: 4px; }
-.chapter__head:hover .chapter__line { text-decoration: underline; text-decoration-color: var(--glow); text-underline-offset: 4px; }
 /* Reserved block size for the verb (no CLS while letters settle); the top margin keeps the start offset off the lane tag. */
 .chapter__verb { min-height: 0.9em; overflow-wrap: normal; word-break: keep-all; white-space: nowrap; margin-block: max(var(--s-2), 0.15em) var(--s-2); }
 .chapter__line { max-width: 34ch; }

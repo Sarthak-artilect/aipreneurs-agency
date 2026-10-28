@@ -64,10 +64,10 @@ function chapter(ch, i) {
       <div class="chapter__text">
         <p class="chapter__count t-chapter"><span>${n} / 05</span></p>
         <p class="chapter__lane t-lane"><span class="chapter__chev" aria-hidden="true"></span>${ch.lane}</p>
-        <a class="chapter__head" ${ctaAttrs('services', { label: ch.verb })}>
+        <div class="chapter__head">
           <h3 class="chapter__verb t-verb" id="verb-${ch.id}">${ch.verb}</h3>
           <p class="chapter__line t-lead">${ch.line}</p>
-        </a>
+        </div>
         <div class="chapter__checks">
           <p class="chapter__hint t-micro">Tap what you want on the call.</p>
           <div class="chapter__lane-row">

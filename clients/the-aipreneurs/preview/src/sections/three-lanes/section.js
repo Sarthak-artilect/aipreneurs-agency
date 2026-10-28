@@ -113,10 +113,11 @@ export function mount(root) {
       .to(col, { y: () => -lift(), duration: 0.24, ease: 'power2.inOut' }, 0.62)
       .to(field, { opacity: 0.72, duration: 0.2 }, 0.66)
       .to(plan, { opacity: 1, duration: 0.03 }, 0.7)
-      .add(dashTo(nodeStroke, 1, 0, { duration: 0.1, ease: 'none' }), 0.7)
-      .to(nodeText, { opacity: 1, duration: 0.06 }, 0.77)
-      .to(nodeFill, { opacity: 1, duration: 0.03 }, 0.8)
-      .fromTo(card, { y: () => stage.clientHeight * 0.4, opacity: 0 }, { y: 0, opacity: 1, duration: 0.12, ease: 'expo.out' }, 0.74);
+      // Law 6: the node is drawn, filled and labelled before the card can show.
+      .add(dashTo(nodeStroke, 1, 0, { duration: 0.06, ease: 'none' }), 0.66)
+      .to(nodeText, { opacity: 1, duration: 0.03 }, 0.72)
+      .to(nodeFill, { opacity: 1, duration: 0.03 }, 0.72)
+      .fromTo(card, { y: () => stage.clientHeight * 0.4, opacity: 0 }, { y: 0, opacity: 1, duration: 0.12, ease: 'expo.out' }, 0.75);
     if (!isDesk) hold.to(cap, { opacity: 0, y: -12, duration: 0.08 }, 0.62);
     hold.set({}, {}, 1);
 
