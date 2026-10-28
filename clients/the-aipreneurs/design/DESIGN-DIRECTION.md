@@ -1,6 +1,6 @@
 # The AiPreneurs — Design Direction: **Three Lanes**
 
-> Status: draft, 2026-10-28 (revision 2, concept B after owner gate round 1). Every agent building this site reads this file first. It is locked once the owner approves it.
+> Status: draft, 2026-10-28 (revision 2, concept B after owner gate round 1; §3–4 motion rewritten for B). Every agent building this site reads this file first. It is locked once the owner approves it.
 > Facts come only from `../source/`. Conversion plan: `../strategy/CONVERSION-PLAN.md` (cited as CP§). Copy: `COPY.md` (written by `dev-copywriter`; this file sets section intents, never words, except the owner-fixed H1). Research: `../research/ai-services-agency-references.md` (patterns cited as R#, reference cards as Ref#) and `/research/service-fit.md` (SF§).
 > Owner instructions applied (Sarthak, 2026-10-28): one landing page · hero = free AI growth audit · 5 pillars · team credentials only · TAPS kit + ONE agency accent · Clash Display + Schibsted Grotesk · all imagery generated · phones first.
 > **Owner gate round 1 (Sarthak, 2026-10-28, `BRIEF.md` Decisions):** concept = **B. Three Lanes** (owner overrode the A recommendation) · accent = **Marigold `#FFB224`** · H1 = **"Find out where AI fits your brand."**
@@ -10,6 +10,7 @@
 |---|---|---|
 | 2026-10-28 | r1: concept A "Hand → Flow" draft, §1–2, §5–6 (commit 8f6f6b6); motion §3–4 (b236a58) | art director, motion director |
 | 2026-10-28 | **r2: rewritten to concept B "Three Lanes"** per owner gate round 1. §1 concept + evidence + concepts table (B = owner pick), §2 tokens (marigold confirmed, lane tokens, strand/comb tokens retired), §5 section plan, §6 shot list. B's three risks (fake numbers, "automated scanner", SaaS-dashboard look) solved in §1.3. §3–4 marked **to be redone for B**. `COPY.md` rows 2, 4, 6, 9 and the FAQ need a copywriter pass (toggle labels and Comb wording are retired) | art director |
+| 2026-10-28 | **r2 §3–4: motion plan rewritten for Three Lanes.** 13 laws (reading-pace light, words never numbers, node seated on the card, lanes never cross text), stepped (not scrubbed) review via NEW `stepScenes`, M1–M8 specs with phone translations, phone parity table, video V1/V2–V6 re-briefed, budget (JS ≤ 56 KB gz, hero media ≤ 20 KB, LCP = H1). Tokens `--t-travel`, `--t-dwell` added | motion director |
 
 ---
 
@@ -127,11 +128,13 @@ Library technique sources (method only): `library/references/motionsites/techniq
   --body:    "Schibsted Grotesk", system-ui, sans-serif;                  /* 400 / 500 / 700, latin + latin-ext */
   --label:   var(--body);  /* lane labels, check names, states, chapter labels: Schibsted 500, uppercase, tabular-nums (Geist Mono dropped: 2-family budget) */
 
-  /* ── Motion (values re-checked by dev-motion-director for B) ─ */
+  /* ── Motion (confirmed for B by dev-motion-director, §3.2) ─ */
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-inout: cubic-bezier(.65, 0, .35, 1);
   --ease-converge: cubic-bezier(.7, 0, .2, 1);  /* lanes bend in slowly, then meet decisively at the human node */
   --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+  --t-travel: 700ms;  /* the attention light, check to check (reading pace) */
+  --t-dwell: 500ms;   /* the light rests on a check: reviewing → found */
 
   --radius-card: 14px;   /* the plan card and glass bars only */
 }
@@ -186,34 +189,271 @@ Retired from r1: `--strand`, `--ease-comb`, `--mono` (Geist Mono).
 
 ---
 
-## 3. Motion principles — **TO BE REDONE FOR B** (`dev-motion-director`)
+## 3. Motion principles
 
-The r1 motion plan (commit `b236a58`) was written for Hand → Flow. Re-spec it for Three Lanes. Brief:
+Written by `dev-motion-director`, 2026-10-28 (r2, concept B, draft). Replaces the r1 Hand → Flow plan (`b236a58`). Phone first: every moment is specified at 390 × 844, then expanded (`library/motion/MOBILE-PARITY.md`, engine copy; this site's `library/motion/` predates it, so the builder reads the engine file and runs `engine/tools/motion-parity.js` from the engine).
 
-**Carry over (re-verify, rename):** law 1 the ask comes first (no preloader, hero HTML at first paint) · law 2 one marigold CTA on screen at every frame at 390 px (hero CTA → header → sticky ask) · law 4 calm, then decisive (no bounce/elastic, nothing loops faster than 6 s) · law 5 phones vertical only, CSS `position: sticky` holds, no `pin: true`, `svh` units · law 6 compositor only (exception: the lane bend `d` rewrite, ≤ 3 lead paths) · law 7 reduced motion + "Motion off" render the **end state** · law 8 lite mode · law 9 load order (GSAP on idle after FCP). Helpers `drawStroke`, `settleLetters`, `loopVideo`, the `prefersReduced()` change; the §4.11 budget (JS ≤ 60 KB gz, 0 KB animation JS before LCP, hero media ≤ 25 KB, 2 self-hosted fonts, LCP = H1); remove the Flip import.
+### 3.1 Laws (in priority order)
 
-**Retired:** `lib/strands.js`, `setTangle`, the Comb, `--ease-comb`, the Hand ⇄ Flow toggle, 12/24 strand path counts.
+| # | Law | Test the builder runs |
+|---|---|---|
+| 1 | **The ask comes first.** Eyebrow, H1, sub, CTA, micro-line, credential line, the inline »» and the idle lane tops are in `index.html` and complete at first paint. No preloader, no intro timeline, nothing animates *in* above the fold. | Slow 4G with JS blocked: the hero reads, the CTA is a working `<a href>` to WhatsApp, the »» and lane tops show |
+| 2 | **One marigold CTA on screen at every frame at 390 px.** Hero CTA → sticky ask (M8) → inline CTAs, with no gap and never two (§3.5). The page never holds before the hero CTA has left the screen. | Scrub 0 → 100 % at 390 × 844 in 5 % steps: each frame shows exactly one "Book a free call" with its micro-line |
+| 3 | **One hero moment: The Three Lanes (M1).** Everything else is a quiet reveal, a one-shot in-view scene, or answers a tap. | Scrubbed timelines in the repo: M1 drop + converge, M4 verbs, M7 return. Nothing else uses `scrub` |
+| 4 | **Attention, not a scanner (§1.3 b).** The light on a lane moves at **reading pace**: at most one lane length per 1.6 s, it **stops at every check** (`--t-dwell`), and it never loops, races or repeats. If the visitor scrolls faster than the light, the unfinished lane **resolves in place** (light fades out, states settle over `--t-fast`); the light is never sped up. | Flick through §4 in 1 s: no frame shows the light moving faster than the token speed |
+| 5 | **Words, never numbers (§1.3 a).** States change by glyph + colour (hollow ring → mint dot → solid »» tick) and a lowercase word (reviewing · found · in your plan). No fill length, no counters, no %, no timers, no ticking, no typewriter digits. | `grep` the built `.lane`, `.check`, `.plan-card` markup and SVG for `%` and `[0-9]`: zero. The node label ("30-min call", an offer fact) lives on `.human-node`, a **sibling** of `.plan-card`, never inside it |
+| 6 | **The human comes before the plan.** The plan card never exists on screen without the marigold human node, and the node is **seated on the card's top edge** (half over the border), so they enter, hold and leave the screen as one unit. | Any frame showing any pixel of `.plan-card` also shows `.human-node` |
+| 7 | **Lanes never cross the text.** No lane, light, label or glow overlaps the H1, sub, CTA, micro-line or credential line at any frame; lanes live in their own box under the hero text, never behind it. | Overlay test at 360 × 640, 390 × 844, 1440 × 900 |
+| 8 | **Calm, then decisive.** Review = slow light on `--ease-inout`. Converge = one decisive bend on `--ease-converge`. Nothing bounces, overshoots, pulses repeatedly, flickers or loops faster than 6 s. | No `back`, `elastic`, `bounce`, `steps()` or `repeat: -1` under 6 s in the repo |
+| 9 | **Phones: vertical only, never taller than the screen.** The hold is CSS `position: sticky; top: 0; height: 100svh` (no GSAP pin, no pin-spacer, `ScrollTrigger.config({ ignoreMobileResize: true })`). No sideways scroll-jacking below 768 px; rails are CSS scroll-snap. No hover-only content anywhere. | No `pin: true`; no `vw`-driven x timelines under `(max-width: 767px)` |
+| 10 | **Compositor only.** `transform`, `opacity`, `clip-path`, `stroke-dashoffset`. One exception: the converge bend rewrites `d` on **3 lead paths** only. No SVG `filter`, no animated `backdrop-filter`, no `box-shadow` tweens; glow = a second 6 px stroke at 18 %. | 4× CPU throttle: ≤ 6 ms scripting per scroll frame inside M1 |
+| 11 | **Two off-switches, one end state.** `prefers-reduced-motion: reduce` **or** footer "Motion off" (`html[data-motion="off"]`, `localStorage`, reload) → every moment renders its **finished frame** in normal flow: no hold, no light, no video. | Toggle both: §4 shows found checks, the human node, the plan card, the CTA; nothing at opacity 0 |
+| 12 | **Lite mode.** `saveData` or `effectiveType` in `slow-2g / 2g / 3g` → no video, no Lenis, stills only. SVG motion stays (0 bytes). | Save-Data: zero `.mp4/.webm` requests |
+| 13 | **Load order.** HTML (H1 + inline lanes SVG) → 2 preloaded fonts → paint → `import('./motion-boot.js')` on `requestIdleCallback` (timeout 1500 ms) → GSAP + ScrollTrigger → moments mount. If the visitor has already scrolled into M1 when motion boots, already-passed steps render resolved (no catch-up animation). | LCP element = H1; the GSAP request starts after FCP |
 
-**New laws to add for B:** the attention light moves at reading pace and stops at each check (§1.3 b) · state change is glyph + colour, never length (§1.3 a) · the plan card never appears without the human node on screen above it · lanes never cross the H1, sub, CTA or credential line at any frame.
+### 3.2 Tokens and timings (confirmed for B; add `--t-travel`, `--t-dwell` to §2)
+
+| Token | Value | Used by |
+|---|---|---|
+| `--ease-out` / GSAP `expo.out` | `cubic-bezier(.16,1,.3,1)` | reveals, card rise, sticky ask, row write |
+| `--ease-inout` / GSAP `power3.inOut` | `cubic-bezier(.65,0,.35,1)` | attention light travel, node pass-through |
+| `--ease-converge` | `cubic-bezier(.7,0,.2,1)` (inline bezier in `lanes.js`, no CustomEase) | M1 bend, M7 return |
+| `--t-fast` 240 ms | state settle, press feedback, sticky slide, resolve-in-place | M1, M3, M5, M8 |
+| `--t-base` 600 ms | reveals, node ring draw, plan-line segment | all |
+| `--t-slow` 1100 ms | plan card rise, verb lock fill | M1 end, M4 |
+| **`--t-travel` 700 ms** | the light from one check to the next | M1, M3 |
+| **`--t-dwell` 500 ms** | the light rests on a check: *reviewing* on arrival → *found* at the end | M1, M3 |
+| Ambient breath | 9 s `sine.inOut`, CSS `@keyframes`, paused off-screen | gradient 02 field (phones), M6 edge light (6 s) |
+| Scrub smoothing | `scrub: 0.6` phones, `0.8` desktop (Lenis) | M1 drop/converge, M4, M7 |
+| Reveal stagger | 90 ms (`data-reveal-group`) | lists, rows, tags |
+
+### 3.3 Stack
+
+| Layer | Tool | Here |
+|---|---|---|
+| Scroll timelines | GSAP 3.13 + ScrollTrigger (`lib/motion.js`) | M1 drop, converge, steps; M4; M7 |
+| One-shot in-view scenes | `playInView` (engine starter; copy into this site's `lib/motion.js`) | M3 chapter checks, M5 idle cue, phone stand-in for loops |
+| Line drawing | `pathLength="1"` + `stroke-dashoffset` | lanes, plan line, node ring, M7. No DrawSVG, no MorphSVG |
+| Simple scroll-linked | CSS `animation-timeline: view()` inside `@supports` | M2 Plan Line segments (0 KB JS) |
+| Reveals | `initReveals()` + `[data-reveal]` | quiet reveals |
+| Smooth scroll | `initLenis()`, desktop only, dynamic import | — |
+| Not used | Flip (**remove the import** from this site's `motion.js`), SplitText, Motion, View Transitions (single page), canvas, WebGL | — |
+
+### 3.4 Helpers
+
+| Helper | Status | Used for |
+|---|---|---|
+| `initReveals`, `wordRise`, `scrub`, `hideOnScroll`, `preloadNear`, `settle`, `mm` | existing | per moment in §4 |
+| `playInView(el, build, { threshold, replay, tapToReplay })` | existing in the **engine** starter, missing from this site's copy: port it | M3, M5, phone loop stand-ins |
+| `breatheType`, `lightSweep`, `swirlWipe`, `flipReflow`, `crossfade`, `meterFill`, `rail.js` | existing, **not used** (`meterFill` is banned here: it is a fill length) | — |
+| **NEW HELPER** `stepScenes(trigger, scenes, { start = 'top top', end = 'bottom bottom', resolve = 0.24 } = {}) → () => void` | generic: goes to the engine starter after this site | `scenes = [{ from: 0, to: .22, build: () => Timeline, onResolve? }]`. Scroll progress picks the active band; entering a band **plays** its time-based timeline (it is never scrubbed, so pace stays fixed). Entering a later band while an earlier one is unfinished calls `onResolve` (hide the light) and tweens that timeline to `progress 1` over `resolve` s. States are monotonic: scrolling back never un-reviews. Reduced motion: every scene `progress(1)`, returns a no-op cleanup |
+| **NEW HELPER** `drawStroke(paths, { scrub = false, trigger, start, end, from = 1, duration = 1.1, ease = 'expo.out' } = {}) → Tween \| null` | generic (carried from r1, still unbuilt) | `pathLength=1`, dasharray 1, offset `from → 0`, once or scrubbed. `from` lets the drop continue from the poster's pre-drawn length. Reduced motion: offset 0 |
+| **NEW HELPER** `settleLetters(el, { jitter = 0.1, rotate = 3, from = 'y', start = 'top 85%', end = 'top 45%', scrub = 0.6, onLock } = {}) → Tween \| null` | generic (carried, jitter calmed) | M4 verbs |
+| **NEW HELPER** `loopVideo(video, { seam = 0.55, fade = 0.5, rootMargin = '800px 0px', minDesktop = true } = {}) → () => void` | generic (carried) | V1, V2–V6: poster until `load` + idle, skips on reduced motion / Motion off / lite / < 1024 px, plays in view only, rAF fade seam |
+| **CHANGE** `prefersReduced()` also true when `html[data-motion="off"]`; add `setMotion(on)` | generic | footer switch |
+| `lib/lanes.js` (site-only, §7): `buildLanes(svg, { feet, checks, layout: 'down' \| 'right' })`, `lightAlong(lane, dot, { stops }) → Timeline`, `bendLanes(paths, t)` | site-only | Lane paths start at the real `logo-3.svg` feet (§1.4). `lightAlong` precomputes 64 points per lane at mount and moves the dot by `transform` (no per-frame `getPointAtLength`); it stops at each check for `--t-dwell` and toggles `.is-reviewing` → `.is-found`. `bendLanes` lerps the cubic control points of the 3 lead paths toward the node (`t` 0 → 1). Same markup = reduced-motion end state |
+
+### 3.5 CTA hand-over map (390 px)
+
+```
+scroll ─▶ hero (CTA in view) │ drop (hero CTA leaves) │ hold 120svh │ §4 CTA │ how · chapters · work │ team CTA │ node · FAQ │ final band │ footer
+CTA:      hero button        │ sticky ask ▲            │ sticky ask  │ inline  │ sticky ask            │ inline   │ sticky ask │ band button│ footer link
+sticky:   hidden             │ shown                   │ shown       │ hidden  │ shown                 │ hidden   │ shown      │ hidden     │ hidden
+```
+M8 hides whenever any `[data-cta-primary]` inline button is ≥ 50 % in view (one per screen, CP§5). Header: `hideOnScroll` on phones only; on ≥ 768 px the pill never hides, so desktop always shows its CTA.
 
 ---
 
-## 4. Signature moments — **TO BE REDONE FOR B** (`dev-motion-director`)
+## 4. Signature moments
 
-Names, intents and funnel jobs only. Technique, timing, scroll map, phone/desktop table, reduced-motion state and cost are for the motion director. Sketch each at 390 px first (`library/motion/MOBILE-PARITY.md`).
+### 4.1 Moments table
 
-| # | Where | Moment | Intent | Funnel job |
+| # | Page · where | Moment | Funnel job | Technique | Cost (JS gz · media · LCP risk) |
+|---|---|---|---|---|---|
+| **M1** | Home · hero → §4 `#audit` | **The Three Lanes** (the one hero moment) | attention → interest → objection ("does AI fit us?", "is this a bot?") → action | CSS-sticky stage; NEW `drawStroke` (drop, scrubbed); NEW `stepScenes` + `lanes.js lightAlong` (review, time-based); `scrub` + `bendLanes` (converge); one-shot card write; `wordRise` | ≈ 4.5 KB · inline SVG ≤ 5 KB + gradient 02 15 KB lazy · **none** (LCP = H1) |
+| M2 | Home · every section after M1 | **The Plan Line** | orientation | CSS `view()` segments + `initReveals` nodes (`lib/plan-line.js`) | ≈ 0.6 KB · 0 · none |
+| M3 | Home · §6 chapters 01–05 | **Lane tags + checks** | interest (+ action if decision 2) | `playInView` + `lightAlong` on a short lane per chapter; optional tap "add to your plan" (`aria-pressed`) | ≈ 0.9 KB · 5 stills ≤ 55 KB each, lazy · none |
+| M4 | Home · §6 chapter heads | **Kinetic verbs** | attention inside the long section | NEW `settleLetters` + `.is-locked` outline → solid | ≈ 0.7 KB · Clash Medium 16.7 KB (not preloaded) · none |
+| M5 | Home · §9 band | **The Human Node** | objection: "will this replace my people?" | `<button aria-pressed>` + NEW `drawStroke` + CSS ring fill | ≈ 0.4 KB · 0 · none |
+| M6 | Home · §7 work | **Sealed slots** | proof, honestly | CSS `@property --a` conic edge light, IO-gated; phone snap rail + dots | ≈ 0.3 KB (dots) · 0 · none |
+| M7 | Home · §11 final band | **The Return** | action | `scrub` (unpinned, ≈ 1 viewport) + NEW `drawStroke` upward into the inline »» feet | ≈ 0.5 KB · gradient 02 (cached) · none |
+| M8 | Home · phones < 768 px | **Sticky ask** | action | IntersectionObserver on `[data-cta-primary]`, final band, footer; CSS `transform` slide | ≈ 0.4 KB · 0 · none (fixed, no CLS) |
+
+### 4.2 M1 — The Three Lanes (hero moment)
+
+**What the visitor sees (390 px).** First screen: the offer text, then, in the bottom ≈ 16 %, the real »» (72 px) with three hairlines already leaving its feet, labelled STORE · ADS · WORKFLOWS. Scrolling, the text leaves normally while the lanes draw downward and fan into three calm columns, each with two named checks as hollow rings. The stage settles (the hero CTA is long gone; the sticky ask is up). A small mint light walks down **Store**, stops on *checkout* (*reviewing* … *found*), walks on, stops on *product pages*, and leaves. Then **Ads**, then **Workflows**. The three lanes bend inward and meet at a **marigold ring: the 30-min call, with us**. The camera lifts: the lanes rise out of frame, the ring settles onto the top edge of a glass **action-plan card** rising from below, and one glow line leaves the ring and runs down the card's left edge as its three rows write in: Store · Ads · Workflows, each *in your plan*. The black field warms into gradient 02. The stage releases; the card and ring scroll up together and the honest "not yet" line and the CTA follow directly under the card.
+
+**Structure.** `.lanes-run` = hero text block (normal flow) + `.lanes-stage` (`position: sticky; top: 0; height: 100svh`, in flow directly under the credential line) + hold spacer (`120svh` phones, `160vh` desktop). The stage holds an inline SVG (icon + 3 lane paths + 3 glow under-strokes + 6 check rings + light dot) and **HTML** labels/states/card positioned over it (real text, translatable, readable; SVG is `aria-hidden`). An `<ol>` of lanes → checks → plan rows is the accessible source of truth. Check names come from `COPY.md` (owner-confirmed list, **max 2 per lane in M1**; chapters carry the rest).
+
+**Phone stage frame (390 × 844, stuck):** y 0–56 clear for the header when it returns · »» 48 px at y 16–64 (scaled `.67` from the hero's 72 px during the drop) · lane labels y 88 · lanes y 64 → 600, columns at x 81 / 195 / 309 (content box 342 px, 114 px per column) · check rings at y 250 and 430, labels centred under each ring, max 104 px, 2 lines allowed, the lane stroke masked behind the label · section H2 (the audience's question, COPY.md) as a caption at y 640–740 · y 780–844 reserved for the sticky ask (nothing important lives there).
+
+**Scroll map** (`p` = progress through the hold; drop is before the hold):
+
+| Phase | Range | Trigger · timing | Lanes / light | Node · card · field |
 |---|---|---|---|---|
-| **M1** | Home · hero → §4 audit | **The Three Lanes** (the one hero moment) | 390 px: the inline »» sits under the hero text; three hairline lanes drop from its three feet (Store, Ads, Workflows-from-the-short-foot). On scroll the stage holds (CSS sticky, after the hero CTA has left); each lane is reviewed in turn by a slow mint light that stops at 2–3 named checks, each turning *reviewing → found*. The lanes bend inward and meet at the **marigold human node** (the call). One glow line leaves the node and draws into the glass **action-plan card**, whose rows are the lanes, each marked *in your plan*; the field becomes gradient 02; the honest "not yet" line and the CTA follow in normal flow. Desktop 1440: same order; the icon sits right (7/12) beside the hero text, lanes drop and then run left → right across the stage before converging. | attention → interest → objection ("does AI fit us?", "is this a bot?") → action |
-| M2 | Every section after M1 | **The Plan Line** | The single glow line that left the human node becomes the page spine (gutter on phones, content edge on desktop), with a small node per section heading; green rule on Paper | orientation |
-| M3 | §6 chapters 01–05 | **Lane tags + checks** | Each chapter opens with its lane tag (the chevron it came from) and 2–3 named checks that settle into *found* as the chapter enters. If the owner approves (decision 2), tapping a check marks it *in your plan* and the final CTA's WhatsApp prefill names the chosen areas | interest (makes each pillar concrete, no numbers) · action (warmer prefill) |
-| M4 | §6 chapter heads | **Kinetic verbs** | Carried over: AUTOMATE … CREATE settle letter by letter and fill mint at lock | attention inside the long section |
-| M5 | §9 band | **The Human Node** (was "The Gate") | The plan line enters, stops at a marigold ring; the visitor taps **Approve**; the line passes through. Same node as in M1, so the page's one rule ("a person approves what matters") is learnt twice | objection: "will this replace my people?" |
-| M6 | §7 work | **Sealed slots** | Carried over: frosted slots with `[needs client input]`, a slow marigold edge light = "pending approval" | proof, honestly |
-| M7 | §11 final band | **The Return** | The three lanes run back up into the three chevrons of the »», which lands solid above the final CTA: the story closes on the mark where it began | action |
-| M8 | Phones < 768 px | **Sticky ask** | Carried over: 64 px glass bar, marigold CTA + micro-line, hidden while the hero CTA, final band or footer is in view | action |
+| 0 Poster | first paint | HTML | icon + lane tops pre-drawn (offset .8), labels visible, rings idle (`--mute-dark` labels) | — · — · `--night` |
+| 1 Drop | stage top `bottom` → `top` (≈ 0.84 svh of normal scroll, **no hold**) | NEW `drawStroke({ scrub: .6, from: .8 })`, Workflows leads (from the short foot), Store +.08, Ads +.16; icon `scale 1 → .67` | lanes draw to full length and fan into columns; rings fade in as the stroke passes them | — |
+| 2 Review A · Store | `p` 0 → .22 | `stepScenes` band; `lightAlong`: `--t-travel` to ring 1, `--t-dwell`, travel, dwell, exit 400 ms, fade `--t-fast` (≈ 3.0 s) | active lane stroke idle → mint (dashoffset follows the light); other lanes at 60 %; ring hollow → *reviewing* (mint ring + word) → *found* (mint dot); the word stays only on the active check | — |
+| 3 Review B · Ads | .22 → .44 | same | same | — |
+| 4 Review C · Workflows | .44 → .62 | same | same | — |
+| 5 Converge + lift | .62 → .86 | `scrub` + `bendLanes(0 → 1)` on `--ease-converge`; lane group `y 0 → −46svh` | lower lanes bend inward to one point at x 195; labels fade to 0 by .78; glow under-strokes 0 → .18 | marigold ring draws (`drawStroke`, `--t-base` mapped to .70 → .80) and fills at .80; node label fades in; card rises `y 40svh → 0` from .74; gradient 02 layer opacity 0 → 1 |
+| 6 Plan | enters .86 (one-shot, time-based) | 1.1 s total | glow line node → card left edge (`--t-base`) | rows write top → bottom, 90 ms stagger, each with the solid »» tick + *in your plan* (`--ease-out`); card body `[needs client input: sample action plan]` stays readable |
+| Release | after the hold | normal scroll | — | card + seated node scroll as one; "not yet" line `wordRise`; inline CTA (`data-cta-primary`, `section: "audit"`) in normal flow; M8 hides |
 
-Quiet reveals for everything else (credential strip, How it works text, team, FAQ). Optional desktop-only video loops are briefed in §6 (V1, V2–V6).
+**Phone payoff frame (end of the hold):** node at y ≈ 300 seated on a full-width card y 300–744; card bottom 100 px above the screen bottom; the inline CTA arrives within the next 120 px of scroll.
+
+- **Funnel job.** Shows *what* the call looks at (three named areas), *who* does it (the marigold person), and *what you leave with* (one plan), with no numbers; ends at the ask.
+- **Technique, and why.** CSS sticky (one code path for phone and desktop, no pin-spacer jank on iOS). **Stepped, not scrubbed, review**: a scrubbed light would race under a fast thumb and read as a machine (§1.3 b); `stepScenes` keeps the pace fixed and resolves in place instead. Scrub only where geometry should follow the hand (drop, converge). GSAP because the converge is a multi-part timeline with a `d` rewrite; CSS timelines cannot drive it.
+- **CTA safety.** Hero CTA is never under the stage (stage sits below it in flow, `pointer-events: none` on the SVG). The hold starts only when the stage reaches the top, ≈ 0.84 svh after load, long after the hero CTA (y ≈ 470–522) has left; from that frame on the sticky ask is visible. Price: "Price on request" is in §6, not in M1, and is never covered by anything. Short phones (height < 700 px): the stage starts below the credential line off-screen; nothing overlaps.
+- **Desktop 1440.** Same beats, rotated: in the hero the »» sits in the right 7/12; during the drop the icon group translates to the left edge (`x`, scrubbed) and the lanes leave the feet, turn and run **left → right** across the stage, checks above/below each line (room for labels on one line). Converge bends into the node at x ≈ 62 %; the card sits in the right third with the node on its top edge; no lift needed. Hold `160vh`, Lenis on, header pill CTA always visible.
+- **Reduced motion / Motion off.** No sticky, no hold spacer, no `stepScenes`. Hero shows the poster. §4 renders the **end state** in normal flow: H2, the three lanes full length with both checks *found*, bent into the seated node, the card with all rows *in your plan*, gradient 02 static, "not yet" line, CTA. Page height drops by the hold.
+- **Lite mode.** Identical to full (SVG only); gradient 02 still loads lazily (15 KB).
+- **Anchor jumps.** `#audit` (header "Audit") lands at the stage start; `stepScenes` resolves any passed bands in place, never replays them fast.
+- **Cost.** `lanes.js` + section + `stepScenes` ≈ 4.5 KB gz. Inline SVG ≤ 5 KB (3 lanes, 3 glow strokes, 6 rings, 1 dot, the icon's 3 polygons ≈ 1.2 KB). Gradient 02 15 KB, `loading="lazy"`, preloaded 800 px ahead. CPU: ≤ 3 `d` writes + 2 transforms per frame. LCP risk: none.
+
+### 4.3 M2 — The Plan Line
+
+- **Where / sees.** The glow line that left the node becomes the page spine: phones the left gutter (x = 12 px), desktop the content edge (centre in How it works). It fills as each section passes; a small node at each heading lights on arrival. How it works: the three step nodes light in order and step 2 (the call) is the marigold one. On Paper it turns `--taps-green` via `--accent-line`.
+- **Funnel job.** Orientation: every section hangs off "the line that starts with your call".
+- **Trigger and timing.** `.plan-seg { scaleY 0 → 1 }` with `animation-timeline: view(); animation-range: entry 0% cover 55%`; nodes `[data-reveal]` scale `.6 → 1`, `--t-base`, `--ease-out`, `data-reveal-group="90"`.
+- **Technique.** CSS scroll-driven (0 KB JS) + `initReveals` (existing); `lib/plan-line.js` writes markup only.
+- **CTA safety.** Gutter is outside the 24 px content padding; never overlaps a button; no overflow.
+- **Phone translation.** Same moment, same technique (it is phone-native): gutter rule, nodes light on view. Payoff: the lit marigold step-2 node. Cost 0 KB extra.
+- **Reduced motion / no support.** Full-length line, all nodes lit.
+- **Cost.** ≈ 0.6 KB · 0 · none.
+
+### 4.4 M3 — Lane tags + checks (chapters 01–05)
+
+- **Where / sees.** Each chapter opens with its lane tag (STORE · ADS · WORKFLOWS with a tiny chevron), the verb (M4), the 4:5 visual, then a short lane segment with 2–3 named checks. When the segment is half in view the light walks it once at the same pace as M1 and each check settles to *found*. If decision 2 = yes, each check is a 48 px tap target: tap → solid »» tick + *in your plan*; the final and sticky CTA prefill list the marked checks.
+- **Funnel job.** Interest: makes each pillar concrete in named jobs, no numbers. Action (decision 2): a warmer, self-written WhatsApp message.
+- **Trigger and timing.** `playInView(seg, () => lightAlong(lane, dot, { stops }), { threshold: .5, replay: false, tapToReplay: false })`; `--t-travel` / `--t-dwell`. Tap: `--t-fast` press scale .97 + state swap. Event `plan_check_add` (`lane`, `check`).
+- **Technique.** Existing `playInView` (port) + site `lightAlong`. `<button aria-pressed>` with a visible label; state changes announced politely.
+- **CTA safety.** Checks are mint text with glyphs, never marigold, never pill buttons; the pillar's audit text link stays in the text block; "Price on request" is plain text, never covered.
+- **Phone translation.** Native on phones: stacked chapters, lane segment vertical beside the checks, tap to mark; the sticky "01 / 05" label under the header (CSS sticky). Desktop: visual column CSS sticky while text scrolls; the same tap (click) marks; hover only underlines. Payoff frame: checks *found* (or *in your plan* if tapped). No hover-only content.
+- **Reduced motion.** Checks *found*, no light; taps still work as instant swaps.
+- **Cost.** ≈ 0.9 KB · 5 stills (G2–G6) AVIF 780 × 975 ≤ 55 KB, lazy + `preloadNear` · none.
+
+### 4.5 M4 — Kinetic verbs
+
+- **Where / sees.** AUTOMATE, CONVERSE, BUILD, GROW, CREATE in Clash Medium, mint outline. Letters arrive slightly off the baseline along the lane direction (from above on phones, from the left on desktop) and settle as the chapter enters; at lock the outline fills solid mint.
+- **Funnel job.** Attention inside the long services section; the breadth reads as ordered.
+- **Trigger and timing.** NEW `settleLetters(el, { jitter: .1, rotate: 3, from: 'y', start: 'top 85%', end: 'top 45%', scrub: .6, onLock })`; fill via `.is-locked`, `--t-slow`, `--ease-out`. `onLock` starts the M3 segment if it is in view.
+- **Technique.** New generic helper (letters; `splitWords` cannot). Not `breatheType`: static Clash files, no weight axis.
+- **CTA safety.** Display type only; reserved block size (no CLS); nothing tappable under it.
+- **Phone translation.** Same scrubbed settle at `clamp(3.5rem, 16vw, 18rem)` (r1's 18 vw overflowed CONVERSE at 360 px), `from: 'y'`. Payoff: solid mint verb. Cost: same.
+- **Reduced motion.** Static, locked, solid.
+- **Cost.** ≈ 0.7 KB · Clash Medium 16.7 KB, `swap`, not preloaded · none.
+
+### 4.6 M5 — The Human Node
+
+- **Where / sees.** The Plan Line enters the band and stops at the same marigold ring as M1. Beside it the owner's line ("take manual work off your team") and the approval line (COPY.md). An **Approve** control (ring outline, 56 px) waits; on tap the ring fills marigold, one soft light crosses it once, and the line draws on through and out of the band. When the team photos exist (S2), the ring carries the photo of who joins the call.
+- **Funnel job.** Objection: "Will this replace my people?" Same node as M1, so the rule "a person approves what matters" is learnt twice.
+- **Trigger and timing.** Tap / Enter / Space. Fill `--t-fast`; pass-through NEW `drawStroke(line, { duration: .6, ease: 'power3.inOut' })`. If never tapped, a single idle cue plays once at 50 % in view (`playInView`, the ring outline draws once); nothing below depends on it.
+- **Technique.** Native `<button aria-pressed>` + `drawStroke` + CSS class.
+- **CTA safety.** Outline ring, never a filled pill, never says "Book"; the sticky ask stays visible during the band.
+- **Phone translation.** Native: centred, ≥ 48 px target, tap. Desktop: same click; no hover-only state. Payoff: filled ring, line through.
+- **Reduced motion.** Line already through, ring filled, button shows pressed.
+- **Cost.** ≈ 0.4 KB · 0 · none.
+
+### 4.7 M6 — Sealed slots
+
+- **Where / sees.** Up to four frosted cards, pillar tag + `[needs client input]`. A slow marigold light travels each card's edge once every 6 s (= "pending approval": a human still has to sign this off).
+- **Funnel job.** Proof, honestly: the slots are reserved for real work; nothing is faked.
+- **Trigger and timing.** CSS `@property --a` conic border mask, 6 s linear, only while in view (IO `.is-live`); entry `initReveals`, 90 ms stagger.
+- **Technique.** CSS; static glass ≤ 8 px blur with `@supports not (backdrop-filter)` fallback.
+- **CTA safety.** No CTA in the rail; the sticky ask covers it.
+- **Phone translation.** CSS snap rail (cards 82 %, `x mandatory`), a dot row under it (IO on cards, 0.3 KB), the same edge light runs on the snapped card only. Desktop: 2 × 2 grid, all lit. Payoff: the lit edge.
+- **Reduced motion.** Static marigold hairline on the top edge.
+- **Cost.** ≈ 0.3 KB · 0 · none.
+
+### 4.8 M7 — The Return
+
+- **Where / sees.** Final band on gradient 02. Three short lanes rise from below and run **up into the three feet** of the inline »» (white `logo-5.svg` polygons, never edited), which lands solid above the final CTA: the story closes on the mark where it began.
+- **Funnel job.** Action: the last image before the last ask.
+- **Trigger and timing.** `scrub(band, { start: 'top 85%', end: 'center 55%' })`, unpinned (≈ 1 viewport of normal scroll). `drawStroke` upward on `--ease-converge`; polygon fill 0 → 1 in the last 20 %.
+- **Technique.** `scrub` (existing) + `drawStroke` (new).
+- **CTA safety.** CTA, "what happens next", email link and privacy line are static HTML in normal flow, always visible and tappable; lanes sit above the CTA with `pointer-events: none`. Sticky ask hidden here.
+- **Phone translation.** Same scrub, stacked: 96 px icon centred above a full-width CTA, lanes rise from the band's top edge only (never past the CTA). Payoff: solid »» above the button.
+- **Reduced motion.** Icon solid, lanes drawn.
+- **Cost.** ≈ 0.5 KB · 0 (gradient cached) · none.
+
+### 4.9 M8 — Sticky ask (phones)
+
+- **Where / sees.** 64 px glass bar (+ `env(safe-area-inset-bottom)`): full-width marigold **Book a free call** + micro-line.
+- **Funnel job.** Action: one tap away everywhere.
+- **Trigger and timing.** IO on `[data-cta-primary]`, final band, footer: shown when none is ≥ 50 % in view. `translateY(100% → 0)`, `--t-fast`, `--ease-out`.
+- **Technique.** IO + CSS class (KK `sticky-atc`). `data-track="cta_primary_click"`, `section: "sticky"`; prefill lists marked checks if decision 2 = yes. Body `padding-bottom: 64px`.
+- **CTA safety.** It is the safety net for M1–M7; M1's stage keeps its bottom 64 px clear for it.
+- **Phone translation.** This is the phone translation of the desktop's always-visible header CTA. Desktop: none (pill CTA never hides).
+- **Reduced motion.** Appears/hides without the slide.
+- **Cost.** ≈ 0.4 KB · 0 · none.
+
+**Quiet reveals (everything else).** Credential strip, How it works text, chapter body + job tags, team tiles (each with its small marigold ring drawing once), FAQ: `initReveals` fade-up 16 px, `--t-base`, `--ease-out`, 90 ms stagger. FAQ = native `<details>`, no JS animation. CTA hover (fine pointer): brightness 1.06 + 1 px lift; press (all): scale .97, `--t-fast`. Nothing bounces.
+
+### 4.10 Phone parity table
+
+| # | Desktop technique | Phone technique (< 768 px) | Same payoff frame? | Phone cost |
+|---|---|---|---|---|
+| M1 | Sticky 100vh stage, 160vh hold, Lenis; icon slides left, lanes run left → right, stepped review, converge at x 62 %, card right third | Sticky **100svh** stage (never taller), 120svh hold, native scroll; lanes run down in 3 columns, same stepped review at the same pace, converge + **lift** (`y`, compositor), card full-width | **Yes**: marigold node seated on the plan card, rows *in your plan*, gradient 02, CTA directly under | ≈ 4.5 KB JS, ≤ 5 KB inline SVG, 15 KB lazy gradient; ≤ 3 `d` writes/frame |
+| M2 | CSS `view()` rule on content edge | Same, left gutter | Yes | 0.6 KB |
+| M3 | `playInView` light per chapter, visual CSS sticky, click to mark | `playInView` light per stacked chapter, tap to mark | Yes (*found* / *in your plan*) | 0.9 KB + lazy stills |
+| M4 | `settleLetters` from the left | `settleLetters` from above, 16 vw | Yes (solid mint verb) | 0.7 KB |
+| M5 | Click Approve, line passes | Tap Approve (≥ 48 px), line passes | Yes | 0.4 KB |
+| M6 | 2 × 2 grid, edge light on all | Snap rail + dots, edge light on the snapped card | Yes | 0.3 KB |
+| M7 | Scrubbed lanes into the »» | Same, stacked | Yes | 0.5 KB |
+| M8 | Header pill CTA always visible | Sticky ask bar | Yes (one CTA on screen) | 0.4 KB |
+| V1 | Glow breath video loop (≥ 1024 px) | CSS breath on the gradient 02 `<img>`: `scale 1 → 1.04` + `translateY 0 → −2%`, 9 s `sine.inOut`, in view only | Yes (field breathes behind the card / final band) | 0 bytes |
+| V2–V6 | Chapter loops (one highlight travels the lane once) | `playInView` mask-gradient highlight sweeps the still once along its lane (`transform` on a `::after` band) | Yes | 0 bytes |
+
+### 4.11 Video (optional, desktop only, generated)
+
+No brand footage exists (`intake/photos/` empty), so loops are **newly generated for this concept** from our own prompts; never another brand's video, never a MotionSites prompt. No video in the first viewport on any device; phones never download video (§4.10 stand-ins).
+
+| # | Loop | Where | Spec | Poster | Gating |
+|---|---|---|---|---|---|
+| V1 | **Glow breath** | Behind the plan card at the end of M1 and the M7 band, ≥ 1024 px | Image-to-video, first frame = `brand-gradient-bg-02.webp` (Nano Banana Pro upscale to 1920 × 1080 first). **6 s**, 24 fps, seamless (last frame = first), H.264 MP4 + AV1/VP9 WebM, ≤ 2.5 MB, no audio | Gradient 02 (exact frame 0, already on the page) | NEW `loopVideo`: skipped < 1024 px, reduced motion, Motion off, lite; after `load` + idle; in view only; **500 ms fade seam** at `duration − 0.55` |
+| V2–V6 | **Lane light** per chapter | Chapter visuals, ≥ 1024 px, after the budget check | Image-to-video from G2–G6. **5 s**, 24 fps, seamless, 1080 × 1350, ≤ 1.5 MB each | That chapter's still (AVIF) | `loopVideo`; in view only |
+
+**V1 prompt:** "Locked camera, no zoom, no pan, no cut. A pure black field fading into a soft green glow rising from the bottom edge, colours #67DF9F to #399564 on black. Only the glow moves: it breathes slowly upward and settles back. Three hair-thin parallel light filaments rise calmly through it and fade near the top. No text, no numbers, no logos, no people, no hands, no particles bursting, no flicker, no lens flare, no interface. Calm, premium. Seamless loop: the last frame matches the first. 6 seconds."
+
+**V2–V6 template:** "Locked camera, no zoom, no pan. [G-frame from §6]. Only one soft mint highlight travels once along the lane of light, pausing briefly at [the tiles / the bubbles / the panels / the braid point / the frames], then fades. Kit greens on near-black; marigold only on the empty ring where a person checks. No text, numbers, logos, faces, hands or UI. Seamless loop, last frame matches the first, 5 seconds."
+
+Models: a **non-ByteDance** image-to-video model (no Seedance). Stills and posters: no Seedream/SeedEdit; upscale with **Nano Banana Pro** ("upscale and enhance this image to 4K quality"). Encode `ffmpeg -crf 28 -an -movflags +faststart`. Ship V1 first; V2–V6 only if desktop stays inside §4.12.
+
+### 4.12 Performance budget (phone floor = `MOBILE-PARITY.md` §2)
+
+| Item | Budget (phone, first load) | How |
+|---|---|---|
+| **JS, gzipped, total** | **≤ 56 KB** (hard cap 60) | GSAP + ScrollTrigger 46.2 + site code ≤ 9 (lanes, stepScenes, plan line, moments, track, sticky). **Remove Flip** (−9 KB). Lenis 5.5 KB on desktop only (dynamic import). No SplitText, DrawSVG, MorphSVG, CustomEase, Motion |
+| Animation JS beyond GSAP | **≤ 10 KB** (parity floor 25 KB) | as above |
+| JS before LCP | **0 KB animation JS** | `motion-boot.js` on idle after FCP; only `track.js` (≤ 2 KB, `defer`) in the critical path |
+| **Hero media** | **≤ 20 KB** | Inline lanes SVG ≤ 5 KB incl. the »» polygons, in `index.html`; gradient 02 15 KB lazy, `fetchpriority="low"`. No hero image, no hero video on any device |
+| Below-fold images | ≤ 350 KB, all lazy | 5 chapter stills ≤ 55 KB AVIF (WebP fallback) |
+| Video | **0 bytes on phones**; desktop ≤ 2.5 MB (V1) + ≤ 1.5 MB per chapter loop, after `load` | `loopVideo` gating |
+| **Fonts** | **2 families, self-hosted** (`preview/public/fonts/`), `font-display: swap` | **Preload 2:** `clash-display-semibold.woff2` (16.6 KB, H1) + `schibsted-grotesk-latin.woff2` (46.9 KB). Lazy: Clash Medium (16.7 KB), Schibsted latin-ext (20.8 KB, `unicode-range`). No third family. Above-the-fold font bytes ≤ 64 KB |
+| **LCP element** | **H1 text, in the HTML** | Server-rendered with eyebrow, sub, CTA, micro-line, credential line and the lanes poster; never client-rendered or animated in |
+| Core Web Vitals (Moto G class, slow 4G) | LCP ≤ 2.5 s · CLS ≤ 0.05 · INP ≤ 200 ms · TBT ≤ 200 ms | Reserved heights (verbs, stills `aspect-ratio`, stage `100svh`), fixed sticky bar, `settle()` after fonts |
+| Frame cost | ≤ 6 ms scripting/frame in M1 at 4× CPU; ≤ 10 % frames > 50 ms | 3 `d` writes max, precomputed light points, no filters |
+| Parity gate | `motion-parity.js the-aipreneurs home` PASS: phone motion ≥ 60 % of desktop, 0 px overflow at 390, reduced-motion pass clean | run before handover |
+| Lighthouse mobile | performance ≥ 85 · accessibility ≥ 95 | §7 |
+
+### 4.13 Phase 2 (upsell, not in the first build)
+
+| Idea | Why strong | Why not now |
+|---|---|---|
+| WebGL lanes: volumetric light ribbons leaving an extruded »», depth of field on the reviewed check | The "ahead of the category" jump; same story, far richer light | ≈ 150 KB+ JS + shaders, GPU cost on low-end Android, needs today's SVG build as fallback anyway |
+| Live sample plan: the visitor picks their store type and sees a real (owner-written) sample plan card | Turns M1's payoff into a preview of the deliverable | Needs S1 (real sample plan) |
+
+### 4.14 New media needed
+
+| # | Asset | For | Status |
+|---|---|---|---|
+| G2–G6 | 5 stills, one per chapter (§6 frames), 4:5, 1560 × 1950 master → 780 × 975 AVIF ≤ 55 KB | M3 | **Required** |
+| G7 | OG card 1200 × 630 | meta | Required (not motion) |
+| V1 | Glow breath, 6 s, poster = gradient 02 | M1 end, M7 (desktop) | Optional, recommended |
+| V2–V6 | Lane-light chapter loops, 5 s | M3 (desktop) | Optional, after budget check |
+| — | Lanes, checks, light, human node, plan card, Plan Line, Return | M1, M2, M5, M7 | **Code only** (inline SVG from `logo-3.svg` / `logo-5.svg` + kit gradient 02) |
+| — | Team photos (fill the human node, S2) | M1 node, M5, Team | Real photos only, never generated |
 
 ---
 
@@ -333,7 +573,7 @@ Vite with vanilla JS, scaffolded from `engine/starter/` (`clients/the-aipreneurs
 **Shared libraries:**
 | File | Job |
 |---|---|
-| `lib/lanes.js` (site-only) | Builds the three lanes from the inline `logo-3.svg` foot coordinates; check positions and states (`idle · reviewing · found · plan`) as classes; same markup renders the static end state for reduced motion |
+| `lib/lanes.js` (site-only) | `buildLanes`, `lightAlong`, `bendLanes` (§3.4). Builds the three lanes from the inline `logo-3.svg` foot coordinates; check positions and states (`idle · reviewing · found · plan`) as classes; same markup renders the static end state for reduced motion |
 | `lib/plan-line.js` (site-only) | The Plan Line segment + node per section; CSS does the fill |
 | `lib/scheme.js` | `data-scheme="paper"` per section |
 
