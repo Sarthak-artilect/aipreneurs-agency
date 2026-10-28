@@ -3,7 +3,7 @@
   "name": "The AiPreneurs",
   "currency": "INR",
   "locale": "en-IN",
-  "research": null,
+  "research": "clients/the-aipreneurs/research/ai-services-agency-references.md",
   "primaryAction": "book",
   "whatsapp": "919667752043",
   "formEndpoint": null,
