@@ -98,6 +98,9 @@
 | 2026-10-28 | E2 | Fonts = school site fonts (Clash Display + Schibsted Grotesk) | Sarthak |
 | 2026-10-28 | copy | Say "take manual work off your team", never "manpower reduction" | Sarthak |
 | 2026-10-28 | C1 | Book-a-call button opens WhatsApp (prefilled) until the calendar link exists | Sarthak |
+| 2026-10-28 | concept | Concept B "Three Lanes" (owner overrode the A recommendation) | Sarthak |
+| 2026-10-28 | accent | Marigold #FFB224 | Sarthak |
+| 2026-10-28 | hero | Headline: "Find out where AI fits your brand." | Sarthak |
 | 2026-10-28 | C3 | Email automation for booking confirmation, set up later | Sarthak |
 
 ## Open questions for the owner
