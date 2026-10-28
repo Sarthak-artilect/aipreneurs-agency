@@ -23,3 +23,14 @@ Store / website development · performance marketing · workflow automation / ma
 ## Services found in the portfolio (`portfolio-services.ts.txt`), not named by the owner
 
 Analytics and decision systems · AI tools for teams · fractional product & tech · helpdesk / support ops · brand strategy → store theme · Amazon ads recommendations. Owner to confirm which to include (asked in session).
+
+## Owner answers, 2026-10-28 (second message, verbatim)
+
+> So basically the story is we want to help the brands which are there early stage and want to grow and with ai services we can help them, considering we are a team of professionals like rohit is from microsoft — that is the main thing and rest we can play with — and team from a 200cr + d2c brand like me, and marketing assets we won't disclose but to build trust we can mention.
+> +91 96677 52043 · tech@theaipreneurs.com · link will share later · Gurugram India
+> let's keep the services for now; we'll be doing the proofs later on
+
+Notes for the analyst / copywriter:
+- Rohit Khatri: use only the TAPS-verified line "Senior PM at Microsoft (Xbox)". Do NOT reuse the removed "2 startups / 1 exit / 10+ D2C brands / VP" bio (see AiPreneurs-School/CLAUDE.md rule 3).
+- "Team from a ₹200 Cr+ D2C brand" (Sarthak): owner-supplied; the brand is not named, by owner's choice. Use exactly that framing; no brand logos.
+- Services: keep the line-up from research/service-fit.md (5 pillars). Proof slots stay `[needs client input]` until the owner's proof pass.

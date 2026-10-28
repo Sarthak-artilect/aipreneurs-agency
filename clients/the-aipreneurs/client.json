@@ -1,0 +1,18 @@
+{
+  "slug": "the-aipreneurs",
+  "name": "The AiPreneurs",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": null,
+  "primaryAction": "book",
+  "whatsapp": "919667752043",
+  "formEndpoint": null,
+  "liveOrigin": null,
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    }
+  }
+}

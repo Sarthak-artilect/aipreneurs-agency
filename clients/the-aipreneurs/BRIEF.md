@@ -1,6 +1,6 @@
 # The AiPreneurs — Brief
 
-> Status: draft, 2026-10-28. Rows marked ★ are **required**: each must be `have`, or carry a recorded decision, before stage 2. Everything here is a fact source: `dev-brief-analyst` turns it into `source/`. Answer in the owner's own words; the copywriter needs them.
+> Status: complete, 2026-10-28. Rows marked ★ are **required**: each must be `have`, or carry a recorded decision, before stage 2. Everything here is a fact source: `dev-brief-analyst` turns it into `source/`. Answer in the owner's own words; the copywriter needs them.
 > Existing site: none (new site). Drop files into `clients/the-aipreneurs/intake/`, then run `node engine/tools/intake.js the-aipreneurs`.
 
 **Have?** legend: `have` (answer or file below) · `placeholder` (ship with a visible `[needs client input]`) · `generate` (we create it and mark it provisional) · `later` (owner sends it before go-live) · `need` (not discussed yet)
@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|
 | A1 | ★ | What the business sells, in one line (products / services / both) | page types, funnel | have | An agency (sister of The AiPreneurs School) that sells services to D2C brands: store/website development, performance marketing, workflow automation and manpower reduction, WhatsApp/email/chatbot/AI-call agents, AI content production, app development, video ads, custom workflow builds. See intake/docs/owner-brief-2026-10-28.md |
 | A2 | ★ | Category and market (city, country, online only) | research category, benchmarks, locale, currency | have | India + global: Indian D2C brands first, open to international (UAE/US/UK) clients. English copy. |
-| A3 | ★ | The offer list: name, price (or "from" / "on request"), one-line description, image file names. Use `intake/products.csv` for more than about 8 items | cards, item pages, pricing | have | Services listed in intake/docs/owner-brief-2026-10-28.md; every service is "price on request" (scoped on the call). Final list pending owner confirmation of portfolio extras. |
+| A3 | ★ | The offer list: name, price (or "from" / "on request"), one-line description, image file names. Use `intake/products.csv` for more than about 8 items | cards, item pages, pricing | have | Services = 5 pillars from research/service-fit.md (Automate · Converse · Build · Grow · Create), owner: "keep the services for now". Price on request. |
 | A4 | | Hero offer: the one thing most visitors should buy or book first, and why | hero, primary CTA | need | |
 | A5 | | Price tier against competitors (budget / mid / premium / luxury) | design tier, reference tier | have | Premium (tone: bold, technical, premium/calm) |
 | A6 | | Bundles, plans, packages, minimum order | pricing section | need | |
@@ -43,7 +43,7 @@
 
 | # | ★ | Need | Why it matters | Have? | Answer / file |
 |---|---|---|---|---|---|
-| D1 | ★ | Founder or brand story in the owner's words (5–10 lines) | about section, the hinge | need | |
+| D1 | ★ | Founder or brand story in the owner's words (5–10 lines) | about section, the hinge | have | "We want to help brands which are early stage and want to grow, and with AI services we can help them, considering we are a team of professionals: Rohit is from Microsoft, and a team from a ₹200 Cr+ D2C brand like me." (owner, 2026-10-28; see intake/docs/owner-brief) |
 | D2 | ★ | Three lines you would say; three you would never say | voice guide | have | No hype, no guarantees: never promise ROAS/revenue numbers, no fake urgency, never "guaranteed". (Owner pick.) Lines we would say [needs client input]. |
 | D3 | | Tone words, pick 3: warm · direct · playful · premium · technical · calm · bold · witty · caring | type and copy | have | Bold · technical · premium/calm |
 | D4 | | Existing copy that must stay (tagline, slogans, product names) | facts | have | Brand name "The AiPreneurs"; parent tagline lines belong to the school and are NOT reused (owner: "completely different thing") |
@@ -64,8 +64,8 @@
 
 | # | ★ | Need | Why it matters | Have? | Answer / file |
 |---|---|---|---|---|---|
-| F1 | | Reviews or testimonials with name and source (screenshots in `intake/proof/`) | proof near the ask | need | |
-| F2 | | Numbers that are true and checkable (customers served, years, cities, rating with its platform) | proof bands | need | |
+| F1 | | Reviews or testimonials with name and source (screenshots in `intake/proof/`) | proof near the ask | later | Proofs later (owner). Proof slots are visible placeholders. |
+| F2 | | Numbers that are true and checkable (customers served, years, cities, rating with its platform) | proof bands | have | Team credentials only: Rohit Khatri, Senior PM at Microsoft (Xbox); team from a ₹200 Cr+ D2C brand (unnamed). No client numbers. |
 | F3 | | Press, awards, certifications, clients (with evidence files) | trust strip | have | Proof = Sarthak's portfolio projects, LIVE ones only (owner decision). Source: intake/docs/portfolio-projects.ts.txt |
 | F4 | | Guarantees you really offer | risk reversal | need | |
 
@@ -74,7 +74,7 @@
 | # | ★ | Need | Why it matters | Have? | Answer / file |
 |---|---|---|---|---|---|
 | G1 | ★ | Pages needed now vs later (home, about, products or services, single item, pricing, contact, FAQ, blog, legal) | sitemap, `client.json` | have | One single landing page (owner decision) |
-| G2 | ★ | Contact paths: phone, WhatsApp number, email, address, hours (exact) | contact, footer, CTAs | need | |
+| G2 | ★ | Contact paths: phone, WhatsApp number, email, address, hours (exact) | contact, footer, CTAs | have | WhatsApp/phone +91 96677 52043 · email tech@theaipreneurs.com · booking link [needs client input] (owner will share) · location Gurugram, India |
 | G3 | | Integrations: payments, booking, CRM, WhatsApp API, newsletter | `IMPLEMENTATION.md` | need | |
 | G4 | | Deadline, budget band, domain and hosting status | `HANDOFF.md`, launch | need | |
 | G5 | | Legal: company name and tax id for the footer; privacy and terms text, or `generate` provisional ones | legal pages | need | |
@@ -93,6 +93,7 @@
 | 2026-10-28 | E3 | Generate all imagery (futuristic, animated) | Sarthak |
 | 2026-10-28 | A3 | Candidate services = owner list + portfolio (analytics & attribution, AI tools for teams, fractional product & tech, support ops) + SEO/AI-search + Email/SMS (Klaviyo); final set chosen by market research | Sarthak |
 | 2026-10-28 | G1 | Plus SEO/AEO/GEO pages (service × city, levels) NOT linked from the main nav; hosting chosen for traffic + conversion; add an SEO/AEO/GEO workflow to the engine | Sarthak |
+| 2026-10-28 | F1 | Proofs later; services kept as researched | Sarthak |
 | 2026-10-28 | C3 | Email automation for booking confirmation, set up later | Sarthak |
 
 ## Open questions for the owner

@@ -1,1 +1,73 @@
-[]
+{
+  "draft": true,
+  "source": "research/service-fit.md §3; BRIEF A3",
+  "note": "Pillars = collections. One-liners are research wording; copywriter rewrites. Cut from page: Fractional product & tech.",
+  "collections": [
+    {
+      "handle": "automate",
+      "title": "Automate",
+      "rank": 1,
+      "description_text": "Take the manual work out of orders, support and reporting",
+      "items": [
+        "workflow-automation",
+        "custom-workflow-builds",
+        "support-ops-helpdesk-flows",
+        "ai-tools-for-teams"
+      ],
+      "source": "research/service-fit.md §3",
+      "draft": true
+    },
+    {
+      "handle": "converse",
+      "title": "Converse",
+      "rank": 2,
+      "description_text": "Answer every shopper on WhatsApp, chat and phone — with a human handoff",
+      "items": [
+        "whatsapp-automation",
+        "chatbot-shopping-assistant",
+        "ai-calling-agents"
+      ],
+      "source": "research/service-fit.md §3",
+      "draft": true
+    },
+    {
+      "handle": "build",
+      "title": "Build",
+      "rank": 3,
+      "description_text": "Stores and sites built around how people buy",
+      "items": [
+        "shopify-website-development",
+        "app-development"
+      ],
+      "source": "research/service-fit.md §3",
+      "draft": true
+    },
+    {
+      "handle": "grow",
+      "title": "Grow",
+      "rank": 4,
+      "description_text": "Paid, owned and AI-search growth — measured against real orders",
+      "items": [
+        "analytics-attribution",
+        "email-sms-flows-klaviyo",
+        "seo-ai-search-visibility",
+        "performance-marketing",
+        "amazon-ads"
+      ],
+      "source": "research/service-fit.md §3",
+      "draft": true
+    },
+    {
+      "handle": "create",
+      "title": "Create",
+      "rank": 5,
+      "description_text": "AI content and video ads at the volume ads now need",
+      "items": [
+        "ai-content-production",
+        "ai-video-ads"
+      ],
+      "source": "research/service-fit.md §3",
+      "draft": true
+    }
+  ]
+}
