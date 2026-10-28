@@ -34,3 +34,10 @@ Calendar booking link · Rohit (and team) photos · sample action plan · reply 
 - source/collections.json must be an array with product_handles (analyst wrote an object once; fixed).
 - Engine workflows use relative paths: run them from this folder, never from Development-Engine.
 - After Run B, fast-forward main locally from any claude/* branch.
+
+## Round 2 (2026-10-28, local)
+- Run B (cloud): home passed r1 — critic 34/40, CRO 20/20, facts pass; launch pack written (head f6302bf).
+- Owner: host = **Cloudflare Pages**; round 2 = make it futuristic.
+- Media r2 (Magnific, 1,375 credits, 20,060 left): 5 chapter stills + hero field + OG base (Nano Banana Pro), glow loop 5 s (Kling 2.5). Commit 3c9af58.
+- Wired (6b08605) → review: critic 32/40 (2 HIGH), CRO 20/20, facts pass → fix round (2f91ce3): plan glow contained, hero alive at first paint, picks on all 11 CTAs, CTA handover, Rohit named on the call. Lighthouse mobile 98 / desktop 100, LCP = H1. Fix round NOT re-scored (max 2 rounds reached).
+- Next options: Cloudflare staging (noindex) · SEO-PAGES phase 1 · owner confirms promise lines C19/C20/C21/C34/C35 + sends sample plan, photos, calendar link.
