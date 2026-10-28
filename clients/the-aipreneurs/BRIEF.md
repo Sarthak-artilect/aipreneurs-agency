@@ -12,7 +12,7 @@
 | A1 | ★ | What the business sells, in one line (products / services / both) | page types, funnel | have | An agency (sister of The AiPreneurs School) that sells services to D2C brands: store/website development, performance marketing, workflow automation and manpower reduction, WhatsApp/email/chatbot/AI-call agents, AI content production, app development, video ads, custom workflow builds. See intake/docs/owner-brief-2026-10-28.md |
 | A2 | ★ | Category and market (city, country, online only) | research category, benchmarks, locale, currency | have | India + global: Indian D2C brands first, open to international (UAE/US/UK) clients. English copy. |
 | A3 | ★ | The offer list: name, price (or "from" / "on request"), one-line description, image file names. Use `intake/products.csv` for more than about 8 items | cards, item pages, pricing | have | Services = 5 pillars from research/service-fit.md (Automate · Converse · Build · Grow · Create), owner: "keep the services for now". Price on request. |
-| A4 | | Hero offer: the one thing most visitors should buy or book first, and why | hero, primary CTA | need | |
+| A4 | | Hero offer: the one thing most visitors should buy or book first, and why | hero, primary CTA | have | Free AI growth audit (owner pick 2026-10-28): the free 30-min call reviews their store, ads and workflows; they leave with an action plan. |
 | A5 | | Price tier against competitors (budget / mid / premium / luxury) | design tier, reference tier | have | Premium (tone: bold, technical, premium/calm) |
 | A6 | | Bundles, plans, packages, minimum order | pricing section | need | |
 | A7 | ★ | Policies the ask depends on: shipping, returns, refunds, cancellation, booking, warranty, delivery times (verbatim, or the file) | trust next to the CTA; the fact-checker needs the exact words | have | Booking: free 30-minute call; visitor leaves with an action plan of what to fix/automate first. No other policies apply to a book-a-call page. Cancellation/reschedule wording [needs client input]. |
@@ -33,7 +33,7 @@
 | # | ★ | Need | Why it matters | Have? | Answer / file |
 |---|---|---|---|---|---|
 | C1 | ★ | Primary action: buy / lead form / book / WhatsApp / call / download / subscribe | every page's job | have | Book a free call (owner decision 2026-10-28) |
-| C2 | | Secondary action | fallback path | need | |
+| C2 | | Secondary action | fallback path | have | WhatsApp chat (+91 96677 52043) — also the stand-in for "Book a free call" until the calendar link arrives. |
 | C3 | ★ | What happens after the action (who replies, how fast, on which channel) | success state, trust | placeholder | Booking confirmation via email automation, to be set up later by the owner. Reply time [needs client input]. |
 | C4 | | KPI and current numbers if any (visits, enquiries, orders per month) | `MEASUREMENT.md` targets | need | |
 | C5 | | Analytics in place (GA4 id, Meta pixel, Search Console) or none | `MEASUREMENT.md` | need | |
@@ -54,7 +54,7 @@
 | # | ★ | Need | Why it matters | Have? | Answer / file |
 |---|---|---|---|---|---|
 | E1 | ★ | Logo files (SVG, or PNG on transparent), or the decision `generate` a typographic wordmark | header, favicon | have | TAPS kit: intake/brand/logo-primary-horizontal-*.svg (»» AiPreneurs one-line wordmark, no "School") + logo-icon-*.svg |
-| E2 | | Colours and fonts (brand kit), or "none, propose" | tokens | have | TAPS kit: #007049 green, #B7E2C7 mint, black, white; Clash Display (intake/brand/fonts) + Neue Haas Grotesk (TAPS files are TRIAL licences, not shippable: needs a licence or a substitute). Plus ONE agency accent colour of its own (owner decision) — to propose at stage 5 |
+| E2 | | Colours and fonts (brand kit), or "none, propose" | tokens | have | TAPS kit: #007049 green, #B7E2C7 mint, black, white + ONE agency accent (stage 5). Fonts = the ones the live school site uses: Clash Display (display) + Schibsted Grotesk (body, free OFL) — woff2 in intake/brand/fonts. Neue Haas trial files NOT used. |
 | E3 | ★ | Hero imagery: product, people or place photos, or the decision: shoot / generate / placeholders | the hero and the cards | generate | Generate all imagery, provisional: futuristic, animated, in the spirit of library/references (motion-dev, v0, motionsites) and international agency research; TAPS kit colours + own accent. |
 | E4 | | Video (own footage only) | hero loop | need | |
 | E5 | | Instagram handle and other socials | footer, proof | need | |
@@ -94,6 +94,10 @@
 | 2026-10-28 | A3 | Candidate services = owner list + portfolio (analytics & attribution, AI tools for teams, fractional product & tech, support ops) + SEO/AI-search + Email/SMS (Klaviyo); final set chosen by market research | Sarthak |
 | 2026-10-28 | G1 | Plus SEO/AEO/GEO pages (service × city, levels) NOT linked from the main nav; hosting chosen for traffic + conversion; add an SEO/AEO/GEO workflow to the engine | Sarthak |
 | 2026-10-28 | F1 | Proofs later; services kept as researched | Sarthak |
+| 2026-10-28 | A4 | Hero offer = Free AI growth audit (30-min call → action plan) | Sarthak |
+| 2026-10-28 | E2 | Fonts = school site fonts (Clash Display + Schibsted Grotesk) | Sarthak |
+| 2026-10-28 | copy | Say "take manual work off your team", never "manpower reduction" | Sarthak |
+| 2026-10-28 | C1 | Book-a-call button opens WhatsApp (prefilled) until the calendar link exists | Sarthak |
 | 2026-10-28 | C3 | Email automation for booking confirmation, set up later | Sarthak |
 
 ## Open questions for the owner

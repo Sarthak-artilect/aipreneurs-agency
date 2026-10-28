@@ -71,3 +71,9 @@
 
 - Never invented: reviews, ratings, numbers, press, results and client names appear only with a source file or a BRIEF answer.
 - Agency benchmark numbers in research/service-fit.md are other agencies' claims; never reused as ours.
+
+## Resolved 2026-10-28 (owner, after analyst pass)
+- H2 Hero offer → **Free AI growth audit** (30-min call reviews store, ads, workflows → action plan). Overrides the research's one-workflow pilot as the lead; the pilot stays as the step after the audit.
+- H3 Body font → the school site's live fonts: **Clash Display + Schibsted Grotesk** (woff2 in intake/brand/fonts). Neue Haas not used.
+- "Manpower reduction" → write **"take manual work off your team"**.
+- H1 Booking link → **WhatsApp prefilled link** for now (wa.me/919667752043); swap when the calendar link arrives.
