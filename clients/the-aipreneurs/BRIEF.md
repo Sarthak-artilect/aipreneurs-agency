@@ -101,6 +101,10 @@
 | 2026-10-28 | concept | Concept B "Three Lanes" (owner overrode the A recommendation) | Sarthak |
 | 2026-10-28 | accent | Marigold #FFB224 | Sarthak |
 | 2026-10-28 | hero | Headline: "Find out where AI fits your brand." | Sarthak |
+| 2026-10-28 | gate | Direction + copy APPROVED; build via cloud Run B | Sarthak |
+| 2026-10-28 | C37 | Lane checks confirmed: Store (product pages, checkout) · Ads (ad creative, tracking) · Workflows (order follow-up, support replies) | Sarthak |
+| 2026-10-28 | DD decision 2 | "Add to your plan" taps = yes (picks go into the WhatsApp prefill) | Sarthak |
+| 2026-10-28 | S2 | Human node / who joins the call = Rohit Khatri. Photo [needs client input]; monogram ring until then, never generated | Sarthak |
 | 2026-10-28 | C3 | Email automation for booking confirmation, set up later | Sarthak |
 
 ## Open questions for the owner

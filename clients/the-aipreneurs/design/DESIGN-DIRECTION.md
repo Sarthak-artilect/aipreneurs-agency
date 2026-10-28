@@ -1,6 +1,6 @@
 # The AiPreneurs — Design Direction: **Three Lanes**
 
-> Status: draft, 2026-10-28 (revision 2, concept B after owner gate round 1; §3–4 motion rewritten for B). Every agent building this site reads this file first. It is locked once the owner approves it.
+> Status: **approved** 2026-10-28 by Sarthak (owner gate round 2: concept B Three Lanes, marigold #FFB224, H1 "Find out where AI fits your brand.", lane checks confirmed, add-to-plan = yes, human node = Rohit). Was: draft, 2026-10-28 (revision 2, concept B after owner gate round 1; §3–4 motion rewritten for B). Every agent building this site reads this file first. It is locked once the owner approves it.
 > Facts come only from `../source/`. Conversion plan: `../strategy/CONVERSION-PLAN.md` (cited as CP§). Copy: `COPY.md` (written by `dev-copywriter`; this file sets section intents, never words, except the owner-fixed H1). Research: `../research/ai-services-agency-references.md` (patterns cited as R#, reference cards as Ref#) and `/research/service-fit.md` (SF§).
 > Owner instructions applied (Sarthak, 2026-10-28): one landing page · hero = free AI growth audit · 5 pillars · team credentials only · TAPS kit + ONE agency accent · Clash Display + Schibsted Grotesk · all imagery generated · phones first.
 > **Owner gate round 1 (Sarthak, 2026-10-28, `BRIEF.md` Decisions):** concept = **B. Three Lanes** (owner overrode the A recommendation) · accent = **Marigold `#FFB224`** · H1 = **"Find out where AI fits your brand."**

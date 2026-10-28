@@ -12,14 +12,15 @@ Work runs in **two sessions** on branch `main` of `Sarthak-artilect/the-aipreneu
 | Optional import of the existing site | `clients/the-aipreneurs/import/` (if present) |
 | Preview scaffold from `engine/starter/` | `preview/`, pages in `client.json` |
 
-Pages (`client.json`): [list with the reason each is in the first build]. Primary action: **[C1]**. Change either only with a stated reason; then update `client.json` and move the page HTML file to match.
+Pages (`client.json`): **home only** — the owner asked for one single landing page (BRIEF G1); SEO pages are a later side track (`research/seo-aeo-geo-plan.md`). Primary action: **book** — "Book a free call", which opens the prefilled WhatsApp link wa.me/919667752043 until the calendar link exists (one setting in `client.json`). Change either only with a stated reason; then update `client.json` and move the page HTML file to match.
 
 ## Brand notes from the brief
-- [What the brand sells, category, price tier, market, audience source and device]
-- [Main voice sources: which `content/*.md` files; the owner's own lines that must stay]
-- [Proof that exists, verbatim, with sources; proof that does NOT exist (never imply it)]
-- [Policies the ask depends on, verbatim]
-- [Imagery notes: what was supplied, what is `generate` or `placeholder`, any sensitivities]
+- **What:** The AiPreneurs, a premium AI services agency (sister of The AiPreneurs School, but a separate business: the school teaches, the agency sells). Hero offer = **Free AI growth audit**: 30-min call reviewing store, ads and workflows → action plan. 5 pillars (Automate · Converse · Build · Grow · Create), prices on request. India + global; traffic Instagram/LinkedIn + Meta/Google ads, mostly phones.
+- **Voice:** `source/content/voice.md`, `story.md`. Bold · technical · premium/calm; no hype, no guarantees, no numbers. Say "take manual work off your team", never "manpower reduction".
+- **Proof that exists (exact):** "Rohit Khatri, Senior PM at Microsoft (Xbox)" · "Team from a ₹200 Cr+ D2C brand" (brand unnamed). Nothing else about Rohit. **No client proof yet**: work slots are sealed `[needs client input]` placeholders; no logos, reviews, ratings or counts.
+- **Policies:** free 30-min call; reply time and cancellation wording are `[needs client input]`; privacy page pending (S3).
+- **Imagery:** TAPS kit logos (`»» AiPreneurs` wordmark, icon), kit gradients, fonts Clash Display + Schibsted Grotesk (woff2 in `intake/brand/fonts`). Everything else is drawn in code (lanes, »» geometry). Generated stills/loops from the DD shot list are produced LOCALLY later (the cloud run has no media tools): leave labelled placeholders sized to the shot list. **Faces are never generated**: Rohit (human node + team) is a monogram ring until his real photo arrives.
+- **Owner gate decisions:** concept B Three Lanes · accent marigold #FFB224 · H1 "Find out where AI fits your brand." · lane checks as in COPY C37 · "add to your plan" taps ON · human node = Rohit.
 
 ## Cloud environment
 - Repo `Sarthak-artilect/the-aipreneurs-site`, branch **`main`**. Cloud sessions may commit to a `claude/*` branch; tell the run to push to `main`, or fast-forward it locally afterwards.
@@ -39,7 +40,7 @@ Pages (`client.json`): [list with the reason each is in the first build]. Primar
 > **Run stages 3–5 locally** (`/develop the-aipreneurs`). Cloud sessions often can't fetch live sites, and research then falls back to search snippets. Use this prompt only if the cloud session can reach the web.
 
 ```
-You are on branch `main` of the-aipreneurs-site. Read CLAUDE.md, WORKFLOW.md, clients/the-aipreneurs/CLOUD-BRIEF.md,
+You are on branch `main` of the-aipreneurs-site. Push every commit to `main` (not a claude/* branch). Read CLAUDE.md, WORKFLOW.md, clients/the-aipreneurs/CLOUD-BRIEF.md,
 clients/the-aipreneurs/BRIEF.md and clients/the-aipreneurs/client.json first, and follow the brief's budget guards.
 
 Run the dev-direction workflow with args { slug: "the-aipreneurs" }. If the Workflow tool is not available, run these
@@ -57,10 +58,10 @@ Read `design/DESIGN-DIRECTION.md`, `design/COPY.md` and `strategy/CONVERSION-PLA
 ## Run B — stages 6–7: build loop and launch pack
 
 ```
-You are on branch `main` of the-aipreneurs-site. clients/the-aipreneurs/design/DESIGN-DIRECTION.md and COPY.md are approved.
+You are on branch `main` of the-aipreneurs-site. Push every commit to `main` (not a claude/* branch). clients/the-aipreneurs/design/DESIGN-DIRECTION.md and COPY.md are approved.
 Read CLAUDE.md, WORKFLOW.md and clients/the-aipreneurs/CLOUD-BRIEF.md first, and follow the brief's budget guards.
 
-B1. Run the dev-loop workflow with args { slug: "the-aipreneurs", pages: [<page keys from client.json>], maxRounds: 2 }.
+B1. Run the dev-loop workflow with args { slug: "the-aipreneurs", pages: ["home"], maxRounds: 2 }.
     If the Workflow tool is not available, run /dev-page the-aipreneurs <page> for each page in order. Commit and push
     after each page with its critic score, fact-check verdict and CRO score in the message.
 
