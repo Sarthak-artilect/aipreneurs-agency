@@ -77,3 +77,15 @@
 - H3 Body font → the school site's live fonts: **Clash Display + Schibsted Grotesk** (woff2 in intake/brand/fonts). Neue Haas not used.
 - "Manpower reduction" → write **"take manual work off your team"**.
 - H1 Booking link → **WhatsApp prefilled link** for now (wa.me/919667752043); swap when the calendar link arrives.
+
+## Added by dev-conversion-strategist, 2026-10-28 (client questions from the proof map)
+
+| # | Priority | Question for the owner | Why (CONVERSION-PLAN ref) | Placeholder now |
+|---|---|---|---|---|
+| S1 | High | **Sample action plan.** Can we show one redacted or sample plan, plus what it contains (format, how many items, delivered on the call or after, and when)? | Strongest answer to "Will AI really work for our business?" when there are no client results (§4 row 1) | `[needs client input: sample action plan]` |
+| S2 | High | **Team photos.** Real photos of Rohit Khatri and Sarthak, with their OK to be shown by name. Who joins the call? | The Team block carries all trust until client proof exists (§3 #7). Generated faces are not allowed. | Initials or monogram tiles, `[needs client input: photo]` |
+| S3 | High | **Privacy page.** Provisional text we generate, or yours? (Meta and Google ads point here, and pixels need it.) | Sitemap gap; privacy line under the CTA (§8) | `[needs client input]` footer link |
+| S4 | Medium | Approve the prefilled WhatsApp texts (primary and "quick question") | §5 | Draft wording in CONVERSION-PLAN §5 |
+| S5 | Medium | May the footer say "Sister agency of The AiPreneurs School"? Yes / No | Separates the agency from the school (§4) | Line omitted |
+| S6 | Medium | WhatsApp reply time and hours (e.g. "within 1 working day"). Exact words only. | "What happens next" under every CTA (§6). Same as M2 and L8. | `[needs client input]` |
+| S7 | Low | Calls held per week you can handle, and the ad budget band | KPI targets (MEASUREMENT §1) | estimates only |
