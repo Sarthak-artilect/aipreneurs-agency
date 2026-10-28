@@ -89,3 +89,16 @@
 | S5 | Medium | May the footer say "Sister agency of The AiPreneurs School"? Yes / No | Separates the agency from the school (§4) | Line omitted |
 | S6 | Medium | WhatsApp reply time and hours (e.g. "within 1 working day"). Exact words only. | "What happens next" under every CTA (§6). Same as M2 and L8. | `[needs client input]` |
 | S7 | Low | Calls held per week you can handle, and the ad budget band | KPI targets (MEASUREMENT §1) | estimates only |
+
+## Generated media r2 (2026-10-28, owner: "make it futuristic") — all provisional
+
+| Asset | File | Model | Prompt summary | Status |
+|---|---|---|---|---|
+| G2 Automate | `preview/public/img/chapter-g2-automate.webp` (+ master in `source/assets/generated/`) | Nano Banana Pro (Magnific) | Glass lane of identical blank tiles, mint rails, two side filaments, empty marigold ring at lane end; green glow from below | provisional |
+| G3 Converse | `chapter-g3-converse.webp` | Nano Banana Pro | Blank glass message bubbles along one curving light thread, marigold ring node where a person takes over | provisional |
+| G4 Build | `chapter-g4-build.webp` | Nano Banana Pro | Glass storefront grid of blank panels on a lane of light, low three-quarter angle, no orange | provisional |
+| G5 Grow | `chapter-g5-grow.webp` | Nano Banana Pro | Three green light strands braiding into one rising line, no axes/values | provisional |
+| G6 Create | `chapter-g6-create.webp` | Nano Banana Pro | Row of blank glass frames multiplying along a lane, depth of field | provisional |
+| G7 OG base | `og-base.webp` (1200×630, no logo/text; wordmark placed in code centre-left) | Nano Banana Pro | Three mint lanes curving into one marigold node over green glow, left side empty | provisional |
+| H1 Hero field | `hero-field.webp` 1600×1000, `hero-field-m.webp` 780×975 | Nano Banana Pro | Near-black field, green glow rising from bottom, hair-thin vertical filaments, mostly empty | provisional |
+| V1 Glow breath | `preview/public/video/glow-breath.mp4` | Kling 2.5 (image-to-video, start = end frame = H1 field) | §4.11 V1 prompt, locked camera, 5 s (Kling offers 5/10 s, not 6 s) | provisional |
