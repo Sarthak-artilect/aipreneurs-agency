@@ -17,19 +17,21 @@ Filled by `dev-conversion-strategist`, 2026-10-28, from CONVERSION-PLAN §1 and 
 
 ## 2. Events
 
-Naming: `snake_case`, GA4-compatible, the same name in the code, in this file and in the analytics tool. Add `data-track-section="<section>"` to every tracked element. Section values: `header`, `hero`, `audit`, `services`, `team`, `faq`, `final`, `sticky`, `footer`.
+**Final, 2026-10-28 (stage 7).** Read from the rendered home page (`data-track` attributes in the DOM at 390 px) and `lib/track.js` / `lib/plan-picks.js`. Naming: `snake_case`, GA4-compatible, the same name in the code, in this file and in the analytics tool. Every tracked element carries `data-track-section`. `page` is added to every event automatically from `<body data-page>`. Parameters come from `data-track-*` attributes, and `label` falls back to the element text.
 
-| Event | Fires when | Element (`data-track` value) | Parameters | Destination |
+| Event | Fires when | Elements on the page (section × count) | Parameters | Destination |
 |---|---|---|---|---|
-| `cta_primary_click` | Any "Book a free call" button or link is tapped (header, hero, audit, services text links, team, final, sticky). Today it opens the prefilled WhatsApp link. Later it opens the calendar. | `cta_primary_click` | page, section, label, dest (`whatsapp` / `calendar`) | GA4 via dataLayer (key event until the calendar ships); Meta pixel `Contact` via GTM |
-| `whatsapp_click` | A **non-primary** WhatsApp link is opened (the FAQ "ask one question" link, footer, contact). Never on the primary button, so nothing is counted twice. | `whatsapp_click` | page, section | GA4 |
-| `email_click` | `mailto:tech@theaipreneurs.com` is tapped | `email_click` | page, section | GA4 |
-| `faq_open` | An FAQ item is expanded | `faq_open` | question_id | GA4 |
-| `scroll_75` | 75 % page depth is reached (once per page view) | page script | page | GA4 |
-| `plan_check_add` | A chapter check is tapped into the plan ("add to your plan", owner decision 2 = yes, COPY C44). Fires on add only. | `lib/plan-picks.js` togglePick() | page, lane, check | GA4 |
-| `booking_completed` | **Later.** The calendar embed confirms a booking (postMessage) | booking embed | source, utm_campaign | GA4 key event; Meta pixel `Schedule` |
-| `lead_submit` | **Not used.** There is no form on the page (WhatsApp replaces it). Re-enable only if a form is added. | form `data-track` | form | GA4, CRM |
-| `view_item` / `add_to_cart` | **Not used.** This is a service page with no catalogue. | — | — | — |
+| `cta_primary_click` | Any "Book a free call" or "Start with the audit →" link is tapped. Today it opens the prefilled WhatsApp link, later the calendar | `header` ×1 · `hero` ×1 · `audit` ×1 · `services` ×5 (one text link per chapter, `label` = pillar verb) · `team` ×1 · `final` ×1 · `sticky` ×1 = **11** | page, section, label, dest (`whatsapp` / `calendar`) | GA4 via dataLayer (**key event** until the calendar ships). Meta pixel `Contact` via GTM |
+| `plan_check_add` | A chapter check is tapped **into** the plan ("add to your plan", COPY C44). Add only, never on remove | 5 chapters × their checks (`lib/plan-picks.js` `togglePick()`, called from code, not a `data-track` attribute) | page, lane, check | GA4 |
+| `whatsapp_click` | A **non-primary** WhatsApp link is opened. Never on a primary button, so nothing is counted twice | `faq` ×1 ("Not ready for a call? Ask one question…", prefill B) · `footer` ×1 (WhatsApp / phone) | page, section, label | GA4 |
+| `email_click` | `mailto:tech@theaipreneurs.com` is tapped | `final` ×1 ("Prefer email?") · `footer` ×1 | page, section, label | GA4 |
+| `faq_open` | An FAQ item is **expanded** (a `<summary>` whose `<details>` was closed) | `faq` ×7 | page, section, question_id (`data-track-question_id`), label (question text) | GA4 |
+| `scroll_75` | 75 % page depth is reached, once per page view | page script (`lib/track.js`) | page | GA4 |
+| `booking_completed` | **Later.** The calendar embed confirms a booking (postMessage) | not built yet (no calendar link, missing H1) | source, utm_campaign | GA4 key event. Meta pixel `Schedule` |
+| `lead_submit` / `form_start` | **Not used.** There is no form on the page. They live in `lib/forms.js` only, in case a form is added | — | form | GA4, CRM |
+| `view_item` / `add_to_cart` | **Not used.** Service page, no catalogue | — | — | — |
+
+Change from the stage-3 draft: `plan_check_add` was added at stage 6 (owner decision 2 = yes).
 
 Notes: the SEO plan (`research/seo-aeo-geo-plan.md` §6) uses `cta_click`, `booking_started` and `booking_completed`. This site keeps `cta_primary_click` (the engine standard) and adopts `booking_completed` unchanged. Map `cta_click` to `cta_primary_click` when the SEO pages ship. Analytics IDs (GA4, Meta pixel, Google Ads, GSC) are `[needs client input]` (missing M9).
 
