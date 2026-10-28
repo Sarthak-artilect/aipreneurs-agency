@@ -82,7 +82,7 @@
 | "every shopper", "24/7", "instant", "never miss a lead" | Unverified capability claims (the research's "every shopper" was cut) |
 | School taglines, "learn", "course", "mentor", "join the community" | `voice.md` lines 15, 27 |
 | "Learn more" as a CTA | PATTERNS §1–2 |
-| Retired r1 wording: `By hand` / `Flowing`, "comb", "strands", "from by hand to flowing" | Concept A not picked (BRIEF line 101) |
+| Retired r1 wording: the `By hand` / `Flowing` toggle labels, "comb", "strands", "from by hand to flowing" | Concept A not picked (BRIEF line 101) |
 
 ## Hero headline (locked)
 
