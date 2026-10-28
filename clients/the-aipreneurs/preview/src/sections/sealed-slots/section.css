@@ -1,0 +1,51 @@
+/* Work: sealed slots (M6). Frosted cards (static blur <= 8 px) with a conic marigold edge light, 6 s, in view only. */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.work { position: relative; padding-block: var(--section-y); }
+.work__head { margin-bottom: var(--s-7); max-width: 720px; }
+.work__sub { margin-top: var(--s-3); }
+.work__rail { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.slot { position: relative; border-radius: var(--radius-card); padding: 1px; background: var(--glass-line); }
+.slot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--a), transparent 0 78%, rgb(255 178 36 / .9) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; pointer-events: none;
+}
+.slot.is-live::before { opacity: 1; animation: slot-edge 6s linear infinite; }
+@keyframes slot-edge { to { --a: 360deg; } }
+.slot__inner {
+  position: relative; display: grid; align-content: space-between; gap: var(--s-6);
+  min-height: 220px; padding: var(--s-5);
+  border-radius: calc(var(--radius-card) - 1px);
+  background: rgb(15 23 19 / .78);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.slot__tag { color: var(--taps-mint); }
+.slot__body { font-size: var(--fs-sm); }
+.slot__mark {
+  position: absolute; right: var(--s-5); top: var(--s-5); width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid var(--human);
+}
+.work__dots { display: none; }
+/* Reduced motion: a static marigold hairline on the top edge. */
+@media (prefers-reduced-motion: reduce) { .slot { background: linear-gradient(to bottom, var(--human) 0 1px, var(--glass-line) 1px); } }
+html[data-motion="off"] .slot { background: linear-gradient(to bottom, var(--human) 0 1px, var(--glass-line) 1px); }
+
+@media (max-width: 767px) {
+  .work__rail {
+    grid-auto-flow: column; grid-auto-columns: 82%;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .work__rail::-webkit-scrollbar { display: none; }
+  .slot { scroll-snap-align: start; }
+  .work__dots { display: flex; justify-content: center; gap: var(--s-2); margin-top: var(--s-4); }
+  .work__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lane-idle); transition: background-color var(--t-fast) var(--ease-out); }
+  .work__dot.is-on { background: var(--taps-mint); }
+}
+@media (min-width: 768px) {
+  .work__rail { grid-template-columns: 1fr 1fr; }
+  .slot__inner { min-height: 260px; }
+}

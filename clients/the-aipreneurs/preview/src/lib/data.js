@@ -12,9 +12,9 @@ export { products, collections, navigation, client };
 
 export const LIVE_ORIGIN = client.liveOrigin;
 export const NEEDS_INPUT = '[needs client input]';
-/** Visible placeholder for a fact the client has not supplied. */
+/** Visible placeholder for a fact the client has not supplied. Exact COPY.md form: [needs client input: label]. */
 export const needsInput = (label = '') =>
-  `<span class="needs-input">${label ? `[${escapeHtml(label)} — needs client input]` : NEEDS_INPUT}</span>`;
+  `<span class="needs-input">${label ? `[needs client input: ${escapeHtml(label)}]` : NEEDS_INPUT}</span>`;
 
 /* ---------- Paths (pages sit at different depths; <html data-root> holds the way back to the root) ---------- */
 export const ROOT = (typeof document !== 'undefined' && document.documentElement.dataset.root) || './';

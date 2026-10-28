@@ -1,43 +1,100 @@
-/* Tokens. The builder replaces the values with design/DESIGN-DIRECTION.md §2 during Foundation.
-   base.css and every section use only these names, so keep them (add more as the concept needs). */
+/* Tokens: design/DESIGN-DIRECTION.md §2 (concept B "Three Lanes", approved 2026-10-28).
+   base.css and every section use only these names. Starter names kept (--bg, --ink, --metal, --haze,
+   --accent-line, --focus, --display, --body, --mono, --t-*, --s-*, --fs-*), concept tokens added. */
 :root {
-  /* Surfaces */
-  --bg: #ffffff;
-  --ink: #111111;
-  --metal: #555555;        /* the brand's signature accent (gold, chrome, a colour...) */
-  --haze: #f2f2f2;         /* soft secondary surface */
-  --accent-line: #555555;  /* lines, needs-input tags */
-  --focus: #1a56db;
-  --ink-soft: color-mix(in oklab, var(--ink) 66%, var(--bg));
-  --line: color-mix(in oklab, var(--ink) 16%, transparent);
-  --glass: color-mix(in oklab, var(--bg) 62%, transparent);
+  color-scheme: dark;
 
-  /* Type */
-  --display: Georgia, serif;
-  --body: system-ui, sans-serif;
-  --mono: ui-monospace, monospace;
+  /* ── Palette ─────────────────────────────────────────────── */
+  /* TAPS kit (source/brand.json identity.colours) */
+  --taps-green: #007049;  /* logo on light, Paper headings (6.15:1 on white). 3.2:1 on black: never body text on dark */
+  --taps-mint:  #B7E2C7;  /* lane labels, eyebrows, display accents on dark (13.8:1) */
+  --taps-black: #000000;
+  --taps-white: #FFFFFF;
+  --glow:       #67DF9F;  /* sampled peak of brand-gradient-bg-02/03: lit lanes, plan line. Lines and large type only */
+  /* Agency accent (owner-approved 2026-10-28) */
+  --marigold:   #FFB224;  /* the human node + every primary CTA. Never text on light, never on a lane */
+  /* Neutrals (derived) */
+  --night:      #0A0B0A;  /* page base */
+  --night-2:    #0F1713;  /* raised surface */
+  --mute-dark:  #9AA39D;  /* secondary text on night (7.6:1) */
 
-  /* Motion */
+  /* Lanes: states are colour + glyph, never length or number */
+  --lane-idle:      rgb(255 255 255 / .24);
+  --lane-reviewing: var(--taps-mint);
+  --lane-found:     var(--glow);
+  --lane-plan:      var(--glow);
+  --lane-w:         1.5px;
+  --lane-glow-w:    6px;   /* glow under-stroke at 18 % (no SVG filters) */
+
+  /* Starter surface map: dark (Night) scheme is the default */
+  --bg: var(--night);
+  --ink: #F4F6F3;
+  --metal: var(--taps-mint);
+  --haze: var(--night-2);
+  --accent-line: var(--glow);
+  --focus: var(--marigold);
+  --cta: var(--marigold);
+  --cta-ink: var(--night);
+  --cta-border: transparent;
+  --human: var(--marigold);
+  --ink-soft: var(--mute-dark);
+  --line: rgb(255 255 255 / .14);
+  --glass: rgb(15 23 19 / .62);
+  --glass-line: rgb(183 226 199 / .16);
+
+  /* ── Type ────────────────────────────────────────────────── */
+  --display: "Clash Display", "Schibsted Grotesk", system-ui, sans-serif; /* 500 + 600 */
+  --body:    "Schibsted Grotesk", system-ui, sans-serif;                  /* 400 / 500 / 600 / 700 */
+  --label:   var(--body);  /* lane labels, checks, states, chapter labels: 500, uppercase, tabular-nums */
+  --mono:    var(--label); /* starter name kept; Geist Mono retired (2-family budget) */
+
+  /* ── Motion ──────────────────────────────────────────────── */
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-converge: cubic-bezier(.7, 0, .2, 1);
   --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+  --t-travel: 700ms;  /* the attention light, check to check (reading pace) */
+  --t-dwell: 500ms;   /* the light rests on a check: reviewing → found */
 
-  /* Space and layout */
+  /* ── Space and layout ────────────────────────────────────── */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
-  --gutter: clamp(16px, 4vw, 56px);
-  --section-y: clamp(72px, 12vw, 176px);
-  --max: 1440px;
+  --gutter: clamp(24px, 4vw, 56px);   /* 24 px at 390: content box 342 px (DD §4.2) */
+  --section-y: clamp(72px, 10vw, 160px);
+  --max: 1280px;
+  --header-h: 56px;
+  --sticky-h: 64px;
   --radius-pill: 999px;
-  --radius-card: 2px;
+  --radius-card: 14px;  /* the plan card and glass bars only */
   --z-nav: 50; --z-sheet: 60; --z-toast: 70;
 
-  /* Type scale */
+  /* ── Type scale (mobile-first; see styles/type.css for roles) ── */
   --fs-xs: 12px;
   --fs-sm: 14px;
   --fs-base: 16px;
-  --fs-lg: clamp(18px, 1.1vw + 13px, 21px);
-  --fs-h4: clamp(22px, 1.4vw + 16px, 30px);
-  --fs-h3: clamp(28px, 2.4vw + 18px, 44px);
-  --fs-h2: clamp(40px, 4.6vw + 22px, 88px);
-  --fs-h1: clamp(52px, 8vw + 20px, 152px);
+  --fs-lg: clamp(17px, 0.4vw + 15.5px, 20px);
+  --fs-h4: clamp(20px, 0.8vw + 17px, 26px);
+  --fs-h3: clamp(24px, 1.6vw + 18px, 36px);
+  --fs-h2: clamp(28px, 3vw + 17px, 60px);
+  --fs-h1: clamp(42px, 4.4vw + 25px, 96px);  /* 7 words, 3 lines at 390 px */
+  --fs-verb: clamp(3.5rem, 16vw, 18rem);     /* chapter verbs (M4) */
+  --fs-label: 12px;
+  --fs-state: 11px;
+}
+
+/* Paper scheme: Team + FAQ sections only (rhythm break; kit rule "green logo on white") */
+[data-scheme="paper"] {
+  color-scheme: light;
+  --bg: var(--taps-white);
+  --ink: #0A0B0A;
+  --metal: var(--taps-green);
+  --haze: #F1F5F2;
+  --accent-line: var(--taps-green);
+  --lane-idle: rgb(10 11 10 / .22);
+  --ink-soft: #4A524D;
+  --line: rgb(10 11 10 / .14);
+  --glass: rgb(255 255 255 / .7);
+  --glass-line: rgb(10 11 10 / .12);
+  --cta-border: var(--ink);  /* marigold fill stays; 1 px ink border on Paper */
+  background: var(--bg);
+  color: var(--ink);
 }

@@ -1,0 +1,80 @@
+/* Services chapters 01–05 (DD §5 row 6, M3 + M4). Night. Phones: stacked chapters, sticky "01 / 05" counter,
+   lane tag, giant verb, the 4:5 visual, checks beside a short lane segment, then text. Desktop: text left, visual
+   right (CSS sticky). Checks are mint text with glyphs, never marigold, never pills (DD §4.4). */
+.pillars { position: relative; padding-block: var(--section-y); }
+.pillars__head { max-width: 720px; margin-bottom: var(--s-8); }
+.pillars__sub { margin-top: var(--s-3); color: var(--mute-dark); }
+
+.chapter { position: relative; display: grid; gap: var(--s-6); padding-block: var(--s-8); border-top: 1px solid var(--line); }
+.chapter__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); min-width: 0; }
+.chapter__count {
+  position: sticky; top: 10px; z-index: 3; justify-self: start;
+  padding: 8px 12px; border-radius: var(--radius-pill);
+  background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.chapter__lane { display: inline-flex; align-items: center; gap: var(--s-2); }
+.chapter__chev {
+  width: 14px; height: 12px; background: var(--taps-mint);
+  -webkit-mask: url("/img/logo-5.svg") center / contain no-repeat; mask: url("/img/logo-5.svg") center / contain no-repeat;
+}
+/* Chapter head (verb + line) is one link to the audit. overflow-x: clip keeps settling letters inside the column. */
+.chapter__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); color: inherit; text-decoration: none; overflow-x: clip; border-radius: 4px; }
+.chapter__head:hover .chapter__line { text-decoration: underline; text-decoration-color: var(--glow); text-underline-offset: 4px; }
+/* Reserved block size for the verb (no CLS while letters settle); the top margin keeps the start offset off the lane tag. */
+.chapter__verb { min-height: 0.9em; overflow-wrap: normal; word-break: keep-all; white-space: nowrap; margin-block: max(var(--s-2), 0.15em) var(--s-2); }
+.chapter__line { max-width: 34ch; }
+
+.chapter__checks { margin-top: var(--s-2); }
+.chapter__hint { margin-bottom: var(--s-2); }
+.chapter__lane-row { display: flex; align-items: flex-start; gap: var(--s-3); }
+.chapter__seg { flex: none; width: 24px; height: auto; }
+.chapter__check-list { list-style: none; padding: 0; flex: 1; min-width: 0; }
+.chapter__check {
+  display: flex; align-items: center; gap: var(--s-3);
+  width: 100%; min-height: 52px; padding: 0 var(--s-2) 0 0;
+  text-align: left; border-radius: 8px; border: 1px solid transparent; padding-left: var(--s-2); margin-left: calc(-1 * var(--s-2));
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.chapter__check:hover, .chapter__check:focus-visible { border-color: var(--glass-line); color: var(--ink); }
+/* "Add" affordance on hover/focus when not picked; "in your plan" (check__word) replaces it once pressed. */
+.chapter__add { display: none; color: var(--taps-mint); white-space: nowrap; }
+.chapter__check:is(:hover, :focus-visible):not([aria-pressed="true"]):not(.is-reviewing) .chapter__add { display: inline; }
+.chapter__check:not(.is-reviewing):not(.is-plan) .check__word { display: none; }
+.chapter__check:active { transform: scale(.97); }
+.chapter__check .check__name { flex: 1; color: inherit; font-size: var(--fs-base); }
+.chapter__check .check__word { color: var(--glow); white-space: nowrap; }
+/* the lane ring already carries idle/found; the button's own glyph shows only the "in your plan" tick */
+.chapter__check:not(.is-plan) .check__glyph { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .chapter__check:hover .check__name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--glow); }
+}
+
+.chapter__tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.chapter__tag {
+  padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line);
+  font: 400 var(--fs-sm)/1.35 var(--body); color: var(--ink);
+}
+.chapter__also { margin-top: calc(-1 * var(--s-1)); }
+.chapter__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin-top: var(--s-2); }
+.chapter__price { font: 400 var(--fs-sm)/1.4 var(--body); color: var(--mute-dark); }
+.chapter__link { display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--fs-base)/1.2 var(--body); color: var(--ink); text-decoration-color: var(--glow); }
+
+/* 4:5 still (G2–G6, scripts/stills.mjs) over its LQIP. Phones: a short band so the offer line stays near the fold. */
+.chapter__visual { order: -1; margin: 0; overflow: hidden; border-radius: 4px; border: 1px solid var(--line);
+  aspect-ratio: 21 / 9; background: var(--lqip, none) center / cover no-repeat, var(--night-2); }
+.chapter__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+
+.pillars__footer { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); max-width: 40ch; }
+
+@media (min-width: 900px) {
+  .chapter { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-8); align-items: start; }
+  .chapter__visual { order: 0; position: sticky; top: calc(var(--header-h) + 40px); aspect-ratio: 4 / 5; }
+  .chapter__img { object-position: 50% 50%; }
+  .chapter__count { top: calc(var(--header-h) + 24px); }
+}
+/* Phones: the longest verb (CONVERSE) fits the 342 px column, so nothing hangs past the gutter or gets clipped. */
+.chapter .chapter__verb { font-size: clamp(2.75rem, 13.2vw, 6.5rem); }
+@media (min-width: 900px) {
+  .chapter .chapter__verb { font-size: clamp(4rem, 6.8vw, 7.5rem); }
+}

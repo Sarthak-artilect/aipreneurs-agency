@@ -37,9 +37,9 @@
 | C16 | App development "on request" | `offer.md` lines 15, 26 | verified |
 | C17 | "Price on request" for every service | `policies.md` line 15; BRIEF A3 line 14; `brand.json` line 16 | verified |
 | C18 | Early and growing D2C brands named in the hero | `audience.md` lines 5, 9; `missing.md` X6 line 56 | verified |
-| C19 | "You still leave with a plan, even if the answer is 'not yet'." | `research/service-fit.md` line 95 (research wording, adopted in CP§3 line 52 and §6 line 95) | **needs client confirmation**: a promise about how the call ends |
+| C19 | "You still leave with a plan, even if the answer is 'not yet'." | `research/service-fit.md` line 95 (research wording, adopted in CP§3 line 52 and §6 line 95) | **needs client confirmation**: a promise about how the call ends (also FAQ "If AI isn’t the answer yet, the plan says so."). If declined, both become "You leave with an action plan of what to fix or automate first." (`policies.md`) |
 | C20 | "A person approves what matters." (human in the loop) | `voice.md` line 23 (research rule "always show the human-in-the-loop step"); CP§3 line 57 | **needs client confirmation**: a delivery promise, not an owner sentence |
-| C21 | "Will this replace my team? No." | BRIEF Decisions line 99 (copy rule) | **needs client confirmation** of the plain "No" |
+| C21 | "Will this replace my team? No." | BRIEF Decisions line 99 (copy rule) | **needs client confirmation** of the plain "No" (with C20, before launch; keep the wording as is, never stronger) |
 | C22 | The School teaches; the agency sells services | `story.md` line 19 (verbatim); `brand.json` line 12 | verified. "Sister agency" in public = **needs client confirmation** (missing S5, line 89) |
 | C23 | "We reply on WhatsApp within [reply time]" | BRIEF C3 line 37; `policies.md` line 11; missing S6 line 90 | placeholder |
 | C24 | Booking confirmation by email (only once the calendar exists) | BRIEF C3 line 37; Decisions line 104 | verified, future state; not shown until live |
@@ -52,7 +52,7 @@
 | C31 | Legal name, GSTIN, privacy, terms | `policies.md` lines 23–24; missing M5 line 23 | placeholder |
 | C32 | Socials (Instagram, LinkedIn) | `brand.json` line 30 (`null`); missing M8 line 26 | placeholder |
 | C33 | Cancellation / reschedule wording | `policies.md` line 21; missing M3 line 21 | placeholder (hidden until supplied) |
-| C34 | Privacy line "We use your details only to reply about your call." | CP§8 line 111 ("Owner confirms") | **needs client confirmation** |
+| C34 | Privacy line "We use your details only to reply about your call." | CP§8 line 111 ("Owner confirms") | **needs client confirmation** (S3); must stay true once the planned ads pixels are live |
 | C35 | The prefilled WhatsApp texts A, B (and C if DD decision 2 = yes) | CP§5 line 83; missing S4 line 88 | **needs client confirmation** |
 | C36 | "Klaviyo" named as a tool (no partner badge) | `offer.md` line 16 | verified as a service line; no partner claim |
 | C37 | **Named checks on the hero lanes (M1):** Store → `product pages`, `checkout` · Ads → `ad creative`, `tracking` · Workflows → `order follow-up`, `support replies` | Derived from `offer.md` lines 15 (Build: "built around how people buy"), 16 (Grow: "Analytics & attribution", "measured against real orders"), 17 (Create: "AI content and video ads"), 13 (Automate: "orders, support and reporting"). Owner has only said "store, ads and workflows" (BRIEF A4 line 15) | **needs client confirmation**: DD§6 "Confirm the named checks per lane". Each is a claim that the free call looks at it |

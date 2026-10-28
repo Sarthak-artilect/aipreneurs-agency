@@ -1,0 +1,4 @@
+/* Sticky ask (M8): the base .sticky-cta bar (base.css) at 64 px + safe area. */
+.sticky-ask { padding-block: 8px max(8px, env(safe-area-inset-bottom)); }
+.sticky-ask__btn { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .sticky-ask { transition: none; } }

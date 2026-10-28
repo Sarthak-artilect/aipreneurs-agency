@@ -1,3 +1,6 @@
+// No form on the home page today: the WhatsApp prefill replaces it (COPY.md "Forms"; MEASUREMENT.md lead_submit = not used).
+// When the booking tool arrives: fields, labels, data-error messages and the success text come verbatim from COPY.md "Forms"
+// (button "Confirm my free call", privacy line brand.js policies.privacyLine).
 // Lead and contact forms: native validation with inline errors, a privacy line, a visible success state, events.
 // Markup: <form data-form="lead" data-track="lead_submit" novalidate> with <label> + <input required> pairs and an
 // element [data-form-success] (hidden) holding the success message from COPY.md "Forms".
@@ -7,6 +10,10 @@
 import { client } from './data.js';
 import { track } from './track.js';
 import { toast } from './ui.js';
+import { brand } from './brand.js';
+
+/** Network error, COPY.md "Forms" (booking tool, later). */
+export const FORM_ERROR = `That didn't go through. Try again, or message us on WhatsApp: ${brand.contact.whatsappDisplay}.`;
 
 export function mountForm(form, { endpoint = client.formEndpoint, onSuccess } = {}) {
   if (!form || form.dataset.mounted) return;
@@ -44,7 +51,7 @@ export function mountForm(form, { endpoint = client.formEndpoint, onSuccess } = 
       toast('Preview: the form is not connected yet');
     }
     button?.removeAttribute('disabled');
-    if (!ok) { toast('Something went wrong. Please try again, or use WhatsApp.'); return; }
+    if (!ok) { toast(FORM_ERROR); return; }
     track(form.dataset.track || 'lead_submit', { form: name });
     const success = form.querySelector('[data-form-success]');
     if (success) {

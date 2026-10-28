@@ -1,0 +1,167 @@
+/* The Three Lanes (DD §4.2 M1). Base rules = the reduced-motion / Motion-off / no-JS layout: everything in normal flow,
+   H2 first, lanes, the node seated on the plan card, gradient 02, then the honest line and the CTA.
+   The motion layout (sticky 100svh stage + hold, CSS only, no GSAP pin: law 9) applies only when JS runs and motion
+   is allowed; its initial states live here too so nothing flashes before section.js mounts. html.js is removed again
+   (index.html load check, main.js catch) if the module never boots or the lanes mount throws, so a failed script
+   always falls back to this complete poster (law 1). */
+.lanes { position: relative; }
+.lanes__track { position: relative; }
+.lanes__stage {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding-top: var(--s-7);
+  pointer-events: none; /* never covers a CTA (law 7); the stage has no controls */
+}
+.lanes__field {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 0;
+  width: 100%; height: 38%; object-fit: cover; object-position: 50% 100%;
+  pointer-events: none;
+  /* soft top and bottom edges: the field never shows a hard line, and hands over to night under the stage */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 62%, transparent 100%);
+  --field-max: .72;
+  opacity: var(--field-max);
+}
+.lanes__col { position: relative; z-index: 1; width: min(100%, 440px); margin-inline: auto; }
+.lanes__canvas { position: relative; aspect-ratio: 390 / 560; }
+.lanes__canvas .lanes__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lanes .lane__glow { transition: none; }
+
+/* Lane labels and named checks: HTML over the aria-hidden SVG, positioned in % of the canvas, centred on the lane.
+   The night background masks the lane stroke behind the text (DD §4.2). */
+.lanes__label, .lanes__check {
+  position: absolute; margin: 0; transform: translateX(-50%);
+  text-align: center; background: var(--bg);
+}
+.lanes__label { width: 30%; padding: 3px 0; }
+.lanes__label .t-lane { display: block; }
+.lanes__sub { display: block; margin: 4px auto 0; max-width: 104px; font: 400 11px/1.3 var(--body); color: var(--mute-dark); }
+.lanes__check {
+  width: 27%; padding: 2px 0 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.lanes__check .check__name { font-size: 13px; line-height: 1.25; color: inherit; }
+.lanes__check .check__word { min-height: 1.2em; }
+
+/* The human node (marigold = the person on the call) seated half over the plan card's top edge (law 6). */
+.plan { position: relative; z-index: 2; padding-bottom: var(--s-2); }
+.human-node { position: relative; z-index: 3; width: 14.36%; aspect-ratio: 1; margin-inline: auto; }
+.human-node__ring { position: absolute; inset: 0; display: grid; place-items: center; }
+.human-node__ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.human-node__fill { fill: var(--human); }
+.human-node__stroke { fill: none; stroke: var(--human); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.human-node__mono { position: relative; font: 600 clamp(13px, 3.6vw, 17px)/1 var(--display); letter-spacing: 0.02em; color: var(--cta-ink); }
+.human-node__label {
+  position: absolute; left: calc(100% + 10px); top: -4px; margin: 0;
+  font: 500 var(--fs-xs)/1.3 var(--label); letter-spacing: 0.04em; white-space: nowrap; color: var(--ink);
+}
+.human-node__label span { display: block; }
+.human-node__label span + span { color: var(--mute-dark); }
+
+.plan-card {
+  position: relative;
+  margin: -7.18% var(--gutter) 0; /* % of the column width = half the node ring */
+  padding: calc(7.18% + 18px) 20px 22px 22px;
+  border-radius: var(--radius-card);
+  background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .plan-card { background: rgb(15 23 19 / .94); }
+}
+/* The glow line that leaves the node: along the top edge to the corner, then down the card's left edge. */
+.plan-card__edge {
+  position: absolute; left: -1px; top: -1px; bottom: -1px; width: 50%;
+  border-top: 2px solid var(--glow); border-left: 2px solid var(--glow);
+  border-top-left-radius: var(--radius-card);
+  pointer-events: none;
+}
+.plan-card__title { font: 600 var(--fs-h3)/1.1 var(--display); letter-spacing: -0.01em; }
+.plan-card__lede { margin-top: var(--s-2); font: 400 var(--fs-base)/1.5 var(--body); color: var(--mute-dark); }
+.plan-card__rows { margin-top: var(--s-4); border-top: 1px solid var(--line); }
+.plan-row {
+  display: flex; align-items: center; gap: var(--s-3);
+  min-height: 48px; border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.plan-row .plan-row__name { flex: 1; color: var(--ink); }
+.plan-row .check__word { color: var(--glow); }
+.plan-card__body { margin-top: var(--s-4); font-size: var(--fs-sm); line-height: 1.6; }
+
+/* Caption block: H2 (the audience's question), sub, honesty caption. Base: first in the flow. */
+.lanes__cap { order: -1; position: relative; z-index: 2; padding: 0 var(--gutter) var(--s-6); max-width: 640px; }
+.lanes__h2 { font-size: clamp(26px, 2.2vw + 17px, 52px); }
+.lanes__sub-copy { margin-top: var(--s-3); font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink); }
+.lanes__caption { margin-top: var(--s-2); }
+
+.lanes__after { position: relative; z-index: 2; padding-top: var(--s-6); padding-bottom: var(--section-y); }
+.lanes__honest { max-width: 30ch; margin-bottom: var(--s-5); }
+.lanes__cta { max-width: 420px; }
+.lanes__cta .cta-micro { text-align: center; }
+
+@media (min-width: 1024px) {
+  .lanes__stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-7);
+    padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); }
+  .lanes__cap { grid-column: 1; grid-row: 1; align-self: center; padding: 0; }
+  .lanes__col { grid-column: 2; grid-row: 1; width: min(100%, 520px); }
+  .lanes__check .check__name { font-size: 14px; }
+  .human-node__mono { font-size: 18px; }
+  .lanes__after { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-7); }
+  .lanes__after > * { grid-column: 2; justify-self: center; width: min(100%, 520px); }
+  .lanes__cta .cta-micro { text-align: center; }
+}
+
+/* ---------------- Motion layout (JS on, motion allowed) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not([data-motion="off"]) .lanes__stage {
+    position: sticky; top: 0; height: 100svh; overflow: clip;
+    display: block; padding-top: 0;
+  }
+  html.js:not([data-motion="off"]) .lanes__hold { height: 120svh; }
+  html.js:not([data-motion="off"]) .lanes__field { height: 78%; opacity: 0; }
+  /* Fits the canvas and the caption in one phone screen (y 780–844 stays free for the sticky ask). */
+  html.js:not([data-motion="off"]) .lanes__col { width: min(100%, calc((100svh - 250px) * 0.6964)); will-change: transform; }
+  html.js:not([data-motion="off"]) .lanes__cap {
+    position: absolute; left: 0; right: 0; bottom: calc(var(--sticky-h) + 14px);
+    padding: 0 var(--gutter); max-width: none;
+  }
+  html.js:not([data-motion="off"]) .lanes__sub-copy { font-size: 15px; margin-top: var(--s-2); }
+  html.js:not([data-motion="off"]) .lanes__after { padding-top: var(--s-5); }
+  /* Poster: lane tops pre-drawn (offset .8), rings and checks appear as the stroke passes them (phase 1). */
+  html.js:not([data-motion="off"]) .lanes .lane__base { stroke-dasharray: 1 1; stroke-dashoffset: .8; }
+  html.js:not([data-motion="off"]) .lanes .lane__ring,
+  html.js:not([data-motion="off"]) .lanes .lanes__check { opacity: 0; }
+  /* First paint shows what gets looked at: the Store lane is pre-drawn to its first check ("product pages"),
+     shown as an idle hollow ring (DD §1.6). PRE_STORE in section.js matches this offset. */
+  html.js:not([data-motion="off"]) .lanes [data-lane="store"] .lane__base { stroke-dashoffset: .56; }
+  html.js:not([data-motion="off"]) .lanes [data-lane="store"] .lane__ring[data-check="0"],
+  html.js:not([data-motion="off"]) .lanes .lanes__check[data-lane="store"][data-check="0"] { opacity: 1; }
+  /* Node and card enter together during the converge (law 6). */
+  html.js:not([data-motion="off"]) .lanes .plan { opacity: 0; }
+  html.js:not([data-motion="off"]) .lanes .human-node__fill { opacity: 0; }
+  html.js:not([data-motion="off"]) .lanes .human-node__stroke { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  html.js:not([data-motion="off"]) .lanes .human-node__mono,
+  html.js:not([data-motion="off"]) .lanes .human-node__label { opacity: 0; }
+  html.js:not([data-motion="off"]) .lanes .plan-row { opacity: 0; transform: translateY(10px); }
+  html.js:not([data-motion="off"]) .lanes .plan-card__edge { clip-path: inset(0% 0% 100% 100%); }
+  /* Review: the lane being read is lit, the others step back (DD §4.2 phase 2). */
+  .lanes .lanes__svg .lane { transition: opacity var(--t-base) var(--ease-out); }
+  .lanes .lanes__svg.is-reviewing .lane:not(.is-active) { opacity: .6; }
+
+  @media (min-width: 1024px) {
+    /* Desktop: the stage starts at the top of the page, so the »» and lanes sit in the hero's right 7/12. */
+    html.js:not([data-motion="off"]) .lanes__track { margin-top: -100svh; }
+    html.js:not([data-motion="off"]) .lanes__stage {
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 100%; column-gap: var(--s-7);
+      padding-top: calc(var(--header-h) + 32px);
+    }
+    html.js:not([data-motion="off"]) .lanes__hold { height: 180svh; }
+    html.js:not([data-motion="off"]) .lanes__col { width: min(100%, calc((100svh - var(--header-h) - 100px) * 0.6964)); align-self: start; }
+    html.js:not([data-motion="off"]) .lanes__cap { position: relative; bottom: auto; padding: 0; align-self: center; opacity: 0; }
+    html.js:not([data-motion="off"]) .lanes__sub-copy { font-size: var(--fs-lg); }
+  }
+}
+
+/* The canvas scales uniformly, so strokes scale with it: non-scaling-stroke breaks pathLength dashes when the
+   canvas is not 1:1 (desktop), which showed a second dash on the lanes. */
+.lanes .lane__base, .lanes .lane__glow, .lanes .lane__trail { vector-effect: none; }

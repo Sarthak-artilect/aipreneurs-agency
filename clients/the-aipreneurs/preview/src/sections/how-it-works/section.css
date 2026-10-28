@@ -1,0 +1,42 @@
+/* How it works: three nodes on the Plan Line, vertical at every size (DD §5 row 5). On phones the line sits in the
+   12 px gutter (the page spine); on desktop the column is centred. Step 2's node is the only marigold one. */
+.how { position: relative; padding-block: var(--section-y); }
+.how__inner { max-width: 760px; }
+.how__head { margin-bottom: var(--s-7); }
+.how__sub { margin-top: var(--s-3); color: var(--mute-dark); }
+.how__track { position: relative; }
+.how__steps { list-style: none; padding: 0; display: grid; gap: var(--s-7); }
+/* the line: in the gutter on phones (x = 12 px from the viewport edge) */
+.how__line { position: absolute; top: 6px; bottom: 6px; left: calc(12px - var(--gutter)); width: 2px; background: var(--lane-idle); }
+.how__fill { position: absolute; inset: 0; background: var(--accent-line); transform-origin: 50% 0; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .how__fill { animation: plan-fill linear both; animation-timeline: view(); animation-range: entry 20% cover 60%; }
+  }
+}
+.how__step { position: relative; }
+.how__node {
+  position: absolute; left: calc(12px - var(--gutter) - 7px); top: 6px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent-line);
+}
+html.motion-ok .how__node[data-reveal] { transform: scale(.6); }
+html.motion-ok .how__node[data-reveal].is-in { transform: none; background: var(--accent-line); }
+.how__step--human .how__node,
+html.motion-ok .how__step--human .how__node[data-reveal].is-in {
+  width: 28px; height: 28px; left: calc(12px - var(--gutter) - 13px); top: 0;
+  background: var(--human); border-color: var(--human);
+}
+.how__title { font: 600 var(--fs-h4)/1.25 var(--display); letter-spacing: -0.005em; }
+.how__num { color: var(--mute-dark); font-variant-numeric: tabular-nums; }
+.how__step--human .how__title { color: var(--ink); }
+.how__body { margin-top: var(--s-2); color: var(--mute-dark); max-width: 46ch; }
+.how__reply { margin-top: var(--s-7); max-width: 46ch; }
+
+@media (min-width: 768px) {
+  .how .how__steps { padding-left: var(--s-8); }
+  .how__line { left: 15px; }
+  .how__node { left: calc(8px - var(--s-8)); }
+  .how__step--human .how__node, html.motion-ok .how__step--human .how__node[data-reveal].is-in { left: calc(2px - var(--s-8)); }
+  .how__reply { padding-left: var(--s-8); }
+}

@@ -26,6 +26,7 @@ Naming: `snake_case`, GA4-compatible, the same name in the code, in this file an
 | `email_click` | `mailto:tech@theaipreneurs.com` is tapped | `email_click` | page, section | GA4 |
 | `faq_open` | An FAQ item is expanded | `faq_open` | question_id | GA4 |
 | `scroll_75` | 75 % page depth is reached (once per page view) | page script | page | GA4 |
+| `plan_check_add` | A chapter check is tapped into the plan ("add to your plan", owner decision 2 = yes, COPY C44). Fires on add only. | `lib/plan-picks.js` togglePick() | page, lane, check | GA4 |
 | `booking_completed` | **Later.** The calendar embed confirms a booking (postMessage) | booking embed | source, utm_campaign | GA4 key event; Meta pixel `Schedule` |
 | `lead_submit` | **Not used.** There is no form on the page (WhatsApp replaces it). Re-enable only if a form is added. | form `data-track` | form | GA4, CRM |
 | `view_item` / `add_to_cart` | **Not used.** This is a service page with no catalogue. | — | — | — |

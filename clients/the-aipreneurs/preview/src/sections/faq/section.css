@@ -1,0 +1,23 @@
+/* FAQ (Paper): native accordion, question Schibsted 600, answer 400. */
+.faq { position: relative; padding-block: var(--section-y); background: var(--bg); color: var(--ink); }
+.faq__inner { max-width: 860px; }
+.faq__title { color: var(--taps-green); margin-bottom: var(--s-7); }
+.faq__list { border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__q {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: 64px; padding-block: var(--s-4); cursor: pointer; list-style: none;
+  font: 600 var(--fs-lg)/1.35 var(--body);
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__icon { position: relative; flex: none; width: 16px; height: 16px; }
+.faq__icon::before, .faq__icon::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--taps-green);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__a { padding-bottom: var(--s-5); max-width: 62ch; }
+.faq__a p { font: 400 var(--fs-base)/1.65 var(--body); color: var(--ink); }
+.faq__ask { margin-top: var(--s-3); }
+.faq__ask a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--taps-green); }

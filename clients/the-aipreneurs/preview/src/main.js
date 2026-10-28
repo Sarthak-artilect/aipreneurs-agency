@@ -3,19 +3,38 @@
 // Page builders only edit src/pages/<page>.js and src/sections/.
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/type.css';
+import './styles/lanes.css';
 import { initLenis, initReveals, settle } from './lib/motion.js';
 import { initUnbuiltLinks } from './lib/ui.js';
 import { initTracking } from './lib/track.js';
 import { initForms } from './lib/forms.js';
+import { watchPrimaryCtas } from './lib/cta-handover.js';
+
+// Tell the index.html load check that the module ran (otherwise it drops html.js and the static poster shows).
+document.documentElement.classList.add('booted');
 
 const pages = import.meta.glob('./pages/*.js');
 const shell = import.meta.glob('./sections/{header,footer}/section.js', { eager: true });
-import.meta.glob('./sections/{header,footer}/section.css', { eager: true });
+// Every section's CSS ships in the entry stylesheet (render-blocking but small), so the prerendered hero and
+// Three Lanes poster are styled at first paint instead of after the page chunk loads.
+import.meta.glob('./sections/*/section.css', { eager: true });
 
-/** Render a section into a slot and run its mount(). Section entries: module, or { section, data }. */
+/** Render a section into a slot and run its mount(). Section entries: module, or { section, data }.
+ *  A module with `prerendered` (a selector) is already in the page HTML (vite.config.js): it is only mounted. */
 function mountSection(slot, entry, ctx) {
   const mod = entry.section || entry;
   const data = { ...ctx, ...(entry.data || {}) };
+  if (mod.prerendered) {
+    const el = slot.querySelector(mod.prerendered);
+    try { el && mod.mount?.(el, data); }
+    catch (err) {
+      // a prerendered section's motion layout depends on its mount: fall back to the complete static poster
+      console.error(`[section mount] ${mod.prerendered}`, err);
+      document.documentElement.classList.remove('js');
+    }
+    return el;
+  }
   const tpl = document.createElement('template');
   tpl.innerHTML = mod.render(data).trim();
   const els = [...tpl.content.children];
@@ -47,8 +66,9 @@ async function boot() {
   const footer = shell['./sections/footer/section.js'];
   if (footer) mountSection(document.getElementById('footer-root'), footer, ctx);
   initForms(document);
+  watchPrimaryCtas(document);
   initReveals(document);
   settle();
 }
 
-boot();
+boot().catch((err) => { console.error('[boot]', err); document.documentElement.classList.remove('js'); });

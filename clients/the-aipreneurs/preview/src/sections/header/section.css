@@ -1,0 +1,73 @@
+/* Header nav pill. One glass surface (DD §1.3 c: nav pill, sticky bar and plan card only). */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
+  padding: max(10px, env(safe-area-inset-top)) var(--s-3) 0;
+  transition: transform var(--t-base) var(--ease-out);
+  pointer-events: none;
+}
+.nav.is-hidden { transform: translateY(calc(-100% - 12px)); }
+.nav__pill {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: var(--s-2);
+  max-width: var(--max); margin-inline: auto;
+  min-height: var(--header-h); padding: 6px 6px 6px var(--s-4);
+  border-radius: var(--radius-card);
+  background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav__pill { background: rgb(15 23 19 / .94); }
+}
+.nav__logo { display: flex; align-items: center; min-height: 44px; flex: 0 1 auto; margin-right: auto; }
+.nav__logo img { width: clamp(108px, 34vw, 132px); height: auto; }
+.nav__links { display: none; }
+.nav__cta { flex: none; padding-inline: 14px; font-size: 15px; white-space: nowrap; }
+/* Steps down to an outline while another primary CTA is in view (desktop) or the sticky ask is up (phones). */
+html.cta-in-view .nav__cta { background: transparent; color: var(--marigold); border-color: var(--marigold); }
+.nav__menu {
+  flex: none; min-width: 44px; min-height: 44px; padding: 0 10px;
+  border-radius: 10px; color: var(--ink);
+  font: 500 var(--fs-sm)/1 var(--body);
+}
+.nav__menu:hover { background: rgb(255 255 255 / .06); }
+.nav__sheet {
+  pointer-events: auto;
+  max-width: var(--max); margin: var(--s-2) auto 0;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--radius-card);
+  background: rgb(15 23 19 / .96); border: 1px solid var(--glass-line);
+}
+.nav__sheet ul { list-style: none; padding: 0; }
+.nav__sheet a {
+  display: flex; align-items: center; min-height: 52px;
+  font: 500 var(--fs-h4)/1 var(--display); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.nav__sheet li:last-child a { border-bottom: 0; }
+
+@media (max-width: 359px) {
+  .nav__logo img { width: 96px; }
+  .nav__cta { padding-inline: 10px; font-size: 14px; }
+}
+
+@media (min-width: 768px) {
+  .nav { padding-inline: var(--gutter); padding-top: 14px; }
+  .nav__pill { padding-left: var(--s-5); gap: var(--s-5); }
+  .nav__logo { margin-right: 0; }
+  .nav__logo img { width: 140px; }
+  .nav__links { display: block; margin-right: auto; }
+  .nav__links ul { display: flex; gap: var(--s-1); list-style: none; padding: 0; }
+  .nav__link {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3);
+    font: 500 var(--fs-sm)/1 var(--body); color: var(--mute-dark);
+    border-radius: 10px;
+    transition: color var(--t-fast) var(--ease-out);
+  }
+  .nav__link:hover { color: var(--ink); }
+  .nav__menu, .nav__sheet { display: none; }
+  .nav__cta { padding-inline: var(--s-5); }
+}
+/* Phones: also steps down while the sticky ask is up (it returns on scroll up above the bar). */
+@media (max-width: 767px) {
+  html.sticky-on .nav__cta { background: transparent; color: var(--marigold); border-color: var(--marigold); }
+}

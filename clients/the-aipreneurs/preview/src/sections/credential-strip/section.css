@@ -1,0 +1,16 @@
+/* Credential strip: Night. Phones: stacked rows between mint hairlines. Desktop: one row. No logos (CP §10). */
+.creds { position: relative; padding-block: var(--s-6) var(--s-8); }
+.creds .plan-line__node { --plan-node-top: var(--s-6); }
+.creds__list { list-style: none; padding: 0; border-top: 1px solid var(--glass-line); }
+.creds__row {
+  display: grid; gap: var(--s-1);
+  padding: var(--s-4) 0; border-bottom: 1px solid var(--glass-line);
+}
+.creds__who { color: var(--taps-mint); }
+.creds__line { font: 500 var(--fs-lg)/1.35 var(--body); color: var(--ink); }
+.creds__row--slot { align-content: center; font-size: var(--fs-sm); }
+@media (min-width: 900px) {
+  .creds__list { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--glass-line); }
+  .creds__row { border-bottom: 0; padding: var(--s-5) var(--s-5) var(--s-5) 0; }
+  .creds__row + .creds__row { border-left: 1px solid var(--glass-line); padding-left: var(--s-5); }
+}

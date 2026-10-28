@@ -1,0 +1,40 @@
+/* Hero (DD §5 row 2). Prerendered; nothing animates in (law 1). Phones: the text block ends high enough that the
+   »» and the labelled lane tops of the Three Lanes stage show under it at first paint (DD §1.6). */
+.hero {
+  position: relative; z-index: 2;
+  padding: calc(max(10px, env(safe-area-inset-top)) + var(--header-h) + 28px) 0 var(--s-4);
+}
+.hero__eyebrow { margin-bottom: var(--s-3); }
+.hero__title { margin-bottom: var(--s-4); max-width: 14ch; }
+.hero__sub { max-width: 34ch; margin-bottom: var(--s-5); color: var(--ink); }
+.hero__cta { max-width: 420px; }
+.hero__cta .cta-micro { text-align: center; }
+.hero__cred {
+  margin-top: var(--s-4); max-width: 44ch;
+  font: 400 var(--fs-sm)/1.45 var(--body); color: var(--mute-dark);
+}
+/* Phones: break before "Team", hide the "·" (COPY 390 px notes). */
+.hero__cred > span:not(.hero__sep) { display: block; }
+.hero__sep { display: none; }
+
+@media (max-height: 700px) and (max-width: 767px) {
+  .hero { padding-top: calc(var(--header-h) + 22px); }
+  .hero__title { font-size: 38px; margin-bottom: var(--s-3); }
+  .hero__sub { font-size: 16px; margin-bottom: var(--s-4); }
+}
+
+@media (min-width: 768px) {
+  .hero__cred > span:not(.hero__sep) { display: inline; }
+  .hero__sep { display: inline; }
+  .hero__cta { max-width: 360px; }
+  .hero__cta .cta-micro { text-align: left; }
+}
+
+/* Desktop: text column left (5/12); the stage's »» and lanes sit in the right 7/12 (three-lanes/section.css). */
+@media (min-width: 1024px) {
+  .hero { min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 48px) var(--s-7); }
+  .hero__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-7); }
+  .hero__inner > * { grid-column: 1; }
+  .hero__title { font-size: clamp(48px, 4.4vw, 84px); max-width: none; }
+  .hero__sub { font-size: clamp(18px, 0.5vw + 12px, 21px); }
+}

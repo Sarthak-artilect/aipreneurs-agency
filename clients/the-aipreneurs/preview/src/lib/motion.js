@@ -1,28 +1,53 @@
 // Motion helpers on GSAP + ScrollTrigger. Lenis smooth scroll on desktop only.
-// Rules (DESIGN-DIRECTION §3): slow (600-1100 ms, ease-out), entrances on INNER wrappers,
-// scroll scrub on OUTER wrappers, no scrub/parallax under prefers-reduced-motion.
+// Rules (DESIGN-DIRECTION §3, concept B): calm then decisive, reading-pace light, words never numbers,
+// compositor-only properties, no bounce/elastic, no GSAP pin on phones (CSS sticky instead).
+// Every helper renders its END state under prefers-reduced-motion OR the footer "Motion off" switch.
+// Flip is not imported on this site (DD §3.3: -9 KB); meterFill was removed (banned: a fill length).
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Flip } from 'gsap/Flip'; // ships inside the gsap package (no new dependency)
-import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, Flip);
+gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: 'expo.out', duration: 1.1 }); // expo.out ~ cubic-bezier(.16,1,.3,1)
-export { gsap, ScrollTrigger, Flip };
+ScrollTrigger.config({ ignoreMobileResize: true }); // DD §3.1 law 9
+export { gsap, ScrollTrigger };
 
+/* ---------- Motion flags ---------- */
 const rmq = matchMedia('(prefers-reduced-motion: reduce)');
-export const prefersReduced = () => rmq.matches;
+const MOTION_KEY = 'aip-motion';
+/** True under prefers-reduced-motion OR html[data-motion="off"] (footer switch; set before paint in index.html). */
+export const prefersReduced = () => rmq.matches || document.documentElement.dataset.motion === 'off';
+export const motionSwitchedOff = () => document.documentElement.dataset.motion === 'off';
+/** Footer "Motion off" switch: stores the choice and reloads, so every moment renders its finished frame (law 11). */
+export function setMotion(on) {
+  try { on ? localStorage.removeItem(MOTION_KEY) : localStorage.setItem(MOTION_KEY, 'off'); } catch {}
+  location.reload();
+}
+/** Lite mode (law 12): Save-Data or a slow connection -> no video, no Lenis. SVG motion stays. */
+export function isLite() {
+  const c = navigator.connection;
+  return !!c && (c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || ''));
+}
+/** Reads a time token from tokens.css in seconds ("700ms" -> 0.7). */
+export function tokenSeconds(name, fallback = 0.6) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  if (!v) return fallback;
+  return v.endsWith('ms') ? parseFloat(v) / 1000 : parseFloat(v);
+}
+
 /** Desktop = wide + fine pointer. Phones and tablets keep native scroll. */
 export const DESKTOP_MQ = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 export const isDesktop = () => matchMedia(DESKTOP_MQ).matches;
-/** Pinned / horizontal travel is allowed only at >= 768 px (phones get snap rails). */
+/** Horizontal / x-driven travel is allowed only at >= 768 px (phones are vertical only, law 9). */
 export const PIN_MQ = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
 /** Shared gsap.matchMedia: use mm.add(PIN_MQ, () => {...}) so tweens auto-revert on breakpoint change. */
 export const mm = gsap.matchMedia();
 
 export let lenis = null;
-export function initLenis() {
-  if (lenis || prefersReduced() || !isDesktop()) return lenis;
+/** Desktop only, dynamic import (Lenis 5.5 KB never ships to phones, DD §4.12). Resolves to the instance or null. */
+export async function initLenis() {
+  if (lenis || prefersReduced() || isLite() || !isDesktop()) return lenis;
+  const { default: Lenis } = await import('lenis');
+  if (lenis) return lenis;
   lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis && lenis.raf(time * 1000));
@@ -192,24 +217,6 @@ export function swirlWipe(el, { delay = 0.25, duration = 2.2 } = {}) {
 }
 
 /**
- * Grid reflow (filter chips; built for Underneat's outfit chips). `mutate()` changes the DOM (hide/show/reorder items); Flip animates from the old
- * layout to the new one in <= 600 ms. Items that leave fade out, items that arrive fade in.
- * Reduced motion: mutate() only, no animation.
- */
-export function flipReflow(items, mutate, { duration = 0.6, onComplete } = {}) {
-  const targets = typeof items === 'string' ? document.querySelectorAll(items) : items;
-  if (prefersReduced()) { mutate(); onComplete?.(); return null; }
-  const state = Flip.getState(targets);
-  mutate();
-  return Flip.from(state, {
-    duration, ease: 'power3.out', absolute: false, nested: true, scale: false,
-    onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration, ease: 'power3.out' }),
-    onLeave: (els) => gsap.to(els, { opacity: 0, duration: duration * 0.5, ease: 'power1.out' }),
-    onComplete,
-  });
-}
-
-/**
  * Crossfade in place (state toggles, colour galleries; built for Underneat's 9 AM / 9 PM toggle). Fades `from` out and `to` in over --t-base.
  * `swap()` runs at the midpoint (e.g. toggles [hidden]). Reduced motion: swap() only.
  */
@@ -220,21 +227,6 @@ export function crossfade(el, swap, { duration = 0.6 } = {}) {
     .to(el, { opacity: 0, y: 8, duration: half, ease: 'power1.in' })
     .add(swap)
     .to(el, { opacity: 1, y: 0, duration: half, ease: 'power3.out', clearProps: 'opacity,transform' });
-}
-
-/**
- * Meter fill: adds .is-filled to each .cmeter when it enters the viewport; the section CSS
- * runs the fill animation (built for Underneat's compression meter). Reduced motion: filled from the start, no sweep.
- */
-let meterIO;
-export function meterFill(root = document) {
-  const meters = [...root.querySelectorAll('.cmeter:not(.is-filled)')];
-  if (!meters.length) return;
-  if (prefersReduced() || !('IntersectionObserver' in window)) { meters.forEach((m) => m.classList.add('is-filled', 'no-anim')); return; }
-  meterIO ??= new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-filled'); meterIO.unobserve(e.target); }
-  }, { threshold: 0.6 });
-  meters.forEach((m) => meterIO.observe(m));
 }
 
 /**
@@ -254,4 +246,134 @@ export function hideOnScroll(el, { offset = 120, tolerance = 6 } = {}) {
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   return () => removeEventListener('scroll', onScroll);
+}
+
+/* =====================================================================================================
+   Concept B helpers (DESIGN-DIRECTION §3.4). Generic: they go back to the engine starter after this site.
+   ===================================================================================================== */
+
+const toArray = (t) => (typeof t === 'string' ? [...document.querySelectorAll(t)] : t instanceof Element ? [t] : [...(t || [])]);
+
+/**
+ * One-shot in-view scene. `build()` returns a gsap Timeline (or Tween); it is created paused and played once when
+ * `el` is `threshold` in view. replay: restart on every re-entry. tapToReplay: a click on `el` restarts it.
+ * Reduced motion / Motion off: the timeline is built and set to its end (progress 1). Returns a cleanup function.
+ */
+export function playInView(el, build, { threshold = 0.5, replay = false, tapToReplay = false } = {}) {
+  if (!el) return () => {};
+  let tl = null;
+  const make = () => { if (!tl) { tl = build(); tl?.pause?.(); } return tl; };
+  if (prefersReduced() || !('IntersectionObserver' in window)) { make()?.progress(1); return () => {}; }
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    const t = make();
+    if (!t) return;
+    if (t.progress() === 0 || replay) t.restart();
+    if (!replay) io.disconnect();
+  }, { threshold });
+  io.observe(el);
+  const onTap = () => make()?.restart();
+  if (tapToReplay) el.addEventListener('click', onTap);
+  return () => { io.disconnect(); el.removeEventListener('click', onTap); };
+}
+
+/**
+ * Stepped scenes on one scroll range (M1 review). scenes = [{ from: 0, to: .22, build: () => Timeline, onResolve? }].
+ * Scroll progress picks the band; entering a band PLAYS its time-based timeline (never scrubbed, so the pace stays
+ * at the token speed, law 4). Passing a band's `to` while it is unfinished calls onResolve (hide the light) and tweens
+ * it to progress 1 over `resolve` s ("resolves in place"). States are monotonic: scrolling back never un-reviews.
+ * Bands already passed when this mounts (anchor jump, late boot) resolve instantly, with no catch-up animation.
+ * Reduced motion / Motion off: every scene at progress 1, returns a no-op cleanup.
+ */
+export function stepScenes(trigger, scenes, { start = 'top top', end = 'bottom bottom', resolve = 0.24 } = {}) {
+  const list = scenes.map((s) => ({ ...s, tl: null, state: 'idle' })); // idle -> playing -> resolved
+  const make = (s) => { if (!s.tl) { s.tl = s.build(); s.tl?.pause?.(); } return s.tl; };
+  const finish = (s, instant) => {
+    if (s.state === 'resolved') return;
+    const t = make(s);
+    const unfinished = t && t.progress() < 1;
+    s.state = 'resolved';
+    if (unfinished || instant) s.onResolve?.();
+    if (!t) return;
+    if (instant || !unfinished) t.progress(1).pause();
+    else { t.pause(); gsap.to(t, { progress: 1, duration: resolve, ease: 'none', overwrite: true }); }
+  };
+  if (prefersReduced()) { list.forEach((s) => finish(s, true)); return () => {}; }
+  let first = true;
+  const go = (p) => {
+    for (const s of list) {
+      if (p >= (s.to ?? 1)) finish(s, first || s.state === 'idle');
+      else if (p >= s.from && s.state === 'idle') { s.state = 'playing'; make(s)?.restart(); }
+    }
+    first = false;
+  };
+  const st = ScrollTrigger.create({ trigger, start, end, onUpdate: (self) => go(self.progress), onRefresh: (self) => go(self.progress) });
+  return () => { st.kill(); list.forEach((s) => s.tl?.kill?.()); };
+}
+
+/**
+ * Tween for stroke-dashoffset on pathLength=1 strokes. GSAP's CSSPlugin rounds px values (0.8 → 1px) even with
+ * autoRound: false, so this tweens a plain proxy and writes the style itself. Use inside timelines like any tween:
+ * tl.add(dashTo(path, 0.8, 0, { duration: .5 }), at).
+ */
+export function dashTo(els, from, to, vars = {}) {
+  const list = toArray(els);
+  const st = { v: from };
+  const apply = () => list.forEach((el) => (el.style.strokeDashoffset = String(Math.round(st.v * 10000) / 10000)));
+  return gsap.fromTo(st, { v: from }, { v: to, ...vars, onUpdate: apply, onStart: apply, onComplete: apply, immediateRender: true, onInterrupt: apply });
+}
+
+/**
+ * Draws SVG strokes with pathLength=1 + stroke-dashoffset (no DrawSVG). Once (time-based; plays now, or when `trigger`
+ * enters if given) or scrubbed (scrub: true | number). `from` = starting offset (0.8 continues a pre-drawn poster).
+ * Reduced motion / Motion off: offset 0, returns null.
+ */
+export function drawStroke(paths, { scrub = false, trigger, start, end, from = 1, duration = 1.1, ease = 'expo.out' } = {}) {
+  const els = toArray(paths);
+  if (!els.length) return null;
+  els.forEach((p) => { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1 1'; });
+  if (prefersReduced()) { els.forEach((p) => (p.style.strokeDashoffset = '0')); return null; }
+  els.forEach((p) => (p.style.strokeDashoffset = String(from)));
+  if (scrub) {
+    return dashTo(els, from, 0, { ease: 'none',
+      scrollTrigger: { trigger: trigger || els[0], start: start || 'top bottom', end: end || 'bottom top', scrub: scrub === true ? 0.6 : scrub } });
+  }
+  return dashTo(els, from, 0, { duration, ease,
+    scrollTrigger: trigger ? { trigger, start: start || 'top 80%', once: true } : undefined });
+}
+
+/** Splits an element's text into letter spans; screen readers get one clean copy. Returns the letter spans. */
+export function splitLetters(el) {
+  if (el.dataset.splitLetters) return [...el.querySelectorAll('.ch')];
+  const text = el.textContent.trim();
+  el.dataset.splitLetters = '1';
+  const esc = (c) => c.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  el.innerHTML = `<span class="visually-hidden">${esc(text)}</span><span aria-hidden="true">${
+    [...text].map((c) => (c === ' ' ? ' ' : `<span class="ch" style="display:inline-block">${esc(c)}</span>`)).join('')}</span>`;
+  return [...el.querySelectorAll('.ch')];
+}
+
+/**
+ * Kinetic verbs (M4): letters arrive slightly off the baseline along the lane direction and settle, scrubbed.
+ * At lock the element gets .is-locked (CSS fills the outline) and onLock() runs once. Offsets are seeded per letter
+ * (stable between reloads). from: 'y' (phones, from above) or 'x' (desktop, from the left).
+ * Reduced motion / Motion off: static, .is-locked, returns null.
+ */
+export function settleLetters(el, { jitter = 15, rotate = 2, from = 'y', start = 'top 85%', end = 'top 65%', scrub = 0.6, onLock } = {}) {
+  if (!el) return null;
+  let locked = false;
+  const lock = () => { if (locked) return; locked = true; el.classList.add('is-locked'); onLock?.(); };
+  if (prefersReduced()) { lock(); return null; }
+  const letters = splitLetters(el);
+  const seed = (i) => { const x = Math.sin((i + 1) * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  const prop = from === 'x' ? 'xPercent' : 'yPercent';
+  // Offsets stay small (10–25 % of a letter) and start legible (opacity .55), so the word never reads as garbled;
+  // the wrapper clips horizontally (overflow-x: clip) so no letter crosses the column edge.
+  return gsap.from(letters, {
+    // from the left: the first letter stays on the column edge, so nothing is clipped or hangs into the gutter
+    [prop]: (i) => (from === 'x' && i === 0 ? 0 : -(10 + seed(i) * jitter)),
+    rotation: (i) => (seed(i + 7) * 2 - 1) * rotate,
+    opacity: 0.55, ease: 'none', stagger: 0.03,
+    scrollTrigger: { trigger: el, start, end, scrub, onLeave: lock, onUpdate: (self) => self.progress > 0.98 && lock() },
+  });
 }

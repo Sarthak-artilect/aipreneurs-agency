@@ -1,0 +1,65 @@
+/* Type roles (DESIGN-DIRECTION §2 "Type roles"). @font-face lives inline in each page HTML <head>
+   (paths relative to the page, two files preloaded), so these classes only set roles. */
+.t-h1 {
+  font: 600 var(--fs-h1)/1.02 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-h2 {
+  font: 600 var(--fs-h2)/1.08 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.t-h3 {
+  font: 500 var(--fs-h3)/1.12 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.t-h4 { font: 600 var(--fs-h4)/1.25 var(--body); letter-spacing: -0.005em; }
+.t-lead { font: 400 var(--fs-lg)/1.5 var(--body); color: var(--ink); text-wrap: pretty; }
+.t-body { font: 400 var(--fs-base)/1.6 var(--body); text-wrap: pretty; }
+.t-small { font: 400 var(--fs-sm)/1.5 var(--body); color: var(--ink-soft); }
+.t-micro { font: 500 var(--fs-xs)/1.4 var(--body); letter-spacing: 0.02em; color: var(--ink-soft); }
+
+/* Eyebrows: Schibsted 500, uppercase, +0.12em, mint */
+.t-eyebrow {
+  font: 500 var(--fs-sm)/1.2 var(--body);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--metal);
+}
+/* Lane labels (STORE · ADS · WORKFLOWS): 500, uppercase, +0.14em, 12-13 px, mint */
+.t-lane {
+  font: 500 var(--fs-label)/1.2 var(--label);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--metal);
+}
+/* Named checks: 400, 14 px, sentence case, beside the lane (never in a pill) */
+.t-check { font: 400 var(--fs-sm)/1.3 var(--label); color: var(--ink); }
+/* States (reviewing · found · in your plan): 500, 11-12 px, lowercase */
+.t-state {
+  font: 500 var(--fs-state)/1.2 var(--label);
+  letter-spacing: 0.04em; text-transform: lowercase;
+  color: var(--metal);
+}
+/* Chapter labels (01 / 05): the only numerals in any visual */
+.t-chapter {
+  font: 500 var(--fs-label)/1 var(--label);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+/* Chapter verbs (AUTOMATE … CREATE): Clash Medium, uppercase, mint outline → solid at .is-locked */
+.t-verb {
+  font: 500 var(--fs-verb)/0.9 var(--display);
+  letter-spacing: -0.01em; text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--metal);
+  transition: color var(--t-slow) var(--ease-out);
+}
+.t-verb.is-locked { color: var(--metal); }
+
+@media (min-width: 1024px) {
+  .t-eyebrow { font-size: var(--fs-sm); }
+  .t-lane { font-size: 13px; }
+}

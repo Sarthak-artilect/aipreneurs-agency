@@ -1,0 +1,27 @@
+/* Final CTA band (M7): gradient 02 full-bleed, the »» above a full-width marigold CTA on phones. */
+.ret { position: relative; overflow: hidden; padding-block: var(--s-9) var(--s-9); text-align: center; isolation: isolate; }
+.ret__field { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.ret::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, var(--night) 0%, rgb(10 11 10 / .5) 40%, rgb(10 11 10 / .72) 75%, var(--night) 100%); }
+.ret__inner { display: grid; justify-items: center; max-width: 760px; }
+.ret__svg { width: 120px; height: auto; overflow: visible; margin-bottom: var(--s-5); pointer-events: none; }
+.ret__lane { fill: none; stroke: var(--glow); stroke-opacity: .5; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* The »» (logo-5 white) solid at 85 % at rest; the scrub raises it from 30 %. */
+.ret__icon { color: var(--taps-white); fill-opacity: .85; }
+.ret__sub { margin-top: var(--s-3); max-width: 36ch; }
+.ret__cta { width: 100%; max-width: 420px; margin-top: var(--s-6); }
+/* Proof next to the final ask: the hero credential line, verbatim (CREDENTIALS), same small muted style. */
+.ret__cred { margin-top: var(--s-3); font: 400 var(--fs-sm)/1.45 var(--body); color: var(--mute-dark); }
+.ret__cred > span:not(.ret__sep) { display: block; }
+.ret__sep { display: none; }
+.ret__next { margin-top: var(--s-5); max-width: 44ch; color: var(--ink); }
+.ret__email { margin-top: var(--s-4); }
+.ret__email a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.ret__privacy { margin-top: var(--s-3); color: var(--ink); }
+@media (min-width: 768px) {
+  .ret__svg { width: 140px; } .ret__cta { max-width: 360px; }
+}
+@media (min-width: 1024px) {
+  .ret__cta { max-width: 560px; }
+  .ret__cta .btn { max-width: 360px; margin-inline: auto; }
+  .ret__cred > span:not(.ret__sep), .ret__sep { display: inline; }
+}

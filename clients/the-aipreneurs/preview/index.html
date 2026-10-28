@@ -5,18 +5,44 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Staging: noindex stays until LAUNCH-CHECKLIST.md "Go-live" is ticked. -->
 <meta name="robots" content="noindex,nofollow">
-<meta name="view-transition" content="same-origin">
-<title>The AiPreneurs</title>
-<meta name="description" content="The AiPreneurs"><!-- the copywriter sets title + description per page (COPY.md) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts: replace with the Google Fonts URL from design/DESIGN-DIRECTION.md §2 -->
-<script>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
+<title>The AiPreneurs: AI services for D2C brands · Free AI growth audit</title>
+<meta name="description" content="Free 30-min AI growth audit for D2C brands. We review your store, ads and workflows with you; you leave with an action plan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AiPreneurs">
+<meta property="og:title" content="Find out where AI fits your brand.">
+<meta property="og:description" content="Free 30-min AI growth audit for D2C brands. We review your store, ads and workflows with you; you leave with an action plan.">
+<!-- og:image = G7 (1200 x 630), produced locally later. Add og:image:alt (COPY.md Meta) only when G7 ships and the alt matches it -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0B0A">
+<link rel="icon" type="image/svg+xml" href="/img/logo-3.svg">
+<!-- Fonts: self-hosted kit files (DD §2, §4.12). Preload only the two used above the fold. -->
+<link rel="preload" href="/fonts/clash-display-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display-semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+html { background: #0A0B0A; color: #F4F6F3; }
+</style>
+<script>
+  // Before paint: JS flag, dataLayer, and the footer "Motion off" choice (DD §3.1 law 11).
+  (function (d) {
+    d.classList.add('js');
+    // Module blocked or failed to load: drop the JS layout so the complete static poster shows (law 1).
+    window.addEventListener('load', function () { if (!d.classList.contains('booted')) d.classList.remove('js'); });
+    try { if (localStorage.getItem('aip-motion') === 'off') d.dataset.motion = 'off'; } catch (e) {}
+  })(document.documentElement);
+  window.dataLayer = window.dataLayer || [];
+</script>
+<!--prerender:head-->
 </head>
-<body data-page="home">
+<body data-page="home" id="top">
 <a class="skip-link" href="#app">Skip to content</a>
 <div id="header-root"></div>
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1"><!--prerender:body--></main>
 <div id="footer-root"></div>
 <script type="module" src="/src/main.js"></script>
 </body>

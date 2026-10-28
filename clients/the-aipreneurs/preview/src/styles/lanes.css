@@ -1,0 +1,55 @@
+/* Shared lane visuals (lib/lanes.js markup). States = glyph + colour, never length or number (DD §1.3 a).
+   idle: hollow ring, idle hairline · reviewing: mint ring · found: mint dot · plan: solid »» tick (HTML label side). */
+.lanes__svg { overflow: visible; pointer-events: none; }
+.lanes__icon { color: var(--taps-green); }
+.lane__base, .lane__glow, .lane__trail { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lane__base { stroke: var(--lane-idle); stroke-width: var(--lane-w); }
+.lane__trail { stroke: var(--lane-reviewing); stroke-width: var(--lane-w); }
+.lane__glow { stroke: var(--glow); stroke-width: var(--lane-glow-w); opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.lanes--glow .lane__glow { opacity: .18; }
+.lane__ring {
+  fill: var(--bg); stroke: var(--mute-dark); stroke-width: 1.5; vector-effect: non-scaling-stroke;
+  transition: fill var(--t-fast) var(--ease-out), stroke var(--t-fast) var(--ease-out);
+}
+.lane__ring.is-reviewing { stroke: var(--lane-reviewing); }
+.lane__ring.is-found { stroke: var(--lane-found); fill: var(--lane-found); }
+.lanes__light { fill: var(--taps-mint); }
+
+/* HTML check labels beside the lane (named checks + state word). Idle labels use --mute-dark (7.6:1). */
+.check { color: var(--mute-dark); transition: color var(--t-fast) var(--ease-out); }
+.check.is-reviewing, .check.is-found { color: var(--ink); }
+/* markup: <span class="check__glyph"></span> <span class="check__name">…</span> <span class="check__word t-state">reviewing</span>
+   The state word shows only on the active check (and on "in your plan"); the glyph always shows. */
+.check__word { opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.check.is-reviewing .check__word, .check.is-plan .check__word { opacity: 1; }
+/* glyph: hollow ring → mint dot → solid »» tick */
+.check__glyph { display: inline-block; vertical-align: middle; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
+.check.is-reviewing .check__glyph { border-color: var(--lane-reviewing); }
+.check.is-found .check__glyph { background: var(--lane-found); border-color: var(--lane-found); }
+.check.is-plan .check__glyph {
+  width: 14px; height: 12px; border: 0; border-radius: 0; background: var(--lane-plan);
+  -webkit-mask: url("/img/logo-5.svg") center / contain no-repeat; mask: url("/img/logo-5.svg") center / contain no-repeat;
+}
+
+[data-scheme="paper"] .lane__ring { stroke: var(--ink-soft); }
+[data-scheme="paper"] .check { color: var(--ink-soft); }
+
+/* ---- Plan Line (M2, lib/plan-line.js) ---- */
+.plan-line { position: absolute; top: 0; bottom: 0; left: 12px; width: 2px; pointer-events: none; z-index: 0; }
+.plan-line__seg { position: absolute; inset: 0; background: var(--accent-line); transform-origin: 50% 0; opacity: .7; }
+.plan-line__node {
+  position: absolute; left: 50%; top: var(--plan-node-top, var(--section-y)); width: 12px; height: 12px; margin-left: -6px;
+  border-radius: 50%; background: var(--bg); border: 1.5px solid var(--accent-line);
+}
+html.motion-ok .plan-line__node[data-reveal] { transform: scale(.6); }
+html.motion-ok .plan-line__node[data-reveal].is-in { transform: none; background: var(--accent-line); }
+.plan-line__node--human, html.motion-ok .plan-line__node--human[data-reveal].is-in { border-color: var(--human); background: var(--human); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .plan-line__seg {
+      animation: plan-fill linear both; animation-timeline: view(); animation-range: entry 0% cover 55%;
+    }
+  }
+}
+@keyframes plan-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (min-width: 768px) { .plan-line { left: calc(var(--gutter) / 2); } }
