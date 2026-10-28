@@ -24,7 +24,7 @@ Pages (`client.json`): **home only** — the owner asked for one single landing 
 
 ## Cloud environment
 - Repo `Sarthak-artilect/the-aipreneurs-site`, branch **`main`**. Cloud sessions may commit to a `claude/*` branch; tell the run to push to `main`, or fast-forward it locally afterwards.
-- Setup script: `npm ci && npx playwright install --with-deps chromium`. If the Chromium download is blocked, the screenshot tools fall back to a preinstalled Chromium (`engine/tools/launch.js`, override with `PW_CHROMIUM_PATH`); the run can continue.
+- Setup: no setup-script field is used; the Run B prompt runs `npm ci && npx playwright install --with-deps chromium` itself as step B0. If the Chromium download is blocked, the screenshot tools fall back to a preinstalled Chromium (`engine/tools/launch.js`, override with `PW_CHROMIUM_PATH`); the run can continue.
 - Do not import or crawl anything; everything is in `source/`.
 - If a step is blocked, write `clients/the-aipreneurs/BLOCKERS.md` with the exact error, commit, push, and stop.
 
@@ -60,6 +60,11 @@ Read `design/DESIGN-DIRECTION.md`, `design/COPY.md` and `strategy/CONVERSION-PLA
 ```
 You are on branch `main` of the-aipreneurs-site. Push every commit to `main` (not a claude/* branch). clients/the-aipreneurs/design/DESIGN-DIRECTION.md and COPY.md are approved.
 Read CLAUDE.md, WORKFLOW.md and clients/the-aipreneurs/CLOUD-BRIEF.md first, and follow the brief's budget guards.
+
+B0. Setup first (there is no setup-script field, so run it here): `npm ci && npx playwright install --with-deps chromium`.
+    If the Chromium download or --with-deps fails, run `npx playwright install chromium` without deps; if that also fails,
+    continue: engine/tools/launch.js falls back to a preinstalled Chromium (PW_CHROMIUM_PATH). Only stop (BLOCKERS.md) if
+    `npm ci` itself fails.
 
 B1. Run the dev-loop workflow with args { slug: "the-aipreneurs", pages: ["home"], maxRounds: 2 }.
     If the Workflow tool is not available, run /dev-page the-aipreneurs <page> for each page in order. Commit and push
