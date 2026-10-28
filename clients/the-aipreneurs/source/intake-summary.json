@@ -1,0 +1,33 @@
+{
+  "slug": "the-aipreneurs",
+  "at": "2026-10-28T06:54:56.523Z",
+  "import": false,
+  "brief": {
+    "rows": 40,
+    "answered_by_files": [],
+    "required": 15,
+    "required_open": [
+      "B1",
+      "D1",
+      "D2",
+      "G2"
+    ],
+    "optional_open": 19
+  },
+  "products": 0,
+  "from_brief": 0,
+  "collections": [],
+  "assets": {
+    "logos": 19,
+    "brand_media": 24,
+    "product_images": 0,
+    "proof": 0,
+    "docs": 4
+  },
+  "gaps": {
+    "high": 4,
+    "medium": 1,
+    "low": 19
+  },
+  "ready_for_stage_2": false
+}

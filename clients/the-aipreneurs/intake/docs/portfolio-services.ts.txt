@@ -1,0 +1,541 @@
+// The service manifest. The hero list, the ticker, the home service cards, the /services directory and each
+// /services/[slug] page read from here.
+//
+// Rules for this file:
+// - Every "I have built" statement points at a project in ./projects.ts with its real status.
+// - Platforms are listed only where they were used on a named build.
+// - No rankings, volumes, prices, timelines or outcome numbers.
+
+export type ServiceSlug =
+  | "website-and-shopify-development"
+  | "ai-content-production"
+  | "ai-voice-and-support-agents"
+  | "ai-tools-for-teams"
+  | "business-process-automation"
+  | "data-analytics-and-reporting";
+
+export type Service = {
+  slug: ServiceSlug;
+  /** Short label: hero list and ticker. */
+  short: string;
+  /** Card title on the home page and the directory. */
+  name: string;
+  promise: string;
+  who: string;
+  // Page
+  h1: string;
+  metaTitle: string;
+  metaDescription: string;
+  intro: string;
+  forWho: string[];
+  pains: string[];
+  builds: string[];
+  notIncluded: string[];
+  flowTitle: string;
+  flow: string[];
+  flowNote: string;
+  platforms: { name: string; note: string }[];
+  experience: string;
+  process: { name: string; body: string }[];
+  /** Project slugs shown as proof, in order. */
+  proof: string[];
+  faq: { q: string; a: string }[];
+  safeguards: string[];
+  related: ServiceSlug[];
+};
+
+// Order = the order of the hero's "What I build" list. Analytics is the sixth service and is not in that list.
+export const services: Service[] = [
+  {
+    slug: "website-and-shopify-development",
+    short: "Website & store development",
+    name: "Shopify and website builds",
+    promise: "Build a maintainable storefront or service site around its buying journey.",
+    who: "For brands and service firms with a rebuild or a launch.",
+    h1: "Shopify stores and websites, built around how your customers buy",
+    metaTitle: "Shopify Store and Website Development for Brands",
+    metaDescription:
+      "Custom Shopify themes and Next.js websites for brands and service businesses: a section system your team can extend, product and cart pages, and motion where it helps.",
+    intro:
+      "I design and build storefronts and service sites myself, from the first page map to launch. The aim is a site your team can keep extending without calling a developer for every new page.",
+    forWho: [
+      "Brands launching a Shopify store or rebuilding one that has been patched too many times.",
+      "Studios and service firms whose site no longer explains what they do.",
+      "Founders with a brand direction and no store behind it yet.",
+    ],
+    pains: [
+      "Every new landing page needs a developer.",
+      "Nobody dares touch the theme because nobody knows what will break.",
+      "The site looks fine, but the path from product to checkout is unclear.",
+      "Enquiries from the site land in an inbox nobody owns.",
+    ],
+    builds: [
+      "A custom Shopify theme on a section-based design system, so pages are assembled from reusable blocks.",
+      "Collection, product and cart pages designed around the buying journey.",
+      "A Next.js site for a studio or service business, with scroll motion or 3D where it earns its place.",
+      "A clean rebuild of an existing theme, checked page by page with automated visual diffs.",
+      "Enquiry forms wired to the place your team already works.",
+    ],
+    notIncluded: [
+      "Product photography and copywriting. I build from what you supply, or we scope them separately.",
+      "Running paid ads.",
+      "App subscriptions, hosting and domain costs, which stay on your accounts.",
+    ],
+    flowTitle: "From page map to launch",
+    flow: ["Page map and buying journey", "Design system and sections", "Templates: collection, product, cart", "Content and motion", "Phone and desktop checks", "Launch and handover"],
+    flowNote: "The design system comes before the pages, which is what lets your team build new pages later.",
+    platforms: [
+      { name: "Shopify themes and sections", note: "Used on a live store with its own section system." },
+      { name: "Next.js and React", note: "Used on a studio website with 3D, scroll motion and a project film." },
+      { name: "GSAP", note: "Used for scroll motion, including on this site." },
+    ],
+    experience:
+      "One store is live. A studio site is in build and not launched yet. Three more builds are prototypes or concepts, and each is labelled that way below.",
+    process: [
+      { name: "Discovery", body: "I go through your current site, list every page type and agree the buying journey with you." },
+      { name: "Scope", body: "You get a written list of pages and sections, with what is in and what is out, before a price." },
+      { name: "Build", body: "I build on a preview you can open at any time. A Shopify build happens on an unpublished copy of the theme." },
+      { name: "Validation", body: "Every template is checked on phone and desktop. A rebuild is compared page by page against the old theme." },
+      { name: "Handover", body: "A walkthrough of the editor and a short runbook, so your team can add pages without me." },
+    ],
+    proof: ["aipreneurs-school-shopify-store", "artilect-studio-website", "opus-edge-brand-to-store-theme", "shopify-theme-rebuild", "urbanfiling-services-website"],
+    faq: [
+      {
+        q: "Do you rebuild existing themes or only start new ones?",
+        a: "Both. On a rebuild I compare the new theme with the old one page by page using visual diffs, so nothing goes missing quietly.",
+      },
+      {
+        q: "Can my team add pages after you leave?",
+        a: "Yes. The store is built from sections, so a new page is assembled in the theme editor. A new kind of section is a small build task.",
+      },
+      {
+        q: "Do you design it or only code it?",
+        a: "I do both. If you already have a designer, I build from their files and tell them early where a design will be hard to maintain.",
+      },
+      {
+        q: "Should this be Shopify or a custom site?",
+        a: "Shopify when you sell products and want its admin and checkout. A custom Next.js site when it is a studio or service site that needs custom motion and has no catalogue.",
+      },
+      {
+        q: "How is a build priced?",
+        a: "Builds are scoped before they are priced. You see the written scope first and decide from there.",
+      },
+    ],
+    safeguards: [
+      "Your live store is not changed until you approve the launch.",
+      "I work through a staff or collaborator account, never your owner login.",
+      "You keep ownership of the theme, the code and every account.",
+    ],
+    related: ["business-process-automation", "data-analytics-and-reporting"],
+  },
+  {
+    slug: "ai-content-production",
+    short: "AI content production",
+    name: "AI content production for founders",
+    promise: "Run your content end to end on one repeatable pipeline, from research to finished posts and video.",
+    who: "For founders and creators with a voice and no time to produce.",
+    h1: "AI content production: one pipeline from a topic to a finished video",
+    metaTitle: "AI Content Production for Founders and Creators",
+    metaDescription:
+      "A repeatable AI content pipeline for founders and creators: research, script, voice and avatar, edit and thumbnail, with the manual steps stated plainly.",
+    intro:
+      "If you have a voice and no time to produce, I set up one pipeline that covers research, script, voice and avatar, edit and thumbnail. I am plain about which steps still need a person.",
+    forWho: [
+      "Founders who want founder-led content and cannot give it a day a week.",
+      "Creators producing the same format again and again.",
+      "Brands that want one consistent content process instead of a new one per video.",
+    ],
+    pains: [
+      "Research eats the day before a word is written.",
+      "Every piece is produced a different way, so quality swings.",
+      "Carousels and thumbnails are designed from scratch each time.",
+      "You post in bursts, then stop for weeks.",
+    ],
+    builds: [
+      "A research-to-script workflow that works from your own material.",
+      "Voice and avatar production for video.",
+      "Edit and thumbnail steps that follow one template.",
+      "A carousel engine: one prompt in, a branded set of slides out.",
+      "A review step, so nothing is published without your approval.",
+    ],
+    notIncluded: [
+      "Posting on your behalf without your approval.",
+      "Promises about reach, followers or views.",
+      "Using anyone's voice or likeness without their consent.",
+      "Paid promotion of the content.",
+    ],
+    flowTitle: "From topic to finished piece",
+    flow: ["Research", "Script", "Voice and avatar", "Edit", "Thumbnail", "Your review", "You publish"],
+    flowNote: "The first five steps are the pipeline. The last two stay with you.",
+    platforms: [
+      { name: "Voice and avatar tools", note: "Used in the pipeline that runs the Rohit Khatri AI channel." },
+      { name: "A carousel engine", note: "Built as part of the same pipeline; it turns one prompt into branded slides." },
+      { name: "The exact tool list", note: "Chosen for your format and written into the scope, because these tools change quickly." },
+    ],
+    experience:
+      "My working example runs one channel today and is labelled 'in use, partly manual'. It is not a fully automatic system, and I will not sell it as one.",
+    process: [
+      { name: "Discovery", body: "We pick one format and go through three pieces you already like, so the pipeline has a target." },
+      { name: "Scope", body: "A written list of the steps, which are automated, which are yours, and what a finished piece contains." },
+      { name: "Build", body: "I build the pipeline step by step and run real topics through it, not test prompts." },
+      { name: "Validation", body: "You review finished pieces against the ones you picked. We adjust the script and edit rules until they hold." },
+      { name: "Handover", body: "A runbook for each step and a walkthrough, so you or an assistant can run it." },
+    ],
+    proof: ["rohit-khatri-ai-content-production"],
+    faq: [
+      {
+        q: "Is it fully automatic?",
+        a: "No. My own working pipeline is partly manual, and I keep a review step before anything is published. The pipeline removes the repeated work, not your judgement.",
+      },
+      {
+        q: "Will it sound like me?",
+        a: "The script step works from your own material and your corrections, and you review each piece. The first few rounds are where the voice is tuned.",
+      },
+      {
+        q: "Do I have to be on camera?",
+        a: "Not necessarily. The pipeline I run uses voice and avatar. Whether to use your recorded face, your voice or an avatar is your decision and needs your consent.",
+      },
+      {
+        q: "Who owns the content and the accounts?",
+        a: "You do. The tools run on your accounts, and the scripts, files and templates are yours.",
+      },
+      {
+        q: "Can it make carousels as well as video?",
+        a: "Yes. A carousel engine that turns one prompt into branded slides is part of the pipeline I run today.",
+      },
+    ],
+    safeguards: [
+      "Nothing is published without your approval.",
+      "Voice and avatar likeness are used only with the person's consent.",
+      "I point out where a platform asks for AI-generated content to be labelled. The labelling decision stays with you.",
+    ],
+    related: ["ai-tools-for-teams", "website-and-shopify-development"],
+  },
+  {
+    slug: "ai-voice-and-support-agents",
+    short: "Voice & support agents",
+    name: "AI voice and support agents",
+    promise: "Answer repeat questions by voice and chat, and hand off to your team when a person is needed.",
+    who: "For stores and service teams with the same support questions every day.",
+    h1: "Voice and chat AI agents for customer support, with a clean hand-off to your helpdesk",
+    metaTitle: "AI Voice and Chat Agents for Customer Support",
+    metaDescription:
+      "Voice and chat AI agents for support and abandoned-cart follow-up, set up to answer repeat questions and hand the conversation to your helpdesk when a person is needed.",
+    intro:
+      "I set up voice and chat agents that handle the repeat questions and pass everything else to your team, with the conversation attached. The hand-off matters more than the agent.",
+    forWho: [
+      "Store operators whose support line answers the same few questions all day.",
+      "Brands getting those questions on WhatsApp, Instagram and the site at once.",
+      "Teams that call abandoned carts by hand.",
+    ],
+    pains: [
+      "Agents spend the morning on order-status calls.",
+      "The same question is answered three ways on three channels.",
+      "Abandoned-cart calls happen only when someone has time.",
+      "When a chat is escalated, the customer has to explain everything again.",
+    ],
+    builds: [
+      "A voice agent for support calls.",
+      "A voice agent for abandoned-cart follow-up calls.",
+      "A shopping assistant on WhatsApp, Instagram and your site.",
+      "A hand-off to your helpdesk that carries the conversation with it.",
+      "Rules for when the agent must stop and pass to a person.",
+    ],
+    notIncluded: [
+      "Replacing your support team.",
+      "Calling people who have not agreed to be contacted.",
+      "Agents that give medical, legal or financial advice.",
+      "Telephony and messaging provider fees, which stay on your accounts.",
+    ],
+    flowTitle: "One conversation, start to hand-off",
+    flow: ["Customer calls or messages", "Agent answers from approved information", "Can it finish?", "Helpdesk ticket with the conversation", "Human agent"],
+    flowNote: "If the agent can finish, it logs the outcome. If it cannot, the ticket carries the full conversation to a person.",
+    platforms: [
+      { name: "Zendesk", note: "A helpdesk I have built support workflows on." },
+      { name: "WhatsApp, Instagram and site chat", note: "The channels the shopping assistant runs on." },
+      { name: "The voice platform", note: "Chosen in scope against your call volume, language and telephony provider." },
+    ],
+    experience:
+      "My working example is at Green Soul: the voice agent is in pilot and the shopping assistant is partly live. A pilot is not a finished rollout, and I label it that way.",
+    process: [
+      { name: "Discovery", body: "I read a sample of real tickets and calls with you and list the questions that repeat." },
+      { name: "Scope", body: "A written list of what the agent may answer, what it may never do, and when it hands off." },
+      { name: "Build", body: "I build the agent and the hand-off together, on your helpdesk and your channels." },
+      { name: "Validation", body: "Test conversations first, then a pilot on a small share of traffic, with an acceptance check before it widens." },
+      { name: "Handover", body: "A runbook for updating the agent's information and a walkthrough for your support lead." },
+    ],
+    proof: ["green-soul-voice-and-support-agents", "green-soul-support-operation"],
+    faq: [
+      {
+        q: "What happens when the agent does not know the answer?",
+        a: "It hands off. The conversation goes to your helpdesk as a ticket with everything said so far, so the customer does not start again.",
+      },
+      {
+        q: "Will customers know they are talking to an AI?",
+        a: "I build the agent to say so at the start of the conversation.",
+      },
+      {
+        q: "Can it change an order or take a payment?",
+        a: "Only if we scope that, with limits. The default is that the agent can read an order and hand off anything that changes one.",
+      },
+      {
+        q: "Does it replace my support team?",
+        a: "No. It takes the repeat questions so your team has time for the conversations that need a person.",
+      },
+      {
+        q: "How do you test it before real customers reach it?",
+        a: "Scripted test conversations first, then a pilot on a small share of traffic. My own example is still at that pilot stage for voice.",
+      },
+    ],
+    safeguards: [
+      "A person is always reachable from any conversation.",
+      "Recordings and transcripts stay in your accounts. None are shown on this site.",
+      "The agent answers only from information you have approved.",
+    ],
+    related: ["business-process-automation", "ai-tools-for-teams"],
+  },
+  {
+    slug: "ai-tools-for-teams",
+    short: "AI tools for teams",
+    name: "AI tools for teams",
+    promise: "Turn a repeatable task into an AI tool your team can run, with review gates.",
+    who: "For teams who are not technical and have a clear task to hand over.",
+    h1: "Custom AI tools your team can run, with review gates built in",
+    metaTitle: "Custom Internal AI Tools for Non-Technical Teams",
+    metaDescription:
+      "Custom internal AI tools for teams: a plain-English request goes through an input check, the AI does the task, and a person reviews a versioned result.",
+    intro:
+      "I turn one repeatable task into a tool your team can run without me. A request goes in as plain English, a gate checks it is complete, the AI does the work, and a person reviews a versioned result.",
+    forWho: [
+      "Teams who are not technical and have one clear task to hand over.",
+      "Studios and agencies that produce the same kind of output from briefs.",
+      "Founders who want to test an AI idea before paying for a full rollout.",
+    ],
+    pains: [
+      "Half-finished briefs reach the tool and come back as wasted output.",
+      "Approvals happen in chat, so nobody can say who agreed to which version.",
+      "An AI can describe the result, but your software needs a real file.",
+      "The demo worked once and nobody can run it again.",
+    ],
+    builds: [
+      "A tool where staff ask in plain English and a gatekeeper agent checks the inputs before a model runs.",
+      "Versioned deliveries, so every output can be traced to its request.",
+      "An approvals tool with stage gates, link-based client approval and an audit trail.",
+      "A bridge between an AI and software you already use, built as an MCP server.",
+      "A working prototype to prove an idea before it is rolled out.",
+    ],
+    notIncluded: [
+      "Training a custom model.",
+      "A tool with no named owner on your team.",
+      "Replacing a professional's sign-off on the result.",
+    ],
+    flowTitle: "A request through an input gate",
+    flow: ["Request in plain English", "Input gate: is the brief complete?", "AI does the task", "Versioned result", "Person reviews"],
+    flowNote: "An incomplete request stops at the gate and goes back with what is missing, before any model time is spent.",
+    platforms: [
+      { name: "Claude Code", note: "Used to build and run agent workflows." },
+      { name: "Gemini image models", note: "Used as the render engine behind an input gate." },
+      { name: "MCP servers", note: "Used for a prototype bridge that writes real DXF drawings for CAD software." },
+    ],
+    experience:
+      "The CAD bridge is a prototype. The approvals tool and the rendering pipeline are in build and not in use yet, so neither is presented as a shipped client product.",
+    process: [
+      { name: "Discovery", body: "We pick one task, and I watch how your team does it by hand today, including what goes wrong." },
+      { name: "Scope", body: "A written description of the request, the gate's checks, the output and who reviews it." },
+      { name: "Build", body: "A prototype first, on real requests. It becomes a tool only once the prototype holds." },
+      { name: "Validation", body: "Your team runs it on live work with me watching the logs, then an acceptance check." },
+      { name: "Handover", body: "A runbook and a walkthrough, with one named owner on your side." },
+    ],
+    proof: ["artilect-client-approvals", "artilect-rendering-with-input-gates", "claude-to-cad-bridge"],
+    faq: [
+      {
+        q: "We are not technical. Can we run it ourselves?",
+        a: "That is who these tools are for. Staff make requests in plain English, and the handover includes a runbook and a walkthrough.",
+      },
+      {
+        q: "What is an input gate?",
+        a: "A check that runs before the AI does. It confirms the request has everything the task needs and sends it back if something is missing, so you do not pay for a bad result.",
+      },
+      {
+        q: "Is a prototype the same as a finished tool?",
+        a: "No, and I label them differently. A prototype proves the idea works. A finished tool adds the checks, the logs and the handover.",
+      },
+      {
+        q: "Can it connect to software we already use?",
+        a: "Often, through that software's API or an MCP server. My CAD bridge is a prototype of exactly that: an AI writes a real drawing file and CAD software opens it.",
+      },
+      {
+        q: "Where does our data go?",
+        a: "To the model provider named in the scope, through accounts you own. I do not route your data through accounts of mine.",
+      },
+    ],
+    safeguards: [
+      "A person reviews the result before it is used.",
+      "The tool runs on accounts you own.",
+      "Every output is versioned and can be traced to its request.",
+    ],
+    related: ["ai-content-production", "business-process-automation"],
+  },
+  {
+    slug: "business-process-automation",
+    short: "Operations automation",
+    name: "Connected operations automation",
+    promise: "Move work between systems without losing its status or owner.",
+    who: "For store operators and service-business teams.",
+    h1: "Business process automation for store and service operations",
+    metaTitle: "Business Process Automation for E-commerce Operations",
+    metaDescription:
+      "Workflow automation that connects your helpdesk, store, warehouse and reporting, so an order or request moves between systems without losing its status or its owner.",
+    intro:
+      "I connect the tools your team already uses so a request moves from one to the next on its own, and its progress comes back to where your team is looking.",
+    forWho: [
+      "Store operators whose team copies details between the helpdesk, the store and the warehouse.",
+      "Service businesses where approvals and hand-offs happen in chat.",
+      "Founders who want to know what to automate first before buying anything.",
+    ],
+    pains: [
+      "An order is raised in one tool and tracked in another.",
+      "Customers ask for a status your support team cannot see.",
+      "A step fails silently and is found a week later.",
+      "Approvals live in messages, with no record.",
+    ],
+    builds: [
+      "An order raised from a support ticket, carried through draft order, payment and warehouse, with progress written back to the ticket.",
+      "Status sync between a store, a warehouse and a helpdesk.",
+      "Approval steps with a recorded decision trail.",
+      "Duplicate and retry rules, logs and a way to pause a flow safely.",
+    ],
+    notIncluded: [
+      "Replacing your store platform, ERP or helpdesk.",
+      "Moving money with no person approving it.",
+      "Changes to live systems during an audit.",
+    ],
+    flowTitle: "One order through connected systems",
+    flow: ["Support ticket", "Draft order", "Payment", "Warehouse", "Progress back to the ticket"],
+    flowNote: "Every step writes a log. A failed step retries by rule, and a flow can be paused without losing what was in it.",
+    platforms: [
+      { name: "n8n", note: "Used to run the workflows between systems." },
+      { name: "Zendesk", note: "A helpdesk I have built support workflows on." },
+      { name: "Your store and warehouse systems", note: "Connected as they are. Which connectors are used is written into the scope." },
+    ],
+    experience:
+      "My main example runs live at Green Soul. It was paused once after a warehouse-sync failure and brought back, which is why every flow I build has retry rules, logs and a pause.",
+    process: [
+      { name: "Discovery", body: "I map the workflow as it runs today, including the manual steps and the exceptions." },
+      { name: "Scope", body: "One workflow, written down: the trigger, each step, who owns it and what happens when a step fails." },
+      { name: "Build", body: "I build it against test records first and keep a person in the loop wherever a decision matters." },
+      { name: "Validation", body: "Duplicate and retry rules, logs and an acceptance check come before go-live." },
+      { name: "Handover", body: "A runbook that covers the failure cases, and a walkthrough for the person who will own it." },
+    ],
+    proof: ["green-soul-support-operation", "artilect-client-approvals", "green-soul-attribution-checks"],
+    faq: [
+      {
+        q: "What happens when a step fails?",
+        a: "It retries by a written rule, it is logged, and someone is told. My main example was paused once for a warehouse-sync failure and is running again, so this is planned for, not hoped away.",
+      },
+      {
+        q: "Do we have to change the tools we use?",
+        a: "No. I start from the helpdesk, store and warehouse system you already have and connect them.",
+      },
+      {
+        q: "Can you tell us what to automate before we commit to a build?",
+        a: "Yes. The workflow audit maps one workflow, lists its manual steps and ranks what to automate first, without changing your live systems.",
+      },
+      {
+        q: "Who looks after it once it is live?",
+        a: "Your team, with a runbook and a walkthrough. Parts owned by a vendor are identified as theirs.",
+      },
+      {
+        q: "Is this only for e-commerce?",
+        a: "No. I have built the same kind of flow for a design studio's approvals: stage gates, client approval by link and an audit trail.",
+      },
+    ],
+    safeguards: [
+      "A person approves any step where a decision matters.",
+      "I use scoped access to each system, not owner logins.",
+      "An audit makes no changes to your live systems.",
+    ],
+    related: ["ai-voice-and-support-agents", "data-analytics-and-reporting"],
+  },
+  {
+    slug: "data-analytics-and-reporting",
+    short: "Analytics & reporting",
+    name: "Analytics and decision systems",
+    promise: "Reconcile business data and make the next action inspectable.",
+    who: "For founders questioning channel reports or ad decisions.",
+    h1: "Reporting you can check: business data reconciled against the orders underneath",
+    metaTitle: "Reporting and Dashboard Automation for Brands",
+    metaDescription:
+      "Reporting and dashboard automation for brands: store, analytics, ad and checkout data in one warehouse, checked against real orders, with decisions a person approves.",
+    intro:
+      "When channel reports and orders disagree, I bring the data into one place, test it against the orders underneath, and turn it into a short list of actions a person approves.",
+    forWho: [
+      "Founders who no longer trust the numbers in their channel reports.",
+      "Brands spending on ads with no ranked view of what to change.",
+      "Teams building the same spreadsheet report every week.",
+    ],
+    pains: [
+      "Each platform claims the same sale.",
+      "The weekly report is rebuilt by hand and is late.",
+      "There are more possible ad changes than anyone can look at.",
+      "Nobody can say where a number on the dashboard came from.",
+    ],
+    builds: [
+      "Store, web analytics, ad platform and checkout data in one warehouse.",
+      "Reconciliation tests that compare reported figures with the underlying orders.",
+      "Dashboards built on the tested data.",
+      "A ranked list of actions, ordered by money at stake, where a person approves each one.",
+    ],
+    notIncluded: [
+      "Buying media or managing ad accounts day to day.",
+      "A promise that attribution will be exact. The work shows where it disagrees and by how much.",
+      "Changes to ads with no person approving them.",
+    ],
+    flowTitle: "From four sources to an approved action",
+    flow: ["Store, analytics, ads, checkout", "One warehouse", "Reconciliation tests", "Dashboards", "Ranked actions", "Person approves"],
+    flowNote: "The tests sit between the data and the dashboards, so a number that fails its check is flagged before anyone reads it.",
+    platforms: [
+      { name: "Postgres and dbt", note: "Used for the warehouse and its tested models." },
+      { name: "Metabase", note: "Used for dashboards on top of the warehouse." },
+      { name: "SQL", note: "Used throughout for the reconciliation tests." },
+    ],
+    experience:
+      "Two examples are live: attribution checked against orders at Green Soul, and Amazon ads recommendations where a person approves every action.",
+    process: [
+      { name: "Discovery", body: "We pick the one report you trust least and trace three of its numbers back to their source." },
+      { name: "Scope", body: "A written list of sources, the tests each must pass, and the decisions the reporting should support." },
+      { name: "Build", body: "Sources into the warehouse, then the tests, then the dashboards. In that order." },
+      { name: "Validation", body: "Reported figures are reconciled against orders, and the test run log is kept." },
+      { name: "Handover", body: "A runbook for the models and tests, and a walkthrough for whoever reads the dashboards." },
+    ],
+    proof: ["green-soul-attribution-checks", "amazon-ads-recommendations"],
+    faq: [
+      {
+        q: "Why do my channel reports not match my orders?",
+        a: "Each platform counts a sale by its own rules, so the same order can be claimed more than once. I check every source against the orders themselves and show where they differ.",
+      },
+      {
+        q: "Does this replace my analytics or ads dashboards?",
+        a: "No. It sits beside them, in a database you own, and tells you which of their numbers hold up against orders.",
+      },
+      {
+        q: "Will it tell us what to do?",
+        a: "It ranks possible actions by the money at stake. A person approves every recommendation, and nothing changes in an ad account on its own.",
+      },
+      {
+        q: "Where is the data stored?",
+        a: "In a warehouse on accounts you own. Access is scoped, and you can remove mine at any time.",
+      },
+    ],
+    safeguards: [
+      "A person approves every recommendation.",
+      "The warehouse runs on accounts you own.",
+      "Sources are connected with read access wherever that is enough.",
+    ],
+    related: ["business-process-automation", "website-and-shopify-development"],
+  },
+];
+
+export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
+/** The five capabilities in the hero's "What I build" list, in the owner's order. */
+export const heroIndex = services.slice(0, 5);

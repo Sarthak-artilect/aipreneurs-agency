@@ -1,0 +1,320 @@
+// The one canonical list of projects. The featured stops, the project cards and the case-study pages all read from here.
+//
+// Rules for this file:
+// - A status is an honest label and is never upgraded for effect.
+// - `links.live` is filled only with a URL Sarthak has confirmed. Leave it out and the UI shows no link.
+// - `caseStudy` exists only where there is enough confirmed material for a page of its own.
+// - Nothing here is a number, a metric or a client quote.
+// Open owner questions for this file are tracked in ../../../v2-review/needs-owner-input.md, never in public copy.
+
+import type { ServiceSlug } from "./services";
+
+export type Status =
+  | "LIVE"
+  | "PILOT"
+  | "PROTOTYPE"
+  | "CONCEPT"
+  | "PARTLY LIVE"
+  | "IN USE, PARTLY MANUAL"
+  | "IN BUILD";
+
+// Qualifiers are drawn with a dashed border so they never read as plain LIVE.
+export const QUALIFIERS: Status[] = ["PARTLY LIVE", "IN USE, PARTLY MANUAL"];
+
+export type Category = "web" | "ai" | "operations";
+export const CATEGORY_LABEL: Record<Category, string> = { web: "Website / store", ai: "AI", operations: "Operations" };
+
+export type CaseStudy = {
+  /** One or two sentences under the title. */
+  summary: string;
+  flowTitle: string;
+  flow: string[];
+  /** Where a person stays in the loop, or what is still done by hand. */
+  human: string;
+  /** Current state in plain words, with caveats. */
+  state: string;
+};
+
+export type Project = {
+  slug: string;
+  category: Category;
+  client: string;
+  title: string;
+  statuses: Status[];
+  problem: string;
+  built: string;
+  role: string;
+  note?: string;
+  /** Featured-work stop this project appears under (1 to 5). */
+  stop?: 1 | 2 | 3 | 4 | 5;
+  service: ServiceSlug;
+  /** `preview` is a public demo or preview address for work that is not launched. */
+  links?: { live?: string; preview?: string; social?: string };
+  /** One full-length capture of the home page, taken from the public site. It scrolls inside a frame on hover. `secs` = scroll time. */
+  shot?: { src: string; alt: string; width: number; height: number; secs: number; label: string };
+  caseStudy?: CaseStudy;
+};
+
+// Order = order on the page. Work that is live comes first.
+export const projects: Project[] = [
+  {
+    slug: "aipreneurs-school-shopify-store",
+    category: "web",
+    client: "AiPreneurs School",
+    title: "Shopify store with its own section system",
+    statuses: ["LIVE"],
+    problem: "A storefront the brand could keep extending section by section, without a rebuild each time.",
+    built: "A section-based design system, product and cart pages, and motion.",
+    role: "Scoped and built by me.",
+    stop: 1,
+    service: "website-and-shopify-development",
+    links: { live: "https://www.theaipreneurs.school/" },
+    shot: { src: "/work/aipreneurs-home-full.jpg", alt: "The full AiPreneurs School home page, from the headline down to the footer", width: 1000, height: 3371, secs: 9, label: "theaipreneurs.school" },
+    caseStudy: {
+      summary:
+        "A Shopify store for an AI education school, built as a set of reusable sections so new pages are assembled, not rebuilt.",
+      flowTitle: "How the store is put together",
+      flow: ["Section design system", "Collection pages", "Product page", "Cart", "Motion layer"],
+      human: "Sections are reusable blocks, so a new page is assembled from them in the theme editor instead of being coded from scratch.",
+      state: "Live at theaipreneurs.school. The home page on this page was captured from the public site.",
+    },
+  },
+  {
+    slug: "artilect-studio-website",
+    category: "web",
+    client: "Artilect, Dubai",
+    title: "Studio website",
+    statuses: ["IN BUILD"],
+    problem: "A studio site that had to carry 3D, motion and a project film.",
+    built: "Built in Next.js with 3D, scroll motion and a project film.",
+    role: "Scoped and built by me.",
+    note: "In build. Not launched yet.",
+    stop: 1,
+    service: "website-and-shopify-development",
+  },
+  {
+    slug: "green-soul-support-operation",
+    category: "operations",
+    client: "Green Soul",
+    title: "A support operation built around the ticket",
+    statuses: ["LIVE"],
+    problem: "Spare-part and assembly orders raised outside the support ticket, so the ticket never knew where the order was.",
+    built:
+      "Agents raise spare-part and assembly orders from the support ticket. The order goes from ticket to draft order, payment and warehouse, and its progress comes back to the same ticket.",
+    role: "Scoped and built by me. Vendor-owned parts are identified.",
+    note: "Paused once for a warehouse-sync failure; live again.",
+    stop: 4,
+    service: "business-process-automation",
+    caseStudy: {
+      summary:
+        "Spare-part and assembly orders are raised from inside the support ticket, and the order's progress is written back to that same ticket.",
+      flowTitle: "The path of one order",
+      flow: ["Support ticket", "Draft order", "Payment", "Warehouse", "Back to the ticket"],
+      human: "The order starts inside the support ticket. Payment and the warehouse step follow, and progress is written back to the ticket the customer is already on.",
+      state:
+        "Live. The flow was paused once after a warehouse-sync failure and is running again. Parts owned by a vendor are identified as theirs.",
+    },
+  },
+  {
+    slug: "artilect-client-approvals",
+    category: "operations",
+    client: "Artilect, Dubai",
+    title: "Client approvals with a recorded decision trail",
+    statuses: ["IN BUILD"],
+    problem: "Approvals given in messages, with no record of who agreed to which version.",
+    built: "Stage gates, link-based client approval and an audit trail.",
+    role: "Scoped and built by me.",
+    note: "In build. The portal is not live yet.",
+    stop: 4,
+    service: "ai-tools-for-teams",
+  },
+  {
+    slug: "green-soul-attribution-checks",
+    category: "operations",
+    client: "Green Soul",
+    title: "Checking attribution against the underlying orders",
+    statuses: ["LIVE"],
+    problem: "Channel reports that did not agree with the orders underneath them.",
+    built: "Store, web analytics, ad platform and checkout data in one warehouse, with reconciliation tests.",
+    role: "Scoped and built by me.",
+    stop: 4,
+    service: "data-analytics-and-reporting",
+  },
+  {
+    slug: "amazon-ads-recommendations",
+    category: "operations",
+    client: "Amazon ads",
+    title: "Amazon ads recommendations with human approval",
+    statuses: ["LIVE"],
+    problem: "Too many possible ad actions, with no ranking of which ones mattered.",
+    built: "Ranks actions by money at stake. A person approves every recommendation.",
+    role: "Scoped and built by me.",
+    service: "data-analytics-and-reporting",
+  },
+  {
+    slug: "rohit-khatri-ai-content-production",
+    category: "ai",
+    client: "Rohit Khatri AI",
+    title: "AI content production for founders",
+    statuses: ["IN USE, PARTLY MANUAL"],
+    problem: "A founder with a voice and no time to research, script, record, edit and publish every piece by hand.",
+    built:
+      "One repeatable pipeline: research, script, voice and avatar, edit and thumbnail. It runs the Rohit Khatri AI channel today, alongside a carousel engine that turns one prompt into branded slides.",
+    role: "Scoped and built by me.",
+    stop: 2,
+    service: "ai-content-production",
+    caseStudy: {
+      summary:
+        "One repeatable pipeline that takes a topic from research to a finished video and thumbnail. It runs the Rohit Khatri AI channel today.",
+      flowTitle: "From topic to finished piece",
+      flow: ["Research", "Script", "Voice and avatar", "Edit", "Thumbnail"],
+      human: "The pipeline is in use and partly manual: some of its steps are still done by hand.",
+      state: "In use, partly manual. A carousel engine that turns one prompt into branded slides runs alongside it.",
+    },
+  },
+  {
+    slug: "green-soul-voice-and-support-agents",
+    category: "ai",
+    client: "Green Soul",
+    title: "AI agents for support and cart recovery",
+    statuses: ["PILOT", "PARTLY LIVE"],
+    problem: "Support and abandoned-cart calls made by hand, and the same shopper questions arriving on WhatsApp, Instagram and the site.",
+    built:
+      "A voice agent for support and abandoned-cart calls, in pilot, and a shopping assistant on WhatsApp, Instagram and the site, partly live. Both hand off to the same helpdesk.",
+    role: "Scoped and built by me.",
+    stop: 3,
+    service: "ai-voice-and-support-agents",
+    caseStudy: {
+      summary:
+        "A voice agent for support and abandoned-cart calls, and a shopping assistant on chat channels. Both hand a conversation to the same helpdesk when a person is needed.",
+      flowTitle: "Two agents, one helpdesk",
+      flow: ["Call or chat arrives", "Agent answers", "Needs a person?", "Helpdesk ticket", "Human agent"],
+      human: "When the agent cannot finish a conversation it hands off to the helpdesk, where a person picks it up.",
+      state:
+        "The voice agent is in pilot. The shopping assistant on WhatsApp, Instagram and the site is partly live. No call recordings or customer details are shown here.",
+    },
+  },
+  {
+    slug: "artilect-rendering-with-input-gates",
+    category: "ai",
+    client: "Artilect, Dubai",
+    title: "Plain-English rendering with input gates",
+    statuses: ["IN BUILD"],
+    problem: "Studio staff asking for renders in plain English, with incomplete briefs reaching the image model.",
+    built: "A gatekeeper agent checks the inputs, an image model renders, and every delivery is versioned.",
+    role: "Scoped and built by me.",
+    note: "In build. Not in use at the studio yet.",
+    stop: 5,
+    service: "ai-tools-for-teams",
+  },
+  {
+    slug: "claude-to-cad-bridge",
+    category: "ai",
+    client: "AI tooling",
+    title: "Claude-to-CAD bridge",
+    statuses: ["PROTOTYPE"],
+    problem: "An AI can describe a drawing, but CAD software needs a real file it can open and send back.",
+    built: "An MCP server that lets an AI write real DXF drawings and round-trip them through CAD software.",
+    role: "Scoped and built by me.",
+    stop: 5,
+    service: "ai-tools-for-teams",
+  },
+  {
+    slug: "opus-edge-brand-to-store-theme",
+    category: "web",
+    client: "Opus Edge",
+    title: "Brand strategy to store theme",
+    statuses: ["PROTOTYPE"],
+    problem: "A brand idea with no strategy, design system or store behind it yet.",
+    built: "Strategy, a design system and a full store theme. Not a launched brand.",
+    role: "Scoped and built by me.",
+    note: "A preview store. Its photos are stock and its products, prices and reviews are samples.",
+    stop: 1,
+    service: "website-and-shopify-development",
+    links: { preview: "https://opusedge.in/" },
+    shot: { src: "/work/opus-edge-home-full.jpg", alt: "The full Opus Edge preview store home page, from the headline down to the footer", width: 1000, height: 2686, secs: 7, label: "opusedge.in · preview store" },
+  },
+  {
+    slug: "shopify-theme-rebuild",
+    category: "web",
+    client: "Shopify theme",
+    title: "A Shopify theme rebuilt under a deadline",
+    statuses: ["PROTOTYPE"],
+    problem: "An existing theme that had to be rebuilt cleanly, page for page, against a deadline.",
+    built: "A clean-room rebuild, checked page by page with automated visual diffs.",
+    role: "Scoped and built by me.",
+    service: "website-and-shopify-development",
+  },
+  {
+    slug: "urbanfiling-services-website",
+    category: "web",
+    client: "UrbanFiling",
+    title: "Services website",
+    statuses: ["PROTOTYPE"],
+    problem: "A services site that an audit found wanting, with enquiries that needed somewhere to land.",
+    built: "A static site rebuilt after an audit, with forms wired to a spreadsheet.",
+    role: "Scoped and built by me.",
+    service: "website-and-shopify-development",
+  },
+  {
+    slug: "green-soul-website-revamp",
+    category: "web",
+    client: "Green Soul",
+    title: "Website revamp",
+    statuses: ["CONCEPT"],
+    problem: "The brand's site needed a position and a design direction before a new theme made sense.",
+    built: "Positioning, competitor teardowns, a design direction and a new theme. Proposed work.",
+    role: "Scoped and drafted by me. Proposed, not yet commissioned.",
+    service: "website-and-shopify-development",
+  },
+];
+
+export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
+export const caseStudies = projects.filter((p) => p.caseStudy);
+/** Where a project's card or page lives. */
+export const projectHref = (p: Project) => (p.caseStudy ? `/work/${p.slug}` : `/#project-${p.slug}`);
+
+// The five featured stops. Websites and storefronts come first.
+export type Stop = { no: 1 | 2 | 3 | 4 | 5; title: string; line: string; service: ServiceSlug };
+export const stops: Stop[] = [
+  { no: 1, title: "Websites and storefronts", line: "Stores and sites built around how people actually buy.", service: "website-and-shopify-development" },
+  { no: 2, title: "AI content studio", line: "Research, script, voice and avatar, edit, thumbnail: one pipeline.", service: "ai-content-production" },
+  { no: 3, title: "Voice and support agents", line: "Voice and chat agents that hand off to the same helpdesk.", service: "ai-voice-and-support-agents" },
+  { no: 4, title: "Operations and workflow automation", line: "Work that moves between systems without losing its status or its owner.", service: "business-process-automation" },
+  { no: 5, title: "AI prototypes and applied tools", line: "Working prototypes that show what an AI tool can do before it is rolled out.", service: "ai-tools-for-teams" },
+];
+export const projectsAtStop = (no: number) => projects.filter((p) => p.stop === no);
+
+// Creative lab. `sketch` picks the code-drawn diagram for the card (see LabSketch); none is a sample of the work itself.
+export type LabStamp = "SPEC WORK" | "LIVE" | "PROTOTYPE";
+export type LabItem = { id: string; title: string; caption: string; stamp: LabStamp; proves: string; href?: string; hrefLabel?: string };
+export const lab: LabItem[] = [
+  { id: "micro-films", title: "AI micro-films", caption: "Short films made end to end with AI tools.", stamp: "SPEC WORK", proves: "Storyboard to finished cut" },
+  { id: "product-ad", title: "A product ad", caption: "A product ad produced entirely with AI tools.", stamp: "SPEC WORK", proves: "Concept, shots, edit" },
+  {
+    id: "carousel-engine",
+    title: "The carousel engine",
+    caption: "One prompt in, a branded carousel out. Part of the content pipeline.",
+    stamp: "LIVE",
+    proves: "Prompt to branded slides",
+    href: "/work/rohit-khatri-ai-content-production",
+    hrefLabel: "See the content pipeline",
+  },
+  { id: "document-engine", title: "The document engine", caption: "Long documents drafted and formatted from a short brief.", stamp: "LIVE", proves: "Brief to formatted pages" },
+  {
+    id: "linkedin-pipeline",
+    title: "Work-to-LinkedIn pipeline",
+    caption: "Finds the week's real wins and drafts posts from them. Nothing goes out unapproved.",
+    stamp: "PROTOTYPE",
+    proves: "Draft, approve, then post",
+  },
+  {
+    id: "cad-bridge",
+    title: "The CAD bridge",
+    caption: "An AI writes a real DXF drawing and CAD software opens it.",
+    stamp: "PROTOTYPE",
+    proves: "Prompt to a real drawing file",
+    href: "/#project-claude-to-cad-bridge",
+    hrefLabel: "See the project",
+  },
+];
