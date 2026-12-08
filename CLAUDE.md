@@ -1,8 +1,8 @@
-# The AiPreneurs Site
+# Aipreneurs Agency Site
 
-New website for The AiPreneurs, built with Sarthak's Development Engine. We turn the brief into a conversion-planned, animated working site and take it to launch.
+New website for Aipreneurs Agency, built with Sarthak's Development Engine. We turn the brief into a conversion-planned, animated working site and take it to launch. The project is named Aipreneurs Agency; the site's visitor-facing brand stays "The AiPreneurs" (source/brand.json) unless the owner changes it there.
 
-- **This folder and repo are The AiPreneurs only.** Every site has its own folder and private repo. The engine (and its library) was copied in from `01_Projects/Development-Engine` (version in `ENGINE.json`). Never touch other sites' folders.
+- **This folder and repo are Aipreneurs Agency only.** Every site has its own folder and private repo. The engine (and its library) was copied in from `01_Projects/Development-Engine` (version in `ENGINE.json`). Never touch other sites' folders.
 - **Session start:** `/develop the-aipreneurs` loads this file, `HANDOFF.md`, `WORKFLOW.md`, `clients/the-aipreneurs/BRIEF.md` and the client folder, then works out the current stage.
 - **Repo:** `Sarthak-artilect/the-aipreneurs-site` (private), branch `main`. The gh account must be Sarthak-artilect (never AIPRENEURS07).
 - **Workflow:** `WORKFLOW.md` (stages 0–9, with an owner gate after direction and copy). Library of proven patterns, motion recipes, conversion patterns and design references: `library/`.

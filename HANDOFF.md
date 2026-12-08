@@ -1,4 +1,4 @@
-# Handoff — The AiPreneurs site
+# Handoff — Aipreneurs Agency site
 > Last updated: 2026-10-28 · Stage: **Run B done (stages 6–7) → stage 8: staging deploy + client review**
 
 ## State

@@ -1,6 +1,6 @@
-# The AiPreneurs Site
+# Aipreneurs Agency Site
 
-New website for The AiPreneurs: brief → conversion plan → research → direction + copy → working animated site → launch. Private repo; the brand owns its images and copy.
+New website for Aipreneurs Agency: brief → conversion plan → research → direction + copy → working animated site → launch. Private repo; the brand owns its images and copy.
 
 Start or resume a session with `/develop the-aipreneurs`. Workflow: `WORKFLOW.md`. Current state: `HANDOFF.md`. Brief: `clients/the-aipreneurs/BRIEF.md`.
 

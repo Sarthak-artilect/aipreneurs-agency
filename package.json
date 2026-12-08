@@ -1,8 +1,8 @@
 {
-  "name": "the-aipreneurs-site",
+  "name": "aipreneurs-agency-site",
   "private": true,
   "type": "module",
-  "description": "The AiPreneurs website: brief -> conversion plan -> direction + copy -> working site -> launch.",
+  "description": "Aipreneurs Agency website: brief -> conversion plan -> direction + copy -> working site -> launch.",
   "scripts": {
     "intake": "node engine/tools/intake.js",
     "import": "node engine/import/index.js",
