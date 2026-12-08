@@ -1,8 +1,10 @@
-# Aipreneurs Agency Site
+# Aipreneurs Agency
 
-New website for Aipreneurs Agency: brief → conversion plan → research → direction + copy → working animated site → launch. Private repo; the brand owns its images and copy.
+The agency's home: `AGENCY.md` (the game) · `brands/BRANDS.md` (every brand, its deck and site structure) · `clients/the-aipreneurs/` (the agency's own site) · `gpt/` (ChatGPT context). Private repo.
 
-Start or resume a session with `/develop the-aipreneurs`. Workflow: `WORKFLOW.md`. Current state: `HANDOFF.md`. Brief: `clients/the-aipreneurs/BRIEF.md`.
+Resume with `/syncup` in this folder. Current state: `HANDOFF.md`. Agency site workflow: `WORKFLOW.md`. Brief: `clients/the-aipreneurs/BRIEF.md`.
+
+Agency site commands:
 
 ```bash
 npm ci && npx playwright install chromium

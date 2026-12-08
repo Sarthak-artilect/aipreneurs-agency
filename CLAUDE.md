@@ -1,12 +1,22 @@
-# Aipreneurs Agency Site
+# Aipreneurs Agency
 
-New website for Aipreneurs Agency, built with Sarthak's Development Engine. We turn the brief into a conversion-planned, animated working site and take it to launch. The project is named Aipreneurs Agency; the site's visitor-facing brand stays "The AiPreneurs" (source/brand.json) unless the owner changes it there.
+The agency's home: every brand we work on is mapped here, and the agency's own website is built here with Sarthak's Development Engine. The goal is to make the agency successful. The one-page picture is `AGENCY.md`.
 
-- **This folder and repo are Aipreneurs Agency only.** Every site has its own folder and private repo. The engine (and its library) was copied in from `01_Projects/Development-Engine` (version in `ENGINE.json`). Never touch other sites' folders.
-- **Session start:** `/develop the-aipreneurs` loads this file, `HANDOFF.md`, `WORKFLOW.md`, `clients/the-aipreneurs/BRIEF.md` and the client folder, then works out the current stage.
-- **Repo:** `Sarthak-artilect/the-aipreneurs-site` (private), branch `main`. The gh account must be Sarthak-artilect (never AIPRENEURS07).
-- **Workflow:** `WORKFLOW.md` (stages 0–9, with an owner gate after direction and copy). Library of proven patterns, motion recipes, conversion patterns and design references: `library/`.
-- **Facts:** only from `clients/the-aipreneurs/source/` (brief answers, dropped files, optional import); gaps are in `source/missing.md`. Never invent products, prices, reviews, numbers, press or claims. Copy lives in `design/COPY.md` and every claim in it traces to `source/`.
+- **Layout:**
+  | Path | What |
+  |---|---|
+  | `AGENCY.md` | The game: offer, how we win work, Rohit's bar ("it has to sell, not just look fancy"), the new 1-on-1 way |
+  | `brands/BRANDS.md` | Every brand: group, website, preview, decks, code folder, last commit |
+  | `brands/<slug>/` | `BRAND.md` (status card, site structure, last handoff, 1-on-1 plan) and `deck/` (every deck version, dated) |
+  | `clients/the-aipreneurs/` | The agency's own site (Development Engine; the build tools expect this path) |
+  | `engine/` · `library/` | Development Engine copy (version in `ENGINE.json`) |
+  | `gpt/` | ChatGPT context exports and returned briefs (`/gpt`) |
+- **One brand at a time, 1-on-1** (owner, 2026-12-08). No shared recipe across brands; every page is judged on whether it sells. Each brand's code stays in its own folder and repo (paths in its card) until its 1-on-1 decides otherwise. Reading a brand folder is fine; change it only in that brand's own session.
+- **Think with ChatGPT, build with Claude:** `/gpt` writes `gpt/CHATGPT_CONTEXT.md` → owner pastes it into ChatGPT → the returned brief goes into `gpt/` → `/gpt import <file>` → owner approves → implement through the project's gates.
+- **Session start:** `/syncup` in this folder (reads `HANDOFF.md`). `/develop` only finds `*-site` folders, so it no longer opens this one.
+- **Repo:** `Sarthak-artilect/aipreneurs-agency` (private), branch `main`. The gh account must be Sarthak-artilect (never AIPRENEURS07). If another account is active, push with Sarthak-artilect's token rather than switching the global account.
+- **Agency site workflow:** `WORKFLOW.md` (stages 0–9, with an owner gate after direction and copy). The site's visitor-facing brand stays "The AiPreneurs" (`source/brand.json`) unless the owner changes it there.
+- **Facts:** agency facts only from `clients/the-aipreneurs/source/`; brand facts from that brand's own folder. Never invent products, prices, reviews, numbers, press or claims. Copy lives in `design/COPY.md` and every claim traces to `source/`.
 - **Conversion:** `strategy/CONVERSION-PLAN.md` names each page's primary action and proof. The conversion reviewer judges every page in every loop round.
-- **Communication:** Sarthak prefers visual, short answers (tables, lists) and option choices over open questions. Ask only the missing required brief rows, 3–4 per turn.
+- **Communication:** Sarthak prefers visual, short answers (tables, lists) and option choices over open questions.
 - After a work block, update `HANDOFF.md` and push.

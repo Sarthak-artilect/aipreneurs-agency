@@ -1,6 +1,61 @@
-# Handoff — Aipreneurs Agency site
-> Last updated: 2026-10-28 · Stage: **Run B done (stages 6–7) → stage 8: staging deploy + client review**
+# Session Handoff — Aipreneurs Agency
+> Last updated: 2026-12-08 14:45 local · Handed off by /handoff
+> Resume with: `/syncup` in this directory
 
+<!-- resume-card v1 -->
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-08 14:45 +05:30 · **Snapshot:** snap-20261208T091426Z-026949
+**Task:** turn this folder into the agency hub: brand map, decks, ChatGPT context · **Workstream:** agency operations
+**Verified state:** `brands/` maps 18 brands (13 outreach, 5 direct) + 7 decks; `AGENCY.md` written; GPT Bridge export `ask`. No brand's final site is approved by Rohit.
+**Next 3:** 1. Paste `gpt/CHATGPT_CONTEXT.md` into ChatGPT, save its brief in `gpt/` 2. `/gpt import <file>` 3. Pick the first 1-on-1 brand
+**Blockers:** none
+**Decisions pending (owner):** first brand for 1-on-1 · Artilect Designs group (outreach vs own) · what the agency's own site becomes
+**Key files:** `AGENCY.md`, `brands/BRANDS.md`, `gpt/CHATGPT_CONTEXT.md`
+**Verification:** `registry.py validate` ok (7 entries) · `gpt-bridge.py status` registered, policy ask
+**More:** see "## State right now" below
+<!-- /resume-card -->
+
+## What this work is about
+The agency now runs from this folder. Until 2026-12-08 every brand was revamped with the same `/revamp` recipe and pitched by cold email; Rohit's verdict is that the sites look fancy but do not sell. The new way: one brand at a time, 1-on-1, sell first; think with ChatGPT (`/gpt`), build with Claude.
+
+## State right now
+- Done this session:
+  - Project renamed to Aipreneurs Agency (labels, then folder and repo; see Environment).
+  - `brands/BRANDS.md` + `brands/<slug>/BRAND.md` for 18 brands: group, website, what they sell (home meta from the crawl), preview, code folder/repo/last commit, site structure (pages from `client.json`), last handoff's next steps (verbatim), empty 1-on-1 plan.
+  - Decks copied, dated: Kritika Khurana Jewels (3), Only What's Needed (3), Sarkar (1, draft not for sending).
+  - `AGENCY.md`: what the agency is, how we won work, the problem, the new way, open questions for ChatGPT.
+  - `CLAUDE.md` and `README.md` rewritten for the agency hub.
+  - Registry: entry `aipreneurs-agency` in `00_System/projects.json`, export `ask`, real brand names and websites allowed (owner, 2026-12-08).
+  - `/gpt` full context export: `gpt/CHATGPT_CONTEXT.md`.
+- In progress: nothing half-done.
+- Not started: any 1-on-1 brand work; moving brand code folders in (decided per brand at its 1-on-1).
+
+## Key decisions made (and why)
+- Brands are **mapped, not moved** (owner pick A): ~150 uncommitted changes sit across 11 brand repos and every brand runs tools through `../Revamp-Engine`; moving them would break running work.
+- "Blick" in the owner's note = **Pique** (owner). Direct, not cold email: Viralfind, Pique, Rohit's site, Sarthak's sites. Everything else was cold outreach.
+- ChatGPT context carries **actual brand names, websites and context** (owner). Contact details stay masked.
+- The site's visitor-facing brand stays "The AiPreneurs" (owner, earlier this session).
+
+## Files touched
+- New: `AGENCY.md`, `brands/` (BRANDS.md, 18 BRAND.md, 7 PDFs), `gpt/` (bridge output).
+- Changed: `CLAUDE.md`, `README.md`, `HANDOFF.md`, `package.json`, `clients/the-aipreneurs/client.json` (name only).
+- Outside the repo: `00_System/projects.json` (new entry), Claude memory folder copied to the new path.
+
+## Environment / setup notes
+- Rename (last step of this session): folder → `01_Projects/aipreneurs-agency`, repo → `Sarthak-artilect/aipreneurs-agency`, registry `path` updated. Reopen VS Code at the new folder. `/develop` only finds `*-site` folders; resume with `/syncup`.
+- gh: active account may be `sarthakd07`; push with `gh auth token --user Sarthak-artilect` via a one-off credential helper instead of switching accounts.
+- Brand card generator was a session script (not kept); cards are plain markdown, edit them by hand.
+
+## Next steps (ordered)
+1. Owner reviews `gpt/CHATGPT_CONTEXT.md`, pastes it into ChatGPT, saves the returned brief in `gpt/`.
+2. `/gpt import gpt/<brief>.md` → owner approves or rejects each item.
+3. First 1-on-1 brand: fill `brands/<slug>/BRAND.md` → "1-on-1 plan", then work in that brand's folder.
+
+## Open questions
+- Which brand goes first 1-on-1, and the order after it.
+- Artilect Designs: cold outreach or own/partner? (filed under outreach by the owner's rule)
+- What the agency's own site becomes (built concept dropped 2026-10-31; a green Revamp version waits for a verdict).
+
+## Agency site (Development Engine) — history
 ## State
 | Stage | Status |
 |---|---|
