@@ -4,8 +4,8 @@
 #   sh tools/stage-final.sh
 #   vercel deploy --prod --yes --scope articlect --cwd deploy/the-aipreneurs-hero-c
 # A separate Vercel project: it never touches the live site's project (the-aipreneurs-green) or its source folder.
-# 11 Dec: Vercel blocked that upload from inside this repo ("couldn't find a Git account for the commit author": the
-# repo's commits carry a machine-local email). How to upload is the owner's call; see LAUNCH-TRACKER.md, section 2a.
+# Vercel reads the last commit's author: it blocks the upload when that email matches no Git account it knows
+# (11 Dec: a machine-local email). This repo's git email is set since then; keep it set.
 # full-site/ is a copy of ../../../../../the-aipreneurs-revamp/clients/the-aipreneurs-green (preview + client.json + the four
 # source JSON files it imports), with one new section, src/sections/hero-c, and one changed line in src/pages/home.js.
 set -e
