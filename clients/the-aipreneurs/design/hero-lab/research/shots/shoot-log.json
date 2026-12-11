@@ -1,0 +1,468 @@
+{
+ "lusion": {
+  "url": "https://lusion.co/",
+  "at": "2026-12-10T10:30:07.067Z",
+  "desk": {
+   "status": 200,
+   "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+   "h1": [
+    "We create 3D visual storytelling and interactive web experiences that help brands stand out"
+   ],
+   "canvas": 3,
+   "video": 0,
+   "height": 900,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+   "h1": [
+    "We create 3D visual storytelling and interactive web experiences that help brands stand out"
+   ],
+   "canvas": 3,
+   "video": 0,
+   "height": 844,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "bia": {
+  "url": "https://www.buildinamsterdam.com/",
+  "at": "2026-12-10T10:30:33.152Z",
+  "desk": {
+   "status": 200,
+   "title": "Build in Amsterdam",
+   "h1": [
+    "WE BUILDBRANDS &DIGITALFLAGSHIPSTORES"
+   ],
+   "canvas": 0,
+   "video": 1,
+   "height": 1036,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Build in Amsterdam",
+   "h1": [
+    "WE BUILDBRANDS &DIGITALFLAGSHIPSTORES"
+   ],
+   "canvas": 0,
+   "video": 1,
+   "height": 1688,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "rejouice": {
+  "url": "https://www.rejouice.com/",
+  "at": "2026-12-10T10:30:58.491Z",
+  "desk": {
+   "status": 200,
+   "title": "REJOUICE® | The Growth Accelerator",
+   "h1": [],
+   "canvas": 0,
+   "video": 9,
+   "height": 8606,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "REJOUICE® | The Growth Accelerator",
+   "h1": [],
+   "canvas": 0,
+   "video": 9,
+   "height": 5214,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "dogstudio": {
+  "url": "https://dogstudio.co/",
+  "at": "2026-12-10T10:31:22.854Z",
+  "desk": {
+   "status": 200,
+   "title": "Dogstudio. Multidisciplinary Creative Studio.",
+   "h1": [
+    "Dogstudio"
+   ],
+   "canvas": 1,
+   "video": 0,
+   "height": 3800,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Dogstudio. Multidisciplinary Creative Studio.",
+   "h1": [
+    "Dogstudio"
+   ],
+   "canvas": 0,
+   "video": 0,
+   "height": 4470,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "basement": {
+  "url": "https://basement.studio/",
+  "at": "2026-12-10T10:31:48.788Z",
+  "desk": {
+   "status": 200,
+   "title": "basement.studio | We make cool shit that performs.",
+   "h1": [
+    "A digital studio & branding powerhouse making cool shit that performs"
+   ],
+   "canvas": 2,
+   "video": 0,
+   "height": 6714,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "basement.studio | We make cool shit that performs.",
+   "h1": [
+    "A digital studio & branding powerhouse making cool shit that performs"
+   ],
+   "canvas": 1,
+   "video": 0,
+   "height": 5296,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "immersiveg": {
+  "url": "https://immersive-g.com/",
+  "at": "2026-12-10T10:37:19.933Z",
+  "desk": {
+   "status": 200,
+   "title": "Immersive Garden",
+   "h1": [],
+   "canvas": 12,
+   "video": 0,
+   "height": 900,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Immersive Garden",
+   "h1": [],
+   "canvas": 12,
+   "video": 0,
+   "height": 844,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "arqui9": {
+  "url": "https://www.arqui9.com/",
+  "at": "2026-12-10T10:33:15.441Z",
+  "desk": {
+   "status": 200,
+   "title": "Award Winning 3D Creative Agency | London - Arqui9",
+   "h1": [
+    "VISUALISING THIS WORLD AND THE NEXT"
+   ],
+   "canvas": 0,
+   "video": 10,
+   "height": 14774,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Award Winning 3D Creative Agency | London - Arqui9",
+   "h1": [
+    "VISUALISING THIS WORLD AND THE NEXT"
+   ],
+   "canvas": 0,
+   "video": 10,
+   "height": 14207,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "cuberto": {
+  "url": "https://cuberto.com/",
+  "at": "2026-12-10T10:33:40.231Z",
+  "desk": {
+   "status": 200,
+   "title": "Cuberto | Digital Design & Development Agency",
+   "h1": [
+    "Digital design & development agency"
+   ],
+   "canvas": 0,
+   "video": 11,
+   "height": 13249,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Cuberto | Digital Design & Development Agency",
+   "h1": [
+    "Digital design & development agency"
+   ],
+   "canvas": 0,
+   "video": 11,
+   "height": 17969,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "freight": {
+  "url": "https://studiofreight.com/",
+  "at": "2026-12-10T10:34:04.102Z",
+  "desk": {
+   "status": 200,
+   "title": "Studio Freight",
+   "h1": [
+    "Moving Missions Forward"
+   ],
+   "canvas": 0,
+   "video": 0,
+   "height": 900,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Studio Freight",
+   "h1": [
+    "Moving Missions Forward"
+   ],
+   "canvas": 0,
+   "video": 0,
+   "height": 844,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "locomotive": {
+  "url": "https://locomotive.ca/",
+  "at": "2026-12-10T10:36:56.719Z",
+  "desk": {
+   "status": 403,
+   "title": "Just a moment...",
+   "h1": [
+    "locomotive.ca"
+   ],
+   "canvas": 0,
+   "video": 0,
+   "height": 900,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 403,
+   "title": "Just a moment...",
+   "h1": [
+    "locomotive.ca"
+   ],
+   "canvas": 0,
+   "video": 0,
+   "height": 844,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "um": {
+  "url": "https://um.marketing/",
+  "at": "2026-12-10T10:35:58.283Z",
+  "desk": {
+   "status": 200,
+   "title": "Shopify Marketing Agency | UM — 200+ Shopify Brands Scaled",
+   "h1": [
+    "DELIVERING SALES GROWTH REVENUE FOR SHOPIFY STORES"
+   ],
+   "canvas": 0,
+   "video": 0,
+   "height": 31451,
+   "gen": "WordPress 7.2",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Shopify Marketing Agency | UM — 200+ Shopify Brands Scaled",
+   "h1": [
+    "DELIVERING SALES GROWTH REVENUE FOR SHOPIFY STORES"
+   ],
+   "canvas": 0,
+   "video": 0,
+   "height": 28442,
+   "gen": "WordPress 7.2",
+   "errors": []
+  }
+ },
+ "evolve": {
+  "url": "https://madeinevolve.com/",
+  "at": "2026-12-10T10:36:30.864Z",
+  "desk": {
+   "status": 200,
+   "title": "eCommerce Innovation Agency · Shopify Plus | Made in Evolve",
+   "h1": [
+    "ALREADY TOMORROW. NOBODY NOTICES."
+   ],
+   "canvas": 10,
+   "video": 7,
+   "height": 6583,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "eCommerce Innovation Agency · Shopify Plus | Made in Evolve",
+   "h1": [
+    "ALREADY TOMORROW NOBODY NOTICES"
+   ],
+   "canvas": 10,
+   "video": 7,
+   "height": 7978,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "aino": {
+  "url": "https://aino.agency/",
+  "at": "2026-12-10T10:39:00.224Z",
+  "desk": {
+   "status": 200,
+   "title": "Aino — Design & Technology Agency",
+   "h1": [
+    "A design and technology agency in Scandinavia. We design and build online stores for fashion and lifestyle brands."
+   ],
+   "canvas": 0,
+   "video": 1,
+   "height": 6565,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Aino — Design & Technology Agency",
+   "h1": [
+    "A design and technology agency in Scandinavia. We design and build online stores for fashion and lifestyle brands."
+   ],
+   "canvas": 0,
+   "video": 1,
+   "height": 5820,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "igloo": {
+  "url": "https://www.igloo.inc/",
+  "at": "2026-12-10T10:39:23.762Z",
+  "desk": {
+   "status": 200,
+   "title": "Igloo Inc.",
+   "h1": [],
+   "canvas": 0,
+   "video": 0,
+   "height": 900,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Igloo Inc.",
+   "h1": [],
+   "canvas": 0,
+   "video": 0,
+   "height": 844,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "gorgias": {
+  "url": "https://www.gorgias.com/",
+  "at": "2026-12-10T10:39:47.442Z",
+  "desk": {
+   "status": 200,
+   "title": "The Conversational AI platform for Ecommerce | Gorgias",
+   "h1": [
+    "Conversations that change everything."
+   ],
+   "canvas": 0,
+   "video": 1,
+   "height": 9448,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "The Conversational AI platform for Ecommerce | Gorgias",
+   "h1": [
+    "Conversations that change everything."
+   ],
+   "canvas": 0,
+   "video": 1,
+   "height": 10584,
+   "gen": "",
+   "errors": []
+  }
+ },
+ "rep": {
+  "url": "https://www.hellorep.ai/",
+  "at": "2026-12-10T10:40:12.527Z",
+  "desk": {
+   "status": 200,
+   "title": "Behavioral AI Sales and Support Agent for Shopify | REP AI",
+   "h1": [
+    "The AI that reads every shopper and acts at the right moment"
+   ],
+   "canvas": 0,
+   "video": 7,
+   "height": 13039,
+   "gen": "Webflow",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "Behavioral AI Sales and Support Agent for Shopify | REP AI",
+   "h1": [
+    "The AI that reads every shopper and acts at the right moment"
+   ],
+   "canvas": 0,
+   "video": 7,
+   "height": 17399,
+   "gen": "Webflow",
+   "errors": []
+  }
+ },
+ "relume": {
+  "url": "https://www.relume.io/",
+  "at": "2026-12-10T10:40:36.649Z",
+  "desk": {
+   "status": 200,
+   "title": "AI Website Builder for Small Business | Relume",
+   "h1": [
+    "Fastest AI website builder for simple marketing sites",
+    "Build a marketing site you’d actually publish"
+   ],
+   "canvas": 1,
+   "video": 1,
+   "height": 8726,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "AI Website Builder for Small Business | Relume",
+   "h1": [
+    "Fastest AI website builder for simple marketing sites",
+    "Build a marketing site you’d actually publish"
+   ],
+   "canvas": 1,
+   "video": 2,
+   "height": 12292,
+   "gen": "",
+   "errors": []
+  }
+ }
+}

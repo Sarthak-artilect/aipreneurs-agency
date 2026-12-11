@@ -1,0 +1,63 @@
+/* Rohit rises (§4.10). Paper section; a black lid with a dome edge lifts off it. */
+.founder { --dome-h: calc(var(--section-y) * 1.1 + 22svh); position: relative; background: var(--paper); color: #000; padding: var(--dome-h) 0 calc(var(--section-y) * .6); overflow: clip; isolation: isolate; }
+/* The black lid lives in the section's top padding only, under the content: at any scroll state (and in a still) it
+   can never cover the portrait or the name. */
+.founder__cover {
+  position: absolute; left: -10%; right: -10%; top: 0; height: var(--dome-h); z-index: 1; pointer-events: none;
+  background: #000; border-radius: 0 0 50% 50% / 0 0 100% 100%; transform-origin: 50% 0;
+}
+.founder__grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-5); align-items: end; padding: 0 var(--gutter); max-width: var(--max); margin-inline: auto; }
+.founder__portrait { grid-column: 1 / span 5; position: relative; justify-self: start; width: min(100%, 560px); }
+.founder__img { position: relative; overflow: hidden; aspect-ratio: 560 / 522; background: #ebebe8; }
+.founder__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.founder__blade { position: absolute; left: 0; top: 0; height: 100%; background: var(--band-2); visibility: hidden; pointer-events: none; z-index: 3; will-change: transform; }
+.founder__text { grid-column: 6 / span 7; display: grid; gap: var(--s-4); position: relative; z-index: 2; }
+.founder__name { font: 600 min(8.2vw, 148px)/.9 var(--display); letter-spacing: -.04em; white-space: nowrap; }
+.founder__role { font: 500 var(--fs-lg)/1.3 var(--body); color: var(--ink-paper-dim); }
+.founder__say { font: 600 clamp(24px, 2.5vw, 42px)/1.12 var(--display); letter-spacing: -.02em; color: var(--ember-text); text-wrap: balance; max-width: 16em; }
+/* his path so far: earlier steps as outlined chips, the agency filled */
+.founder__path { list-style: none; padding: 0; margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.founder__path li { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s-4); border: 1px solid rgb(0 0 0 / .2); border-radius: var(--radius-pill); font: 600 15px/1.2 var(--body); white-space: nowrap; }
+.founder__path li.is-now { background: var(--cta); border-color: var(--cta); color: #fff; }
+.founder__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font: 500 var(--fs-lg)/1.4 var(--body); color: var(--ember-text); }
+.founder__links a { padding-block: 4px; }
+/* under the portrait: three proofs in large type (audience, newsletter, team) */
+/* Owner 2026-11-23: black, not green, and small enough that the portrait, the words and these three all show on one
+   laptop screen (measured: the block was 736 px tall in a 718 px space on a 1440 x 790 window, so this row was cut). */
+.founder .founder__proofs { position: relative; z-index: 2; list-style: none; max-width: var(--max); margin: var(--s-6) auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.founder__proofs li { display: grid; gap: 6px; align-content: start; padding-top: var(--s-4); border-top: 1px solid rgb(0 0 0 / .22); }
+.founder__big { font: 600 clamp(32px, min(3.4vw, 6.4svh), 56px)/1 var(--display); letter-spacing: -.03em; color: #000; white-space: nowrap; }
+.founder__proof { font: 400 var(--fs-base)/1.4 var(--body); color: #3d3c38; max-width: 24em; text-wrap: pretty; }
+.founder :focus-visible { outline-color: var(--brand); }
+
+/* Desktop (fix r3): a shorter lid, so the portrait is on screen when the blade passes at the section's top 70 %. */
+/* Owner review 2026-10-31: the name never crosses the portrait (the R vanished into the black shirt), and the text
+   sits level with the portrait, so nothing is left empty above it. */
+@media (min-width: 768px) {
+  .founder { --dome-h: calc(var(--section-y) * .5 + 6svh); }
+  .founder__grid { align-items: center; }
+  /* one screen: the portrait and the type take their size from the window's height as well as its width */
+  .founder__portrait { width: min(100%, 560px, 54svh * 560 / 522); }
+  .founder__name { font-size: min(8.2vw, 148px, 14svh); }
+  .founder__say { font-size: min(clamp(24px, 2.5vw, 42px), 5svh); }
+  .founder__text { gap: min(var(--s-4), 1.8svh); }
+  .founder__path { margin-top: 0; }
+  .founder__path li { min-height: 36px; }
+}
+@media (max-width: 767px) {
+  .founder__grid { grid-template-columns: 1fr; gap: var(--s-6); }
+  .founder__portrait, .founder__text { grid-column: 1; }
+  .founder__portrait { width: 100%; max-width: 560px; }
+  .founder__name { font-size: 13.4vw; margin-left: 0; white-space: nowrap; }
+  .founder__say { font-size: 7vw; }
+  .founder__path li { white-space: normal; padding-block: var(--s-2); }
+  .founder .founder__proofs { margin-top: var(--s-7); grid-template-columns: 1fr; gap: var(--s-5); }
+  .founder__big { font-size: 11vw; }
+}
+@media (prefers-reduced-motion: reduce) { .founder__cover { display: none; } .founder { --dome-h: calc(var(--section-y) * 1.1); } }
+html:not(.js) .founder__cover { display: none; }
+html:not(.js) .founder { --dome-h: calc(var(--section-y) * 1.1); }
+
+/* Responsive audit 2026-10-31: tablets, and phones held sideways. */
+@media (min-width: 768px) and (max-width: 1100px) { .founder__name { font-size: 7.4vw; } .founder .founder__proofs { gap: var(--s-5); } }
+@media (min-width: 768px) and (max-height: 560px) { .founder__portrait { width: min(100%, 44svh + 120px); } }

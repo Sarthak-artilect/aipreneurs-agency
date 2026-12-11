@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero A: The mark is the map</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Hero A. Idea: the cover stays (logo above three lines), and the logo's three chevrons become Today, Next, Ahead.
+   One screen, no scroll-jacking. Nothing moves until a chevron is pointed at or tapped. */
+.a-hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: calc(var(--header-h) + 8px) var(--gutter) clamp(18px, 3svh, 30px); overflow: hidden; isolation: isolate; }
+.a-stage { display: grid; align-content: center; justify-items: center; gap: clamp(10px, 2.2svh, 24px); min-height: 0; }
+
+/* the axis: one hairline through the apex of the chevrons; it fills toward the right as the brand moves ahead */
+.a-axis { position: absolute; left: 0; right: 0; top: var(--axis-y, 40%); height: 1px; z-index: -1; pointer-events: none; }
+.a-axis::before { content: ""; position: absolute; left: 0; width: var(--axis-l, 30%); top: 0; height: 1px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .28) 0 6px, transparent 6px 14px); }
+.a-axis::after { content: ""; position: absolute; left: var(--axis-r, 70%); right: 0; top: 0; height: 1px; background: linear-gradient(90deg, var(--metal), rgb(43 213 126 / .1)); transform-origin: left; transform: scaleX(var(--axis-k, 0)); transition: transform .9s var(--ease-out); }
+
+/* the mark */
+.a-mark { display: grid; justify-items: center; gap: clamp(6px, 1.2svh, 12px); }
+.a-mark__svg { height: clamp(150px, 27svh, 300px); width: auto; overflow: visible; }
+.a-c { transform-box: fill-box; transform-origin: center; transition: transform .7s var(--ease-out); cursor: pointer; }
+.a-c__base { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.a-c__hatch { fill: url(#a-hatch); opacity: 0; transition: opacity .5s var(--ease-out); }
+.a-c__fill { fill: #fff; clip-path: inset(0 0 0 0); transition: clip-path .75s var(--ease-out), fill .45s var(--ease-out); }
+.a-c__ghost { fill: none; stroke: var(--metal); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; }
+.a-c__hit { fill: transparent; stroke: transparent; stroke-width: 14; }
+.a-c:focus { outline: none; } /* the chevron lighting up is its own focus state; the three buttons under it carry the keyboard ring */
+/* to come: the fill is wiped away and the drafting hatch shows */
+[data-step="1"] .a-c--2 .a-c__fill, [data-step="1"] .a-c--3 .a-c__fill, [data-step="2"] .a-c--3 .a-c__fill { clip-path: inset(0 100% 0 0); }
+[data-step="1"] .a-c--2 .a-c__hatch, [data-step="1"] .a-c--3 .a-c__hatch, [data-step="2"] .a-c--3 .a-c__hatch { opacity: 1; }
+/* reached: glow green */
+[data-step="1"] .a-c--1 .a-c__fill, [data-step="2"] .a-c--1 .a-c__fill, [data-step="2"] .a-c--2 .a-c__fill, [data-step="3"] .a-c__fill { fill: var(--metal); }
+/* the active chevron leans forward */
+[data-step="1"] .a-c--1, [data-step="2"] .a-c--2, [data-step="3"] .a-c--3 { transform: translateX(3.2%); }
+.a-c.is-kick .a-c__ghost { animation: a-ghost .7s var(--ease-out) both; }
+.a-c.is-kick .a-c__ghost:nth-of-type(2) { animation-delay: .05s; --gx: -9%; }
+.a-c.is-kick .a-c__ghost:nth-of-type(3) { animation-delay: .1s; --gx: -15%; }
+@keyframes a-ghost { from { opacity: .7; transform: translateX(0); } to { opacity: 0; transform: translateX(var(--gx, -4%)); } }
+.a-c__ghost { transform-box: fill-box; }
+
+/* Today, Next, Ahead: real buttons under the chevrons */
+.a-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(100%, 420px); }
+.a-step { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; border: 1px solid transparent; font: 500 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgb(255 255 255 / .72); transition: color .24s, border-color .24s, background-color .24s; }
+.a-step i { font-style: normal; color: var(--metal); }
+.a-step:hover, .a-step[aria-pressed="true"] { color: #fff; border-color: rgb(255 255 255 / .28); background: rgb(255 255 255 / .06); }
+.a-step[aria-pressed="true"] { border-color: var(--metal); }
+
+/* the words: the cover's three lines at rest, one chapter when a chevron is active */
+.a-words { position: relative; width: 100%; display: grid; justify-items: center; text-align: center; }
+.a-panel { grid-area: 1 / 1; display: grid; justify-items: center; align-content: start; gap: clamp(10px, 1.6svh, 18px); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .35s var(--ease-out), transform .5s var(--ease-out), visibility 0s .35s; }
+.a-panel.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: .08s, .08s, 0s; }
+.a-h { font: 600 clamp(38px, min(6.4vw, 11svh), 124px)/.93 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+.a-h span { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.a-h span > b { display: block; font-weight: inherit; }
+.a-sub { max-width: 34em; font: 400 clamp(17px, 1.35vw, 21px)/1.42 var(--body); color: rgb(255 255 255 / .86); text-wrap: balance; }
+.a-chap { display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mint); }
+.a-chap svg { height: 14px; width: auto; }
+.a-chap .mk { fill: rgb(255 255 255 / .28); }
+.a-chap[data-n="1"] .mk--1, .a-chap[data-n="2"] .mk--1, .a-chap[data-n="2"] .mk--2, .a-chap[data-n="3"] .mk { fill: var(--metal); }
+
+/* the foot: who it is for, the one action, the promise */
+.a-foot { display: grid; justify-items: center; gap: 10px; padding-top: clamp(10px, 2svh, 22px); text-align: center; }
+.a-kicker { display: inline-flex; align-items: center; gap: .7em; font: 500 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgb(255 255 255 / .82); }
+.a-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--metal); flex: none; }
+.a-note { font: 500 15px/1.35 var(--body); color: rgb(255 255 255 / .82); }
+.a-hint { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgb(255 255 255 / .6); min-height: 14px; transition: opacity .3s; }
+[data-step]:not([data-step="0"]) .a-hint { opacity: 0; }
+.a-foot .btn { width: min(100%, 420px); }
+@media (min-width: 900px) {
+  .a-foot { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; text-align: left; }
+  .a-foot .btn { width: auto; }
+  .a-kicker { justify-self: start; }
+  .a-note { justify-self: end; text-align: right; }
+}
+@media (max-height: 640px) { .a-mark__svg { height: 22svh; } .a-h { font-size: min(6vw, 10svh); } }
+
+/* arrival, once, on a clock: each chevron wipes in with its line of the headline */
+.is-intro .a-c__fill { animation: a-wipe .8s var(--ease-out) both; animation-delay: calc(var(--i) * .3s + .15s); }
+.is-intro .a-h span > b { animation: a-rise .9s var(--ease-out) both; animation-delay: calc(var(--i) * .3s + .2s); }
+.is-intro .a-steps { animation: a-fade .6s var(--ease-out) 1.15s both; }
+@keyframes a-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes a-rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<div id="hdr"></div>
+
+<main class="a-hero is-intro" id="hero" data-step="0">
+  <div class="a-axis" aria-hidden="true"></div>
+
+  <div class="a-stage">
+    <div class="a-mark" id="mark">
+      <svg class="a-mark__svg" id="mark-svg" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="a-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-62)"><rect width="1.1" height="7" fill="#b7e2c7" opacity=".55"/></pattern>
+        </defs>
+      </svg>
+      <ol class="a-steps" aria-label="Three steps">
+        <li><button class="a-step" type="button" data-set="1" aria-pressed="false"><i>01</i>Today</button></li>
+        <li><button class="a-step" type="button" data-set="2" aria-pressed="false"><i>02</i>Next</button></li>
+        <li><button class="a-step" type="button" data-set="3" aria-pressed="false"><i>03</i>Ahead</button></li>
+      </ol>
+    </div>
+
+    <div class="a-words" aria-live="polite">
+      <div class="a-panel is-on" data-panel="0">
+        <h1 class="a-h"><span><b style="--i:0">We put AI</b></span><span><b style="--i:1">to work for</b></span><span><b style="--i:2">growing brands.</b></span></h1>
+      </div>
+      <div class="a-panel" data-panel="1">
+        <p class="a-chap" data-n="1"><span class="a-chap__mk"></span>Today</p>
+        <p class="a-h">Where your brand stands today.</p>
+        <p class="a-sub">We go through your store, ads and workflows with you. A free 30-minute call.</p>
+      </div>
+      <div class="a-panel" data-panel="2">
+        <p class="a-chap" data-n="2"><span class="a-chap__mk"></span>Next</p>
+        <p class="a-h">What we build next.</p>
+        <p class="a-sub">Shopify development, conversion-focused UI/UX, automation and AI agents, shaped around your business.</p>
+      </div>
+      <div class="a-panel" data-panel="3">
+        <p class="a-chap" data-n="3"><span class="a-chap__mk"></span>Ahead</p>
+        <p class="a-h">Your team, three steps ahead.</p>
+        <p class="a-sub">A plan you can act on, a working demo before you decide, and training for your team.</p>
+      </div>
+    </div>
+    <p class="a-hint" id="hint" aria-hidden="true">Point at a chevron</p>
+  </div>
+
+  <div class="a-foot">
+    <p class="a-kicker">AI services agency for D2C brands</p>
+    <a class="btn btn--glow" id="book" target="_blank" rel="noopener" data-book>Book a free audit <span aria-hidden="true">→</span></a>
+    <p class="a-note">Free call. Free working demo. Then you decide.</p>
+  </div>
+</main>
+
+<div id="offer"></div>
+
+<script src="../shared/logo.js"></script>
+<script src="../shared/base.js"></script>
+<script>
+(function () {
+  var hero = document.getElementById('hero'), svg = document.getElementById('mark-svg'), markEl = document.getElementById('mark');
+  var L = window.AIP_LOGO, NS = 'http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', L.markViewBox);
+  // each chevron: three trailing outlines, the hairline base, the drafting hatch, the solid fill, a generous hit area
+  L.markPolygons.forEach(function (pts, i) {
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'a-c a-c--' + (i + 1)); g.dataset.set = i + 1; g.style.setProperty('--i', i);
+    ['a-c__ghost', 'a-c__ghost', 'a-c__ghost', 'a-c__base', 'a-c__hatch', 'a-c__fill', 'a-c__hit'].forEach(function (c) {
+      var p = document.createElementNS(NS, 'polygon'); p.setAttribute('points', pts); p.setAttribute('class', c); g.appendChild(p);
+    });
+    svg.appendChild(g);
+  });
+  [].forEach.call(document.querySelectorAll('.a-chap__mk'), function (s) { s.innerHTML = AIP.mark(); });
+  document.getElementById('book').href = AIP.bookHref();
+
+  var panels = [].slice.call(document.querySelectorAll('.a-panel')), steps = [].slice.call(document.querySelectorAll('.a-step'));
+  var chevs = [].slice.call(svg.querySelectorAll('.a-c')), step = 0, locked = 0, touch = matchMedia('(hover: none)').matches;
+  if (touch) document.getElementById('hint').textContent = 'Tap a chevron';
+
+  function set(n) {
+    if (n === step) return; step = n; hero.dataset.step = n;
+    hero.style.setProperty('--axis-k', n / 3);
+    panels.forEach(function (p) { p.classList.toggle('is-on', +p.dataset.panel === n); });
+    steps.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.set === n)); });
+    if (n) { var c = chevs[n - 1]; c.classList.remove('is-kick'); void c.getBoundingClientRect(); c.classList.add('is-kick'); }
+  }
+  function axis() { // the hairline passes through the apex of the chevrons (34.8 % of the mark's height)
+    var r = svg.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    hero.style.setProperty('--axis-y', (r.top - h.top + r.height * 0.348) + 'px');
+    hero.style.setProperty('--axis-l', Math.max(0, r.left - 18) + 'px'); hero.style.setProperty('--axis-r', (r.right + 18) + 'px');
+  }
+  addEventListener('resize', axis); axis(); if (document.fonts) document.fonts.ready.then(axis);
+
+  // pointer: the effect lives only under the pointer; a click or a tap holds a step, a second one lets go
+  function pick(n) { if (locked === n) { locked = 0; set(0); } else { locked = n; set(n); } }
+  chevs.concat(steps).forEach(function (el) {
+    var n = +el.dataset.set;
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !locked) set(n); });
+    el.addEventListener('click', function () { pick(n); });
+    el.addEventListener('focus', function () { if (!locked) set(n); });
+  });
+  markEl.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !locked) set(0); });
+  document.addEventListener('click', function (e) { if (locked && !e.target.closest('#mark')) { locked = 0; set(0); } });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { locked = 0; set(0); return; }
+    var i = steps.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowRight' && i < 2) steps[i + 1].focus(); if (e.key === 'ArrowLeft' && i > 0) steps[i - 1].focus();
+  });
+  // the arrival plays once on a clock, then the page is still
+  setTimeout(function () { hero.classList.remove('is-intro'); }, AIP.reduced ? 0 : 2100);
+  window.__heroSet = set; // for the recording tool
+})();
+</script>
+</body>
+</html>

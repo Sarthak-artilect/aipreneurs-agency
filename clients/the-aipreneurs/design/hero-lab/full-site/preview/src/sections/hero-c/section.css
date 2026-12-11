@@ -1,0 +1,115 @@
+/* hero-c: Version C final ("The line"), from design/hero-lab/c-final, then the offer and the tower film as hero-d had
+   them. Classes are prefixed c- (the hero) and hd- (the offer and film, copied from sections/hero-d/section.css so they
+   look exactly as they do on the live page). No visible text is under 14 px. */
+.hc-root { --mint: #b7e2c7; --strip-h: var(--header-h); --ink-on: #0a0a0a; --title: min(8.4vw, 15svh); --bottom: clamp(32px, 6svh, 72px); }
+.hc-root *, .hc-root *::before, .hc-root *::after { box-sizing: border-box; }
+:where(.hc-root) :where(p, h1, h2, ul) { max-width: none; } /* the site's reading widths do not apply here; the rules below set their own */
+
+/* ---------- The hero ---------- */
+.c-hero { position: relative; height: 440vh; background: var(--c-bg, #000); color: #fff; }
+.c-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--c-bg, #000); isolation: isolate; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 1; }
+.c-word { position: absolute; left: 0; bottom: clamp(70px, 13svh, 150px); z-index: 0; margin: 0; white-space: nowrap; font: 600 clamp(150px, 31vw, 520px)/.8 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .13); pointer-events: none; opacity: 0; transition: opacity .7s var(--ease-out); will-change: transform; }
+.c-word.is-on { opacity: 1; }
+@media (max-width: 899px) { .c-word { bottom: 23svh; } }
+.c-stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 46%, transparent 55%, rgb(0 0 0 / .5)); }
+
+/* Words on top. Six blocks share one cell; scroll shows one at a time. */
+.c-copy { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); top: calc(var(--header-h) + clamp(10px, 3.6svh, 44px)); pointer-events: none; }
+.c-lines { display: grid; }
+.c-line { grid-area: 1 / 1; align-self: start; display: grid; justify-items: start; gap: clamp(10px, 1.8svh, 18px); opacity: 0; transform: translateY(16px); transition: opacity .26s var(--ease-out), transform .5s var(--ease-out); }
+.c-line.is-past { transform: translateY(-14px); }
+.c-line.is-on { opacity: 1; transform: none; transition: opacity .5s var(--ease-out) .14s, transform .7s var(--ease-out) .14s; }
+.c-kicker { display: inline-flex; align-items: center; gap: .7em; font: 500 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgb(255 255 255 / .84); }
+.c-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--metal); flex: none; }
+.c-kicker--hand::before { background: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .8); }
+.c-kicker--on { color: var(--mint); }
+.c-head { max-width: 11.5em; font: 600 calc(clamp(30px, min(9.4vw, 7.6svh), 46px) * var(--c-k, 1))/.98 var(--display); letter-spacing: -.038em; text-wrap: balance; }
+.c-sub { max-width: 27em; font: 400 clamp(16px, 4.3vw, 20px)/1.4 var(--body); color: rgb(255 255 255 / .88); text-wrap: pretty; }
+
+/* Foot: where you are, the one button, and what happens when you press it. */
+.c-foot { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(12px, 2.2svh, 24px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 16px; }
+.c-chapter { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font: 600 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.c-chapter svg { height: 16px; width: auto; }
+.c-chapter .mk { fill: rgb(255 255 255 / .26); transition: fill .4s var(--ease-out); }
+.c-stage[data-n="1"] .c-chapter .mk--1, .c-stage[data-n="2"] .c-chapter .mk--1, .c-stage[data-n="2"] .c-chapter .mk--2, .c-stage[data-n="3"] .c-chapter .mk { fill: var(--metal); }
+.c-scroll { justify-self: end; display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgb(255 255 255 / .8); transition: opacity .4s; }
+.c-scroll b { width: 28px; height: 28px; border: 1px solid rgb(255 255 255 / .5); border-radius: 50%; display: grid; place-items: center; font: 400 14px/1 var(--body); }
+.c-stage[data-n="3"] .c-scroll { opacity: 0; }
+.c-cta { grid-column: 1 / -1; display: grid; justify-items: center; gap: 8px; }
+.c-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--metal); color: #000; font: 600 16px/1 var(--body); letter-spacing: .01em; white-space: nowrap; text-decoration: none; transition: background-color .24s var(--ease-out), transform .16s var(--ease-out); }
+.c-btn:hover { background: #fff; }
+.c-btn:active { transform: scale(.97); }
+.c-micro { font: 500 14px/1.2 var(--mono); letter-spacing: .04em; color: rgb(255 255 255 / .8); }
+
+@media (min-width: 900px) {
+  .c-copy { right: auto; width: min(56vw, 860px); }
+  .c-head { font-size: calc(clamp(40px, min(5.2vw, 10.4svh), 96px) * var(--c-k, 1)); line-height: .95; }
+  .c-line[data-beat="0"] .c-head { max-width: 9.05em; }
+  .c-sub { font-size: clamp(17px, 1.3vw, 20px); }
+  .c-foot { grid-template-columns: 1fr auto 1fr; align-items: start; }
+  .c-chapter { grid-column: 1; grid-row: 1; min-height: 52px; }
+  .c-cta { grid-column: 2; grid-row: 1; }
+  .c-btn { width: auto; }
+  .c-scroll { grid-column: 3; grid-row: 1; min-height: 52px; }
+}
+
+/* Reduced motion, or no script: no pinning. Headline and button first, the five steps under them, one still frame at the
+   foot. Written twice (a media query and a no-script selector) so the layout never changes when the script arrives. */
+html:not(.js) .c-hero { height: auto; }
+html:not(.js) .c-stage { position: relative; height: auto; min-height: 100svh; display: grid; grid-template-columns: 1fr; align-content: start; gap: 28px clamp(20px, 3vw, 48px); padding: calc(var(--header-h) + 18px) var(--gutter) 62svh; }
+html:not(.js) .c-copy, html:not(.js) .c-lines { display: contents; }
+html:not(.js) .c-line, html:not(.js) .c-foot { position: relative; z-index: 3; }
+html:not(.js) .c-line { grid-area: auto; order: 3; gap: 10px; opacity: 1; transform: none; }
+html:not(.js) .c-line[data-beat="0"] { order: 1; grid-column: 1 / -1; gap: 14px; }
+html:not(.js) .c-line:not([data-beat="0"]) .c-head { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.05; max-width: none; }
+html:not(.js) .c-line:not([data-beat="0"]) .c-sub { font-size: 17px; max-width: 24em; }
+html:not(.js) .c-foot { order: 2; grid-column: 1 / -1; display: block; left: auto; right: auto; bottom: auto; margin: -6px 0 8px; }
+html:not(.js) .c-cta { justify-items: start; }
+html:not(.js) .c-word, html:not(.js) .c-scroll, html:not(.js) .c-chapter { display: none; }
+@media (min-width: 700px) { html:not(.js) .c-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); } html:not(.js) .c-btn { width: auto; } }
+@media (min-width: 1100px) { html:not(.js) .c-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) {
+  .c-hero { height: auto; }
+  .c-stage { position: relative; height: auto; min-height: 100svh; display: grid; grid-template-columns: 1fr; align-content: start; gap: 28px clamp(20px, 3vw, 48px); padding: calc(var(--header-h) + 18px) var(--gutter) 62svh; }
+  .c-copy, .c-lines { display: contents; }
+  .c-line, .c-foot { position: relative; z-index: 3; }
+  .c-line { grid-area: auto; order: 3; gap: 10px; opacity: 1; transform: none; }
+  .c-line[data-beat="0"] { order: 1; grid-column: 1 / -1; gap: 14px; }
+  .c-line:not([data-beat="0"]) .c-head { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.05; max-width: none; }
+  .c-line:not([data-beat="0"]) .c-sub { font-size: 17px; max-width: 24em; }
+  .c-foot { order: 2; grid-column: 1 / -1; display: block; left: auto; right: auto; bottom: auto; margin: -6px 0 8px; }
+  .c-cta { justify-items: start; }
+  .c-word, .c-scroll, .c-chapter { display: none; }
+  @media (min-width: 700px) { .c-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c-btn { width: auto; } }
+  @media (min-width: 1100px) { .c-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+}
+
+/* ---------- The offer and the tower film (copied from sections/hero-d/section.css, unchanged) ---------- */
+.hd-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--metal); color: #000; font: 600 16px/1 var(--body); text-decoration: none; }
+.hd-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / .55), rgb(0 0 0 / .18) 34%, transparent 58%), linear-gradient(to bottom, rgb(0 0 0 / .3), transparent 22%); }
+.hd-frame video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+.hd-dB { position: relative; z-index: 2; background: var(--band-0); color: var(--ink-on); }
+.hd-lead { position: relative; height: 56svh; min-height: 420px; padding: calc(var(--strip-h) + clamp(28px, 6svh, 72px)) var(--gutter) 0; display: grid; justify-items: center; align-content: start; gap: clamp(14px, 2.4svh, 24px); text-align: center; }
+.hd-lead__label { margin: 0; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border: 1px solid var(--ember-text); border-radius: 999px; font: 600 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ember-text); }
+.hd-lead__sub { margin: 0; font: 400 clamp(17px, 1.4vw, 21px)/1.4 var(--body); color: rgb(10 10 10 / .74); max-width: 30em; text-wrap: balance; }
+.hd-lead__say { margin: 0; font: 500 clamp(32px, 4.3vw, 76px)/1.02 var(--display); letter-spacing: -.034em; }
+.hd-lead__say span, .hd-lead__say em { display: block; width: fit-content; margin-inline: auto; white-space: nowrap; }
+.hd-lead__say em { font-style: normal; font-weight: 600; color: var(--ember-text); }
+.hd-grow { position: relative; height: 200svh; }
+.hd-grow__pin { position: sticky; top: 0; height: 100svh; }
+.hd-frame { position: absolute; inset: 0; overflow: hidden; background: #000; transform-origin: 50% 50%; transform: translate3d(0, -100px, 0) scale(.4); will-change: transform; }
+.hd-end { position: absolute; inset: 0; color: #fff; opacity: 0; }
+.hd-end__title { position: absolute; left: var(--gutter); bottom: var(--bottom); margin: 0; width: min(9em, calc(100% - 2 * var(--gutter) - 300px)); font: 600 var(--title)/.86 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.hd-end .hd-btn { position: absolute; right: var(--gutter); bottom: var(--bottom); }
+@media (max-width: 767px) {
+  .hc-root { --title: 15vw; }
+  .hd-lead { gap: 16px; height: 60svh; min-height: 400px; padding-top: calc(var(--strip-h) + 36px); }
+  .hd-lead__say { font-size: 8.6vw; }
+  .hd-frame { transform: translate3d(0, -60px, 0) scale(.5); }
+  .hd-end__title { right: var(--gutter); width: auto; bottom: 150px; font-size: 15vw; line-height: .9; text-shadow: 0 2px 28px rgb(0 0 0 / .45); }
+  .hd-end .hd-btn { left: var(--gutter); right: var(--gutter); bottom: 62px; width: auto; justify-content: center; }
+  .hd-btn { width: 100%; justify-content: center; }
+  .hd-scrim { background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .5) 38%, transparent 66%), linear-gradient(to bottom, rgb(0 0 0 / .42), transparent 26%); }
+  .hd-frame video { object-position: 73% 50%; }
+}

@@ -1,0 +1,318 @@
+[
+  {
+    "slug": "lusion",
+    "name": "Lusion",
+    "url": "https://lusion.co/",
+    "awards": [
+      { "text": "Awwwards Site of the Day, Oct 2, 2023 (Lusion v3); Dev Award score listed on the same page", "source": "https://www.awwwards.com/sites/lusion-v3" }
+    ],
+    "h1": "We create 3D visual storytelling and interactive web experiences that help brands stand out",
+    "cta": "\"LET'S TALK\": dark pill in the header, top right, next to MENU. Bottom edge carries \"SCROLL TO EXPLORE\". Nothing inside the hero body.",
+    "composition": "Pale lavender page. Wordmark top left, the H1 as a three-line sentence in the header row (medium grotesque, about 36 px), then one large rounded panel filling the rest of the screen with tumbling 3D cross-shaped pieces in blue, black and grey. Small plus marks in the corners.",
+    "motion": "Observed: at 8 s the 3D panel is live (3 canvases). One screen down the panel is gone and a very large headline \"Bold Ideas, Brought to Life\" sits over a thick blue ribbon curve, with a paragraph and an \"OUR APPROACH\" button. Page height reports 900 px, so scroll is virtual. Inferred: the pieces react to the pointer and the blue ribbon is drawn by scroll.",
+    "storytelling": "Claim and proof share one frame: the sentence says \"3D and interactive\" and sits directly above a live 3D toy.",
+    "adapt": "Statement above a single contained stage: the one-sentence offer lives in the header row and one framed panel below does all the showing, so the words never compete with the visual. The stage can hold the chevrons or a store. (The layout is S; only their 3D is L.)",
+    "avoid": "A physics toy with no business meaning. The phone version loses the only CTA.",
+    "complexity": "L",
+    "phone": "Same order stacked: wordmark, H1, panel taking about 75% of the height. The \"LET'S TALK\" pill is gone; only a menu button remains.",
+    "limits": "Pointer interaction and sound not tested. The scrolled frame comes from synthetic wheel events.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "bia",
+    "name": "Build in Amsterdam",
+    "url": "https://www.buildinamsterdam.com/",
+    "awards": [
+      { "text": "Awwwards Site of the Day, Nov 23, 2016 (an earlier version of the site, not today's design)", "source": "https://www.awwwards.com/sites/build-in-amsterdam-1" }
+    ],
+    "h1": "WE BUILD BRANDS & DIGITAL FLAGSHIP STORES (eyebrow above it: \"CERTIFIED SHOPIFY PLUS PARTNER\"; line below it: \"And the system that connects every touchpoint\")",
+    "cta": "None on the first screen. \"OUR WORK\" and \"ABOUT US\" (two outlined buttons) sit at the bottom of the right column, just under the 900 px fold. No contact or enquiry button.",
+    "composition": "50/50 split. Left half: a three-column wall of client storefront screens (adidas, Y-3, product pages). Right half on light grey: credential eyebrow, a five-line H1 in huge tight uppercase grotesque, a serif sub-line, a paragraph and an italic tagline, all centred.",
+    "motion": "Observed: between the two frames the left half changed completely (storefront screens became a red dot-matrix \"HUMAN RACE / HUMAN MADE\" pattern) while the right column moved only slightly. Log: 1 video, page only 1036 px tall on desktop. Inferred: the left half is a looping reel of client work that stays pinned while the text column moves.",
+    "storytelling": "Shows the thing they sell (real client stores) beside a plain statement of what they build, with the credential first.",
+    "adapt": "Split first screen: one half is living proof (store screens in motion), the other half is a fixed readable stack of credential, who/what headline, one-line outcome and CTA. Each half can stay simple, which is one way through the cover-versus-clarity conflict.",
+    "avoid": "No conversion CTA on the first screen. A consent dialog parked in the centre of the hero.",
+    "complexity": "S",
+    "phone": "Drops the work wall entirely: logo, \"CERTIFIED SHOPIFY PLUS PARTNER\", the H1 and the sub-line only. Text-only first screen.",
+    "limits": "A cookie consent dialog covered the centre of both captures and was not dismissed; H1 and layout were still readable behind it. Hover states not seen.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "rejouice",
+    "name": "Rejouice",
+    "url": "https://www.rejouice.com/",
+    "awards": [
+      { "text": "Awwwards Site of the Day and Developer Award, Feb 06, 2025 (REJOUICE, studio site); an earlier version also Site of the Day, Oct 01, 2023", "source": "https://www.awwwards.com/rejouice/" }
+    ],
+    "h1": "No h1 element in the page. Words on screen: \"The Growth Accelerator\" (top left), the wordmark \"rejouice\", \"Strategy, Design, Performance.\" and \"Global Creative & Technology Agency.\"",
+    "cta": "\"Let's talk\" with an arrow: text link at the far right of the header. No button in the hero.",
+    "composition": "Black screen. The wordmark runs edge to edge across the top third (letters about 210 px tall). Three-word positioning line top left, two small descriptor lines bottom left, a down arrow bottom right. The top edge of the showreel video peeks in along the bottom 10%.",
+    "motion": "Observed: one screen down the showreel fills the screen (a truck on a causeway, the word \"Showreel\" centred), the header shrinks to a small logo, and a statement begins: \"We turn founders' visions into remarkable...\". Log: 9 videos, no canvas. Inferred: the wordmark animates in on load and the video grows as you scroll.",
+    "storytelling": "Three words of positioning plus the logo as the whole first screen; the reel does the showing one scroll later.",
+    "adapt": "The minimal cover with a peek: logo huge, one positioning line, and the next section already showing along the bottom edge so the visitor knows there is more and scrolls. For A, the chevron mark is the cover and the proof peeks in under it.",
+    "avoid": "No audience, no outcome and no button on the first screen. A large empty black middle, which grows to about half the phone screen.",
+    "complexity": "S",
+    "phone": "Same cover. The wordmark shrinks to a strip at the top, nav collapses to \"Menu\", \"Let's talk\" disappears and the black gap gets much taller.",
+    "limits": "Load animation not seen (one frame at 8 s).",
+    "shortlist": true,
+    "territory": "A",
+    "why": "The cleanest working example of the logo-and-three-lines cover, and it shows exactly what that cover costs: no audience, no offer, no button."
+  },
+  {
+    "slug": "dogstudio",
+    "name": "Dogstudio / DEPT",
+    "url": "https://dogstudio.co/",
+    "awards": [
+      { "text": "Not verified for dogstudio.co itself: the studio's Awwwards profile does not list its own site with an award. Verified for client work only, e.g. BOSS Dubai Experience, Site of the Day and Developer Award, May 02, 2024", "source": "https://www.awwwards.com/dogstudio/" }
+    ],
+    "h1": "The h1 element reads \"Dogstudio\". The display headline on screen is \"We Make Good Shit\".",
+    "cta": "No contact CTA on the first screen. \"Our Showreel\" (red chevron plus text) sits top centre; hamburger menu top right.",
+    "composition": "Dark indigo aurora background with a large 3D wolf-like dog right of centre and drifting leaves. A four-line, right-aligned, high-contrast serif headline (about 100 px) overlaps the animal. Small paragraph bottom right: \"Dogstudio is a multidisciplinary creative studio at the intersection of art, design and technology.\"",
+    "motion": "Observed: one screen down the dog has turned and moved to the centre, seen from a new angle; the headline has scrolled off and a \"Featured projects\" list (Tomorrowland, Navy Pier, Chicago) appears over the same background. 1 canvas on desktop. Inferred: the dog is one persistent 3D object whose pose is tied to scroll and stays on screen through the sections.",
+    "storytelling": "A mascot is the brand: one character stays with the visitor down the page while the content changes around it.",
+    "adapt": "One persistent object that never leaves the screen and changes pose or state as sections change. For A: the three chevrons stay pinned and re-form at each section instead of a new illustration per section. (L as custom 3D; M if the object is SVG or 2D.)",
+    "avoid": "An attitude headline that says nothing about who it is for or what you get. No CTA. Light text over busy art.",
+    "complexity": "L",
+    "phone": "Headline moves left and fills the width; the dog becomes a smaller figure behind it and \"Our Showreel\" drops under the headline. Log shows 0 canvas on phone, so the phone dog is probably an image or video fallback (inference).",
+    "limits": "Cookie banner sat bottom left in both captures. Only two scroll positions seen.",
+    "shortlist": true,
+    "territory": "A",
+    "why": "Shows how a single persistent mark can carry a whole page by transforming on scroll, which is the job the chevrons have in territory A."
+  },
+  {
+    "slug": "basement",
+    "name": "basement.studio",
+    "url": "https://basement.studio/",
+    "awards": [
+      { "text": "Awwwards Site of the Day, Apr 25, 2025 (basement studio)", "source": "https://www.awwwards.com/sites/basement-studio-3" },
+      { "text": "Awwwards Honorable Mention, Jan 23, 2020 (earlier version of the site)", "source": "https://www.awwwards.com/sites/basement-studio" }
+    ],
+    "h1": "A digital studio & branding powerhouse making cool shit that performs",
+    "cta": "\"Contact Us\": text link at the far right of the top nav. Nothing in the hero scene. The H1 itself is below the fold on desktop.",
+    "composition": "The whole first screen is a real-time 3D room, their office: staircase, arcade cabinet, basketball hoop, neon \"basement.\" sign, a wall of TVs, a person and a dog, near-black with warm light. Thin nav on top and a \"HUMAN / MACHINE\" toggle pill bottom centre.",
+    "motion": "Observed: one screen down comes the H1 in very large bold grotesque, a paragraph (\"We partner with the world's most ambitious startups, scale-ups and brands to unlock their true potential and growth...\") and a \"Trusted by Visionaries\" logo grid (SpaceX, X, Vercel, Next.js, Linear, Cursor). 2 canvases. Inferred: objects in the room are clickable, and \"HUMAN / MACHINE\" flips the page between the visual version and a plain text version.",
+    "storytelling": "The office as a playable world (who we are), then the statement, then the client logos, all within one scroll.",
+    "adapt": "The two-state switch: one small control that flips the same screen between two modes. For C or A: a TODAY / NEXT switch that flips the same store or dashboard between its current state and its AI-run state. (The switch alone is S to M; their 3D room is L.)",
+    "avoid": "A 3D world as the first screen: nothing says what they do until you scroll, and it is heavy on phones.",
+    "complexity": "L",
+    "phone": "The 3D room takes the top 80% and the H1 starts at the bottom of the first screen, partly covered by the HUMAN / MACHINE pill. Nav collapses to \"Menu\", so \"Contact Us\" is gone.",
+    "limits": "Did not click inside the room or use the toggle; what MACHINE does is inferred from its label.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "immersiveg",
+    "name": "Immersive Garden",
+    "url": "https://immersive-g.com/",
+    "awards": [
+      { "text": "Awwwards Site of the Day, Jan 7, 2025 (Immersive Garden website); Dev Award score listed on the same page", "source": "https://www.awwwards.com/sites/immersive-garden-website" }
+    ],
+    "h1": "No h1 element in the page. The one line on screen: \"Innovative digital experiences studio\"",
+    "cta": "No contact CTA. \"See all projects\" (small text link, bottom left), \"Scroll down\" (right of the line), \"Menu\" (top right).",
+    "composition": "One horizontal line across the middle of a pale plaster-grey screen: small logo left, one serif sentence centre, \"Scroll down\" right. A white plaster relief flower grows out of the wall on the right. About 90% of the screen is empty.",
+    "motion": "Observed: at 8 s the desktop still showed the preloader, which is the same line on a flat grey ground with a counter reading \"100\" where \"Scroll down\" later sits. At 14 s the plaster texture and the relief flower are in. One screen down: a large serif statement (\"Transcend anything seen or felt before by crafting unparalleled experiences for ambitious brands.\") with a relief bird, then a project film rising. 12 canvases, page height 900 px (virtual scroll). Inferred: the counter turns into \"Scroll down\" in place, with no cut between loader and hero.",
+    "storytelling": "Restraint as proof of craft: one sentence, one material (white plaster), one object.",
+    "adapt": "The preloader is the hero: the loading line (logo, sentence, counter) stays exactly where it is and the counter simply becomes the scroll prompt, so there is no intro gate and no jump. For A: the chevrons count the load and settle into the hero in place. (That continuity alone is S; their relief rendering is L.)",
+    "avoid": "More than 8 s before the desktop hero appears. A first screen with no offer, no audience and no button. Small grey text.",
+    "complexity": "L",
+    "phone": "The line stacks vertically at mid-screen (logo, two-line sentence, \"Scroll down\") with relief birds behind; \"See all projects\" and a sound toggle sit at the bottom. It was ready within 8 s on phone.",
+    "limits": "Desktop needed a second capture with a 14 s wait. Sound and hover not tested.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "arqui9",
+    "name": "Arqui9",
+    "url": "https://www.arqui9.com/",
+    "awards": [
+      { "text": "Best Design Awards 2025 (Designers Institute of New Zealand), Small Scale Websites: Finalist, entered by N4 Studio. No Awwwards, FWA or CSSDA listing found in a quick check.", "source": "https://bestawards.co.nz/digital/small-scale-websites/n4-studio/arqui9" }
+    ],
+    "h1": "VISUALISING THIS WORLD AND THE NEXT",
+    "cta": "None on the first screen. Only \"SCROLL DOWN\" (right, mid-height) and \"MENU\" (top right).",
+    "composition": "Full-bleed cinematic film (three towers lit like fire over water at night). The H1 is a small monospace line at left, mid-height; a London clock sits top left; a giant thin-line wordmark \"ARQUI9\" runs along the bottom edge with a moving texture inside its strokes.",
+    "motion": "Observed: one screen down the film has shrunk into a slightly tilted framed panel in the centre of a black screen, showing a different shot (a street with light trails); the wordmark has travelled up to cross the panel and the H1 has docked under the clock, top left. Log: 10 videos, no canvas. Inferred: the full-bleed film scales down into the frame as you scroll, pinned, with the wordmark moving on the same timeline.",
+    "storytelling": "The film is the product. Six words (\"this world and the next\") frame it as present to future.",
+    "adapt": "Full-bleed scene that recedes into a frame on scroll while the wordmark and one line stay put. For C: the TODAY state fills the screen, then shrinks into a frame as NEXT takes over, which gives a physical sense of moving on. Built with video and transforms, no WebGL.",
+    "avoid": "No CTA and no audience on the first screen. Tiny monospace type over busy footage.",
+    "complexity": "M",
+    "phone": "Same film cropped to portrait with the H1 centred over it in two lines and the wordmark on the bottom edge. The clock is dropped.",
+    "limits": "The transition was seen in two frames only, not as continuous motion. Footage may differ between loads.",
+    "shortlist": true,
+    "territory": "C",
+    "why": "A staged scroll transition (full-bleed scene shrinking into a frame) made from video and CSS-level transforms, plus a present-to-future headline, both directly usable for TODAY to NEXT."
+  },
+  {
+    "slug": "cuberto",
+    "name": "Cuberto",
+    "url": "https://cuberto.com/",
+    "awards": [
+      { "text": "Awwwards Honorable Mention, Aug 23, 2024 (Cuberto Agency, cuberto.com)", "source": "https://www.awwwards.com/cuberto/" }
+    ],
+    "h1": "Digital design & development agency (sub-line: \"We design and build digital products, brands and websites for companies ready to move beyond the ordinary.\")",
+    "cta": "\"Contacts\": black pill at the top right of the header. The first service card carries \"Explore\", just under the fold on desktop.",
+    "composition": "White page. Centred two-line H1 in heavy grotesque (about 80 px), a two-line sub-line saying what and for whom, then a large rounded black card starting at 57% of the screen with one service over dark video: \"AI Video Production. We create branded video ads and promotional films using AI, motion design and editing\".",
+    "motion": "Observed: one screen down the card ends with an \"Explore\" button, then \"WHAT WE DO\" with a statement (\"Since 2010, we've partnered with startups, scale-ups and global companies ... measurable business results.\") and numbered service cards starting \"01 Digital Product Design\". Log: 11 videos, no canvas. Inferred: card videos autoplay and the hero card may rotate through services.",
+    "storytelling": "Category label as the H1, one audience sentence, then a service card with video as immediate evidence.",
+    "adapt": "Clear-first stack: plain H1, one who-for sentence, then a live service card rising from the fold so the first screen already shows one concrete service. For B the card is a D2C store being improved.",
+    "avoid": "A generic H1 with no outcome. The CTA exists only as a nav item.",
+    "complexity": "S",
+    "phone": "Same order, left-aligned. The first service card and its \"Explore\" button fit inside the first screen. The header becomes a rounded bar with a hamburger and the \"Contacts\" pill is gone.",
+    "limits": "Cursor and hover interactions not seen (no pointer movement in the capture).",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "freight",
+    "name": "Studio Freight",
+    "url": "https://studiofreight.com/",
+    "awards": [
+      { "text": "Not verified for studiofreight.com itself. The studio has an Awwwards profile; no award for its own site was confirmed in a quick check.", "source": "https://www.awwwards.com/studiofreight/" }
+    ],
+    "h1": "Moving Missions Forward",
+    "cta": "\"Contact\": text link, top right. No button.",
+    "composition": "Off-white screen filled with a loose mosaic of about 25 small project thumbnails with gaps between them. The H1 sits in a clearing at dead centre in a light old-style serif. Monospace nav on top; a footer line (\"IG / LI\", \"Studio Freight\", \"(c)2026 / Terms\") on the bottom edge. The whole homepage is one screen (height 900 px).",
+    "motion": "Observed: the scrolled frame is identical except that one thumbnail appeared in an empty slot, so the page does not scroll and the tiles change in place. Inferred: thumbnails cycle or rearrange over time and on hover, and each opens a project.",
+    "storytelling": "The work is the hero: the mission line is surrounded by proof tiles and nothing else is said.",
+    "adapt": "Proof as frame: the single line sits in a clearing inside a grid of small proof tiles. For B: the offer line surrounded by small tiles of real deliverables (a product page, an ad, a WhatsApp flow, a dashboard) that shuffle.",
+    "avoid": "No audience, offer or outcome; the visitor has to guess what the tiles are. No CTA beyond \"Contact\" in the nav.",
+    "complexity": "M",
+    "phone": "A three-column tile grid above and below the H1, which sits at mid-screen. Nav collapses to \"Menu\" and the footer line shortens to \"SF\".",
+    "limits": "Tile and hover behaviour not tested. studiofreight.com loaded directly; no redirect was seen.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "locomotive",
+    "name": "Locomotive",
+    "url": "https://locomotive.ca/en",
+    "awards": [
+      { "text": "not verified", "source": "" }
+    ],
+    "h1": "Not inspected",
+    "cta": "Not inspected",
+    "composition": "Not inspected",
+    "motion": "Not inspected",
+    "storytelling": "Not inspected",
+    "adapt": "",
+    "avoid": "",
+    "complexity": "",
+    "phone": "Not inspected",
+    "limits": "FAILED. Both attempts (https://locomotive.ca/en, then https://locomotive.ca/) returned HTTP 403 with a Cloudflare \"Performing security verification\" page on desktop and phone, 2026-12-10. The check was not bypassed. Nothing about the hero was seen.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "um",
+    "name": "UM",
+    "url": "https://um.marketing/",
+    "awards": [
+      { "text": "not verified. Found through Agency Gallery's hero collection, which is a curated gallery and not an award.", "source": "https://agencygallery.com/sections/um-hero" }
+    ],
+    "h1": "DELIVERING SALES FOR SHOPIFY STORES. The second line rotates: the h1 element holds SALES, GROWTH and REVENUE, and two separate captures showed different words. Sub-line: \"We help Shopify stores grow and scale with data-based in performance marketing, customer retention and high-converting creative\"",
+    "cta": "\"FREE STRATEGY CALL\": green-to-teal gradient pill with a calendar icon, inside the hero card at lower right of the text, with \"146+ REVIEWS. ALL CHANCES ARE YOU'LL BE IMPRESSED TOO.\" directly under it. \"LET'S TALK\" repeats in the header.",
+    "composition": "Near-black. A large outlined card with a notched corner holds a four-line heavy uppercase H1 with one word in a green gradient, a sub-line with three service phrases in outlined pills, and the CTA. To its right a case card: photo with tags (\"Email marketing\", \"Art supplies\", \"USA\"), a date range and three figures (Conversions 565, Revenue $33,900, ROMI 1130%).",
+    "motion": "Observed: one screen down there is a founder video panel (\"Watch how we scale Shopify brands\") and a lead form has opened over the page (\"First name\", \"Business email\", \"Get My Free Session\"). The page is 31,451 px tall, WordPress, with no canvas or video elements. The rotating headline word is observed (see h1). Inferred: the case card rotates through clients and the form is triggered by scroll or time.",
+    "storytelling": "Audience and outcome in the H1, services as three pills, and one real case with numbers in the same screen: the claim and its receipt side by side.",
+    "adapt": "The receipt card: a compact case card beside the headline with category tags, a date range and three result numbers, rotating through clients. For B the same card goes live, with one store's numbers changing as the work is applied (real figures from source/ only).",
+    "avoid": "The lead form that opens by itself one scroll in. A rotating word that leaves the H1 unstable. A 31,000 px page. Cookie bar and popup stacked on top of each other.",
+    "complexity": "S",
+    "phone": "The strongest phone first screen in the set: logo, H1, sub-line with pills, a full-width \"FREE STRATEGY CALL\" button and the review line all fit in the first screen; the case card follows directly below.",
+    "limits": "The result figures and review count are the site's own claims and were not checked. The form was not tested.",
+    "shortlist": true,
+    "territory": "B",
+    "why": "The only agency in the set whose first screen names the audience, the outcome, a free-call CTA and a numbered case at once, on a dark ground with green close to AiPreneurs' own palette."
+  },
+  {
+    "slug": "evolve",
+    "name": "Made in Evolve",
+    "url": "https://madeinevolve.com/",
+    "awards": [
+      { "text": "Awwwards Site of the Day, Apr 18, 2026 (Evolve); Dev Award score listed on the same page", "source": "https://www.awwwards.com/sites/evolve-2" }
+    ],
+    "h1": "ALREADY TOMORROW. NOBODY NOTICES.",
+    "cta": "\"Contact Us\": text link, top right of the nav. In the hero itself there are only seven small labels scattered over the video (BUSINESS DEVELOPMENT, CREATIVE TECHNOLOGY, PERFORMANCE MARKETING, COMMERCE OPERATIONS, AI UNIT, ABOUT MIE, CASE STUDIES). One scroll down: \"EXPLORE SERVICES\" (red button).",
+    "composition": "Full-bleed documentary video (a man in a Champion T-shirt sitting on gym bleachers) with a two-line centred headline in serif capitals over it. Seven tiny monospace labels, each with a dot, are scattered across the frame like map pins. A \"Watch Now, Episode 4, Behind the Line\" card sits bottom right.",
+    "motion": "Observed: one screen down the page flips to a flat grey ground with dark red type: a short who-we-are paragraph, the \"EXPLORE SERVICES\" button and a three-column table of about 20 clients, each with one result (\"+19% Conversion Rate\", \"+420% Sales Increase\", \"+6,000 Orders per Year\") and a category, then a large serif statement. Log: 10 canvases, 7 videos. Inferred: the scattered labels are hotspots into each service and may change the background film.",
+    "storytelling": "A cryptic headline over a human film, service names as hotspots, then straight into a dense table of client, result and category.",
+    "adapt": "The results ledger as the second screen: a plain three-column table (brand, one number, category) of about 20 rows directly under the hero. Type only, fast to load, and it reads as evidence. Works under any of the three territories.",
+    "avoid": "A headline that does not say what they do. Seven scattered labels as navigation. No CTA in the hero.",
+    "complexity": "M",
+    "phone": "Headline at the top over a dark blurred film; the labels are reduced to bare dots with no text, so the hotspot idea does not survive on phone. Nav collapses to \"Menu\". A cookie banner covers the bottom.",
+    "limits": "Cookie banner present in every capture. Hotspot behaviour inferred, not clicked. Client results are the site's own claims.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  },
+  {
+    "slug": "igloo",
+    "name": "Igloo Inc.",
+    "url": "https://www.igloo.inc/",
+    "awards": [
+      { "text": "Awwwards Site of the Day, Jul 23, 2024 (Igloo Inc, by abeto and Bureaux); Dev Award score listed on the same page", "source": "https://www.awwwards.com/sites/igloo-inc" }
+    ],
+    "h1": "No h1 element in the page. Words on screen: the wordmark \"IGLOO\" and \"Manifesto. Our mission is to build the next generation of consumer brands at the intersection of Community, AI, and crypto.\"",
+    "cta": "None on the first screen. Only \"Scroll down to discover.\" and \"Sound: Off\", bottom left.",
+    "composition": "One 3D object, an igloo of ice blocks glowing from inside, centred in a grey snow landscape. Four small monospace text blocks are pinned to the corners (wordmark and copyright top left, manifesto top right, scroll hint and sound bottom left). Thin measuring lines with numbers are drawn across the blocks.",
+    "motion": "Observed: at 8 s the desktop showed an intro state, the igloo from above under a white wireframe mesh with tiny numbers and no text. In the next frame the camera is at eye level, the blocks are pulled apart and floating, the inside glows and the corner text is in. The phone was already in that second state at 8 s. Page height 900 px (virtual scroll). Inferred: wireframe to solid is the load sequence, and scrolling continues one camera journey into later chapters.",
+    "storytelling": "A single object stands for the company (a shelter built block by block) and is shown as blueprint, then structure, then life inside.",
+    "adapt": "Blueprint, built, lit: one object shown in three states of completeness (wireframe, assembled, glowing from inside). That maps directly onto TODAY, NEXT, AHEAD for a store or for the chevrons and needs only one object. (L in WebGL; M as layered SVG or a pre-rendered sequence scrubbed on scroll.)",
+    "avoid": "Tiny text parked in the corners. No offer, audience or CTA. Heavy WebGL with sound and a slow desktop start.",
+    "complexity": "L",
+    "phone": "Same scene in portrait with the wordmark and manifesto both at the top. It reached the hero state sooner than desktop in our capture.",
+    "limits": "The log counted 0 canvas elements although a 3D scene clearly rendered (not investigated). Only two frames were seen; later chapters were not.",
+    "shortlist": true,
+    "territory": "C",
+    "why": "The clearest example in the set of one original object telling a build story in stages, which is the mechanism territory C needs for TODAY, NEXT, AHEAD."
+  },
+  {
+    "slug": "rep",
+    "name": "REP AI",
+    "url": "https://www.hellorep.ai/",
+    "awards": [
+      { "text": "not verified", "source": "" }
+    ],
+    "h1": "The AI that reads every shopper and acts at the right moment (eyebrow pill: \"BEHAVIORAL AI FOR SHOPIFY BRANDS\"; sub-line: \"REP AI is a behavioral AI sales and support agent for Shopify brands. It watches each shopper, then sells, answers order questions or hands off to your team on web, email, social and WhatsApp.\")",
+    "cta": "\"Start 14-day free trial\" (filled violet pill) and \"Book a demo\" (outlined pill), centred under the sub-line; both repeat in the header. A trust row follows: \"No credit card required\", \"SOC 2 Type II certified\", \"About 70% of order-status chats end with no person needed\", \"4.6 stars on the Shopify App Store\".",
+    "composition": "Light, centred stack: audience pill, two-line H1 with the key phrase in bold, three-line sub-line, two buttons, four-item trust row. The top of a dark demo panel enters at 73% of the screen, labelled \"HAPPENING ON YOUR STORE NOW\" with the headline \"A shopper is leaving. Your chat won't notice. REP AI will.\" and a line graph tagged \"HESITATION DETECTED\" beside a chat bubble offering sizing help.",
+    "motion": "Observed: one screen down the demo panel ends with a \"Watch the 2-min video\" button and a visitor note (\"Emma: 4th visit, idle at checkout\"), followed by a logo row (\"Shopify brands using REP AI to sell and support\") and the next section. Log: 7 videos, built in Webflow. Inferred: the panel is an autoplaying loop of one shopper's session: behaviour line, hesitation flag, AI message.",
+    "storytelling": "Names one concrete moment of loss on the visitor's own store and plays the fix as a short scene, so problem, intervention and result sit in one panel.",
+    "adapt": "\"Happening on your store now\": a short looped scene of one shopper with a behaviour line, one flagged moment and the intervention, labelled in plain words directly under the CTA. For B: one leak in a D2C store being caught and fixed.",
+    "avoid": "Five asks on one screen (two hero buttons, two header buttons, a promo bar). A trust row that wraps badly on phone.",
+    "complexity": "M",
+    "phone": "Everything essential fits the first screen: pill, H1, sub-line, both buttons stacked and two trust items, with the demo panel's orange label just visible at the bottom edge. A promo bar and a floating widget take space.",
+    "limits": "The demo loop and the video were not played. Figures in the trust row are the site's own claims. This is a software product, not an agency.",
+    "shortlist": true,
+    "territory": "B",
+    "why": "The best demonstration hero found: it states who it serves and the ask first, then shows the service working on \"your store\" as a small scene instead of describing it."
+  },
+  {
+    "slug": "gorgias",
+    "name": "Gorgias",
+    "url": "https://www.gorgias.com/",
+    "awards": [
+      { "text": "not verified", "source": "" }
+    ],
+    "h1": "Conversations that change everything. (sub-line: \"The #1 Customer Experience platform for Shopify brands. AI handles the routine. Your team owns the moments that matter.\")",
+    "cta": "\"Discover pricing\" (dark pill) and \"Book a demo\" (white pill), bottom left of the hero under the sub-line. \"Book a demo\" and \"Sign up free\" repeat in the header.",
+    "composition": "Full-bleed street footage of a shopper seen from behind, holding a phone outside a shop. Serif H1 and sub-line bottom left. On the right, floating glass chat bubbles play a conversation: \"Yes, I like the Boxy Blazer.\", then a \"Gorgias AI Agent\" reply suggesting loafers or ankle boots with two product photos, then \"What's the return policy?\" and an \"Ask anything\" input.",
+    "motion": "Observed: one screen down comes \"Where Shopify's leading brands deliver exceptional customer experiences.\" with a client logo row, then a feature statement. Log: 1 video. Inferred: the chat bubbles animate in sequence over the looping film.",
+    "storytelling": "Puts the product in the end customer's real moment: a person on the street with the AI conversation floating beside her, so the service is shown as the shopper experiences it and not as a dashboard.",
+    "adapt": "Demo overlaid on real life: the AI's actions appear as floating interface pieces over footage of the end customer. For B or C: show the D2C brand's shopper, not the agency, and let the improvements appear around them.",
+    "avoid": "Three overlays at once (cookie card, support bot, chat launcher) covering the hero. A headline that is vague without its sub-line.",
+    "complexity": "M",
+    "phone": "Drops the floating chat demo entirely: H1, sub-line and the two buttons over a blurred crop of the film. In our capture the cookie sheet covered the lower half.",
+    "limits": "A cookie card and a support-bot popup covered about a third of the desktop hero, hiding part of the H1; wording was taken from the page's h1 element and the phone capture. This is a software product, not an agency.",
+    "shortlist": false,
+    "territory": "",
+    "why": ""
+  }
+]

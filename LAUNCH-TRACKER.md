@@ -1,0 +1,146 @@
+# Launch tracker — The AiPreneurs, 10–17 Dec 2026
+
+> Status: **PROPOSED, waiting for owner approval** (2026-12-10). Nothing here is authorised to build, deploy or send until the owner says so.
+> **Update, 2026-12-10 (later the same day):** the owner narrowed the sprint to one P0, the hero (section 2a). The review package is out for Rohit's pick. **The hero is not approved.** Decisions D1, D2, D4 to D8, the prospect shortlist and deployment are unchanged and still pending.
+>
+> **Update, 2026-12-11:** the owner chose Version C only and asked for one finished prototype. **Version C, final review** is built, checked and published for Rohit (section 2a). **The hero is still not approved: Rohit has not approved it.** Nothing is deployed. Decisions D1, D2, D4 to D8, the prospect shortlist and deployment are unchanged and still pending.
+> Source brief: `clients/the-aipreneurs/intake/GPT_BRIEF (1).md` (bridge copy: `gpt/imports/unidentified-7dc08e21.md`, state `rejected` on format).
+> Facts below were read from the workspace on 2026-12-10. Per-brand truth stays in each brand's own folder; this file is the one place to see the whole sprint.
+
+Legend: P0 = blocks launch or the first send · P1 = needed inside the sprint · P2 = can follow launch.
+Status: ⬜ not started · 🟨 partly done · ✅ done · ⛔ blocked on a decision.
+
+## 1. Owner decisions (everything else waits on these)
+
+| ID | Decision | Options | Blocks |
+|---|---|---|---|
+| D1 | Where the agency site goes live | A. theaipreneurs.com (today it redirects to the School) · B. a subdomain · C. stay on the Vercel link for this sprint | A1, A7 |
+| D2 | Booking route at launch | A. calendar link (owner supplies Cal.com / Calendly / Google) · B. WhatsApp prefill, as built | A3 |
+| D3 | Hero: approve Version C, final review (section 2a) | Owner chose C on 11 Dec ("proceeding exclusively with Version C"); A and B are kept but no longer in the running. One finished prototype is ready. **Not decided: Rohit approves or sends back** | A4 |
+| D4 | The five prospects | Proposed: Only What's Needed, Kritika Khurana Jewels, Mishmash Naturals, PureFlow, ExclusiveLane (bench: Recode Studios, Sarkar, bnbme) | P1–P5 |
+| D5 | Was the KK deck v4 sent on 26 Nov? | Yes (then KK is a follow-up) · No | P2 |
+| D6 | Who approves, and when | Rohit's review slots this week | A8, P0, P1 |
+| D7 | Commit the green site (untracked today) | Yes, in its own repo `the-aipreneurs-revamp` · No | A2 |
+| D8 | Who finds each prospect's contact | Owner · Claude researches public business contacts for owner check | O1 |
+
+## 2. Agency site (green version, `../the-aipreneurs-revamp/clients/the-aipreneurs-green/`)
+
+| ID | Pri | Blocker | Status | Work left | Depends on | Owner | Accepted when |
+|---|---|---|---|---|---|---|---|
+| A1 | P0 | Domain and host | ⛔ | Pick domain; point DNS; choose host (Vercel today; Cloudflare Pages was decided 28 Oct for the dropped build) | D1 | Owner → Claude | Domain opens the agency site over HTTPS; the School's own address still works |
+| A2 | P0 | Green build is not in git | ⛔ | One commit of the green folder in its own repo. ~10 min | D7 | Claude | `git status` clean in `the-aipreneurs-revamp`; a tag marks the pre-launch state |
+| A3 | P0 | Booking route | ⛔ | No calendar link since 28 Oct (`missing.md` H1). Every CTA opens a WhatsApp prefill. Swap one value (`bookingUrl`) once a link exists | D2 | Owner → Claude | Every "Book a free audit" button reaches a working booking on a 390 px phone and on desktop; one test booking arrives |
+| A4 | P0 | Hero | 🟨 ⛔ | Version C, final review built and checked on 11 Dec (section 2a). Waiting for Rohit's approval. Then: one build pass into the green site (its own repo), its review loop, real-phone check. No generated media used or needed | D3, D6 | Rohit → owner → Claude | Rohit explicitly approves the final review on desktop and phone, wording included; fact check passes; reduced motion works; checked on a real iPhone and Android phone before go-live |
+| A5 | P0 | Claims on the page | 🟨 | Confirm or remove three lines: "Weekly" newsletter (findmeai.io did not resolve on 23 Nov), the School line (draft), "82K+" (dated count). Correction (10 Dec): "You leave with your first three steps." is already live in the offer section, so it is not a new promise; owner to confirm it stays | Owner | Owner → Claude | Fact-checker passes; every claim traces to `source/` |
+| A6 | P1 | Legal minimum | ⬜ | Legal name, GSTIN, privacy and terms (`missing.md` M5) | Owner | Owner → Claude | Footer and privacy page carry real details, no placeholder |
+| A7 | P1 | Production hygiene | ⬜ | Remove noindex; robots, sitemap, 404, OG image; analytics ids (`missing.md` M9) | A1 | Claude | Lighthouse mobile ≥ 85; no console errors; CTA click event fires |
+| A8 | P0 | Go-live approval | ⬜ | Rohit and owner look at the production preview on a phone | A3, A4, A5 | Rohit + owner | A dated "go" line in the brief's decision log |
+
+Already done (do not redo): green home and contact built, gate PASS on home (23 Nov), header, trust and page-audit passes, phone fit checked at 390 and 320 px, preview live at the-aipreneurs-green.vercel.app.
+
+## 2a. Hero P0 (owner instruction, 10 Dec): research, three prototypes, review package
+
+> State: **Version C, final review is ready, waiting for Rohit's approval. Not approved.** Nothing deployed. The live green site and its (uncommitted) folder were not touched; all work is in `clients/the-aipreneurs/design/hero-lab/`.
+
+| Item | Status | Where |
+|---|---|---|
+| Review page: baseline, A, B, C, recordings, trade-off table, recommendation, open points, references, checks | ✅ | https://claude.ai/artifact/8S53Q2XfZ3mTvDJkMnYaS4 (private to the owner) · local `hero-lab/index.html` |
+| A, The mark is the map (cover kept; chevrons tell Today, Next, Ahead on touch) | ✅ built and checked | `hero-lab/a/` |
+| B, Switch it on (who, what, proof and store field on the first screen; sample store with three switches) | ✅ built and checked | `hero-lab/b/` |
+| C, The line (order line, three gates switch on and close into the logo; scroll-driven) | ✅ built and checked · recommended | `hero-lab/c/` |
+| Reference study, 15 sites, 14 inspected | ✅ (Locomotive blocked by a human check) | `hero-lab/research/REFERENCES.md`, `references.json`, `shots/` |
+| Recordings, 8 clips (baseline, A, B, C on desktop and phone) | ✅ | `hero-lab/rec/` |
+| Owner's pick: Version C only (11 Dec) | ✅ owner | this tracker, D3 |
+| **Version C, final review**: one working prototype, review page, 2 recordings, 16 screenshots | ✅ built and checked 11 Dec | https://claude.ai/artifact/Tov8ioeKL666cVsiUNjw6x (private to the owner) · local `hero-lab/c-final/index.html`, `hero-lab/final-review.html`, `hero-lab/rec/c-final-*.mp4`, `hero-lab/shots/cf-*.jpg` |
+| Public review link for the final (owner asked for it on his Vercel, 11 Dec) | 🟡 live, noindex, **hero only** | https://the-aipreneurs-hero-c.vercel.app · new Vercel project `the-aipreneurs-hero-c` (team Articlect), separate from `the-aipreneurs-green`. Still serves the first upload: hero plus a still of the next section, menu links inert. The owner then asked for the whole website on it (next row). **Not the production site, and not an approval** |
+| **Full website with the Version C hero** (owner, 11 Dec: "full website all sections not only hero") | 🟡 built and checked on this Mac · ⛔ upload blocked by Vercel | `hero-lab/full-site/` (copy of the live site's code, hero-d swapped for the new section `src/sections/hero-c`; offer and film kept). Build `sh hero-lab/tools/stage-final.sh` → `hero-lab/deploy/the-aipreneurs-hero-c/` (26 MB, 48 files). Local checks 11 Dec: home at 4 sizes and contact page, 0 errors, 0 missing files, 0 sideways scroll, 0 text under 14 px; whole-page walk on desktop (34 screens) and phone (32), reduced motion too; sheets in `hero-lab/shots/full-site-*-walk.jpg`. Vercel marked the upload Blocked: "couldn't find a Git account for the commit author" (this repo's commits carry a machine-local email; git has no email set). Needs the owner's choice of how to upload. **Not through the site's review loop** (critic, fact check, conversion review). The live site and its folder are untouched |
+| Original C kept untouched as the baseline | ✅ | `hero-lab/c/index.html` (sha256 `ceea8dd3…`, same before and after) |
+| Rohit's approval of the final review | ⛔ | D3 |
+| Wording sign-off inside that approval (three points open, R8 to R10) | ⬜ | with Rohit's approval |
+| One build pass into the green site, in its own repo, through its review loop | ⬜ | after Rohit approves |
+
+**Findings**
+
+| # | Finding | Evidence |
+|---|---|---|
+| 1 | The live hero gives nothing to press for about 7 s (timed cover), on desktop and phone. After that the audience line, a button and the free-call promise are on the first screen | `hero-lab/rec/baseline-*.mp4`; 6.8 s measured on desktop |
+| 2 | The live page carries two headlines: "We put AI to work for growing brands." (cover) and "We make brands stand out differently." (hero). Neither hero headline tells Today → Next → Ahead | live site, `hero-d/section.js` |
+| 3 | In the reference set, 3 of 14 first screens have a real button in the hero, all three sell to Shopify brands; 0 of 5 pure covers have one; none tells a client before-and-after in the hero | `research/REFERENCES.md` |
+| 4 | A, B and C show a booking button in under 1 s at both sizes and pass at 1440 × 900, 1280 × 620, 390 × 844 and 320 × 568, plus reduced motion (no script errors, no sideways scroll, no text under 14 px) | `tools/check.mjs`, `research/cta-time.json` |
+| 5 | No paid image or video generation was used or is needed for any of the three | drawn in SVG, CSS and canvas |
+
+**What Rohit and the owner need to settle (review requirements)**
+
+| # | Decision | Options (recommended first) |
+|---|---|---|
+| R1 | The version | **Owner: C (11 Dec).** Rohit's approval pending |
+| R2 | Scroll-driven hero, against "on a clock, never on scroll" | **Owner accepted it for this hero (11 Dec: "I like the … scroll interaction").** The rule stands elsewhere |
+| R3 | The headline | **Owner: keep "We put AI to work for growing brands." (11 Dec)** |
+| R4 | The button | **Owner: free growth audit (11 Dec).** The final says "Book a free audit" with "Free · 30 min · opens WhatsApp" under it. The live hero button still says "Book a free call": align when the hero is ported |
+| R5 | The closing line | Replaced in the final by **"One connected business, built to sell more."**, written from the owner's 11 Dec description of Ahead. "The same team, three steps ahead." and the unsourced "free working demo" are gone. For Rohit to confirm (see R8) |
+| R6 | The Today line | Heading kept from the original C: "Today, growth waits on your team's hours." **Owner, 11 Dec: "By hand" is out, "Manual" is in** (tag "Manual", gates read "Store · Manual", line "Orders, replies and store updates are still manual."). Open for Rohit: keep the heading · rewrite as a "we" line |
+| R7 | Rohit's credential wording | "Previously Xbox Commerce at Microsoft" (live site, owner note 23 Nov). `clients/the-aipreneurs/source/brand.json` here still says "Senior PM at Microsoft (Xbox)" and needs the same update |
+| R8 | "Built to sell more" (final, Ahead heading) | Keep: it names an aim, not a number · soften to "One connected business, ready to grow." (`source/` bans revenue promises) |
+| R9 | Converse supporting line | Final adds ", with a human when one is needed" to the owner's line, because the voice rules say to always show the human step. Keep · drop |
+| R10 | New first-screen line under the headline | "We build your store, automate the manual work and answer your customers." Keep · cut so the headline stands alone |
+| R11 | The boxes on the line | **Owner, 11 Dec: they must read as orders.** Now drawn as parcels (tape and an address label), no words or numbers on them. For Rohit to see; nothing further to decide unless he wants a word on them |
+
+**Blockers and limits**
+
+- Rohit's original desktop and mobile reference images were **not found** on this machine (project folders, handoffs, Downloads, Desktop, Documents, Pictures). The three versions follow the story as the brief describes it. To check against the originals, put them in `clients/the-aipreneurs/intake/`.
+- Tested in Chrome only (real sizes emulated). Not yet on real phones, Safari, Firefox or a screen reader.
+- In the prototypes the menu links lead nowhere, the block under each hero is a still of the live page's next section, and B's store, price and chat are labelled samples.
+- Final review, measured 11 Dec: on a 620 px tall laptop screen the headline steps down to 44 px and the gates to about half size; on a 320 px wide phone the stage headings step down to 20 px. Both stay readable and pass the checks; neither has been judged by Rohit.
+- Final review checks (Chrome on this Mac): 4 sizes × 7 scroll stops and reduced motion, 0 page errors, 0 sideways scroll, 0 text under 14 px, audit button in view at every stop; 60 frames a second at phone size, also with the processor slowed four times; scroll down, back and reload half-way all correct.
+- WhatsApp route checked: the number in the prototype matches `source/brand.json` and the green site's `client.json`, and the `wa.me` link resolves. No message was sent, so whether anyone answers is untested.
+- The final review is still a prototype (plain HTML, CSS and canvas). It is not wired into the green site's build.
+
+## 3. Sales packages
+
+| ID | Pri | Item | Status | Work left | Depends on | Owner | Accepted when |
+|---|---|---|---|---|---|---|---|
+| P0 | P0 | "Does it sell" checklist | ⬜ | One page: the engine's 20-point store check plus GPT's chain (what we saw → what the shopper does → what it may cost). Rohit agrees to judge by it | D6 | Claude drafts → Rohit | Rohit signs the checklist before package 1 is built |
+| P1 | P0 | Package 1, the gold standard: Only What's Needed | 🟨 | Re-measure (evidence is from 4 Dec); owner looks at V2 on a phone; narrow the demo to the whey page journey; cut deck v2 to 5 pages; email exists (74 words); record the video | P0, D4 | Claude builds, owner records, Rohit approves | Passes the checklist; three findings with a screenshot each; one phone journey; deck, email and video tell the same story; no invented number; labelled as a concept |
+| P2 | P1 | Kritika Khurana Jewels | 🟨 | Re-measure (29 Nov); check the deck blanks noted on 12 Nov (investment, test budget, contact line); 5-page cut; record video | P1 approved, D5 | same | same |
+| P3 | P1 | Mishmash Naturals | 🟨 | Deploy a private noindex preview; re-measure (21 Nov); deck, email, video from scratch | P1 approved | same | same |
+| P4 | P1 | PureFlow | 🟨 | Deploy a private noindex preview; re-measure; deck, email, video from scratch | P1 approved | same | same |
+| P5 | P1 | ExclusiveLane | 🟨 | Re-measure (21 Nov); deck, email, video from scratch | P1 approved | same | same |
+
+## 4. Outreach operations
+
+| ID | Pri | Item | Status | Work left | Depends on | Owner | Accepted when |
+|---|---|---|---|---|---|---|---|
+| O1 | P0 | A real contact per prospect | ⬜ | Every `to.email` and `to.channel` field is empty today | D8 | Owner | A named decision-maker and one checked channel per prospect |
+| O2 | P0 | Send authorisation | ⬜ | Owner approves each package; sending is the owner's own action | P1…P5, O1 | Owner | "Send" recorded here with the date |
+| O3 | P1 | Follow-ups | ⬜ | Day 3 and day 7 after each send | O2 | Owner | Follow-up date filled in the table below |
+| O4 | P2 | Sprint close | ⬜ | Sends, replies, objections, next actions; swap in a bench brand if one is blocked | all | Claude + owner | This file is current on 17 Dec |
+
+## 5. Prospect pipeline
+
+| # | Prospect | Contact | Evidence (measured) | Demo | Deck | Email | Video | Approved | Sent | Follow-up due | Reply | Next action |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Only What's Needed | Revant Himatsingka · channel ⬜ | ✅ 4 Dec | ✅ live, V2 (home 35/40) | 🟨 v2, 7 Dec | ✅ draft | 🟨 script | ⬜ | — | — | — | Owner looks at V2 on a phone |
+| 2 | Kritika Khurana Jewels | Kritika Khurana · channel ⬜ | 🟨 29 Nov | ✅ live | 🟨 v5, blanks | ✅ draft | 🟨 script | ⬜ | ? (D5) | — | — | Owner answers D5 |
+| 3 | Mishmash Naturals | ⬜ | 🟨 21 Nov | 🟨 built, not hosted | ⬜ | ⬜ | ⬜ | ⬜ | — | — | — | Waits for package 1 |
+| 4 | PureFlow | ⬜ | 🟨 Nov | 🟨 built, not hosted | ⬜ | ⬜ | ⬜ | ⬜ | — | — | — | Waits for package 1 |
+| 5 | ExclusiveLane | ⬜ | 🟨 21 Nov | ✅ live | ⬜ | ⬜ | ⬜ | ⬜ | — | — | — | Waits for package 1 |
+| bench | Sarkar | unknown (Bhuvan Bam or the iPlix team) | 🟨 29 Nov, sale week | 🟨 live, October prices | 🟨 v1, not for sending | ✅ draft, no recipient | 🟨 script | ⬜ | — | — | — | Only if a contact is found |
+| bench | Recode Studios | ⬜ | 🟨 Nov | 🟨 built, not hosted | ⬜ | ⬜ | ⬜ | ⬜ | — | — | — | — |
+| bench | bnbme | ⬜ | ⬜ no pitch audit | ✅ live | ⬜ | ⬜ | ⬜ | ⬜ | — | — | — | — |
+
+Send log of record per brand: the `log` block in that brand's `outreach.json` (`sent`, `channel`, `reply`, `meeting`). This table mirrors it.
+
+## 6. Proposed days
+
+| Day | Agency site | Packages | Owner / Rohit |
+|---|---|---|---|
+| Thu 10 | Plan approved; A2 commit | — | Answer D1–D8 |
+| Fri 11 | A4 hero pass, A5 claims, A3 wired | P0 checklist; package 1 assembled | Rohit: checklist, then site + package 1 |
+| Sat 12 | Fixes; A6, A7; go live if A8 | Package 1 fixes | Owner records video 1; contact 1; send 1 |
+| Sun 13 | — | Package 2 (KK) | Review, record, send |
+| Mon 14 | — | Package 3 (Mishmash) | Review, record, send |
+| Tue 15 | — | Package 4 (PureFlow) | Review, record, send; follow-up 1 |
+| Wed 16 | — | Package 5 (ExclusiveLane) | Review, record, send; follow-up 2 |
+| Thu 17 | Close-out | Pipeline review; bench swaps | Follow-ups; next actions |
+
+If the week runs short: three approved sends beat five unapproved ones.

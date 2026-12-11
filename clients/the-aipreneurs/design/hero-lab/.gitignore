@@ -1,0 +1,4 @@
+# Build output for Vercel; rebuilt by tools/stage-final.sh.
+deploy/
+# 25 MB of media, fonts and images copied from the live site's folder; tools/stage-final.sh copies them again when missing.
+full-site/preview/public/

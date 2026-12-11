@@ -1,0 +1,22 @@
+/* FAQ: black, native details. */
+.faq { background: #000; color: #fff; padding: var(--section-y) 0; position: relative; }
+.faq__in { max-width: var(--max); margin-inline: auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-7); align-items: start; }
+.faq__title { font-size: clamp(44px, 5.4vw, 96px); max-width: 9ch; position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+.faq__list { border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__q { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); cursor: pointer;
+  padding: var(--s-5) 0; min-height: 64px; font: 500 var(--fs-h4)/1.2 var(--display); }
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q:hover { color: var(--accent-line); }
+.faq__chev { flex: none; display: block; width: 30px; color: var(--metal); transition: rotate var(--t-base) var(--ease-out); }
+.faq__chev svg { display: block; width: 100%; height: auto; }
+.faq__item.is-open .faq__chev, html:not(.js) .faq__item[open] .faq__chev { rotate: 90deg; }
+@media (prefers-reduced-motion: reduce) { .faq__item[open] .faq__chev { rotate: 90deg; } }
+.faq__a-in { display: grid; gap: var(--s-3); padding: 0 0 var(--s-6); max-width: 60ch; font: 400 var(--fs-lg)/1.55 var(--body); color: rgb(255 255 255 / .82); }
+.faq__wa { color: var(--accent-line); }
+@media (max-width: 767px) {
+  .faq__in { grid-template-columns: 1fr; gap: var(--s-6); }
+  .faq__title { position: static; }
+  .faq__q { font-size: 20px; }
+  .faq__a-in { font-size: var(--fs-base); }
+}

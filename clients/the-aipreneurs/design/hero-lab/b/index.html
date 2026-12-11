@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero B: Switch it on</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Hero B. Idea: show the work instead of describing it. A sample product page on a phone; three switches apply what
+   the agency would change (Build, Converse, Automate). Everything a founder needs is on the first screen, and the
+   audit button carries their store address. Light scheme: the site's own mint paper. */
+.b-hero { position: relative; min-height: 100svh; padding: calc(var(--header-h) + clamp(12px, 3svh, 36px)) var(--gutter) clamp(28px, 5svh, 56px); display: grid; gap: clamp(28px, 4vw, 72px); align-items: center; align-content: center; }
+.b-copy { display: grid; gap: clamp(14px, 2.2svh, 22px); align-content: center; max-width: 640px; }
+.b-kicker { display: inline-flex; align-items: center; gap: .7em; font: 500 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cta); }
+.b-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex: none; }
+.b-h { font: 600 clamp(40px, min(5.4vw, 10.5svh), 92px)/.95 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+.b-sub { max-width: 31em; font: 400 clamp(17px, 1.3vw, 20px)/1.45 var(--body); color: rgb(10 10 10 / .8); text-wrap: pretty; }
+
+/* the one action: the audit button, with the store address riding along */
+.b-form { display: grid; gap: 8px; margin-top: 4px; }
+.b-form__row { display: grid; gap: 8px; }
+.b-form label { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-paper-dim); }
+.b-input { width: 100%; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid rgb(0 0 0 / .28); background: #fff; font: 500 17px/1 var(--body); color: var(--ink-paper); }
+.b-input::placeholder { color: rgb(10 10 10 / .42); }
+.b-input:focus-visible { outline-offset: 2px; }
+.b-form .btn { min-height: 52px; font-size: 16px; }
+.b-form__note { font: 400 15px/1.4 var(--body); color: rgb(10 10 10 / .72); }
+.b-trust { padding-top: clamp(10px, 1.8svh, 18px); border-top: 1px solid rgb(0 0 0 / .14); font: 400 15px/1.45 var(--body); color: rgb(10 10 10 / .78); max-width: 34em; }
+.b-trust b { font-weight: 600; color: var(--ink-paper); }
+
+/* the demo */
+.b-demo { display: grid; gap: 14px; justify-items: center; }
+.b-state { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; }
+.b-tag { display: inline-flex; align-items: center; gap: 10px; font: 600 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-paper); }
+.b-tag svg { height: 16px; width: auto; }
+.b-tag .mk { fill: rgb(0 0 0 / .16); transition: fill .4s var(--ease-out); }
+.b-demo[data-n="1"] .b-tag .mk--1, .b-demo[data-n="2"] .b-tag .mk--1, .b-demo[data-n="2"] .b-tag .mk--2, .b-demo[data-n="3"] .b-tag .mk { fill: var(--brand); }
+.b-sample { font: 400 14px/1.3 var(--body); color: var(--ink-paper-dim); }
+.b-body { display: grid; gap: 16px; justify-items: center; width: 100%; }
+
+/* the phone: flat ink outline, no glass, no shadow */
+.b-fig { display: grid; gap: 10px; justify-items: center; }
+.b-phone { --w: clamp(232px, 64vw, 272px); width: var(--w); height: calc(var(--w) * 1.9); border: 2px solid var(--ink-paper); border-radius: 30px; background: #fff; padding: 9px; flex: none; }
+.b-screen { position: relative; height: 100%; border-radius: 22px; overflow: hidden; background: #fff; display: flex; flex-direction: column; font: 400 14px/1.35 var(--body); color: var(--ink-paper); }
+.b-bar { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid rgb(0 0 0 / .12); font: 600 14px/1 var(--body); flex: none; }
+.b-bar span:nth-child(2) { font-family: var(--display); letter-spacing: -.01em; }
+.b-photo { flex: none; height: 61%; background: repeating-linear-gradient(-58deg, #eef1ee 0 9px, #e3e8e4 9px 10px); display: grid; place-items: center; transition: height .9s var(--ease-inout); }
+.b-photo span { padding: 5px 10px; border-radius: 999px; background: #fff; font: 500 14px/1 var(--mono); color: var(--ink-paper-dim); }
+.b-info { padding: 10px 12px 0; display: grid; gap: 7px; }
+.b-name { font: 600 19px/1.1 var(--display); letter-spacing: -.02em; }
+.b-buy { display: grid; gap: 7px; overflow: hidden; max-height: 0; opacity: 0; transition: max-height .9s var(--ease-inout), opacity .5s var(--ease-out); }
+.b-price { font: 600 17px/1 var(--body); }
+.b-atc { display: grid; place-items: center; min-height: 40px; border-radius: 999px; background: var(--ink-paper); color: #fff; font: 600 14px/1 var(--body); }
+.b-ship { font: 400 14px/1.3 var(--body); color: var(--ink-paper-dim); }
+.b-lines { display: grid; gap: 7px; padding: 4px 0 10px; }
+.b-lines i { display: block; height: 8px; border-radius: 4px; background: #e6eae7; }
+.b-lines i:nth-child(3n) { width: 72%; }
+.b-buy--low { max-height: 120px; opacity: 1; padding-bottom: 12px; }
+/* Build: the photo gives room, price and button come up into the first screen */
+.is-build .b-photo { height: 30%; }
+.is-build .b-buy--top { max-height: 130px; opacity: 1; }
+.is-build .b-buy--top .b-atc { background: var(--cta); }
+.is-build .b-buy--low { max-height: 0; opacity: 0; padding-bottom: 0; }
+/* the verdict at the foot of the first screen */
+.b-screen::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(transparent, #fff); pointer-events: none; }
+.b-fold { padding: 7px 12px; border-radius: 999px; font: 600 14px/1.2 var(--body); background: #fbe9d7; color: #7a3d00; transition: background-color .4s, color .4s; text-align: center; }
+.is-build .b-fold { background: #cdeeda; color: var(--cta); }
+/* Converse: a shopper's question, answered on the page */
+.b-chat { position: absolute; z-index: 1; right: 9px; bottom: 12px; left: 9px; display: grid; gap: 6px; justify-items: end; pointer-events: none; }
+.b-chat p { max-width: 86%; padding: 7px 10px; border-radius: 13px; font: 400 14px/1.3 var(--body); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom right; transition: opacity .35s var(--ease-out), transform .45s var(--ease-out); }
+.b-chat__q { background: #eef1ee; border-bottom-right-radius: 4px; }
+.b-chat__a { justify-self: start; transform-origin: bottom left; background: var(--cta); color: #fff; border-bottom-left-radius: 4px; }
+.b-chat__a small { display: block; font: 600 14px/1.2 var(--body); opacity: .82; }
+.b-chat__wait { justify-self: end; background: #fff; border: 1px solid rgb(0 0 0 / .2); color: var(--ink-paper-dim); opacity: 1 !important; transform: none !important; }
+.is-converse .b-chat__wait { display: none; }
+.is-converse .b-chat__q { opacity: 1; transform: none; }
+.is-converse .b-chat__a { opacity: 1; transform: none; transition-delay: .7s; }
+/* Automate: a reminder that nobody typed */
+.b-note { position: absolute; left: 8px; right: 8px; top: 40px; display: grid; gap: 2px; padding: 8px 11px; border-radius: 13px; background: var(--ink-paper); color: #fff; font: 400 14px/1.3 var(--body); transform: translateY(-170%); transition: transform .7s var(--ease-out); }
+.b-note b { font: 600 14px/1.2 var(--body); color: var(--metal); }
+.is-automate .b-note { transform: none; }
+
+/* the switches */
+.b-switches { list-style: none; padding: 0; display: grid; gap: 8px; width: 100%; max-width: 420px; }
+.b-sw { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; text-align: left; border-radius: 16px; border: 1px solid rgb(0 0 0 / .2); background: transparent; transition: background-color .3s, border-color .3s; }
+.b-sw:hover { border-color: var(--ink-paper); }
+.b-sw__n { font: 500 14px/1 var(--mono); color: var(--cta); }
+.b-sw__t { display: grid; gap: 3px; }
+.b-sw__t b { font: 600 17px/1.1 var(--display); letter-spacing: -.01em; }
+.b-sw__t span { font: 400 14px/1.3 var(--body); color: rgb(10 10 10 / .74); }
+.b-sw__t .on { display: none; }
+.b-sw__k { position: relative; width: 46px; height: 26px; border-radius: 999px; background: rgb(0 0 0 / .2); transition: background-color .3s; flex: none; }
+.b-sw__k::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .35s var(--ease-out); }
+.b-sw[aria-checked="true"] { background: #fff; border-color: var(--cta); }
+.b-sw[aria-checked="true"] .b-sw__k { background: var(--cta); }
+.b-sw[aria-checked="true"] .b-sw__k::after { transform: translateX(20px); }
+.b-sw[aria-checked="true"] .off { display: none; }
+.b-sw[aria-checked="true"] .on { display: inline; }
+.b-reset { min-height: 44px; padding: 0 16px; border-radius: 999px; font: 600 14px/1 var(--body); color: var(--cta); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 760px) {
+  .b-form__row { grid-template-columns: 1fr auto; }
+  .b-body { grid-template-columns: auto minmax(260px, 380px); align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+  .b-phone { --w: clamp(240px, min(22vw, 33svh), 320px); }
+  .b-switches { max-width: none; }
+}
+@media (min-width: 1060px) {
+  .b-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+  .b-body { width: auto; }
+}
+</style>
+</head>
+<body>
+<div id="hdr"></div>
+
+<main class="b-hero" id="hero">
+  <div class="b-copy">
+    <p class="b-kicker">AI services agency for D2C brands</p>
+    <h1 class="b-h">We put AI to work for growing brands.</h1>
+    <p class="b-sub">Shopify development, conversion-focused UI/UX, automation and AI agents. Switch on what we would change on a store like yours.</p>
+    <form class="b-form" id="form" novalidate>
+      <label for="store">Your store</label>
+      <div class="b-form__row">
+        <input class="b-input" id="store" name="store" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourstore.com">
+        <a class="btn btn--cta" id="book" target="_blank" rel="noopener" data-book>Book a free audit <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <p class="b-form__note">Opens WhatsApp with your store filled in. Free 30-minute call, free working demo, then you decide.</p>
+    </form>
+    <p class="b-trust">Led by <b>Rohit Khatri</b>, previously Xbox Commerce at Microsoft, with a team from a ₹200 Cr+ D2C brand.</p>
+  </div>
+
+  <div class="b-demo" id="demo" data-n="0">
+    <div class="b-state">
+      <p class="b-tag" aria-live="polite"><span id="tag-mk"></span><span id="tag-word">Today</span></p>
+      <p class="b-sample">Sample store, for illustration. Not a client.</p>
+    </div>
+    <div class="b-body">
+      <figure class="b-fig"><div class="b-phone" aria-hidden="true">
+        <div class="b-screen">
+          <div class="b-bar"><span>Menu</span><span>Sample store</span><span>Bag</span></div>
+          <div class="b-photo"><span>Product photo</span></div>
+          <div class="b-info">
+            <p class="b-name">Your bestseller</p>
+            <div class="b-buy b-buy--top"><p class="b-price">₹1,499</p><p class="b-atc">Add to cart</p><p class="b-ship">Delivery in 3 to 5 days. COD available.</p></div>
+            <div class="b-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="b-buy b-buy--low"><p class="b-price">₹1,499</p><p class="b-atc">Add to cart</p></div>
+          </div>
+          <div class="b-chat">
+            <p class="b-chat__wait">Chat: we reply within 24 hours</p>
+            <p class="b-chat__q">Will it reach Pune by Friday?</p>
+            <p class="b-chat__a"><small>AI agent</small>Yes. Order by 2 pm today.</p>
+          </div>
+          <div class="b-note"><b>Sent automatically</b>Cart reminder on WhatsApp. Nobody typed it.</div>
+        </div>
+      </div><figcaption class="b-fold" id="fold">Buy button: below the first screen</figcaption></figure>
+      <div style="display:grid;gap:10px;justify-items:start;width:100%">
+        <ul class="b-switches">
+          <li><button class="b-sw" type="button" role="switch" aria-checked="false" data-k="build"><span class="b-sw__n">01</span><span class="b-sw__t"><b>Build</b><span class="off">Buy button below the first screen</span><span class="on">Price and buy button on the first screen</span></span><span class="b-sw__k" aria-hidden="true"></span></button></li>
+          <li><button class="b-sw" type="button" role="switch" aria-checked="false" data-k="converse"><span class="b-sw__n">02</span><span class="b-sw__t"><b>Converse</b><span class="off">Questions wait for your team</span><span class="on">An AI agent answers on the page and WhatsApp, and hands over to your team when needed</span></span><span class="b-sw__k" aria-hidden="true"></span></button></li>
+          <li><button class="b-sw" type="button" role="switch" aria-checked="false" data-k="automate"><span class="b-sw__n">03</span><span class="b-sw__t"><b>Automate</b><span class="off">Follow-ups sent by hand</span><span class="on">Cart reminders and order updates send themselves</span></span><span class="b-sw__k" aria-hidden="true"></span></button></li>
+        </ul>
+        <button class="b-reset" type="button" id="reset">Back to today</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="offer"></div>
+
+<script src="../shared/logo.js"></script>
+<script src="../shared/base.js"></script>
+<script>
+(function () {
+  var demo = document.getElementById('demo'), sws = [].slice.call(document.querySelectorAll('.b-sw')), word = document.getElementById('tag-word');
+  var fold = document.getElementById('fold'), reset = document.getElementById('reset'), touched = false, timers = [];
+  document.getElementById('tag-mk').innerHTML = AIP.mark();
+  var WORDS = ['Today', 'Next', 'Next', 'Ahead'];
+
+  function apply() {
+    var n = 0; sws.forEach(function (b) { var on = b.getAttribute('aria-checked') === 'true'; demo.classList.toggle('is-' + b.dataset.k, on); if (on) n++; });
+    demo.dataset.n = n; word.textContent = WORDS[n];
+    fold.textContent = demo.classList.contains('is-build') ? 'Buy button: on the first screen' : 'Buy button: below the first screen';
+    reset.textContent = n === 0 ? 'Switch all on' : 'Back to today';
+  }
+  function setSw(b, on) { b.setAttribute('aria-checked', String(on)); apply(); }
+  function stop() { touched = true; timers.forEach(clearTimeout); }
+  sws.forEach(function (b) { b.addEventListener('click', function () { stop(); setSw(b, b.getAttribute('aria-checked') !== 'true'); }); });
+  reset.addEventListener('click', function () { stop(); var on = +demo.dataset.n === 0; sws.forEach(function (b) { b.setAttribute('aria-checked', String(on)); }); apply(); });
+  apply();
+  // plays once on a clock, then waits for the visitor; with reduced motion it simply rests on the finished page
+  if (AIP.reduced) { sws.forEach(function (b) { b.setAttribute('aria-checked', 'true'); }); apply(); }
+  else {
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return; io.disconnect();
+      sws.forEach(function (b, i) { timers.push(setTimeout(function () { if (!touched) setSw(b, true); }, 1200 + i * 1300)); });
+    }, { threshold: 0.45 });
+    io.observe(document.querySelector('.b-phone'));
+  }
+
+  // the store address rides along in the WhatsApp message; nothing is sent until the visitor presses send there
+  var input = document.getElementById('store'), book = document.getElementById('book');
+  function href() { book.href = AIP.bookHref(input.value.trim().slice(0, 120)); }
+  input.addEventListener('input', href); href();
+  document.getElementById('form').addEventListener('submit', function (e) { e.preventDefault(); book.click(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); href(); book.click(); } });
+  window.__demo = { set: function (k, on) { stop(); setSw(sws.filter(function (b) { return b.dataset.k === k; })[0], on); }, stop: stop };
+})();
+</script>
+</body>
+</html>

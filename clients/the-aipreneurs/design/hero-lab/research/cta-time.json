@@ -1,0 +1,39 @@
+{
+ "baseline": {
+  "desk": {
+   "header: Book a free audit": 0.5,
+   "hero: Book a free call →": 6.8
+  },
+  "phone": {
+   "header: Book a free audit": 0.3,
+   "hero: Book a free call →": 0.3
+  }
+ },
+ "a": {
+  "desk": {
+   "hero: Book a free audit →": 0.1,
+   "header: Book a free audit": 0.2
+  },
+  "phone": {
+   "hero: Book a free audit →": 0.1
+  }
+ },
+ "b": {
+  "desk": {
+   "hero: Book a free audit": 0,
+   "header: Book a free audit": 0.1
+  },
+  "phone": {
+   "hero: Book a free audit": 0.1
+  }
+ },
+ "c": {
+  "desk": {
+   "header: Book a free audit": 0.1,
+   "hero: Book a free audit →": 0.1
+  },
+  "phone": {
+   "hero: Book a free audit →": 0.2
+  }
+ }
+}

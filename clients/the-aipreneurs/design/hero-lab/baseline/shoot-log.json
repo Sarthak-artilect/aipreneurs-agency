@@ -1,0 +1,30 @@
+{
+ "green": {
+  "url": "https://the-aipreneurs-green.vercel.app/",
+  "at": "2026-12-10T10:28:36.645Z",
+  "desk": {
+   "status": 200,
+   "title": "The AiPreneurs | AI Services Agency for D2C Brands, India",
+   "h1": [
+    "We put AI to work for growing brands."
+   ],
+   "canvas": 3,
+   "video": 4,
+   "height": 26244,
+   "gen": "",
+   "errors": []
+  },
+  "phone": {
+   "status": 200,
+   "title": "The AiPreneurs | AI Services Agency for D2C Brands, India",
+   "h1": [
+    "We put AI to work for growing brands."
+   ],
+   "canvas": 3,
+   "video": 4,
+   "height": 23459,
+   "gen": "",
+   "errors": []
+  }
+ }
+}

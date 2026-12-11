@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiPreneurs hero: Version C final review</title>
+<meta name="claude:search" content="A review page for one finished landing page hero, Version C The line, for an AI services agency. It holds the working prototype in a viewer with phone and desktop sizes, recordings of the full scroll, screenshots of each stage, the final wording, a table of what changed from the original, test results and open points for approval. A light page with green accents; also called a design sign-off or final review board.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Clash Display"; src: url("shared/fonts/clash-display-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("shared/fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  --bg: #f1f4f0; --surface: #ffffff; --ink: #0c1410; --muted: #52605a; --line: #d4dcd5;
+  --accent: #00603c; --accent-ink: #ffffff; --accent-soft: #dbeee2; --warn: #8a4a00; --warn-soft: #fae8d2;
+  --display: "Clash Display", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gut: clamp(16px, 3.2vw, 40px); color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #0a0e0c; --surface: #131916; --ink: #ecf2ed; --muted: #9aa89f; --line: #27322c; --accent: #2bd57e; --accent-ink: #04130b; --accent-soft: #10281c; --warn: #f0b56e; --warn-soft: #2c2112; color-scheme: dark; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--body); }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: .98; }
+h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.02; }
+h3 { font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(100% - 2 * var(--gut), 1220px); margin-inline: auto; }
+.label { font: 500 14px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); } .small { font-size: 14px; }
+
+.top { padding: clamp(28px, 5vw, 60px) 0 clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
+.lede { font-size: clamp(17px, 1.5vw, 20px); max-width: 58ch; color: var(--muted); }
+.chips, .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font: 600 14px/1.2 var(--body); background: var(--surface); border: 1px solid var(--line); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.chip--wait { background: var(--warn-soft); border-color: transparent; color: var(--warn); } .chip--wait::before { background: var(--warn); }
+.chip--ok { background: var(--accent-soft); border-color: transparent; color: var(--accent); } .chip--ok::before { background: var(--accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent; font: 600 15px/1 var(--body); cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn--line { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.jump { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-block: 1px solid var(--line); }
+.jump ul { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
+.jump a { display: block; padding: 6px 11px; border-radius: 999px; font: 600 14px/1.2 var(--body); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.jump a:hover { background: var(--surface); }
+
+section { padding: clamp(32px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); }
+.head { display: grid; gap: 8px; margin-bottom: 22px; } .head p { max-width: 64ch; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(14px, 2vw, 22px); }
+.films { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.films video, .shot img { width: 100%; border-radius: 10px; background: #000; border: 1px solid var(--line); }
+.films figcaption, .shot figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+@media (min-width: 860px) { .films { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); } }
+
+/* the six stages: a sideways scroller, one stage per stop */
+.reel { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+.reel > * { scroll-snap-align: start; flex: 0 0 min(86%, 640px); min-width: 0; }
+.reel--phone > * { flex-basis: min(62%, 250px); }
+.shot b { display: block; font: 600 16px/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.reelnav { display: flex; gap: 8px; margin-top: 10px; }
+
+.pairs { display: grid; gap: 18px; }
+.pair { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { font: 500 14px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font: 600 14px/1.3 var(--body); background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.tag--ask { background: var(--warn-soft); color: var(--warn); }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.list { display: grid; gap: 10px; } .list li { padding-left: 18px; position: relative; } .list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.list--ask li::before { background: var(--warn); }
+footer { padding: 28px 0 56px; color: var(--muted); font-size: 14px; }
+
+.viewer { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); }
+.viewer[hidden] { display: none; }
+.viewer__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px var(--gut); border-bottom: 1px solid var(--line); }
+.viewer__bar .btn { min-height: 40px; padding: 0 16px; }
+.viewer__name { font: 600 16px/1.2 var(--display); letter-spacing: -.02em; margin-right: auto; }
+.viewer__body { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ink) 12%, var(--bg)); }
+.viewer__frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #000; box-shadow: 0 0 0 1px var(--line); }
+.viewer__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.viewer__hint { padding: 8px var(--gut); font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <p class="label">The AiPreneurs · agency site hero · 11 December 2026</p>
+  <h1>Version C, final review</h1>
+  <p class="lede">One finished, working hero for Rohit to approve. Same idea, look and scroll as the original Version C. The words, the manual-to-on switch and the closing logo are sharper.</p>
+  <div class="chips">
+    <span class="chip chip--wait">Not approved yet: Rohit decides</span>
+    <span class="chip chip--ok">One prototype, no variations</span>
+    <span class="chip chip--ok">Drawn in code, no paid media</span>
+    <span class="chip">Not on the live site</span>
+  </div>
+  <div class="row">
+    <button class="btn" type="button" data-open="final" data-mode="fill">Open the live hero</button>
+    <button class="btn btn--line" type="button" data-open="final" data-mode="phone">Open at phone size</button>
+    <button class="btn btn--line" type="button" data-open="original" data-mode="fill">Open the original C</button>
+  </div>
+</header>
+
+<nav class="jump" aria-label="On this page"><div class="wrap"><ul>
+  <li><a href="#watch">Watch</a></li><li><a href="#stages">Stages</a></li><li><a href="#words">Words</a></li><li><a href="#changes">What changed</a></li><li><a href="#checks">Checks</a></li><li><a href="#open">Open points</a></li>
+</ul></div></nav>
+
+<main>
+<section id="watch"><div class="wrap">
+  <div class="head"><p class="label">1 · Watch</p><h2>The whole scroll, start to finish</h2><p>Recorded from the working prototype. Nothing is edited in.</p></div>
+  <div class="films">
+    <figure><video controls muted playsinline preload="metadata" poster="shots/cf-desk-1-rest.jpg" src="rec/c-final-desk.mp4"></video><figcaption>Desktop, 1440 × 900 · 37 seconds</figcaption></figure>
+    <figure><video controls muted playsinline preload="metadata" poster="shots/cf-phone-1-rest.jpg" src="rec/c-final-phone.mp4"></video><figcaption>Phone, 390 × 844 · 37 seconds</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="stages"><div class="wrap">
+  <div class="head"><p class="label">2 · Stages</p><h2>Today, Next, Ahead</h2><p>Seven stops along the scroll. Swipe sideways, or use the buttons.</p></div>
+  <div class="reel" id="reel-desk" tabindex="0" aria-label="Desktop screenshots">
+    <figure class="shot"><img src="shots/cf-desk-1-rest.jpg" width="1440" height="900" alt="First screen: headline, one outlined gate marked Store, manual, order parcels waiting behind it, and the audit button."><figcaption><b>1 · First screen</b>Headline, what we do in one line, the button. Orders arrive as parcels at one gate, still manual.</figcaption></figure>
+    <figure class="shot"><img src="shots/cf-desk-2-today.jpg" width="1440" height="900" loading="lazy" alt="Today: the same gate, order parcels queued, a clock ticking on its label."><figcaption><b>2 · Today</b>Orders queue and a clock ticks: one through at a time.</figcaption></figure>
+    <figure class="shot"><img src="shots/cf-desk-3-build.jpg" width="1440" height="900" loading="lazy" alt="Build: the first gate is solid green and marked 01 Build, on. Work beyond it carries a chevron stamp."><figcaption><b>3 · Build, switched on</b>The gate fills green, the line beyond it runs, each piece gets a stamp.</figcaption></figure>
+    <figure class="shot"><img src="shots/cf-desk-4-next-gate.jpg" width="1440" height="900" loading="lazy" alt="The first gate is on; the next gate is still an outline marked Orders, manual."><figcaption><b>4 · The next gate, still manual</b>Fix one part and the wait moves to the next.</figcaption></figure>
+    <figure class="shot"><img src="shots/cf-desk-5-automate.jpg" width="1440" height="900" loading="lazy" alt="Automate: two gates are on."><figcaption><b>5 · Automate, switched on</b>Two gates live, two chevrons on each piece.</figcaption></figure>
+    <figure class="shot"><img src="shots/cf-desk-6-converse.jpg" width="1440" height="900" loading="lazy" alt="Converse: the third gate is on."><figcaption><b>6 · Converse, switched on</b>The last gate.</figcaption></figure>
+    <figure class="shot"><img src="shots/cf-desk-7-ahead.jpg" width="1440" height="900" loading="lazy" alt="Ahead: the three gates have closed up into the AiPreneurs mark on a green field. Work leaves it carrying the full mark."><figcaption><b>7 · Ahead</b>The three gates close up and are the logo. Work goes in plain and comes out marked.</figcaption></figure>
+  </div>
+  <div class="reelnav"><button class="btn btn--line" type="button" data-reel="reel-desk" data-dir="-1">Previous</button><button class="btn btn--line" type="button" data-reel="reel-desk" data-dir="1">Next</button></div>
+
+  <h3 style="margin:28px 0 12px">On a phone</h3>
+  <div class="reel reel--phone" id="reel-phone" tabindex="0" aria-label="Phone screenshots">
+    <figure class="shot"><img src="shots/cf-phone-1-rest.jpg" width="780" height="1688" loading="lazy" alt="Phone, first screen."><figcaption><b>First screen</b></figcaption></figure>
+    <figure class="shot"><img src="shots/cf-phone-2-today.jpg" width="780" height="1688" loading="lazy" alt="Phone, Today."><figcaption><b>Today</b></figcaption></figure>
+    <figure class="shot"><img src="shots/cf-phone-3-build.jpg" width="780" height="1688" loading="lazy" alt="Phone, Build switched on."><figcaption><b>Build</b></figcaption></figure>
+    <figure class="shot"><img src="shots/cf-phone-4-next-gate.jpg" width="780" height="1688" loading="lazy" alt="Phone, the next gate still manual."><figcaption><b>Next gate, manual</b></figcaption></figure>
+    <figure class="shot"><img src="shots/cf-phone-5-automate.jpg" width="780" height="1688" loading="lazy" alt="Phone, Automate switched on."><figcaption><b>Automate</b></figcaption></figure>
+    <figure class="shot"><img src="shots/cf-phone-6-converse.jpg" width="780" height="1688" loading="lazy" alt="Phone, Converse switched on."><figcaption><b>Converse</b></figcaption></figure>
+    <figure class="shot"><img src="shots/cf-phone-7-ahead.jpg" width="780" height="1688" loading="lazy" alt="Phone, Ahead: the logo."><figcaption><b>Ahead</b></figcaption></figure>
+  </div>
+  <div class="reelnav"><button class="btn btn--line" type="button" data-reel="reel-phone" data-dir="-1">Previous</button><button class="btn btn--line" type="button" data-reel="reel-phone" data-dir="1">Next</button></div>
+</div></section>
+
+<section id="words"><div class="wrap">
+  <div class="head"><p class="label">3 · Words</p><h2>The final wording</h2><p>Headline and the three stage headings are as given. Two supporting lines were edited; both are marked.</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Stage</th><th>Tag</th><th>Heading</th><th>Supporting line</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>First screen</td><td>AI services agency for D2C brands</td><td>We put AI to work for growing brands.</td><td>We build your store, automate the manual work and answer your customers.</td><td><span class="tag">Headline kept</span> <span class="tag tag--ask">Supporting line is new</span></td></tr>
+      <tr><td>Today</td><td>Manual</td><td>Today, growth waits on your team's hours.</td><td>Orders, replies and store updates are still manual.</td><td><span class="tag">Heading from the original C</span> <span class="tag">"Manual" chosen 11 Dec</span></td></tr>
+      <tr><td>Build</td><td>01 Build</td><td>Stores and websites that work for your brand.</td><td>Conversion-focused ecommerce experiences built around your products and customers.</td><td><span class="tag">As given</span></td></tr>
+      <tr><td>Automate</td><td>02 Automate</td><td>Less manual work. More room to grow.</td><td>We automate repetitive tasks, order processing and business workflows.</td><td><span class="tag">As given</span> <span class="tag tag--ask">"We" added</span></td></tr>
+      <tr><td>Converse</td><td>03 Converse</td><td>Always there for your customers.</td><td>AI-powered conversations across WhatsApp, chat and phone, with a human when one is needed.</td><td><span class="tag">As given</span> <span class="tag tag--ask">Human handoff added</span></td></tr>
+      <tr><td>Ahead</td><td>Connected</td><td>One connected business, built to sell more.</td><td>Your store, operations and customer conversations, working as one.</td><td><span class="tag tag--ask">New, from your description</span></td></tr>
+      <tr><td>Button</td><td></td><td>Book a free audit</td><td>Free · 30 min · opens WhatsApp</td><td><span class="tag">Same as the live site</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:10px">On the gates themselves: Store, Orders and Replies read "manual", then "01 Build on", "02 Automate on", "03 Converse on". No figures appear anywhere.</p>
+</div></section>
+
+<section id="changes"><div class="wrap">
+  <div class="head"><p class="label">4 · What changed</p><h2>Original C against the final</h2><p>Original on the left, final on the right. The original file is untouched and still opens from the button at the top.</p></div>
+  <div class="pairs">
+    <div class="pair">
+      <figure class="shot"><img src="shots/c-desk-p0.jpg" width="1440" height="900" loading="lazy" alt="Original first screen."><figcaption><b>Original · first screen</b>Headline only. The gate says "By hand".</figcaption></figure>
+      <figure class="shot"><img src="shots/cf-desk-1-rest.jpg" width="1440" height="900" loading="lazy" alt="Final first screen."><figcaption><b>Final · first screen</b>One line says what we do. The gate says what is manual. The button says what it opens.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure class="shot"><img src="shots/c-desk-p2.jpg" width="1440" height="900" loading="lazy" alt="Original Build stage."><figcaption><b>Original · Build</b>The gate fades to green as you scroll.</figcaption></figure>
+      <figure class="shot"><img src="shots/cf-desk-3-build.jpg" width="1440" height="900" loading="lazy" alt="Final Build stage."><figcaption><b>Final · Build</b>The switch plays as one move: green runs tail to tip, a flash, a glow that stays, "01 Build on". The tag above the heading says the same.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure class="shot"><img src="shots/c-desk-p6.jpg" width="1440" height="900" loading="lazy" alt="Original closing frame."><figcaption><b>Original · Ahead</b>Work shows through the gaps of the logo.</figcaption></figure>
+      <figure class="shot"><img src="shots/cf-desk-7-ahead.jpg" width="1440" height="900" loading="lazy" alt="Final closing frame."><figcaption><b>Final · Ahead</b>The gates close up one after another, one pass of light, and the logo stays clean: work goes in plain, comes out marked.</figcaption></figure>
+    </div>
+  </div>
+  <div class="tablewrap" style="margin-top:22px"><table>
+    <thead><tr><th>Area</th><th>Original C</th><th>Final</th></tr></thead>
+    <tbody>
+      <tr><td>Stage words</td><td>"Build. Stores built around how people buy." and similar</td><td>Your three headings, with the stage name as a tag that matches the gate's own label</td></tr>
+      <tr><td>Manual to on</td><td>Gate fades with scroll speed; label "By hand" to "01 Build"</td><td>Gate names what is manual ("Store · Manual"), then switches in one clean move to "01 Build · On". Work brakes for a manual gate and glides after a live one</td></tr>
+      <tr><td>The boxes</td><td>Plain cards with two lines</td><td>Drawn as order parcels: tape and an address label, no words or numbers on them. Chosen 11 Dec so the line reads as orders coming in</td></tr>
+      <tr><td>Stamps</td><td>Small chevron appears on each piece</td><td>Stamp lands on the parcel with a press; a handled order takes a brand tint</td></tr>
+      <tr><td>Logo</td><td>Three gates slide together at once</td><td>Close up in turn, a pass of light, work hidden behind the logo</td></tr>
+      <tr><td>Ending line</td><td>"The same team, three steps ahead." plus "free working demo"</td><td>"One connected business, built to sell more." The demo claim is removed: no source for it</td></tr>
+      <tr><td>Scroll</td><td>One easing for all moves</td><td>Softer camera starts and stops; words slide the way you scroll; steadier when a phone's address bar hides</td></tr>
+      <tr><td>Phone foot</td><td>Three rows under the scene</td><td>Chapter and scroll hint share a row; the scene gets the room</td></tr>
+      <tr><td>Readability</td><td>Supporting text from 15 px</td><td>From 16 px, wider measure on desktop</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+  <div class="head"><p class="label">5 · Checks</p><h2>Tested on 11 December</h2><p>Run in Chrome on this Mac against the finished file.</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Check</th><th>Desktop 1440 × 900</th><th>Laptop 1280 × 620</th><th>Phone 390 × 844</th><th>Small phone 320 × 568</th></tr></thead>
+    <tbody>
+      <tr><td>Page errors</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Sideways scroll</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
+      <tr><td>Text under 14 px</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
+      <tr><td>Audit button in view</td><td>7 of 7 stops</td><td>7 of 7</td><td>7 of 7</td><td>7 of 7</td></tr>
+      <tr><td>Reduced motion</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3>Also passed</h3><ul class="list" style="margin-top:12px">
+      <li>Scroll down, back up and reload half-way: the right words and gates every time.</li>
+      <li>Frame pace on a phone-size screen: 60 a second, and 60 with the processor slowed four times.</li>
+      <li>Keyboard: the button is reachable and shows a focus ring.</li>
+      <li>WhatsApp: the number matches the agency's source file and the live site's config, and the link resolves. The message is pre-written.</li>
+    </ul></div>
+    <div class="card"><h3>Not tested</h3><ul class="list list--ask" style="margin-top:12px">
+      <li>Real iPhones and Android phones, Safari and Firefox.</li>
+      <li>Screen readers.</li>
+      <li>Whether anyone answers on WhatsApp: no message was sent.</li>
+      <li>Inside this page's viewer the audit button may be blocked by the frame. On the real page it opens a new tab.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="open"><div class="wrap">
+  <div class="head"><p class="label">6 · Open points</p><h2>For Rohit's call</h2></div>
+  <div class="grid2">
+    <div class="card"><h3>Wording</h3><ul class="list list--ask" style="margin-top:12px">
+      <li><b>"Built to sell more."</b> The brand rule bans revenue promises. This names an aim, not a number. Softer option: "One connected business, ready to grow."</li>
+      <li><b>Human handoff</b> on the Converse line. Added because the voice rules say to always show the human step.</li>
+      <li><b>First-screen line</b> is new. Cut it if the headline should stand alone.</li>
+    </ul></div>
+    <div class="card"><h3>Design and build</h3><ul class="list list--ask" style="margin-top:12px">
+      <li><b>Short laptop screens:</b> at 620 px tall the headline steps down to 44 px and the gates to about half size.</li>
+      <li><b>Small phones:</b> at 320 px wide the stage headings step down to 20 px.</li>
+      <li><b>Scroll length:</b> 3.4 screens of scroll before the next section. The button never leaves.</li>
+      <li><b>Earlier rule:</b> November's "motion runs on a clock, never on scroll" is set aside for this hero.</li>
+      <li><b>Still a prototype:</b> not yet built into the live site. That is the next job once approved.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="wrap">Kept as they were: the live site, the original Version C, Versions A and B, and the earlier comparison page. Nothing is deployed.</footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-name">
+  <div class="viewer__bar">
+    <span class="viewer__name" id="viewer-name"></span>
+    <button class="btn btn--line" type="button" data-v="final">Final</button>
+    <button class="btn btn--line" type="button" data-v="original">Original</button>
+    <button class="btn btn--line" type="button" data-m="fill">This screen</button>
+    <button class="btn btn--line" type="button" data-m="phone">Phone</button>
+    <button class="btn btn--line" type="button" data-m="desk">Desktop</button>
+    <button class="btn" type="button" id="viewer-close">Close</button>
+  </div>
+  <div class="viewer__body" id="viewer-body"><div class="viewer__frame" id="viewer-frame"><iframe id="viewer-iframe" title="Live prototype"></iframe></div></div>
+  <p class="viewer__hint" id="viewer-hint">Scroll inside the frame, from Today to Ahead. Escape closes.</p>
+</div>
+
+<script>
+(function () {
+  var V = { final: { name: 'Version C · final', src: 'c-final/index.html' }, original: { name: 'Version C · original', src: 'c/index.html' } };
+  var el = document.getElementById('viewer'), body = document.getElementById('viewer-body'), frame = document.getElementById('viewer-frame'),
+      iframe = document.getElementById('viewer-iframe'), nameEl = document.getElementById('viewer-name'), closeBtn = document.getElementById('viewer-close'), mode = 'fill', opener = null;
+  function fit() {
+    if (el.hidden) return; var r = body.getBoundingClientRect(), w, h, k;
+    if (mode === 'fill') { w = r.width; h = r.height; k = 1; } else { w = mode === 'phone' ? 390 : 1440; h = mode === 'phone' ? 844 : 900; k = Math.min(1, r.width / w, r.height / h); }
+    frame.style.width = w + 'px'; frame.style.height = h + 'px';
+    frame.style.transform = 'translate(' + Math.max(0, (r.width - w * k) / 2) + 'px,' + Math.max(0, (r.height - h * k) / 2) + 'px) scale(' + k + ')';
+  }
+  function press(sel, attr, val) { [].forEach.call(el.querySelectorAll(sel), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); }
+  function show(v) { nameEl.textContent = V[v].name; iframe.src = V[v].src; press('[data-v]', 'data-v', v); }
+  function setMode(m) { mode = m; press('[data-m]', 'data-m', m); fit(); }
+  function open(v, m, from) { opener = from || null; el.hidden = false; document.documentElement.style.overflow = 'hidden'; show(v); setMode(m || mode); closeBtn.focus(); }
+  function close() { el.hidden = true; iframe.removeAttribute('src'); document.documentElement.style.overflow = ''; if (opener) opener.focus(); }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]'); if (o) { open(o.getAttribute('data-open'), o.getAttribute('data-mode'), o); return; }
+    var v = e.target.closest('#viewer [data-v]'); if (v) { show(v.getAttribute('data-v')); return; }
+    var m = e.target.closest('#viewer [data-m]'); if (m) { setMode(m.getAttribute('data-m')); return; }
+    var n = e.target.closest('[data-reel]'); if (n) { var reel = document.getElementById(n.getAttribute('data-reel')); step(reel, +n.getAttribute('data-dir')); }
+  });
+  function step(reel, dir) { var item = reel.firstElementChild, w = item ? item.getBoundingClientRect().width + 14 : 300; reel.scrollTo({ left: reel.scrollLeft + dir * w, behavior: 'smooth' }); }
+  [].forEach.call(document.querySelectorAll('.reel'), function (reel) { reel.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); step(reel, 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(reel, -1); } }); });
+  closeBtn.addEventListener('click', close);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) close(); });
+  addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

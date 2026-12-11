@@ -1,0 +1,44 @@
+/* The Fill (§4.1). Painted from the HTML before any JS (this CSS ships as a render-blocking <link>). */
+.pre {
+  position: fixed; inset: 0; z-index: var(--z-pre);
+  pointer-events: none; /* input is never locked */
+  --apex: calc(50% + 10svh); /* the chevron edge the black splits along, centred on the mark */
+  animation: pre-failsafe 1ms 4s forwards; /* CSS removes the cover at 4 s even if JS dies */
+}
+html.no-pre .pre { display: none; }
+@keyframes pre-failsafe { to { visibility: hidden; opacity: 0; } }
+
+.pre__panel { position: absolute; inset: 0; background: #000; will-change: transform; }
+/* Static chevron edge (mark geometry, §3): top point .204 H behind the apex, bottom .254 H behind, apex at 34.8 %. */
+.pre__panel--l { clip-path: polygon(0 0, calc(var(--apex) - 20.4svh) 0, var(--apex) 34.8%, calc(var(--apex) - 25.4svh) 100%, 0 100%); }
+.pre__panel--r { clip-path: polygon(calc(var(--apex) - 20.4svh - 1px) 0, 100% 0, 100% 100%, calc(var(--apex) - 25.4svh - 1px) 100%, calc(var(--apex) - 1px) 34.8%); }
+/* Ember blade on the right panel's edge: a band between two parallel chevron edges, 8vw thick (9.5vw on phones). */
+.pre__blade {
+  --b: 8vw;
+  position: absolute; inset: 0; background: var(--band-2);
+  clip-path: polygon(calc(var(--apex) - 20.4svh) 0, calc(var(--apex) - 20.4svh + var(--b)) 0, calc(var(--apex) + var(--b)) 34.8%, calc(var(--apex) - 25.4svh + var(--b)) 100%, calc(var(--apex) - 25.4svh) 100%, var(--apex) 34.8%);
+}
+
+.pre__mark {
+  position: absolute; left: 50%; top: 50%;
+  width: clamp(120px, 15vw, 240px); aspect-ratio: 183.23 / 179.18;
+  translate: -50% -50%;
+  transform-origin: 50% 50%;
+}
+.pre__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pre__svg--ghost { color: rgb(255 255 255 / .14); }
+.pre__svg--lead { color: var(--band-2); }
+.pre__svg--fill { color: #fff; }
+/* Fill: clip-path inset on each real polygon. The ember copy leads by a hair, so a thin ember line rides the edge. */
+.pre__svg--lead .mark__c, .pre__svg--fill .mark__c { clip-path: inset(0 100% 0 0); }
+.pre__svg--lead .mark__c { transition: clip-path 340ms var(--ease-inout); }
+.pre__svg--fill .mark__c { transition: clip-path 400ms var(--ease-inout); }
+.pre[data-fill="1"] .mark__c--1,
+.pre[data-fill="2"] :is(.mark__c--1, .mark__c--2),
+.pre[data-fill="3"] .mark__c { clip-path: inset(0 0 0 0); }
+
+@media (max-width: 767px) {
+  .pre__mark { width: 30vw; }
+  .pre__blade { --b: 9.5vw; }
+}
+@media (prefers-reduced-motion: reduce) { .pre { display: none; } }

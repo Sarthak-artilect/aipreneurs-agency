@@ -1,0 +1,45 @@
+/* Type scale (DESIGN-DIRECTION §2.2). Clash Display for display sizes only, Schibsted Grotesk for text,
+   the system mono for labels, stage numbers and status pills. Bold in the claim, calm in the delivery. */
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: .92; letter-spacing: -0.02em; text-wrap: balance; }
+
+.t-hero { font: 600 var(--fs-hero)/.84 var(--display); letter-spacing: -0.035em; }
+.t-h1   { font: 600 var(--fs-h1)/.88 var(--display); letter-spacing: -0.03em; }
+.t-h2   { font: 600 var(--fs-h2)/.9 var(--display); letter-spacing: -0.025em; }
+.t-h3   { font: 600 var(--fs-h3)/1 var(--display); letter-spacing: -0.015em; }
+.t-h4   { font: 500 var(--fs-h4)/1.1 var(--display); letter-spacing: -0.005em; }
+.t-beat { font: 500 var(--fs-beat)/1.08 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.t-lede { font: 400 var(--fs-lg)/1.45 var(--body); text-wrap: pretty; }
+.t-body { font: 400 var(--fs-base)/1.6 var(--body); text-wrap: pretty; }
+.t-small { font: 400 var(--fs-sm)/1.5 var(--body); }
+
+/* Labels: mono caps, never under 14 px. Mint on night, dim ink on paper. */
+.t-label, .eyebrow {
+  font: 500 var(--fs-xs)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-line);
+}
+[data-scheme="paper"] .t-label, [data-scheme="paper"] .eyebrow { color: var(--ink-paper-dim); }
+
+/* Status pill (LIVE, Spec work) */
+.pill {
+  display: inline-flex; align-items: center; gap: .5em; min-height: 28px; padding: 0 .8em;
+  border: 1px solid currentColor; border-radius: var(--radius-pill);
+  font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.dim { color: var(--ink-soft); }
+.ember { color: var(--metal); }
+[data-scheme="paper"] .ember { color: var(--ember-text); }
+
+/* Line mask used by lib/motion.js lineRise (SplitText mask: 'lines'). */
+.line-mask { overflow: clip; padding-bottom: .06em; margin-bottom: -.06em; }
+
+/* Chapter tag: the mark fills chevron by chevron, the word is display type. Replaces the mono "»» Next" labels. */
+.chapter-tag { display: inline-flex; align-items: center; gap: .42em; font: 600 clamp(28px, 2.9vw, 52px)/1 var(--display); letter-spacing: -.02em; color: inherit; }
+.chapter-tag__mark { height: 1em; width: auto; flex: none; color: var(--metal); }
+.chapter-tag__mark .mark__c { opacity: .24; transition: opacity var(--t-base) var(--ease-out); }
+.chapter-tag[data-n="1"] .mark__c--1,
+.chapter-tag[data-n="2"] :is(.mark__c--1, .mark__c--2),
+.chapter-tag[data-n="3"] .mark__c { opacity: 1; }
+.chapter-tag__word { display: inline-block; }
+
+/* Contact page labels carry the same weight as the home page tags (owner review 2026-10-31). */
+.chero__eyebrow.t-label, .tts__eyebrow.t-label, .direct__title.t-label { font: 500 clamp(22px, 2vw, 34px)/1.15 var(--display); letter-spacing: -.015em; text-transform: none; color: inherit; }

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiPreneurs hero selection</title>
+<meta name="claude:search" content="A review page that compares an agency landing page hero as it is live today with three working alternatives, A, B and C. Each version has desktop and phone recordings, stills and a live prototype that opens in a full-screen viewer, next to a trade-off table, a recommendation, open decisions, reference sites and test results. A light page with green accents; also called a hero comparison or design selection board.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Clash Display"; src: url("shared/fonts/clash-display-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("shared/fonts/clash-display-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("shared/fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("shared/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* Layout: one column of decision blocks. Every version gets the same sheet: recordings, stills, answers, for / against / to ship. */
+  --bg: #f1f4f0; --surface: #ffffff; --ink: #0c1410; --muted: #52605a; --line: #d4dcd5;
+  --accent: #00603c; --accent-ink: #ffffff; --accent-soft: #dbeee2;
+  --warn: #8a4a00; --warn-soft: #fae8d2; --no: #9a2b2b; --no-soft: #f7dddd;
+  --display: "Clash Display", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gut: clamp(16px, 3.2vw, 40px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0a0e0c; --surface: #131916; --ink: #ecf2ed; --muted: #9aa89f; --line: #27322c; --accent: #2bd57e; --accent-ink: #04130b; --accent-soft: #10281c; --warn: #f0b56e; --warn-soft: #2c2112; --no: #f09a9a; --no-soft: #2e1616; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0a0e0c; --surface: #131916; --ink: #ecf2ed; --muted: #9aa89f; --line: #27322c; --accent: #2bd57e; --accent-ink: #04130b; --accent-soft: #10281c; --warn: #f0b56e; --warn-soft: #2c2112; --no: #f09a9a; --no-soft: #2e1616; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--body); }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.4vw, 66px); line-height: .98; }
+h2 { font-size: clamp(27px, 3.2vw, 40px); line-height: 1.02; }
+h3 { font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(100% - 2 * var(--gut), 1220px); margin-inline: auto; }
+.label { font: 500 12.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+/* top */
+.top { padding: clamp(28px, 5vw, 64px) 0 clamp(20px, 3vw, 36px); display: grid; gap: 18px; }
+.top p.lede { font-size: clamp(17px, 1.5vw, 20px); max-width: 56ch; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font: 600 13.5px/1.2 var(--body); background: var(--surface); border: 1px solid var(--line); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.chip--wait { background: var(--warn-soft); border-color: transparent; color: var(--warn); } .chip--wait::before { background: var(--warn); }
+.chip--ok { background: var(--accent-soft); border-color: transparent; color: var(--accent); } .chip--ok::before { background: var(--accent); }
+
+.jump { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-block: 1px solid var(--line); }
+.jump ul { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
+.jump a { display: block; padding: 6px 11px; border-radius: 999px; font: 600 14px/1.2 var(--body); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.jump a:hover { background: var(--accent-soft); color: var(--accent); }
+
+section { padding: clamp(34px, 5vw, 68px) 0; border-bottom: 1px solid var(--line); }
+.head { display: grid; gap: 8px; margin-bottom: clamp(18px, 2.4vw, 30px); }
+.head p { max-width: 68ch; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; background: var(--accent); color: var(--accent-ink); font: 600 15px/1.1 var(--body); text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn--line { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn--line:hover { filter: none; border-color: var(--accent); color: var(--accent); }
+
+/* four at a glance */
+.four { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
+.card__b { display: grid; gap: 9px; padding: 14px 16px 16px; align-content: start; }
+.card__b p { font-size: 15px; color: var(--muted); }
+.card__b .btn { justify-self: start; margin-top: 4px; }
+.tag { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 9px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 600 15px/1 var(--display); }
+.tag--now { background: transparent; color: var(--muted); border: 1px solid var(--line); font: 500 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.tag--pick { background: var(--accent); color: var(--accent-ink); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* tables */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+tr:last-child > * { border-bottom: 0; }
+thead th { font: 500 12.5px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; background: color-mix(in srgb, var(--bg) 60%, var(--surface)); }
+tbody th { font-weight: 600; white-space: nowrap; }
+.tr-pick > * { background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.q { font-style: normal; font-weight: 600; }
+.st { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px 3px 0; white-space: nowrap; font-size: 14px; }
+.st::before { content: ""; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; }
+.st--y::before { background: var(--accent); border-color: var(--accent); }
+.st--p::before { background: linear-gradient(90deg, var(--warn) 50%, transparent 50%); border-color: var(--warn); }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 600 13px/1.5 var(--body); white-space: nowrap; }
+.pill--ok { background: var(--accent-soft); color: var(--accent); } .pill--warn { background: var(--warn-soft); color: var(--warn); } .pill--no { background: var(--no-soft); color: var(--no); } .pill--flat { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+
+/* the scale */
+.scale { margin-top: 22px; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.scale__track { position: relative; height: 62px; margin: 10px 14px 0; border-top: 2px solid var(--ink); }
+.scale__ends { display: flex; justify-content: space-between; gap: 12px; }
+.scale__m { position: absolute; top: -8px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; }
+.scale__m::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
+.scale__m--pick::before { background: var(--accent); border-color: var(--accent); }
+
+/* recommendation */
+.rec { display: grid; gap: 18px; padding: clamp(18px, 2.6vw, 30px); border-radius: 16px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.rec h3 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.03em; }
+.rec__g { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.box { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.box li { position: relative; padding-left: 18px; font-size: 15px; }
+.box li + li { margin-top: 6px; }
+.box li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.box--for li::before { background: var(--accent); } .box--against li::before { background: var(--warn); } .box--ship li::before { border-radius: 1px; }
+
+/* a version sheet */
+.sheet__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; }
+.sheet__top > div { display: grid; gap: 10px; }
+.sheet__top p { max-width: 60ch; color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); }
+.media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .2888fr); gap: 14px; align-items: start; }
+.media figure, .stills figure { display: grid; gap: 7px; }
+.media video { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+.media .d { aspect-ratio: 1440 / 900; } .media .p { aspect-ratio: 390 / 844; }
+figcaption { font-size: 13.5px; color: var(--muted); }
+.stills { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+.stills img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+.sub { margin: 26px 0 10px; }
+.from { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; font-size: 14.5px; color: var(--muted); }
+@media (max-width: 640px) { .media { grid-template-columns: 1fr; } .media .p { width: min(62%, 260px); } .media figure:last-child { justify-items: start; } }
+
+/* references */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.tile { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 4px; }
+.tile b { font: 600 34px/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tile span { font-size: 14.5px; color: var(--muted); }
+.refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.ref { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.ref__shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .2888fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.ref__shots img { width: 100%; height: 100%; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+.ref__shots img + img { aspect-ratio: 390 / 844; }
+.ref__b { display: grid; gap: 8px; padding: 14px 16px 16px; align-content: start; font-size: 15px; }
+.ref__b dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0; }
+.ref__b dt { font: 500 12px/1.7 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ref__b dd { margin: 0; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 18px; }
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.steps li { counter-increment: s; padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 6px; align-content: start; font-size: 15px; }
+.steps li::before { content: counter(s); font: 600 22px/1 var(--display); color: var(--accent); }
+footer { padding: 26px 0 60px; color: var(--muted); font-size: 14px; }
+
+/* live viewer */
+.viewer { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); }
+.viewer[hidden] { display: none; }
+.viewer__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px var(--gut); border-bottom: 1px solid var(--line); }
+.viewer__name { font: 600 16px/1.2 var(--display); letter-spacing: -.02em; margin-right: auto; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.seg button { border: 0; background: transparent; color: var(--ink); font: 600 14px/1 var(--body); padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.viewer__body { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ink) 12%, var(--bg)); }
+.viewer__frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #000; box-shadow: 0 0 0 1px var(--line); }
+.viewer__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.viewer__hint { padding: 8px var(--gut); font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <p class="label">The AiPreneurs · landing page hero · 10 Dec 2026</p>
+  <h1>Three working heroes. One to pick.</h1>
+  <p class="lede">Each is a real page you can use on desktop and phone. Nothing is deployed and the live site is untouched.</p>
+  <div class="chips">
+    <span class="chip chip--wait">Waiting for Rohit's pick</span>
+    <span class="chip chip--wait">Copy is draft, not approved</span>
+    <span class="chip chip--ok">No paid media used or needed</span>
+  </div>
+</header>
+
+<nav class="jump" aria-label="On this page"><div class="wrap"><ul>
+  <li><a href="#versions">Versions</a></li><li><a href="#tradeoff">Trade-off</a></li><li><a href="#pick">Recommendation</a></li>
+  <li><a href="#ver-a">A</a></li><li><a href="#ver-b">B</a></li><li><a href="#ver-c">C</a></li><li><a href="#live-now">Live now</a></li>
+  <li><a href="#open">Open points</a></li><li><a href="#refs">References</a></li><li><a href="#checks">Checks</a></li><li><a href="#next">After the pick</a></li>
+</ul></div></nav>
+
+<main>
+
+<section id="versions"><div class="wrap">
+  <div class="head"><h2>The four on the table</h2><p>The live hero is the baseline. A, B and C differ in what the first screen says, how the story moves and how much of the November cover survives.</p></div>
+  <div class="four">
+    <article class="card">
+      <img src="baseline/green-desk-0.jpg" alt="Live hero: headline on the left, three green 3D chevrons on the right" width="1440" height="900">
+      <div class="card__b"><div class="row"><span class="tag tag--now">Live now</span><h3>Cover, then hero</h3></div>
+        <p>A timed cover with the logo and three lines. Then the 3D chevron hero with a second headline and the button.</p>
+        <a class="btn btn--line" href="https://the-aipreneurs-green.vercel.app/">Open the live site ↗</a></div>
+    </article>
+    <article class="card">
+      <img src="shots/a-desk-rest.jpg" alt="Version A: white logo mark above the three-line headline on black, a button underneath" width="1440" height="900" loading="lazy">
+      <div class="card__b"><div class="row"><span class="tag">A</span><h3>The mark is the map</h3></div>
+        <p>The cover stays. One line and one button join it. Touch a chevron and the logo tells Today, Next, Ahead.</p>
+        <button class="btn" type="button" data-open="a">Try A live</button></div>
+    </article>
+    <article class="card">
+      <img src="shots/b-desk-ahead.jpg" alt="Version B: light page, headline and store field on the left, a sample product page with three switches on the right" width="1440" height="900" loading="lazy">
+      <div class="card__b"><div class="row"><span class="tag">B</span><h3>Switch it on</h3></div>
+        <p>Everything on the first screen. A sample product page changes as you switch on what we build.</p>
+        <button class="btn" type="button" data-open="b">Try B live</button></div>
+    </article>
+    <article class="card">
+      <img src="shots/c-desk-p2.jpg" alt="Version C: black screen, a line of parcels passing through a tall green chevron gate labelled Build" width="1440" height="900" loading="lazy">
+      <div class="card__b"><div class="row"><span class="tag tag--pick">C</span><h3>The line</h3><span class="pill pill--ok">Recommended</span></div>
+        <p>One shot along an order line. Three gates worked by hand switch on, one per service, and close ranks into the logo.</p>
+        <button class="btn" type="button" data-open="c">Try C live</button></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="tradeoff"><div class="wrap">
+  <div class="head"><h2>The trade-off Rohit is deciding</h2><p>The 15 November rule says the cover shows only the logo and the three lines. The brief says the first screen has to sell. These are not reconciled. Each version takes a different position.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Version</th><th>First screen says</th><th>Audit button in view<br>desktop · phone</th><th>Cover rule</th><th>Today → Next → Ahead</th><th>Moves when</th><th>Build size</th></tr></thead>
+    <tbody>
+      <tr><th>Live now</th>
+        <td><span class="small muted">First 7 seconds: the logo and three lines, nothing else.</span><br><span class="st st--y">Who</span><span class="st st--p">What</span><span class="st st--y">How to start</span><br><span class="small muted">once the cover has played.</span></td>
+        <td class="num">about 7 s · about 7 s</td>
+        <td><span class="pill pill--ok">Kept</span></td>
+        <td>Not in the hero. Used as chapter tags further down.</td>
+        <td>By itself, then pointer and scroll</td><td><span class="pill pill--flat">Live</span></td></tr>
+      <tr><th>A · The mark is the map</th>
+        <td><span class="st st--y">Who</span><span class="st st--p">What</span><span class="st st--y">How to start</span><br><span class="small muted">Services appear when a chevron is touched.</span></td>
+        <td class="num">under 1 s · under 1 s</td>
+        <td><span class="pill pill--warn">Bent</span><br><span class="small muted">One line and one button added.</span></td>
+        <td>Inside the logo, on touch</td>
+        <td>Only when touched. Nothing on scroll.</td><td><span class="pill pill--ok">Small</span></td></tr>
+      <tr><th>B · Switch it on</th>
+        <td><span class="st st--y">Who</span><span class="st st--y">What</span><span class="st st--y">How to start</span><br><span class="small muted">Plus who leads it and a field for the store address.</span></td>
+        <td class="num">under 1 s · under 1 s</td>
+        <td><span class="pill pill--no">Dropped</span></td>
+        <td>A state tag over a sample store</td>
+        <td>Once by itself, then your switches</td><td><span class="pill pill--warn">Medium</span></td></tr>
+      <tr class="tr-pick"><th>C · The line</th>
+        <td><span class="st st--y">Who</span><span class="st st--p">What</span><span class="st st--y">How to start</span><br><span class="small muted">The three services arrive on scroll.</span></td>
+        <td class="num">under 1 s · under 1 s</td>
+        <td><span class="pill pill--no">Dropped</span><br><span class="small muted">No timed cover.</span></td>
+        <td>The whole hero</td>
+        <td>The line runs by itself. Scroll moves the camera.</td><td><span class="pill pill--warn">Medium to large</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:10px">Button times are from page load in Chrome at 1440 × 900 and 390 × 844. The live figure is read from the recordings below (6.8 s measured on desktop). Build size is my estimate. Half-filled dot: partly.</p>
+
+  <div class="scale" aria-label="Where each version sits between a minimal cover and a first screen that sells">
+    <div class="scale__ends"><span class="label">Minimal cover</span><span class="label">First screen sells</span></div>
+    <div class="scale__track">
+      <span class="scale__m" style="left:4%"><span class="small">Live cover</span></span>
+      <span class="scale__m" style="left:32%"><span class="small"><b>A</b></span></span>
+      <span class="scale__m scale__m--pick" style="left:63%"><span class="small"><b>C</b></span></span>
+      <span class="scale__m" style="left:94%"><span class="small"><b>B</b></span></span>
+    </div>
+    <p class="small muted">Placement is my reading of how much the first screen says before any touch or scroll.</p>
+  </div>
+</div></section>
+
+<section id="pick"><div class="wrap">
+  <div class="head"><h2>Recommendation</h2></div>
+  <div class="rec">
+    <div class="row"><span class="tag tag--pick">C</span><h3>The line, with B's proof sentence under the headline.</h3></div>
+    <div class="rec__g">
+      <div class="box box--for"><p class="label">Why</p><ul>
+        <li>The only version where Today → Next → Ahead is the hero itself, which is the story Rohit asked for.</li>
+        <li>It does not trade the sale for the story. Headline and audit button stay on screen in every frame.</li>
+        <li>The three gates are the logo's own chevrons, one per service. The ending is the brand mark.</li>
+      </ul></div>
+      <div class="box box--against"><p class="label">What it costs</p><ul>
+        <li>It moves on scroll. About 3.3 screens pass before the next section.</li>
+        <li>No timed cover at all.</li>
+        <li>The most care to ship of the three.</li>
+      </ul></div>
+      <div class="box"><p class="label">If not C</p><ul>
+        <li><b>A</b> if the November cover rule has to hold. It is also the quickest to ship.</li>
+        <li><b>B</b> if the first screen has to do all the selling without a scroll.</li>
+      </ul></div>
+    </div>
+    <p class="small">The proof sentence from B, "Led by Rohit Khatri, previously Xbox Commerce at Microsoft, with a team from a ₹200 Cr+ D2C brand.", fits under the headline of any of the three in the same build pass.</p>
+  </div>
+</div></section>
+
+<section id="ver-a"><div class="wrap">
+  <div class="sheet__top"><div><div class="row"><span class="tag">A</span><h2>The mark is the map</h2></div>
+    <p>An evolution of the black and green cover. The logo is clean and white at rest. Each chevron is a chapter: touch one and the mark fills green up to it while one line of copy explains that step.</p></div>
+    <button class="btn" type="button" data-open="a">Try A live</button></div>
+  <div class="media">
+    <figure><video class="d" controls muted playsinline preload="none" poster="shots/a-desk-rest.jpg" src="rec/a-desk.mp4"></video><figcaption>Desktop recording. The pointer visits Today, Next and Ahead, then the page scrolls to the next section.</figcaption></figure>
+    <figure><video class="p" controls muted playsinline preload="none" poster="shots/a-phone-rest.jpg" src="rec/a-phone.mp4"></video><figcaption>Phone recording, real taps.</figcaption></figure>
+  </div>
+  <div class="stills">
+    <figure><img src="shots/a-desk-rest.jpg" alt="A at rest on desktop" width="1440" height="900" loading="lazy"><figcaption>At rest</figcaption></figure>
+    <figure><img src="shots/a-desk-s1.jpg" alt="A with the first chevron lit and the Today line" width="1440" height="900" loading="lazy"><figcaption>Today</figcaption></figure>
+    <figure><img src="shots/a-desk-s3.jpg" alt="A with all three chevrons lit and the Ahead line" width="1440" height="900" loading="lazy"><figcaption>Ahead</figcaption></figure>
+  </div>
+  <h3 class="sub">What the visitor is told</h3>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><th>Who we serve</th><td>"AI services agency for D2C brands" under the headline, plus "growing brands" in it.</td></tr>
+      <tr><th>The problem</th><td>Not stated. Today reads "Where your brand stands today." This is the weakest answer of the three.</td></tr>
+      <tr><th>The change</th><td>The mark fills from one chevron to three. Next: "Shopify development, conversion-focused UI/UX, automation and AI agents, shaped around your business." Ahead: "Your team, three steps ahead."</td></tr>
+      <tr><th>Why us</th><td>"Free call. Free working demo. Then you decide." Ahead adds "A plan you can act on, a working demo before you decide, and training for your team."</td></tr>
+      <tr><th>How to start</th><td>"Book a free audit" under the headline and in the header. Opens WhatsApp with the audit message filled in.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols">
+    <div class="box box--for"><p class="label">For it</p><ul><li>Keeps every November rule: clean logo at rest, nothing moves until touched, nothing tied to scroll.</li><li>The smallest change to the live page.</li><li>Line and button are there from the first second. No wait.</li></ul></div>
+    <div class="box box--against"><p class="label">Against it</p><ul><li>The story is hidden until someone touches the logo. Many visitors will not.</li><li>It is told in words only. Nothing is shown.</li><li>On phone the invitation is one small line, "Tap a chevron".</li></ul></div>
+    <div class="box box--ship"><p class="label">To ship it</p><ul><li>SVG and CSS, about 80 lines of script. No 3D.</li><li>Decide what happens to the timed cover and the 3D chevrons that follow it today.</li><li>Approve three short chapter lines.</li></ul></div>
+  </div>
+  <p class="from"><span class="label">Borrows from</span><a href="https://www.rejouice.com/">Rejouice</a> the mark-and-a-line cover, and what it leaves out. <a href="https://dogstudio.co/">Dogstudio</a> one object that stays and changes state.</p>
+</div></section>
+
+<section id="ver-b"><div class="wrap">
+  <div class="sheet__top"><div><div class="row"><span class="tag">B</span><h2>Switch it on</h2></div>
+    <p>A demonstration. The left column says who, what and how to start. The right is a sample product page with three switches, Build, Converse and Automate. Each one changes the page the way the service would.</p></div>
+    <button class="btn" type="button" data-open="b">Try B live</button></div>
+  <div class="media">
+    <figure><video class="d" controls muted playsinline preload="none" poster="shots/b-desk-today.jpg" src="rec/b-desk.mp4"></video><figcaption>Desktop recording. The switches come on once by themselves, the pointer flips Build off and on, then a store address is typed.</figcaption></figure>
+    <figure><video class="p" controls muted playsinline preload="none" poster="shots/b-phone-today.jpg" src="rec/b-phone.mp4"></video><figcaption>Phone recording. The demo sits one scroll below the button.</figcaption></figure>
+  </div>
+  <div class="stills">
+    <figure><img src="shots/b-desk-today.jpg" alt="B with all switches off: buy button below the first screen" width="1440" height="900" loading="lazy"><figcaption>Today, all off</figcaption></figure>
+    <figure><img src="shots/b-desk-ahead.jpg" alt="B with all switches on: buy button up, chat answered, reminder sent" width="1440" height="900" loading="lazy"><figcaption>Ahead, all on</figcaption></figure>
+  </div>
+  <h3 class="sub">What the visitor is told</h3>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><th>Who we serve</th><td>"AI services agency for D2C brands", "growing brands", and "a store like yours".</td></tr>
+      <tr><th>The problem</th><td>The three off states: "Buy button below the first screen", "Questions wait for your team", "Follow-ups sent by hand".</td></tr>
+      <tr><th>The change</th><td>The sample page changes under your hand and its tag moves from Today to Next to Ahead.</td></tr>
+      <tr><th>Why us</th><td>"Led by Rohit Khatri, previously Xbox Commerce at Microsoft, with a team from a ₹200 Cr+ D2C brand." and "Free 30-minute call, free working demo, then you decide."</td></tr>
+      <tr><th>How to start</th><td>Type the store address, press "Book a free audit". WhatsApp opens with the address already in the message.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols">
+    <div class="box box--for"><p class="label">For it</p><ul><li>The only first screen that answers who, what, why and how to start, with proof.</li><li>Shows the work instead of describing it, and the visitor operates it.</li><li>The store address arrives with the first message, so the first reply can be specific.</li></ul></div>
+    <div class="box box--against"><p class="label">Against it</p><ul><li>No cover and no logo moment. Furthest from the November direction.</li><li>The store is a drawing. It can read as a mock-up, even labelled "Sample store, for illustration. Not a client."</li><li>On phone the demo is below the first screen.</li><li>A light section on top of a black site.</li></ul></div>
+    <div class="box box--ship"><p class="label">To ship it</p><ul><li>Plain layout and a small state script. No canvas, no 3D.</li><li>Approve six switch lines and the proof sentence.</li><li>Decide if the sample store stays a drawing or becomes a real demo.</li></ul></div>
+  </div>
+  <p class="from"><span class="label">Borrows from</span><a href="https://um.marketing/">UM</a> who, outcome, free-call button and proof on one screen. <a href="https://www.hellorep.ai/">REP AI</a> the service shown working on "your store".</p>
+</div></section>
+
+<section id="ver-c"><div class="wrap">
+  <div class="sheet__top"><div><div class="row"><span class="tag tag--pick">C</span><h2>The line</h2><span class="pill pill--ok">Recommended</span></div>
+    <p>A cinematic tracking shot, drawn in code. Orders queue at three gates worked by hand. As you scroll, each gate switches on, Build, Automate, Converse, and stamps what passes. At the end the three gates close ranks and are the logo.</p></div>
+    <button class="btn" type="button" data-open="c">Try C live</button></div>
+  <div class="media">
+    <figure><video class="d" controls muted playsinline preload="none" poster="shots/c-desk-p0.jpg" src="rec/c-desk.mp4"></video><figcaption>Desktop recording of a real scroll from Today to Ahead, then on to the next section.</figcaption></figure>
+    <figure><video class="p" controls muted playsinline preload="none" poster="shots/c-phone-p0.jpg" src="rec/c-phone.mp4"></video><figcaption>Phone recording. The button stays fixed at the bottom.</figcaption></figure>
+  </div>
+  <div class="stills">
+    <figure><img src="shots/c-desk-p0.jpg" alt="C first frame: headline, a dark gate marked By hand, parcels waiting" width="1440" height="900" loading="lazy"><figcaption>Today, first frame</figcaption></figure>
+    <figure><img src="shots/c-desk-p2.jpg" alt="C: the first gate lit green and labelled Build" width="1440" height="900" loading="lazy"><figcaption>Next, Build</figcaption></figure>
+    <figure><img src="shots/c-desk-p4.jpg" alt="C: two gates lit, the third switching on, labelled Converse" width="1440" height="900" loading="lazy"><figcaption>Next, Converse</figcaption></figure>
+    <figure><img src="shots/c-desk-p6.jpg" alt="C last frame: green field, the three gates joined into the logo" width="1440" height="900" loading="lazy"><figcaption>Ahead, last frame</figcaption></figure>
+  </div>
+  <h3 class="sub">What the visitor is told</h3>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><th>Who we serve</th><td>"AI services agency for D2C brands" stays on screen the whole way. First frame: "We put AI to work for growing brands."</td></tr>
+      <tr><th>The problem</th><td>"Today, growth waits on your team's hours. Orders, replies and follow-ups still run by hand." The gates carry a waiting clock and the words "By hand".</td></tr>
+      <tr><th>The change</th><td>"Build. Stores built around how people buy." "Automate. Less manual work." "Converse. Answers on WhatsApp, chat and phone." with a human handoff. Then "The same team, three steps ahead."</td></tr>
+      <tr><th>Why us</th><td>Last frame: "Bring your brand. Leave with a plan. Free 30-minute call, free working demo, then you decide."</td></tr>
+      <tr><th>How to start</th><td>"Book a free audit" stays at the bottom of the screen in every frame, and in the header on desktop.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols">
+    <div class="box box--for"><p class="label">For it</p><ul><li>Tells Today → Next → Ahead as a business change, with no numbers and no stock pictures.</li><li>Headline and button are on the first frame. Nothing is gated behind the story.</li><li>The ending is the logo, built from the three services.</li><li>Drawn on a plain canvas. No generated media, no 3D library.</li></ul></div>
+    <div class="box box--against"><p class="label">Against it</p><ul><li>Needs scrolling, about 3.3 screens. November's rule was a cover on a clock, never on scroll.</li><li>The Today line is a soft problem line. November asked for confident "we" lines. It comes second, after the headline.</li><li>Tested in Chrome only so far, not on real phones.</li></ul></div>
+    <div class="box box--ship"><p class="label">To ship it</p><ul><li>Replaces the hero section. About 250 lines of script, no three.js.</li><li>Tune the scroll length. Test on real, slower phones.</li><li>Fit it to the page's sticky bar and chapter tags.</li><li>Approve six lines of copy.</li></ul></div>
+  </div>
+  <p class="from"><span class="label">Borrows from</span><a href="https://www.igloo.inc/">Igloo Inc.</a> one object told in three states. <a href="https://www.arqui9.com/">Arqui9</a> a staged scroll scene, present to future, built without 3D.</p>
+</div></section>
+
+<section id="live-now"><div class="wrap">
+  <div class="sheet__top"><div><div class="row"><span class="tag tag--now">Live now</span><h2>The baseline</h2></div>
+    <p>the-aipreneurs-green.vercel.app as it stood on 10 December. Not changed by this work.</p></div>
+    <a class="btn btn--line" href="https://the-aipreneurs-green.vercel.app/">Open the live site ↗</a></div>
+  <div class="media">
+    <figure><video class="d" controls muted playsinline preload="none" poster="baseline/green-desk-0.jpg" src="rec/baseline-desk.mp4"></video><figcaption>Desktop recording from page load: the timed cover, the hero, then one scroll.</figcaption></figure>
+    <figure><video class="p" controls muted playsinline preload="none" poster="baseline/green-phone-0.jpg" src="rec/baseline-phone.mp4"></video><figcaption>Phone recording from page load.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="box"><p class="label">What is on it</p><ul><li>Cover: the logo and "We put AI to work for growing brands."</li><li>Hero: "AI services agency for D2C brands", "We make brands stand out differently.", "Book a free call", four services.</li><li>Next section: "A free 30-minute call. You leave with your first three steps."</li></ul></div>
+    <div class="box box--for"><p class="label">What already works</p><ul><li>Audience, button and the free-call promise are on the first screen once the cover ends.</li><li>The cover keeps the November rule exactly.</li><li>The 3D chevrons answer the pointer and a tap.</li></ul></div>
+    <div class="box box--against"><p class="label">What it does not do</p><ul><li>The hero headline does not say what the agency does.</li><li>Today → Next → Ahead is not told in the hero.</li><li>For about 7 seconds there is nothing to press, on desktop or phone.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="open"><div class="wrap">
+  <div class="head"><h2>Open points</h2><p>Conflicts found on the way. None was settled silently. The first option in each row is the one I would take.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>What conflicts</th><th>Shows in</th><th>Options</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><th>Cover rule against a first screen that sells</th><td>All</td><td>The pick decides it. A bends the rule, B and C drop it.</td></tr>
+      <tr><td class="num">2</td><th>"On a clock, never on scroll"</th><td>C</td><td>Accept scroll for C, where the line runs on a clock and scroll only moves the camera · or hold the rule and pick A.</td></tr>
+      <tr><td class="num">3</td><th>Two headlines on the live page</th><td>Live, A, B, C</td><td>"We put AI to work for growing brands." (the cover; used by A, B and C) · "We make brands stand out differently." (the live hero).</td></tr>
+      <tr><td class="num">4</td><th>Words on the button</th><td>Live, A, B, C</td><td>"Book a free audit" (live header, the brief, A, B and C) · "Book a free call" (live hero button; owner decision of 28 Oct).</td></tr>
+      <tr><td class="num">5</td><th>"Three steps ahead"</th><td>A, C</td><td>Keep it as the closing line · or replace it. The hero history lists it among headlines turned down in November, the source notes still mark it "draft, owner to approve", and the live hero ends on "Stay three steps ahead."</td></tr>
+      <tr><td class="num">6</td><th>A problem line</th><td>C, B</td><td>Keep the soft line in second place · or rewrite Today as a "we" line. November's note asked for confident statements, not pain first.</td></tr>
+      <tr><td class="num">7</td><th>Rohit's credential</th><td>B</td><td>"Previously Xbox Commerce at Microsoft" (live site, owner note of 23 Nov). The agency's own source file still says "Senior PM at Microsoft (Xbox)" and needs the same update.</td></tr>
+      <tr><td class="num">8</td><th>Rohit's original reference images</th><td>Not checked</td><td>Not found on this machine. Put them in <code>clients/the-aipreneurs/intake/</code> for a side-by-side check. The three versions follow the story as written in the brief.</td></tr>
+      <tr><td class="num">9</td><th>Booking route</th><td>All</td><td>WhatsApp, the one verified route (wa.me/919667752043). No calendar link exists yet.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="refs"><div class="wrap">
+  <div class="head"><h2>References</h2><p>15 sites listed, 14 inspected on 10 December at desktop and phone size. Nine agencies studied in November were not repeated.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>3 of 14</b><span>put a real button in the hero. All three sell to Shopify brands: UM, REP AI, Gorgias.</span></div>
+    <div class="tile"><b>0 of 5</b><span>pure covers carry one: Rejouice, Immersive Garden, Igloo, Arqui9, Studio Freight.</span></div>
+    <div class="tile"><b>3 of 14</b><span>phone first screens show any way to make contact. The same three.</span></div>
+    <div class="tile"><b>0 of 14</b><span>tell a client before-and-after in the hero. Today → Next → Ahead is open ground.</span></div>
+  </div>
+  <h3 class="sub">The six that shaped A, B and C</h3>
+  <div class="refs">
+    <article class="ref"><div class="ref__shots"><img src="research/thumbs/rejouice-desk.jpg" alt="Rejouice first screen, desktop" loading="lazy"><img src="research/thumbs/rejouice-phone.jpg" alt="Rejouice first screen, phone" loading="lazy"></div>
+      <div class="ref__b"><div class="row"><span class="tag">A</span><h3><a href="https://www.rejouice.com/">Rejouice</a></h3></div>
+        <dl><dt>Award</dt><dd><a href="https://www.awwwards.com/rejouice/">Awwwards Site of the Day and Developer Award</a>, 6 Feb 2025</dd><dt>Take</dt><dd>A cover that is only the mark and one line, with the next section peeking in.</dd><dt>Leave</dt><dd>No audience, offer or button on the first screen.</dd><dt>Build</dt><dd>Small</dd></dl></div></article>
+    <article class="ref"><div class="ref__shots"><img src="research/thumbs/dogstudio-desk.jpg" alt="Dogstudio first screen, desktop" loading="lazy"><img src="research/thumbs/dogstudio-phone.jpg" alt="Dogstudio first screen, phone" loading="lazy"></div>
+      <div class="ref__b"><div class="row"><span class="tag">A</span><h3><a href="https://dogstudio.co/">Dogstudio</a></h3></div>
+        <dl><dt>Award</dt><dd>Not verified for its own site. Client work is awarded.</dd><dt>Take</dt><dd>One object stays on screen and changes state as the page moves on.</dd><dt>Leave</dt><dd>An attitude headline that names no audience. No button.</dd><dt>Build</dt><dd>Large in 3D, medium in SVG</dd></dl></div></article>
+    <article class="ref"><div class="ref__shots"><img src="research/thumbs/um-desk.jpg" alt="UM first screen, desktop" loading="lazy"><img src="research/thumbs/um-phone.jpg" alt="UM first screen, phone" loading="lazy"></div>
+      <div class="ref__b"><div class="row"><span class="tag">B</span><h3><a href="https://um.marketing/">UM</a></h3></div>
+        <dl><dt>Award</dt><dd>Not verified. Found in <a href="https://agencygallery.com/sections/um-hero">Agency Gallery's hero collection</a>.</dd><dt>Take</dt><dd>Audience, outcome, a free-call button and proof on one screen.</dd><dt>Leave</dt><dd>A lead form that opens by itself. Its result figures are its own claims.</dd><dt>Build</dt><dd>Small</dd></dl></div></article>
+    <article class="ref"><div class="ref__shots"><img src="research/thumbs/rep-desk.jpg" alt="REP AI first screen, desktop" loading="lazy"><img src="research/thumbs/rep-phone.jpg" alt="REP AI first screen, phone" loading="lazy"></div>
+      <div class="ref__b"><div class="row"><span class="tag">B</span><h3><a href="https://www.hellorep.ai/">REP AI</a></h3></div>
+        <dl><dt>Award</dt><dd>Not verified. A software product, not an agency.</dd><dt>Take</dt><dd>"Happening on your store now": the service shown working as a small scene.</dd><dt>Leave</dt><dd>Five asks on one screen.</dd><dt>Build</dt><dd>Medium</dd></dl></div></article>
+    <article class="ref"><div class="ref__shots"><img src="research/thumbs/igloo-desk.jpg" alt="Igloo Inc. first screen, desktop" loading="lazy"><img src="research/thumbs/igloo-phone.jpg" alt="Igloo Inc. first screen, phone" loading="lazy"></div>
+      <div class="ref__b"><div class="row"><span class="tag">C</span><h3><a href="https://www.igloo.inc/">Igloo Inc.</a></h3></div>
+        <dl><dt>Award</dt><dd><a href="https://www.awwwards.com/sites/igloo-inc">Awwwards Site of the Day</a>, 23 Jul 2024</dd><dt>Take</dt><dd>One object told in three states: drawn, built, lit.</dd><dt>Leave</dt><dd>Tiny corner text, no offer, heavy 3D with a slow start.</dd><dt>Build</dt><dd>Large in 3D, medium in 2D</dd></dl></div></article>
+    <article class="ref"><div class="ref__shots"><img src="research/thumbs/arqui9-desk.jpg" alt="Arqui9 first screen, desktop" loading="lazy"><img src="research/thumbs/arqui9-phone.jpg" alt="Arqui9 first screen, phone" loading="lazy"></div>
+      <div class="ref__b"><div class="row"><span class="tag">C</span><h3><a href="https://www.arqui9.com/">Arqui9</a></h3></div>
+        <dl><dt>Award</dt><dd><a href="https://bestawards.co.nz/digital/small-scale-websites/n4-studio/arqui9">Best Design Awards NZ 2025</a>, finalist</dd><dt>Take</dt><dd>A staged scroll scene with a present-to-future line, built without 3D.</dd><dt>Leave</dt><dd>No button. Small type over busy film.</dd><dt>Build</dt><dd>Medium</dd></dl></div></article>
+  </div>
+  <h3 class="sub">The rest of the set</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Site</th><th>Award for its own site</th><th>Button on first screen</th><th>Idea worth keeping</th><th>Build</th></tr></thead>
+    <tbody>
+      <tr><th><a href="https://lusion.co/">Lusion</a></th><td><a href="https://www.awwwards.com/sites/lusion-v3">Awwwards SOTD</a>, 2 Oct 2023</td><td>Header link only</td><td>One sentence above a single contained stage</td><td>Large</td></tr>
+      <tr><th><a href="https://www.buildinamsterdam.com/">Build in Amsterdam</a></th><td><a href="https://www.awwwards.com/sites/build-in-amsterdam-1">Awwwards SOTD</a>, 23 Nov 2016, an older version</td><td>None</td><td>Split screen: proof on one half, statement on the other</td><td>Small</td></tr>
+      <tr><th><a href="https://basement.studio/">basement.studio</a></th><td><a href="https://www.awwwards.com/sites/basement-studio-3">Awwwards SOTD</a>, 25 Apr 2025</td><td>Header link only</td><td>A two-state switch on the same screen</td><td>Large</td></tr>
+      <tr><th><a href="https://immersive-g.com/">Immersive Garden</a></th><td><a href="https://www.awwwards.com/sites/immersive-garden-website">Awwwards SOTD</a>, 7 Jan 2025</td><td>None</td><td>The preloader becomes the hero in place</td><td>Large</td></tr>
+      <tr><th><a href="https://cuberto.com/">Cuberto</a></th><td><a href="https://www.awwwards.com/cuberto/">Awwwards Honorable Mention</a>, 23 Aug 2024</td><td>Header link only</td><td>A clear stack with a live card rising from the fold</td><td>Small</td></tr>
+      <tr><th><a href="https://studiofreight.com/">Studio Freight</a></th><td>Not verified</td><td>Header link only</td><td>Proof tiles as the frame around one line</td><td>Medium</td></tr>
+      <tr><th><a href="https://madeinevolve.com/">Made in Evolve</a></th><td><a href="https://www.awwwards.com/sites/evolve-2">Awwwards SOTD</a>, 18 Apr 2026</td><td>Header link only</td><td>A results ledger as the second screen</td><td>Medium</td></tr>
+      <tr><th><a href="https://www.gorgias.com/">Gorgias</a></th><td>Not verified. A software product.</td><td>In the hero</td><td>The demo laid over the end customer's real moment</td><td>Medium</td></tr>
+      <tr><th><a href="https://locomotive.ca/en">Locomotive</a></th><td>Not verified</td><td colspan="3">Not inspected. The site answered with a human check (HTTP 403) twice, and it was not bypassed.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="notes">
+    <div class="box"><p class="label">Limits of this study</p><ul><li>Two still frames per screen size. Motion between them is inferred, not watched.</li><li>Consent boxes cover part of four heroes in the captures.</li><li>The FWA and CSS Design Awards were not searched. landing.love refused the fetch.</li><li>Result figures on UM, Evolve and REP AI are their own claims.</li></ul></div>
+    <div class="box"><p class="label">Where the detail lives</p><ul><li><code>research/REFERENCES.md</code> and <code>research/references.json</code>, one entry per site with sources.</li><li><code>research/shots/</code>, 68 screenshots.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+  <div class="head"><h2>Checks</h2><p>Run in Chrome on 10 December. A size passes when there are no script errors, no sideways scroll, no text under 14 px and the audit button sits inside the first screen.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Check</th><th>A</th><th>B</th><th>C</th></tr></thead>
+    <tbody>
+      <tr><th>Desktop 1440 × 900</th><td><span class="pill pill--ok">Pass</span></td><td><span class="pill pill--ok">Pass</span></td><td><span class="pill pill--ok">Pass</span></td></tr>
+      <tr><th>Laptop 1280 × 620</th><td><span class="pill pill--ok">Pass</span></td><td><span class="pill pill--ok">Pass</span></td><td><span class="pill pill--ok">Pass</span></td></tr>
+      <tr><th>Phone 390 × 844</th><td><span class="pill pill--ok">Pass</span></td><td><span class="pill pill--ok">Pass</span></td><td><span class="pill pill--ok">Pass</span></td></tr>
+      <tr><th>Small phone 320 × 568</th><td><span class="pill pill--ok">Pass</span> <span class="small muted">The note under the button drops below the screen when a chapter is open.</span></td><td><span class="pill pill--ok">Pass</span></td><td><span class="pill pill--ok">Pass</span> <span class="small muted">Type steps down to make room for the gates.</span></td></tr>
+      <tr><th>Reduced motion</th><td>Still frame, all text and the button</td><td>Rests with all three switches on</td><td>One still frame, all six lines and the button, no pinning</td></tr>
+      <tr><th>Keyboard</th><td>Arrow keys move, Escape resets</td><td>Switches are real buttons, Enter in the field books</td><td>Scroll keys</td></tr>
+      <tr><th>Page weight, fonts included</th><td class="num">109 KB</td><td class="num">133 KB</td><td class="num">113 KB</td></tr>
+      <tr><th>Frame pace</th><td class="muted">Not measured</td><td class="muted">Not measured</td><td>60 frames a second while scrolling, also with the CPU slowed 4 times <span class="small muted">(Chrome emulation, not a real phone)</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="notes">
+    <div class="box box--for"><p class="label">Working in the prototypes</p><ul><li>All motion, pointer, tap, switch and scroll behaviour shown in the recordings.</li><li>Every audit button, with the verified WhatsApp message. B adds the typed store address.</li><li>The phone menu sheet.</li></ul></div>
+    <div class="box box--against"><p class="label">Not real, on purpose</p><ul><li>Menu links lead nowhere.</li><li>The mint block under each hero is a still of the live page's next section.</li><li>B's store, its ₹1,499 price and its chat are invented samples, labelled as such on screen.</li><li>The Today, Next and Ahead lines are drafts. Each claim in them traces to the agency's source facts.</li></ul></div>
+    <div class="box"><p class="label">Not tested yet</p><ul><li>Real iPhone and Android devices, Safari and Firefox.</li><li>Screen readers.</li><li>Slow networks.</li><li>The audit button inside this page's viewer may be blocked by the viewer's frame. It opens normally from the prototype's own page.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <div class="head"><h2>After the pick</h2></div>
+  <ol class="steps">
+    <li><b>Rohit picks A, B or C</b><span class="muted">and settles the open points that touch it.</span></li>
+    <li><b>Copy approval</b><span class="muted">The chapter lines are drafts until approved.</span></li>
+    <li><b>One build pass</b><span class="muted">Into the green site, in its own repo, through its review loop.</span></li>
+    <li><b>Deploy on sign-off</b><span class="muted">Domain, booking route and the other launch decisions stay open until then.</span></li>
+  </ol>
+</div></section>
+
+</main>
+
+<footer class="wrap">Hero lab · <code>clients/the-aipreneurs/design/hero-lab/</code> · prototypes in <code>a/</code>, <code>b/</code>, <code>c/</code> · recordings in <code>rec/</code> · the hero is not approved until Rohit says so.</footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-name">
+  <div class="viewer__bar">
+    <div class="seg" role="group" aria-label="Version"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button></div>
+    <span class="viewer__name" id="viewer-name"></span>
+    <div class="seg" role="group" aria-label="Screen size"><button type="button" data-m="fill">This screen</button><button type="button" data-m="phone">Phone</button><button type="button" data-m="desk">Desktop</button></div>
+    <button class="btn btn--line" type="button" id="viewer-close">Close</button>
+  </div>
+  <div class="viewer__body" id="viewer-body"><div class="viewer__frame" id="viewer-frame"><iframe id="viewer-iframe" title="Live prototype"></iframe></div></div>
+  <p class="viewer__hint" id="viewer-hint"></p>
+</div>
+
+<script>
+(function () {
+  var V = {
+    a: { name: 'A · The mark is the map', src: 'a/index.html', hint: 'Point at a chevron or tap one. Arrow keys move, Escape resets.' },
+    b: { name: 'B · Switch it on', src: 'b/index.html', hint: 'Flip the three switches. Type a store address, then press the button.' },
+    c: { name: 'C · The line', src: 'c/index.html', hint: 'Scroll inside the frame, from Today to Ahead.' }
+  };
+  var el = document.getElementById('viewer'), body = document.getElementById('viewer-body'), frame = document.getElementById('viewer-frame'),
+      iframe = document.getElementById('viewer-iframe'), nameEl = document.getElementById('viewer-name'), hint = document.getElementById('viewer-hint'),
+      closeBtn = document.getElementById('viewer-close'), cur = null, mode = 'fill', opener = null;
+  function fit() {
+    if (el.hidden) return; var r = body.getBoundingClientRect(), w, h, k;
+    if (mode === 'fill') { w = r.width; h = r.height; k = 1; } else { w = mode === 'phone' ? 390 : 1440; h = mode === 'phone' ? 844 : 900; k = Math.min(1, r.width / w, r.height / h); }
+    frame.style.width = w + 'px'; frame.style.height = h + 'px';
+    frame.style.transform = 'translate(' + Math.max(0, (r.width - w * k) / 2) + 'px,' + Math.max(0, (r.height - h * k) / 2) + 'px) scale(' + k + ')';
+  }
+  function press(sel, attr, val) { [].forEach.call(el.querySelectorAll(sel), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); }
+  function show(v) { cur = v; nameEl.textContent = V[v].name; hint.textContent = V[v].hint; iframe.src = V[v].src; press('[data-v]', 'data-v', v); }
+  function setMode(m) { mode = m; press('[data-m]', 'data-m', m); fit(); }
+  function open(v, from) { opener = from || null; el.hidden = false; document.documentElement.style.overflow = 'hidden'; show(v); setMode(mode); closeBtn.focus(); }
+  function close() { el.hidden = true; iframe.removeAttribute('src'); document.documentElement.style.overflow = ''; if (opener) opener.focus(); }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]'); if (o) { open(o.getAttribute('data-open'), o); return; }
+    var v = e.target.closest('#viewer [data-v]'); if (v) { show(v.getAttribute('data-v')); return; }
+    var m = e.target.closest('#viewer [data-m]'); if (m) setMode(m.getAttribute('data-m'));
+  });
+  closeBtn.addEventListener('click', close);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) close(); });
+  addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

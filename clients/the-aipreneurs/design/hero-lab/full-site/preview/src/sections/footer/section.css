@@ -1,0 +1,67 @@
+/* Curtain footer (§4.12): the page (#app, z 1, opaque) lifts off a sticky footer underneath. Footer ≤ 100svh. */
+/* Sticky only while the footer is near (footer mount toggles .is-curtain), so a full-page capture at scroll 0
+   and pages shorter than ~1.5 screens show the footer in its own place. */
+#footer-root { position: relative; z-index: 0; }
+#footer-root.is-curtain { position: sticky; bottom: 0; }
+.curtain-sentinel { height: 1px; margin-top: -1px; }
+@media (max-height: 640px) { #footer-root.is-curtain { position: relative; } } /* never cut a footer taller than the screen */
+
+.site-footer {
+  position: relative; background: var(--bg); color: var(--ink);
+  padding: var(--s-6) 0 max(var(--s-5), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--metal); /* ember hairline at the curtain edge */
+}
+
+/* The matrix: a real link that fills the width. */
+.matrix {
+  position: relative; display: block; width: 100%;
+  aspect-ratio: 1440 / 250; max-height: 46svh;
+  touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+  border-radius: 4px;
+}
+.matrix:focus-visible { outline-offset: -4px; }
+.matrix__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.matrix__still {
+  position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink);
+  opacity: .22; transition: opacity var(--t-base) var(--ease-out);
+}
+.matrix__still-word { width: 92%; height: auto; }
+.matrix__still-mark { display: none; }
+.matrix.is-live .matrix__still { opacity: 0; }
+.matrix__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Chunk failed twice: a static glyph field (the logo filled with a glyph pattern), never a flat grey wordmark. */
+.matrix.is-fallback .matrix__still { opacity: .9; }
+.matrix.is-fallback .matrix__still-word { fill: url(#mx-glyph); }
+.matrix.is-fallback .matrix__still-mark { fill: url(#mx-glyph-2); }
+.site-footer__wa { width: 20px; height: 20px; flex: none; }
+.site-footer__contact { gap: var(--s-2); }
+
+.site-footer__body {
+  display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--s-6) var(--s-7); align-items: start;
+  padding: var(--s-6) var(--gutter) var(--s-5); max-width: var(--max); margin-inline: auto;
+  border-top: 1px solid var(--line);
+}
+.site-footer .site-footer__contact { display: none; }
+.site-footer__col { display: grid; gap: var(--s-3); }
+.site-footer__col h2 { font-weight: 500; }
+.site-footer__list { display: grid; gap: var(--s-2); font: 400 var(--fs-lg)/1.35 var(--body); }
+.site-footer__list a { padding-block: 4px; }
+.site-footer__list--nav { grid-template-columns: repeat(2, max-content); gap: var(--s-2) var(--s-6); }
+.site-footer__col--cta { justify-items: end; }
+.site-footer__legal {
+  padding: 0 var(--gutter); max-width: var(--max); margin-inline: auto; color: var(--ink-soft);
+}
+
+@media (max-width: 767px) {
+  .site-footer { padding-top: var(--s-4); }
+  .matrix { aspect-ratio: 1 / .86; max-height: 52svh; }
+  /* Static frame before the canvas is live: the same stacked lockup as the phone matrix (mark 62vw over word 92vw). */
+  .matrix__still { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6vw; }
+  .matrix__still-mark { display: block; width: 62%; height: auto; max-height: 60%; }
+  .site-footer__body { grid-template-columns: 1fr; gap: var(--s-5); padding-top: var(--s-5); }
+  .site-footer .site-footer__contact { display: inline-flex; width: 100%; }
+  .site-footer__col--cta { display: none; } /* the sticky bar and the Contact us button carry the CTA on phones */
+  .site-footer__list--nav { display: none; }
+  .site-footer__col:has(.site-footer__list--nav) { display: none; }
+  .site-footer__list { font-size: var(--fs-base); }
+}
