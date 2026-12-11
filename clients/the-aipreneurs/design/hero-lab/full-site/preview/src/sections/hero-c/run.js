@@ -1,9 +1,17 @@
 // hero-c, the moving part. Two things run here:
 //   line(): Version C final, ported from design/hero-lab/c-final/index.html (same numbers, same drawing). Scroll moves
 //           the camera and throws the three switches; the line of orders itself runs on a clock.
+//           Refinement (2026-12-11, owner's brief): the room changes with the story. Today is black; as the first gate
+//           switches on (Next) the whole stage turns white and stays white through Build, Automate and Converse; Ahead
+//           turns it the deep green it always did. Every colour in the scene is read from that state (ink, brand, bg),
+//           and the site header is told which surface is under it.
 //   film(): the tower film after the offer, as hero-d ran it (same numbers): the frame grows from .4 to full screen as
 //           its section comes up, the film plays only while it is near the screen, and the site header is told which
-//           surface is under it (night on the stage and the film, paper on the offer), as lib/scheme.js does elsewhere.
+//           surface is under it (paper on the offer, night on the film), as lib/scheme.js does elsewhere.
+// One loop, one owner (fix 2026-12-11): the scene loop is started and stopped through start()/stop() only, which cancel
+// the pending frame. Before, the stage leaving the screen and the tab being hidden each set a flag and re-queued a frame
+// on return, so a frame still queued from before the pause ran alongside the new one: two loops, then three, each
+// stepping the clock, and the line, the dashes and the camera ran that many times too fast after every tab switch.
 // Reduced motion (the CSS lays the hero out flat): one still frame of the finished line, no loop.
 import { MARK_POLYGONS } from '../../lib/logo.js';
 import { setHeaderScheme } from '../../lib/scheme.js';
@@ -26,6 +34,7 @@ function line(root) {
   var ON = [0.215, 0.435, 0.625];                       // the three switches
   var CAM = [[0.31, 0.41], [0.53, 0.60], [0.80, 0.93]]; // camera: to gate 2, to gate 3, to the mark
   var LOCK = 0.93;                                      // the three gates are one mark from here
+  var PAPER = [0.19, 0.27];                             // the room turns white as the first gate switches on (Next)
 
   // The gates are the logo's own chevrons. K turns logo units into world pixels (gate 1 is 360 world px tall).
   var K = 360 / 179.18, LOGO_STEP = 47.52 * K; // apex to apex in the real mark
@@ -75,7 +84,7 @@ function line(root) {
   }
   for (var w = 0; w < 900; w++) step(0.05); // the line is already running when the page opens
 
-  var still = reduced, heroTop = 0, W = 0, H = 0, dpr = 1, s = 1, phone = false, trackY = 0, pTarget = 0, pS = 0, running = false, last = 0, lastW = 0, lastH = 0;
+  var still = reduced, heroTop = 0, W = 0, H = 0, dpr = 1, s = 1, phone = false, trackY = 0, pTarget = 0, pS = 0, lastW = 0, lastH = 0;
   function size() {
     heroTop = hero.getBoundingClientRect().top + scrollY;
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = stage.clientWidth; H = stage.clientHeight; phone = W < 900; lastW = innerWidth; lastH = innerHeight;
@@ -102,48 +111,76 @@ function line(root) {
   function gatePath(k, gx, gy, fresh) { var pts = GATES[k], i; if (fresh !== false) ctx.beginPath(); for (i = 0; i < pts.length; i++) { var vx = gx + pts[i][0] * s, vy = gy + pts[i][1] * s; i ? ctx.lineTo(vx, vy) : ctx.moveTo(vx, vy); } ctx.closePath(); }
   var MONO = '500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-  var beat = -1, chap = 0, lastBg = '';
+  // The room. Three states and two blends between them: night (Today), paper (Next: Build, Automate, Converse), then the
+  // deep green of Ahead. tone(night, paper, ahead) gives any colour its value for the current blend; ink(a) is the text
+  // and hairline colour at an alpha; brand is the agency green that reads on the current surface (mint on dark, emerald
+  // on white).
+  var WHITE = [255, 255, 255], BLACK = [0, 0, 0], GLOW = [43, 213, 126], MINT = [183, 226, 199], EMERALD = [0, 96, 60], FIELD = [0, 62, 40];
+  var paper = 0, ahead = 0, inkT = 0, inkRGB = WHITE, brandRGB = MINT, stampRGB = GLOW;
+  function tone3(n, p, a, t) { return rgb(rgb(n, p, paper), a, t == null ? ahead : t); }
+  function tone(n, p, a) { return 'rgb(' + tone3(n, p, a).join(',') + ')'; }
+  function ink(a) { return 'rgba(' + inkRGB[0] + ',' + inkRGB[1] + ',' + inkRGB[2] + ',' + a + ')'; }
+  function brand(a) { return 'rgba(' + brandRGB[0] + ',' + brandRGB[1] + ',' + brandRGB[2] + ',' + a + ')'; }
+
+  var beat = -1, chap = 0, lastBg = '', lastVars = '', lastScheme = '';
   function draw(p) {
-    var c1 = sm(0.80, 0.90, p), c2 = sm(0.83, LOCK, p), ahead = ss(0.79, 0.92, p), k, i;
+    var c1 = sm(0.80, 0.90, p), c2 = sm(0.83, LOCK, p), k, i;
+    // Ahead: the field turns green over [.79, .89]; the words and labels flip from black to white only once the field is
+    // dark enough to carry white (the last third of that blend), so the type never sits grey on mid green.
+    ahead = ss(0.79, 0.89, p); paper = ss(PAPER[0], PAPER[1], p); inkT = ss(0.862, 0.886, p) * paper + ahead * (1 - paper);
+    inkRGB = tone3(WHITE, BLACK, WHITE, inkT); brandRGB = tone3(MINT, EMERALD, MINT, inkT); stampRGB = tone3(GLOW, EMERALD, EMERALD);
     g[0] = 0; g[1] = lerp(SPREAD, LOGO_STEP, c1); g[2] = g[1] + lerp(SPREAD, LOGO_STEP, c2); // gate 2 closes up first, gate 3 follows
     var T0 = g[0] - 70, T1 = g[1] - 70, T2 = g[2] - 70, T3 = g[1] - (phone ? 60 : 110);
     var fx = T0 + (T1 - T0) * sm(CAM[0][0], CAM[0][1], p) + (T2 - T1) * sm(CAM[1][0], CAM[1][1], p) + (T3 - T2) * sm(CAM[2][0], CAM[2][1], p), ax = W * (phone ? 0.56 : 0.68);
-    var X = function (x) { return ax + (x - fx) * s; }, bgc = mix([0, 0, 0], [0, 62, 40], ahead), gy = trackY - 27 * s;
+    var X = function (x) { return ax + (x - fx) * s; }, bgc = tone(BLACK, WHITE, FIELD), gy = trackY - 27 * s;
+    // the room's colours go to the CSS too: the words, the chapter tag, the foot and the big background word follow them
     if (bgc !== lastBg) { lastBg = bgc; hero.style.setProperty('--c-bg', bgc); }
+    var onPaper = paper * (1 - inkT), vars = inkRGB.join(',') + '|' + brandRGB.join(',') + '|' + onPaper.toFixed(2);
+    if (vars !== lastVars) {
+      lastVars = vars;
+      hero.style.setProperty('--c-ink', 'rgb(' + inkRGB.join(',') + ')'); hero.style.setProperty('--c-brand', 'rgb(' + brandRGB.join(',') + ')');
+      hero.style.setProperty('--c-vig', (1 - onPaper).toFixed(2)); hero.style.setProperty('--c-paper', onPaper.toFixed(2));
+    }
+    var scheme = paper > 0.5 && ahead < 0.5 ? 'paper' : 'night'; // the header goes dark as soon as the field does
+    if (scheme !== lastScheme) { lastScheme = scheme; setHeaderScheme(scheme); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
 
     // a gate that is on gives off light: a soft glow that stays, and a brighter one at the moment it is switched
     for (k = 0; k < 3; k++) {
-      var gl = (0.11 * ss(0.3, 0.9, sw[k]) + 0.3 * bump(sw[k], 0.58, 0.36)) * (1 - 0.55 * ahead); if (gl < 0.01) continue;
+      var gl = (0.11 * ss(0.3, 0.9, sw[k]) + 0.3 * bump(sw[k], 0.58, 0.36)) * (1 - 0.55 * ahead) * (1 - 0.35 * paper); if (gl < 0.01) continue;
       var cx = X(g[k]) - 70 * s, cy = gy + 50 * s, rad = 330 * s, grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
       grd.addColorStop(0, 'rgba(43,213,126,' + gl + ')'); grd.addColorStop(1, 'rgba(43,213,126,0)'); ctx.fillStyle = grd; ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
     }
 
     // the line itself: grey where work waits; green and moving after a gate that is on, drawn out from the gate as it switches
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(0, trackY + 0.5); ctx.lineTo(W, trackY + 0.5); ctx.stroke();
+    ctx.lineWidth = 1; ctx.strokeStyle = ink(0.2); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(0, trackY + 0.5); ctx.lineTo(W, trackY + 0.5); ctx.stroke();
     for (k = 0; k < 3; k++) {
       var run = out3((sw[k] - 0.3) / 0.7); if (run < 0.01) continue; var x0 = X(g[k]), x1 = k < 2 ? X(g[k + 1] - STOP) : W;
-      ctx.strokeStyle = 'rgba(43,213,126,.9)'; ctx.lineWidth = 2; ctx.setLineDash([12 * s, 12 * s]); ctx.lineDashOffset = -now * V * s;
-      ctx.beginPath(); ctx.moveTo(x0, trackY + 0.5); ctx.lineTo(x0 + Math.max(0, x1 - x0) * run, trackY + 0.5); ctx.stroke();
+      ctx.strokeStyle = tone(GLOW, [0, 150, 90], GLOW); ctx.globalAlpha = 0.9; ctx.lineWidth = 2; ctx.setLineDash([12 * s, 12 * s]); ctx.lineDashOffset = -now * V * s;
+      ctx.beginPath(); ctx.moveTo(x0, trackY + 0.5); ctx.lineTo(x0 + Math.max(0, x1 - x0) * run, trackY + 0.5); ctx.stroke(); ctx.globalAlpha = 1;
     }
     ctx.setLineDash([]);
 
     // the work is orders: each one a parcel seen front on, with tape over the top edge and an address label. No words on
-    // them, so they read at every size. Dark while it waits, a shade of the brand once a gate has handled it, paper once
-    // the field turns green. Each live gate stamps one chevron of the mark on it.
+    // them, so they read at every size. Dark while it waits (pale card on paper), a shade of the brand once a gate has
+    // handled it, paper once the field turns green. Each live gate stamps one chevron of the mark on it.
     var mk = (20 * s) / 179.18;
+    var BODY0 = tone3([26, 26, 26], [238, 238, 235], [236, 248, 240]), BODY3 = tone3([14, 44, 32], [214, 240, 225], [236, 248, 240]);
+    var TAPE0 = tone3([52, 52, 52], [212, 212, 207], [206, 229, 215]), TAPE3 = tone3([26, 74, 54], [150, 210, 178], [206, 229, 215]);
+    var LBL0 = tone3([88, 88, 88], [255, 255, 255], WHITE), LBL3 = tone3([64, 124, 95], [255, 255, 255], WHITE), LINE0 = tone3([26, 26, 26], [190, 190, 186], [150, 180, 162]);
+    var edgeA = lerp(lerp(0.28, 0.16, paper), 0, ahead), stampA = lerp(lerp(0.62, 0.9, paper), 0, ahead);
     for (i = 0; i < P.length; i++) {
       var q = P[i], pw = q.w * s, ph = q.h * s, px = X(q.x) - pw / 2, py = trackY - ph; if (px > W + 20 || px + pw < -20) continue;
-      var pop = clamp((now - q.stT) / 0.45, 0, 1), body = rgb([26, 26, 26], [14, 44, 32], q.st / 3);
+      var pop = clamp((now - q.stT) / 0.45, 0, 1), f3 = q.st / 3;
       var hide = ss(0.72, 1, c2), seen = hide > 0.01 ? 1 - hide * (1 - Math.max(ss(g[0] - 50, g[0] - 110, q.x), ss(g[2] - 40, g[2] + 30, q.x))) : 1; if (seen < 0.02) continue; ctx.globalAlpha = seen;
-      rr(px, py, pw, ph, 3 * s); ctx.fillStyle = mix(body, [236, 248, 240], ahead); ctx.fill();
-      ctx.lineWidth = 1; ctx.strokeStyle = q.st ? 'rgba(183,226,199,' + lerp(0.62 + 0.38 * (1 - pop), 0, ahead) + ')' : 'rgba(255,255,255,' + lerp(0.28, 0, ahead) + ')'; ctx.stroke();
-      var f3 = q.st / 3, tpw = Math.max(5 * s, pw * 0.11), lbw = pw * 0.4, lbh = Math.max(11 * s, ph * 0.3), lbx = px + pw - lbw - 6 * s, lby = py + ph - lbh - 6 * s;
-      ctx.fillStyle = mix(rgb([52, 52, 52], [26, 74, 54], f3), [206, 229, 215], ahead); ctx.fillRect(px + pw / 2 - tpw / 2, py + 1, tpw, ph * 0.44); // tape
-      rr(lbx, lby, lbw, lbh, 1.5 * s); ctx.fillStyle = mix(rgb([88, 88, 88], [64, 124, 95], f3), [255, 255, 255], ahead); ctx.fill(); // address label
-      ctx.fillStyle = mix(body, [150, 180, 162], ahead); ctx.fillRect(lbx + 3 * s, lby + lbh * 0.3 - s, lbw * 0.6, 2 * s); ctx.fillRect(lbx + 3 * s, lby + lbh * 0.66 - s, lbw * 0.38, 2 * s);
+      rr(px, py, pw, ph, 3 * s); ctx.fillStyle = mix(BODY0, BODY3, f3); ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = q.st ? brand(stampA + (0.38 * (1 - pop)) * (1 - ahead)) : ink(edgeA); ctx.stroke();
+      var tpw = Math.max(5 * s, pw * 0.11), lbw = pw * 0.4, lbh = Math.max(11 * s, ph * 0.3), lbx = px + pw - lbw - 6 * s, lby = py + ph - lbh - 6 * s;
+      ctx.fillStyle = mix(TAPE0, TAPE3, f3); ctx.fillRect(px + pw / 2 - tpw / 2, py + 1, tpw, ph * 0.44); // tape
+      rr(lbx, lby, lbw, lbh, 1.5 * s); ctx.fillStyle = mix(LBL0, LBL3, f3); ctx.fill(); // address label
+      ctx.fillStyle = mix(LINE0, tone3([14, 44, 32], [150, 190, 170], [150, 180, 162]), f3); ctx.fillRect(lbx + 3 * s, lby + lbh * 0.3 - s, lbw * 0.6, 2 * s); ctx.fillRect(lbx + 3 * s, lby + lbh * 0.66 - s, lbw * 0.38, 2 * s);
       if (q.st) {
-        ctx.fillStyle = mix([43, 213, 126], [0, 96, 60], ahead);
+        ctx.fillStyle = 'rgb(' + stampRGB.join(',') + ')';
         for (k = 0; k < q.st; k++) {
           var poly = POLY[k], z = k === q.st - 1 ? 1 + 0.8 * (1 - out3(pop)) : 1, ox = px + 6 * s + POLY[k][0] * mk, oy = py + 6 * s + 62 * mk; // the newest stamp lands with a small press
           ctx.beginPath(); for (var j = 0; j < poly.length; j += 2) { var qx = ox + (px + 6 * s + poly[j] * mk - ox) * z, qy = oy + (py + 6 * s + poly[j + 1] * mk - oy) * z; j ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy); } ctx.closePath(); ctx.fill();
@@ -167,24 +204,24 @@ function line(root) {
         var fl = 0.42 * bump(t, 0.62, 0.3) + 0.3 * pulse[k] * on; if (fl > 0.01) { ctx.fillStyle = 'rgba(255,255,255,' + fl + ')'; ctx.fillRect(wl - sl, wt, wr - wl + 2 * sl, wb - wt); }
         ctx.restore(); gatePath(k, gx, gy);
       }
-      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,255,255,' + lerp(0.5 + 0.35 * pulse[k], 0, on) + ')'; ctx.stroke();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = ink(lerp(0.5 + 0.35 * pulse[k], 0, on)); ctx.stroke();
 
       // the status above the gate: what is manual here (the on-screen word, owner's choice over "by hand"), with its waiting clock; then the name of what runs it now
       var lx = gx - 150 * s, ly = gy - 62.35 * K * s - 16, fade = 1 - c1, hand = 1 - ss(0, 0.32, t), live = ss(0.5, 0.92, t), tw;
       ctx.font = MONO;
       if (hand > 0.01 && fade > 0.01) {
         var yy = ly - 7 * (1 - hand), wait = clamp(1 - (rel[k] - now) / relDur[k], 0, 1); ctx.globalAlpha = hand * fade;
-        ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(lx + 9, yy - 5, 8, 0, 6.2832); ctx.stroke();
-        ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(lx + 9, yy - 5, 8, -1.5708, -1.5708 + 6.2832 * wait); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.fillText(AREAS[k].toUpperCase(), lx + 26, yy); tw = ctx.measureText(AREAS[k].toUpperCase() + '  ').width;
-        ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText('MANUAL', lx + 26 + tw, yy);
+        ctx.strokeStyle = ink(0.3); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(lx + 9, yy - 5, 8, 0, 6.2832); ctx.stroke();
+        ctx.strokeStyle = ink(1); ctx.beginPath(); ctx.arc(lx + 9, yy - 5, 8, -1.5708, -1.5708 + 6.2832 * wait); ctx.stroke();
+        ctx.fillStyle = ink(0.62); ctx.fillText(AREAS[k].toUpperCase(), lx + 26, yy); tw = ctx.measureText(AREAS[k].toUpperCase() + '  ').width;
+        ctx.fillStyle = ink(0.92); ctx.fillText('MANUAL', lx + 26 + tw, yy);
       }
       if (live > 0.01 && fade > 0.01) {
         var y2 = ly + 9 * (1 - live), ping = bump(t, 0.72, 0.28), name = '0' + (k + 1) + ' ' + NAMES[k].toUpperCase(); ctx.globalAlpha = live * fade;
-        ctx.fillStyle = '#2bd57e'; ctx.beginPath(); ctx.arc(lx + 9, y2 - 5, 4.5, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = tone(GLOW, EMERALD, GLOW); ctx.beginPath(); ctx.arc(lx + 9, y2 - 5, 4.5, 0, 6.2832); ctx.fill();
         if (ping > 0.01) { ctx.strokeStyle = 'rgba(43,213,126,' + 0.8 * ping + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(lx + 9, y2 - 5, 4.5 + 11 * (1 - ping), 0, 6.2832); ctx.stroke(); }
-        ctx.fillStyle = '#b7e2c7'; ctx.fillText(name, lx + 26, y2); tw = ctx.measureText(name + '  ').width;
-        ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText('ON', lx + 26 + tw, y2);
+        ctx.fillStyle = brand(1); ctx.fillText(name, lx + 26, y2); tw = ctx.measureText(name + '  ').width;
+        ctx.fillStyle = ink(0.92); ctx.fillText('ON', lx + 26 + tw, y2);
       }
       ctx.globalAlpha = 1;
     }
@@ -210,11 +247,18 @@ function line(root) {
     for (var k = 0; k < 3; k++) { sw[k] = p >= ON[k] ? Math.min(1, sw[k] + dt / 0.9) : Math.max(0, sw[k] - dt / 0.45); lit[k] = sw[k]; }
     if (p >= LOCK) { if (!locked) { locked = true; lockT = now; } } else if (p < LOCK - 0.03) locked = false;
   }
+  // The loop. One owner: start() and stop() are the only way in and out, and both cancel whatever frame is still queued,
+  // so a pause (stage off screen, tab hidden) and a return can never leave two loops running. The first frame after a
+  // start measures no time (dt from a fresh `last`), and a frame is never longer than 50 ms of story.
+  var running = false, inView = false, rafId = 0, last = 0;
   function frame(t) {
-    if (!running) return; var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+    if (!running) return; rafId = 0;
+    var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
     pS += (pTarget - pS) * (1 - Math.exp(-dt * 8)); if (Math.abs(pTarget - pS) < 0.0004) pS = pTarget;
-    switches(pS, dt); draw(pS); step(dt); requestAnimationFrame(frame);
+    switches(pS, dt); draw(pS); step(dt); rafId = requestAnimationFrame(frame);
   }
+  function start() { if (running) return; running = true; last = performance.now(); if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
+  function stop() { running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
 
   if (reduced) {
     var stillFrame = function () { size(); draw(0.97); };
@@ -227,8 +271,10 @@ function line(root) {
   // a phone's address bar sliding away changes the window height by a little and nothing else: not a reason to re-lay the scene
   addEventListener('resize', function () { if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 130 && phone) { progress(); return; } size(); progress(); });
   addEventListener('scroll', progress, { passive: true });
-  new IntersectionObserver(function (e) { var vis = e[0].isIntersecting; if (vis && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!vis) running = false; }).observe(stage);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) running = false; else if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } });
+  // the newest entry is the truth when several arrive in one batch (a fast scroll out and back)
+  new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; if (inView && !document.hidden) start(); else stop(); }).observe(stage);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (inView) { progress(); start(); } });
+  addEventListener('pageshow', function (e) { if (e.persisted) { size(); progress(); if (inView && !document.hidden) start(); } }); // back from the bfcache
 }
 
 function film(root) {
@@ -254,12 +300,15 @@ function film(root) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); read(); });
   measure(); read();
 
+  // One loop here too, started once; it only paints when its number changed, and it never touches the hero's range.
+  let rafId = 0;
   function tick(now) {
-    const dt = Math.min(0.05, (now - then) / 1000); then = now;
+    const dt = Math.min(0.05, Math.max(0, (now - then) / 1000)); then = now;
     const k = 1 - Math.exp(-dt * 11);
     g = g < 0 ? gT : Math.abs(gT - g) < 0.0003 ? gT : g + (gT - g) * k;
-    // the site header reads the surface under its middle line. Past this section the scheme watcher takes over again.
-    const mid = sy + STRIP / 2, surf = mid < offerTop ? 'night' : mid < growTop ? 'paper' : mid < growTop + growH ? 'night' : null;
+    // the site header reads the surface under its middle line. Above the offer the hero's own loop owns the header
+    // (it goes black, white, green); past this section the scheme watcher takes over again.
+    const mid = sy + STRIP / 2, surf = mid < offerTop ? null : mid < growTop ? 'paper' : mid < growTop + growH ? 'night' : null;
     if (surf && surf !== lastSurf) { lastSurf = surf; setHeaderScheme(surf); } else if (!surf) lastSurf = null;
     // the film frame: .4 -> 1 as its section comes up, then it holds for a screen
     if (g !== lastG) {
@@ -269,9 +318,11 @@ function film(root) {
       end.style.opacity = clamp((g - 0.9) / 0.1);
     }
     const gt = growTop - sy; play(gt < vh * 1.1 && gt + growH > 0);
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  const startTick = () => { if (rafId) cancelAnimationFrame(rafId); then = performance.now(); rafId = requestAnimationFrame(tick); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; play(false); } else startTick(); });
+  startTick();
 }
 
 export function run(root) { line(root); film(root); }

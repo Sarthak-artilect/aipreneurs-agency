@@ -58,7 +58,11 @@
   /* Space and layout */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
   --gutter: clamp(16px, 4vw, 56px);
-  --section-y: clamp(72px, 12vw, 176px);
+  /* Vertical rhythm (polish 2026-12-11): one section distance, one head-to-body distance, one card inset; sections use
+     these three instead of their own numbers, so the page breathes evenly. */
+  --section-y: clamp(84px, 12.5vw, 192px);
+  --head-gap: clamp(44px, 6vw, 96px);
+  --card-pad: clamp(20px, 2.4vw, 36px);
   --max: 1600px;
   --header-h: 72px;
   --radius-pill: 999px;
@@ -71,9 +75,11 @@
   --fs-base: 17px;
   --fs-lg: clamp(18px, 1vw + 13px, 22px);
   --fs-h4: clamp(22px, 1.3vw + 16px, 30px);
+  /* Section titles (polish 2026-12-11): a step down from before (h2 7.5vw -> 6.4vw, h1 11vw -> 9vw) so the hero stays
+     the loudest voice on the page and the section heads read as confident, not shouting. */
   --fs-h3: clamp(28px, 2.6vw + 16px, 52px);
-  --fs-h2: clamp(44px, 7.5vw, 136px);
-  --fs-h1: clamp(56px, 11vw, 200px);
+  --fs-h2: clamp(40px, 6.4vw, 112px);
+  --fs-h1: clamp(52px, 9vw, 156px);
   --fs-hero: clamp(96px, 17vw, 300px);
   --fs-beat: clamp(30px, 4.2vw, 72px);
 }

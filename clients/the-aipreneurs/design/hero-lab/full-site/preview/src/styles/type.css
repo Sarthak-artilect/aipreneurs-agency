@@ -1,10 +1,10 @@
 /* Type scale (DESIGN-DIRECTION §2.2). Clash Display for display sizes only, Schibsted Grotesk for text,
    the system mono for labels, stage numbers and status pills. Bold in the claim, calm in the delivery. */
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: .92; letter-spacing: -0.02em; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: .94; letter-spacing: -0.02em; text-wrap: balance; }
 
 .t-hero { font: 600 var(--fs-hero)/.84 var(--display); letter-spacing: -0.035em; }
-.t-h1   { font: 600 var(--fs-h1)/.88 var(--display); letter-spacing: -0.03em; }
-.t-h2   { font: 600 var(--fs-h2)/.9 var(--display); letter-spacing: -0.025em; }
+.t-h1   { font: 600 var(--fs-h1)/.9 var(--display); letter-spacing: -0.03em; }
+.t-h2   { font: 600 var(--fs-h2)/.94 var(--display); letter-spacing: -0.025em; }
 .t-h3   { font: 600 var(--fs-h3)/1 var(--display); letter-spacing: -0.015em; }
 .t-h4   { font: 500 var(--fs-h4)/1.1 var(--display); letter-spacing: -0.005em; }
 .t-beat { font: 500 var(--fs-beat)/1.08 var(--display); letter-spacing: -0.01em; text-wrap: balance; }

@@ -1,0 +1,30 @@
+{
+ "desk": {
+  "errors": [],
+  "shots": [
+   "reduced-desk-01-hero-rest.jpg",
+   "reduced-desk-02-hero-today.jpg",
+   "reduced-desk-03-hero-build.jpg",
+   "reduced-desk-04-hero-automate.jpg",
+   "reduced-desk-05-hero-converse.jpg",
+   "reduced-desk-06-hero-ahead.jpg",
+   "reduced-desk-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ },
+ "phone": {
+  "errors": [],
+  "shots": [
+   "reduced-phone-01-hero-rest.jpg",
+   "reduced-phone-02-hero-today.jpg",
+   "reduced-phone-03-hero-build.jpg",
+   "reduced-phone-04-hero-automate.jpg",
+   "reduced-phone-05-hero-converse.jpg",
+   "reduced-phone-06-hero-ahead.jpg",
+   "reduced-phone-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ }
+}

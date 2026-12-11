@@ -1,7 +1,7 @@
 /* Already running (owner review 2026-10-31). Full colour panels, the system itself on the right. */
 /* isolation: the plates stack inside the section, so a plate still riding in can never paint over the founder. */
-.cases { position: relative; isolation: isolate; background: #000; color: #fff; padding: 12svh 0 calc(var(--section-y) * .6); }
-.cases__head { padding: 0 var(--gutter) var(--s-8); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-4); justify-items: start; }
+.cases { position: relative; isolation: isolate; background: #000; color: #fff; padding: max(12svh, var(--s-9)) 0 calc(var(--section-y) * .6); }
+.cases__head { padding: 0 var(--gutter) var(--head-gap); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-5); justify-items: start; }
 .cases__stack { list-style: none; padding: 0 var(--gutter); margin: 0 auto; max-width: var(--max); display: grid; gap: 14svh; }
 .plate { position: sticky; top: calc(max(10svh, var(--header-h) + 12px) + 25px * var(--i)); /* never under the header, which stays on screen */ z-index: calc(1 + var(--i)); --p-ink: #000; --p-win: #fff; --p-win-ink: #000; --p-soft: rgb(0 0 0 / .1); --p-hot: var(--metal); }
 .plate--ember { --p-bg: #00603c; --p-ink: #fff; --p-hot: #b7e2c7; }

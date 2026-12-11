@@ -5,7 +5,7 @@
 .founder + .pillars .pillars__lid { display: none; }
 .founder + .pillars::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: 0; height: 1px; background: rgb(0 0 0 / .14); }
 .pillars__lid { position: absolute; left: -10%; right: -10%; top: -1px; height: 14svh; background: #000; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
-.pillars__head { padding: 0 var(--gutter) var(--s-8); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-4); justify-items: start; }
+.pillars__head { padding: 0 var(--gutter) var(--head-gap); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-5); justify-items: start; }
 .pillars__title { max-width: 12ch; }
 .pillars__sub { color: var(--ink-paper-dim); max-width: 34ch; }
 
@@ -49,19 +49,19 @@
 
 /* ---------- Phone: sticky stacked cards ---------- */
 @media (max-width: 767px) {
-  .pillars__head { padding-bottom: var(--s-6); }
+  .pillars__head { padding-bottom: var(--s-7); gap: var(--s-4); }
   .pillars__stage-col { display: none; }
   .pillars__list { pointer-events: auto; padding: 0 var(--gutter) var(--s-7); }
   .pillar, .pillar:last-child { position: sticky; top: calc(var(--header-h) + 6px + 10px * var(--i)); height: calc(100svh - var(--header-h) - 60px); /* the header stays on screen: cards stack under it */ min-height: 0; padding: 0; margin-bottom: var(--s-5); }
   .pillar:last-child { margin-bottom: 0; }
   .pillar:not(.is-active) :is(.pillar__line, .pillar__services, .pillar__also, .pillar__price) { opacity: 1; }
   .pillar__card { position: relative; top: 0; height: 100%; background: #fff; border: 1px solid rgb(0 0 0 / .16); border-radius: var(--radius-card); overflow: hidden; transform-origin: 50% 0; }
-  .pillar__text { max-width: none; padding: var(--s-4); gap: var(--s-2); height: 100%; align-content: start; }
+  .pillar__text { max-width: none; padding: var(--s-5) var(--s-5) var(--s-4); gap: var(--s-3); height: 100%; align-content: start; }
   .pillar__word { font-size: 13vw; opacity: 1; }
   .pillar__media { display: block; height: clamp(190px, 31svh, 360px); overflow: hidden; }
   .pillar__media .ill { width: 100%; height: 100%; overflow: hidden; }
   .pillar__line { font-size: 19px; }
-  .pillar__services { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-sm); }
+  .pillar__services { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-sm); }
   .pillar__shade { display: block; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; border-radius: inherit; }
 }
 @media (max-width: 767px) and (max-height: 680px) {

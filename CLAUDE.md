@@ -20,3 +20,6 @@ The agency's home: every brand we work on is mapped here, and the agency's own w
 - **Conversion:** `strategy/CONVERSION-PLAN.md` names each page's primary action and proof. The conversion reviewer judges every page in every loop round.
 - **Communication:** Sarthak prefers visual, short answers (tables, lists) and option choices over open questions.
 - After a work block, update `HANDOFF.md` and push.
+
+## Session continuity
+Before starting work, read `HANDOFF.md` (latest session handoff). Older handoffs are in `.claude/handoffs/`. After finishing a work block, update the handoff via `/handoff`.

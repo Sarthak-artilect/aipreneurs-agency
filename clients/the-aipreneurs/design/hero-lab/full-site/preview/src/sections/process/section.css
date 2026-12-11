@@ -1,6 +1,6 @@
 /* Spine (§4.7). Desktop: centre rail, cards alternate left / right. */
 .process { position: relative; background: #000; color: #fff; padding: var(--section-y) 0; overflow: clip; }
-.process__head { padding: 0 var(--gutter) var(--s-9); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-4); }
+.process__head { padding: 0 var(--gutter) var(--head-gap); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-5); }
 .process__title { max-width: 13ch; }
 .process__spine { position: relative; max-width: var(--max); margin-inline: auto; padding: 0 var(--gutter); }
 .process__rail { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: rgb(255 255 255 / .12); }
@@ -17,10 +17,10 @@
 .stage__node { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
   background: #000; border: 2px solid rgb(255 255 255 / .3); transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out); }
 .stage.is-on .stage__node { background: var(--metal); border-color: var(--metal); box-shadow: 0 0 0 8px rgb(43 213 126 / .18); }
-.stage__ghost { position: absolute; top: 50%; translate: 0 -50%; font: 600 22vw/.8 var(--display); letter-spacing: -.05em; color: rgb(255 255 255 / .08); pointer-events: none; z-index: 0; }
+.stage__ghost { position: absolute; top: 50%; translate: 0 -50%; font: 600 18vw/.8 var(--display); letter-spacing: -.05em; color: rgb(255 255 255 / .06); pointer-events: none; z-index: 0; }
 .stage:nth-child(odd) .stage__ghost { right: 52%; }
 .stage:nth-child(even) .stage__ghost { left: 52%; }
-.stage__card { position: relative; z-index: 1; display: grid; gap: var(--s-3); max-width: 30rem; padding: var(--s-6); background: rgb(16 16 16 / .82); border: 1px solid var(--line); border-radius: var(--radius-card);
+.stage__card { position: relative; z-index: 1; display: grid; gap: var(--s-3); max-width: 30rem; padding: var(--card-pad); background: rgb(16 16 16 / .82); border: 1px solid var(--line); border-radius: var(--radius-card);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .stage:nth-child(odd) .stage__card { grid-column: 1; justify-self: end; margin-right: 40px; }
 .stage:nth-child(even) .stage__card { grid-column: 2; justify-self: start; margin-left: 40px; }
@@ -31,7 +31,7 @@
 
 /* Phone (§4.7 phone row): left rail at 24 px, cards padded 72 px. */
 @media (max-width: 767px) {
-  .process__head { padding-bottom: var(--s-7); }
+  .process__head { padding-bottom: var(--s-7); gap: var(--s-4); }
   .process__spine { padding: 0 var(--gutter) 0 0; }
   .process__rail { left: 24px; }
   .process__chev { left: -16px; top: -20px; width: 32px; height: 20px; }

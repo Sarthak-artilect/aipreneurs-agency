@@ -1,5 +1,5 @@
 /* Read-more SEO block: narrow column, black. */
-.readmore { background: #000; color: #fff; padding: var(--s-9) 0 var(--section-y); border-top: 1px solid var(--line); }
+.readmore { background: #000; color: #fff; padding: var(--section-y) 0; border-top: 1px solid var(--line); }
 .readmore__in { max-width: 46rem; margin-inline: auto; padding: 0 var(--gutter); display: grid; gap: var(--s-5); }
 .readmore__title { font: 600 var(--fs-h3)/1.02 var(--display); letter-spacing: -.02em; }
 .readmore__intro { font: 400 var(--fs-lg)/1.6 var(--body); color: rgb(255 255 255 / .82); }

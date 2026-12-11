@@ -48,6 +48,11 @@ if (which === 'baseline') {
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - innerHeight);
   for (const [p, ms, hold] of [[0.13, 1500, 1500], [0.30, 1900, 2100], [0.52, 2400, 2000], [0.69, 2200, 2000], [0.97, 3000, 2600]]) { await glide(H * p, ms); await wait(hold); }
   await glide(H + vp.height * 0.55, 1700); await wait(1100);
+} else if (which === 'full' || which === 'full-v2') { // the full site with the hero in it: the whole hero scroll, then into the offer
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(2800);
+  const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);
+  for (const [p, ms, hold] of [[0.14, 1500, 2000], [0.25, 1300, 2600], [0.42, 2200, 1300], [0.47, 900, 2600], [0.61, 2000, 1100], [0.66, 900, 2600], [0.975, 3600, 3200]]) { await glide(H * p, ms); await wait(hold); }
+  await glide(H + vp.height * 0.6, 1800); await wait(1200);
 } else if (which === 'c-final') { // the whole scroll, start to finish: rest, Today, the three switches (each seen by hand first), the mark, the next section
   await pg.goto(`${base}/c-final/`); await wait(2800); // no pointer in this one: nothing in the hero needs it, and the marker would sit on the line
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);

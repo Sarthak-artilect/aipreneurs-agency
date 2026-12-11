@@ -1,46 +1,55 @@
 /* hero-c: Version C final ("The line"), from design/hero-lab/c-final, then the offer and the tower film as hero-d had
    them. Classes are prefixed c- (the hero) and hd- (the offer and film, copied from sections/hero-d/section.css so they
-   look exactly as they do on the live page). No visible text is under 14 px. */
+   look exactly as they do on the live page). No visible text is under 14 px.
+   The room changes colour with the story (run.js sets --c-bg, --c-ink, --c-brand, --c-vig, --c-paper on #hero every
+   frame they change): black for Today, white from Next through Converse, the deep green for Ahead. Every colour in the
+   hero is written against those variables, so one set of rules serves all three rooms. */
 .hc-root { --mint: #b7e2c7; --strip-h: var(--header-h); --ink-on: #0a0a0a; --title: min(8.4vw, 15svh); --bottom: clamp(32px, 6svh, 72px); }
 .hc-root *, .hc-root *::before, .hc-root *::after { box-sizing: border-box; }
 :where(.hc-root) :where(p, h1, h2, ul) { max-width: none; } /* the site's reading widths do not apply here; the rules below set their own */
 
 /* ---------- The hero ---------- */
-.c-hero { position: relative; height: 440vh; background: var(--c-bg, #000); color: #fff; }
-.c-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--c-bg, #000); isolation: isolate; }
+.c-hero { --c-bg: #000; --c-ink: #fff; --c-brand: var(--mint); --c-vig: 1; --c-paper: 0; position: relative; height: 440vh; background: var(--c-bg); color: var(--c-ink); }
+.c-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--c-bg); isolation: isolate; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 1; }
-.c-word { position: absolute; left: 0; bottom: clamp(70px, 13svh, 150px); z-index: 0; margin: 0; white-space: nowrap; font: 600 clamp(150px, 31vw, 520px)/.8 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .13); pointer-events: none; opacity: 0; transition: opacity .7s var(--ease-out); will-change: transform; }
+/* The chapter word behind the scene: an editorial watermark, not a second headline. Lighter and a little smaller than
+   before (owner, 11 Dec): a hairline at 8 % of the ink, so it is read as texture and never competes with the copy. */
+.c-word { position: absolute; left: 0; bottom: clamp(70px, 13svh, 150px); z-index: 0; margin: 0; white-space: nowrap; font: 600 clamp(140px, 27vw, 440px)/.8 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--c-ink) 8%, transparent); pointer-events: none; opacity: 0; transition: opacity .7s var(--ease-out); will-change: transform; }
 .c-word.is-on { opacity: 1; }
-@media (max-width: 899px) { .c-word { bottom: 23svh; } }
-.c-stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 46%, transparent 55%, rgb(0 0 0 / .5)); }
+@media (max-width: 899px) { .c-word { bottom: 24svh; font-size: clamp(120px, 34vw, 220px); } }
+/* The vignette belongs to the dark rooms only: it fades out with the white one (--c-vig). */
+.c-stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 46%, transparent 55%, rgb(0 0 0 / calc(.5 * var(--c-vig)))); }
 
 /* Words on top. Six blocks share one cell; scroll shows one at a time. */
-.c-copy { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); top: calc(var(--header-h) + clamp(10px, 3.6svh, 44px)); pointer-events: none; }
+.c-copy { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); top: calc(var(--header-h) + clamp(12px, 4svh, 52px)); pointer-events: none; }
 .c-lines { display: grid; }
-.c-line { grid-area: 1 / 1; align-self: start; display: grid; justify-items: start; gap: clamp(10px, 1.8svh, 18px); opacity: 0; transform: translateY(16px); transition: opacity .26s var(--ease-out), transform .5s var(--ease-out); }
+.c-line { grid-area: 1 / 1; align-self: start; display: grid; justify-items: start; gap: clamp(12px, 2svh, 20px); opacity: 0; transform: translateY(16px); transition: opacity .26s var(--ease-out), transform .5s var(--ease-out); }
 .c-line.is-past { transform: translateY(-14px); }
 .c-line.is-on { opacity: 1; transform: none; transition: opacity .5s var(--ease-out) .14s, transform .7s var(--ease-out) .14s; }
-.c-kicker { display: inline-flex; align-items: center; gap: .7em; font: 500 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgb(255 255 255 / .84); }
+.c-kicker { display: inline-flex; align-items: center; gap: .7em; font: 500 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--c-ink) 84%, transparent); }
 .c-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--metal); flex: none; }
-.c-kicker--hand::before { background: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .8); }
-.c-kicker--on { color: var(--mint); }
-.c-head { max-width: 11.5em; font: 600 calc(clamp(30px, min(9.4vw, 7.6svh), 46px) * var(--c-k, 1))/.98 var(--display); letter-spacing: -.038em; text-wrap: balance; }
-.c-sub { max-width: 27em; font: 400 clamp(16px, 4.3vw, 20px)/1.4 var(--body); color: rgb(255 255 255 / .88); text-wrap: pretty; }
+.c-kicker--hand::before { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 80%, transparent); }
+.c-kicker--on { color: var(--c-brand); }
+.c-kicker--on::before { background: var(--c-brand); }
+.c-head { max-width: 11.5em; font: 600 calc(clamp(30px, min(9.4vw, 7.6svh), 46px) * var(--c-k, 1))/.98 var(--display); letter-spacing: -.038em; text-wrap: balance; color: var(--c-ink); }
+.c-sub { max-width: 27em; font: 400 clamp(16px, 4.3vw, 20px)/1.45 var(--body); color: color-mix(in srgb, var(--c-ink) 86%, transparent); text-wrap: pretty; }
 
 /* Foot: where you are, the one button, and what happens when you press it. */
-.c-foot { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(12px, 2.2svh, 24px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 16px; }
-.c-chapter { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font: 600 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.c-foot { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(14px, 2.6svh, 28px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 16px; }
+.c-chapter { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font: 600 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink); }
 .c-chapter svg { height: 16px; width: auto; }
-.c-chapter .mk { fill: rgb(255 255 255 / .26); transition: fill .4s var(--ease-out); }
-.c-stage[data-n="1"] .c-chapter .mk--1, .c-stage[data-n="2"] .c-chapter .mk--1, .c-stage[data-n="2"] .c-chapter .mk--2, .c-stage[data-n="3"] .c-chapter .mk { fill: var(--metal); }
-.c-scroll { justify-self: end; display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgb(255 255 255 / .8); transition: opacity .4s; }
-.c-scroll b { width: 28px; height: 28px; border: 1px solid rgb(255 255 255 / .5); border-radius: 50%; display: grid; place-items: center; font: 400 14px/1 var(--body); }
+.c-chapter .mk { fill: color-mix(in srgb, var(--c-ink) 26%, transparent); transition: fill .4s var(--ease-out); }
+.c-stage[data-n="1"] .c-chapter .mk--1, .c-stage[data-n="2"] .c-chapter .mk--1, .c-stage[data-n="2"] .c-chapter .mk--2, .c-stage[data-n="3"] .c-chapter .mk { fill: var(--c-brand); }
+.c-scroll { justify-self: end; display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--c-ink) 80%, transparent); transition: opacity .4s; }
+.c-scroll b { width: 28px; height: 28px; border: 1px solid color-mix(in srgb, var(--c-ink) 50%, transparent); border-radius: 50%; display: grid; place-items: center; font: 400 14px/1 var(--body); }
 .c-stage[data-n="3"] .c-scroll { opacity: 0; }
 .c-cta { grid-column: 1 / -1; display: grid; justify-items: center; gap: 8px; }
-.c-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--metal); color: #000; font: 600 16px/1 var(--body); letter-spacing: .01em; white-space: nowrap; text-decoration: none; transition: background-color .24s var(--ease-out), transform .16s var(--ease-out); }
+/* The one button keeps the brand glow in every room (the offer below puts the same button on its pale green). On white it
+   gets a hairline of ink so it never floats. */
+.c-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--metal); color: #000; font: 600 16px/1 var(--body); letter-spacing: .01em; white-space: nowrap; text-decoration: none; box-shadow: 0 0 0 1px rgb(0 0 0 / calc(.12 * var(--c-paper))); transition: background-color .24s var(--ease-out), transform .16s var(--ease-out); }
 .c-btn:hover { background: #fff; }
 .c-btn:active { transform: scale(.97); }
-.c-micro { font: 500 14px/1.2 var(--mono); letter-spacing: .04em; color: rgb(255 255 255 / .8); }
+.c-micro { font: 500 14px/1.2 var(--mono); letter-spacing: .04em; color: color-mix(in srgb, var(--c-ink) 78%, transparent); }
 
 @media (min-width: 900px) {
   .c-copy { right: auto; width: min(56vw, 860px); }
