@@ -1,11 +1,11 @@
 {
  "schema": "handoff-meta/1",
- "snapshot": "snap-20261211T110813Z-9514b3",
- "sha256": "083be772d5c1d67236e309f2c26722d06656c476e432381707dbf19476b01f03",
- "previous_sha256": "e097d3f8cef5690b7db255fbfdf4dad1fe4238432686a45381c6a9419923577b",
- "archived_to": ".claude/handoffs/HANDOFF-2026-12-11-1640.md",
- "written_at": "2026-12-11T16:38:13+05:30",
+ "snapshot": "snap-20261211T130736Z-060625",
+ "sha256": "bc733e51eb8025dbc355cf0ef9640071b2b4d6ddb31e9da1c62ab0a2f7834438",
+ "previous_sha256": "d1ecfdeccc299c026748cf9e53c5100d3170773888bb79e8fc8e2972422af033",
+ "archived_to": ".claude/handoffs/HANDOFF-2026-12-11-1652.md",
+ "written_at": "2026-12-11T18:37:36+05:30",
  "project_id": "aipreneurs-agency",
- "written_by_pid": 2549,
+ "written_by_pid": 9440,
  "host": "Sarthaks-MacBook-Air.local"
 }

@@ -1,101 +1,83 @@
 # Session Handoff — Aipreneurs Agency
-> Last updated: 2026-12-11 16:40 local · Handed off by /handoff
+> Last updated: 2026-12-11 18:36 local · Handed off by /handoff
 > Resume with: `/syncup` in this directory
 
 <!-- resume-card v1 -->
-**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-11 16:40 +05:30 · **Snapshot:** snap-20261211T110813Z-9514b3
-**Task:** P0 hero: Version C final for Rohit's approval, now also shown inside the whole website on a review link · **Workstream:** launch sprint 10 to 17 Dec
-**Verified state:** https://the-aipreneurs-hero-c.vercel.app serves the full agency site with the Version C hero (noindex, own Vercel project). Live checks pass.
-**Verified state (cont.):** Source of that copy: `hero-lab/full-site/`. Hero NOT approved by Rohit. Copy NOT through the review loop. Live site and its folder untouched.
-**Verified state (git):** hero lab, tracker and handoff committed on `main` (0ffdcde plus a docs commit). Not pushed. Repo git email set by the owner on 11 Dec.
-**Next 3:** 1. Rohit approves or sends back the hero (R6, R8 to R10) 2. Port it into the green site's own repo through its review loop 3. Real-phone check
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-11 18:36 +05:30 · **Snapshot:** snap-20261211T130736Z-060625
+**Task:** Version C refinement (animation glitch, watermark, black → white → green stage, homepage rhythm) on a second review link · **Workstream:** launch sprint, hero P0
+**Verified state:** https://the-aipreneurs-hero-c-v2.vercel.app serves the refined full site (noindex, new Vercel project). v1 link and production untouched. Hero NOT approved by Rohit.
+**Verified state (cont.):** Root cause of the speed-up found and fixed (loop started twice on tab return): old build 309 → 675 frame callbacks/s, new 304 → 304, also on the live URL.
+**Verified state (git):** commit e4d15be on `main`, 3 commits ahead of origin, not pushed. Tag `hero-c-review-1` = the v1 link's code. Only this handoff refresh is uncommitted.
+**Next 3:** 1. Owner checks v2 in a real browser and on a phone, sends it to Rohit 2. Rohit approves or sends back (D3, R6, R8 to R10) 3. Port into the green site's repo via its review loop
 **Blockers:** Rohit's approval
-**Decisions pending (owner):** D1, D2, D4 to D8 from the launch review · push the two commits or not
-**Key files:** `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/`, `clients/the-aipreneurs/design/hero-lab/tools/stage-final.sh`, `LAUNCH-TRACKER.md`
-**Verification:** live URL, Chrome: `tools/check.mjs` 4 sizes × 7 hero stops + contact + reduced motion, 0 errors, 0 sideways, 0 text under 14 px; whole-page walk desktop and phone, 0 missing files
+**Decisions pending (owner):** push the 3 commits or not · D1, D2, D4 to D8 · crossfade moment at p ≈ .85–.87 (dark words on mid green for a few % of scroll): keep or flip the words earlier
+**Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-11.md`, `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/run.js`, `LAUNCH-TRACKER.md`
+**Verification:** live v2, Chrome: `tools/walk.mjs` desk+phone 33 screens each, 0 errors/sideways/text < 14 px; `tools/loops.mjs` steady 304/s after hide+show pairs
 **More:** see "## State right now" and "## Open questions / blockers" below
 <!-- /resume-card -->
 
 ## What this work is about
-The goal is to launch The AiPreneurs agency site and start client acquisition inside the sprint of 10 to 17 Dec 2026. The hero is the P0. On 10 Dec three working heroes (A, B, C) went out for a pick. On 11 Dec the owner chose Version C only ("The line") and asked for one finished prototype, "Version C, final review", to put in front of Rohit: same idea, look and scroll, with final wording, a stronger by-hand-to-on story and a better closing logo. The hero decision is what is holding the launch. Later on 11 Dec the owner asked for the whole website with this hero on a new Vercel URL, so the hero can be judged inside the real site.
+The goal is to launch The AiPreneurs agency site and start client acquisition inside the sprint of 10 to 17 Dec 2026. The hero is the P0. On 11 Dec the owner chose Version C ("The line"), a finished prototype went out for Rohit inside a full copy of the site (https://the-aipreneurs-hero-c.vercel.app). Later on 11 Dec the owner, happy with the direction, sent a refinement brief: fix the hero animation that runs too fast after the page has been open a while, lighten the TODAY / NEXT / AHEAD watermark, turn the stage white from Next until the green of Ahead, and give the whole homepage one spacing and type system. No redesign. That pass is done and live on a second link; Rohit's approval is still the gate.
 
 ## State right now
-- Done this session (2026-12-11):
-  - **Version C, final review:** `clients/the-aipreneurs/design/hero-lab/c-final/index.html`. Built from `hero-lab/c/index.html`, which is untouched (sha256 `ceea8dd3…` before and after).
-    - Words: headline kept; Build, Automate, Converse headings as the owner gave them; stage name as a tag ("01 Build") that matches the gate's label. New first-screen line, new Ahead line "One connected business, built to sell more." The unsourced "free working demo" is gone.
-    - Story: each gate names what is manual ("Store · Manual", "Orders · Manual", "Replies · Manual") and then switches to "01 Build · On" in one clock-driven move (green runs tail to tip, flash, glow, line draws out). Work brakes for a manual gate and glides after a live one; each live gate stamps a chevron with a small press.
-    - Logo: gates close up one after another, one pass of light, and work passes behind the mark unseen, leaving it stamped.
-    - Foot: "Free · 30 min · opens WhatsApp" under the button; on phones the chapter tag and scroll hint share a row.
-  - **Review page:** `hero-lab/final-review.html`, published private as "AiPreneurs hero: Version C final review" (https://claude.ai/artifact/Tov8ioeKL666cVsiUNjw6x, 28 files): live viewer (final and original, phone and desktop sizes), 2 recordings, 14 stage screenshots, wording table, before and after, checks, open points.
-  - **Recordings and stills:** `hero-lab/rec/c-final-desk.mp4`, `c-final-phone.mp4` (37 s each); `hero-lab/shots/cf-*.jpg` (16).
-  - **Checks passed (Chrome on this Mac):** 1440×900, 1280×620, 390×844, 320×568 at 7 scroll stops, plus reduced motion; scroll down, back and reload half-way; keyboard focus; 60 fps at phone size, also at 4× CPU slowdown. Hosted artifact opened in Chrome: page, viewer and scroll all work there.
-  - **WhatsApp route:** the prototype's number matches `clients/the-aipreneurs/source/brand.json` and the green site's `client.json`; `wa.me` resolves. No message sent.
-  - `LAUNCH-TRACKER.md`: 11 Dec note, D3 and A4 rewritten, section 2a items, R1 to R6 updated with the owner's decisions, new R8 to R10, limits.
-  - Earlier the same session (10 Dec, see the archived handoff): launch review and tracker, hero lab with A, B, C and the comparison page (https://claude.ai/artifact/8S53Q2XfZ3mTvDJkMnYaS4), a `/gpt` consult about the hero (`gpt/snapshots/cons-20261210T114201Z-6f7b83.md`).
-  - **Wording change after the owner's first look (11 Dec):** "By hand" replaced by "Manual" everywhere on screen (Today tag, gate labels, Today supporting line). Stills and both recordings retaken, checks re-run (same pass), artifact republished and opened in Chrome.
-  - **Boxes drawn as order parcels (11 Dec, owner request):** tape strip and address label on each, no words or numbers; the smallest boxes were widened to 62 px so the chevron stamp clears the tape. Stills and both recordings retaken, checks and frame pace re-run (same pass, 60 fps), artifact republished.
-  - **Public review link on the owner's Vercel (11 Dec, owner request):** https://the-aipreneurs-hero-c.vercel.app, new project `the-aipreneurs-hero-c` in team Articlect, noindex header. First upload was the hero alone; the owner then asked for the whole website ("full website all sections not only hero"). The live site's project `the-aipreneurs-green` was not touched.
-  - **Full website with the Version C hero (11 Dec):** `hero-lab/full-site/` is a copy of the live site's code (`../the-aipreneurs-revamp/clients/the-aipreneurs-green`: `preview/`, `client.json`, the four source JSON files it imports). One new section, `preview/src/sections/hero-c/` (`section.js` markup, `section.css`, `run.js`: the c-final scene as a module plus hero-d's offer and tower film), and one changed import in `preview/src/pages/home.js`. Hero-d's timed cover and 3D logo are replaced; every other section and the contact page are as on the live site.
-  - **Checks on the live URL (Chrome on this Mac):** home at 1440×900, 1280×620, 390×844, 320×568 × 7 hero stops, contact page, reduced motion: 0 errors, 0 sideways scroll, 0 text under 14 px; hero audit button on screen and clickable 7 of 7 at all four sizes; whole-page walk on desktop (34 screens) and phone (32): 0 errors, 0 missing files, header colour follows each section, phone sticky button present. Walk sheets: `hero-lab/shots/full-site-desk-walk.jpg`, `full-site-phone-walk.jpg`.
-  - **Vercel block and fix:** the first full-site upload was marked Blocked ("couldn't find a Git account for the commit author": commits carried a machine-local email, git had no email set). The owner gave their email; it is set for this repo only (`git config user.email`), the work was committed, and the next upload went Ready. One blocked deployment remains in the project's list (harmless).
-  - **Committed (not pushed):** 0ffdcde "Hero lab: Version C final, review material, full-site review copy" (250 files, about 18 MB) and a docs commit after it. `hero-lab/.gitignore` keeps `deploy/` (build output) and `full-site/preview/public/` (25 MB of copied media) out of git.
+- Done this session (2026-12-11, evening), all in `clients/the-aipreneurs/design/hero-lab/`:
+  - **Animation glitch, root cause and fix** (`full-site/preview/src/sections/hero-c/run.js`). The scene loop was a rAF chain guarded by a flag; the stage's IntersectionObserver and `visibilitychange` each flipped the flag and queued a new frame without cancelling the one already queued. A hidden tab runs no frames, so hide and show arrive with no frame between: the old frame survived, a new one joined it, two loops stepped the clock, then three. Fix: one `start()`/`stop()` pair that cancels the queued frame, newest IO entry wins, `pageshow` restart, dt clamped 0…50 ms, the film loop pauses on a hidden tab. Reproduced with `tools/loops.mjs` (fires hide+show with no frame between): old build 309 → 675 callbacks/s, new 304 → 304, same on the live v2 URL. Headless Chrome never really hides a tab, so the real-tab case is the simulation plus the code, not seen live.
+  - **Watermark**: stroke 13 % white → 8 % of the current ink; 31vw → 27vw (phone 34vw, 1svh lower).
+  - **The room**: black (Today) → white as the first gate switches on (p .19–.27) through Build, Automate, Converse → the existing Ahead green (p .79–.89; words flip to white at .86–.89). The loop writes `--c-bg --c-ink --c-brand --c-vig --c-paper` on `#hero`; all hero CSS and every canvas colour read them (`tone(night, paper, ahead)`); the site header follows (paper on white, night otherwise); the film loop no longer sets the header above the offer. Button stays glow green with an ink hairline on white. Reduced motion unchanged (one green still).
+  - **Homepage rhythm** (`src/styles/tokens.css`, `type.css`, section CSS): `--section-y clamp(84px,12.5vw,192px)`, new `--head-gap`, `--card-pad`; h2 7.5vw → 6.4vw (cap 112), h1 11vw → 9vw (cap 156), display line-height .94; pillars/process/cases/faq/read-more/galaxy heads on the tokens; process ghosts 18vw/.06; FAQ rows 72 px; phone pillars cards roomier; hero copy a little more air.
+  - **New review link**: https://the-aipreneurs-hero-c-v2.vercel.app, Vercel project `the-aipreneurs-hero-c-v2` (team Articlect), built with `sh tools/stage-final.sh the-aipreneurs-hero-c-v2`. The v1 project and link are untouched; git tag `hero-c-review-1` marks v1's code. Production (`the-aipreneurs-green`) untouched.
+  - **Tools** (`hero-lab/tools/`): `loops.mjs` (frame-callback counter, HEADFUL=1 opens a window), `walk.mjs` (every section at desk/phone/laptop/small/tablet/wide, HERO=1 hero only, REDUCED=1, reports errors, sideways, text < 14 px), `sheet.mjs` (contact sheet), `pairs.mjs` (before/after), `film.mjs full`, `stage-final.sh [project]`.
+  - **Evidence**: `shots/before/`, `shots/after/` (incl. `PAIRS-desk.jpg`, `PAIRS-phone.jpg`, `SHEET-after-*.jpg`), `shots/qa/` (4 sizes + reduced), `shots/live/` (v2 URL), `rec/full-desk.mp4`, `rec/full-phone.mp4`. Report: `REFINEMENT-2026-12-11.md`. Tracker: top note + §2a row + limits.
+  - Committed: e4d15be (not pushed).
 - In progress / half-done: nothing half-built.
-- Not started yet: the review loop on the full-site copy (critic, fact check, conversion review), the build pass into the green site, real-phone testing, every other launch blocker (A1 to A3, A5 to A8, packages, outreach).
-- Not tested: real iPhones and Android phones, Safari, Firefox, screen readers, whether anyone answers on WhatsApp.
+- Not started yet: the review loop on the full-site copy (critic, fact check, conversion review), the port into the green site, real-phone testing, every other launch blocker (A1 to A3, A5 to A8, packages, outreach).
+- Not tested: real iPhones and Android phones, Safari, Firefox, screen readers, a real hidden tab in a real browser (see above), whether anyone answers on WhatsApp.
+- Earlier the same day (archived handoff `.claude/handoffs/HANDOFF-2026-12-11-*.md`): Version C final, the review page artifact, the first full-site copy and v1 link, the Vercel email block and its fix.
 
 ## Key decisions made (and why)
-- Owner, 11 Dec: Version C only; keep the black and green look, type, layout, parcels, three gates, scroll and the logo ending; no new directions, no more reference research. Reason given: the hero decision is delaying the launch.
-- Owner, 11 Dec: headline stays "We put AI to work for growing brands."; scroll-driven motion is accepted for this hero (it sets aside November's "on a clock, never on scroll" here only); the button is the free growth audit over WhatsApp.
-- Owner, 11 Dec, on seeing the final: "By hand doesn't look good"; chose "Manual" from four options (Manual · Off/On · Waiting · change the look). Do not bring "by hand" back on screen.
-- Owner, 11 Dec: "the boxes which are coming should feel like they are orders"; chose parcels with no words over one caption or the word "ORDER" on every box (the word would not fit at 14 px on the small boxes).
-- The final lives in `c-final/` and the original in `c/` is never edited → the owner's "preserve a separate copy" is met by leaving the baseline alone.
-- The switch is clock-driven, triggered by scroll → it lands as one clean move at any scroll speed, and reverses when scrolling back.
-- A gate further down the line speeds up past four waiting → the queue shows the next thing still manual without jamming back through a gate that is already on.
-- Work is hidden behind the finished logo → the mark reads as the logo, not as three gates with parcels in the gaps.
-- Two of the owner's supporting lines were edited and flagged, not silently changed: "We automate…" (agency voice) and the human handoff on Converse (voice rule in `source/content/voice.md`: always show the human step).
-- "The same team, three steps ahead." was replaced: it was already listed as turned down in November, and the owner described Ahead as a connected business.
-- No numbers anywhere in the scene (COPY.md bans figures in visuals; the owner bans invented results).
-- Owner, 11 Dec: "USE MY VERCEL … FULL VERSION … NEW URL", then "full website all sections not only hero" → a separate copy of the site was built and put on a new Vercel project; the live project and folder stay untouched until Rohit approves.
-- Owner, 11 Dec: asked how to get past Vercel's block, gave their email (option "fix git email, commit, deploy") → email set for this repo only, work committed on `main` (the project's working branch). Push was not part of that choice and is left to the owner.
-- Copied media and build output are not committed → the repo's own rule keeps large media out of git; `tools/stage-final.sh` copies the media back from the live site's folder (read only) when it is missing.
-- In the copy, the film's button reads "Book a free audit" (owner's CTA decision, R4); hero-d's four service chips and "Free call. Free working demo. Then you decide." go with hero-d.
+- Owner, 11 Dec evening (the brief): refine, do not redesign; keep headline, Version C mechanics, parcels, manual-to-on story, service copy, Ahead ending and logo. Every change in this pass stays inside that.
+- New Vercel project for v2 instead of overwriting v1 → the brief says to preserve the current live version until the update passes review; Rohit may still be looking at v1.
+- White arrives with the first switch-on (p .19–.27), not at the Today beat → the brief wants Today black and Next white; the gate lighting the room is the one moment that makes the change read as story.
+- Words flip black → white late in the green turn (p .86–.89), after the field is dark → avoids grey-on-green; leaves one short crossfade moment (open point for Rohit).
+- Button stays glow green on white (with a 12 % ink hairline) rather than the site's emerald CTA → the offer section below already puts the same glow button on pale green; one button through the whole hero.
+- Loop fix is structural (cancel on stop, one owner), not a speed clamp → the brief asked for the root cause; a clamp would hide a loop count that keeps growing.
+- Heading scale stepped down site-wide instead of per section → one scale, hero loudest, matches "consistent hierarchy"; no section's content or layout changed.
+- Headless-only evidence for the tab case is stated as such in the tracker and report → never claim a test that was not seen.
+- Commits made, push left to the owner → the morning handoff recorded push as the owner's call; nothing has changed that.
 
 ## Files touched
-- New this block: `clients/the-aipreneurs/design/hero-lab/full-site/` (copy of the live site's code; new `preview/src/sections/hero-c/section.js`, `section.css`, `run.js`; `preview/src/pages/home.js` imports it), `hero-lab/tools/stage-final.sh`, `hero-lab/.gitignore`, `hero-lab/deploy/the-aipreneurs-hero-c/` (build output and Vercel link, git-ignored), `hero-lab/shots/full-site-*-walk.jpg`.
-- Changed this block: `hero-lab/c-final/index.html` and `hero-lab/final-review.html` ("Manual", parcels), `hero-lab/rec/c-final-*.mp4`, `hero-lab/shots/cf-*.jpg`, `LAUNCH-TRACKER.md`, `HANDOFF.md`, `.claude/handoff-meta.json` (by the handoff script), `.git/config` (this repo's email).
-- On the owner's Vercel: project `the-aipreneurs-hero-c` (three deployments: hero only, one blocked, full site live).
-- Not by this session, still uncommitted: `M CLAUDE.md`, `?? clients/the-aipreneurs/intake/GPT_BRIEF (1).md`, `?? .claude/handoffs/HANDOFF-2026-12-08-1445.md`.
-- Nothing in `../the-aipreneurs-revamp/` (read and copied from only), any brand folder, `clients/the-aipreneurs/source/` or `intake/` was modified.
+- `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/run.js`: loop ownership, room colours, header hand-off, film loop pause.
+- `…/hero-c/section.css`: colours on `--c-*` variables, watermark, vignette, spacing.
+- `…/src/styles/tokens.css`, `type.css`: rhythm tokens, heading scale, line-heights.
+- `…/src/sections/{pillars,process,cases,faq,read-more,galaxy}/section.css`: heads on `--head-gap`, card pad, ghosts, FAQ rows, phone cards.
+- `hero-lab/tools/loops.mjs`, `walk.mjs`, `sheet.mjs`, `pairs.mjs` (new); `film.mjs` (+ `full`); `stage-final.sh` (project argument).
+- `hero-lab/REFINEMENT-2026-12-11.md` (new report); `hero-lab/shots/{before,after,qa,live}/`, `hero-lab/rec/full-*.mp4`.
+- `LAUNCH-TRACKER.md`: evening update note, §2a state line, refinement row, limits.
+- `CLAUDE.md`: session-continuity block (added by the handoff hook earlier today).
 
 ## Environment / setup notes
-- Git (2026-12-11 16:40): branch `main`, 0ffdcde "Hero lab: Version C final, review material, full-site review copy" and one docs commit after it, both local only (origin is at 00ad886). Uncommitted and not this session's: `M CLAUDE.md`, the intake brief, one archived handoff from 8 Dec. This repo's git email is set in `.git/config`; there is no global git email on this Mac.
-- Local preview: from `clients/the-aipreneurs/design/hero-lab/` run `node tools/serve.mjs . 4520`, then http://127.0.0.1:4520/c-final/ (final), `/final-review.html` (review page), `/c/` (original). A server started in this session may no longer be running.
-- Re-record: `node tools/film.mjs rec c-final <desk|phone>` (one at a time). Re-check: `KINDS=desk,phone,small,laptop node tools/check.mjs <outDir> <name> http://127.0.0.1:4520/c-final/ '<json steps>'`; add `REDUCED=1` for reduced motion. Scroll stops are shares of `#hero` height minus `#stage` height.
-- Tools need the repo's `node_modules` (playwright, sharp) and the installed Chrome; ffmpeg is at `~/.local/bin/ffmpeg`. Node v26: Playwright close calls can hang (see the memory note).
-- Republish the review page: artifact tool `publish_files`, slug `d91a9022-7cd4-49dc-8c46-ee5837558ef1`, with the last version id as `base_version` (live version after the parcel change `1796983355-521a`); `final-review.html` goes up as `index.html`.
-- In `c-final/index.html` the story's timing is four lines near the top of the script: `BEAT`, `ON`, `CAM`, `LOCK` (shares of the scroll). The words are plain HTML above it.
-- Full-site copy: source in `hero-lab/full-site/preview/` (Vite; it builds with the agency repo's `node_modules`: vite, gsap, lenis). The hero there is `src/sections/hero-c/`; `run.js` was generated from `c-final/index.html`, so a change to the prototype's script has to be carried over by hand.
-- Rebuild and redeploy the review link: in `hero-lab/` run `sh tools/stage-final.sh` (builds, copies the media in if missing, packs `deploy/the-aipreneurs-hero-c/`), then `vercel deploy --prod --yes --scope articlect --cwd deploy/the-aipreneurs-hero-c` (project link in `.vercel/`, git-ignored). Vercel checks the last commit's author email; keep the repo's git email set.
-- Look at the built copy locally: `node tools/serve.mjs full-site/preview/dist 4530`, then http://127.0.0.1:4530/.
-- gh: push as Sarthak-artilect (one-off token helper), never AIPRENEURS07.
+- Branch `main`; last commit e4d15be "Hero C refinement: one-owner animation loop…"; 3 commits ahead of `origin/main` (0ffdcde, bd25e47, e4d15be), not pushed. `git status`: only `HANDOFF.md` / `.claude/handoff-meta.json` (this refresh) and the untracked duplicate `clients/the-aipreneurs/intake/GPT_BRIEF (1).md` (byte-identical to `gpt/imports/unidentified-7dc08e21.md`, safe to delete).
+- Local preview: `vite build` from `hero-lab/full-site/preview` (uses the agency repo's `node_modules`), then `node hero-lab/tools/serve.mjs full-site/preview/dist 4520`. The Vite dev server does not work here (SSR prerender fails on gsap's default import); build + static serve is the way. A serve.mjs on 4520 may still be running from this session.
+- Media: `full-site/preview/public/` is git-ignored; `stage-final.sh` copies it from the live site's folder (read only) when missing.
+- Ship: `sh hero-lab/tools/stage-final.sh the-aipreneurs-hero-c-v2` then `vercel deploy --prod --yes --scope articlect --cwd hero-lab/deploy/the-aipreneurs-hero-c-v2` (Vercel CLI logged in as sarthak-artilect; `.vercel/` is git-ignored). Repo git email set 11 Dec; keep it or Vercel blocks the upload.
+- Screenshots/recordings use the Mac's Chrome through Playwright (`CHROMIUM` env overrides); `ffmpeg` on PATH for recordings. Node 26: `timeout` is not on this shell.
 
 ## Next steps (ordered)
-1. Rohit opens the final review and approves it or sends it back; settle R6 and R8 to R10 in `LAUNCH-TRACKER.md` section 2a (Today line, "built to sell more", human handoff, first-screen line).
-2. After approval: port the hero into the green site in its own repo and session (`../the-aipreneurs-revamp`), through its review loop; commit the green folder first (D7); align the live hero button wording (R4) and Rohit's credential line (R7).
-3. Check on a real iPhone and Android phone, Safari and Firefox, before go-live.
-4. Owner answers D1, D2, D4 to D8; then the rest of the sprint in `LAUNCH-TRACKER.md` section 6.
-5. Owner decides whether to push the two local commits (about 18 MB, includes the recordings and research screenshots).
-6. If the full-site copy is to be more than a review link: run it through the review loop (critic, fact check, conversion review) in the green site's own session.
+1. Owner opens https://the-aipreneurs-hero-c-v2.vercel.app in a real browser, leaves the tab, comes back, scrolls the hero; checks a phone; then sends v2 to Rohit (or v1 and v2 side by side).
+2. Rohit approves or sends back: D3 plus R6, R8 to R10 wording, and the crossfade moment (keep or flip the words earlier).
+3. After approval: port the hero (and the rhythm tokens, if wanted) into the green site in its own repo and session (`../the-aipreneurs-revamp`), through its review loop; commit the green folder first (D7); align R4 and R7.
+4. Real iPhone and Android, Safari, Firefox before go-live.
+5. Owner answers D1, D2, D4 to D8; decides whether to push the three commits; then the rest of the sprint in `LAUNCH-TRACKER.md` §6.
 
 ## Open questions / blockers
-- **Rohit's approval** of Version C, final review. The hero is not approved.
-- Wording for Rohit: "built to sell more" against the no-revenue-promises rule (softer option: "ready to grow"); the human handoff on the Converse line; the new first-screen line; the Today line.
-- The full-site review copy has not been through the site's review loop and is not the production build; the film section still says "Stay three steps ahead.".
-- The two commits are not pushed.
-- Short screens: at 1280 × 620 the headline steps down to 44 px and the gates to about half size; at 320 px wide the stage headings are 20 px. Passing, not yet judged by Rohit.
-- Rohit's original desktop and mobile reference images were never found on this machine.
-- D1, D2, D4 to D8 from the launch review are unanswered.
-- The full ChatGPT context (`gpt/CHATGPT_CONTEXT.md`, 8 Dec) is stale; refresh with `/gpt` only if the owner wants it.
+- **Rohit's approval** of Version C (now the refined v2). Not approved.
+- Wording for Rohit: "built to sell more" (no-revenue-promises rule), the Converse human handoff, the first-screen line, the Today line.
+- Crossfade moment at p ≈ .85–.87 in the white-to-green turn (dark words on mid green for a few per cent of scroll): keep, or flip the words earlier at the cost of white on light green.
+- The tab-switch bug was reproduced by simulation (hide+show with no frame between), not in a real hidden tab; one look in a real browser closes that.
+- The full-site copy has not been through the site's review loop and is not the production build; the film section still says "Stay three steps ahead.".
+- Three commits not pushed; two Vercel review projects now exist (v1 and v2), both noindex.
+- Rohit's original reference images were never found on this machine.
+- D1, D2, D4 to D8 unanswered.
 
 ## Agency site (Development Engine) — history
 ## State
