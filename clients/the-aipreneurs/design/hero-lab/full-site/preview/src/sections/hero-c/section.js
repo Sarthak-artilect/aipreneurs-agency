@@ -11,7 +11,7 @@
 import './section.css';
 import { bookAttrs, cta } from '../../lib/brand.js';
 import { ROOT } from '../../lib/data.js';
-import { MARK_POLYGONS, MARK_VIEWBOX, wordmarkSvg } from '../../lib/logo.js';
+import { MARK_POLYGONS, MARK_VIEWBOX } from '../../lib/logo.js';
 
 export const name = 'hero-c';
 
@@ -20,21 +20,9 @@ const mark = `<svg viewBox="${MARK_VIEWBOX}" aria-hidden="true" focusable="false
 
 export function render() {
   return `<div class="hc-root hero__runway" id="top" data-section="hero-c">
-<!-- The opening (restored 2026-12-12, owner's brief): hero-d's green cover as the live site plays it. Brand green, the
-     wordmark first, then the headline one line at a time on a clock; then the cover rises off the top and uncovers the
-     stage (Today, black). Any wheel, touch, key or scroll hurries it. Reduced motion, no script, or a page opened
-     part-way down: no cover. The headline here is decorative (aria-hidden): the page's h1 is the stage's own. -->
-<div class="hd-cover" id="cover" aria-hidden="true">
-  <div class="hd-cover__bg" id="coverBg"></div>
-  <div class="hd-cover__big">
-    <div class="hd-cover__stack">
-      <div class="hd-cover__wm" id="bigWm">${wordmarkSvg()}</div>
-      <p class="hd-cover__h" id="coverH"><span class="hd-ln"><span>We put AI</span></span> <span class="hd-ln"><span>to work for</span></span> <span class="hd-ln"><span>growing brands.</span></span></p>
-    </div>
-  </div>
-</div>
 <section class="c-hero" id="hero" data-scheme="night" data-scheme-manual data-cursor="Scroll" aria-label="What we do">
   <div class="c-stage" id="stage" data-n="1">
+    <div class="c-hue" aria-hidden="true"></div>
     <p class="c-word is-on" data-w="1" aria-hidden="true">Today</p>
     <p class="c-word" data-w="2" aria-hidden="true">Next</p>
     <p class="c-word" data-w="3" aria-hidden="true">Ahead</p>

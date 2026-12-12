@@ -8,7 +8,8 @@
 //   Brand pass (2026-12-12, owner's brief): no neon. The gates and the mark are the kit greens (band-3 #004a30 -> band-2
 //           #007049, a touch of the glow at the top edge only), the logo's own green on black (#05a862, as hero-d's 3D
 //           logo landed), and the mark goes white on the green field, as the wordmark is white on the green cover.
-//   cover(): the opening, hero-d's green cover restored as the live site plays it (clock, hurry, rise off the top).
+//   Owner, 12 Dec evening: the green opening cover (restored that afternoon) is off again; the Ahead field is the sunset
+//           gradient the statement section had (band-0 -> band-4 -> night), rising from under the line (--c-ahead in CSS).
 //   film(): the tower film after the offer, as hero-d ran it (same numbers): the frame grows from .4 to full screen as
 //           its section comes up, the film plays only while it is near the screen, and the site header is told which
 //           surface is under it (paper on the offer, night on the film), as lib/scheme.js does elsewhere.
@@ -144,11 +145,11 @@ function line(root) {
     var X = function (x) { return ax + (x - fx) * s; }, bgc = tone(BLACK, WHITE, FIELD), gy = trackY - 27 * s;
     // the room's colours go to the CSS too: the words, the chapter tag, the foot and the big background word follow them
     if (bgc !== lastBg) { lastBg = bgc; hero.style.setProperty('--c-bg', bgc); }
-    var onPaper = paper * (1 - inkT), vars = inkRGB.join(',') + '|' + brandRGB.join(',') + '|' + onPaper.toFixed(2);
+    var onPaper = paper * (1 - inkT), vars = inkRGB.join(',') + '|' + brandRGB.join(',') + '|' + onPaper.toFixed(2) + '|' + ahead.toFixed(2);
     if (vars !== lastVars) {
       lastVars = vars;
       hero.style.setProperty('--c-ink', 'rgb(' + inkRGB.join(',') + ')'); hero.style.setProperty('--c-brand', 'rgb(' + brandRGB.join(',') + ')');
-      hero.style.setProperty('--c-vig', (1 - onPaper).toFixed(2)); hero.style.setProperty('--c-paper', onPaper.toFixed(2));
+      hero.style.setProperty('--c-vig', (1 - onPaper).toFixed(2)); hero.style.setProperty('--c-paper', onPaper.toFixed(2)); hero.style.setProperty('--c-ahead', ahead.toFixed(2));
     }
     var scheme = paper > 0.5 && ahead < 0.5 ? 'paper' : 'night'; // the header goes dark as soon as the field does
     if (scheme !== lastScheme) { lastScheme = scheme; hero.dataset.scheme = scheme; setHeaderScheme(scheme); } // data-scheme follows the room: the scroll cursor disc reads it for its ink
@@ -206,7 +207,7 @@ function line(root) {
     for (k = 0; k < 3; k++) {
       var gx = X(g[k]), t = sw[k], on = ss(0.3, 0.9, t), wipe = out3((t - 0.05) / 0.6);
       if (gx < -260 * s || gx > W + 260 * s) continue;
-      gatePath(k, gx, gy); ctx.fillStyle = bgc; ctx.globalAlpha = 0.86; ctx.fill(); ctx.globalAlpha = 1;
+      gatePath(k, gx, gy); ctx.fillStyle = bgc; ctx.globalAlpha = 0.86 * (1 - ahead); ctx.fill(); ctx.globalAlpha = 1; // on the field the gradient shows through: no flat patch
       if (wipe > 0.001) {
         ctx.save(); ctx.clip();
         var wl = gx - 184 * s, wr = gx + 6 * s, wt = gy - 132 * s, wb = gy + 242 * s, sl = 46 * s, xe = wl - sl + (wr - wl + 2 * sl) * wipe;
@@ -339,58 +340,4 @@ function film(root) {
   startTick();
 }
 
-// The opening cover: hero-d's, as the live site plays it (its numbers), without the flying mark (there is no 3D logo now).
-// Clock: the wordmark alone, then the three lines at .9, 1.5 and 2.1 s, held to 3.6 s; then the lines go (.3 s) and the
-// green rises off the top (.45 to 1.25 s). Scroll, wheel, touch, key or pointer hurry it (the clock runs at 1.6x and the
-// lines all come at once): the visitor is never held. Reduced motion, or a page opened part-way down: no cover at all.
-// The stage's own words wait under it (is-covered on the root) and come in as the green lifts. The hero's own loop runs
-// under the cover from the start, so nothing is set up when the cover leaves.
-function cover(root) {
-  var cv = root.querySelector('#cover'); if (!cv) return;
-  var bg = root.querySelector('#coverBg'), wm = root.querySelector('#bigWm'), h = root.querySelector('#coverH'), lines = [].slice.call(h.children);
-  function dock() { cv.classList.add('is-docked'); root.classList.remove('is-covered'); [bg, wm, h].concat(lines).forEach(function (el) { el.removeAttribute('style'); }); }
-  if (reduced || scrollY > innerHeight * 0.5) { dock(); return; }
-  root.classList.add('is-covered');
-  var BEATS = [0.9, 1.5, 2.1], HOLD = BEATS[2] + 1.5, RISE = [0.45, 1.25];
-  var items = [wm].concat(lines), adv = items.map(function () { return 0; }), shown = -1;
-  function norm(x, a, b) { return clamp((x - a) / (b - a)); }
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function measure() { var em = parseFloat(getComputedStyle(h).fontSize); adv = items.map(function (el, i) { return i < items.length - 1 ? items[i + 1].offsetTop - el.offsetTop : el.offsetHeight - 0.14 * em; }); if (shown >= 0) setBeats(shown); }
-  // the stack with n lines in: the wordmark and the lines so far sit together in the middle, so each arrival moves the earlier ones up
-  function setBeats(n) { shown = n; items.forEach(function (el, i) { var rest = 0; for (var j = Math.max(n + 1, i + 1); j < items.length; j++) rest += adv[j]; el.style.setProperty('--o', (rest / 2).toFixed(1) + 'px'); if (i) el.classList.toggle('is-on', i - 1 < n); }); }
-  var T = 0, S = -1, hurry = false, last = 0, rafId = 0, done = false;
-  function frame(t) {
-    rafId = 0; var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
-    if (S < 0) { T += dt; var n = hurry ? 3 : BEATS.filter(function (b) { return T >= b; }).length; if (n !== shown) setBeats(n); if (T >= HOLD || hurry) { S = 0; cv.classList.add('is-live'); } }
-    else S += dt * (hurry ? 1.6 : 1);
-    if (S >= 0) {
-      var o = ease(norm(S, RISE[0], RISE[1])), out = norm(S, 0, 0.3);
-      bg.style.transform = 'scaleY(' + (1 - o).toFixed(5) + ')';
-      h.style.opacity = (1 - out).toFixed(3); h.style.transform = 'translate3d(0,' + (-30 * out).toFixed(1) + 'px,0)';
-      wm.style.opacity = (1 - norm(S, 0.15, 0.5)).toFixed(3);
-      if (o > 0.02) root.classList.remove('is-covered'); // the stage's words come in as the green starts to lift
-      if (o >= 1) { done = true; off(); dock(); return; }
-    }
-    rafId = requestAnimationFrame(frame);
-  }
-  function go() { if (done || rafId) return; last = performance.now(); rafId = requestAnimationFrame(frame); }
-  function pause() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
-  var hurryUp = function () { hurry = true; }, onScroll = function () { if (scrollY > 2) hurry = true; };
-  var evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'], opts = { passive: true };
-  evs.forEach(function (e) { addEventListener(e, hurryUp, opts); }); addEventListener('scroll', onScroll, opts);
-  var onVis = function () { if (document.hidden) pause(); else go(); }, onResize = function () { measure(); };
-  document.addEventListener('visibilitychange', onVis); addEventListener('resize', onResize, opts);
-  function off() { evs.forEach(function (e) { removeEventListener(e, hurryUp, opts); }); removeEventListener('scroll', onScroll, opts); document.removeEventListener('visibilitychange', onVis); removeEventListener('resize', onResize, opts); }
-  // The CSS already plays the opening on the page's clock (wordmark, then the lines at .9, 1.5, 2.1 s); the script joins at
-  // that clock, wherever it is: on a slow network it may arrive mid-way (it continues) or after the hold (it rises at once),
-  // and past the CSS failsafe (7 s) it does not bring the cover back. Fonts are waited for .6 s at most.
-  var begin = function () {
-    var t = performance.now() / 1000;
-    if (t > 6.4) { off(); dock(); return; }
-    measure(); T = Math.min(t, HOLD); setBeats(hurry ? 3 : BEATS.filter(function (b) { return T >= b; }).length); cv.classList.add('is-in'); go();
-  };
-  var fontsOrSoon = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 600); })]) : Promise.resolve();
-  fontsOrSoon.then(begin);
-}
-
-export function run(root) { cover(root); line(root); film(root); }
+export function run(root) { line(root); film(root); }

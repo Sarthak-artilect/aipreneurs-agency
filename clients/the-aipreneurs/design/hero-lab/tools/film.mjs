@@ -54,7 +54,7 @@ if (which === 'baseline') {
   for (const [p, ms, hold] of [[0.14, 1500, 2000], [0.25, 1300, 2600], [0.42, 2200, 1300], [0.47, 900, 2600], [0.61, 2000, 1100], [0.66, 900, 2600], [0.975, 3600, 3200]]) { await glide(H * p, ms); await wait(hold); }
   await glide(H + vp.height * 0.6, 1800); await wait(1200);
 } else if (which === 'full-r2') { // 12 Dec: the opening cover on its own clock, the whole hero scroll, the offer, the film to full screen, into the founder
-  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(6800); // the cover plays by itself (about 5 s) and the stage settles
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(2800); // (the cover is gone again, owner 12 Dec evening)
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);
   for (const [p, ms, hold] of [[0.14, 1500, 1800], [0.25, 1300, 2400], [0.42, 2200, 1200], [0.47, 900, 2400], [0.61, 2000, 1000], [0.66, 900, 2400], [0.975, 3600, 3000]]) { await glide(H * p, ms); await wait(hold); }
   const m = await pg.evaluate(() => { const g = document.getElementById('grow'), t = document.getElementById('team'); return { grow: g.getBoundingClientRect().top + scrollY, growH: g.offsetHeight, team: t.getBoundingClientRect().top + scrollY }; });

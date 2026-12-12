@@ -9,9 +9,13 @@
 :where(.hc-root) :where(p, h1, h2, ul) { max-width: none; } /* the site's reading widths do not apply here; the rules below set their own */
 
 /* ---------- The hero ---------- */
-.c-hero { --c-bg: #000; --c-ink: #fff; --c-brand: var(--mint); --c-vig: 1; --c-paper: 0; position: relative; height: 440vh; background: var(--c-bg); color: var(--c-ink); }
+.c-hero { --c-bg: #000; --c-ink: #fff; --c-brand: var(--mint); --c-vig: 1; --c-paper: 0; --c-ahead: 0; position: relative; height: 440vh; background: var(--c-bg); color: var(--c-ink); }
 .c-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--c-bg); isolation: isolate; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 1; }
+/* Ahead: the sunset gradient the statement section had (the School aurora ramp), turned so night is at the top and the
+   glow rises from under the line; the pale end stays below the screen. It fades in with the field (--c-ahead, run.js). */
+.c-hue { position: absolute; left: 0; right: 0; bottom: -35svh; height: 135svh; z-index: 0; pointer-events: none; opacity: var(--c-ahead);
+  background: linear-gradient(to top, var(--band-0) 0, var(--band-0) 5%, var(--band-1) 16%, var(--band-2) 34%, var(--band-3) 56%, var(--band-4) 78%, #010805 100%); }
 /* The chapter word behind the scene: an editorial watermark, not a second headline. Lighter and a little smaller than
    before (owner, 11 Dec): a hairline at 8 % of the ink, so it is read as texture and never competes with the copy. */
 .c-word { position: absolute; left: 0; bottom: clamp(70px, 13svh, 150px); z-index: 0; margin: 0; white-space: nowrap; font: 600 clamp(140px, 27vw, 440px)/.8 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--c-ink) 8%, transparent); pointer-events: none; opacity: 0; transition: opacity .7s var(--ease-out); will-change: transform; }
@@ -22,9 +26,7 @@
 
 /* Words on top. Six blocks share one cell; scroll shows one at a time. */
 .c-copy { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); top: calc(var(--header-h) + clamp(12px, 4svh, 52px)); pointer-events: none; }
-/* under the cover: the words and the foot are hidden and come in (.6 s) as the green rises off the top (run.js: is-covered) */
-.hc-root.is-covered .c-copy, .hc-root.is-covered .c-foot { opacity: 0; }
-.c-copy, .c-foot { transition: opacity .6s var(--ease-out); }
+
 .c-lines { display: grid; }
 .c-line { grid-area: 1 / 1; align-self: start; display: grid; justify-items: start; gap: clamp(12px, 2svh, 20px); opacity: 0; transform: translateY(16px); transition: opacity .26s var(--ease-out), transform .5s var(--ease-out); }
 .c-line.is-past { transform: translateY(-14px); }
@@ -98,46 +100,6 @@ html:not(.js) .c-word, html:not(.js) .c-scroll, html:not(.js) .c-chapter { displ
   @media (min-width: 700px) { .c-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c-btn { width: auto; } }
   @media (min-width: 1100px) { .c-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 }
-
-/* ---------- The opening cover (restored 2026-12-12; rules from sections/hero-d/section.css) ----------
-   Brand green (--band-2), white type. The wordmark and the headline are one centred stack: the wordmark arrives first,
-   the lines come in under it, and each arrival moves what is already there up (--o is set by run.js). Then the green
-   rises off the top (transform only) and uncovers the stage and the site header. No script, reduced motion: no cover. */
-.hd-cover { position: fixed; inset: 0; z-index: 60; color: #fff; pointer-events: none; }
-.hd-cover__bg { position: absolute; inset: 0; background: var(--band-2); transform-origin: 50% 0; will-change: transform; }
-.hd-cover__big { position: absolute; inset: 0; padding: clamp(20px, 3.4svh, 34px) var(--gutter) var(--bottom); }
-.hd-cover__stack { position: absolute; left: var(--gutter); right: var(--gutter); top: 50%; translate: 0 -50%; display: grid; justify-items: center; gap: clamp(18px, 3.4svh, 36px); }
-.hd-cover__wm { width: clamp(220px, 24vw, 400px); overflow: hidden; will-change: transform, opacity; transform: translate3d(0, var(--o, 0px), 0); transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
-/* Before the script arrives the cover already plays on the page's own clock (CSS animations: the wordmark slides in at
-   .1 s, the lines rise at .9, 1.5 and 2.1 s), so a slow network never shows a blank green screen; the script reads the same
-   clock and takes over for the stack offsets, the hurry and the rise. */
-.hd-cover__wm svg { display: block; width: 100%; height: auto; fill: currentColor; transform: translate3d(-103%, 0, 0); animation: hd-wm-in .85s cubic-bezier(.16, 1, .3, 1) .1s both; }
-.hd-cover__h { margin: 0; text-align: center; font: 600 clamp(44px, min(9vw, 17svh), 160px)/.93 var(--display); letter-spacing: -.04em; text-wrap: balance; }
-.hd-cover__h .hd-ln { display: block; overflow: hidden; padding: .04em 0 .1em; margin: -.04em 0 -.1em; white-space: nowrap; transform: translate3d(0, var(--o, 0px), 0); transition: transform .8s cubic-bezier(.16, 1, .3, 1); will-change: transform; }
-.hd-cover__h .hd-ln > span { display: block; width: fit-content; margin: 0 auto; transform: translate3d(0, 108%, 0); animation: hd-ln-in .85s cubic-bezier(.16, 1, .3, 1) both; }
-.hd-cover__h .hd-ln:nth-child(1) > span { animation-delay: .9s; }
-.hd-cover__h .hd-ln:nth-child(2) > span { animation-delay: 1.5s; }
-.hd-cover__h .hd-ln:nth-child(3) > span { animation-delay: 2.1s; }
-.hd-cover__h .hd-ln.is-on > span { animation-delay: 0s; } /* the script: a line whose time has come, or all of them when hurried */
-@keyframes hd-wm-in { from { transform: translate3d(-103%, 0, 0); } to { transform: none; } }
-@keyframes hd-ln-in { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
-.hd-cover.is-live .hd-cover__big * { transition: none !important; }
-/* the landing screen is the wordmark and the three lines only: the site header waits under the cover and fades in as it leaves */
-body:has(.hc-root) #header-root { transition: opacity .5s ease, visibility 0s linear 0s; }
-body:has(.hd-cover.is-in:not(.is-docked)) #header-root { opacity: 0; visibility: hidden; transition: none; }
-/* gone: the cover has risen off the top */
-.hd-cover.is-docked { display: none; }
-/* failsafe: if the script never arrives the cover goes at 7 s on its own (the script docks it at about 5 s) */
-@keyframes hd-cover-fail { to { opacity: 0; visibility: hidden; } }
-.hd-cover:not(.is-in) { animation: hd-cover-fail .4s ease 7s forwards; }
-html:not(.js) .hd-cover { display: none; }
-@media (max-width: 767px) {
-  .hd-cover__big { padding: 18px var(--gutter) max(34px, env(safe-area-inset-bottom)); }
-  .hd-cover__wm { width: 58vw; }
-  .hd-cover__h { font-size: 10.6vw; line-height: 1; }
-  .hd-cover__h .hd-ln { white-space: normal; }
-}
-@media (prefers-reduced-motion: reduce) { .hd-cover { display: none; } }
 
 /* ---------- The offer and the tower film (copied from sections/hero-d/section.css, unchanged) ---------- */
 .hd-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #fff; color: var(--cta); font: 600 16px/1 var(--body); text-decoration: none; transition: background .3s var(--ease-out); }

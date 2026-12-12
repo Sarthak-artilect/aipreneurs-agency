@@ -119,3 +119,16 @@ Not tested: real phones, Safari, Firefox, screen readers; a real hidden tab in a
 - The cover plays on every visit (as hero-d did on the live site); a one-per-30-days skip, as the old preloader had, is one line if wanted.
 - The sticky meter's "Today" at the founder: fine, or drop the chapter there.
 - Port into the green site's repo after approval; the review loop (critic, fact check, conversion) on the full-site copy still has not run.
+
+## 8. Evening, owner's two asks: no opening cover; the sunset gradient on the Ahead field
+
+- **The green opening cover is off again** (owner, 12 Dec evening). The page opens on the stage (Today, black) with the
+  header in place, as the morning's v2 did. The cover's markup, styles and script are removed from hero-c; the live site's
+  hero-d still has its own. `tools/cover-check.mjs` now only confirms there is none (cover: none, header visible at once).
+- **The sunset gradient** that the removed statement section used ("You've seen the AI hype…", the School aurora ramp:
+  band-0 → band-1 → band-2 → band-3 → band-4 → night) is now the Ahead field of the hero, turned so night is at the top
+  under the words and the glow rises from under the line; the pale end stays below the screen. It fades in with the field
+  (`--c-ahead`), over the flat band-3 that stays as the base colour, so the words, the white mark and the button keep their
+  contrast. The gate's base fill fades with it so no flat patch shows on the gradient. §1's colour table otherwise holds.
+- Checked locally: hero stages desk + phone (0 errors / sideways / small text), whole page desk + phone, loop count;
+  redeployed to the v2 link. Shots `shots/after-r3/`.
