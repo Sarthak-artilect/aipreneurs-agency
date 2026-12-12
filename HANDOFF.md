@@ -1,16 +1,16 @@
 # Session Handoff — Aipreneurs Agency
-> Last updated: 2026-12-12 16:29 local · Handed off by /handoff
+> Last updated: 2026-12-12 17:08 local · Handed off by /handoff
 > Resume with: `/syncup` in this directory
 
 <!-- resume-card v1 -->
-**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-12 16:29 +05:30 · **Snapshot:** snap-20261211T130736Z-060625
-**Task:** Version C pass 3 (owner's brief 12 Dec): brand greens, green opening restored, new hero words, statement off the page, founder after the film · **Workstream:** hero P0
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-12 17:08 +05:30 · **Snapshot:** snap-20261211T130736Z-060625
+**Task:** Version C pass 3 (12 Dec): brand greens, new hero words, statement off the page, founder after the film; evening: no cover, sunset gradient on Ahead · **Workstream:** hero P0
 **Verified state:** https://the-aipreneurs-hero-c-v2.vercel.app serves pass 3 (noindex). v1 link and production untouched. Hero NOT approved by Rohit. Tag `hero-c-review-2` = before pass 3.
-**Verified state (cont.):** Local: loop steady 304–309/s through tab switches; page desk+phone and reduced, 29 screens each, 0 errors/sideways/text<14; hero at 4 more sizes; cover timed.
-**Verified state (git):** commit ca59651 on `main` (pass 3), 7 ahead of origin, not pushed. Live: loop test and HTML passed; the live page walk did not finish on today's slow link (retrying).
+**Verified state (cont.):** Local, last build: loop steady 304–309/s through tab switches; page desk+phone 29 screens each, 0 errors/sideways/text<14 (reduced, 4 sizes: afternoon build).
+**Verified state (git):** commit 5f2debd on `main`, 9 ahead of origin, not pushed. Live: HTML is the last build (no cover, c-hue in); the live page walk never finished on today's slow link.
 **Next 3:** 1. Owner checks v2 in a real browser and phone, sends it to Rohit 2. Rohit approves or sends back (D3, the Ahead headline) 3. Port into the green site's repo via its review loop
 **Blockers:** Rohit's approval
-**Decisions pending (owner):** push the 7 commits or not · cover on every visit (as hero-d) or a 30-day skip · sticky meter's "Today" at the founder · D1, D2, D4 to D8
+**Decisions pending (owner):** push the 9 commits or not · sticky meter's "Today" at the founder · D1, D2, D4 to D8
 **Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-12.md`, `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/run.js`, `LAUNCH-TRACKER.md`
 **Verification:** `hero-lab/tools/`: `walk.mjs` (REDUCED, HERO, NAVTIMEOUT), `loops.mjs`, `cover-check.mjs` (SLOW=1), `seam-check.mjs`, `cursor-check.mjs`, `film.mjs full-r2`; `rec/full-r2-*.mp4`
 **More:** see "## State right now" and "## Open questions / blockers" below
@@ -20,6 +20,7 @@
 The goal is to launch The AiPreneurs agency site and start client acquisition inside the sprint of 10 to 17 Dec 2026. The hero is the P0. On 11 Dec the owner chose Version C ("The line"), a finished prototype went out for Rohit inside a full copy of the site (https://the-aipreneurs-hero-c.vercel.app). Later on 11 Dec the owner, happy with the direction, sent a refinement brief: fix the hero animation that runs too fast after the page has been open a while, lighten the TODAY / NEXT / AHEAD watermark, turn the stage white from Next until the green of Ahead, and give the whole homepage one spacing and type system. No redesign. That pass is done and live on a second link; Rohit's approval is still the gate.
 
 ## State right now
+- Done 2026-12-12 (evening), owner's two asks: the green opening cover is **off again** (markup, styles and script removed from hero-c; the page opens on the stage with the header), and the Ahead field is the **sunset gradient** the removed statement section had (aurora ramp, night at the top, glow rising from under the line; `.c-hue`, opacity `--c-ahead`, gate base fill fades with it). Hero stages and whole page desk + phone clean, loop steady; redeployed to v2; report §8; commit 5f2debd.
 - Done 2026-12-12 (afternoon), pass 3 on the owner's brief, all in `clients/the-aipreneurs/design/hero-lab/` (report `REFINEMENT-2026-12-12.md`):
   - **Brand colours** (`hero-c/run.js`, `section.css`): the glow green (#2bd57e) is out of the hero but for a hairline highlight; gates and the mark are the brand gradient (band-3 #004a30 → band-2 #007049), the logo's green on black (#05a862, hero-d's), and white on the green field (the brand's logo-on-green, as the cover); the field is band-3; halos .05 on black, none on white; the hero button is the site's emerald CTA (white type), white with emerald type on the field and on the film's end; the turn to green is shorter (p .79 to .865, words flip .83 to .855).
   - **Green opening cover restored** (hero-d's, `section.js` markup, `section.css`, `cover()` in `run.js`): wordmark then the three lines at .9/1.5/2.1 s, held to 3.6 s, rises off the top by about 5 s; any input hurries it (about 1 s); none with reduced motion, no script, or a page opened part-way down. The cover plays from CSS before the script arrives (a slow link showed a blank green screen on the first live check); the script joins the page clock, never replays, fonts waited .6 s at most; CSS failsafe at 7 s.
