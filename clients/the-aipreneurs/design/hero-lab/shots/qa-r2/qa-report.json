@@ -1,0 +1,58 @@
+{
+ "laptop": {
+  "errors": [],
+  "shots": [
+   "qa-laptop-01-hero-rest.jpg",
+   "qa-laptop-02-hero-today.jpg",
+   "qa-laptop-03-hero-build.jpg",
+   "qa-laptop-04-hero-automate.jpg",
+   "qa-laptop-05-hero-converse.jpg",
+   "qa-laptop-06-hero-ahead.jpg",
+   "qa-laptop-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ },
+ "small": {
+  "errors": [],
+  "shots": [
+   "qa-small-01-hero-rest.jpg",
+   "qa-small-02-hero-today.jpg",
+   "qa-small-03-hero-build.jpg",
+   "qa-small-04-hero-automate.jpg",
+   "qa-small-05-hero-converse.jpg",
+   "qa-small-06-hero-ahead.jpg",
+   "qa-small-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ },
+ "tablet": {
+  "errors": [],
+  "shots": [
+   "qa-tablet-01-hero-rest.jpg",
+   "qa-tablet-02-hero-today.jpg",
+   "qa-tablet-03-hero-build.jpg",
+   "qa-tablet-04-hero-automate.jpg",
+   "qa-tablet-05-hero-converse.jpg",
+   "qa-tablet-06-hero-ahead.jpg",
+   "qa-tablet-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ },
+ "wide": {
+  "errors": [],
+  "shots": [
+   "qa-wide-01-hero-rest.jpg",
+   "qa-wide-02-hero-today.jpg",
+   "qa-wide-03-hero-build.jpg",
+   "qa-wide-04-hero-automate.jpg",
+   "qa-wide-05-hero-converse.jpg",
+   "qa-wide-06-hero-ahead.jpg",
+   "qa-wide-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ }
+}

@@ -25,7 +25,7 @@ import { blade as bladeShape, bladeX, TOP, BOTTOM, APEX } from '../../lib/chevro
 
 export function render() {
   return `
-<section class="founder" id="team" data-section="founder" data-scheme="paper" aria-labelledby="founder-name">
+<section class="founder" id="team" data-section="founder" data-scheme="paper" data-chapter="1" aria-labelledby="founder-name">
   <div class="founder__cover" aria-hidden="true"></div>
   <span class="founder__blade" aria-hidden="true"></span>
   <div class="founder__grid">

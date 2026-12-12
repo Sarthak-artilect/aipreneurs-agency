@@ -1,5 +1,7 @@
 /* Rohit rises (§4.10). Paper section; a black lid with a dome edge lifts off it. */
-.founder { --dome-h: calc(var(--section-y) * 1.1 + 22svh); position: relative; background: var(--paper); color: #000; padding: var(--dome-h) 0 calc(var(--section-y) * .6); overflow: clip; isolation: isolate; }
+/* Phone lid (12 Dec): the section now follows the black film, so the lid is shorter (it was 1.1 x section + 22svh: a near-empty
+   white screen between the film and the portrait). */
+.founder { --dome-h: calc(var(--section-y) * .6 + 10svh); position: relative; background: var(--paper); color: #000; padding: var(--dome-h) 0 calc(var(--section-y) * .6); overflow: clip; isolation: isolate; }
 /* The black lid lives in the section's top padding only, under the content: at any scroll state (and in a still) it
    can never cover the portrait or the name. */
 .founder__cover {

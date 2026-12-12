@@ -11,7 +11,7 @@
 import './section.css';
 import { bookAttrs, cta } from '../../lib/brand.js';
 import { ROOT } from '../../lib/data.js';
-import { MARK_POLYGONS, MARK_VIEWBOX } from '../../lib/logo.js';
+import { MARK_POLYGONS, MARK_VIEWBOX, wordmarkSvg } from '../../lib/logo.js';
 
 export const name = 'hero-c';
 
@@ -20,6 +20,19 @@ const mark = `<svg viewBox="${MARK_VIEWBOX}" aria-hidden="true" focusable="false
 
 export function render() {
   return `<div class="hc-root hero__runway" id="top" data-section="hero-c">
+<!-- The opening (restored 2026-12-12, owner's brief): hero-d's green cover as the live site plays it. Brand green, the
+     wordmark first, then the headline one line at a time on a clock; then the cover rises off the top and uncovers the
+     stage (Today, black). Any wheel, touch, key or scroll hurries it. Reduced motion, no script, or a page opened
+     part-way down: no cover. The headline here is decorative (aria-hidden): the page's h1 is the stage's own. -->
+<div class="hd-cover" id="cover" aria-hidden="true">
+  <div class="hd-cover__bg" id="coverBg"></div>
+  <div class="hd-cover__big">
+    <div class="hd-cover__stack">
+      <div class="hd-cover__wm" id="bigWm">${wordmarkSvg()}</div>
+      <p class="hd-cover__h" id="coverH"><span class="hd-ln"><span>We put AI</span></span> <span class="hd-ln"><span>to work for</span></span> <span class="hd-ln"><span>growing brands.</span></span></p>
+    </div>
+  </div>
+</div>
 <section class="c-hero" id="hero" data-scheme="night" data-scheme-manual data-cursor="Scroll" aria-label="What we do">
   <div class="c-stage" id="stage" data-n="1">
     <p class="c-word is-on" data-w="1" aria-hidden="true">Today</p>
@@ -35,29 +48,29 @@ export function render() {
           <p class="c-sub">We build your store, automate the manual work and answer your customers.</p>
         </div>
         <div class="c-line" data-beat="1">
-          <p class="c-kicker c-kicker--hand">Manual</p>
-          <h2 class="c-head">Today, growth waits on your team's hours.</h2>
-          <p class="c-sub">Orders, replies and store updates are still manual.</p>
+          <p class="c-kicker c-kicker--hand">Today</p>
+          <h2 class="c-head">Your business is growing. Your workload is growing with it.</h2>
+          <p class="c-sub">Manual processes, missed sales opportunities and repetitive customer queries limit how efficiently you can scale.</p>
         </div>
         <div class="c-line" data-beat="2">
           <p class="c-kicker c-kicker--on">01 Build</p>
           <h2 class="c-head">Stores and websites that work for your brand.</h2>
-          <p class="c-sub">Conversion-focused ecommerce experiences built around your products and customers.</p>
+          <p class="c-sub">Conversion-focused ecommerce experiences designed around your products and customers.</p>
         </div>
         <div class="c-line" data-beat="3">
           <p class="c-kicker c-kicker--on">02 Automate</p>
-          <h2 class="c-head">Less manual work. More room to grow.</h2>
-          <p class="c-sub">We automate repetitive tasks, order processing and business workflows.</p>
+          <h2 class="c-head">Less manual work. More time to grow.</h2>
+          <p class="c-sub">We automate repetitive tasks and everyday business operations.</p>
         </div>
         <div class="c-line" data-beat="4">
           <p class="c-kicker c-kicker--on">03 Converse</p>
-          <h2 class="c-head">Always there for your customers.</h2>
-          <p class="c-sub">AI-powered conversations across WhatsApp, chat and phone, with a human when one is needed.</p>
+          <h2 class="c-head">Every customer conversation matters.</h2>
+          <p class="c-sub">AI-powered assistance across WhatsApp, chat and phone, with a human when one is needed.</p>
         </div>
         <div class="c-line" data-beat="5">
-          <p class="c-kicker c-kicker--on">Connected</p>
-          <h2 class="c-head">One connected business, built to sell more.</h2>
-          <p class="c-sub">Your store, operations and customer conversations, working as one.</p>
+          <p class="c-kicker c-kicker--on">Ahead</p>
+          <h2 class="c-head">More sales. Higher profit. Lower costs.</h2>
+          <p class="c-sub">A more connected, efficient business, built to scale.</p>
         </div>
       </div>
     </div>

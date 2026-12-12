@@ -5,6 +5,10 @@
 //           switches on (Next) the whole stage turns white and stays white through Build, Automate and Converse; Ahead
 //           turns it the deep green it always did. Every colour in the scene is read from that state (ink, brand, bg),
 //           and the site header is told which surface is under it.
+//   Brand pass (2026-12-12, owner's brief): no neon. The gates and the mark are the kit greens (band-3 #004a30 -> band-2
+//           #007049, a touch of the glow at the top edge only), the logo's own green on black (#05a862, as hero-d's 3D
+//           logo landed), and the mark goes white on the green field, as the wordmark is white on the green cover.
+//   cover(): the opening, hero-d's green cover restored as the live site plays it (clock, hurry, rise off the top).
 //   film(): the tower film after the offer, as hero-d ran it (same numbers): the frame grows from .4 to full screen as
 //           its section comes up, the film plays only while it is near the screen, and the site header is told which
 //           surface is under it (paper on the offer, night on the film), as lib/scheme.js does elsewhere.
@@ -115,20 +119,25 @@ function line(root) {
   // deep green of Ahead. tone(night, paper, ahead) gives any colour its value for the current blend; ink(a) is the text
   // and hairline colour at an alpha; brand is the agency green that reads on the current surface (mint on dark, emerald
   // on white).
-  var WHITE = [255, 255, 255], BLACK = [0, 0, 0], GLOW = [43, 213, 126], MINT = [183, 226, 199], EMERALD = [0, 96, 60], FIELD = [0, 62, 40];
-  var paper = 0, ahead = 0, inkT = 0, inkRGB = WHITE, brandRGB = MINT, stampRGB = GLOW;
+  // The brand's greens, all from tokens.css: KIT = --brand/--band-2 (the logo on white, the cover), DEEP = --band-3 (the
+  // field), EMERALD = --cta (type on white), MINT = --accent-line (labels on dark), GLOW = --metal (an edge highlight only),
+  // LIVE = the logo's green on black as hero-d's 3D logo landed it (#05a862).
+  var WHITE = [255, 255, 255], BLACK = [0, 0, 0], GLOW = [43, 213, 126], MINT = [183, 226, 199], EMERALD = [0, 96, 60], KIT = [0, 112, 73], DEEP = [0, 74, 48], LIVE = [5, 168, 98], FIELD = DEEP;
+  var paper = 0, ahead = 0, inkT = 0, white = 0, inkRGB = WHITE, brandRGB = MINT, stampRGB = LIVE, gateHi = LIVE, gateLo = DEEP;
   function tone3(n, p, a, t) { return rgb(rgb(n, p, paper), a, t == null ? ahead : t); }
   function tone(n, p, a) { return 'rgb(' + tone3(n, p, a).join(',') + ')'; }
   function ink(a) { return 'rgba(' + inkRGB[0] + ',' + inkRGB[1] + ',' + inkRGB[2] + ',' + a + ')'; }
   function brand(a) { return 'rgba(' + brandRGB[0] + ',' + brandRGB[1] + ',' + brandRGB[2] + ',' + a + ')'; }
 
-  var beat = -1, chap = 0, lastBg = '', lastVars = '', lastScheme = '';
+  var beat = -1, chap = 0, lastBg = '', lastVars = '', lastScheme = '', lastRoom = '';
   function draw(p) {
     var c1 = sm(0.80, 0.90, p), c2 = sm(0.83, LOCK, p), k, i;
-    // Ahead: the field turns green over [.79, .89]; the words and labels flip from black to white only once the field is
-    // dark enough to carry white (the last third of that blend), so the type never sits grey on mid green.
-    ahead = ss(0.79, 0.89, p); paper = ss(PAPER[0], PAPER[1], p); inkT = ss(0.862, 0.886, p) * paper + ahead * (1 - paper);
-    inkRGB = tone3(WHITE, BLACK, WHITE, inkT); brandRGB = tone3(MINT, EMERALD, MINT, inkT); stampRGB = tone3(GLOW, EMERALD, EMERALD);
+    // Ahead: the field turns green over [.79, .865] (a shorter turn than before, owner's brief 12 Dec: no half-state); the
+    // words and labels flip from black to white at [.83, .855], once the field is dark enough to carry white.
+    ahead = ss(0.79, 0.865, p); paper = ss(PAPER[0], PAPER[1], p); inkT = ss(0.83, 0.855, p) * paper + ahead * (1 - paper);
+    inkRGB = tone3(WHITE, BLACK, WHITE, inkT); brandRGB = tone3(MINT, EMERALD, MINT, inkT); stampRGB = tone3(LIVE, EMERALD, EMERALD);
+    white = ss(0.82, 0.88, p); // the mark turns white as the field turns green (white on brand green, as the cover)
+    gateHi = rgb(rgb(LIVE, rgb(KIT, GLOW, 0.3), paper), WHITE, white); gateLo = rgb(rgb(DEEP, KIT, paper), WHITE, white);
     g[0] = 0; g[1] = lerp(SPREAD, LOGO_STEP, c1); g[2] = g[1] + lerp(SPREAD, LOGO_STEP, c2); // gate 2 closes up first, gate 3 follows
     var T0 = g[0] - 70, T1 = g[1] - 70, T2 = g[2] - 70, T3 = g[1] - (phone ? 60 : 110);
     var fx = T0 + (T1 - T0) * sm(CAM[0][0], CAM[0][1], p) + (T2 - T1) * sm(CAM[1][0], CAM[1][1], p) + (T3 - T2) * sm(CAM[2][0], CAM[2][1], p), ax = W * (phone ? 0.56 : 0.68);
@@ -143,20 +152,22 @@ function line(root) {
     }
     var scheme = paper > 0.5 && ahead < 0.5 ? 'paper' : 'night'; // the header goes dark as soon as the field does
     if (scheme !== lastScheme) { lastScheme = scheme; hero.dataset.scheme = scheme; setHeaderScheme(scheme); } // data-scheme follows the room: the scroll cursor disc reads it for its ink
+    var room = ahead > 0.5 ? 'field' : scheme; if (room !== lastRoom) { lastRoom = room; hero.dataset.room = room; } // the button's own variant on the green field
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
 
     // a gate that is on gives off light: a soft glow that stays, and a brighter one at the moment it is switched
     for (k = 0; k < 3; k++) {
-      var gl = (0.11 * ss(0.3, 0.9, sw[k]) + 0.3 * bump(sw[k], 0.58, 0.36)) * (1 - 0.55 * ahead) * (1 - 0.35 * paper); if (gl < 0.01) continue;
-      var cx = X(g[k]) - 70 * s, cy = gy + 50 * s, rad = 330 * s, grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-      grd.addColorStop(0, 'rgba(43,213,126,' + gl + ')'); grd.addColorStop(1, 'rgba(43,213,126,0)'); ctx.fillStyle = grd; ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+      // brand pass: a faint light only (it was a neon halo): .05 at rest on black, none on white or the field
+      var gl = (0.05 * ss(0.3, 0.9, sw[k]) + 0.14 * bump(sw[k], 0.58, 0.36)) * (1 - ahead) * (1 - paper); if (gl < 0.01) continue;
+      var cx = X(g[k]) - 70 * s, cy = gy + 50 * s, rad = 330 * s, grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad), hc = tone3(LIVE, KIT, KIT).join(',');
+      grd.addColorStop(0, 'rgba(' + hc + ',' + gl + ')'); grd.addColorStop(1, 'rgba(' + hc + ',0)'); ctx.fillStyle = grd; ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
     }
 
     // the line itself: grey where work waits; green and moving after a gate that is on, drawn out from the gate as it switches
     ctx.lineWidth = 1; ctx.strokeStyle = ink(0.2); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(0, trackY + 0.5); ctx.lineTo(W, trackY + 0.5); ctx.stroke();
     for (k = 0; k < 3; k++) {
       var run = out3((sw[k] - 0.3) / 0.7); if (run < 0.01) continue; var x0 = X(g[k]), x1 = k < 2 ? X(g[k + 1] - STOP) : W;
-      ctx.strokeStyle = tone(GLOW, [0, 150, 90], GLOW); ctx.globalAlpha = 0.9; ctx.lineWidth = 2; ctx.setLineDash([12 * s, 12 * s]); ctx.lineDashOffset = -now * V * s;
+      ctx.strokeStyle = tone(LIVE, KIT, MINT); ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.setLineDash([12 * s, 12 * s]); ctx.lineDashOffset = -now * V * s;
       ctx.beginPath(); ctx.moveTo(x0, trackY + 0.5); ctx.lineTo(x0 + Math.max(0, x1 - x0) * run, trackY + 0.5); ctx.stroke(); ctx.globalAlpha = 1;
     }
     ctx.setLineDash([]);
@@ -199,9 +210,12 @@ function line(root) {
       if (wipe > 0.001) {
         ctx.save(); ctx.clip();
         var wl = gx - 184 * s, wr = gx + 6 * s, wt = gy - 132 * s, wb = gy + 242 * s, sl = 46 * s, xe = wl - sl + (wr - wl + 2 * sl) * wipe;
-        ctx.beginPath(); ctx.moveTo(wl - sl, wt); ctx.lineTo(xe + sl, wt); ctx.lineTo(xe - sl, wb); ctx.lineTo(wl - sl, wb); ctx.closePath(); ctx.fillStyle = '#2bd57e'; ctx.fill();
+        // the brand gradient (as contact-hero and the chevron blades use it): deep at the foot, kit green through the body,
+        // a touch of light at the top edge; on the green field the whole mark is white
+        var gg = ctx.createLinearGradient(0, wt, 0, wb); gg.addColorStop(0, 'rgb(' + gateHi.join(',') + ')'); gg.addColorStop(0.42, 'rgb(' + rgb(gateHi, gateLo, 0.55).join(',') + ')'); gg.addColorStop(1, 'rgb(' + gateLo.join(',') + ')');
+        ctx.beginPath(); ctx.moveTo(wl - sl, wt); ctx.lineTo(xe + sl, wt); ctx.lineTo(xe - sl, wb); ctx.lineTo(wl - sl, wb); ctx.closePath(); ctx.fillStyle = gg; ctx.fill();
         if (wipe < 0.999) { var ew = 16 * s; ctx.beginPath(); ctx.moveTo(xe + sl - ew, wt); ctx.lineTo(xe + sl, wt); ctx.lineTo(xe - sl, wb); ctx.lineTo(xe - sl - ew, wb); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,' + 0.9 * (1 - wipe) + ')'; ctx.fill(); }
-        var fl = 0.42 * bump(t, 0.62, 0.3) + 0.3 * pulse[k] * on; if (fl > 0.01) { ctx.fillStyle = 'rgba(255,255,255,' + fl + ')'; ctx.fillRect(wl - sl, wt, wr - wl + 2 * sl, wb - wt); }
+        var fl = (0.3 * bump(t, 0.62, 0.3) + 0.22 * pulse[k] * on) * (1 - white); if (fl > 0.01) { ctx.fillStyle = 'rgba(255,255,255,' + fl + ')'; ctx.fillRect(wl - sl, wt, wr - wl + 2 * sl, wb - wt); }
         ctx.restore(); gatePath(k, gx, gy);
       }
       ctx.lineWidth = 1.2; ctx.strokeStyle = ink(lerp(0.5 + 0.35 * pulse[k], 0, on)); ctx.stroke();
@@ -218,8 +232,8 @@ function line(root) {
       }
       if (live > 0.01 && fade > 0.01) {
         var y2 = ly + 9 * (1 - live), ping = bump(t, 0.72, 0.28), name = '0' + (k + 1) + ' ' + NAMES[k].toUpperCase(); ctx.globalAlpha = live * fade;
-        ctx.fillStyle = tone(GLOW, EMERALD, GLOW); ctx.beginPath(); ctx.arc(lx + 9, y2 - 5, 4.5, 0, 6.2832); ctx.fill();
-        if (ping > 0.01) { ctx.strokeStyle = 'rgba(43,213,126,' + 0.8 * ping + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(lx + 9, y2 - 5, 4.5 + 11 * (1 - ping), 0, 6.2832); ctx.stroke(); }
+        ctx.fillStyle = tone(LIVE, KIT, MINT); ctx.beginPath(); ctx.arc(lx + 9, y2 - 5, 4.5, 0, 6.2832); ctx.fill();
+        if (ping > 0.01) { ctx.strokeStyle = brand(0.8 * ping); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(lx + 9, y2 - 5, 4.5 + 11 * (1 - ping), 0, 6.2832); ctx.stroke(); }
         ctx.fillStyle = brand(1); ctx.fillText(name, lx + 26, y2); tw = ctx.measureText(name + '  ').width;
         ctx.fillStyle = ink(0.92); ctx.fillText('ON', lx + 26 + tw, y2);
       }
@@ -231,7 +245,7 @@ function line(root) {
     if (locked && u > 0 && u < 1) {
       ctx.save(); ctx.beginPath(); for (k = 0; k < 3; k++) gatePath(k, X(g[k]), gy, false); ctx.clip();
       var ml = X(g[0]) - 190 * s, mr = X(g[2]) + 10 * s, bw = 150 * s, bx = ml - bw + (mr - ml + 2 * bw) * (u * u * (3 - 2 * u)), lg = ctx.createLinearGradient(bx - bw, 0, bx + bw, 0);
-      lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,' + 0.6 * Math.sin(Math.PI * u) + ')'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      lg.addColorStop(0, 'rgba(183,226,199,0)'); lg.addColorStop(0.5, 'rgba(183,226,199,' + 0.55 * Math.sin(Math.PI * u) + ')'); lg.addColorStop(1, 'rgba(183,226,199,0)');
       ctx.transform(1, 0, -0.42, 1, 0.42 * gy, 0); ctx.fillStyle = lg; ctx.fillRect(ml - bw * 3, gy - 140 * s, mr - ml + bw * 6, 400 * s); ctx.restore();
     }
 
@@ -325,4 +339,58 @@ function film(root) {
   startTick();
 }
 
-export function run(root) { line(root); film(root); }
+// The opening cover: hero-d's, as the live site plays it (its numbers), without the flying mark (there is no 3D logo now).
+// Clock: the wordmark alone, then the three lines at .9, 1.5 and 2.1 s, held to 3.6 s; then the lines go (.3 s) and the
+// green rises off the top (.45 to 1.25 s). Scroll, wheel, touch, key or pointer hurry it (the clock runs at 1.6x and the
+// lines all come at once): the visitor is never held. Reduced motion, or a page opened part-way down: no cover at all.
+// The stage's own words wait under it (is-covered on the root) and come in as the green lifts. The hero's own loop runs
+// under the cover from the start, so nothing is set up when the cover leaves.
+function cover(root) {
+  var cv = root.querySelector('#cover'); if (!cv) return;
+  var bg = root.querySelector('#coverBg'), wm = root.querySelector('#bigWm'), h = root.querySelector('#coverH'), lines = [].slice.call(h.children);
+  function dock() { cv.classList.add('is-docked'); root.classList.remove('is-covered'); [bg, wm, h].concat(lines).forEach(function (el) { el.removeAttribute('style'); }); }
+  if (reduced || scrollY > innerHeight * 0.5) { dock(); return; }
+  root.classList.add('is-covered');
+  var BEATS = [0.9, 1.5, 2.1], HOLD = BEATS[2] + 1.5, RISE = [0.45, 1.25];
+  var items = [wm].concat(lines), adv = items.map(function () { return 0; }), shown = -1;
+  function norm(x, a, b) { return clamp((x - a) / (b - a)); }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function measure() { var em = parseFloat(getComputedStyle(h).fontSize); adv = items.map(function (el, i) { return i < items.length - 1 ? items[i + 1].offsetTop - el.offsetTop : el.offsetHeight - 0.14 * em; }); if (shown >= 0) setBeats(shown); }
+  // the stack with n lines in: the wordmark and the lines so far sit together in the middle, so each arrival moves the earlier ones up
+  function setBeats(n) { shown = n; items.forEach(function (el, i) { var rest = 0; for (var j = Math.max(n + 1, i + 1); j < items.length; j++) rest += adv[j]; el.style.setProperty('--o', (rest / 2).toFixed(1) + 'px'); if (i) el.classList.toggle('is-on', i - 1 < n); }); }
+  var T = 0, S = -1, hurry = false, last = 0, rafId = 0, done = false;
+  function frame(t) {
+    rafId = 0; var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
+    if (S < 0) { T += dt; var n = hurry ? 3 : BEATS.filter(function (b) { return T >= b; }).length; if (n !== shown) setBeats(n); if (T >= HOLD || hurry) { S = 0; cv.classList.add('is-live'); } }
+    else S += dt * (hurry ? 1.6 : 1);
+    if (S >= 0) {
+      var o = ease(norm(S, RISE[0], RISE[1])), out = norm(S, 0, 0.3);
+      bg.style.transform = 'scaleY(' + (1 - o).toFixed(5) + ')';
+      h.style.opacity = (1 - out).toFixed(3); h.style.transform = 'translate3d(0,' + (-30 * out).toFixed(1) + 'px,0)';
+      wm.style.opacity = (1 - norm(S, 0.15, 0.5)).toFixed(3);
+      if (o > 0.02) root.classList.remove('is-covered'); // the stage's words come in as the green starts to lift
+      if (o >= 1) { done = true; off(); dock(); return; }
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  function go() { if (done || rafId) return; last = performance.now(); rafId = requestAnimationFrame(frame); }
+  function pause() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
+  var hurryUp = function () { hurry = true; }, onScroll = function () { if (scrollY > 2) hurry = true; };
+  var evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'], opts = { passive: true };
+  evs.forEach(function (e) { addEventListener(e, hurryUp, opts); }); addEventListener('scroll', onScroll, opts);
+  var onVis = function () { if (document.hidden) pause(); else go(); }, onResize = function () { measure(); };
+  document.addEventListener('visibilitychange', onVis); addEventListener('resize', onResize, opts);
+  function off() { evs.forEach(function (e) { removeEventListener(e, hurryUp, opts); }); removeEventListener('scroll', onScroll, opts); document.removeEventListener('visibilitychange', onVis); removeEventListener('resize', onResize, opts); }
+  // The CSS already plays the opening on the page's clock (wordmark, then the lines at .9, 1.5, 2.1 s); the script joins at
+  // that clock, wherever it is: on a slow network it may arrive mid-way (it continues) or after the hold (it rises at once),
+  // and past the CSS failsafe (7 s) it does not bring the cover back. Fonts are waited for .6 s at most.
+  var begin = function () {
+    var t = performance.now() / 1000;
+    if (t > 6.4) { off(); dock(); return; }
+    measure(); T = Math.min(t, HOLD); setBeats(hurry ? 3 : BEATS.filter(function (b) { return T >= b; }).length); cv.classList.add('is-in'); go();
+  };
+  var fontsOrSoon = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 600); })]) : Promise.resolve();
+  fontsOrSoon.then(begin);
+}
+
+export function run(root) { cover(root); line(root); film(root); }

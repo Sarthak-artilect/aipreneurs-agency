@@ -53,6 +53,15 @@ if (which === 'baseline') {
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);
   for (const [p, ms, hold] of [[0.14, 1500, 2000], [0.25, 1300, 2600], [0.42, 2200, 1300], [0.47, 900, 2600], [0.61, 2000, 1100], [0.66, 900, 2600], [0.975, 3600, 3200]]) { await glide(H * p, ms); await wait(hold); }
   await glide(H + vp.height * 0.6, 1800); await wait(1200);
+} else if (which === 'full-r2') { // 12 Dec: the opening cover on its own clock, the whole hero scroll, the offer, the film to full screen, into the founder
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(6800); // the cover plays by itself (about 5 s) and the stage settles
+  const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);
+  for (const [p, ms, hold] of [[0.14, 1500, 1800], [0.25, 1300, 2400], [0.42, 2200, 1200], [0.47, 900, 2400], [0.61, 2000, 1000], [0.66, 900, 2400], [0.975, 3600, 3000]]) { await glide(H * p, ms); await wait(hold); }
+  const m = await pg.evaluate(() => { const g = document.getElementById('grow'), t = document.getElementById('team'); return { grow: g.getBoundingClientRect().top + scrollY, growH: g.offsetHeight, team: t.getBoundingClientRect().top + scrollY }; });
+  await glide(m.grow - vp.height * 0.4, 2600); await wait(1400); // the offer
+  await glide(m.grow, 2200); await wait(1600); // the film frame grows to full screen: Stay three steps ahead
+  await glide(m.grow + m.growH * 0.5, 1600); await wait(1400);
+  await glide(m.team - vp.height * 0.4, 2400); await wait(2600); // into the founder
 } else if (which === 'c-final') { // the whole scroll, start to finish: rest, Today, the three switches (each seen by hand first), the mark, the next section
   await pg.goto(`${base}/c-final/`); await wait(2800); // no pointer in this one: nothing in the hero needs it, and the marker would sit on the line
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);

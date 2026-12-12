@@ -1,0 +1,30 @@
+{
+ "desk": {
+  "errors": [],
+  "shots": [
+   "before-desk-01-hero-rest.jpg",
+   "before-desk-02-hero-today.jpg",
+   "before-desk-03-hero-build.jpg",
+   "before-desk-04-hero-automate.jpg",
+   "before-desk-05-hero-converse.jpg",
+   "before-desk-06-hero-ahead.jpg",
+   "before-desk-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ },
+ "phone": {
+  "errors": [],
+  "shots": [
+   "before-phone-01-hero-rest.jpg",
+   "before-phone-02-hero-today.jpg",
+   "before-phone-03-hero-build.jpg",
+   "before-phone-04-hero-automate.jpg",
+   "before-phone-05-hero-converse.jpg",
+   "before-phone-06-hero-ahead.jpg",
+   "before-phone-07-hero-mark.jpg"
+  ],
+  "sideways": 0,
+  "textUnder14": []
+ }
+}

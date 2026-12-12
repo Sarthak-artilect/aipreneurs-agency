@@ -5,7 +5,6 @@
 // hero-d's cover and 3D logo and keeps hero-d's offer and film. No preloader.
 // The site header is the only header, on screen throughout (2026-11-21). The earlier hero-steps section stays in the repo.
 import * as hero from '../sections/hero-c/section.js';
-import * as statement from '../sections/statement/section.js';
 import * as pillars from '../sections/pillars/section.js';
 import * as processSection from '../sections/process/section.js';
 import * as reel from '../sections/reel/section.js';
@@ -20,4 +19,7 @@ import * as sticky from '../sections/sticky-cta/section.js';
 // Order (owner 2026-11-23): the people come before the services. A new agency's proof is its team.
 // The free-audit form is on this page too, last before the footer (owner 2026-11-23); the contact page keeps its own copy.
 // The read-more block moved up, in front of the closing call, so nothing stands between the form and the footer.
-export const sections = [hero, statement, founder, pillars, processSection, reel, cases, faq, readMore, galaxy, threeToSend, sticky];
+// Owner 2026-12-12: the sunset story (statement: "You've seen the AI hype...", "we train your team") is off the home page.
+// The hero already says what AiPreneurs does and what it is for; after "Stay three steps ahead." the founder comes next.
+// The module stays in the repo (sections/statement) and the contact page is untouched.
+export const sections = [hero, founder, pillars, processSection, reel, cases, faq, readMore, galaxy, threeToSend, sticky];

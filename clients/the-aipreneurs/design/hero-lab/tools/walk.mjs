@@ -10,7 +10,7 @@ for (const kind of kindsArg.split(',')) {
   const phone = kind === 'phone', small = kind === 'small', laptop = kind === 'laptop', tablet = kind === 'tablet', wide = kind === 'wide';
   const vp = phone ? { width: 390, height: 844 } : small ? { width: 320, height: 568 } : laptop ? { width: 1280, height: 620 } : tablet ? { width: 834, height: 1112 } : wide ? { width: 1920, height: 1080 } : { width: 1440, height: 900 };
   const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: phone || small ? 2 : 1, isMobile: phone || small || tablet, hasTouch: phone || small || tablet, reducedMotion: process.env.REDUCED ? 'reduce' : 'no-preference' });
-  const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', (e) => errs.push(String(e).slice(0, 200))); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 160)); });
+  const pg = await ctx.newPage(); if (process.env.NAVTIMEOUT) pg.setDefaultNavigationTimeout(+process.env.NAVTIMEOUT); const errs = []; pg.on('pageerror', (e) => errs.push(String(e).slice(0, 200))); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 160)); });
   await pg.goto(url, { waitUntil: 'load' }); await pg.waitForTimeout(2500);
   const shots = []; let n = 0;
   const small14 = []; // visible text under 14 px, per shot (the site's floor)
