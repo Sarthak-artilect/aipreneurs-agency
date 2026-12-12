@@ -1,18 +1,18 @@
 # Session Handoff — Aipreneurs Agency
-> Last updated: 2026-12-12 15:57 local · Handed off by /handoff
+> Last updated: 2026-12-12 16:29 local · Handed off by /handoff
 > Resume with: `/syncup` in this directory
 
 <!-- resume-card v1 -->
-**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-12 15:57 +05:30 · **Snapshot:** snap-20261211T130736Z-060625
-**Task:** Version C refinement (glitch, watermark, black → white → green stage, page rhythm) + 12 Dec: Scroll cursor over the hero; on the v2 link · **Workstream:** launch sprint, hero P0
-**Verified state:** https://the-aipreneurs-hero-c-v2.vercel.app serves the refined full site (noindex, new Vercel project). v1 link and production untouched. Hero NOT approved by Rohit.
-**Verified state (cont.):** Speed-up root cause fixed (loop started twice on tab return): 309 → 675 callbacks/s before, 304 → 304 after. 12 Dec: Scroll disc shows over the hero on live v2.
-**Verified state (git):** commit addd54b on `main` (cursor fix), 5 commits ahead of origin, not pushed. Tag `hero-c-review-1` = the v1 link's code. Only this handoff is uncommitted.
-**Next 3:** 1. Owner checks v2 in a real browser and on a phone, sends it to Rohit 2. Rohit approves or sends back (D3, R6, R8 to R10) 3. Port into the green site's repo via its review loop
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-12 16:29 +05:30 · **Snapshot:** snap-20261211T130736Z-060625
+**Task:** Version C pass 3 (owner's brief 12 Dec): brand greens, green opening restored, new hero words, statement off the page, founder after the film · **Workstream:** hero P0
+**Verified state:** https://the-aipreneurs-hero-c-v2.vercel.app serves pass 3 (noindex). v1 link and production untouched. Hero NOT approved by Rohit. Tag `hero-c-review-2` = before pass 3.
+**Verified state (cont.):** Local: loop steady 304–309/s through tab switches; page desk+phone and reduced, 29 screens each, 0 errors/sideways/text<14; hero at 4 more sizes; cover timed.
+**Verified state (git):** commit ca59651 on `main` (pass 3), 7 ahead of origin, not pushed. Live: loop test and HTML passed; the live page walk did not finish on today's slow link (retrying).
+**Next 3:** 1. Owner checks v2 in a real browser and phone, sends it to Rohit 2. Rohit approves or sends back (D3, the Ahead headline) 3. Port into the green site's repo via its review loop
 **Blockers:** Rohit's approval
-**Decisions pending (owner):** push the 5 commits or not · D1, D2, D4 to D8 · crossfade moment at p ≈ .85–.87 (dark words on mid green for a few % of scroll): keep or flip the words earlier
-**Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-11.md`, `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/run.js`, `LAUNCH-TRACKER.md`
-**Verification:** live v2, Chrome: `walk.mjs` desk+phone 33 screens each, 0 errors/sideways/text < 14 px; `loops.mjs` steady 304/s; `cursor-check.mjs` disc over hero, 3 stages
+**Decisions pending (owner):** push the 7 commits or not · cover on every visit (as hero-d) or a 30-day skip · sticky meter's "Today" at the founder · D1, D2, D4 to D8
+**Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-12.md`, `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/run.js`, `LAUNCH-TRACKER.md`
+**Verification:** `hero-lab/tools/`: `walk.mjs` (REDUCED, HERO, NAVTIMEOUT), `loops.mjs`, `cover-check.mjs` (SLOW=1), `seam-check.mjs`, `cursor-check.mjs`, `film.mjs full-r2`; `rec/full-r2-*.mp4`
 **More:** see "## State right now" and "## Open questions / blockers" below
 <!-- /resume-card -->
 
@@ -20,6 +20,14 @@
 The goal is to launch The AiPreneurs agency site and start client acquisition inside the sprint of 10 to 17 Dec 2026. The hero is the P0. On 11 Dec the owner chose Version C ("The line"), a finished prototype went out for Rohit inside a full copy of the site (https://the-aipreneurs-hero-c.vercel.app). Later on 11 Dec the owner, happy with the direction, sent a refinement brief: fix the hero animation that runs too fast after the page has been open a while, lighten the TODAY / NEXT / AHEAD watermark, turn the stage white from Next until the green of Ahead, and give the whole homepage one spacing and type system. No redesign. That pass is done and live on a second link; Rohit's approval is still the gate.
 
 ## State right now
+- Done 2026-12-12 (afternoon), pass 3 on the owner's brief, all in `clients/the-aipreneurs/design/hero-lab/` (report `REFINEMENT-2026-12-12.md`):
+  - **Brand colours** (`hero-c/run.js`, `section.css`): the glow green (#2bd57e) is out of the hero but for a hairline highlight; gates and the mark are the brand gradient (band-3 #004a30 → band-2 #007049), the logo's green on black (#05a862, hero-d's), and white on the green field (the brand's logo-on-green, as the cover); the field is band-3; halos .05 on black, none on white; the hero button is the site's emerald CTA (white type), white with emerald type on the field and on the film's end; the turn to green is shorter (p .79 to .865, words flip .83 to .855).
+  - **Green opening cover restored** (hero-d's, `section.js` markup, `section.css`, `cover()` in `run.js`): wordmark then the three lines at .9/1.5/2.1 s, held to 3.6 s, rises off the top by about 5 s; any input hurries it (about 1 s); none with reduced motion, no script, or a page opened part-way down. The cover plays from CSS before the script arrives (a slow link showed a blank green screen on the first live check); the script joins the page clock, never replays, fonts waited .6 s at most; CSS failsafe at 7 s.
+  - **Hero words** per the brief (table in the report §3): Today "Your business is growing. Your workload is growing with it."; Build / Automate / Converse; Ahead "More sales. Higher profit. Lower costs." (owner's headline; Rohit to confirm as a promise).
+  - **Home page order** (`src/pages/home.js`): statement (the hype story) removed; cover → hero → offer → film "Stay three steps ahead." → founder → the rest. Founder carries `data-chapter="1"` for the sticky meter; its phone lid is shorter (`founder/section.css`).
+  - **Tools**: `cover-check.mjs` (SLOW=1 simulates 50 KB/s), `seam-check.mjs`, `timing-check.mjs`, `resource-timing.mjs`, `film.mjs full-r2`, `walk.mjs` NAVTIMEOUT. Evidence: `shots/before-r2`, `shots/after-r2` (PAIRS-colour-*.jpg, SHEET-full-*.jpg), `shots/qa-r2` (sizes, reduced, seam, slow), `shots/live-r2`, `rec/full-r2-desk.mp4` (54 s), `rec/full-r2-phone.mp4`.
+  - Deployed twice to `the-aipreneurs-hero-c-v2` (last: with the CSS-first cover). Committed ca59651 (not pushed).
+  - Known: today's connection to Vercel from Chrome was slow (HTML 1.5 to 4.6 s, CSS and scripts 5 to 7 s in Playwright, while curl fetched each in .27 s); the live loop test and the live HTML passed; the live whole-page walk timed out and is being retried with a 120 s navigation timeout.
 - Done 2026-12-12 (morning), owner report "the Scroll cursor does not show over the hero": the hero-c `#hero` section had no `data-cursor` zone (the old hero-d root had one), so the desktop disc never appeared there. Fixed in `hero-c/section.js` (`data-cursor="Scroll"`) and `run.js` (the hero's `data-scheme` follows the room, so the disc's ink is white on black and green, black on white; it still steps aside over the CTA). New `tools/cursor-check.mjs`; shots `shots/qa/cursor-hero-*.jpg`, `shots/live/cursor-hero-*.jpg`; report §7. v2 redeployed and checked on the live URL. Commit addd54b.
 - Done the evening before (2026-12-11), all in `clients/the-aipreneurs/design/hero-lab/`:
   - **Animation glitch, root cause and fix** (`full-site/preview/src/sections/hero-c/run.js`). The scene loop was a rAF chain guarded by a flag; the stage's IntersectionObserver and `visibilitychange` each flipped the flag and queued a new frame without cancelling the one already queued. A hidden tab runs no frames, so hide and show arrive with no frame between: the old frame survived, a new one joined it, two loops stepped the clock, then three. Fix: one `start()`/`stop()` pair that cancels the queued frame, newest IO entry wins, `pageshow` restart, dt clamped 0…50 ms, the film loop pauses on a hidden tab. Reproduced with `tools/loops.mjs` (fires hide+show with no frame between): old build 309 → 675 callbacks/s, new 304 → 304, same on the live v2 URL. Headless Chrome never really hides a tab, so the real-tab case is the simulation plus the code, not seen live.
@@ -47,6 +55,7 @@ The goal is to launch The AiPreneurs agency site and start client acquisition in
 - Commits made, push left to the owner → the morning handoff recorded push as the owner's call; nothing has changed that.
 
 ## Files touched
+- Pass 3 (12 Dec): `hero-c/{section.js,section.css,run.js}`, `src/pages/home.js`, `founder/{section.js,section.css}`, `hero-lab/tools/{cover-check,seam-check,timing-check,resource-timing}.mjs`, `film.mjs`, `walk.mjs`, `REFINEMENT-2026-12-12.md`, `LAUNCH-TRACKER.md`, evidence folders above.
 - `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/run.js`: loop ownership, room colours, header hand-off, film loop pause.
 - `…/hero-c/section.css`: colours on `--c-*` variables, watermark, vignette, spacing.
 - `…/src/styles/tokens.css`, `type.css`: rhythm tokens, heading scale, line-heights.

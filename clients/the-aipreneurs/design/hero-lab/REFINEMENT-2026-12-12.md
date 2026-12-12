@@ -105,6 +105,12 @@ needs a change in this pass.
 | Recordings | `rec/full-r2-desk.mp4`, `rec/full-r2-phone.mp4` (cover → hero → offer → film → founder) |
 | CTA | `/contact/` 200 on the live link; the hero button is the same `bookAttrs('hero')` link as before |
 
+On the live link today: the loop test passed (304–309/s after 12 tab switches and 6 hide+show pairs), the HTML is the new
+build (cover in, statement out), `/contact/` 200. The whole-page walk on the live link **did not finish**: this machine's
+connection to Vercel in Chrome was slow all afternoon (HTML 1.5 to 4.6 s, CSS and scripts 5 to 7 s, while curl fetched
+each file in .27 s), and the walk timed out twice, even with a 120 s navigation timeout. The same build passed the walk
+locally; rerun `tools/walk.mjs … https://the-aipreneurs-hero-c-v2.vercel.app/ desk,phone` on a normal connection.
+
 Not tested: real phones, Safari, Firefox, screen readers; a real hidden tab in a real browser (headless Chrome never hides one).
 
 ## 7. Needs approval or a decision
