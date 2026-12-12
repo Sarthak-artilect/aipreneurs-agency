@@ -1,18 +1,18 @@
 # Session Handoff — Aipreneurs Agency
-> Last updated: 2026-12-11 18:36 local · Handed off by /handoff
+> Last updated: 2026-12-12 15:57 local · Handed off by /handoff
 > Resume with: `/syncup` in this directory
 
 <!-- resume-card v1 -->
-**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-11 18:36 +05:30 · **Snapshot:** snap-20261211T130736Z-060625
-**Task:** Version C refinement (animation glitch, watermark, black → white → green stage, homepage rhythm) on a second review link · **Workstream:** launch sprint, hero P0
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-12 15:57 +05:30 · **Snapshot:** snap-20261211T130736Z-060625
+**Task:** Version C refinement (glitch, watermark, black → white → green stage, page rhythm) + 12 Dec: Scroll cursor over the hero; on the v2 link · **Workstream:** launch sprint, hero P0
 **Verified state:** https://the-aipreneurs-hero-c-v2.vercel.app serves the refined full site (noindex, new Vercel project). v1 link and production untouched. Hero NOT approved by Rohit.
-**Verified state (cont.):** Root cause of the speed-up found and fixed (loop started twice on tab return): old build 309 → 675 frame callbacks/s, new 304 → 304, also on the live URL.
-**Verified state (git):** commit e4d15be on `main`, 3 commits ahead of origin, not pushed. Tag `hero-c-review-1` = the v1 link's code. Only this handoff refresh is uncommitted.
+**Verified state (cont.):** Speed-up root cause fixed (loop started twice on tab return): 309 → 675 callbacks/s before, 304 → 304 after. 12 Dec: Scroll disc shows over the hero on live v2.
+**Verified state (git):** commit addd54b on `main` (cursor fix), 5 commits ahead of origin, not pushed. Tag `hero-c-review-1` = the v1 link's code. Only this handoff is uncommitted.
 **Next 3:** 1. Owner checks v2 in a real browser and on a phone, sends it to Rohit 2. Rohit approves or sends back (D3, R6, R8 to R10) 3. Port into the green site's repo via its review loop
 **Blockers:** Rohit's approval
-**Decisions pending (owner):** push the 3 commits or not · D1, D2, D4 to D8 · crossfade moment at p ≈ .85–.87 (dark words on mid green for a few % of scroll): keep or flip the words earlier
+**Decisions pending (owner):** push the 5 commits or not · D1, D2, D4 to D8 · crossfade moment at p ≈ .85–.87 (dark words on mid green for a few % of scroll): keep or flip the words earlier
 **Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-11.md`, `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-c/run.js`, `LAUNCH-TRACKER.md`
-**Verification:** live v2, Chrome: `tools/walk.mjs` desk+phone 33 screens each, 0 errors/sideways/text < 14 px; `tools/loops.mjs` steady 304/s after hide+show pairs
+**Verification:** live v2, Chrome: `walk.mjs` desk+phone 33 screens each, 0 errors/sideways/text < 14 px; `loops.mjs` steady 304/s; `cursor-check.mjs` disc over hero, 3 stages
 **More:** see "## State right now" and "## Open questions / blockers" below
 <!-- /resume-card -->
 
@@ -20,7 +20,8 @@
 The goal is to launch The AiPreneurs agency site and start client acquisition inside the sprint of 10 to 17 Dec 2026. The hero is the P0. On 11 Dec the owner chose Version C ("The line"), a finished prototype went out for Rohit inside a full copy of the site (https://the-aipreneurs-hero-c.vercel.app). Later on 11 Dec the owner, happy with the direction, sent a refinement brief: fix the hero animation that runs too fast after the page has been open a while, lighten the TODAY / NEXT / AHEAD watermark, turn the stage white from Next until the green of Ahead, and give the whole homepage one spacing and type system. No redesign. That pass is done and live on a second link; Rohit's approval is still the gate.
 
 ## State right now
-- Done this session (2026-12-11, evening), all in `clients/the-aipreneurs/design/hero-lab/`:
+- Done 2026-12-12 (morning), owner report "the Scroll cursor does not show over the hero": the hero-c `#hero` section had no `data-cursor` zone (the old hero-d root had one), so the desktop disc never appeared there. Fixed in `hero-c/section.js` (`data-cursor="Scroll"`) and `run.js` (the hero's `data-scheme` follows the room, so the disc's ink is white on black and green, black on white; it still steps aside over the CTA). New `tools/cursor-check.mjs`; shots `shots/qa/cursor-hero-*.jpg`, `shots/live/cursor-hero-*.jpg`; report §7. v2 redeployed and checked on the live URL. Commit addd54b.
+- Done the evening before (2026-12-11), all in `clients/the-aipreneurs/design/hero-lab/`:
   - **Animation glitch, root cause and fix** (`full-site/preview/src/sections/hero-c/run.js`). The scene loop was a rAF chain guarded by a flag; the stage's IntersectionObserver and `visibilitychange` each flipped the flag and queued a new frame without cancelling the one already queued. A hidden tab runs no frames, so hide and show arrive with no frame between: the old frame survived, a new one joined it, two loops stepped the clock, then three. Fix: one `start()`/`stop()` pair that cancels the queued frame, newest IO entry wins, `pageshow` restart, dt clamped 0…50 ms, the film loop pauses on a hidden tab. Reproduced with `tools/loops.mjs` (fires hide+show with no frame between): old build 309 → 675 callbacks/s, new 304 → 304, same on the live v2 URL. Headless Chrome never really hides a tab, so the real-tab case is the simulation plus the code, not seen live.
   - **Watermark**: stroke 13 % white → 8 % of the current ink; 31vw → 27vw (phone 34vw, 1svh lower).
   - **The room**: black (Today) → white as the first gate switches on (p .19–.27) through Build, Automate, Converse → the existing Ahead green (p .79–.89; words flip to white at .86–.89). The loop writes `--c-bg --c-ink --c-brand --c-vig --c-paper` on `#hero`; all hero CSS and every canvas colour read them (`tone(night, paper, ahead)`); the site header follows (paper on white, night otherwise); the film loop no longer sets the header above the offer. Button stays glow green with an ink hairline on white. Reduced motion unchanged (one green still).
@@ -56,7 +57,7 @@ The goal is to launch The AiPreneurs agency site and start client acquisition in
 - `CLAUDE.md`: session-continuity block (added by the handoff hook earlier today).
 
 ## Environment / setup notes
-- Branch `main`; last commit e4d15be "Hero C refinement: one-owner animation loop…"; 3 commits ahead of `origin/main` (0ffdcde, bd25e47, e4d15be), not pushed. `git status`: only `HANDOFF.md` / `.claude/handoff-meta.json` (this refresh) and the untracked duplicate `clients/the-aipreneurs/intake/GPT_BRIEF (1).md` (byte-identical to `gpt/imports/unidentified-7dc08e21.md`, safe to delete).
+- Branch `main`; last commit addd54b "Hero C: Scroll cursor disc over the hero…"; 5 commits ahead of `origin/main` (0ffdcde, bd25e47, e4d15be), not pushed. `git status`: only `HANDOFF.md` / `.claude/handoff-meta.json` (this refresh) and the untracked duplicate `clients/the-aipreneurs/intake/GPT_BRIEF (1).md` (byte-identical to `gpt/imports/unidentified-7dc08e21.md`, safe to delete).
 - Local preview: `vite build` from `hero-lab/full-site/preview` (uses the agency repo's `node_modules`), then `node hero-lab/tools/serve.mjs full-site/preview/dist 4520`. The Vite dev server does not work here (SSR prerender fails on gsap's default import); build + static serve is the way. A serve.mjs on 4520 may still be running from this session.
 - Media: `full-site/preview/public/` is git-ignored; `stage-final.sh` copies it from the live site's folder (read only) when missing.
 - Ship: `sh hero-lab/tools/stage-final.sh the-aipreneurs-hero-c-v2` then `vercel deploy --prod --yes --scope articlect --cwd hero-lab/deploy/the-aipreneurs-hero-c-v2` (Vercel CLI logged in as sarthak-artilect; `.vercel/` is git-ignored). Repo git email set 11 Dec; keep it or Vercel blocks the upload.
@@ -67,7 +68,7 @@ The goal is to launch The AiPreneurs agency site and start client acquisition in
 2. Rohit approves or sends back: D3 plus R6, R8 to R10 wording, and the crossfade moment (keep or flip the words earlier).
 3. After approval: port the hero (and the rhythm tokens, if wanted) into the green site in its own repo and session (`../the-aipreneurs-revamp`), through its review loop; commit the green folder first (D7); align R4 and R7.
 4. Real iPhone and Android, Safari, Firefox before go-live.
-5. Owner answers D1, D2, D4 to D8; decides whether to push the three commits; then the rest of the sprint in `LAUNCH-TRACKER.md` §6.
+5. Owner answers D1, D2, D4 to D8; decides whether to push the five commits; then the rest of the sprint in `LAUNCH-TRACKER.md` §6.
 
 ## Open questions / blockers
 - **Rohit's approval** of Version C (now the refined v2). Not approved.
