@@ -142,7 +142,7 @@ function line(root) {
       hero.style.setProperty('--c-vig', (1 - onPaper).toFixed(2)); hero.style.setProperty('--c-paper', onPaper.toFixed(2));
     }
     var scheme = paper > 0.5 && ahead < 0.5 ? 'paper' : 'night'; // the header goes dark as soon as the field does
-    if (scheme !== lastScheme) { lastScheme = scheme; setHeaderScheme(scheme); }
+    if (scheme !== lastScheme) { lastScheme = scheme; hero.dataset.scheme = scheme; setHeaderScheme(scheme); } // data-scheme follows the room: the scroll cursor disc reads it for its ink
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
 
     // a gate that is on gives off light: a soft glow that stays, and a brighter one at the moment it is switched

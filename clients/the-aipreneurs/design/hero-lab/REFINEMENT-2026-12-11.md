@@ -77,3 +77,7 @@ Sheets: `shots/before/SHEET-before-*.jpg`, `shots/after/SHEET-after-*.jpg`, `sho
 - Chrome only, emulated sizes. Not on real iPhones or Android phones, Safari, Firefox or a screen reader.
 - The full-site copy is still not through the site's review loop (critic, fact check, conversion review) and is not the production build.
 - The film section still says "Stay three steps ahead." (unchanged, flagged before).
+
+## 7. Follow-up, 12 Dec: the scroll cursor over the hero
+
+Owner report: the desktop "Scroll" cursor disc showed on the sections below but not over the hero. Cause: the disc (`src/lib/cursor.js`) only appears inside an element with `data-cursor`; the old hero-d root carried `data-cursor="Scroll"`, the new hero-c section did not (only its film section did). Fix in `hero-c/section.js`: the `#hero` section now carries `data-cursor="Scroll"`. In `run.js` the hero's `data-scheme` follows the room (night on black and green, paper on white), so the disc's ink follows the room too. Over the CTA button the disc steps aside as everywhere else. Checked local and on the live v2 URL with `tools/cursor-check.mjs` (desktop 1440 × 900, Chrome): disc visible with "Scroll" at the top (white ink), on the white stage (black ink) and on the green (white ink); shrinks over the button; 0 errors. Shots `shots/qa/cursor-hero-*.jpg`, `shots/live/cursor-hero-*.jpg`.

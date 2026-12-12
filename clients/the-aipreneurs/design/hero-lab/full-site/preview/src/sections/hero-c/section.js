@@ -20,7 +20,7 @@ const mark = `<svg viewBox="${MARK_VIEWBOX}" aria-hidden="true" focusable="false
 
 export function render() {
   return `<div class="hc-root hero__runway" id="top" data-section="hero-c">
-<section class="c-hero" id="hero" data-scheme="night" data-scheme-manual aria-label="What we do">
+<section class="c-hero" id="hero" data-scheme="night" data-scheme-manual data-cursor="Scroll" aria-label="What we do">
   <div class="c-stage" id="stage" data-n="1">
     <p class="c-word is-on" data-w="1" aria-hidden="true">Today</p>
     <p class="c-word" data-w="2" aria-hidden="true">Next</p>
