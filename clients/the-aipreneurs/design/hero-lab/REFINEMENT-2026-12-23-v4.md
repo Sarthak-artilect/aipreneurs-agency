@@ -67,10 +67,13 @@ Pre-existing, not from this pass: four GSAP "target not found" console warnings 
 |---|---|
 | The "Scroll" cursor disc shows on section 2 but not on the hero | The hero (`hero-w`) is now a `data-cursor="Scroll"` zone: disc on the white hero, steps aside over the two buttons, paper ink |
 | Build and Converse carry too much text; check hierarchy and spacing | Their supporting lines are gone: kicker + headline only. Today and Ahead keep their one line. Hierarchy per beat: 14 px mono kicker → display headline → (one body line where kept) |
-| "I never asked you to change the background for How it works; it should be black as before" | `sections/process` restored from tag `hero-c-review-3-base` (night scheme, its own styles); the header turns dark over it as before. FAQ and read-more stay on white unless asked |
+| "I never asked you to change the background for How it works; it should be black as before" | `sections/process` restored from tag `hero-c-review-3-base` (night scheme, its own styles); the header turns dark over it as before |
 | "Rohit Khatri is not meet the team, meet the founder" | Founder eyebrow, the Company dropdown row ("Meet the founder", "Rohit Khatri, who you work with.") and the phone sheet say **Meet the founder** |
+| "Keep FAQ and Read More black like before" | `sections/faq` and `sections/read-more` restored from the same tag (night scheme). After the hero the page runs offer (white) → founder, services (white) → How it works, reel, work, FAQ, read-more, galaxy, three-to-send (black), as before v4 |
+| "On the first scroll there should be an animation: first Today, then the order line, then the arrow of the logo, then the headline, all in one or two seconds" | **The arrival** (`hero-c/run.js`, `section.css`). Until the stage is 55 % up the screen the canvas is blank and the Today words are held back. Then, on the story clock: the TODAY tag and the ghost word fade in (0 s); the order line and the parcels on it are drawn out left to right (.22–.72 s, a canvas clip); the gate wipes in from the top, its status line first, then the chevron (.62–1.1 s); at 1.0 s the headline rises (18 px, .5 s) and the supporting line .08 s after it. Complete by about 1.7 s. A page opened part-way in, or with reduced motion, shows the scene as it is. The classes `is-arriving` / `is-arr1` on the stage step the words; the canvas clips cost nothing once the arrival is over |
+| "Ecommerce built for high conversion should be stores and websites built for high conversion" | Build's headline is **Stores and websites built for high conversion.** |
 
-Checked: disc states over the hero (blank, the mark, the button → aside), hero stops desk, nav check, whole page desk + phone after the process restore, live HTML.
+Checked: disc states over the hero (blank, the mark, the button → aside), hero stops desk, nav check, whole page desk + phone after the process restore, live HTML. Arrival frames desk and phone (`shots/arrival/sheet-desk.png`, `sheet-phone.png`, `tools/arrival.mjs`): tag at 0 s, line by .7 s, gate by 1.1 s, headline by 1.5 s, no console errors.
 
 ## 7. Limitations
 

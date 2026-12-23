@@ -41,7 +41,7 @@ export function render() {
         </div>
         <div class="c-line" data-beat="1">
           <p class="c-kicker c-kicker--on">01 Build</p>
-          <h2 class="c-head">Ecommerce built for higher conversions.</h2>
+          <h2 class="c-head">Stores and websites built for high conversion.</h2>
         </div>
         <div class="c-line" data-beat="2">
           <p class="c-kicker c-kicker--on">02 Automate</p>

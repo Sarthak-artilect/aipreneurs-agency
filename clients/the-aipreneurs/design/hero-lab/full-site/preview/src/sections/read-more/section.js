@@ -15,7 +15,7 @@ export function render() {
     ['Services', '#services'], ['Process', '#process'], ['Work', '#work'], ['FAQ', '#faq'], ['Contact', route('/contact/')],
   ];
   return `
-<section class="readmore" id="about" data-section="read-more" data-scheme="paper" aria-labelledby="readmore-title">
+<section class="readmore" id="about" data-section="read-more" data-scheme="night" aria-labelledby="readmore-title">
   <div class="readmore__in">
     <h2 class="readmore__title" id="readmore-title">${escapeHtml(readMore.title)}</h2>
     <p class="readmore__intro">${escapeHtml(readMore.intro)}</p>

@@ -133,8 +133,17 @@ function line(root) {
   function brand(a) { return 'rgba(' + brandRGB[0] + ',' + brandRGB[1] + ',' + brandRGB[2] + ',' + a + ')'; }
 
   var beat = -1, chap = 0, lastBg = '', lastVars = '', lastScheme = '', lastRoom = '';
+  // The arrival (owner, 23 Dec): the first time the stage fills the screen, Today is built in front of the visitor in
+  // under two seconds: the TODAY tag and the ghost word first, then the order line drawn left to right, then the gate's
+  // chevron, then the headline. arrT is the story clock at that moment; before it nothing of the scene is on the canvas.
+  // A page opened part-way in (or with reduced motion) skips it. arrPhase steps the CSS classes once each.
+  var arrived = false, arrT = 0, arrPhase = 0;
+  function arrive(instant) { if (arrived) return; arrived = true; arrT = instant ? now - 9 : now; if (instant) { arrPhase = 2; stage.classList.remove('is-arriving'); } }
   function draw(p) {
     var c1 = sm(0.80, 0.90, p), c2 = sm(0.83, LOCK, p), k, i;
+    var tA = arrived ? now - arrT : 0, aLine = ss(0.22, 0.72, tA), aGate = ss(0.62, 1.1, tA);
+    if (arrived && arrPhase < 1) { arrPhase = 1; stage.classList.add('is-arr1'); }
+    if (arrPhase < 2 && tA >= 1.0) { arrPhase = 2; stage.classList.remove('is-arriving'); }
     // Ahead: the field turns green over [.79, .865] (a shorter turn than before, owner's brief 12 Dec: no half-state); the
     // words and labels flip from black to white at [.83, .855], once the field is dark enough to carry white.
     ahead = ss(0.79, 0.865, p); paper = 1 - ss(0.19, 0.27, p); inkT = ss(0.83, 0.855, p) * paper + ahead * (1 - paper);
@@ -167,6 +176,8 @@ function line(root) {
       grd.addColorStop(0, 'rgba(' + hc + ',' + gl + ')'); grd.addColorStop(1, 'rgba(' + hc + ',0)'); ctx.fillStyle = grd; ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
     }
 
+    // arrival: the line and the work on it are drawn out left to right
+    if (aLine < 1) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * aLine, H); ctx.clip(); }
     // the line itself: grey where work waits; green and moving after a gate that is on, drawn out from the gate as it switches
     ctx.lineWidth = 1; ctx.strokeStyle = ink(0.2); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(0, trackY + 0.5); ctx.lineTo(W, trackY + 0.5); ctx.stroke();
     for (k = 0; k < 3; k++) {
@@ -203,10 +214,12 @@ function line(root) {
       }
     }
     ctx.globalAlpha = 1;
+    if (aLine < 1) ctx.restore();
 
     // gates, drawn over the work: an outline while the work is done by hand; switched on, the green runs through the
-    // chevron from tail to tip and stays
+    // chevron from tail to tip and stays. On arrival the gate (its status first, then the chevron) is wiped in from the top.
     ctx.textBaseline = 'alphabetic';
+    if (aGate < 1) { ctx.save(); ctx.beginPath(); ctx.rect(0, gy - 200 * s, W, 460 * s * aGate); ctx.clip(); }
     for (k = 0; k < 3; k++) {
       var gx = X(g[k]), t = sw[k], on = ss(0.3, 0.9, t), wipe = out3((t - 0.05) / 0.6);
       if (gx < -260 * s || gx > W + 260 * s) continue;
@@ -243,6 +256,7 @@ function line(root) {
       }
       ctx.globalAlpha = 1;
     }
+    if (aGate < 1) ctx.restore();
 
     // the mark locks: one pass of light across the three chevrons, once
     var u = (now - lockT) / 1.15;
@@ -273,18 +287,22 @@ function line(root) {
     if (!running) return; rafId = 0;
     var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
     pS += (pTarget - pS) * (1 - Math.exp(-dt * 8)); if (Math.abs(pTarget - pS) < 0.0004) pS = pTarget;
+    if (!arrived && scrollY > heroTop - H * 0.45) arrive(false); // the arrival starts once the stage is 55 % up the screen
     switches(pS, dt); draw(pS); step(dt); rafId = requestAnimationFrame(frame);
   }
   function start() { if (running) return; running = true; last = performance.now(); if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
   function stop() { running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
 
   if (reduced) {
-    var stillFrame = function () { size(); draw(0.97); };
+    arrive(true); var stillFrame = function () { size(); draw(0.97); };
     for (var k2 = 0; k2 < 3; k2++) sw[k2] = lit[k2] = 1;
     stillFrame(); for (var n2 = 0; n2 < 400; n2++) step(0.05); stillFrame();
     addEventListener('resize', stillFrame); if (document.fonts && document.fonts.ready) document.fonts.ready.then(stillFrame); return;
   }
-  size(); progress(); pS = pTarget; switches(pS, 99); locked = pS >= LOCK; draw(pS);
+  size(); progress(); pS = pTarget;
+  // opened at the top: hold the scene back until the stage fills the screen, then build it (the arrival); opened part-way in: it is simply there
+  if (pTarget > 0.12) arrive(true); else stage.classList.add('is-arriving');
+  switches(pS, 99); locked = pS >= LOCK; draw(pS);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); });
   // a phone's address bar sliding away changes the window height by a little and nothing else: not a reason to re-lay the scene
   addEventListener('resize', function () { if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 130 && phone) { progress(); return; } size(); progress(); });
