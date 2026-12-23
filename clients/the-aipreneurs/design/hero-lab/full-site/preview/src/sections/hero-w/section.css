@@ -1,4 +1,6 @@
-/* hero-w: the white opening. One screen, everything centred, generous air. No text under 14 px. */
+/* hero-w: the white opening. One screen, everything centred, generous air. No text under 14 px.
+   v4: the title arrives as one piece (no line masks: with the display face's tight line-height a mask clipped the
+   descenders and the rise showed half-letters), the mark wakes on hover or tap (logo3d.js). */
 .hw { --logo-h: clamp(136px, 14vw, 200px); position: relative; min-height: 100svh; display: grid; align-content: center; justify-items: center; text-align: center;
   padding: calc(var(--header-h) + 4svh) var(--gutter) calc(10svh + 24px); background: var(--paper); color: var(--ink); overflow: clip; isolation: isolate; }
 /* a soft wash of light behind the object: white in the middle, a quiet grey toward the edges (never a flat page) */
@@ -7,7 +9,7 @@
 .hw__in { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(14px, 2.2svh, 24px); max-width: 980px; }
 
 /* the object: the still underneath, the live canvas on top once it has drawn its first frame */
-.hw__logo { position: relative; width: calc(var(--logo-h) * 1.1); height: calc(var(--logo-h) * 1.1); margin-bottom: clamp(6px, 1.6svh, 18px); }
+.hw__logo { position: relative; width: calc(var(--logo-h) * 1.1); height: calc(var(--logo-h) * 1.1); margin-bottom: clamp(6px, 1.6svh, 18px); cursor: default; touch-action: manipulation; }
 .hw__still, .hw__gl { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .hw__still { object-fit: contain; transition: opacity .5s var(--ease-out); }
 .hw__gl { opacity: 0; transition: opacity .5s var(--ease-out); }
@@ -27,7 +29,20 @@
 .hw__more { background: #fff; color: #0a0a0a; border: 1px solid rgb(0 0 0 / .12); }
 .hw__more:hover { border-color: #0a0a0a; }
 .hw__book:active, .hw__more:active { transform: scale(.97); }
-.hw__micro { font: 500 14px/1.2 var(--mono); letter-spacing: .04em; color: var(--ink-paper-dim); }
+.hw__micro { max-width: 60ch; font: 500 14px/1.45 var(--mono); letter-spacing: .04em; color: var(--ink-paper-dim); text-wrap: balance; }
+
+/* One pass of light over the words (v4, owner 23 Dec evening; the technique seen on thatworks.agency: a 300 % wide
+   gradient clipped to the text, its background-position run from one end to the other, so a soft band of lighter ink
+   crosses the line like light over a surface). The text is the gradient's ink at rest, so nothing changes until the pass;
+   the band is a lighter grey of the same ink, never white, so the words never vanish. run.js starts it once after the
+   entry (is-glossing), the line under the title first, the call line .95 s later, and again when the mark is woken. */
+.hw__gloss { --g-ink: var(--ink-paper-dim); --g-hi: #c4c4bf; color: transparent; -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(100deg, var(--g-ink) 0%, var(--g-ink) 40%, var(--g-hi) 50%, var(--g-ink) 60%, var(--g-ink) 100%);
+  background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; }
+.hw.is-glossing .hw__gloss--1 { animation: hw-gloss 2.1s cubic-bezier(.5, 0, .25, 1) 0s 1 both; }
+.hw.is-glossing .hw__gloss--2 { animation: hw-gloss 1.9s cubic-bezier(.5, 0, .25, 1) .95s 1 both; }
+@keyframes hw-gloss { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@supports not (background-clip: text) { .hw__gloss { color: var(--ink-paper-dim); -webkit-text-fill-color: currentColor; background: none; } }
 .hw__scroll { position: absolute; z-index: 1; left: 50%; bottom: clamp(16px, 3svh, 28px); translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-paper-dim); }
 .hw__scroll b { width: 28px; height: 28px; border: 1px solid rgb(0 0 0 / .22); border-radius: 50%; display: grid; place-items: center; font: 400 14px/1 var(--body); }
 
@@ -46,4 +61,4 @@ html.js .hw.is-arriving :is(.hw__logo, .hw__title, .hw__sub, .hw__cta, .hw__micr
   .hw__scroll { display: none; }
 }
 @media (max-height: 640px) and (min-width: 768px) { .hw { --logo-h: 120px; } .hw__title { font-size: clamp(36px, 4.6vw, 60px); } }
-@media (prefers-reduced-motion: reduce) { .hw__still, .hw__gl, .hw__book, .hw__more { transition: none; } html.js .hw.is-arriving :is(.hw__logo, .hw__title, .hw__sub, .hw__cta, .hw__micro) { opacity: 1; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hw__still, .hw__gl, .hw__book, .hw__more { transition: none; } .hw.is-glossing .hw__gloss { animation: none; } html.js .hw.is-arriving :is(.hw__logo, .hw__title, .hw__sub, .hw__cta, .hw__micro) { opacity: 1; animation: none; } }

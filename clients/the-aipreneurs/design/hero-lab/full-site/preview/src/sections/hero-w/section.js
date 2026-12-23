@@ -6,6 +6,8 @@
 // tools/logo-still.mjs), so the first paint is complete and the live mark fades in over it without a jump.
 // Composition studied on thatworks.agency (centred brand object, one line, one call); the object, the words and the
 // code are ours. render() is plain markup (prerendered at build). Copy: the brief; CTA labels lib/brand.js.
+// v4 (owner, 23 Dec evening): the headline is "We put AI to work for growing brands." (content.js), the line under it and
+// the call line carry one pass of light each (hw__gloss, section.css + run.js), and the mark wakes on hover or tap (run.js).
 import './section.css';
 import { bookAttrs, cta } from '../../lib/brand.js';
 import { ROOT, homeAnchor } from '../../lib/data.js';
@@ -23,12 +25,12 @@ export function render() {
       <span class="hw__shadow"></span>
     </div>
     <h1 class="hw__title" id="hw-title">${hero.title}</h1>
-    <p class="hw__sub">Better ecommerce. Intelligent automation. AI-powered customer experiences.</p>
+    <p class="hw__sub hw__gloss hw__gloss--1">Better ecommerce. Intelligent automation. AI-powered customer experiences.</p>
     <div class="hw__cta">
       <a class="hw__book" data-cta-primary ${bookAttrs('hero')}>${cta.labelHero} <span aria-hidden="true">→</span></a>
       <a class="hw__more" href="${homeAnchor('services')}">See services</a>
     </div>
-    <p class="hw__micro">Free · 30 min · opens WhatsApp</p>
+    <p class="hw__micro hw__gloss hw__gloss--2">Free 30-minute call for your next step. Opens WhatsApp.</p>
   </div>
   <p class="hw__scroll" aria-hidden="true">Scroll <b>↓</b></p>
 </section>`;

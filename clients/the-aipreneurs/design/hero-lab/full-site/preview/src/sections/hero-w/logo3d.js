@@ -3,7 +3,10 @@
 // logo's green on black #05a862 toward the top edge), under a room light with a clear coat on top. No glow, no neon, no
 // particles, no spinning: it rests, breathes very slightly, and turns a few degrees toward the pointer.
 // Geometry from hero-d/mark.js (the SVG's own points, centred, y up). Lean on purpose: three.js core and the room
-// environment only, no post-processing; the whole thing is one mesh.
+// environment only, no post-processing; three meshes, one per chevron, so each can switch on by itself.
+// v4 (owner, 23 Dec evening): wake() switches the chevrons on in turn, the way the gates do in the section after this
+// one: a short lift of light in the chevron's own green and a small step toward the viewer, Today, Next, Ahead, .16 s
+// apart, each over .9 s (the gates' switch time), then back to rest. Nothing spins; the rest pose is untouched.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildMark, VIEW } from '../hero-d/mark.js';
@@ -15,36 +18,23 @@ const RX0 = .10, RY0 = -.30;
 
 const shapeOf = (pts) => { const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) s.lineTo(pts[k][0], pts[k][1]); s.closePath(); return s; };
 
-function buildGeometry() {
-  const parts = buildMark().map((c) => new THREE.ExtrudeGeometry(shapeOf(c.outline), {
-    depth: DEPTH, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL * .8, bevelOffset: -.3, bevelSegments: 6, curveSegments: 2,
-  }));
-  // one geometry, centred on its depth; the colour of every vertex comes from its height (the brand gradient)
-  const geo = mergeGeometries(parts);
-  geo.translate(0, 0, -DEPTH / 2);
-  geo.computeVertexNormals();
-  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const t = THREE.MathUtils.clamp((pos.getY(i) + VIEW.h / 2) / VIEW.h, 0, 1); // 0 foot, 1 head
-    if (t < .5) c.copy(DEEP).lerp(KIT, t / .5); else c.copy(KIT).lerp(LIVE, (t - .5) / .5 * .55);
-    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-  }
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return geo;
-}
-
-/** Merge non-indexed extrude geometries (position + normal + uv) without the addons' utils. */
-function mergeGeometries(list) {
-  const flat = list.map((g) => g.toNonIndexed());
-  const n = flat.reduce((s, g) => s + g.attributes.position.count, 0);
-  const out = new THREE.BufferGeometry();
-  for (const name of ['position', 'normal', 'uv']) {
-    const size = flat[0].attributes[name].itemSize, arr = new Float32Array(n * size); let o = 0;
-    for (const g of flat) { arr.set(g.attributes[name].array, o); o += g.attributes[name].array.length; }
-    out.setAttribute(name, new THREE.BufferAttribute(arr, size));
-  }
-  flat.forEach((g) => g.dispose()); list.forEach((g) => g.dispose());
-  return out;
+function buildGeometries() {
+  return buildMark().map((c) => {
+    const geo = new THREE.ExtrudeGeometry(shapeOf(c.outline), {
+      depth: DEPTH, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL * .8, bevelOffset: -.3, bevelSegments: 6, curveSegments: 2,
+    });
+    geo.translate(0, 0, -DEPTH / 2); // centred on its depth
+    geo.computeVertexNormals();
+    // the colour of every vertex comes from its height (the brand gradient), the same scale for all three chevrons
+    const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), k = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const t = THREE.MathUtils.clamp((pos.getY(i) + VIEW.h / 2) / VIEW.h, 0, 1); // 0 foot, 1 head
+      if (t < .5) k.copy(DEEP).lerp(KIT, t / .5); else k.copy(KIT).lerp(LIVE, (t - .5) / .5 * .55);
+      col[i * 3] = k.r; col[i * 3 + 1] = k.g; col[i * 3 + 2] = k.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return geo;
+  });
 }
 
 export function createLogo(canvas, { reduced = false, still = false } = {}) {
@@ -58,11 +48,14 @@ export function createLogo(canvas, { reduced = false, still = false } = {}) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
   scene.environmentIntensity = .38;
 
-  const mat = new THREE.MeshPhysicalMaterial({
-    vertexColors: true, color: 0xffffff, metalness: .06, roughness: .34, clearcoat: .7, clearcoatRoughness: .26, reflectivity: .5, envMapIntensity: .38, flatShading: false,
+  const mats = [], meshes = buildGeometries().map((geo) => {
+    const mat = new THREE.MeshPhysicalMaterial({
+      vertexColors: true, color: 0xffffff, metalness: .06, roughness: .34, clearcoat: .7, clearcoatRoughness: .26, reflectivity: .5, envMapIntensity: .38, flatShading: false,
+      emissive: LIVE, emissiveIntensity: 0, // the switch-on light (wake), off at rest
+    });
+    mats.push(mat); return new THREE.Mesh(geo, mat);
   });
-  const mesh = new THREE.Mesh(buildGeometry(), mat);
-  const group = new THREE.Group(); group.add(mesh); scene.add(group);
+  const group = new THREE.Group(); meshes.forEach((m) => group.add(m)); scene.add(group);
   // light: one key from the top left, a cool fill from the right, a little from below so the lower arms are not dead
   scene.add(new THREE.HemisphereLight(0xffffff, 0x062c1b, .55));
   const key = new THREE.DirectionalLight(0xffffff, 1.35); key.position.set(-160, 240, 260); scene.add(key);
@@ -82,10 +75,19 @@ export function createLogo(canvas, { reduced = false, still = false } = {}) {
   const ro = new ResizeObserver(() => { size(); if (!running) draw(0); }); ro.observe(canvas);
 
   // motion: a slow breath and a turn toward the pointer; everything eased, nothing spins
-  let px = 0, py = 0, rx = RX0, ry = RY0, t = 0, running = false, rafId = 0, last = 0;
+  let px = 0, py = 0, rx = RX0, ry = RY0, t = 0, running = false, rafId = 0, last = 0, wakeT = -9;
   const setPointer = (x, y) => { px = THREE.MathUtils.clamp(x, -.5, .5); py = THREE.MathUtils.clamp(y, -.5, .5); };
+  // the switch-on, chevron by chevron; a wake while one is still playing is ignored, so it always lands as one clean move
+  const WAKE_STEP = .16, WAKE_DUR = .9;
+  const wake = () => { if (reduced) return; if (t - wakeT < WAKE_STEP * 2 + WAKE_DUR) return; wakeT = t; };
+  function switchOn() {
+    for (let k = 0; k < 3; k++) {
+      const u = (t - wakeT - k * WAKE_STEP) / WAKE_DUR, on = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0, e = on * on * (3 - 2 * on);
+      mats[k].emissiveIntensity = .42 * e; meshes[k].position.z = 11 * e; // a lift of its own green, a small step toward the viewer
+    }
+  }
   function draw(dt) {
-    t += dt;
+    t += dt; switchOn();
     const tx = RX0 - py * .34 + Math.sin(t * .5) * .03, ty = RY0 + px * .62 + Math.sin(t * .37) * .06, k = 1 - Math.exp(-dt * 6);
     rx += (tx - rx) * k; ry += (ty - ry) * k;
     group.rotation.set(rx, ry, 0); group.position.y = Math.sin(t * .8) * 2.2;
@@ -102,9 +104,9 @@ export function createLogo(canvas, { reduced = false, still = false } = {}) {
   function snapshot(pxSize = 880) {
     stop(); renderer.setPixelRatio(1); renderer.setSize(pxSize, pxSize, false); camera.aspect = 1; camera.updateProjectionMatrix();
     const vis = 2 * 440 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); group.scale.setScalar((vis * .78) / VIEW.h);
-    group.rotation.set(RX0, RY0, 0); group.position.y = 0; renderer.render(scene, camera);
+    group.rotation.set(RX0, RY0, 0); group.position.y = 0; wakeT = -9; switchOn(); renderer.render(scene, camera);
     const url = canvas.toDataURL('image/png'); W = H = 0; size(); draw(0); return url;
   }
-  function dispose() { stop(); ro.disconnect(); mesh.geometry.dispose(); mat.dispose(); renderer.dispose(); }
-  return { ready, start, stop, setPointer, snapshot, dispose, renderer };
+  function dispose() { stop(); ro.disconnect(); meshes.forEach((m) => m.geometry.dispose()); mats.forEach((m) => m.dispose()); renderer.dispose(); }
+  return { ready, start, stop, setPointer, wake, snapshot, dispose, renderer };
 }

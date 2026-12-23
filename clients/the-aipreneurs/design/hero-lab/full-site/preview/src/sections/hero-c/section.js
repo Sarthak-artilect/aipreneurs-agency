@@ -29,30 +29,30 @@ export function render() {
 
     <div class="c-copy">
       <!-- v3 (owner's brief 2026-12-23 §6): the story told in fewer words; the line itself does the explaining. The
-           opening hero now holds the page's h1, so these are h2s. The last beat names intended outcomes, not results. -->
+           opening hero holds the page's h1, so these are h2s. v4 (same day, evening): the opening beat ("We put AI to
+           work…") moved to the first hero and is gone from here, so the stage opens on Today; Build and Converse carry
+           the owner's words. The last beat names intended outcomes, not results. -->
       <div class="c-lines">
         <div class="c-line is-on" data-beat="0">
-          <p class="c-kicker">AI services agency for D2C brands</p>
-          <h2 class="c-head">We put AI to work for growing brands.</h2>
-          <p class="c-sub">We build your store, automate the manual work and answer your customers.</p>
-        </div>
-        <div class="c-line" data-beat="1">
           <p class="c-kicker c-kicker--hand">Today</p>
           <h2 class="c-head">Your business is growing. Your workload is growing with it.</h2>
+          <p class="c-sub">Orders, replies and store updates are still manual.</p>
+        </div>
+        <div class="c-line" data-beat="1">
+          <p class="c-kicker c-kicker--on">01 Build</p>
+          <h2 class="c-head">Ecommerce built for higher conversions.</h2>
+          <p class="c-sub">Conversion-focused stores and websites designed to turn more visitors into customers.</p>
         </div>
         <div class="c-line" data-beat="2">
-          <p class="c-kicker c-kicker--on">01 Build</p>
-          <h2 class="c-head">Stores built to sell.</h2>
-        </div>
-        <div class="c-line" data-beat="3">
           <p class="c-kicker c-kicker--on">02 Automate</p>
           <h2 class="c-head">Less manual work. More time to grow.</h2>
         </div>
-        <div class="c-line" data-beat="4">
+        <div class="c-line" data-beat="3">
           <p class="c-kicker c-kicker--on">03 Converse</p>
-          <h2 class="c-head">Better customer conversations.</h2>
+          <h2 class="c-head">Better conversations. More opportunities to convert.</h2>
+          <p class="c-sub">AI-powered replies on WhatsApp, chat and phone, with a human when one is needed.</p>
         </div>
-        <div class="c-line" data-beat="5">
+        <div class="c-line" data-beat="4">
           <p class="c-kicker c-kicker--on">Ahead</p>
           <h2 class="c-head">More sales. Higher profit. Lower costs.</h2>
           <p class="c-sub">The outcomes we build toward: a more connected, efficient business.</p>

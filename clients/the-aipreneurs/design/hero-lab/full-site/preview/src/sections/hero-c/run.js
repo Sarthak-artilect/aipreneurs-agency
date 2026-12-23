@@ -34,11 +34,14 @@ function line(root) {
   function bump(v, c, w) { return clamp(1 - Math.abs(v - c) / w, 0, 1); }
 
   // The story, as shares of the scroll. Words change at BEAT; a gate is switched on just after its words arrive.
-  var BEAT = [0.07, 0.21, 0.43, 0.62, 0.79];            // Today, Build, Automate, Converse, Ahead
+  var BEAT = [0.21, 0.43, 0.62, 0.79];                  // Build, Automate, Converse, Ahead (Today is everything before)
   var ON = [0.215, 0.435, 0.625];                       // the three switches
   var CAM = [[0.31, 0.41], [0.53, 0.60], [0.80, 0.93]]; // camera: to gate 2, to gate 3, to the mark
   var LOCK = 0.93;                                      // the three gates are one mark from here
-  // v3 (owner's brief 2026-12-23): the room is white from the first frame (paper = 1 below); the black Today room is gone.
+  // v4 (owner, 2026-12-23 evening): the opening beat is gone (its words open the page in hero-w), so the story's first
+  // 7 % of scroll is cut: progress() maps the stage's scroll onto [.07, 1] and the section is shorter by that share
+  // (section.css: 410vh, was 440vh). Every mark below stays in the old story space. The room: white for Today, black
+  // from the moment Build begins (paper -> 0 over [.19, .27]), the green field for Ahead (unchanged).
 
   // The gates are the logo's own chevrons. K turns logo units into world pixels (gate 1 is 360 world px tall).
   var K = 360 / 179.18, LOGO_STEP = 47.52 * K; // apex to apex in the real mark
@@ -107,7 +110,7 @@ function line(root) {
     trackY = textBottom + 36 + Math.max(0, room - 360 * s) * 0.4 + (62.35 * K + 27) * s;
   }
   // the stage stays pinned for exactly this much scroll
-  function progress() { var max = hero.offsetHeight - stage.offsetHeight; pTarget = max > 0 ? clamp((scrollY - heroTop) / max, 0, 1) : 0; }
+  function progress() { var max = hero.offsetHeight - stage.offsetHeight; pTarget = 0.07 + 0.93 * (max > 0 ? clamp((scrollY - heroTop) / max, 0, 1) : 0); }
 
   function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
   function rgb(a, b, t) { return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))]; }
@@ -115,8 +118,8 @@ function line(root) {
   function gatePath(k, gx, gy, fresh) { var pts = GATES[k], i; if (fresh !== false) ctx.beginPath(); for (i = 0; i < pts.length; i++) { var vx = gx + pts[i][0] * s, vy = gy + pts[i][1] * s; i ? ctx.lineTo(vx, vy) : ctx.moveTo(vx, vy); } ctx.closePath(); }
   var MONO = '500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-  // The room. Three states and two blends between them: night (Today), paper (Next: Build, Automate, Converse), then the
-  // deep green of Ahead. tone(night, paper, ahead) gives any colour its value for the current blend; ink(a) is the text
+  // The room. Three states and two blends between them: paper (Today), night (Next: Build, Automate, Converse), then the
+  // deep green of Ahead (v4; before it the night room came first). tone(night, paper, ahead) gives any colour its value for the current blend; ink(a) is the text
   // and hairline colour at an alpha; brand is the agency green that reads on the current surface (mint on dark, emerald
   // on white).
   // The brand's greens, all from tokens.css: KIT = --brand/--band-2 (the logo on white, the cover), DEEP = --band-3 (the
@@ -134,7 +137,7 @@ function line(root) {
     var c1 = sm(0.80, 0.90, p), c2 = sm(0.83, LOCK, p), k, i;
     // Ahead: the field turns green over [.79, .865] (a shorter turn than before, owner's brief 12 Dec: no half-state); the
     // words and labels flip from black to white at [.83, .855], once the field is dark enough to carry white.
-    ahead = ss(0.79, 0.865, p); paper = 1; inkT = ss(0.83, 0.855, p) * paper + ahead * (1 - paper);
+    ahead = ss(0.79, 0.865, p); paper = 1 - ss(0.19, 0.27, p); inkT = ss(0.83, 0.855, p) * paper + ahead * (1 - paper);
     inkRGB = tone3(WHITE, BLACK, WHITE, inkT); brandRGB = tone3(MINT, EMERALD, MINT, inkT); stampRGB = tone3(LIVE, EMERALD, EMERALD);
     white = ss(0.82, 0.88, p); // the mark turns white as the field turns green (white on brand green, as the cover)
     gateHi = rgb(rgb(LIVE, rgb(KIT, GLOW, 0.3), paper), WHITE, white); gateLo = rgb(rgb(DEEP, KIT, paper), WHITE, white);
@@ -251,7 +254,7 @@ function line(root) {
     }
 
     // words: one block on screen at a time; the chapter tag counts chevrons the way the site's chapter tags do
-    var b = p < BEAT[0] ? 0 : p < BEAT[1] ? 1 : p < BEAT[2] ? 2 : p < BEAT[3] ? 3 : p < BEAT[4] ? 4 : 5, c = p < BEAT[1] ? 1 : p < BEAT[4] ? 2 : 3;
+    var b = p < BEAT[0] ? 0 : p < BEAT[1] ? 1 : p < BEAT[2] ? 2 : p < BEAT[3] ? 3 : 4, c = p < BEAT[0] ? 1 : p < BEAT[3] ? 2 : 3;
     if (b !== beat) { beat = b; lines.forEach(function (el, n) { el.classList.toggle('is-on', n === b); el.classList.toggle('is-past', n < b); }); }
     if (c !== chap) { chap = c; stage.dataset.n = c; chapWord.textContent = ['Today', 'Next', 'Ahead'][c - 1]; words.forEach(function (el) { el.classList.toggle('is-on', +el.dataset.w === c); }); }
     var shift = -p * W * 0.5; words.forEach(function (el, n) { el.style.transform = 'translate3d(' + (shift + n * W * 0.22 + W * 0.04) + 'px,0,0)'; });

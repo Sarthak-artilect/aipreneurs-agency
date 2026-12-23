@@ -91,6 +91,22 @@ if (which === 'baseline') {
     await g(2); await g(3); await wait(600);
     await tap(344, 50); await wait(1200); // Menu again: the sheet closes
   }
+} else if (which === 'v4' || which === 'gloss-v4' || which === 'logo-v4') { // 23 Dec evening: the entry with the pass of light (gloss-v4 stops there), the mark woken by the pointer (logo-v4 stops there), then the whole white -> black -> green transformation into the offer
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(which === 'gloss-v4' ? 5200 : 4600);
+  if (which === 'gloss-v4') { /* the sweep ran once; nothing else */ }
+  else {
+    const [lx, ly] = await mid('.hw__logo');
+    if (!phone) { await pg.mouse.move(lx + 420, ly + 300); await wait(300); await to(lx - 20, ly + 10, 900); await wait(2200); await to(lx + 300, ly - 120, 1200); await wait(500); await to(lx + 500, ly + 320, 900); await wait(900); await to(lx - 10, ly - 10, 800); await wait(2400); }
+    else { await tap(lx, ly); await wait(2600); }
+    if (which === 'logo-v4') { if (!phone) { const [bx, by] = await mid('.hw__book'); await to(bx, by, 700); } await wait(900); }
+    else {
+      const m = await pg.evaluate(() => { const h = document.getElementById('hero'), s = document.getElementById('stage'); return { top: h.getBoundingClientRect().top + scrollY, H: h.offsetHeight - s.offsetHeight }; });
+      await glide(m.top, 2200); await wait(1800); // Today, white
+      for (const [p, ms, hold] of [[0.16, 1600, 1800], [0.40, 2400, 1200], [0.45, 900, 2400], [0.60, 1900, 1000], [0.66, 900, 2400], [0.975, 3600, 3000]]) { await glide(m.top + m.H * p, ms); await wait(hold); }
+      const o = await pg.evaluate(() => document.getElementById('offer').getBoundingClientRect().top + scrollY);
+      await glide(o, 2400); await wait(2000);
+    }
+  }
 } else if (which === 'c-final') { // the whole scroll, start to finish: rest, Today, the three switches (each seen by hand first), the mark, the next section
   await pg.goto(`${base}/c-final/`); await wait(2800); // no pointer in this one: nothing in the hero needs it, and the marker would sit on the line
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);

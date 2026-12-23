@@ -2,8 +2,9 @@
 // Site header, v3 (owner's brief 2026-12-23, "Premium interactive navigation"; interaction pattern studied on
 // thatworks.agency, drawn and written here): one floating pill, centred, on every page and at every scroll. Inside it:
 // the real »» AiPreneurs wordmark left, three groups in the middle (Services, Our Work, Company), "Book a call" right.
-// A group opens *inside* the pill: the pill grows downward into a panel (no detached mega menu) with a tile on the left
-// and the group's destinations on the right, each with its one-line description from lib/content.js. Hover or focus
+// A group opens *inside* the pill: the pill grows downward into a panel (no detached mega menu) holding the group's
+// destinations in two columns, each with its one-line description from lib/content.js. (v4, owner 23 Dec evening: the
+// picture tiles that sat on the left are gone; links, short lines and type carry the panel.) Hover or focus
 // opens on a desktop pointer, click toggles (touch laptops), Esc closes and returns focus, tabbing out closes, the
 // pointer leaving the pill closes after a short grace. Only destinations that exist on this site are listed: the five
 // services (#pillar-*), the five case plates (#plate-*) and the film (#reel), the team (#team), process, FAQ, contact,
@@ -13,25 +14,25 @@
 // Phone (< 1024 px): wordmark + Menu; the menu is a full-screen sheet with the same three groups as tap-to-open
 // <details>, the CTA and the city. Esc and Close shut it; focus moves in and back.
 // Anchor ids every page builder must use: #services #process #work #team #faq #reel.
-import { wordmarkSvg, markSvg } from '../../lib/logo.js';
+import { wordmarkSvg } from '../../lib/logo.js';
 import { brand, cta, bookAttrs } from '../../lib/brand.js';
-import { pillars, pillarsIntro, cases, casesIntro, reel, founder, process as proc, faqIntro } from '../../lib/content.js';
-import { route, homeAnchor, PAGE, media, escapeHtml as e } from '../../lib/data.js';
+import { pillars, cases, reel, process as proc, faqIntro } from '../../lib/content.js';
+import { route, homeAnchor, PAGE, escapeHtml as e } from '../../lib/data.js';
 
 const chev = '<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const down = '<svg class="nav__down" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-/** The three groups: label, the tile (a destination in its own right) and the list. All text from lib/content.js. */
+/** The three groups: label, the group's own destination (the phone sheet's first link) and the list. All text from lib/content.js. */
 export function groups() {
   return [
     {
       id: 'services', label: 'Services',
-      tile: { href: homeAnchor('services'), kicker: 'Services', title: pillarsIntro.title, line: pillarsIntro.sub, art: 'mark' },
-      items: pillars.map((p) => ({ href: homeAnchor(`pillar-${p.id}`), title: p.word, line: p.line })),
+      tile: { href: homeAnchor('services') },
+      items: [{ href: homeAnchor('services'), title: 'All services', line: 'Five ways in, one place to start.' }, ...pillars.map((p) => ({ href: homeAnchor(`pillar-${p.id}`), title: p.word, line: p.line }))],
     },
     {
       id: 'work', label: 'Our Work',
-      tile: { href: homeAnchor('work'), kicker: 'Our Work', title: casesIntro.title, line: 'Live work, built and running for brands today.', art: 'plates' },
+      tile: { href: homeAnchor('work') },
       items: [
         ...cases.map((c, i) => ({ href: homeAnchor(`plate-${i}`), title: c.title, line: c.eyebrow })),
         { href: homeAnchor('reel'), title: reel.label, line: 'Spec work: a short film made with AI.' },
@@ -39,7 +40,7 @@ export function groups() {
     },
     {
       id: 'company', label: 'Company',
-      tile: { href: homeAnchor('team'), kicker: founder.eyebrow, title: founder.name, line: founder.role, art: 'founder' },
+      tile: { href: homeAnchor('team') },
       items: [
         { href: homeAnchor('team'), title: 'Meet the team', line: 'Who you work with, and where they come from.' },
         { href: homeAnchor('process'), title: 'How it works', line: proc.title },
@@ -51,21 +52,11 @@ export function groups() {
   ];
 }
 
-function tileArt(kind) {
-  if (kind === 'mark') return `<span class="nav__art nav__art--mark" aria-hidden="true">${markSvg({ cls: 'nav__artMark' })}</span>`;
-  if (kind === 'founder') return `<span class="nav__art nav__art--founder" aria-hidden="true"><img src="${media(founder.imgSmall)}" width="420" height="392" alt="" loading="lazy" decoding="async"></span>`;
-  return `<span class="nav__art nav__art--plates" aria-hidden="true"><i></i><i></i><i></i></span>`;
-}
-
 function group(g) {
   const items = g.items.map((it) => `<li><a class="nav__row" href="${it.href}"${it.external ? ' target="_blank" rel="noopener"' : ''}${it.current ? ' aria-current="page"' : ''}>
         <b>${e(it.title)}${it.external ? ' <span aria-hidden="true">↗</span>' : ''}</b><span>${e(it.line)}</span></a></li>`).join('');
   return `
       <section class="nav__group" data-group="${g.id}" aria-label="${e(g.label)}">
-        <a class="nav__tile nav__tile--${g.tile.art}" href="${g.tile.href}">
-          ${tileArt(g.tile.art)}
-          <span class="nav__tileText"><small>${e(g.tile.kicker)}</small><b>${e(g.tile.title)}</b><span>${e(g.tile.line)}</span></span>
-        </a>
         <ul class="nav__list" role="list">${items}</ul>
       </section>`;
 }
@@ -76,7 +67,7 @@ function sheetGroup(g, i) {
         <summary class="site-menu__sum">${e(g.label)}${down}</summary>
         <ul role="list" class="site-menu__list">
           <li><a class="site-menu__link" href="${g.tile.href}">${e(g.id === 'company' ? 'Meet the team' : g.id === 'work' ? 'All work' : 'All services')}</a></li>
-          ${g.items.filter((it) => !(g.id === 'company' && it.href === g.tile.href)).map((it) => `<li><a class="site-menu__link" href="${it.href}"${it.external ? ' target="_blank" rel="noopener"' : ''}>${e(it.title)}</a></li>`).join('')}
+          ${g.items.filter((it) => it.href !== g.tile.href).map((it) => `<li><a class="site-menu__link" href="${it.href}"${it.external ? ' target="_blank" rel="noopener"' : ''}>${e(it.title)}</a></li>`).join('')}
         </ul>
       </details>`;
 }
