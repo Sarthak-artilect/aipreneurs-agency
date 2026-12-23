@@ -133,17 +133,18 @@ function line(root) {
   function brand(a) { return 'rgba(' + brandRGB[0] + ',' + brandRGB[1] + ',' + brandRGB[2] + ',' + a + ')'; }
 
   var beat = -1, chap = 0, lastBg = '', lastVars = '', lastScheme = '', lastRoom = '';
-  // The arrival (owner, 23 Dec): the first time the stage fills the screen, Today is built in front of the visitor in
-  // under two seconds: the TODAY tag and the ghost word first, then the order line drawn left to right, then the gate's
-  // chevron, then the headline. arrT is the story clock at that moment; before it nothing of the scene is on the canvas.
-  // A page opened part-way in (or with reduced motion) skips it. arrPhase steps the CSS classes once each.
-  var arrived = false, arrT = 0, arrPhase = 0;
-  function arrive(instant) { if (arrived) return; arrived = true; arrT = instant ? now - 9 : now; if (instant) { arrPhase = 2; stage.classList.remove('is-arriving'); } }
+  // The rush (owner's brief via ChatGPT, 23 Dec night, "animate the business problem, not the interface"): the Today
+  // composition is complete and still when the stage comes up the screen; only the work moves. The first time the stage
+  // is 70 % on screen the orders pour in from the left, fast, and pile up behind the gate still run by hand: the one
+  // nearest the gate lands first (.1 to .55 s), the ones behind it later (up to .9 s), so the queue closes up in front
+  // of the visitor. It is a draw-time offset from each parcel's true position that decays to zero, so the simulation,
+  // the camera and the clocks never change and the hand-over has no seam. A page opened part-way in, or with reduced
+  // motion, shows the queue as it is; a fast scroll toward Build resolves the offset early (settle, below).
+  var arrived = false, arrT = 0;
+  function arrive(instant) { if (arrived) return; arrived = true; arrT = instant ? now - 9 : now; }
   function draw(p) {
     var c1 = sm(0.80, 0.90, p), c2 = sm(0.83, LOCK, p), k, i;
-    var tA = arrived ? now - arrT : 0, aLine = ss(0.22, 0.72, tA), aGate = ss(0.62, 1.1, tA);
-    if (arrived && arrPhase < 1) { arrPhase = 1; stage.classList.add('is-arr1'); }
-    if (arrPhase < 2 && tA >= 1.0) { arrPhase = 2; stage.classList.remove('is-arriving'); }
+    var tA = arrived ? now - arrT : -1, settle = 1 - ss(0.14, 0.2, p), rushing = tA < 1 && settle > 0;
     // Ahead: the field turns green over [.79, .865] (a shorter turn than before, owner's brief 12 Dec: no half-state); the
     // words and labels flip from black to white at [.83, .855], once the field is dark enough to carry white.
     ahead = ss(0.79, 0.865, p); paper = 1 - ss(0.19, 0.27, p); inkT = ss(0.83, 0.855, p) * paper + ahead * (1 - paper);
@@ -176,8 +177,6 @@ function line(root) {
       grd.addColorStop(0, 'rgba(' + hc + ',' + gl + ')'); grd.addColorStop(1, 'rgba(' + hc + ',0)'); ctx.fillStyle = grd; ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
     }
 
-    // arrival: the line and the work on it are drawn out left to right
-    if (aLine < 1) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * aLine, H); ctx.clip(); }
     // the line itself: grey where work waits; green and moving after a gate that is on, drawn out from the gate as it switches
     ctx.lineWidth = 1; ctx.strokeStyle = ink(0.2); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(0, trackY + 0.5); ctx.lineTo(W, trackY + 0.5); ctx.stroke();
     for (k = 0; k < 3; k++) {
@@ -196,9 +195,15 @@ function line(root) {
     var LBL0 = tone3([88, 88, 88], [255, 255, 255], WHITE), LBL3 = tone3([64, 124, 95], [255, 255, 255], WHITE), LINE0 = tone3([26, 26, 26], [190, 190, 186], [150, 180, 162]);
     var edgeA = lerp(lerp(0.28, 0.16, paper), 0, ahead), stampA = lerp(lerp(0.62, 0.9, paper), 0, ahead);
     for (i = 0; i < P.length; i++) {
-      var q = P[i], pw = q.w * s, ph = q.h * s, px = X(q.x) - pw / 2, py = trackY - ph; if (px > W + 20 || px + pw < -20) continue;
+      var q = P[i], pw = q.w * s, ph = q.h * s, px = X(q.x) - pw / 2, py = trackY - ph;
+      var rushA = 1;
+      if (rushing) { // the rush: the work still before the gate pours in, nearest the gate first; what is already through just fades up
+        if (q.x < g[0] - STOP + 1) { var dG = clamp((g[0] - q.x) * s / ax, 0, 1); px -= W * (1 - out3((tA - 0.1 - 0.35 * dG) / 0.45)) * settle; }
+        else rushA = 1 - (1 - ss(0.1, 0.5, tA)) * settle;
+      }
+      if (px > W + 20 || px + pw < -20 || rushA < 0.02) continue;
       var pop = clamp((now - q.stT) / 0.45, 0, 1), f3 = q.st / 3;
-      var hide = ss(0.72, 1, c2), seen = hide > 0.01 ? 1 - hide * (1 - Math.max(ss(g[0] - 50, g[0] - 110, q.x), ss(g[2] - 40, g[2] + 30, q.x))) : 1; if (seen < 0.02) continue; ctx.globalAlpha = seen;
+      var hide = ss(0.72, 1, c2), seen = hide > 0.01 ? 1 - hide * (1 - Math.max(ss(g[0] - 50, g[0] - 110, q.x), ss(g[2] - 40, g[2] + 30, q.x))) : 1; if (seen < 0.02) continue; ctx.globalAlpha = seen * rushA;
       rr(px, py, pw, ph, 3 * s); ctx.fillStyle = mix(BODY0, BODY3, f3); ctx.fill();
       ctx.lineWidth = 1; ctx.strokeStyle = q.st ? brand(stampA + (0.38 * (1 - pop)) * (1 - ahead)) : ink(edgeA); ctx.stroke();
       var tpw = Math.max(5 * s, pw * 0.11), lbw = pw * 0.4, lbh = Math.max(11 * s, ph * 0.3), lbx = px + pw - lbw - 6 * s, lby = py + ph - lbh - 6 * s;
@@ -214,12 +219,10 @@ function line(root) {
       }
     }
     ctx.globalAlpha = 1;
-    if (aLine < 1) ctx.restore();
 
     // gates, drawn over the work: an outline while the work is done by hand; switched on, the green runs through the
-    // chevron from tail to tip and stays. On arrival the gate (its status first, then the chevron) is wiped in from the top.
+    // chevron from tail to tip and stays
     ctx.textBaseline = 'alphabetic';
-    if (aGate < 1) { ctx.save(); ctx.beginPath(); ctx.rect(0, gy - 200 * s, W, 460 * s * aGate); ctx.clip(); }
     for (k = 0; k < 3; k++) {
       var gx = X(g[k]), t = sw[k], on = ss(0.3, 0.9, t), wipe = out3((t - 0.05) / 0.6);
       if (gx < -260 * s || gx > W + 260 * s) continue;
@@ -256,7 +259,6 @@ function line(root) {
       }
       ctx.globalAlpha = 1;
     }
-    if (aGate < 1) ctx.restore();
 
     // the mark locks: one pass of light across the three chevrons, once
     var u = (now - lockT) / 1.15;
@@ -287,7 +289,7 @@ function line(root) {
     if (!running) return; rafId = 0;
     var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
     pS += (pTarget - pS) * (1 - Math.exp(-dt * 8)); if (Math.abs(pTarget - pS) < 0.0004) pS = pTarget;
-    if (!arrived && scrollY > heroTop - H * 0.45) arrive(false); // the arrival starts once the stage is 55 % up the screen
+    if (!arrived && scrollY > heroTop - H * 0.3) arrive(false); // the rush starts once the stage is 70 % up the screen
     switches(pS, dt); draw(pS); step(dt); rafId = requestAnimationFrame(frame);
   }
   function start() { if (running) return; running = true; last = performance.now(); if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
@@ -300,8 +302,7 @@ function line(root) {
     addEventListener('resize', stillFrame); if (document.fonts && document.fonts.ready) document.fonts.ready.then(stillFrame); return;
   }
   size(); progress(); pS = pTarget;
-  // opened at the top: hold the scene back until the stage fills the screen, then build it (the arrival); opened part-way in: it is simply there
-  if (pTarget > 0.12) arrive(true); else stage.classList.add('is-arriving');
+  if (pTarget > 0.12) arrive(true); // opened part-way in: the queue is simply there; opened at the top: it rushes in on the first scroll
   switches(pS, 99); locked = pS >= LOCK; draw(pS);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); });
   // a phone's address bar sliding away changes the window height by a little and nothing else: not a reason to re-lay the scene

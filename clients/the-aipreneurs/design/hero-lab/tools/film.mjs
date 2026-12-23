@@ -107,6 +107,13 @@ if (which === 'baseline') {
       await glide(o, 2400); await wait(2000);
     }
   }
+} else if (which === 'rush-v5') { // 23 Dec night: the rush. Slow scroll into the stage (the orders pour in and pile up), back out and in again (no second rush), then a fresh page and a fast scroll straight toward Build (the rush resolves early)
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(2600);
+  const m = await pg.evaluate(() => { const h = document.getElementById('hero'), s = document.getElementById('stage'); return { top: h.getBoundingClientRect().top + scrollY, H: h.offsetHeight - s.offsetHeight }; });
+  await glide(m.top, 1500); await wait(2200);
+  await glide(0, 900); await wait(700); await glide(m.top, 900); await wait(1400);
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(2400);
+  await glide(m.top + m.H * 0.2, 650); await wait(1800);
 } else if (which === 'c-final') { // the whole scroll, start to finish: rest, Today, the three switches (each seen by hand first), the mark, the next section
   await pg.goto(`${base}/c-final/`); await wait(2800); // no pointer in this one: nothing in the hero needs it, and the marker would sit on the line
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);
