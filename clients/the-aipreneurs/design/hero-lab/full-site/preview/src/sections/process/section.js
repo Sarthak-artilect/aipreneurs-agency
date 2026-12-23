@@ -16,7 +16,7 @@ const pad = (n) => String(n).padStart(2, '0');
 
 export function render() {
   return `
-<section class="process" id="process" data-section="process" data-scheme="night" data-chapter="2" aria-labelledby="process-title">
+<section class="process" id="process" data-section="process" data-scheme="paper" data-chapter="2" aria-labelledby="process-title">
   <header class="process__head">
     <p class="t-label">How it works</p>
     <h2 class="process__title t-h2" id="process-title">${escapeHtml(process.title)}</h2>

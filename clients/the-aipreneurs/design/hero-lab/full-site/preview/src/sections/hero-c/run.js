@@ -10,9 +10,8 @@
 //           logo landed), and the mark goes white on the green field, as the wordmark is white on the green cover.
 //   Owner, 12 Dec evening: the green opening cover (restored that afternoon) is off again; the Ahead field is the sunset
 //           gradient the statement section had (band-0 -> band-4 -> night), rising from under the line (--c-ahead in CSS).
-//   film(): the tower film after the offer, as hero-d ran it (same numbers): the frame grows from .4 to full screen as
-//           its section comes up, the film plays only while it is near the screen, and the site header is told which
-//           surface is under it (paper on the offer, night on the film), as lib/scheme.js does elsewhere.
+//   v3 (owner's brief 2026-12-23): the room is white from the first frame; the tower film and film() are gone, the offer
+//           after the hero is a plain section the scheme watcher handles.
 // One loop, one owner (fix 2026-12-11): the scene loop is started and stopped through start()/stop() only, which cancel
 // the pending frame. Before, the stage leaving the screen and the tab being hidden each set a flag and re-queued a frame
 // on return, so a frame still queued from before the pause ran alongside the new one: two loops, then three, each
@@ -39,7 +38,7 @@ function line(root) {
   var ON = [0.215, 0.435, 0.625];                       // the three switches
   var CAM = [[0.31, 0.41], [0.53, 0.60], [0.80, 0.93]]; // camera: to gate 2, to gate 3, to the mark
   var LOCK = 0.93;                                      // the three gates are one mark from here
-  var PAPER = [0.19, 0.27];                             // the room turns white as the first gate switches on (Next)
+  // v3 (owner's brief 2026-12-23): the room is white from the first frame (paper = 1 below); the black Today room is gone.
 
   // The gates are the logo's own chevrons. K turns logo units into world pixels (gate 1 is 360 world px tall).
   var K = 360 / 179.18, LOGO_STEP = 47.52 * K; // apex to apex in the real mark
@@ -135,7 +134,7 @@ function line(root) {
     var c1 = sm(0.80, 0.90, p), c2 = sm(0.83, LOCK, p), k, i;
     // Ahead: the field turns green over [.79, .865] (a shorter turn than before, owner's brief 12 Dec: no half-state); the
     // words and labels flip from black to white at [.83, .855], once the field is dark enough to carry white.
-    ahead = ss(0.79, 0.865, p); paper = ss(PAPER[0], PAPER[1], p); inkT = ss(0.83, 0.855, p) * paper + ahead * (1 - paper);
+    ahead = ss(0.79, 0.865, p); paper = 1; inkT = ss(0.83, 0.855, p) * paper + ahead * (1 - paper);
     inkRGB = tone3(WHITE, BLACK, WHITE, inkT); brandRGB = tone3(MINT, EMERALD, MINT, inkT); stampRGB = tone3(LIVE, EMERALD, EMERALD);
     white = ss(0.82, 0.88, p); // the mark turns white as the field turns green (white on brand green, as the cover)
     gateHi = rgb(rgb(LIVE, rgb(KIT, GLOW, 0.3), paper), WHITE, white); gateLo = rgb(rgb(DEEP, KIT, paper), WHITE, white);
@@ -152,7 +151,8 @@ function line(root) {
       hero.style.setProperty('--c-vig', (1 - onPaper).toFixed(2)); hero.style.setProperty('--c-paper', onPaper.toFixed(2)); hero.style.setProperty('--c-ahead', ahead.toFixed(2));
     }
     var scheme = paper > 0.5 && ahead < 0.5 ? 'paper' : 'night'; // the header goes dark as soon as the field does
-    if (scheme !== lastScheme) { lastScheme = scheme; hero.dataset.scheme = scheme; setHeaderScheme(scheme); } // data-scheme follows the room: the scroll cursor disc reads it for its ink
+    if (scheme !== lastScheme) { lastScheme = scheme; hero.dataset.scheme = scheme; } // data-scheme follows the room: the scroll cursor disc reads it for its ink
+    var st = stage.getBoundingClientRect().top; if (st <= 42 && st + H > 42) setHeaderScheme(scheme); // the header follows the room only while the stage is under it (the sections before and after have their own watcher)
     var room = ahead > 0.5 ? 'field' : scheme; if (room !== lastRoom) { lastRoom = room; hero.dataset.room = room; } // the button's own variant on the green field
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
 
@@ -292,52 +292,4 @@ function line(root) {
   addEventListener('pageshow', function (e) { if (e.persisted) { size(); progress(); if (inView && !document.hidden) start(); } }); // back from the bfcache
 }
 
-function film(root) {
-  const filmSec = root.querySelector('#filmSec'), grow = root.querySelector('#grow'), pin = grow.querySelector('.hd-grow__pin');
-  const frame = root.querySelector('#frame'), end = root.querySelector('#end'), video = root.querySelector('#film');
-  const phone = matchMedia('(max-width: 767px)').matches;
-  const S0 = phone ? 0.5 : 0.4, TY0 = phone ? -60 : -100, LEAD = 0.55; // start scale, start lift, lead-in (share of the viewport)
-  video.src = phone ? 'media/hero-1080-sharp.mp4' : 'media/hero-1440.mp4'; video.load();
-  video.addEventListener('playing', () => video.classList.add('is-on'));
-  let playing = false;
-  const play = (v) => { if (v === playing) return; playing = v; if (v) video.play().catch(() => {}); else video.pause(); };
-
-  let vh = innerHeight, STRIP = 72, offerTop = 0, growTop = 0, growH = 1, sy = 0, gT = 0, g = -1, lastG = -1, lastSurf = '', then = performance.now();
-  function measure() {
-    vh = pin.clientHeight || innerHeight;
-    STRIP = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
-    const y = scrollY; growTop = grow.getBoundingClientRect().top + y; growH = grow.offsetHeight; offerTop = filmSec.getBoundingClientRect().top + y;
-  }
-  function read() { sy = scrollY; gT = clamp((vh * LEAD - (growTop - sy)) / (vh * LEAD)); }
-  addEventListener('scroll', read, { passive: true });
-  addEventListener('resize', () => { measure(); read(); lastG = -1; }, { passive: true });
-  addEventListener('load', () => { measure(); read(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); read(); });
-  measure(); read();
-
-  // One loop here too, started once; it only paints when its number changed, and it never touches the hero's range.
-  let rafId = 0;
-  function tick(now) {
-    const dt = Math.min(0.05, Math.max(0, (now - then) / 1000)); then = now;
-    const k = 1 - Math.exp(-dt * 11);
-    g = g < 0 ? gT : Math.abs(gT - g) < 0.0003 ? gT : g + (gT - g) * k;
-    // the site header reads the surface under its middle line. Above the offer the hero's own loop owns the header
-    // (it goes black, white, green); past this section the scheme watcher takes over again.
-    const mid = sy + STRIP / 2, surf = mid < offerTop ? null : mid < growTop ? 'paper' : mid < growTop + growH ? 'night' : null;
-    if (surf && surf !== lastSurf) { lastSurf = surf; setHeaderScheme(surf); } else if (!surf) lastSurf = null;
-    // the film frame: .4 -> 1 as its section comes up, then it holds for a screen
-    if (g !== lastG) {
-      lastG = g; const s = lerp(S0, 1, g);
-      frame.style.transform = `translate3d(0,${(lerp(TY0, 0, g) * (vh / 900)).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
-      frame.style.borderRadius = `${((1 - g) * 14 / s).toFixed(1)}px`;
-      end.style.opacity = clamp((g - 0.9) / 0.1);
-    }
-    const gt = growTop - sy; play(gt < vh * 1.1 && gt + growH > 0);
-    rafId = requestAnimationFrame(tick);
-  }
-  const startTick = () => { if (rafId) cancelAnimationFrame(rafId); then = performance.now(); rafId = requestAnimationFrame(tick); };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; play(false); } else startTick(); });
-  startTick();
-}
-
-export function run(root) { line(root); film(root); }
+export function run(root) { line(root); }

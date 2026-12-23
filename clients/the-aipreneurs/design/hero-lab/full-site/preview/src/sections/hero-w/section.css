@@ -1,0 +1,49 @@
+/* hero-w: the white opening. One screen, everything centred, generous air. No text under 14 px. */
+.hw { --logo-h: clamp(136px, 14vw, 200px); position: relative; min-height: 100svh; display: grid; align-content: center; justify-items: center; text-align: center;
+  padding: calc(var(--header-h) + 4svh) var(--gutter) calc(10svh + 24px); background: var(--paper); color: var(--ink); overflow: clip; isolation: isolate; }
+/* a soft wash of light behind the object: white in the middle, a quiet grey toward the edges (never a flat page) */
+.hw__wash { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(72% 58% at 50% 42%, #ffffff 0%, #fbfbfa 45%, #f1f1ef 100%); }
+.hw__in { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(14px, 2.2svh, 24px); max-width: 980px; }
+
+/* the object: the still underneath, the live canvas on top once it has drawn its first frame */
+.hw__logo { position: relative; width: calc(var(--logo-h) * 1.1); height: calc(var(--logo-h) * 1.1); margin-bottom: clamp(6px, 1.6svh, 18px); }
+.hw__still, .hw__gl { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.hw__still { object-fit: contain; transition: opacity .5s var(--ease-out); }
+.hw__gl { opacity: 0; transition: opacity .5s var(--ease-out); }
+.hw__logo.is-live .hw__gl { opacity: 1; }
+.hw__logo.is-live .hw__still { opacity: 0; }
+/* a soft contact shadow under it, so it stands on the page rather than floats in a void */
+.hw__shadow { position: absolute; left: 50%; bottom: -9%; width: 68%; height: 12%; translate: -50% 0; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 46 28 / .26), rgb(0 46 28 / .08) 55%, transparent 72%); filter: blur(6px); transform: scaleX(var(--sh, 1)); opacity: var(--sho, 1); }
+
+.hw__title { max-width: 13ch; font: 500 clamp(40px, 5.9vw, 92px)/.98 var(--display); letter-spacing: -.035em; text-wrap: balance; color: #0a0a0a; }
+.hw__sub { max-width: 36ch; font: 400 clamp(17px, 1.3vw, 21px)/1.45 var(--body); color: var(--ink-paper-dim); text-wrap: balance; }
+.hw__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(4px, 1svh, 10px); }
+.hw__book, .hw__more { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; font: 600 16px/1 var(--body); text-decoration: none;
+  transition: background-color .3s var(--ease-out), color .3s var(--ease-out), transform .2s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s var(--ease-out); }
+.hw__book { background: var(--cta); color: #fff; box-shadow: 0 10px 24px -12px rgb(0 96 60 / .55); }
+.hw__book:hover { background: var(--cta-hover); box-shadow: 0 14px 28px -12px rgb(0 96 60 / .6); }
+.hw__more { background: #fff; color: #0a0a0a; border: 1px solid rgb(0 0 0 / .12); }
+.hw__more:hover { border-color: #0a0a0a; }
+.hw__book:active, .hw__more:active { transform: scale(.97); }
+.hw__micro { font: 500 14px/1.2 var(--mono); letter-spacing: .04em; color: var(--ink-paper-dim); }
+.hw__scroll { position: absolute; z-index: 1; left: 50%; bottom: clamp(16px, 3svh, 28px); translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-paper-dim); }
+.hw__scroll b { width: 28px; height: 28px; border: 1px solid rgb(0 0 0 / .22); border-radius: 50%; display: grid; place-items: center; font: 400 14px/1 var(--body); }
+
+/* entry (run.js): the pieces arrive once, from a little below. The markup carries is-arriving so the first paint is
+   already hidden (no flash before the script); the script removes it as the entry starts. If the script never comes,
+   the failsafe animation shows everything at 2.5 s; without JS at all the html.js guard shows it at once. */
+html.js .hw.is-arriving :is(.hw__logo, .hw__title, .hw__sub, .hw__cta, .hw__micro) { opacity: 0; animation: hw-failsafe 0s 2.5s forwards; }
+@keyframes hw-failsafe { to { opacity: 1; } }
+
+@media (max-width: 767px) {
+  .hw { --logo-h: clamp(120px, 34vw, 160px); padding-bottom: calc(8svh + 24px); }
+  .hw__title { font-size: clamp(36px, 10.4vw, 48px); max-width: 12ch; }
+  .hw__sub { font-size: 17px; max-width: 30ch; }
+  .hw__cta { width: 100%; flex-direction: column; }
+  .hw__book, .hw__more { width: 100%; }
+  .hw__scroll { display: none; }
+}
+@media (max-height: 640px) and (min-width: 768px) { .hw { --logo-h: 120px; } .hw__title { font-size: clamp(36px, 4.6vw, 60px); } }
+@media (prefers-reduced-motion: reduce) { .hw__still, .hw__gl, .hw__book, .hw__more { transition: none; } html.js .hw.is-arriving :is(.hw__logo, .hw__title, .hw__sub, .hw__cta, .hw__micro) { opacity: 1; animation: none; } }

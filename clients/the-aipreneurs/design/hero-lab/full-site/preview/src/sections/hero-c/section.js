@@ -10,7 +10,6 @@
 // The root carries .hero__runway: the phone's sticky button (sections/sticky-cta) waits for the end of that element.
 import './section.css';
 import { bookAttrs, cta } from '../../lib/brand.js';
-import { ROOT } from '../../lib/data.js';
 import { MARK_POLYGONS, MARK_VIEWBOX } from '../../lib/logo.js';
 
 export const name = 'hero-c';
@@ -20,7 +19,7 @@ const mark = `<svg viewBox="${MARK_VIEWBOX}" aria-hidden="true" focusable="false
 
 export function render() {
   return `<div class="hc-root hero__runway" id="top" data-section="hero-c">
-<section class="c-hero" id="hero" data-scheme="night" data-scheme-manual data-cursor="Scroll" aria-label="What we do">
+<section class="c-hero" id="hero" data-scheme="paper" data-room="paper" data-scheme-manual data-cursor="Scroll" aria-label="What we do">
   <div class="c-stage" id="stage" data-n="1">
     <div class="c-hue" aria-hidden="true"></div>
     <p class="c-word is-on" data-w="1" aria-hidden="true">Today</p>
@@ -29,36 +28,34 @@ export function render() {
     <canvas id="scene" aria-hidden="true"></canvas>
 
     <div class="c-copy">
+      <!-- v3 (owner's brief 2026-12-23 §6): the story told in fewer words; the line itself does the explaining. The
+           opening hero now holds the page's h1, so these are h2s. The last beat names intended outcomes, not results. -->
       <div class="c-lines">
         <div class="c-line is-on" data-beat="0">
           <p class="c-kicker">AI services agency for D2C brands</p>
-          <h1 class="c-head">We put AI to work for growing brands.</h1>
+          <h2 class="c-head">We put AI to work for growing brands.</h2>
           <p class="c-sub">We build your store, automate the manual work and answer your customers.</p>
         </div>
         <div class="c-line" data-beat="1">
           <p class="c-kicker c-kicker--hand">Today</p>
           <h2 class="c-head">Your business is growing. Your workload is growing with it.</h2>
-          <p class="c-sub">Manual processes, missed sales opportunities and repetitive customer queries limit how efficiently you can scale.</p>
         </div>
         <div class="c-line" data-beat="2">
           <p class="c-kicker c-kicker--on">01 Build</p>
-          <h2 class="c-head">Stores and websites that work for your brand.</h2>
-          <p class="c-sub">Conversion-focused ecommerce experiences designed around your products and customers.</p>
+          <h2 class="c-head">Stores built to sell.</h2>
         </div>
         <div class="c-line" data-beat="3">
           <p class="c-kicker c-kicker--on">02 Automate</p>
           <h2 class="c-head">Less manual work. More time to grow.</h2>
-          <p class="c-sub">We automate repetitive tasks and everyday business operations.</p>
         </div>
         <div class="c-line" data-beat="4">
           <p class="c-kicker c-kicker--on">03 Converse</p>
-          <h2 class="c-head">Every customer conversation matters.</h2>
-          <p class="c-sub">AI-powered assistance across WhatsApp, chat and phone, with a human when one is needed.</p>
+          <h2 class="c-head">Better customer conversations.</h2>
         </div>
         <div class="c-line" data-beat="5">
           <p class="c-kicker c-kicker--on">Ahead</p>
           <h2 class="c-head">More sales. Higher profit. Lower costs.</h2>
-          <p class="c-sub">A more connected, efficient business, built to scale.</p>
+          <p class="c-sub">The outcomes we build toward: a more connected, efficient business.</p>
         </div>
       </div>
     </div>
@@ -73,23 +70,16 @@ export function render() {
     </div>
   </div>
 </section>
-<section class="hd-dB" id="filmSec" data-scheme="paper" data-scheme-manual data-cursor="Scroll">
-  <!-- The offer and the tower film: hero-d's markup, unchanged but for the button label (the site's one label, lib/brand.js). -->
+<section class="hd-dB" id="offer" data-scheme="paper" data-cursor="Scroll" aria-labelledby="offer-title">
+  <!-- The offer (v3, owner's brief §8 row 4): the free 30-minute audit, one screen, the call under it. The tower film and
+       "Stay three steps ahead." that followed it are gone (owner, 2026-12-23: unnecessary scroll distance). -->
   <div class="hd-lead">
     <p class="hd-lead__label">Free AI growth audit</p>
-    <p class="hd-lead__say"><span>A free 30-minute call.</span> <span>You leave with your</span> <em>first three steps.</em></p>
+    <h2 class="hd-lead__say" id="offer-title"><span>A free 30-minute call.</span> <span>You leave with your</span> <em>first three steps.</em></h2>
     <p class="hd-lead__sub">We go through your store, ads and workflows with you.</p>
-  </div>
-  <div class="hd-grow" id="grow" data-scheme="night" data-scheme-manual>
-    <div class="hd-grow__pin">
-      <div class="hd-frame" id="frame">
-        <video id="film" muted loop playsinline preload="metadata" poster="${ROOT}media/hero-f1-2400.webp"></video>
-        <div class="hd-scrim"></div>
-        <div class="hd-end" id="end">
-          <h2 class="hd-end__title">Stay three steps ahead.</h2>
-          <a class="hd-btn" ${bookAttrs('hero-film')}>${cta.label}</a>
-        </div>
-      </div>
+    <div class="hd-lead__cta">
+      <a class="c-btn" data-cta-primary ${bookAttrs('offer')}>${cta.labelHero} <span aria-hidden="true">→</span></a>
+      <p class="c-micro">Free · 30 min · opens WhatsApp</p>
     </div>
   </div>
 </section>

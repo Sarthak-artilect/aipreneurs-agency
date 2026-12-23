@@ -33,6 +33,10 @@ export const brand = {
 /** The one primary action (§0: "Book a free audit" everywhere; WhatsApp prefill until the calendar link exists). */
 export const cta = {
   label: 'Book a free audit', // DESIGN-DIRECTION §0
+  // Owner's brief 2026-12-23 (v3): the opening hero says "Book a free 30-minute call", the nav says "Book a call".
+  // Every other button keeps the §0 label; same destination. Rohit to confirm the two labels.
+  labelHero: 'Book a free 30-minute call',
+  labelNav: 'Book a call',
   bookingUrl: null, // missing.md H1: calendar link comes later; swap in here and every button follows
   // Prefill texts: research/old-build/COPY-r2.md C35 / CONVERSION-PLAN §5 (draft, owner to confirm, missing.md S4).
   prefillAudit: "Hi AiPreneurs, I'd like the free AI growth audit (30-min call). Brand / website: ",

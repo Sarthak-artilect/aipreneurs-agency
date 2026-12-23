@@ -4,12 +4,14 @@
    The room changes colour with the story (run.js sets --c-bg, --c-ink, --c-brand, --c-vig, --c-paper on #hero every
    frame they change): black for Today, white from Next through Converse, the deep green for Ahead. Every colour in the
    hero is written against those variables, so one set of rules serves all three rooms. */
-.hc-root { --mint: #b7e2c7; --strip-h: var(--header-h); --ink-on: #0a0a0a; --title: min(8.4vw, 15svh); --bottom: clamp(32px, 6svh, 72px); }
+.hc-root { --mint: #b7e2c7; --strip-h: var(--header-h); --ink-on: #0a0a0a; }
 .hc-root *, .hc-root *::before, .hc-root *::after { box-sizing: border-box; }
 :where(.hc-root) :where(p, h1, h2, ul) { max-width: none; } /* the site's reading widths do not apply here; the rules below set their own */
 
 /* ---------- The hero ---------- */
-.c-hero { --c-bg: #000; --c-ink: #fff; --c-brand: var(--mint); --c-vig: 1; --c-paper: 0; --c-ahead: 0; position: relative; height: 440vh; background: var(--c-bg); color: var(--c-ink); }
+/* v3 (owner's brief 2026-12-23): the room opens white (the treatment the third stage had) and stays white through Build,
+   Automate and Converse; the green field of Ahead is unchanged. The black Today room is gone. */
+.c-hero { --c-bg: #fff; --c-ink: #0a0a0a; --c-brand: var(--ember-text); --c-vig: 0; --c-paper: 1; --c-ahead: 0; position: relative; height: 440vh; background: var(--c-bg); color: var(--c-ink); }
 .c-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--c-bg); isolation: isolate; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 1; }
 /* Ahead: the sunset gradient the statement section had (the School aurora ramp), turned so night is at the top and the
@@ -101,32 +103,20 @@ html:not(.js) .c-word, html:not(.js) .c-scroll, html:not(.js) .c-chapter { displ
   @media (min-width: 1100px) { .c-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 }
 
-/* ---------- The offer and the tower film (copied from sections/hero-d/section.css, unchanged) ---------- */
-.hd-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #fff; color: var(--cta); font: 600 16px/1 var(--body); text-decoration: none; transition: background .3s var(--ease-out); }
-.hd-btn:hover { background: var(--mint); }
-.hd-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / .55), rgb(0 0 0 / .18) 34%, transparent 58%), linear-gradient(to bottom, rgb(0 0 0 / .3), transparent 22%); }
-.hd-frame video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
-.hd-dB { position: relative; z-index: 2; background: var(--band-0); color: var(--ink-on); }
-.hd-lead { position: relative; height: 56svh; min-height: 420px; padding: calc(var(--strip-h) + clamp(28px, 6svh, 72px)) var(--gutter) 0; display: grid; justify-items: center; align-content: start; gap: clamp(14px, 2.4svh, 24px); text-align: center; }
+/* ---------- The offer (v3): one white screen after the green field, the call under the line. The film is gone. ---------- */
+.hd-dB { position: relative; z-index: 2; background: var(--paper); color: var(--ink-on); }
+.hd-lead { position: relative; min-height: 64svh; padding: calc(var(--section-y) * .9) var(--gutter) var(--section-y); display: grid; justify-items: center; align-content: center; gap: clamp(14px, 2.4svh, 24px); text-align: center; }
 .hd-lead__label { margin: 0; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border: 1px solid var(--ember-text); border-radius: 999px; font: 600 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ember-text); }
 .hd-lead__sub { margin: 0; font: 400 clamp(17px, 1.4vw, 21px)/1.4 var(--body); color: rgb(10 10 10 / .74); max-width: 30em; text-wrap: balance; }
 .hd-lead__say { margin: 0; font: 500 clamp(32px, 4.3vw, 76px)/1.02 var(--display); letter-spacing: -.034em; }
 .hd-lead__say span, .hd-lead__say em { display: block; width: fit-content; margin-inline: auto; white-space: nowrap; }
 .hd-lead__say em { font-style: normal; font-weight: 600; color: var(--ember-text); }
-.hd-grow { position: relative; height: 200svh; }
-.hd-grow__pin { position: sticky; top: 0; height: 100svh; }
-.hd-frame { position: absolute; inset: 0; overflow: hidden; background: #000; transform-origin: 50% 50%; transform: translate3d(0, -100px, 0) scale(.4); will-change: transform; }
-.hd-end { position: absolute; inset: 0; color: #fff; opacity: 0; }
-.hd-end__title { position: absolute; left: var(--gutter); bottom: var(--bottom); margin: 0; width: min(9em, calc(100% - 2 * var(--gutter) - 300px)); font: 600 var(--title)/.86 var(--display); letter-spacing: -.035em; text-wrap: balance; }
-.hd-end .hd-btn { position: absolute; right: var(--gutter); bottom: var(--bottom); }
+.hd-lead__cta { display: grid; justify-items: center; gap: 8px; margin-top: clamp(6px, 1.6svh, 16px); }
+.hd-lead__cta .c-btn { width: auto; }
+.hd-lead__cta .c-micro { color: rgb(10 10 10 / .62); }
 @media (max-width: 767px) {
-  .hc-root { --title: 15vw; }
-  .hd-lead { gap: 16px; height: 60svh; min-height: 400px; padding-top: calc(var(--strip-h) + 36px); }
+  .hd-lead { gap: 16px; min-height: 0; padding-top: calc(var(--section-y) * .8); }
   .hd-lead__say { font-size: 8.6vw; }
-  .hd-frame { transform: translate3d(0, -60px, 0) scale(.5); }
-  .hd-end__title { right: var(--gutter); width: auto; bottom: 150px; font-size: 15vw; line-height: .9; text-shadow: 0 2px 28px rgb(0 0 0 / .45); }
-  .hd-end .hd-btn { left: var(--gutter); right: var(--gutter); bottom: 62px; width: auto; justify-content: center; }
-  .hd-btn { width: 100%; justify-content: center; }
-  .hd-scrim { background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .5) 38%, transparent 66%), linear-gradient(to bottom, rgb(0 0 0 / .42), transparent 26%); }
-  .hd-frame video { object-position: 73% 50%; }
+  .hd-lead__cta { width: 100%; }
+  .hd-lead__cta .c-btn { width: 100%; }
 }

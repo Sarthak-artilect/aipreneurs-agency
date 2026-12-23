@@ -34,7 +34,7 @@ h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
 main { display: block; outline: none; }
 /* Curtain footer (§4.12): main rides over the sticky footer, so it needs its own stacking layer and an opaque floor. */
 #app { position: relative; z-index: 1; background: var(--bg); }
-::selection { background: var(--metal); color: var(--bg); }
+::selection { background: var(--cta); color: #fff; }
 
 /* Focus: always visible for keyboard users. */
 :focus-visible {

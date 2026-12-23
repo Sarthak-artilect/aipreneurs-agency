@@ -13,29 +13,35 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
-  color-scheme: dark;
+  /* White-first (owner's brief 2026-12-23, v3): the page's default surface is paper. Night is now the exception, set per
+     section with data-scheme="night" (reel, cases, the closing call, the form, the footer). The values below are the
+     paper scheme's; [data-scheme="night"] further down restores the dark set inside a dark section. */
+  color-scheme: light;
 
   /* Surfaces (starter names) */
-  --bg: #000000;           /* kit black */
-  --ink: #ffffff;          /* kit white */
-  --metal: #2bd57e;        /* School glow green on black: the event colour (< 10 % of a viewport) */
+  --bg: #ffffff;           /* paper */
+  --ink: #0a0a0a;          /* near-black type on white */
+  --metal: #2bd57e;        /* School glow green on black: the event colour (< 10 % of a viewport); dark sections only */
   --cta: #00603c;          /* School CTA emerald: white label 7.67:1 (BRAND-SYSTEM §4) */
   --cta-hover: #007049;
-  --haze: #101010;         /* card plates on black */
-  --accent-line: #b7e2c7;  /* kit mint: labels, hairlines, chevron meter */
-  --focus: #b7e2c7;
-  --ink-soft: #8a8a84;     /* = --ink-dim, 6.0:1 on black */
-  --line: rgb(255 255 255 / .16);
-  --glass: rgb(0 0 0 / .42);
+  --haze: #f5f5f3;         /* card plates on paper */
+  --accent-line: #b7e2c7;  /* kit mint: labels, hairlines, chevron meter (on dark) */
+  --focus: #007049;
+  --ink-soft: #5c5a55;     /* = --ink-paper-dim, 6.9:1 on white */
+  --line: rgb(0 0 0 / .1);
+  --glass: rgb(255 255 255 / .72);
 
   /* Brand additions */
   --brand: #007049;        /* kit green: logo on white, focus on white */
   --paper: #ffffff;
+  --surface: #f5f5f3;      /* a quiet neutral plate on white (cards, tiles, hover rows) */
+  --surface-2: #ebebe8;
   --ink-dim: #8a8a84;      /* 6.0:1 on black */
   --ink-paper-dim: #5c5a55;/* 6.9:1 on white */
   --ember-text: #00603c;   /* School CTA emerald as text on white (7.67:1) */
   --on-metal: #000000;     /* text on glow green: black 11:1 */
-  --logo: var(--ink);      /* logo colour follows the scheme */
+  --logo: var(--brand);    /* logo colour follows the scheme */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -14px rgb(0 0 0 / .18);
   /* School aurora ramp (gradient-bg-02): white -> glow -> brand green -> deep field -> black */
   --band-0: #e9f7ee; --band-1: #2bd57e; --band-2: #007049; --band-3: #004a30; --band-4: #0a1f16;
 
@@ -64,7 +70,7 @@
   --head-gap: clamp(44px, 6vw, 96px);
   --card-pad: clamp(20px, 2.4vw, 36px);
   --max: 1600px;
-  --header-h: 72px;
+  --header-h: 84px;        /* the floating nav pill (56 px) and its margins; sections keep their copy under it */
   --radius-pill: 999px;
   --radius-card: 16px;
   --z-nav: 50; --z-sheet: 60; --z-toast: 70; --z-cursor: 80; --z-pre: 90;
@@ -85,20 +91,20 @@
 }
 @media (max-width: 767px) {
   :root {
-    --header-h: 60px;
+    --header-h: 72px;
     --fs-hero: 27vw;           /* §4.2: no floor on phones, "ahead." is 3.31 em = 89vw */
     --fs-beat: 8vw;
   }
 }
 
-/* Schemes (§2.2): night is the default; paper on the white moment, the founder section and the header over them. */
+/* Schemes (§2.2). v3: paper is the page's default; night is set per dark section and on the header over one. */
 [data-scheme="night"] {
-  --bg: #000000; --ink: #ffffff; --ink-soft: var(--ink-dim);
+  --bg: #000000; --ink: #ffffff; --ink-soft: var(--ink-dim); --haze: #101010;
   --line: rgb(255 255 255 / .16); --glass: rgb(0 0 0 / .42);
   --focus: #b7e2c7; --logo: #ffffff; color-scheme: dark;
 }
 [data-scheme="paper"] {
-  --bg: #ffffff; --ink: #000000; --ink-soft: var(--ink-paper-dim);
-  --line: rgb(0 0 0 / .14); --glass: rgb(255 255 255 / .55);
+  --bg: #ffffff; --ink: #0a0a0a; --ink-soft: var(--ink-paper-dim); --haze: #f5f5f3;
+  --line: rgb(0 0 0 / .1); --glass: rgb(255 255 255 / .72);
   --focus: var(--brand); --logo: var(--brand); color-scheme: light;
 }

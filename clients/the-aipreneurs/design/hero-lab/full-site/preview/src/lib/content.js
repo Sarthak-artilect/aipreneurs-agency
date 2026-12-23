@@ -5,7 +5,9 @@
 
 export const hero = {
   // Owner review 2026-10-31: one heading per step. Step 1 is §0's H1; steps 2-3 are draft lines, owner to approve.
-  title: 'Find out where AI fits your brand.',
+  // v3 (owner's brief 2026-12-23): the opening hero's line. The brief proposed "Helping brands unlock their next stage of
+  // growth." and asked for a more distinctive one if there was one; this is the candidate (owner to pick, see the report).
+  title: 'Your next stage of growth, built with AI.',
   titles: ['Find out where AI fits your brand.', 'See it working before you decide.', 'Stay three steps ahead.'],
   // brand.json category, shortened in DESIGN-DIRECTION §5 home row 2
   kicker: 'AI services agency for D2C brands',

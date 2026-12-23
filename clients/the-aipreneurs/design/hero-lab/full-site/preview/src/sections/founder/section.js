@@ -47,9 +47,6 @@ export function render() {
       </p>
     </div>
   </div>
-  <ul class="founder__proofs" role="list" data-reveal-group="110">${founder.proofs.map((p) => `
-    <li data-reveal><p class="founder__big">${escapeHtml(p.big)}</p><p class="founder__proof">${escapeHtml(p.line)}</p></li>`).join('')}
-  </ul>
 </section>`;
 }
 

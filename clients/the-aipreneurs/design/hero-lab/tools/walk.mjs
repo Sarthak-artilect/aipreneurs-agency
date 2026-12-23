@@ -21,6 +21,7 @@ for (const kind of kindsArg.split(',')) {
     if (c) small14.push(`${label}:${c}`);
   };
   const glide = (to, ms = 700) => pg.evaluate(({ to, ms }) => new Promise((res) => { const from = scrollY, t0 = performance.now(); const step = (now) => { const k = Math.min(1, (now - t0) / ms); const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, from + (to - from) * e); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); }), { to, ms });
+  await shoot('open', 2600); // v3: the white opening (hero-w) at rest, entry finished
   // hero stops: shares of the pinned range
   const hero = await pg.evaluate(() => { const h = document.querySelector('#hero'), s = document.querySelector('#stage'); return { top: h.getBoundingClientRect().top + scrollY, range: h.offsetHeight - s.offsetHeight }; });
   for (const [label, p] of [['hero-rest', 0], ['hero-today', 0.12], ['hero-build', 0.3], ['hero-automate', 0.5], ['hero-converse', 0.68], ['hero-ahead', 0.86], ['hero-mark', 0.99]]) { await glide(hero.top + hero.range * p, 900); await shoot(label, 1600); }
@@ -28,9 +29,9 @@ for (const kind of kindsArg.split(',')) {
   const secs = await pg.evaluate(() => [...document.querySelectorAll('#app > *, #footer-root')].map((el) => { const r = el.getBoundingClientRect(); return { name: el.dataset.section || el.id || el.className.split(' ')[0], top: r.top + scrollY, h: r.height }; }).filter((s) => s.h > 10));
   for (const s of secs) {
     if (process.env.HERO) break; // HERO=1: the hero stops only
-    if (s.name === 'hero-c') { // the offer and the film after the stage
-      const film = await pg.evaluate(() => { const f = document.querySelector('#filmSec'), g = document.querySelector('#grow'); return { offer: f.getBoundingClientRect().top + scrollY, grow: g.getBoundingClientRect().top + scrollY, growH: g.offsetHeight }; });
-      await glide(film.offer, 700); await shoot('offer'); await glide(film.grow + film.growH * 0.55, 900); await shoot('film');
+    if (s.name === 'hero-c') { // the offer after the stage (v3: no film)
+      const offer = await pg.evaluate(() => document.querySelector('#offer').getBoundingClientRect().top + scrollY);
+      await glide(offer, 700); await shoot('offer');
       continue;
     }
     const stops = s.h > vp.height * 2.2 ? [0, 0.3, 0.6, 0.85] : s.h > vp.height * 1.3 ? [0, 0.5] : [0];

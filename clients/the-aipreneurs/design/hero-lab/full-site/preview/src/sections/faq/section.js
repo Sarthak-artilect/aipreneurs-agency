@@ -15,7 +15,7 @@ import { gsap, ScrollTrigger, lineRise, prefersReduced, EASE_OUT } from '../../l
 export function render() {
   const last = faq.length - 1;
   return `
-<section class="faq" id="faq" data-section="faq" data-scheme="night" aria-labelledby="faq-title">
+<section class="faq" id="faq" data-section="faq" data-scheme="paper" aria-labelledby="faq-title">
   <div class="faq__in">
     <h2 class="faq__title t-h2" id="faq-title">${escapeHtml(faqIntro.title)}</h2>
     <div class="faq__list">

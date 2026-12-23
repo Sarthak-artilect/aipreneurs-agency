@@ -62,6 +62,35 @@ if (which === 'baseline') {
   await glide(m.grow, 2200); await wait(1600); // the film frame grows to full screen: Stay three steps ahead
   await glide(m.grow + m.growH * 0.5, 1600); await wait(1400);
   await glide(m.team - vp.height * 0.4, 2400); await wait(2600); // into the founder
+} else if (which === 'v3') { // 23 Dec: the white hero with the green mark, the pointer tilting it, then the whole Version C scroll into the offer
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(3200); // the entry plays, the live mark takes over from the still
+  if (!phone) { const [lx, ly] = await mid('.hw__logo'); await pg.mouse.move(lx + 420, ly + 260); await to(lx - 300, ly - 120, 1400); await wait(500); await to(lx + 320, ly + 90, 1500); await wait(500); await to(lx, ly + 300, 1100); await wait(900); const [bx, by] = await mid('.hw__book'); await to(bx, by, 700); await wait(1200); }
+  else await wait(2600);
+  const m = await pg.evaluate(() => { const h = document.getElementById('hero'), s = document.getElementById('stage'); return { top: h.getBoundingClientRect().top + scrollY, H: h.offsetHeight - s.offsetHeight }; });
+  await glide(m.top, 2200); await wait(1600); // Version C at rest
+  for (const [p, ms, hold] of [[0.14, 1500, 1800], [0.25, 1300, 2400], [0.42, 2200, 1200], [0.47, 900, 2400], [0.61, 2000, 1000], [0.66, 900, 2400], [0.975, 3600, 3000]]) { await glide(m.top + m.H * p, ms); await wait(hold); }
+  const o = await pg.evaluate(() => document.getElementById('offer').getBoundingClientRect().top + scrollY);
+  await glide(o, 2400); await wait(2400); // the offer
+} else if (which === 'nav-v3') { // 23 Dec: the pill nav: hover each group, click, keyboard, the night scheme over the cases; phone: the sheet and its groups
+  await pg.goto(`${base}/`, { waitUntil: 'load' }); await wait(2600);
+  if (!phone) {
+    const item = (g) => mid(`.nav__item[data-group="${g}"]`);
+    let [x, y] = await item('services'); await pg.mouse.move(x - 200, y + 300); await to(x, y, 800); await wait(1900);
+    [x, y] = await item('work'); await to(x, y, 500); await wait(1900);
+    [x, y] = await item('company'); await to(x, y, 500); await wait(1900);
+    const [rx, ry] = await mid('.nav__group[data-group="company"] .nav__row'); await to(rx, ry, 600); await wait(900);
+    await to(x, y + 420, 700); await wait(1200); // leave: the panel closes
+    [x, y] = await item('services'); await to(x, y, 500); await pg.mouse.click(x, y); await wait(1400); await pg.mouse.click(x, y); await wait(1000); // click toggles
+    await pg.mouse.move(x, y + 500); await wait(400);
+    await pg.keyboard.press('Tab'); await pg.keyboard.press('Tab'); await pg.keyboard.press('Enter'); await wait(1000); await pg.keyboard.press('ArrowDown'); await wait(700); await pg.keyboard.press('ArrowDown'); await wait(700); await pg.keyboard.press('Escape'); await wait(1000); // keyboard
+    const cases = await pg.evaluate(() => document.getElementById('work').getBoundingClientRect().top + scrollY + 200);
+    await glide(cases, 2600); await wait(1200); [x, y] = await item('work'); await to(x, y, 700); await wait(2000); await to(x, y + 420, 700); await wait(900); // the dark pill over the cases
+  } else {
+    await tap(344, 50); await wait(1300); // the Menu button
+    const g = async (n) => { const [x, y] = await mid(`.site-menu__group:nth-of-type(${n}) summary`); await tap(x, y); await wait(1100); };
+    await g(2); await g(3); await wait(600);
+    await tap(344, 50); await wait(1200); // Menu again: the sheet closes
+  }
 } else if (which === 'c-final') { // the whole scroll, start to finish: rest, Today, the three switches (each seen by hand first), the mark, the next section
   await pg.goto(`${base}/c-final/`); await wait(2800); // no pointer in this one: nothing in the hero needs it, and the marker would sit on the line
   const H = await pg.evaluate(() => document.getElementById('hero').offsetHeight - document.getElementById('stage').offsetHeight);

@@ -13,7 +13,7 @@ function prerender() {
   let devServer = null, ssr = null, queue = Promise.resolve();
   const loader = async () => devServer || (ssr ??= await createServer({
     configFile: false, root: import.meta.dirname, logLevel: 'error', appType: 'custom',
-    resolve: { alias }, ssr: { noExternal: ['gsap', 'lenis'] },
+    resolve: { alias }, ssr: { noExternal: ['gsap', 'lenis', 'three'] },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] },
   }));
   return {
@@ -51,6 +51,9 @@ export default defineConfig({
   publicDir: 'public',
   plugins: [prerender()],
   resolve: { alias },
+  // The dev server is the prerender loader in dev (configureServer above), so it needs the same inlining as the build's
+  // own SSR server: gsap's package entry is CommonJS and its default import breaks when Node loads it itself.
+  ssr: { noExternal: ['gsap', 'lenis', 'three'] },
   server: { fs: { allow: [here('..'), here('../../..')] } },
   build: {
     outDir: 'dist', emptyOutDir: true,
