@@ -1,16 +1,16 @@
 # Session Handoff — Aipreneurs Agency
-> Last updated: 2026-12-23 17:45 local · Handed off by /handoff
+> Last updated: 2026-12-23 18:20 local · Handed off by /handoff
 > Resume with: `/syncup` in this directory
 
 <!-- resume-card v1 -->
-**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-23 17:45 +05:30 · **Snapshot:** snap-20261223T120340Z-dd1be5
-**Task:** v4 (owner's evening brief): headline glitch fixed, new headline, glossy sweep, logo wake, nav without tiles, Today-first Version C, white → black → green · **Workstream:** hero P0
-**Verified state:** https://the-aipreneurs-v3.vercel.app redeployed with v4. Live walk desk 30 + phone 29, 0 errors; loop 244–248/s over 12 tab switches; nav and reduced motion clean.
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-23 18:20 +05:30 · **Snapshot:** snap-20261223T122003Z-bb43eb
+**Task:** v4 + owner's second look: Scroll disc on the hero, Build/Converse headline-only, "Meet the founder", How it works back on black; all live · **Workstream:** hero P0
+**Verified state:** https://the-aipreneurs-v3.vercel.app redeployed (v4 + second look). Local walk desk 30 + phone 29 after the last change, 0 errors; live HTML carries it; loop 244–248/s.
 **Verified state (cont.):** v2, v1 and production untouched. Hero NOT approved by Rohit. Pre-existing GSAP target warnings in sections/cases (since 11 Dec), harmless.
-**Verified state (git):** `main`, v4 commits 6b9ff03 + handoff; 14 ahead of origin, not pushed. Tags `hero-c-review-1`, `-2`, `-3-base` (v2 code), `hero-c-review-4-base` (v3 before v4).
+**Verified state (git):** `main`, v4 = 6b9ff03, second look = next commit; 15 ahead of origin, not pushed. Tags `hero-c-review-1`, `-2`, `-3-base` (v2 code), `hero-c-review-4-base` (v3 before v4).
 **Next 3:** 1. Owner opens the link on desktop and phone (hover the mark, scroll to Ahead and back) 2. Sends to Rohit; approve or send back 3. Port into the green site's repo via its review loop
 **Blockers:** Rohit's approval
-**Decisions pending (owner):** one CTA label site-wide ("Book a free 30-minute call" vs "Book a free audit") · push the commits · D1, D2, D4 to D8
+**Decisions pending (owner):** FAQ and read-more: white (as now) or back to black like How it works · one CTA label site-wide · push the commits · D1, D2, D4 to D8
 **Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-23-v4.md`, `clients/the-aipreneurs/design/hero-lab/tools/film.mjs`, `LAUNCH-TRACKER.md`
 **Verification:** live: `node tools/walk.mjs shots/live-v4 live <url>` → 0 errors; `node tools/loops.mjs <url> desk` → 244–248/s; `nav-check.mjs` → errs []
 **More:** see "## State right now" and "## Open questions / blockers" below
@@ -20,6 +20,7 @@
 The goal is to launch The AiPreneurs agency site and start client acquisition. The hero is the P0. Version C ("The line") was chosen on 11 Dec and refined through v2 (12 Dec) and v3 (23 Dec: white page, 3D mark hero, pill nav). On 23 Dec evening the owner sent a targeted brief ("Final Hero, Navigation & Premium Visual Refinements"): fix the opening headline glitch, move "We put AI to work for growing brands." into the hero, add That Works' glossy text sweep, wake the logo on hover, drop the nav's picture tiles, remove the repeated intro beat, update Build/Converse copy, and run the room white → black → green. That is v4, live on the v3 link. Rohit's approval is still the gate; nothing on production changed.
 
 ## State right now
+- Done 2026-12-23 later evening, owner's second look on v4 (all redeployed to the v3 link, report §6): the hero (`hero-w`) is a `data-cursor="Scroll"` zone (disc shows on the white hero, steps aside over the buttons); Build and Converse are headline-only (their supporting lines removed: "too much text"); "Meet the founder" replaces "Meet the team" (founder eyebrow in `lib/content.js`, the Company dropdown row and the phone sheet); `sections/process` (How it works) restored to its black version from tag `hero-c-review-3-base` (owner: never asked for white there). FAQ and read-more are still white: ask the owner. Checked: cursor states, hero stops, nav check, whole page desk + phone (`shots/walk-v4b/`), live HTML.
 - Done 2026-12-23 evening (v4), all in `clients/the-aipreneurs/design/hero-lab/` (report `REFINEMENT-2026-12-23-v4.md`):
   - **Headline glitch** (`hero-w/run.js`, `section.css`): the title used `lineRise` (SplitText line masks); with Clash Display at line-height .98 the masks clipped glyphs during the rise (half-letters, seen at .7 s). Now the title rises as one piece (opacity + 22 px, 1.15 s). Headline "We put AI to work for growing brands." (`lib/content.js`); supporting line unchanged; call line "Free 30-minute call for your next step. Opens WhatsApp.".
   - **Sweep** (`.hw__gloss`): That Works measured (background-clip text, 300 % gradient, position 100 → 0 %, 2.5 s linear, white band). Ours: ink #5c5a55, band #c4c4bf, 100°, eased, one pass 1.25 s after the entry (supporting line 2.1 s, call line .95 s later over 1.9 s), again on wake (≥ 4 s apart), none with reduced motion.
@@ -62,7 +63,7 @@ The goal is to launch The AiPreneurs agency site and start client acquisition. T
 ## Open questions / blockers
 - **Rohit's approval** of v4. Not approved.
 - CTA label: hero, offer and nav vs the sticky bar and form ("Book a free audit", `lib/brand.js`). Pick one.
-- Converse supporting line is ours; confirm.
+- FAQ and read-more sections: still white from v3; the owner reverted only How it works. Confirm or revert (`git checkout hero-c-review-3-base -- …/sections/faq …/sections/read-more`).
 - Fourteen commits not pushed; three Vercel review projects (v1, v2, v3), all noindex.
 - D1, D2, D4 to D8 unanswered.
 

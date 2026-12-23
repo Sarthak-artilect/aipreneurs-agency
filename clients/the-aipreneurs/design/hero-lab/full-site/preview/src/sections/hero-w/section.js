@@ -16,7 +16,7 @@ import { hero } from '../../lib/content.js';
 export const name = 'hero-w';
 
 export function render() {
-  return `<section class="hw is-arriving" id="top" data-section="hero-w" data-scheme="paper" aria-labelledby="hw-title">
+  return `<section class="hw is-arriving" id="top" data-section="hero-w" data-scheme="paper" data-cursor="Scroll" aria-labelledby="hw-title">
   <div class="hw__wash" aria-hidden="true"></div>
   <div class="hw__in">
     <div class="hw__logo" aria-hidden="true">

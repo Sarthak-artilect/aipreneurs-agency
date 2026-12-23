@@ -42,7 +42,7 @@ export function groups() {
       id: 'company', label: 'Company',
       tile: { href: homeAnchor('team') },
       items: [
-        { href: homeAnchor('team'), title: 'Meet the team', line: 'Who you work with, and where they come from.' },
+        { href: homeAnchor('team'), title: 'Meet the founder', line: 'Rohit Khatri, who you work with.' },
         { href: homeAnchor('process'), title: 'How it works', line: proc.title },
         { href: homeAnchor('faq'), title: 'FAQ', line: faqIntro.title },
         { href: route('/contact/'), title: 'Contact', line: `${brand.contact.city} · WhatsApp, phone or email.`, current: PAGE === 'contact' },
@@ -66,7 +66,7 @@ function sheetGroup(g, i) {
       <details class="site-menu__group"${i === 0 ? ' open' : ''}>
         <summary class="site-menu__sum">${e(g.label)}${down}</summary>
         <ul role="list" class="site-menu__list">
-          <li><a class="site-menu__link" href="${g.tile.href}">${e(g.id === 'company' ? 'Meet the team' : g.id === 'work' ? 'All work' : 'All services')}</a></li>
+          <li><a class="site-menu__link" href="${g.tile.href}">${e(g.id === 'company' ? 'Meet the founder' : g.id === 'work' ? 'All work' : 'All services')}</a></li>
           ${g.items.filter((it) => it.href !== g.tile.href).map((it) => `<li><a class="site-menu__link" href="${it.href}"${it.external ? ' target="_blank" rel="noopener"' : ''}>${e(it.title)}</a></li>`).join('')}
         </ul>
       </details>`;

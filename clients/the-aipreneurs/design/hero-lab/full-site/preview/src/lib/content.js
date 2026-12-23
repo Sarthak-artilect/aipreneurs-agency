@@ -44,7 +44,7 @@ export const statement = {
     creds: ['Previously Microsoft Xbox', '2+ startups', '1 exit'],
     team: 'With our team, already working with a ₹200 Cr+ D2C brand.',
   },
-  meet: 'Meet the team', // link under the Rohit line, down to #team (the next section)
+  meet: 'Meet the founder', // link under the Rohit line, down to #team (the next section)
   payoff: 'Make your team AiPreneurs.', // owner 2026-11-23 (was "Take manual work off your team.")
   // The School pitch under the payoff (owner 2026-11-23: "pitch the AiPreneurs School program"). Draft for his OK.
   school: { line: 'Our School teaches them AI. Our agency builds it for them.', label: 'See The AiPreneurs School', href: 'https://theaipreneurs.school' },
@@ -169,7 +169,7 @@ export const cases = [
 // site's review build. STILL TO CONFIRM WITH ROHIT: the quote and belief lines under his name here, "one exit", his title
 // at Upscalio and at the agency. No "12+ years" (unverified). Each belief is paired with a promise this page already makes.
 export const founder = {
-  eyebrow: 'Meet the team', // "Who you work with" now sits on the Rohit moment in the Today story (owner 2026-11-23); this is where its button lands
+  eyebrow: 'Meet the founder', // owner 2026-12-23: Rohit is the founder, not "the team"; "Who you work with" now sits on the Rohit moment in the Today story (owner 2026-11-23); this is where its button lands
   name: 'Rohit Khatri',
   role: 'Founder, The AiPreneurs · 12+ years in technology', // "12+ years": owner 2026-11-23; Rohit to confirm (his brief marks it unverified)
   say: 'I was building long before AI showed up.',

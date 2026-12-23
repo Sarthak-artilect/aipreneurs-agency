@@ -13,7 +13,7 @@ Same review link, redeployed: **https://the-aipreneurs-v3.vercel.app**. Recovera
 | 3 | Hero interaction | Hover (fine pointer) or tap on the mark: its three chevrons switch on in turn, as the gates do in Version C, and the sweep plays again (§4) |
 | 4 | Nav dropdowns | Picture tiles removed from all three groups (founder photo too, for consistency); rows in two columns; panel height follows each group |
 | 5 | Repeated headline | Version C's opening beat and its scroll share are gone: the stage opens on **Today** right after the hero (section 410vh, was 440vh) |
-| 6 | Messaging | Today + "Orders, replies and store updates are still manual." · Build **Ecommerce built for higher conversions.** + "Conversion-focused stores and websites designed to turn more visitors into customers." · Automate unchanged · Converse **Better conversations. More opportunities to convert.** + "AI-powered replies on WhatsApp, chat and phone, with a human when one is needed." · Ahead unchanged |
+| 6 | Messaging | Today + "Orders, replies and store updates are still manual." · Build **Ecommerce built for higher conversions.** · Automate unchanged · Converse **Better conversations. More opportunities to convert.** · Ahead unchanged (Build's and Converse's supporting lines were dropped on the owner's second look, §6) |
 | 7 | Background progression | **White** (hero, Today) → **black** from the moment Build begins (p .19 to .27 of the story) → the **existing green gradient** at Ahead; symmetric on the way back up |
 | 8 | Sequence | hero → Today (white) → Build / Automate / Converse (black) → Ahead (green) → offer → team → Five ways → the rest. No film, no repeated intro |
 | 9 | Everything else | untouched |
@@ -61,9 +61,19 @@ colours, material and the PNG still are unchanged (the still is the rest pose).
 Pre-existing, not from this pass: four GSAP "target not found" console warnings from `sections/cases/section.js`
 (plates without `.m-step` nodes), there since 11 Dec; harmless.
 
-## 6. Limitations
+## 6. Owner's second look (same evening), done and redeployed
 
-- Converse's supporting line is ours (the brief asked for short commercial copy without a guarantee); Rohit to confirm.
+| Note | Change |
+|---|---|
+| The "Scroll" cursor disc shows on section 2 but not on the hero | The hero (`hero-w`) is now a `data-cursor="Scroll"` zone: disc on the white hero, steps aside over the two buttons, paper ink |
+| Build and Converse carry too much text; check hierarchy and spacing | Their supporting lines are gone: kicker + headline only. Today and Ahead keep their one line. Hierarchy per beat: 14 px mono kicker → display headline → (one body line where kept) |
+| "I never asked you to change the background for How it works; it should be black as before" | `sections/process` restored from tag `hero-c-review-3-base` (night scheme, its own styles); the header turns dark over it as before. FAQ and read-more stay on white unless asked |
+| "Rohit Khatri is not meet the team, meet the founder" | Founder eyebrow, the Company dropdown row ("Meet the founder", "Rohit Khatri, who you work with.") and the phone sheet say **Meet the founder** |
+
+Checked: disc states over the hero (blank, the mark, the button → aside), hero stops desk, nav check, whole page desk + phone after the process restore, live HTML.
+
+## 7. Limitations
+
 - The call line now reads "Free 30-minute call for your next step. Opens WhatsApp." in the hero; the offer section and the sticky bar keep "Free · 30 min · opens WhatsApp" and "Book a free audit" (one label still to pick, as before).
 - Wake on phones needs a tap on the mark; nothing announces it (the mark is decorative).
 - Not tested on real phones, Safari, Firefox, screen readers.
