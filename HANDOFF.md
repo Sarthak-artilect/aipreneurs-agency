@@ -1,71 +1,69 @@
 # Session Handoff — Aipreneurs Agency
-> Last updated: 2026-12-23 16:55 local · Handed off by /handoff
+> Last updated: 2026-12-23 17:45 local · Handed off by /handoff
 > Resume with: `/syncup` in this directory
 
 <!-- resume-card v1 -->
-**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-23 16:55 +05:30 · **Snapshot:** snap-20261223T112257Z-3605ca
-**Task:** v3 built on the owner's 23 Dec brief: white homepage, live 3D green mark hero, pill nav with dropdowns, Version C on white, film and proofs out · **Workstream:** hero P0
-**Verified state:** https://the-aipreneurs-v3.vercel.app live (Vercel project `the-aipreneurs-v3`, noindex). Walk desk 30 + phone 29, 0 errors; loop 244–248/s over 12 tab switches; nav check green.
-**Verified state (cont.):** v2 https://the-aipreneurs-hero-c-v2.vercel.app also walked today (29 + 29, clean). v1 and production untouched. Hero NOT approved by Rohit.
-**Verified state (git):** `main`, commit 7d724a5 (v3 code) + this handoff commit; 12 ahead of origin, not pushed. Tags `hero-c-review-1`, `-2`, `hero-c-review-3-base` (= v2's code before v3).
-**Next 3:** 1. Owner opens v3 on desktop and a phone, picks the headline and one CTA label 2. Sends v3 to Rohit; approve or send back 3. Port into the green site's repo through its review loop
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-23 17:45 +05:30 · **Snapshot:** snap-20261223T120340Z-dd1be5
+**Task:** v4 (owner's evening brief): headline glitch fixed, new headline, glossy sweep, logo wake, nav without tiles, Today-first Version C, white → black → green · **Workstream:** hero P0
+**Verified state:** https://the-aipreneurs-v3.vercel.app redeployed with v4. Live walk desk 30 + phone 29, 0 errors; loop 244–248/s over 12 tab switches; nav and reduced motion clean.
+**Verified state (cont.):** v2, v1 and production untouched. Hero NOT approved by Rohit. Pre-existing GSAP target warnings in sections/cases (since 11 Dec), harmless.
+**Verified state (git):** `main`, v4 commits 6b9ff03 + handoff; 14 ahead of origin, not pushed. Tags `hero-c-review-1`, `-2`, `-3-base` (v2 code), `hero-c-review-4-base` (v3 before v4).
+**Next 3:** 1. Owner opens the link on desktop and phone (hover the mark, scroll to Ahead and back) 2. Sends to Rohit; approve or send back 3. Port into the green site's repo via its review loop
 **Blockers:** Rohit's approval
-**Decisions pending (owner):** headline (content.js candidate vs the brief's line) · one CTA label site-wide · push the 12 commits · D1, D2, D4 to D8
-**Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-23.md`, `clients/the-aipreneurs/design/hero-lab/full-site/preview/src/sections/hero-w/logo3d.js`, `LAUNCH-TRACKER.md`
-**Verification:** live: `node tools/walk.mjs shots/live-v3 live <v3 url>` → 0 errors; `node tools/loops.mjs <v3 url> desk` → 244–248/s steady; `node tools/nav-check.mjs` → errs []
+**Decisions pending (owner):** one CTA label site-wide ("Book a free 30-minute call" vs "Book a free audit") · push the commits · D1, D2, D4 to D8
+**Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-23-v4.md`, `clients/the-aipreneurs/design/hero-lab/tools/film.mjs`, `LAUNCH-TRACKER.md`
+**Verification:** live: `node tools/walk.mjs shots/live-v4 live <url>` → 0 errors; `node tools/loops.mjs <url> desk` → 244–248/s; `nav-check.mjs` → errs []
 **More:** see "## State right now" and "## Open questions / blockers" below
 <!-- /resume-card -->
 
 ## What this work is about
-The goal is to launch The AiPreneurs agency site and start client acquisition. The hero is the P0. Version C ("The line") was chosen on 11 Dec, refined on 11 and 12 Dec (v2 link). On 23 Dec the owner sent a new brief ("Premium White Homepage, Hero & Navigation Refinement", reference thatworks.agency) and asked for a new website version on a new link for the complete landing page. That is v3, live at https://the-aipreneurs-v3.vercel.app. Rohit's approval is still the gate; nothing on production changed.
+The goal is to launch The AiPreneurs agency site and start client acquisition. The hero is the P0. Version C ("The line") was chosen on 11 Dec and refined through v2 (12 Dec) and v3 (23 Dec: white page, 3D mark hero, pill nav). On 23 Dec evening the owner sent a targeted brief ("Final Hero, Navigation & Premium Visual Refinements"): fix the opening headline glitch, move "We put AI to work for growing brands." into the hero, add That Works' glossy text sweep, wake the logo on hover, drop the nav's picture tiles, remove the repeated intro beat, update Build/Converse copy, and run the room white → black → green. That is v4, live on the v3 link. Rohit's approval is still the gate; nothing on production changed.
 
 ## State right now
-- Done 2026-12-23 (v3), all in `clients/the-aipreneurs/design/hero-lab/` (report `REFINEMENT-2026-12-23.md`, commit 7d724a5):
-  - **Section 1, white hero** (`src/sections/hero-w/`): glass pill nav, the green mark large and centred on a soft white wash, h1 "Your next stage of growth, built with AI." (candidate; the brief's "Helping brands unlock their next stage of growth." is one line in `lib/content.js`), "Better ecommerce. Intelligent automation. AI-powered customer experiences.", "Book a free 30-minute call" + "See services", "Free · 30 min · opens WhatsApp".
-  - **The logo** (`hero-w/logo3d.js`): live three.js 0.186 scene (installed in the agency repo), the brand's three chevrons from `hero-d/mark.js` extruded (depth 20, bevel 3.2), vertex gradient #004a30 → #007049 → #05a862, physical material with clear coat, room environment .38, key/fill/rim lights, contact shadow; rest tilt so depth reads when still; leans toward a fine pointer, rests on phones; one start/stop rAF loop (IO, visibilitychange, pageshow). A 190 KB PNG still of the rest pose (`public/img/mark-3d.png`, force-added to git since `public/` is ignored; made by `tools/logo-still.mjs`) paints first and stays without WebGL or with reduced motion. No paid generation.
-  - **Nav** (`sections/header/`, rewritten): pill max 880 px, Services (five pillars) / Our Work (five cases + reel) / Company (team, how it works, FAQ, contact, the School external) with one panel growing out of the pill (tile + rows, opaque when open); hover 70 ms open / 160 ms grace, click toggle, Enter / ArrowDown / Arrow keys / Escape / Tab-out, closes 90 px from where it opened, pointerdown outside; phone sheet with `<details>` groups. Scheme follows the room (paper on white, night over reel/cases/galaxy); `--header-h` 84 (72 phone).
-  - **Version C on white** (`hero-c/`): `paper = 1` from the first frame; beats simplified (Today headline only; "Stores built to sell." / "Less manual work. More time to grow." / "Better customer conversations."; Ahead "More sales. Higher profit. Lower costs." + "The outcomes we build toward: a more connected, efficient business."); the film is gone (markup, CSS, `film()`); a white offer section `#offer` follows; header scheme set only while the stage is under the header.
-  - **Page** (`src/pages/home.js`): hero-w → hero-c → founder (proof pills removed, dark cover hidden) → pillars → process → reel → cases → FAQ → read-more → galaxy → form → footer. Tokens flipped to paper defaults (`tokens.css`: `--bg #fff`, `--ink #0a0a0a`, `--surface`, `--shadow-soft`); process / FAQ / read-more on paper; `[data-scheme="night"]` restores the dark set. `vite.config.js`: top-level `ssr.noExternal` for gsap, lenis, three (dev prerender crashed without it).
-  - **Checks**: local walk desk + phone and reduced motion (`shots/walk-v3/`, `walk-v3-reduced/`), nav check (`shots/qa-v3/`), loops; **live** walk (`shots/live-v3/`) and loops on the v3 URL. Recordings `rec/v3/{v3,nav-v3}-{desk,phone}.mp4` (`film.mjs v3`, `nav-v3`).
-  - Deployed: `sh tools/stage-final.sh the-aipreneurs-v3` + `vercel deploy --prod --yes --scope articlect --cwd deploy/the-aipreneurs-v3`. The production alias is public (200); only the per-deployment URL sits behind Vercel authentication.
-- Earlier 2026-12-23: the open gap from 12 Dec closed: the v2 link walked on a normal connection, desk 29 + phone 29, 0 errors (`shots/live-r3/`).
+- Done 2026-12-23 evening (v4), all in `clients/the-aipreneurs/design/hero-lab/` (report `REFINEMENT-2026-12-23-v4.md`):
+  - **Headline glitch** (`hero-w/run.js`, `section.css`): the title used `lineRise` (SplitText line masks); with Clash Display at line-height .98 the masks clipped glyphs during the rise (half-letters, seen at .7 s). Now the title rises as one piece (opacity + 22 px, 1.15 s). Headline "We put AI to work for growing brands." (`lib/content.js`); supporting line unchanged; call line "Free 30-minute call for your next step. Opens WhatsApp.".
+  - **Sweep** (`.hw__gloss`): That Works measured (background-clip text, 300 % gradient, position 100 → 0 %, 2.5 s linear, white band). Ours: ink #5c5a55, band #c4c4bf, 100°, eased, one pass 1.25 s after the entry (supporting line 2.1 s, call line .95 s later over 1.9 s), again on wake (≥ 4 s apart), none with reduced motion.
+  - **Logo wake** (`hero-w/logo3d.js`): three meshes; `wake()` switches the chevrons on in turn (.16 s apart, .9 s each, emissive #05a862 peak .42, 11-unit step forward); `pointerenter` (mouse) or `pointerdown` (touch) on the mark; lean kept; still unchanged.
+  - **Nav** (`header/`): tiles and their art gone (founder photo too); rows in two columns; "All services" row added; `.nav__panelIn { align-items: start }` so the panel height follows the group (247 / 227 / 208); phone sheet dedupes the group link.
+  - **Version C** (`hero-c/`): opening beat removed; `progress()` maps scroll onto [.07, 1] so every internal mark holds; section 410vh (was 440); beats Today (+ "Orders, replies and store updates are still manual."), Build "Ecommerce built for higher conversions." + line, Automate, Converse "Better conversations. More opportunities to convert." + line, Ahead unchanged; room `paper = 1 − ss(.19, .27, p)` (white → black as Build begins), field at .79 as before.
+  - **Checks**: headline frames .3–4.6 s; wake frames; local walk desk + phone (`shots/walk-v4/`), reduced (`shots/walk-v4-reduced/`), nav (`shots/qa-v4/`), hero stops (`shots/qa-v4/v4-desk-*.jpg`), loops; **live** walk (`shots/live-v4/`) + loops after redeploy. Recordings `rec/v4/{gloss-v4,logo-v4,v4,nav-v3}-desk.mp4`, `v4-phone.mp4`, `nav-v3-phone.mp4` (`film.mjs v4 | gloss-v4 | logo-v4 | nav-v3`).
+  - Deployed: `sh tools/stage-final.sh the-aipreneurs-v3` + `vercel deploy --prod --yes --scope articlect --cwd deploy/the-aipreneurs-v3` (same project, same URL).
+- Earlier 2026-12-23: v3 (white homepage, 3D mark, pill nav, new link) and the v2 live walk; see `REFINEMENT-2026-12-23.md` and `.claude/handoffs/HANDOFF-2026-12-23-1605.md`.
 - Not started yet: the review loop on the full-site copy (critic, fact check, conversion review), the port into the green site, real-phone testing, every other launch blocker (A1 to A3, A5 to A8, packages, outreach).
 - Not tested: real iPhones and Android phones, Safari, Firefox, screen readers, a real hidden tab in a real browser, whether anyone answers on WhatsApp.
-- History of 11 and 12 Dec (Version C passes 1 to 3, the loop fix, the cover on and off, the colour pass): `.claude/handoffs/HANDOFF-2026-12-12-1708.md` and `REFINEMENT-2026-12-11.md`, `REFINEMENT-2026-12-12.md`.
 
 ## Key decisions made (and why)
-- New Vercel project for v3 instead of redeploying v2 → the owner asked for a new link; v2 stays as Rohit may still be looking at it. Tag `hero-c-review-3-base` marks v2's code.
-- Live three.js logo + PNG still, not a generated image → exact brand geometry, pointer response as the brief asks, zero generation cost, same mark on phones; the still protects first paint.
-- That Works adapted, not copied → its pill/dropdown structure and white-first hierarchy informed the nav and hero; the colours, type, mark and content are the brand's own.
-- White from the first frame of Version C → the brief wants a white-first page; the black Today room would have broken it. The green Ahead field stays as the closing beat.
-- Film removed, founder straight after the offer → the brief; the founder's dark cover is hidden so paper hands to paper.
-- Headline left as a one-line swap, CTA label split left visible → both are the owner's call; the report names them.
-- Commits made, push left to the owner → unchanged from the earlier handoffs.
+- Same link redeployed (not a fourth project) → the brief says "work directly on the latest implementation"; tag `hero-c-review-4-base` keeps v3 recoverable.
+- Title without line masks → the mask is the glitch; a whole-block rise is as premium and cannot clip.
+- Sweep once, our ink and a grey band, not That Works' white → readability on white; the brief bans text vanishing and loops.
+- Logo wake = the gates' switch-on, not a new effect → the brief asks to reuse the second section's interaction logic.
+- Founder photo removed from the Company dropdown → consistency across the three groups; the row list reads cleanly without it.
+- Scroll remap [.07, 1] instead of retuning every mark → removes the opening's distance with zero risk to the tuned story timings.
+- "Opens WhatsApp" kept on the call line → the booking route is WhatsApp (D2); the owner's rule on honest CTAs.
+- Commits made, push left to the owner → unchanged.
 
 ## Files touched
-- v3: `hero-w/{section.js,section.css,run.js,logo3d.js}` (new), `header/{section.js,section.css}`, `hero-c/{section.js,section.css,run.js}`, `founder/`, `process/`, `faq/`, `read-more/` (css + js scheme), `src/pages/home.js`, `src/lib/{brand,content}.js`, `src/styles/{tokens,base}.css`, `index.html`, `vite.config.js`, `public/img/mark-3d.png`, root `package.json` / `package-lock.json` (three), tools `logo-still.mjs`, `nav-check.mjs` (new), `film.mjs`, `walk.mjs`, `REFINEMENT-2026-12-23.md`, `LAUNCH-TRACKER.md` (note, §2a state, row), evidence folders above.
+- v4: `hero-w/{section.js,section.css,run.js,logo3d.js}`, `header/{section.js,section.css}`, `hero-c/{section.js,section.css,run.js}`, `lib/content.js`, tools `film.mjs` (v4 branches), `REFINEMENT-2026-12-23-v4.md`, `LAUNCH-TRACKER.md`, evidence `shots/{walk-v4,walk-v4-reduced,qa-v4,live-v4}/`, `rec/v4/`.
 
 ## Environment / setup notes
-- Branch `main`; 12 commits ahead of `origin/main`, not pushed (owner's call). `git status` otherwise clean but for the stray `clients/the-aipreneurs/intake/GPT_BRIEF (1).md` (untracked, left alone).
-- Dev: from `hero-lab/full-site/preview`, `node ../../../../../../node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4520 --strictPort` (bind to 127.0.0.1; the default binds IPv6 only). Build: `vite build` there, or `sh hero-lab/tools/stage-final.sh <project>`.
-- Media: `full-site/preview/public/` is git-ignored except the force-added `img/mark-3d.png`; `stage-final.sh` copies the rest from the live site's folder when missing.
-- Ship v3: `sh hero-lab/tools/stage-final.sh the-aipreneurs-v3` then `vercel deploy --prod --yes --scope articlect --cwd hero-lab/deploy/the-aipreneurs-v3` (Vercel CLI as sarthak-artilect; repo git email set; Vercel blocks an unknown commit author).
-- Screenshots/recordings use the Mac's Chrome through Playwright; run them one at a time (two Chrome launches at once failed). `ffmpeg` on PATH. Node 26: `timeout` is not on this shell; zsh does not split `$var` in `for` loops.
+- Branch `main`; 14 commits ahead of `origin/main`, not pushed (owner's call). Stray untracked `clients/the-aipreneurs/intake/GPT_BRIEF (1).md` left alone.
+- Dev: from `hero-lab/full-site/preview`, `node ../../../../../../node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4520 --strictPort` (127.0.0.1, not localhost). Build: `sh hero-lab/tools/stage-final.sh the-aipreneurs-v3`.
+- Media: `full-site/preview/public/` is git-ignored except the force-added `img/mark-3d.png`.
+- Ship: `vercel deploy --prod --yes --scope articlect --cwd hero-lab/deploy/the-aipreneurs-v3` (CLI as sarthak-artilect; repo git email set).
+- Playwright scripts use the Mac's Chrome; run them one at a time; put scratch scripts inside `hero-lab/tools/` (playwright resolves from the repo). zsh: `${=var}` to split words in a `for`. `ffmpeg` on PATH.
 
 ## Next steps (ordered)
-1. Owner opens https://the-aipreneurs-v3.vercel.app on desktop (hover the nav, move the pointer over the mark, scroll the whole page) and on a phone; picks the headline and one CTA label; then sends v3 to Rohit.
-2. Rohit approves or sends back (D3; R8 "More sales. Higher profit. Lower costs." as a promise).
+1. Owner opens https://the-aipreneurs-v3.vercel.app on desktop (hover the mark, watch the sweep, hover the nav, scroll to Ahead and back) and on a phone (tap the mark); picks one CTA label; sends to Rohit.
+2. Rohit approves or sends back (D3; R8 "More sales. Higher profit. Lower costs." as a promise; the Converse line).
 3. After approval: run the review loop (critic, fact check, conversion) on the full-site copy, then port into the green site in its own repo and session (`../the-aipreneurs-revamp`).
 4. Real iPhone and Android, Safari, Firefox before go-live.
 5. Owner answers D1, D2, D4 to D8; decides whether to push; then the rest of the sprint in `LAUNCH-TRACKER.md` §6.
 
 ## Open questions / blockers
-- **Rohit's approval** of v3. Not approved.
-- Headline: "Your next stage of growth, built with AI." (in the build) or the brief's "Helping brands unlock their next stage of growth.".
-- CTA label: hero and offer "Book a free 30-minute call", nav "Book a call", sticky bar and form "Book a free audit" (`lib/brand.js`). Pick one.
-- Nav tiles use existing art (green mark, surface tile, founder photo); no new photography.
-- three.js chunk 565 KB raw, lazy after `load`; the still covers the wait.
-- Twelve commits not pushed; three Vercel review projects exist (v1, v2, v3), all noindex.
+- **Rohit's approval** of v4. Not approved.
+- CTA label: hero, offer and nav vs the sticky bar and form ("Book a free audit", `lib/brand.js`). Pick one.
+- Converse supporting line is ours; confirm.
+- Fourteen commits not pushed; three Vercel review projects (v1, v2, v3), all noindex.
 - D1, D2, D4 to D8 unanswered.
 
 ## Agency site (Development Engine) — history
