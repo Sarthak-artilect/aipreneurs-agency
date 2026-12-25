@@ -1,0 +1,8 @@
+/* Host help: a gold pill header, two 48 px outline buttons, Laya's note as set. Phone: 184 px. */
+.pdp-help { max-width: var(--max); margin-inline: auto; padding: 24px var(--gutter); }
+.pdp-help__pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--band); color: var(--black); font: 600 14px/1.1 var(--body); font-stretch: 94%; letter-spacing: 0; }
+.pdp-help__b { display: grid; grid-template-columns: 1fr 96px; gap: 8px; margin-top: 12px; }
+.pdp-help__b .btn { min-height: 48px; padding-inline: 12px; font-size: 15px; }
+.pdp-help__q { margin-top: 6px; font: 400 14px/20px var(--body); }
+.pdp-help__sign { margin-top: 10px; }
+@media (min-width: 768px) { .pdp-help__b { grid-template-columns: 260px 120px; } }

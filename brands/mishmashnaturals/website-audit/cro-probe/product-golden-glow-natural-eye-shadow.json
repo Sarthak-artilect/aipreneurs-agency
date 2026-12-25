@@ -1,0 +1,226 @@
+{
+  "name": "product-golden-glow-natural-eye-shadow",
+  "type": "product",
+  "url": "http://localhost:4327/products/golden-glow-natural-eye-shadow/",
+  "mode": "preview",
+  "date": "2026-11-23T05:18:27.807Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Golden Glow Natural Eye Shadow\" at 136 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹674 at 524 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Add to bag · ₹674\" at 631 px = 0.7 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "34 tracked elements, 22 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 7074,
+    "screens": 8.4,
+    "overflow": false,
+    "h1": {
+      "text": "Golden Glow Natural Eye Shadow",
+      "y": 136,
+      "h": 57,
+      "w": 358
+    },
+    "price": {
+      "text": "₹674",
+      "y": 524,
+      "h": 30,
+      "w": 62
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹674",
+      "tracked": true,
+      "y": 631,
+      "h": 52,
+      "w": 228
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹674",
+      "y": 631,
+      "h": 52,
+      "w": 228
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 34,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_call",
+        "pdp_share_copy",
+        "pdp_share_whatsapp",
+        "pdp_pincode_check",
+        "pdp_bar_add_to_bag",
+        "pdp_details_add",
+        "pdp_review_write",
+        "pdp_pairs_add",
+        "pdp_giftwrap_add",
+        "pdp_other_add",
+        "pdp_next",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 15,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag",
+      "h": 64
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6203,
+    "screens": 6.9,
+    "overflow": false,
+    "h1": {
+      "text": "Golden Glow Natural Eye Shadow",
+      "y": 144,
+      "h": 79,
+      "w": 498
+    },
+    "price": {
+      "text": "₹674",
+      "y": 273,
+      "h": 35,
+      "w": 72
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹674",
+      "tracked": true,
+      "y": 365,
+      "h": 52,
+      "w": 368
+    },
+    "anyCta": {
+      "text": "Free gift worth ₹699 on orders above ₹1,499* · Free shipping within In",
+      "y": 0,
+      "h": 48,
+      "w": 1440
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.4,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 34,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_call",
+        "pdp_share_copy",
+        "pdp_share_whatsapp",
+        "pdp_pincode_check",
+        "pdp_bar_add_to_bag",
+        "pdp_details_add",
+        "pdp_review_write",
+        "pdp_pairs_add",
+        "pdp_giftwrap_add",
+        "pdp_other_add",
+        "pdp_next",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 15,
+    "errors": []
+  }
+}

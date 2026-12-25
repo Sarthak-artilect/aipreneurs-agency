@@ -1,0 +1,26 @@
+{
+  "slug": "pureflow",
+  "name": "PureFlow",
+  "liveOrigin": "https://www.pureflowtape.com",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "research/breathing-sleep-aids-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/frontpage/index.html",
+      "route": "/collections/frontpage/",
+      "live": "/collections/frontpage"
+    },
+    "product": {
+      "html": "products/pureflow-nasal-strips/index.html",
+      "route": "/products/pureflow-nasal-strips/",
+      "live": "/products/pureflow-nasal-strips"
+    }
+  },
+  "category": "wellness-single-hero"
+}

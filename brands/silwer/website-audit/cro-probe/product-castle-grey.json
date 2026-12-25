@@ -1,0 +1,244 @@
+{
+  "name": "product-castle-grey",
+  "type": "product",
+  "url": "http://localhost:4327/products/silwer-ease-castle-grey/",
+  "mode": "preview",
+  "date": "2026-11-22T00:01:38.931Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Silwer Ease — Castle Grey\" at 136 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹4,299 at 190 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Buy now\" at 746 px = 0.9 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "68 tracked elements, 31 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "3 placeholder tags above the footer (5 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9054,
+    "screens": 10.7,
+    "overflow": false,
+    "h1": {
+      "text": "Silwer Ease — Castle Grey",
+      "y": 136,
+      "h": 28,
+      "w": 358
+    },
+    "price": {
+      "text": "₹4,299",
+      "y": 190,
+      "h": 50,
+      "w": 358
+    },
+    "buyCta": {
+      "text": "Buy now",
+      "tracked": true,
+      "y": 746,
+      "h": 48,
+      "w": 358
+    },
+    "anyCta": {
+      "text": "Buy now",
+      "y": 746,
+      "h": 48,
+      "w": 358
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 5,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 68,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_whatsapp",
+        "header_bag",
+        "menu_whatsapp",
+        "product_reviews_jump",
+        "product_swatch",
+        "product_size_guide",
+        "product_size",
+        "product_qty",
+        "product_choose_size",
+        "product_buy_now",
+        "product_whatsapp",
+        "product_share",
+        "product_pincode",
+        "product_zoom",
+        "product_gallery_all",
+        "product_bar_sizes",
+        "product_story_read",
+        "product_part",
+        "product_compare_col",
+        "product_compare_all",
+        "product_compare_shop",
+        "product_review_write",
+        "product_review_read",
+        "product_reviews_more",
+        "product_view_all",
+        "product_card_sizes",
+        "footer_capture_submit",
+        "footer_whatsapp",
+        "footer_notify"
+      ]
+    },
+    "addButtons": 5,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag",
+      "h": 65
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 6,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 9415,
+    "screens": 10.5,
+    "overflow": false,
+    "h1": {
+      "text": "Silwer Ease — Castle Grey",
+      "y": 162,
+      "h": 39,
+      "w": 540
+    },
+    "price": {
+      "text": "₹4,299",
+      "y": 241,
+      "h": 50,
+      "w": 540
+    },
+    "buyCta": {
+      "text": "Buy now",
+      "tracked": true,
+      "y": 606,
+      "h": 48,
+      "w": 540
+    },
+    "anyCta": {
+      "text": "Buy now",
+      "y": 606,
+      "h": 48,
+      "w": 540
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 5,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 68,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_whatsapp",
+        "header_bag",
+        "menu_whatsapp",
+        "product_reviews_jump",
+        "product_swatch",
+        "product_size_guide",
+        "product_size",
+        "product_qty",
+        "product_choose_size",
+        "product_buy_now",
+        "product_whatsapp",
+        "product_share",
+        "product_pincode",
+        "product_zoom",
+        "product_gallery_all",
+        "product_bar_sizes",
+        "product_story_read",
+        "product_part",
+        "product_compare_col",
+        "product_compare_all",
+        "product_compare_shop",
+        "product_review_write",
+        "product_review_read",
+        "product_reviews_more",
+        "product_view_all",
+        "product_card_sizes",
+        "footer_capture_submit",
+        "footer_whatsapp",
+        "footer_notify"
+      ]
+    },
+    "addButtons": 5,
+    "errors": []
+  }
+}

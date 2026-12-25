@@ -1,0 +1,461 @@
+{
+  "name": "sonder-collection",
+  "type": "home",
+  "url": "https://sonder.com/all/united-kingdom/england/london",
+  "mode": "url",
+  "category": "gifting-home-decor",
+  "storeType": null,
+  "date": "2026-11-28T05:24:25.695Z",
+  "gates": {
+    "firstProductMaxScreens": 1.7,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 11,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "no button in the first 6 s",
+      "value": null,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": false,
+      "text": "first product with a price (\"Sofitel London St James\", $396) 2.5 screens down (limit 1.7)",
+      "value": 2.5,
+      "limit": 1.7
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "12 products in the first 3 screens (need 4); 36 on the whole page, 0 with quick add",
+      "value": 12,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": true,
+      "text": "4th different product 2.5 screens down (limit 3); 2nd at 2.5",
+      "value": 2.5,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": false,
+      "text": "13.3 phone screens long (guide 11; a guide, not a gate)",
+      "value": 13.3,
+      "limit": 11,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": false,
+      "text": "6.5 screens with no product, no buy button and no sticky buy bar (screens 4.5 to 11; limit 1.5); a shop button is there; sticky bar \"Stays\" is navigation, not a buy button",
+      "value": 6.5,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "6 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "rail pictures ready before the swipe",
+      "ok": true,
+      "text": "30 rail cards beside the screen already show their pictures",
+      "value": 0,
+      "limit": 0,
+      "soft": true
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 6 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 13.3,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 1163,
+      "ctaMs": null,
+      "imageMs": 1163,
+      "headline": "Sonder London Places to Stay",
+      "cta": null
+    },
+    "firstProduct": {
+      "screens": 2.5,
+      "name": "Sofitel London St James",
+      "price": "$396",
+      "quickAdd": false
+    },
+    "firstBuy": null,
+    "cards": {
+      "first1": 0,
+      "first3": 12,
+      "first5": 36,
+      "total": 36,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": 2.5,
+      "fourth": 2.5
+    },
+    "images": {
+      "judged": 6,
+      "onTime": 6,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 30,
+      "railHidden": 0
+    },
+    "sellingShare": 23,
+    "readyMs": null,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 6.5,
+      "from": 4.5,
+      "to": 11,
+      "bar": "Stays",
+      "shopButtons": 3
+    },
+    "longestNoSellInFlow": {
+      "screens": 6.5,
+      "from": 4.5,
+      "to": 11,
+      "bar": "Stays",
+      "shopButtons": 3
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": "Stays",
+    "firstScreen": {
+      "h1": {
+        "text": "Sonder London Places to Stay",
+        "top": 295
+      },
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 8018,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8440,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 8862,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 9284,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 23,
+      "scrollY": 9706,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 24,
+      "scrollY": 10128,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 25,
+      "scrollY": 10378,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

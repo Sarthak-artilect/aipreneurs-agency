@@ -1,0 +1,205 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://exclusivelane.com/collections/spice-boxes",
+  "mode": "live",
+  "date": "2026-11-21T16:40:27.155Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Spice Boxes\" at 148 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no CTA found"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "9 tap targets under 44 px, e.g. \"Pause slideshow\" 12x2, \"jdgm-prev-badge__stars\" 90x18, \"jdgm-prev-badge__stars\" 90x18"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 5654,
+    "screens": 6.7,
+    "overflow": false,
+    "h1": {
+      "text": "Spice Boxes",
+      "y": 148,
+      "h": 26,
+      "w": 356
+    },
+    "price": {
+      "text": "Rs. 999",
+      "y": 565,
+      "h": 26,
+      "w": 62
+    },
+    "buyCta": null,
+    "anyCta": null,
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 9,
+      "worst": [
+        {
+          "text": "Pause slideshow",
+          "y": 7,
+          "h": 2,
+          "w": 12
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 520,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 540,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 994,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 994,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 2257,
+          "h": 18,
+          "w": 90
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 4903,
+    "screens": 5.4,
+    "overflow": false,
+    "h1": {
+      "text": "Spice Boxes",
+      "y": 161,
+      "h": 26,
+      "w": 1360
+    },
+    "price": {
+      "text": "Rs. 999",
+      "y": 649,
+      "h": 26,
+      "w": 62
+    },
+    "buyCta": null,
+    "anyCta": null,
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 8,
+      "worst": [
+        {
+          "text": "Pause slideshow",
+          "y": 6,
+          "h": 2,
+          "w": 12
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 624,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 644,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 644,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1173,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 2230,
+          "h": 18,
+          "w": 90
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

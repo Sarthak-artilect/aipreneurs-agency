@@ -1,0 +1,82 @@
+{
+  "origin": "https://shop.recodestudios.com",
+  "slug": "recode",
+  "platform": "shopify",
+  "started": "2026-11-15T12:22:08.514Z",
+  "finished": "2026-11-15T12:23:38.274Z",
+  "requests": 169,
+  "pages": {
+    "discovered": 486,
+    "fetched": 109,
+    "failed": 1,
+    "by_type": {
+      "home": 1,
+      "page": 35,
+      "collection": 33,
+      "policy": 3,
+      "product": 12,
+      "blog": 2,
+      "other": 3,
+      "article": 20
+    }
+  },
+  "catalogue": {
+    "products": 322,
+    "collections": [
+      "Af Powders (1)",
+      "Aflairza Professional (26)",
+      "All Products (322)",
+      "All recode products (278)",
+      "Best Kajals in India (16)",
+      "Best Waterproof Neon Eyeliner In India - Recode Studios (19)",
+      "Clearance Sale (3)",
+      "Daily Essentials (15)",
+      "Eyes (17)",
+      "Holi Sale (29)",
+      "Influencer picks (9)",
+      "Kajal Collection (6)",
+      "Nail Paints (3)",
+      "New Arrivals For Homepage (13)",
+      "New Best Seller (24)",
+      "New On Sale (17)",
+      "Recode Brushes and Makeup Brush Set Collection (41)",
+      "Recode Combos (42)",
+      "Recode Everyday Makeup (31)",
+      "Recode Eye Makeup Collection (24)",
+      "Recode Eyelashes & Glitters (38)",
+      "Recode Face & Body Care (67)",
+      "Recode Face Washes & Scrub (19)",
+      "Recode Foundation and Concealers (49)",
+      "Recode Hair & Body Care Collection (3)",
+      "Recode Lip Tint Balm Online (12)",
+      "Recode Lipsticks (23)",
+      "Recode Palettes (7)",
+      "Recode Powders (13)",
+      "Recode Shower Gel (4)",
+      "Recode Soap (2)",
+      "Sold out Product (48)",
+      "Wizzy Best Selling -- DO NOT DELETE (322)"
+    ],
+    "price_range": [
+      69,
+      5355
+    ],
+    "categories": [
+      "Makeup"
+    ]
+  },
+  "assets": {
+    "product_images": 2237,
+    "brand_media": 4,
+    "failed": 0
+  },
+  "gaps": [
+    "Medium: No FAQ page found.",
+    "High: 314 products state no material. Do not invent materials; ask the client.",
+    "Medium: 276 products state no dimensions or size.",
+    "Low: 2237 product images have no alt text.",
+    "Medium: 1 pages failed to load.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ],
+  "note": "Pages re-crawled with --no-images after the <Style> parser fix (2026-11-15); assets from the first full crawl."
+}

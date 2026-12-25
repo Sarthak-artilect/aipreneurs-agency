@@ -1,0 +1,542 @@
+[
+ {
+  "size": "360×780",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12703,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 466,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": []
+ },
+ {
+  "size": "360×780",
+  "group": "phone",
+  "mode": "live",
+  "docH": 14925,
+  "stops": 32,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 466,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": []
+ },
+ {
+  "size": "375×667",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12561,
+  "stops": 31,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 384,
+   "copyBottom": 267,
+   "filmTop": 283
+  },
+  "findings": []
+ },
+ {
+  "size": "375×667",
+  "group": "phone",
+  "mode": "live",
+  "docH": 14415,
+  "stops": 36,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 384,
+   "copyBottom": 267,
+   "filmTop": 283
+  },
+  "findings": []
+ },
+ {
+  "size": "390×844",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12869,
+  "stops": 25,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 530,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": []
+ },
+ {
+  "size": "390×844",
+  "group": "phone",
+  "mode": "live",
+  "docH": 15299,
+  "stops": 30,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 530,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": []
+ },
+ {
+  "size": "414×896",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12882,
+  "stops": 24,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 604,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": []
+ },
+ {
+  "size": "414×896",
+  "group": "phone",
+  "mode": "live",
+  "docH": 15482,
+  "stops": 29,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 604,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": []
+ },
+ {
+  "size": "430×932",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12960,
+  "stops": 23,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 640,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": []
+ },
+ {
+  "size": "430×932",
+  "group": "phone",
+  "mode": "live",
+  "docH": 15677,
+  "stops": 28,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 640,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": []
+ },
+ {
+  "size": "768×1024",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 13631,
+  "stops": 22,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 716,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": []
+ },
+ {
+  "size": "768×1024",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 16715,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 716,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": []
+ },
+ {
+  "size": "820×1180",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 14527,
+  "stops": 20,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 872,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": []
+ },
+ {
+  "size": "820×1180",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 18010,
+  "stops": 25,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 872,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": []
+ },
+ {
+  "size": "1024×768",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 12386,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 422,
+   "copyBottom": 312,
+   "filmTop": 346
+  },
+  "findings": []
+ },
+ {
+  "size": "1024×768",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 14731,
+  "stops": 32,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 422,
+   "copyBottom": 312,
+   "filmTop": 346
+  },
+  "findings": []
+ },
+ {
+  "size": "1024×1366",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 15587,
+  "stops": 19,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 1005,
+   "copyBottom": 293,
+   "filmTop": 361
+  },
+  "findings": []
+ },
+ {
+  "size": "1024×1366",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 19622,
+  "stops": 24,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 1057,
+   "copyBottom": 293,
+   "filmTop": 309
+  },
+  "findings": []
+ },
+ {
+  "size": "1280×720",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 12620,
+  "stops": 29,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 369,
+   "copyBottom": 317,
+   "filmTop": 351
+  },
+  "findings": []
+ },
+ {
+  "size": "1280×720",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 14817,
+  "stops": 34,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 369,
+   "copyBottom": 317,
+   "filmTop": 351
+  },
+  "findings": []
+ },
+ {
+  "size": "1366×768",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 13137,
+  "stops": 28,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 420,
+   "copyBottom": 314,
+   "filmTop": 348
+  },
+  "findings": []
+ },
+ {
+  "size": "1366×768",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 15467,
+  "stops": 33,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 420,
+   "copyBottom": 314,
+   "filmTop": 348
+  },
+  "findings": []
+ },
+ {
+  "size": "1440×900",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 14155,
+  "stops": 26,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 526,
+   "copyBottom": 340,
+   "filmTop": 374
+  },
+  "findings": []
+ },
+ {
+  "size": "1440×900",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 16855,
+  "stops": 31,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 526,
+   "copyBottom": 340,
+   "filmTop": 374
+  },
+  "findings": []
+ },
+ {
+  "size": "1536×864",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 14141,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 484,
+   "copyBottom": 347,
+   "filmTop": 380
+  },
+  "findings": []
+ },
+ {
+  "size": "1536×864",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 16740,
+  "stops": 32,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 483,
+   "copyBottom": 347,
+   "filmTop": 381
+  },
+  "findings": []
+ },
+ {
+  "size": "1920×1080",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 16237,
+  "stops": 25,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 612,
+   "copyBottom": 434,
+   "filmTop": 468
+  },
+  "findings": []
+ },
+ {
+  "size": "1920×1080",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 19442,
+  "stops": 30,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 612,
+   "copyBottom": 434,
+   "filmTop": 468
+  },
+  "findings": []
+ },
+ {
+  "size": "2560×1440",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 19167,
+  "stops": 22,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 852,
+   "copyBottom": 554,
+   "filmTop": 588
+  },
+  "findings": []
+ },
+ {
+  "size": "2560×1440",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 23397,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 852,
+   "copyBottom": 554,
+   "filmTop": 588
+  },
+  "findings": []
+ }
+]

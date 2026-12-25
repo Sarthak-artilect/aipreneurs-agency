@@ -1,0 +1,20 @@
+{
+  "_doc": "PM check, 2026-11-28, 390 x 844, mobile Chrome user agent, first visit (no consent stored). Fixed and sticky elements measured with getBoundingClientRect after networkidle + 1.5 s. Screenshots beside this file. Read-only: the only tap was 'Essential only' on the consent banner, to see what it hides.",
+  "url": "https://bnbmehomes.com/properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb",
+  "firstVisit": [
+    { "element": "header", "position": "sticky", "top": 0, "height": 69, "zIndex": 40 },
+    { "element": "sticky buy bar", "position": "fixed", "top": 779, "height": 66, "zIndex": 30, "text": "AED 1,688 · for 3 nights · add dates · Reserve" },
+    { "element": "cookie consent banner", "position": "fixed", "top": 681, "height": 151, "zIndex": 50, "text": "We use essential cookies to run the site ... Essential only · Accept all" }
+  ],
+  "finding": "On a first visit the consent banner (681 to 832 px, z 50) covers the sticky buy bar (779 to 845 px, z 30): price and Reserve are not visible in the first screen until the visitor answers the banner. After 'Essential only' the bar shows 'AED 1,688 for 3 nights · add dates · Reserve'. The in-flow price sits at 2,847 px and 'Check availability' 3.7 screens down (sell-probe, cro-probe).",
+  "home": {
+    "searchButton": { "text": "Search", "top": 578, "height": 52, "width": 326, "note": "In screen 1. cro-probe reported the first CTA at 2,909 px: it does not count this button. Tapping it with no input opens /stays ('Every home, every city'); the first card there is a Riyadh home." },
+    "stickyBuyBar": null,
+    "screenshot": "home-live-first-screen.png (taken after consent was answered on the product page, so no banner)"
+  },
+  "probeMisreads": [
+    "cro-probe home: first CTA reported at 2,909 px; the Search button is at 578 px",
+    "sell-probe home, collection, product: the first-screen button read at 0.9 s is the consent banner's 'Essential only', not a page button",
+    "sell-probe and cro-probe product: the price and Reserve in the fixed bar are not counted, and neither probe reports that the consent banner covers them"
+  ]
+}

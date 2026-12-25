@@ -1,0 +1,311 @@
+{
+  "stylesheets": [
+    "https://silwer.in/cdn/shop/t/108/assets/theme.css?v=65698110835505899121795000349",
+    "https://silwer.in/cdn/shop/t/108/assets/silwer-pdp-plp.css?v=413342935430250781795000349",
+    "https://silwer.in/cdn/shop/t/108/assets/silwer-price.css?v=156676215878537233601795006932",
+    "https://silwer.in/cdn/shop/t/108/assets/custom.css?v=160817491732792840891795000349",
+    "https://silwer.in/cdn/shop/t/108/assets/silwer-stars.css?v=179075788910025140281795000349"
+  ],
+  "css_bytes": 272673,
+  "color_vars": {
+    "--background": "#fbfaf6",
+    "--foreground": "#13110f",
+    "--card-foreground": "#13110f",
+    "--popover-foreground": "#13110f",
+    "--primary-foreground": "#fbfaf6",
+    "--secondary-foreground": "#13110f",
+    "--muted-foreground": "#645d51",
+    "--accent": "#ece7dd",
+    "--accent-foreground": "#13110f",
+    "--destructive-foreground": "#f7f9fa",
+    "--jdgm-primary-color": "#BED442",
+    "--jdgm-secondary-color": "rgba(190,212,66,0.1)",
+    "--jdgm-star-color": "#BED442",
+    "--jdgm-write-review-text-color": "white",
+    "--jdgm-write-review-bg-color": "#BED442",
+    "--jdgm-paginate-color": "#BED442",
+    "--jdgm-reviewer-name-color": "#BED442",
+    "--jdgm-snippet-card-color": "#fff",
+    "--jdgm-snippet-text-color": "#000",
+    "--jdgm-snippet-lighter-text-color": "#7B7B7B",
+    "--jdgm-snippet-star-color": "#BED442",
+    "--jdgm-snippet-arrows-bg-color": "#fff",
+    "--jdgm-snippet-arrows-color": "#000",
+    "--tw-shadow-color": "initial",
+    "--tw-inset-shadow-color": "initial",
+    "--tw-ring-color": "initial",
+    "--tw-inset-ring-color": "initial",
+    "--tw-ring-offset-color": "#fff",
+    "--color-black": "#000",
+    "--color-background": "var(--background)",
+    "--color-foreground": "var(--foreground)",
+    "--color-border": "var(--border)",
+    "--tw-drop-shadow-color": "initial",
+    "--color-red-500": "#fb2c36",
+    "--color-yellow-400": "#fac800"
+  },
+  "font_vars": {
+    "--font-sans": "\"DM Sans\", sans-serif",
+    "--font-display": "\"DM Sans\", sans-serif",
+    "--default-font-family": "\"DM Sans\", sans-serif",
+    "--tw-font-weight": "initial",
+    "--font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+    "--font-weight-normal": "400",
+    "--font-weight-medium": "500",
+    "--font-weight-semibold": "600",
+    "--font-weight-bold": "700",
+    "--default-mono-font-family": "var(--font-mono)"
+  },
+  "spacing_vars": {
+    "--tw-numeric-spacing": "initial",
+    "--spacing": ".25rem"
+  },
+  "radius_vars": {
+    "--jdgm-border-radius": "0",
+    "--jdgm-snippet-border-radius": "8px",
+    "--radius": ".5rem"
+  },
+  "button_vars": {},
+  "font_faces": [
+    "DM Sans",
+    "JudgemeStar"
+  ],
+  "font_families_used": [
+    [
+      "var(--font-display)",
+      6
+    ],
+    [
+      "var(--font-mono)",
+      4
+    ],
+    [
+      "\"DM Sans\"",
+      3
+    ],
+    [
+      "'JudgemeStar'",
+      2
+    ],
+    [
+      "'Poppins', sans-serif",
+      2
+    ],
+    [
+      "\"DM Sans\", ui-sans-serif, system-ui, sans-serif",
+      2
+    ],
+    [
+      "var(--default-font-family,ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\")",
+      2
+    ],
+    [
+      "var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace)",
+      2
+    ],
+    [
+      "var(--font-sans)",
+      2
+    ],
+    [
+      "DM Sans,ui-sans-serif,system-ui,sans-serif",
+      2
+    ],
+    [
+      "\"DM Sans\", sans-serif",
+      1
+    ],
+    [
+      "var(--font-display) !important",
+      1
+    ],
+    [
+      "var(--font-sans,inherit)",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#fff",
+      22
+    ],
+    [
+      "#ccc",
+      17
+    ],
+    [
+      "#13110f",
+      16
+    ],
+    [
+      "#bed442",
+      15
+    ],
+    [
+      "#c5d42e",
+      10
+    ],
+    [
+      "#1a1a1a",
+      6
+    ],
+    [
+      "#ffffff",
+      5
+    ],
+    [
+      "#000",
+      5
+    ],
+    [
+      "#f2c66d",
+      5
+    ],
+    [
+      "#fbfaf6",
+      4
+    ],
+    [
+      "#ece7dd",
+      4
+    ],
+    [
+      "#e2ded5",
+      4
+    ],
+    [
+      "#f5f0e3",
+      3
+    ],
+    [
+      "#645d51",
+      3
+    ],
+    [
+      "#eee",
+      3
+    ],
+    [
+      "#efebe2",
+      2
+    ],
+    [
+      "#e62b34",
+      2
+    ],
+    [
+      "#f7f9fa",
+      2
+    ],
+    [
+      "#b7ef09",
+      2
+    ],
+    [
+      "#4d7c0f",
+      2
+    ],
+    [
+      "#fef2f2",
+      2
+    ],
+    [
+      "#991b1b",
+      2
+    ],
+    [
+      "#111",
+      2
+    ],
+    [
+      "#000000",
+      2
+    ],
+    [
+      "#fbf8ef",
+      1
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "0.875rem",
+      10
+    ],
+    [
+      "var(--text-xs)",
+      8
+    ],
+    [
+      "10px",
+      7
+    ],
+    [
+      ".75rem",
+      6
+    ],
+    [
+      "var(--text-5xl)",
+      6
+    ],
+    [
+      "var(--text-sm)",
+      6
+    ],
+    [
+      "12px",
+      5
+    ],
+    [
+      "11px",
+      5
+    ],
+    [
+      ".95rem",
+      5
+    ],
+    [
+      "14px",
+      4
+    ],
+    [
+      "9px",
+      4
+    ],
+    [
+      "15px",
+      4
+    ],
+    [
+      "13px",
+      4
+    ],
+    [
+      "var(--text-3xl)",
+      4
+    ],
+    [
+      "var(--text-4xl)",
+      4
+    ],
+    [
+      "var(--text-7xl)",
+      4
+    ],
+    [
+      "var(--text-6xl)",
+      4
+    ],
+    [
+      "0.6875rem",
+      3
+    ],
+    [
+      "10.5px",
+      3
+    ],
+    [
+      ".7rem",
+      3
+    ]
+  ]
+}

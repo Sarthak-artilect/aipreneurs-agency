@@ -1,0 +1,8 @@
+/* Guest favourites (plan row `favourites`, 1 screen): heading 556–588 on a phone, the first card's top at about 600, three rows of two cards, one link. */
+.favs { padding-top: 6px; }
+.favs .sec-h { margin-bottom: 6px; }
+.favs__more { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.favs__basis { flex: 1 1 260px; font: 450 14px/18px var(--body); font-stretch: 90%; color: var(--black-2); }
+@media (min-width: 1024px) { .favs { padding-top: var(--s-6); } .favs .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .favs .sec-h { margin-bottom: var(--s-4); } }
+/* the plan gives this row one screen (844 px): three rows of two cards, so the photo is 16:9 on a phone and the card body is tight */
+@media (max-width: 767px) { .favs.coll-grid .card__photo { aspect-ratio: 16 / 9; } .favs.coll-grid .card__body { padding: 3px 8px 5px; } .favs { padding-top: 0; } .favs .sec-h { margin-bottom: 2px; } .favs .cards { gap: 6px; } .favs__more { margin-top: 0; } }

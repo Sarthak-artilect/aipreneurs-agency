@@ -1,0 +1,554 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-24T07:54:13.033Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 0.97,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 0.97"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 33 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "story",
+      "desktop": 1051,
+      "phone": 1052,
+      "desktopVisual": 0.1468,
+      "phoneVisual": 0.1281
+    },
+    {
+      "section": "karigars",
+      "desktop": 456,
+      "phone": 439,
+      "desktopVisual": 0.7813,
+      "phoneVisual": 0.6073
+    },
+    {
+      "section": "hero-lane",
+      "desktop": 175,
+      "phone": 166,
+      "desktopVisual": 0.3651,
+      "phoneVisual": 0.443
+    },
+    {
+      "section": "capture",
+      "desktop": 55,
+      "phone": 55,
+      "desktopVisual": 0.0539,
+      "phoneVisual": 0.2057
+    },
+    {
+      "section": "page",
+      "desktop": 48,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "art-forms",
+      "desktop": 35,
+      "phone": 28,
+      "desktopVisual": 0.284,
+      "phoneVisual": 0.2757
+    },
+    {
+      "section": "lane-end",
+      "desktop": 31,
+      "phone": 31,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "gifts",
+      "desktop": 23,
+      "phone": 30,
+      "desktopVisual": 0.2672,
+      "phoneVisual": 0.2262
+    },
+    {
+      "section": "kitchen-lane",
+      "desktop": 13,
+      "phone": 16,
+      "desktopVisual": 0.4792,
+      "phoneVisual": 0.303
+    },
+    {
+      "section": "proof",
+      "desktop": 12,
+      "phone": 15,
+      "desktopVisual": 0.1679,
+      "phoneVisual": 0.2758
+    },
+    {
+      "section": "best-sellers",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.4177,
+      "phoneVisual": 0.4491
+    },
+    {
+      "section": "header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "pick-a-lane",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.0967,
+      "phoneVisual": 0.1265
+    },
+    {
+      "section": "faq",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0698
+    },
+    {
+      "section": "sticky-bar",
+      "desktop": 2,
+      "phone": 5,
+      "desktopVisual": 0,
+      "phoneVisual": 0.2757
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "header": 0,
+          "hero-lane": 0
+        },
+        "hits": {
+          "capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 1044,
+        "visual": 0.2634,
+        "perSection": {
+          "hero-lane": 0.2634
+        },
+        "hits": {
+          "page": 4,
+          "hero-lane": 58,
+          "header": 3,
+          "sticky-bar": 1,
+          "capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 2087,
+        "visual": 0.2734,
+        "perSection": {
+          "hero-lane": 0.3651,
+          "pick-a-lane": 0.0967,
+          "best-sellers": 0.0543
+        },
+        "hits": {
+          "page": 4,
+          "hero-lane": 108,
+          "pick-a-lane": 3,
+          "best-sellers": 3,
+          "capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 3131,
+        "visual": 0.2158,
+        "perSection": {
+          "best-sellers": 0.4177,
+          "kitchen-lane": 0
+        },
+        "hits": {
+          "hero-lane": 9,
+          "page": 4,
+          "kitchen-lane": 4,
+          "best-sellers": 3,
+          "capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 4174,
+        "visual": 0.3115,
+        "perSection": {
+          "kitchen-lane": 0.4792,
+          "karigars": 0
+        },
+        "hits": {
+          "page": 4,
+          "karigars": 3,
+          "kitchen-lane": 9,
+          "capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 5218,
+        "visual": 0.7813,
+        "perSection": {
+          "karigars": 0.7813
+        },
+        "hits": {
+          "page": 4,
+          "karigars": 419,
+          "capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 6261,
+        "visual": 0,
+        "perSection": {
+          "karigars": 0,
+          "art-forms": 0
+        },
+        "hits": {
+          "page": 4,
+          "karigars": 10,
+          "art-forms": 5,
+          "capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 7305,
+        "visual": 0.284,
+        "perSection": {
+          "art-forms": 0.284
+        },
+        "hits": {
+          "art-forms": 25,
+          "page": 4,
+          "karigars": 24,
+          "capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 8348,
+        "visual": 0.1623,
+        "perSection": {
+          "art-forms": 0,
+          "proof": 0.1679
+        },
+        "hits": {
+          "art-forms": 5,
+          "page": 4,
+          "proof": 12,
+          "capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 9392,
+        "visual": 0.2583,
+        "perSection": {
+          "proof": 0,
+          "gifts": 0.2672
+        },
+        "hits": {
+          "page": 4,
+          "gifts": 18,
+          "capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 10435,
+        "visual": 0.1003,
+        "perSection": {
+          "gifts": 0,
+          "story": 0.1468,
+          "faq": 0
+        },
+        "hits": {
+          "page": 4,
+          "story": 975,
+          "gifts": 5,
+          "capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 11479,
+        "visual": 0.0207,
+        "perSection": {
+          "faq": 0,
+          "capture": 0.0539,
+          "lane-end": 0
+        },
+        "hits": {
+          "page": 4,
+          "story": 76,
+          "faq": 3,
+          "capture": 7
+        }
+      },
+      {
+        "step": 12,
+        "y": 12522,
+        "visual": 0,
+        "perSection": {
+          "lane-end": 0,
+          "footer": 0
+        },
+        "hits": {
+          "lane-end": 31,
+          "page": 4,
+          "sticky-bar": 1,
+          "capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 129,
+      "long": 0,
+      "p95": 33.400000000001455,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0.00003627514414008916
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "header": 0,
+          "hero-lane": 0
+        },
+        "hits": {
+          "capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 1031,
+        "visual": 0.443,
+        "perSection": {
+          "hero-lane": 0.443,
+          "sticky-bar": 0.2757
+        },
+        "hits": {
+          "header": 3,
+          "hero-lane": 54,
+          "sticky-bar": 2,
+          "capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 2062,
+        "visual": 0.3283,
+        "perSection": {
+          "hero-lane": 0,
+          "sticky-bar": 0.0035,
+          "pick-a-lane": 0.1265,
+          "best-sellers": 0.4491
+        },
+        "hits": {
+          "hero-lane": 103,
+          "pick-a-lane": 3,
+          "best-sellers": 6,
+          "capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 3092,
+        "visual": 0.2957,
+        "perSection": {
+          "sticky-bar": 0,
+          "kitchen-lane": 0.303
+        },
+        "hits": {
+          "hero-lane": 9,
+          "kitchen-lane": 16,
+          "capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 4123,
+        "visual": 0.6073,
+        "perSection": {
+          "sticky-bar": 0.0145,
+          "karigars": 0.6073
+        },
+        "hits": {
+          "karigars": 414,
+          "capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 5154,
+        "visual": 0.0334,
+        "perSection": {
+          "sticky-bar": 0,
+          "art-forms": 0.0347
+        },
+        "hits": {
+          "art-forms": 14,
+          "karigars": 25,
+          "capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 6185,
+        "visual": 0.2771,
+        "perSection": {
+          "sticky-bar": 0.0156,
+          "art-forms": 0.2757,
+          "proof": 0.2758
+        },
+        "hits": {
+          "art-forms": 14,
+          "proof": 6,
+          "capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 7215,
+        "visual": 0.2126,
+        "perSection": {
+          "sticky-bar": 0,
+          "proof": 0.268,
+          "gifts": 0
+        },
+        "hits": {
+          "gifts": 2,
+          "proof": 9,
+          "capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 8246,
+        "visual": 0.1859,
+        "perSection": {
+          "sticky-bar": 0,
+          "gifts": 0.2262,
+          "story": 0
+        },
+        "hits": {
+          "gifts": 28,
+          "capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 9277,
+        "visual": 0.0957,
+        "perSection": {
+          "sticky-bar": 0,
+          "story": 0.1281,
+          "faq": 0.0698
+        },
+        "hits": {
+          "story": 986,
+          "faq": 3,
+          "capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 10308,
+        "visual": 0.1038,
+        "perSection": {
+          "sticky-bar": 0,
+          "faq": 0,
+          "capture": 0.2057,
+          "lane-end": 0
+        },
+        "hits": {
+          "story": 66,
+          "capture": 7
+        }
+      },
+      {
+        "step": 11,
+        "y": 11338,
+        "visual": 0,
+        "perSection": {
+          "lane-end": 0,
+          "footer": 0
+        },
+        "hits": {
+          "lane-end": 31,
+          "sticky-bar": 3,
+          "capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 12369,
+        "visual": 0,
+        "perSection": {
+          "footer": 0
+        },
+        "hits": {
+          "capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 154,
+      "long": 0,
+      "p95": 33.400000000001455,
+      "longTasks": 5,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

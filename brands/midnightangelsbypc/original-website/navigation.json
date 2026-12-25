@@ -1,0 +1,291 @@
+{
+  "source": "https://midnightangelsbypc.com/",
+  "header": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "NEW!!! Christmas PJs",
+      "href": "/collections/christmas-pjs"
+    },
+    {
+      "label": "SPOTTED in Bigg Boss House",
+      "href": "/collections/worn-in-bigg-boss-house"
+    },
+    {
+      "label": "Christmas PJs",
+      "href": "/collections/christmas-pjs"
+    },
+    {
+      "label": "FOR HER",
+      "href": "/collections/all-sleepwear-women"
+    },
+    {
+      "label": "FOR HIM",
+      "href": "/collections/men-plain-nightwears"
+    },
+    {
+      "label": "FOR KIDS",
+      "href": "/collections/new-kids-collection"
+    },
+    {
+      "label": "Sweatshirt PJs by PC",
+      "href": "/collections/sweatshirt-pjs-by-pc"
+    },
+    {
+      "label": "CHRISTMAS COLLECTION",
+      "href": "/collections/christmas-pjs"
+    },
+    {
+      "label": "Tshirt PJs by PC",
+      "href": "/collections/tshirt-pjs-by-pc"
+    },
+    {
+      "label": "Silly Sicily - NEW",
+      "href": "/collections/silly-sicily"
+    },
+    {
+      "label": "Kids Tshirt PJs - NEW",
+      "href": "/collections/kids-tshirts-pjs-by-pc"
+    },
+    {
+      "label": "SLEEPER GIRLS CLUB - NEW",
+      "href": "/collections/sleeper-girls-club"
+    },
+    {
+      "label": "SHOP ALL",
+      "href": "/collections/tshirt-pjs-by-pc"
+    },
+    {
+      "label": "Family Matching Sets",
+      "href": "/collections/family-matching-pyjama-sets"
+    },
+    {
+      "label": "Mom & Baby Sets",
+      "href": "/collections/mom-baby"
+    },
+    {
+      "label": "Nightwear",
+      "href": "/collections/nightwears-women"
+    },
+    {
+      "label": "NEW! Sweatshirt PJs by PC",
+      "href": "/collections/sweatshirt-pjs-by-pc"
+    },
+    {
+      "label": "NEW! Christmas PJs",
+      "href": "/collections/christmas-pjs"
+    },
+    {
+      "label": "NEW ARRIVALS",
+      "href": "/collections/new-arrivals"
+    },
+    {
+      "label": "PRINTED Sets (All)",
+      "href": "/collections/printed-nightwears-women"
+    },
+    {
+      "label": "CLASSIC Sets (All)",
+      "href": "/collections/classic-nightwear-women"
+    },
+    {
+      "label": "Velvet PJs",
+      "href": "/collections/velvet-nightwear"
+    },
+    {
+      "label": "Bow Pyjamas",
+      "href": "/collections/bow-pyjamas"
+    },
+    {
+      "label": "Mom & Baby PJs",
+      "href": "/collections/mom-baby"
+    },
+    {
+      "label": "SHOP ALL",
+      "href": "/collections/all-nightwear"
+    },
+    {
+      "label": "Tracksuits",
+      "href": "/collections/sweatshirts-hoodies-women"
+    },
+    {
+      "label": "Sweatshirts & Hoodies",
+      "href": "/collections/sweatshirts-hoodies-women"
+    },
+    {
+      "label": "Classic Tracksuit Sets",
+      "href": "/collections/classic-tracksuits-women"
+    },
+    {
+      "label": "Embroidered Tracksuit Sets",
+      "href": "/collections/embroidered-tracksuit-sets"
+    },
+    {
+      "label": "Printed Bomber & Sweatshirt Sets",
+      "href": "/collections/printed-tracksuits-women"
+    },
+    {
+      "label": "Nightwear",
+      "href": "/collections/men-plain-nightwears"
+    },
+    {
+      "label": "Co-ord Sets",
+      "href": "/collections/men-co-ord-sets"
+    },
+    {
+      "label": "Bomber Set",
+      "href": "/collections/men-bomber-sets"
+    },
+    {
+      "label": "SHOP ALL",
+      "href": "/collections/new-kids-collection"
+    },
+    {
+      "label": "TSHIRT PJs BY PC",
+      "href": "/collections/kids-tshirts-pjs-by-pc"
+    },
+    {
+      "label": "Stock Clearance",
+      "href": "/collections/kids-999-club-2025"
+    },
+    {
+      "label": "CLASSIC PJs",
+      "href": "/collections/new-kids-collection"
+    },
+    {
+      "label": "Nightwears",
+      "href": "/collections/classic-nightwear-couple"
+    },
+    {
+      "label": "Bomber Set",
+      "href": "/collections/couple-bomber-set"
+    },
+    {
+      "label": "HO HO HO - XMAS",
+      "href": "/collections/christmas-pjs"
+    },
+    {
+      "label": "SLEEPER GIRLS CLUB",
+      "href": "/collections/sleeper-girls-club"
+    },
+    {
+      "label": "NOT JUST A PJ",
+      "href": "/collections/not-just-a-pj-valentine-collection"
+    },
+    {
+      "label": "BOW PJs",
+      "href": "/collections/bow-pyjamas"
+    },
+    {
+      "label": "Girl Coded",
+      "href": "/collections/girl-coded-new-collection"
+    },
+    {
+      "label": "Winter Whispers",
+      "href": "/collections/winter-whispers-winter-2024-collection"
+    },
+    {
+      "label": "Winter Bliss - 2025",
+      "href": "/collections/winter-bliss-2025"
+    },
+    {
+      "label": "STOCK CLEARANCE (Under 1000/-)",
+      "href": "/collections/stock-clearance-everything-under-1000"
+    },
+    {
+      "label": "STOCK CLEARANCE (ALL)",
+      "href": "/collections/stock-clearance-everything-under-1000"
+    },
+    {
+      "label": "Nightwear Under 1K - STOCK CLEARANCE",
+      "href": "/collections/stock-clearance-nightwear-under-1000"
+    },
+    {
+      "label": "Dress, Coords, Shirts & More Under 1K - STOCK CLEARANCE",
+      "href": "/collections/dress-coords-shirts-more-under-1000-stock-clearance"
+    },
+    {
+      "label": "Shop Bags",
+      "href": "/collections/all-bags"
+    },
+    {
+      "label": "Meet The Founders",
+      "href": "/pages/about-us"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "Return Request🛒",
+      "href": "/pages/exchange-or-return-form"
+    },
+    {
+      "label": "Cart",
+      "href": "/cart"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Meet The Founders",
+      "href": "/pages/about-us"
+    },
+    {
+      "label": "FAQs",
+      "href": "/pages/faqs"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "Place Exchange/Return Request",
+      "href": "https://night-angels-by-pc.ecoreturns.ai/apps/ecoreturnsai/"
+    },
+    {
+      "label": "Exchange/Return Policy",
+      "href": "/pages/exchange-or-return-form"
+    },
+    {
+      "label": "Wholesale Application",
+      "href": "/pages/wholesale"
+    },
+    {
+      "label": "Let's Collaborate!",
+      "href": "/pages/collab-with-night-angels"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/policies/privacy-policy"
+    },
+    {
+      "label": "Refund Policy",
+      "href": "/policies/refund-policy"
+    },
+    {
+      "label": "Shipping Policy",
+      "href": "/policies/shipping-policy"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/policies/terms-of-service"
+    },
+    {
+      "label": "+918851202616",
+      "href": "tel:+918851202616"
+    },
+    {
+      "label": "info@midnightangelsbypc.com",
+      "href": "mailto:info@midnightangelsbypc.com"
+    },
+    {
+      "label": "MidNight Angels by PC",
+      "href": "/"
+    },
+    {
+      "label": "Stelleninfotech",
+      "href": "https://www.stelleninfotech.com/"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+/* Pitch deck: upright pages, 1080 x 1350, made to be read alone on a phone (library/pitch, L10). The house look stays
+   (Clash Display + Inter, paper, ink, green); red is "today" and green is "your preview" on every page.
+   Nothing that matters is under 33 px here: that is 12 px on a phone held upright. Page structure is written by
+   engine/tools/outreach.js; restyle here. The video storyboard is a wide working sheet with its own file, storyboard.css. */
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-medium.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-semibold.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url(assets/inter-latin-var.woff2) format("woff2"); font-weight: 100 900; } /* body: Inter, for readability at small sizes (Sarthak, 7 Dec 2026) */
+@page { size: 1080px 1350px; margin: 0; }
+:root {
+  --paper: #FAFAF6; --paper-2: #F0F2EC; --ink: #0E1411; --ink-2: #4A544E; --mute: #7A847E; --line: #D9DED8;
+  --green: #007049; --mint: #B7E2C7; --mint-2: #E4F3EA; --flag: #B3261E; --flag-bg: #FBE9E7;
+  --panel: #F0F2EC; /* the cover's picture panel: the brand's own ground colour, from outreach.json */
+  --display: "Clash Display", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #DCE0DA; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); margin: 0 auto 24px; padding: 72px 72px 0; break-after: page; }
+.in { height: 1192px; display: flex; flex-direction: column; } /* 1350 - 72 top - 86 footer zone; outreach.js reports a page whose content is taller */
+@media print { html { background: none; } .slide { margin: 0; } }
+a { color: inherit; }
+.pl { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 3px; text-underline-offset: .14em; } /* a person's name, linked to their public profile */
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: 84px; line-height: 1.02; }
+h2 { font-size: 66px; line-height: 1.04; }
+h3 { font-size: 44px; line-height: 1.1; }
+p { font-size: 36px; line-height: 1.34; text-wrap: pretty; }
+.ph { background: var(--flag-bg); color: var(--flag); border: 3px dashed var(--flag); padding: 1px 9px; font-weight: 600; } /* a visible gap */
+.foot { position: absolute; left: 72px; right: 72px; bottom: 28px; display: flex; justify-content: space-between; font-size: 24px; color: var(--mute); }
+.phone { position: relative; flex: none; width: 100%; aspect-ratio: 390 / 844; border: 8px solid var(--ink); border-radius: 42px; overflow: hidden; background: #fff; }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* 1 cover */
+.cover .top { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.cover .logo { height: 32px; } /* the brand's own mark leads; the agency is one small logo and one line */
+.cover .brand-logo { max-height: 72px; max-width: 380px; }
+.cover h1 { margin-top: 60px; }
+.cover .lede { margin-top: 28px; font-size: 38px; color: var(--ink-2); }
+.cover .open { margin-top: 20px; font-size: 38px; font-weight: 700; color: var(--green); }
+.cover .pics { flex: 1; min-height: 0; margin-top: 40px; background: var(--panel); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; overflow: hidden; }
+.cover .pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover .pics .mono { display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 96px; text-align: center; padding: 40px; }
+.cover .by { padding: 22px 0 4px; font-size: 33px; color: var(--ink-2); }
+
+/* 2 the hook: the consequence is the large line, the figure the small one under it */
+.hk-h { font-size: 60px; }
+.stake { margin-top: 16px; font-size: 38px; font-weight: 600; color: var(--flag); }
+.hook { margin-top: 28px; display: grid; align-content: start; }
+.hk { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 34px; align-items: center; padding: 20px 0; border-top: 2px solid var(--line); }
+.crop { width: 190px; height: 228px; border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: #fff; }
+.crop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.crop.wide { width: 190px; height: auto; border-width: 5px; border-radius: 18px; } /* a zoomed strip: the fix in words, readable */
+.crop.wide img { height: auto; }
+.hk h3 { font-size: 46px; }
+.proof { margin-top: 12px; font-size: 34px; color: var(--ink-2); }
+.wayout { margin-top: auto; padding: 22px 0 6px; border-top: 2px solid var(--line); font-size: 38px; font-weight: 700; color: var(--green); }
+
+/* 3 the proof: what we measured, then what it means for the business */
+.pf-h { font-size: 58px; }
+.proofs { margin-top: 28px; display: grid; align-content: start; }
+.pf { display: grid; grid-template-columns: 60px minmax(0, 1fr); padding: 20px 0; border-top: 2px solid var(--line); }
+.pf .n { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--mute); }
+.pf h3 { font-size: 38px; }
+.meas { margin-top: 10px; font-size: 33px; color: var(--ink-2); }
+.means { margin-top: 10px; font-size: 35px; font-weight: 700; color: var(--flag); }
+.how { margin-top: auto; padding-top: 20px; border-top: 2px solid var(--line); font-size: 33px; color: var(--ink-2); }
+.more { margin-top: 18px; background: var(--mint-2); padding: 20px 28px; font-size: 36px; font-weight: 700; color: var(--green); }
+
+/* 4… one fix page per problem: today, small and grey, beside the preview, large */
+.fix .step { font-size: 33px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.fix h2 { margin-top: 14px; font-size: 62px; }
+.pair { margin-top: auto; display: grid; grid-template-columns: 236px 54px 390px minmax(0, 1fr); align-items: end; }
+.cap { display: block; margin-bottom: 12px; font-size: 33px; font-weight: 700; color: var(--mute); }
+.now .cap { color: var(--green); }
+.cap small { display: block; font-size: 33px; font-weight: 400; color: var(--mute); }
+.was .phone { border-width: 6px; border-radius: 32px; border-color: var(--mute); }
+.tag { display: block; margin-top: 14px; min-height: 126px; font-size: 34px; font-weight: 700; line-height: 1.22; color: var(--flag); text-wrap: balance; }
+.pair .arrow { position: relative; align-self: center; height: 4px; background: var(--green); margin: 0 6px 0 10px; }
+.pair .arrow::after { content: ""; position: absolute; right: -2px; top: -11px; width: 22px; height: 22px; border-top: 4px solid var(--green); border-right: 4px solid var(--green); transform: rotate(45deg); }
+.gain { padding-left: 28px; display: flex; flex-direction: column; }
+.gain .lab { font-size: 33px; font-weight: 700; color: var(--mute); line-height: 1.2; }
+.gain .w { margin-top: 14px; font-family: var(--display); font-weight: 600; font-size: 36px; line-height: 1.1; color: var(--flag); }
+.gain .n { margin-top: 12px; font-family: var(--display); font-weight: 600; font-size: 50px; line-height: 1.04; letter-spacing: -.01em; color: var(--green); }
+.gain .go { margin-top: 34px; padding-top: 26px; border-top: 2px solid var(--line); display: grid; gap: 12px; font-size: 33px; font-weight: 700; color: var(--green); }
+
+/* a fix made of words: the same place on both, zoomed until the type inside can be read on a phone */
+.strips { margin-top: auto; display: flex; flex-direction: column; }
+.strip { border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; }
+.strip img { display: block; width: 100%; }
+.strips .was { width: 62%; }
+.strips .was .strip { border-width: 5px; border-color: var(--mute); border-radius: 20px; }
+.strips .tag { min-height: 0; margin-top: 10px; }
+.strips .now { margin-top: 24px; }
+.gainrow { margin-top: 22px; padding-top: 20px; border-top: 2px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+.gainrow .lab { font-size: 33px; font-weight: 700; color: var(--mute); }
+.gainrow .w { font-family: var(--display); font-weight: 600; font-size: 36px; color: var(--flag); }
+.gainrow .arr { font-size: 36px; color: var(--mute); }
+.gainrow .n { font-family: var(--display); font-weight: 600; font-size: 44px; color: var(--green); }
+.gainrow .go { margin-left: auto; font-size: 33px; font-weight: 700; color: var(--green); display: flex; gap: 20px; }
+
+/* the ask: one step in the largest type, then one question */
+.dark { background: var(--ink); color: var(--paper); }
+.dark .foot { color: #9AA39D; }
+.ask h2 { font-size: 78px; line-height: 1.02; }
+.biglink { margin-top: 26px; font-size: 40px; font-weight: 700; overflow-wrap: anywhere; }
+.biglink a, .biglink .ph { color: var(--mint); }
+.q { margin-top: 38px; padding-top: 32px; border-top: 2px solid rgb(255 255 255 / .18); font-family: var(--display); font-weight: 600; font-size: 54px; line-height: 1.08; text-wrap: balance; }
+.then { margin-top: 24px; font-size: 38px; color: #C9D1CB; }
+.needs { margin-top: 22px; font-size: 35px; color: #C9D1CB; }
+.also { margin-top: 16px; font-size: 35px; color: #C9D1CB; }
+.also a { color: var(--mint); font-weight: 700; }
+.who { margin-top: auto; padding-top: 26px; border-top: 2px solid rgb(255 255 255 / .18); display: grid; gap: 4px; } /* quiet on purpose: the step and the question are the brightest things on the page */
+.who b { font-family: var(--display); font-weight: 600; font-size: 40px; }
+.who .pl { text-decoration-color: var(--mint); }
+.who span { font-size: 33px; color: #C9D1CB; }
+.who .contact { margin-top: 6px; font-weight: 600; color: var(--mint); }
+.honest { padding: 18px 0 2px; font-size: 33px; color: #9AA39D; }
+
+/* story mode: pages the owner writes. The look: one idea a block, air around it, an eyebrow + a display headline + a short light body.
+   Red is today, green is new; numbers are large; nothing under 33 px. */
+.st .in { gap: 0; }
+.st-eye { font-size: 33px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 22px; }
+.st-h1 { font-size: 86px; line-height: 1.0; letter-spacing: -.02em; }
+.st-h2 { font-size: 64px; line-height: 1.04; letter-spacing: -.015em; }
+.st-lede { margin-top: 22px; font-size: 35px; line-height: 1.34; color: var(--ink-2); max-width: 900px; }
+.st-p { margin-top: 18px; font-size: 35px; line-height: 1.32; color: var(--ink-2); }
+.st-num { display: block; font-family: var(--display); font-weight: 600; font-size: 33px; letter-spacing: .06em; color: var(--green); margin-bottom: 6px; }
+.st-line { display: block; margin-top: 4px; font-size: 33px; line-height: 1.25; color: var(--ink-2); }
+/* cover: the new look behind a wash, the words on top, the new home page in a phone */
+.st.cover { padding: 72px; }
+.st-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.st-wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(250 250 246 / .97) 0%, rgb(250 250 246 / .95) 62%, rgb(250 250 246 / .74) 100%); } /* the words sit on near-paper; the look shows through only under the phone */
+.st.has-bg .in { position: relative; }
+.st.has-bg:not(.cover) .st-bg { opacity: .55; } /* a texture, not a picture: the words stay the page */
+.st.has-bg:not(.cover) .st-wash { background: linear-gradient(180deg, rgb(250 250 246 / .97) 0%, rgb(250 250 246 / .94) 50%, rgb(250 250 246 / .82) 100%); } /* text pages: the look shows through, the words stay black on paper */
+.st.dark.has-bg .st-bg { opacity: .45; }
+.st.dark.has-bg .st-wash { background: linear-gradient(180deg, rgb(14 20 17 / .97) 0%, rgb(14 20 17 / .95) 60%, rgb(14 20 17 / .9) 100%); }
+.st.has-bg .foot { z-index: 1; }
+.st.cover .in { position: relative; height: 1206px; display: grid; grid-template-rows: auto auto 1fr auto; }
+.st.cover .top { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.st.cover .top .st-eye { margin: 0; }
+.st.cover .brand-logo { max-height: 60px; max-width: 320px; }
+.st-brand { font-family: var(--display); font-weight: 600; font-size: 44px; }
+.st-cover-body { align-self: start; margin-top: 60px; max-width: 900px; }
+.st.cover .st-lede { max-width: 515px; color: var(--ink); } /* clear of the phone on its right */ /* black, not grey: it sits on a washed screenshot */
+.st-link { margin-top: 30px; font-size: 36px; font-weight: 700; color: var(--green); }
+.st-cover-phone { position: absolute; right: 48px; bottom: 0; width: 400px; height: 712px; overflow: hidden; } /* its top sits level with the first line of the lede */ /* the new home page, cut off by the foot of the cover. The clip stays inside the page: a phone that hung past the page edge printed as an empty frame in the PDF (Chromium drops an image inside a box that crosses the page break; the screenshot showed it, the PDF did not, OWN 4 Dec 2026) */
+.st-cover-phone .phone { aspect-ratio: 390 / 760; border-radius: 44px; box-shadow: 0 40px 70px -40px rgb(0 0 0 / .45); }
+.st.cover .by { align-self: end; max-width: 540px; font-size: 33px; color: var(--mute); }
+/* index: centred, numbered, breathing */
+.st.centre .in { align-items: center; text-align: center; }
+.st.centre .st-h2 { max-width: 860px; }
+.st-index { list-style: none; margin-top: 70px; display: grid; gap: 0; width: 100%; max-width: 820px; }
+.st-index li { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; text-align: left; padding: 30px 0; border-top: 2px solid var(--line); }
+.st-index li:last-child { border-bottom: 2px solid var(--line); }
+.st-index span { font-family: var(--display); font-weight: 600; font-size: 44px; color: var(--green); }
+.st-index b { font-family: var(--display); font-weight: 600; font-size: 42px; line-height: 1.2; }
+/* findings: cards, bold headline, one light line, their screen beside the first three */
+.st-cards { margin-top: 18px; display: grid; gap: 8px; }
+.st-card { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 11px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; }
+.st-card.pic { grid-template-columns: 96px minmax(0, 1fr); }
+.st-card .crop { width: 96px; height: 96px; border: 4px solid var(--ink); border-radius: 16px; overflow: hidden; }
+.st-card .crop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st-card b { display: block; font-family: var(--display); font-weight: 600; font-size: 35px; line-height: 1.08; }
+.st-card .st-num { display: inline-block; margin: 0 14px 0 0; vertical-align: top; }
+/* built: the three new pages, large, one line each */
+.st-phones { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.st-phones .cap { color: var(--green); font-size: 33px; }
+.st-phones .phone { aspect-ratio: 390 / 640; box-shadow: 0 30px 60px -40px rgb(0 0 0 / .5); }
+.st-phones .go { display: block; margin-top: 12px; font-size: 33px; font-weight: 700; color: var(--green); }
+.st-close { margin-top: auto; padding-top: 22px; border-top: 2px solid var(--line); font-size: 35px; font-weight: 600; color: var(--ink); }
+/* gains and offer: numbered rows, bold lead, one light line */
+.st-gains, .st-offer { margin-top: 24px; display: grid; gap: 0; }
+.st-gains > div, .st-offer > div { padding: 18px 0; border-top: 2px solid var(--line); }
+.st-gains b, .st-offer b { display: block; font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.1; }
+.st-gains .st-num { display: inline-block; margin: 0 14px 0 0; vertical-align: top; }
+.st-offer > div { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: baseline; }
+.st-offer .st-line { margin-top: 0; }
+/* pairs (kept for briefs that use them) */
+.st-pairs { margin-top: 10px; display: grid; gap: 6px; }
+.st-pair { display: grid; grid-template-columns: 136px 250px minmax(0, 1fr); gap: 16px; align-items: end; }
+.st-pair .phone { width: 100%; aspect-ratio: 390 / 360; }
+.st-pair.strips { grid-template-columns: 280px 200px minmax(0, 1fr); gap: 12px; align-items: end; padding: 4px 0; border-top: 2px solid var(--line); }
+.st-pair.strips .st-cap { align-self: center; }
+.st-pair.strips .was { width: 100%; }
+.st-pair.strips .strip { border-width: 4px; border-radius: 14px; }
+.st-pair.strips .strip img { max-height: 172px; object-fit: cover; object-position: top; }
+.st-pair .was .phone { border-width: 5px; border-radius: 28px; border-color: var(--mute); }
+.st-pair .strip { border: 5px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; }
+.st-pair .strip img { display: block; width: 100%; }
+.st-pair .cap { font-size: 33px; margin-bottom: 6px; white-space: nowrap; }
+.st-pair .now .cap { color: var(--green); }
+.st-cap b { display: block; font-family: var(--display); font-weight: 600; font-size: 34px; }
+.st-cap .w { display: block; margin-top: 6px; font-size: 33px; color: var(--flag); line-height: 1.22; }
+.st-cap .n { display: block; margin-top: 6px; font-size: 33px; color: var(--green); font-weight: 600; line-height: 1.22; }
+/* ask */
+.st.ask .st-eye { color: var(--mint); }
+.st-cta { margin-top: 36px; font-family: var(--display); font-weight: 600; font-size: 52px; line-height: 1.1; }

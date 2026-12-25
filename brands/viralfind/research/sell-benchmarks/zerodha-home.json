@@ -1,0 +1,312 @@
+{
+  "name": "zerodha-home",
+  "type": "landing",
+  "url": "https://zerodha.com/",
+  "mode": "url",
+  "category": "app-saas-landing",
+  "storeType": null,
+  "date": "2026-12-01T06:26:26.301Z",
+  "gates": {
+    "actionInFirstScreen": true,
+    "maxLengthScreens": 10,
+    "maxNoSellStretchScreens": 3,
+    "maxPinnedScreens": 1,
+    "headlineByMs": 1500
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.2 s (limit 1.5 s): \"Utilities\"",
+      "value": 229,
+      "limit": 1500
+    },
+    {
+      "id": "the action in the first screen",
+      "ok": true,
+      "text": "\"Sign up for free\" at 529 px",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "8.1 phone screens long (guide 10; a guide, not a gate)",
+      "value": 8.1,
+      "limit": 10,
+      "soft": true
+    },
+    {
+      "id": "longest stretch without the action",
+      "ok": true,
+      "text": "2.5 screens with no action button (screens 1 to 3.5; limit 3)",
+      "value": 2.5,
+      "limit": 3
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 1)",
+      "value": 0,
+      "limit": 1
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 8.1,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 229,
+      "ctaMs": 229,
+      "imageMs": 444,
+      "headline": "Utilities",
+      "cta": "Kite Trading platform"
+    },
+    "firstProduct": {
+      "screens": 1,
+      "name": "Customer-first always",
+      "price": "₹9",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.7,
+      "text": "Sign up for free"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 1,
+      "first5": 1,
+      "total": 1,
+      "withQuickAdd": 1
+    },
+    "choice": {
+      "second": null,
+      "fourth": null
+    },
+    "images": {
+      "judged": 0,
+      "onTime": 0,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 38,
+    "readyMs": 229,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 2.5,
+      "from": 1,
+      "to": 3.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 2.5,
+      "from": 1,
+      "to": 3.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": {
+        "text": "Invest in everything",
+        "top": 341
+      },
+      "price": null,
+      "buy": {
+        "text": "Sign up for free",
+        "top": 529,
+        "docY": 529,
+        "h": 45,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": true
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 15,
+      "scrollY": 5999,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

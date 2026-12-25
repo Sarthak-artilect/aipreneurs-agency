@@ -1,0 +1,148 @@
+/* Collection top and grid: DESIGN-DIRECTION §5 Collection "Reference CSS" (round 4, the CSS the measurements used). Loaded last (main.js). */
+/* ---- shared column: every row of the top and the grid uses --cx ---- */
+body[data-page="collection"] { --cx: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); }
+@media (max-width: 379px) { body[data-page="collection"] :is(.announce__in, .announce__n) { font-stretch: 70%; } }
+
+/* ---- 1. coll-header: the window is the heading ---- */
+.coll-head { --wh: 148px; --sill: 16px; --dr: 34px; --pad: 34px; --pt: 10px; --pre: 18px; --prel: 22px; --box: 58px; --cap: 56px; position: relative; height: var(--wh); color: var(--black); }
+.coll-head__txt { position: absolute; z-index: 1; top: var(--pt); left: var(--pad); right: var(--pad); container-type: inline-size; }
+.coll-h1 { margin: 0; white-space: nowrap; font-size: var(--pre); line-height: var(--prel); font-weight: 640; font-stretch: 94%; }
+.coll-h1__pre { display: block; }
+.coll-h1__word { display: block; height: var(--box); margin-left: -.06em; font-family: "Archivo Word", var(--display); font-size: min(var(--cap), calc(100cqw / var(--em, 3.43))); line-height: 1.04; font-weight: 720; font-stretch: var(--st, 125%); letter-spacing: -.01em; }
+.coll-window { position: absolute; inset: 0; isolation: isolate; overflow-x: clip; } /* the drapes ease 10 px outward on scroll (motion +4): clipped here, or the page grows to 400 px wide on a phone and the card-to-page morph is aborted ("Viewport size changed", measured 2026-11-30) */
+.coll-window__view { position: absolute; inset: 0; overflow: hidden; background: var(--shade); }
+.coll-window__pic, .coll-window__pic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.coll-window__pic img { object-fit: cover; object-position: 50% 100%; background: var(--lqip, none) center / cover; }
+.coll-window__view::after { content: ""; position: absolute; inset: 0; --a: max(var(--veil, 0), var(--veil-min, 0)); background: linear-gradient(180deg, rgb(248 245 239 / var(--a)) 0 var(--v1, 50%), rgb(248 245 239 / 0) var(--v2, 82%)); }
+.coll-window__panel { position: absolute; z-index: 1; top: 0; bottom: 0; width: calc(50% + 1px); transform: scaleX(0);
+  background: linear-gradient(180deg, rgb(28 25 23 / .14), transparent 16px), repeating-linear-gradient(90deg, rgb(253 251 247) 0 5%, rgb(222 212 194) 8%, rgb(247 243 235) 12.5%); }
+.coll-window__panel--l { left: 0; transform-origin: 0 50%; } .coll-window__panel--r { right: 0; transform-origin: 100% 50%; }
+.coll-window__drape { position: absolute; z-index: 2; top: 0; bottom: 0; width: var(--dr); }
+.coll-window__drape::before { content: ""; position: absolute; inset: 0;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100C98 26 74 42 46 60C60 72 78 86 84 100H0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
+  background: linear-gradient(180deg, rgb(28 25 23 / .16), transparent 16px), linear-gradient(90deg, transparent 40%, rgb(28 25 23 / .1)), repeating-linear-gradient(90deg, rgb(253 251 247) 0 8%, rgb(214 203 183) 15%, rgb(246 241 232) 22%); }
+.coll-window__drape::after { content: ""; position: absolute; left: 0; top: calc(60% - 2px); width: 47%; height: 4px; border-radius: 0 2px 2px 0; background: var(--gold); }
+.coll-window__drape--l { left: 0; } .coll-window__drape--r { right: 0; transform: scaleX(-1); }
+.coll-window__rod { position: absolute; z-index: 3; inset: 0 0 auto; height: 3px; background: var(--gold); }
+.coll-window__rod::before, .coll-window__rod::after { content: ""; position: absolute; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+.coll-window__rod::before { left: 0; } .coll-window__rod::after { right: 0; }
+
+/* ---- 2. dates-bar: the pill on the sill ---- */
+.coll-pill__mark { display: block; height: 1px; margin: calc(-1 * var(--sill, 16px)) 0 -1px; }
+.dates-pill.coll-pill { z-index: 48; padding: 0 var(--cx); background: transparent; pointer-events: none; transition: none; }
+.dates-pill.coll-pill::after { content: none; }
+.dates-pill.coll-pill.is-stuck { background: var(--linen); box-shadow: 0 4px 0 var(--linen), 0 6px 0 var(--gold); }
+.coll-pill__btn { width: 100%; max-width: none; min-height: 48px; padding: 0 6px 0 12px; pointer-events: auto; text-align: left; box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
+.is-stuck .coll-pill__btn { box-shadow: none; }
+.coll-pill__i { display: none; flex: none; color: var(--gold-ink); }
+.coll-pill__t { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.coll-pill__d { font: 600 14px/17px var(--body); font-stretch: 94%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.coll-pill__p { font: 400 14px/16px "Archivo", "Archivo Fallback", var(--body); font-stretch: 84%; color: var(--black-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* Archivo on purpose: "4.8 across all homes · DTCM licensed" is cut at 390 in Montserrat (type.css) */
+.coll-pill__go { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 999px; background: var(--black); color: var(--linen); font: 600 14px/1 var(--body); font-stretch: 94%; }
+@media (max-width: 374px) { .coll-pill__p { font-stretch: 70%; } } /* 74 % until 2026-11-30: the Montserrat "Add your dates" button is wider */
+
+/* ---- 3. filters: one control row ---- */
+.coll-filters { max-width: none; margin: 0; }
+.coll-bar { display: flex; align-items: center; gap: 8px; height: 44px; margin-top: var(--g1, 8px); padding: 0 var(--cx); }
+.coll-rail { --fl: 0px; --fr: 16px; position: relative; flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); }
+.coll-rail::-webkit-scrollbar { display: none; }
+.coll-pill__btn:hover .coll-pill__go { background: var(--gold); color: var(--black); }
+.coll-rail :is(ul, .coll-applied) { display: flex; gap: 8px; flex: none; margin: 0; padding: 0; list-style: none; }
+.coll-bar .coll-rail ul { padding-inline-end: 2px; } /* the last chip ends 2 px inside the rail at the end of its scroll (a sub-pixel cut otherwise). The bar keeps Archivo (type.css): in Montserrat the Filter & sort button took 150 px and a selected area chip (207–241 px) could not be shown whole in the rail at 360–390 (measured 2026-11-30, 6–7 of 14 cut) */
+.coll-rail .coll-applied[hidden] { display: none; }
+.coll-bar .chip, .coll-bar .tool--sort select { font-family: "Archivo", "Archivo Fallback", var(--body); font-stretch: 94%; min-height: 44px; margin: 0; padding: 0 14px; border: 4px solid transparent; border-inline-width: 0; background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
+.coll-bar .chip[aria-current="true"] { background-color: var(--black); color: var(--linen); box-shadow: none; }
+.coll-rail .chip--on { background-color: var(--black); color: var(--linen); box-shadow: none; } .coll-rail .chip--on .x { margin-left: 6px; }
+.coll-bar .chip__n { margin-left: 6px; font-weight: 400; color: var(--black-2); font-variant-numeric: tabular-nums; }
+.coll-rail .chip:not([aria-current="true"]) .chip__clr, .coll-bar .chip .chip__x, .coll-bar .chip[aria-current="true"] .chip__n, .coll-bar .chip__n[hidden] { display: none; }
+.coll-bar .chip[aria-current="true"] .chip__x { display: inline; margin-left: 8px; }
+.coll-bar .tool--filter { flex: none; gap: 8px; }
+.coll-bar :is(.coll-nav, .tool--sort, .tool--map) { display: none; }
+@media (max-width: 379px) { .coll-bar .chip { padding: 0 12px; font-stretch: 84%; } }
+.coll-bar .chip:not([aria-current]):not(.chip--on):hover, .coll-bar .tool--sort select:hover { border-color: transparent; box-shadow: inset 0 0 0 1px var(--black); }
+
+/* ---- results line (a sibling after .coll-filters, in no plan row) ---- */
+.coll-results { margin: var(--g2, 8px) var(--cx) var(--g3, 10px); }
+.coll-count { margin: 0; font: 640 14px/18px var(--body); font-stretch: 94%; font-variant-numeric: tabular-nums; }
+.coll-line { margin: 0; font: 400 14px/18px "Archivo", "Archivo Fallback", var(--body); font-stretch: 84%; color: var(--black-2); white-space: nowrap; } /* Archivo on purpose: one line at 390 (454 px in Montserrat, which widened the page and broke the card morph; type.css) */
+.coll-crumbs { display: none; }
+
+/* ---- 4. grid: one card anatomy, photo 3:2 at every width ---- */
+body[data-page="collection"] .coll-grid { padding: 0 var(--cx); max-width: none; margin: 0; }
+body[data-page="collection"] .coll-grid--b { padding-top: 12px; } /* grid-b keeps its own gap under the price note (the rule above reset it to 0) */
+body[data-page="collection"] .coll-grid .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin: 0; padding: 0; list-style: none; }
+body[data-page="collection"] .coll-grid .cards__i { display: grid; min-width: 0; }
+body[data-page="collection"] .coll-grid .card { border-radius: 6px; }
+body[data-page="collection"] .coll-grid .card__photo { aspect-ratio: 3 / 2; border-radius: 6px 6px 0 0; }
+body[data-page="collection"] .coll-grid .card__photo img, body[data-page="collection"] .coll-grid .card__photo img[data-wm] { object-position: 0 0; transform: none; }
+@media (hover: hover) and (pointer: fine) { body[data-page="collection"] .coll-grid .card__link:hover .card__photo img { transform: scale(1.03); } } /* motion +3 (components.css) */
+body[data-page="collection"] .coll-grid .card__tag--fav { left: auto; right: 8px; min-height: 22px; display: inline-flex; align-items: center; padding: 0 8px; line-height: 1; }
+body[data-page="collection"] .coll-grid .card__body { grid-template: "area" 18px "name" 38px "price" auto "free" 18px "spec" auto / minmax(0, 1fr); gap: 0; padding: 8px 10px; }
+body[data-page="collection"] .coll-grid .card__area { grid-area: area; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body[data-page="collection"] .coll-grid .card__area--long { font-stretch: 62%; letter-spacing: 0; }
+body[data-page="collection"] .coll-grid .card__name { grid-area: name; min-height: 0; font-size: 16px; line-height: 19px; font-stretch: 87%; }
+body[data-page="collection"] .coll-grid .nb { white-space: nowrap; }
+body[data-page="collection"] .coll-grid .card__price { grid-area: price; min-height: 40px; margin-top: 2px; font-size: 17px; line-height: 22px; }
+body[data-page="collection"] .coll-grid .card__amt, body[data-page="collection"] .coll-grid .card__nts { display: block; } body[data-page="collection"] .coll-grid .card__dot { display: none; }
+body[data-page="collection"] .coll-grid .card__nts { font-size: 14px; line-height: 18px; font-weight: 560; }
+body[data-page="collection"] .coll-grid .card__rate { grid-area: price; justify-self: end; align-self: start; margin-top: 2px; line-height: 22px; }
+body[data-page="collection"] .coll-grid .card__free { grid-area: free; margin: 0; line-height: 18px; }
+body[data-page="collection"] .coll-grid .card__spec { grid-area: spec; margin: 0; min-height: 18px; line-height: 18px; }
+@media (max-width: 379px) { body[data-page="collection"] .coll-grid .card__body { padding-inline: 8px; } body[data-page="collection"] .coll-grid .card__price { font-size: 16px; } body[data-page="collection"] .coll-grid .card__rate { font-stretch: 78%; } }
+
+/* ---- phones by height ---- */
+@media (max-width: 767px) and (min-height: 846px) { body[data-page="collection"] .coll-grid .cards { row-gap: 24px; } }
+@media (max-width: 767px) and (max-height: 720px) { .coll-head { --wh: 112px; --pt: 8px; --pre: 16px; --prel: 20px; --box: 44px; --cap: 42px; } }
+@media (max-width: 767px) and (max-height: 639px) {
+  body[data-page="collection"] { --sill: 12px; --g1: 4px; --g2: 4px; --g3: 4px; }
+  .coll-head { --wh: 67px; --sill: 12px; --dr: 24px; --pad: 26px; --pt: 4px; --pre: 15px; --prel: 17px; --box: 32px; --cap: 30px; --veil-min: .72; --v1: 84%; --v2: 100%; }
+  body[data-page="collection"] .coll-grid .card__body { grid-template-rows: 18px 19px auto 18px auto; padding-top: 6px; } body[data-page="collection"] .coll-grid .card__name { -webkit-line-clamp: 1; }
+}
+@media (min-width: 480px) and (max-width: 767px) { .coll-head { --veil-min: .72; } }
+
+/* ---- 768 px and up: the word on linen, the window beside it ---- */
+@media (min-width: 768px) {
+  body[data-page="collection"] { --sill: -8px; }
+  .coll-head { --x: 128px; --dr: clamp(44px, 5vw, 68px); --pre: 24px; --prel: 28px; --box: calc(var(--x) - 38px); --cap: calc(var(--box) * .94); height: var(--x); margin: 0 var(--cx); display: grid; grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); column-gap: 32px; }
+  .coll-head__txt { position: relative; inset: auto; padding-top: 10px; } .coll-h1__word { line-height: 1; }
+  .coll-window { position: relative; inset: auto; } .coll-window__view { border-radius: 0 0 14px 14px; } .coll-window__view::after { content: none; }
+  .coll-window__rod { height: 4px; } .coll-window__rod::before, .coll-window__rod::after { top: -4px; width: 12px; height: 12px; }
+  .coll-pill__btn { padding-left: 14px; gap: 10px; } .coll-pill__i { display: grid; }
+  .coll-results { display: flex; align-items: center; gap: 10px; height: 24px; } .coll-count, .coll-line { font-size: 16px; line-height: 24px; }
+  body[data-page="collection"] .coll-grid .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+}
+@media (min-width: 1024px) {
+  body[data-page="collection"] { --sill: 52px; --g1: 12px; --g2: 10px; --g3: 10px; }
+  .coll-head { --x: clamp(172px, 24svh, 232px); --pre: 28px; --prel: 32px; --box: calc(var(--x) - 102px); }
+  .coll-pill__btn { min-height: 52px; max-width: min(560px, calc((100% - 32px) * .48)); margin: 0; }
+  .dates-pill.coll-pill.is-stuck { box-shadow: 0 2px 0 var(--linen), 0 4px 0 var(--gold); }
+  .coll-rail { --fr: 24px; }
+  .coll-bar .coll-nav { display: flex; flex: none; } .coll-nav button { width: 44px; height: 44px; border: 4px solid transparent; border-radius: 50%; background: var(--paper) padding-box; box-shadow: inset 0 0 0 1px var(--line); font: 600 18px/1 var(--body); } .coll-nav button:disabled { opacity: .35; }
+  .coll-bar :is(.tool--filter svg, .tool__s) { display: none; } .coll-bar .tool--sort { display: block; flex: 0 0 186px; }
+  .coll-bar .tool--sort select { appearance: none; -webkit-appearance: none; width: 100%; padding: 0 34px 0 16px; border-radius: 999px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231B2140' stroke-width='1.6'/%3E%3C/svg%3E") right 14px center / 12px 8px no-repeat padding-box; font: 560 14px/1 var(--body); font-stretch: 94%; color: var(--black); text-overflow: ellipsis; } .coll-bar .tool--map { display: inline-flex; }
+  .fs__g--sort, .fs__map { display: none; }
+  .coll-crumbs { display: block; margin-left: auto; font: 400 14px/24px var(--body); color: var(--black-2); } .coll-crumbs ol { display: flex; margin: 0; padding: 0; list-style: none; white-space: nowrap; }
+  .coll-crumbs li + li::before { content: "›"; padding-inline: 6px; color: var(--gold-ink); } .coll-crumbs a { display: inline-block; min-width: 44px; padding-block: 10px; margin-block: -10px; text-align: center; }
+  body[data-page="collection"] .coll-grid .card { border-radius: 12px; } body[data-page="collection"] .coll-grid .card__photo { border-radius: 12px 12px 0 0; }
+  body[data-page="collection"] .coll-grid .card__body { grid-template-rows: 18px 40px auto 18px auto; padding: 10px 12px 12px; } body[data-page="collection"] .coll-grid .card__name { line-height: 20px; font-stretch: 100%; }
+  body[data-page="collection"] .coll-grid .card__price { min-height: 22px; font-size: 16px; } body[data-page="collection"] .coll-grid .card__amt, body[data-page="collection"] .coll-grid .card__nts, body[data-page="collection"] .coll-grid .card__dot { display: inline; font: inherit; font-stretch: inherit; }
+  body[data-page="collection"] .coll-grid .card__nts { font-size: 14px; font-weight: 520; } /* one line in a 290 px card at 1280 (measured 2026-11-30: 256 of 264 px; at 16 px, 23 of 24 prices wrapped and row 1 went under the consent bar at 1280 x 720) */
+  body[data-page="collection"] .coll-grid .card__rate { grid-area: free; margin: 0; line-height: 18px; }
+}
+@media (min-width: 1100px) { body[data-page="collection"] .coll-grid .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---- motion (§4.4 B) ---- */
+html.coll-draw .coll-window__panel { transform: scaleX(.56); }
+html.coll-draw .coll-h1__word { font-stretch: 62%; font-weight: 400; }
+html.coll-drawing .coll-window__panel { transition: transform 900ms var(--ease-out); }
+html.coll-drawing .coll-h1__word { transition: font-stretch 900ms var(--ease-out), font-weight 900ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { html.coll-draw .coll-window__panel { transform: scaleX(0); } html.coll-draw .coll-h1__word { font-stretch: var(--st, 125%); font-weight: 720; } }
+
+/* ---- additions the reference CSS leaves to the builder ---- */
+.card__free[data-off] { visibility: hidden; } /* the 18 px row stays when the line is hidden (§3 of the PM sign-off) */
+.coll-applied__clear { flex: none; min-height: 44px; padding: 0 8px; font: 600 14px/1 var(--body); font-stretch: 94%; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .22em; white-space: nowrap; }
+.coll-rail .coll-applied { align-items: center; } .coll-applied .coll-applied__l { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fs__map { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; text-decoration: none; }
+.coll-grid .card__out { display: grid; place-items: center; position: absolute; right: 6px; bottom: 6px; z-index: 2; width: 28px; height: 28px; border-radius: 8px; background: var(--linen); color: var(--black); font: 600 15px/1 var(--body); box-shadow: 0 0 0 1px var(--line); pointer-events: none; }

@@ -1,0 +1,50 @@
+[
+ {
+  "n": "P4",
+  "name": "Line to Room, desktop",
+  "pass": true,
+  "detail": "before start p 0.00 drawing shown true; frame 1440 px wide at the drawing → 864 px as the room; at centre 40 % p 1.00 hidden true (at centre 50 % p 0.60); jump to centre p 1.00; viewport changed 65 % (gate ≥ 30); render L 0.398 p95 0.799; 28 louvres"
+ },
+ {
+  "n": "P4",
+  "name": "Line to Room, phone",
+  "pass": true,
+  "detail": "before start p 0.00 drawing shown true; frame 390 px wide at the drawing → 354 px as the room; at centre 40 % p 1.00 hidden true (at centre 50 % p 0.39); jump to centre p 1.00; viewport changed 37 % (gate ≥ 30); render L 0.391 p95 0.806; 14 louvres"
+ },
+ {
+  "n": "P6",
+  "name": "reduced, desktop",
+  "pass": true,
+  "detail": "press 900 px (screen 900, no runway true); plate 68 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "reduced, phone",
+  "pass": true,
+  "detail": "press 844 px (screen 844, no runway true); plate 64 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "save-data, desktop",
+  "pass": true,
+  "detail": "press 900 px (screen 900, no runway true); plate 68 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "save-data, phone",
+  "pass": true,
+  "detail": "press 844 px (screen 844, no runway true); plate 64 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "no-js, desktop",
+  "pass": true,
+  "detail": "press 900 px (screen 900, no runway true); plate 68 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "no-js, phone",
+  "pass": true,
+  "detail": "press 844 px (screen 844, no runway true); plate 64 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ }
+]

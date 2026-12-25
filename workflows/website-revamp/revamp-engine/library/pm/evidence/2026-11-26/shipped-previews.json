@@ -1,0 +1,3126 @@
+[
+ {
+  "slug": "kritika-khurana-jewels",
+  "name": "Kritika Khurana Jewels",
+  "category": "jewellery-accessories",
+  "storeType": "mid-catalogue",
+  "products": 36,
+  "fails": 4,
+  "worseThanLive": 4,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://kk-revamp-preview.vercel.app/",
+    "liveUrl": "https://kritikakhuranajewels.in/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.3,
+      "now": 2.4,
+      "limit": 2,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 1.3,
+      "now": 3.4,
+      "limit": 3,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 12,
+      "now": 3,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 3,
+      "now": 2.5,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 6.3,
+      "now": 15.4,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.5,
+      "now": 0.9,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 4,
+    "liveFails": 1,
+    "worseThanLive": 3,
+    "sellingShare": {
+     "live": 20,
+     "now": 48
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "SHOP NEW ARRIVALS →"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://kk-revamp-preview.vercel.app/collections/luna/",
+    "liveUrl": "https://kritikakhuranajewels.in/collections/luna",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.4,
+      "now": 0.7,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 12,
+      "now": 10,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0,
+      "now": 1,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 7.3,
+      "now": 12.1,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": null,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 1,
+    "worseThanLive": 1,
+    "sellingShare": {
+     "live": 100,
+     "now": 90
+    },
+    "stickyBar": {
+     "live": null,
+     "now": null
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://kk-revamp-preview.vercel.app/products/medusa/",
+    "liveUrl": "https://kritikakhuranajewels.in/products/medusa",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "no",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.8 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.9,
+      "now": 1,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 67,
+     "now": 36
+    },
+    "stickyBar": {
+     "live": "ADD TO CART",
+     "now": "ADD TO BAG"
+    }
+   }
+  }
+ },
+ {
+  "slug": "underneat",
+  "name": "Underneat",
+  "category": "apparel-fashion",
+  "storeType": "mid-catalogue",
+  "products": 66,
+  "fails": 4,
+  "worseThanLive": 6,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://underneat-revamp-preview.vercel.app/",
+    "liveUrl": "https://underneat.in/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.5,
+      "now": 2.8,
+      "limit": 1.7,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 1.5,
+      "now": 2.8,
+      "limit": 3,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 14,
+      "now": 6,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 1,
+      "now": 2,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 5.1,
+      "now": 9.4,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": null,
+      "now": 0.9,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 2,
+    "liveFails": 1,
+    "worseThanLive": 4,
+    "sellingShare": {
+     "live": 50,
+     "now": 33
+    },
+    "stickyBar": {
+     "live": null,
+     "now": null
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://underneat-revamp-preview.vercel.app/collections/shapewear/",
+    "liveUrl": "https://underneat.in/collections/shapewear",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.6,
+      "now": 1,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 8,
+      "now": 10,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0.5,
+      "now": 2,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 10,
+      "now": 10.5,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.6,
+      "now": 1,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 2,
+    "liveFails": 1,
+    "worseThanLive": 2,
+    "sellingShare": {
+     "live": 94,
+     "now": 71
+    },
+    "stickyBar": {
+     "live": null,
+     "now": null
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://underneat-revamp-preview.vercel.app/products/strapless-butt-lifting-bodysuit/",
+    "liveUrl": "https://underneat.in/products/strapless-butt-lifting-bodysuit",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "no",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.6 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.2,
+      "now": 0.6,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 18,
+     "now": 30
+    },
+    "stickyBar": {
+     "live": "Add To Cart",
+     "now": "Choose size"
+    }
+   }
+  }
+ },
+ {
+  "slug": "sarkar",
+  "name": "Sarkar",
+  "category": "fragrance",
+  "storeType": "small-range",
+  "products": 12,
+  "fails": 10,
+  "worseThanLive": 7,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://sarkar-revamp-preview.vercel.app/",
+    "liveUrl": "https://www.sarkar.store/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.3,
+      "now": 2.7,
+      "limit": 1.7,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": null,
+      "now": 6.4,
+      "limit": 3,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 2,
+      "now": 1,
+      "limit": 4,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 4.5,
+      "now": 3.5,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 2.5,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 2.5,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 8.6,
+      "now": 18.7,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 1,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.9,
+      "now": 0.2,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 7,
+    "liveFails": 3,
+    "worseThanLive": 4,
+    "sellingShare": {
+     "live": 31,
+     "now": 49
+    },
+    "stickyBar": {
+     "live": null,
+     "now": null
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://sarkar-revamp-preview.vercel.app/collections/shop-all/",
+    "liveUrl": "https://www.sarkar.store/collections/shop-all",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.6,
+      "now": 4.7,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 12,
+      "now": 0,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0,
+      "now": 1,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 4.9,
+      "now": 8.5,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.7,
+      "now": 1.7,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     }
+    ],
+    "fails": 3,
+    "liveFails": 1,
+    "worseThanLive": 3,
+    "sellingShare": {
+     "live": 100,
+     "now": 71
+    },
+    "stickyBar": {
+     "live": null,
+     "now": null
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://sarkar-revamp-preview.vercel.app/products/orion/",
+    "liveUrl": "https://www.sarkar.store/products/orion",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "yes",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "yes",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 3.1,
+      "now": 0.2,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 1,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 50,
+     "now": 27
+    },
+    "stickyBar": {
+     "live": "ADD TO CART",
+     "now": "ADD TO CART : ORION (100ML)"
+    }
+   }
+  }
+ },
+ {
+  "slug": "onlywhatsneeded",
+  "name": "Only What's Needed",
+  "category": "food-supplements",
+  "storeType": "small-range",
+  "products": 7,
+  "fails": 0,
+  "worseThanLive": 5,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://onlywhatsneeded-revamp-preview.vercel.app/",
+    "liveUrl": "https://onlywhatsneeded.in/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.1,
+      "now": 0.2,
+      "limit": 1.7,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 1.4,
+      "now": 2.2,
+      "limit": 3,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 6,
+      "now": 4,
+      "limit": 4,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 2.5,
+      "now": 0.5,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 1.5,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 5.3,
+      "now": 17.7,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.8,
+      "now": 0.3,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 3,
+    "sellingShare": {
+     "live": 44,
+     "now": 25
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "+ ADD 1 KG WHEY · ₹3,899"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://onlywhatsneeded-revamp-preview.vercel.app/collections/shop-all/",
+    "liveUrl": "https://onlywhatsneeded.in/shop/all",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.3,
+      "now": 0.8,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 4,
+      "now": 7,
+      "limit": 6,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0,
+      "now": 0.5,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 1,
+      "now": 9.5,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": null,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 2,
+    "sellingShare": {
+     "live": 100,
+     "now": 82
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "+ ADD 1 KG WHEY · ₹3,899"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://onlywhatsneeded-revamp-preview.vercel.app/products/whey-protein-2/",
+    "liveUrl": "https://onlywhatsneeded.in/product/whey-protein-2",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "yes",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.7 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.9,
+      "now": 0.6,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 15,
+     "now": 30
+    },
+    "stickyBar": {
+     "live": "Order Now",
+     "now": "ADD TO BAG · ₹3,899"
+    }
+   }
+  }
+ },
+ {
+  "slug": "borngood",
+  "name": "Born Good",
+  "category": "home-care-consumables",
+  "storeType": "mid-catalogue",
+  "products": 55,
+  "fails": 1,
+  "worseThanLive": 3,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://borngood-revamp-preview.vercel.app/",
+    "liveUrl": "https://www.borngood.in/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1,
+      "now": 0.2,
+      "limit": 1.7,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 1,
+      "now": 0.2,
+      "limit": 3,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 22,
+      "now": 4,
+      "limit": 4,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 2,
+      "now": 1.5,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 2.2,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 5.5,
+      "now": 15.4,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 2.5,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 1,
+    "liveFails": 2,
+    "worseThanLive": 2,
+    "sellingShare": {
+     "live": 44,
+     "now": 50
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Add 1 L Bottle · ₹199"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://borngood-revamp-preview.vercel.app/collections/clothing-care-laundry-products/",
+    "liveUrl": "https://www.borngood.in/collections/clothing-care-laundry-products",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.1,
+      "now": 0.7,
+      "limit": 0.8,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 8,
+      "now": 7,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0.5,
+      "now": 1,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 6,
+      "now": 10.5,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.6,
+      "now": 0.5,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 1,
+    "worseThanLive": 1,
+    "sellingShare": {
+     "live": 80,
+     "now": 88
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "shop all 43 products"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://borngood-revamp-preview.vercel.app/products/fragrance-detergents/",
+    "liveUrl": "https://www.borngood.in/products/fragrance-detergents",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "no",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.5 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.8,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 54,
+     "now": 35
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Add Rosewood 1 L · ₹199"
+    }
+   }
+  }
+ },
+ {
+  "slug": "midnightangelsbypc",
+  "name": "MidNight Angels by PC",
+  "category": "apparel-fashion",
+  "storeType": "wide-catalogue",
+  "products": 252,
+  "fails": 4,
+  "worseThanLive": 4,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://midnightangelsbypc-revamp-preview.vercel.app/",
+    "liveUrl": "https://midnightangelsbypc.com/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.7,
+      "now": 2.3,
+      "limit": 1.7,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 0.7,
+      "now": 3.6,
+      "limit": 3,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 26,
+      "now": 2,
+      "limit": 8,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0,
+      "now": 2.5,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 11.7,
+      "now": 9.8,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 2,
+      "now": 0.6,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 4,
+    "liveFails": 1,
+    "worseThanLive": 4,
+    "sellingShare": {
+     "live": 100,
+     "now": 35
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Open bag"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://midnightangelsbypc-revamp-preview.vercel.app/collections/all-sleepwear-women/",
+    "liveUrl": "https://midnightangelsbypc.com/collections/all-sleepwear-women",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.6,
+      "now": 0.8,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 14,
+      "now": 14,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 6.3,
+      "now": 9.9,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.9,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 0,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 100,
+     "now": 100
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Open bag"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://midnightangelsbypc-revamp-preview.vercel.app/products/pretty-gangsta-tshirt-pjs-by-pc/",
+    "liveUrl": "https://midnightangelsbypc.com/products/pretty-gangsta-tshirt-pjs-by-pc",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "yes",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.4 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.7,
+      "now": 0.6,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 64,
+     "now": 46
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Add to bag · ₹1,799"
+    }
+   }
+  }
+ },
+ {
+  "slug": "pureflow",
+  "name": "PureFlow",
+  "category": "wellness-single-hero",
+  "storeType": "single-hero",
+  "products": 9,
+  "fails": 2,
+  "worseThanLive": 5,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://pureflow-revamp-preview.vercel.app/",
+    "liveUrl": "https://www.pureflowtape.com/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.4,
+      "now": 0.2,
+      "limit": 1.2,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 6,
+      "now": 1,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 6.5,
+      "now": 2.5,
+      "limit": 1,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 0.5,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 1,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 9.6,
+      "now": 17.3,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.1,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 2,
+    "liveFails": 2,
+    "worseThanLive": 3,
+    "sellingShare": {
+     "live": 18,
+     "now": 60
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Find yours ↗ (live site, not in this preview)"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://pureflow-revamp-preview.vercel.app/collections/frontpage/",
+    "liveUrl": "https://www.pureflowtape.com/collections/frontpage",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.7,
+      "now": 0.6,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 9,
+      "now": 6,
+      "limit": 2,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0,
+      "now": 0.5,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "behind live"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 3.6,
+      "now": 9,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.7,
+      "now": 0.2,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 0,
+    "worseThanLive": 2,
+    "sellingShare": {
+     "live": 100,
+     "now": 86
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Find yours ↗ (live site, not in this preview)"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://pureflow-revamp-preview.vercel.app/products/pureflow-nasal-strips/",
+    "liveUrl": "https://www.pureflowtape.com/products/pureflow-nasal-strips",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "no",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.7 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.1,
+      "now": 0.2,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 4,
+     "now": 26
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Add to bag · ₹749"
+    }
+   }
+  }
+ },
+ {
+  "slug": "recode",
+  "name": "Recode Studios",
+  "category": "beauty-cosmetics",
+  "storeType": "wide-catalogue",
+  "products": 322,
+  "fails": 6,
+  "worseThanLive": 2,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://recode-revamp-preview.vercel.app/",
+    "liveUrl": "https://shop.recodestudios.com/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 3.8,
+      "now": 0.2,
+      "limit": 1.7,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 5.5,
+      "now": 7.2,
+      "limit": 3,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 0,
+      "now": 1,
+      "limit": 8,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 3.5,
+      "now": 0.5,
+      "limit": 1,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0.5,
+      "now": 3,
+      "limit": 0,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 10.6,
+      "now": 3,
+      "limit": 0,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 14.6,
+      "now": 14.8,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 1,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.2,
+      "now": 0.2,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 5,
+    "liveFails": 6,
+    "worseThanLive": 1,
+    "sellingShare": {
+     "live": 56,
+     "now": 71
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Lips"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://recode-revamp-preview.vercel.app/collections/best-lipsticks/",
+    "liveUrl": "https://shop.recodestudios.com/collections/best-lipsticks",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.3,
+      "now": 0.6,
+      "limit": 0.8,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 6,
+      "now": 9,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 0.5,
+      "now": 2.5,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 4.2,
+      "now": 0,
+      "limit": 0,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 10.2,
+      "now": 12,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 3,
+      "now": 0,
+      "limit": 0,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.1,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 1,
+    "liveFails": 3,
+    "worseThanLive": 1,
+    "sellingShare": {
+     "live": 94,
+     "now": 72
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Lips"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://recode-revamp-preview.vercel.app/products/recode-velvet-vibes-lip-crayon-1-5-g/",
+    "liveUrl": "https://shop.recodestudios.com/products/recode-velvet-vibes-lip-crayon-1-5-g",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "no",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.9 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.4,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 40,
+     "now": 63
+    },
+    "stickyBar": {
+     "live": "Add to cart",
+     "now": "Lips"
+    }
+   }
+  }
+ },
+ {
+  "slug": "mishmashnaturals",
+  "name": "Mishmash Naturals",
+  "category": "beauty-cosmetics",
+  "storeType": "mid-catalogue",
+  "products": 127,
+  "fails": 5,
+  "worseThanLive": 4,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://mishmashnaturals-revamp-preview.vercel.app/",
+    "liveUrl": "https://www.mishmashnaturals.com/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.9,
+      "now": 0.3,
+      "limit": 1.7,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 0.9,
+      "now": 4.1,
+      "limit": 3,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 12,
+      "now": 2,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 6.5,
+      "now": 4.5,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 1.7,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 1.7,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 9.7,
+      "now": 14.6,
+      "limit": 10,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.8,
+      "now": 0.3,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 5,
+    "liveFails": 1,
+    "worseThanLive": 4,
+    "sellingShare": {
+     "live": 18,
+     "now": 46
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Shop the set with their name · ₹2,499"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://mishmashnaturals-revamp-preview.vercel.app/collections/shop-all/",
+    "liveUrl": "https://www.mishmashnaturals.com/collections/shop-all",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.7,
+      "now": 0.7,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 10,
+      "now": 10,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 1.5,
+      "now": 0.5,
+      "limit": 1,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 8.6,
+      "now": 11.5,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.7,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 1,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 80,
+     "now": 95
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Shop the 5-piece kit · ₹1,998"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://mishmashnaturals-revamp-preview.vercel.app/products/natural-radiance-ritual-complete-kids-face-care-combo/",
+    "liveUrl": "https://www.mishmashnaturals.com/products/natural-radiance-ritual-complete-kids-face-care-combo",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "yes",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.7 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.9,
+      "now": 0.3,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 1,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 18,
+     "now": 38
+    },
+    "stickyBar": {
+     "live": "Add to bag",
+     "now": "Add to bag"
+    }
+   }
+  }
+ },
+ {
+  "slug": "exclusivelane",
+  "name": "ExclusiveLane",
+  "category": "gifting-home-decor",
+  "storeType": "wide-catalogue",
+  "products": 1444,
+  "fails": 6,
+  "worseThanLive": 5,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://exclusivelane-revamp-preview.vercel.app/",
+    "liveUrl": "https://exclusivelane.com/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1.4,
+      "now": 0.3,
+      "limit": 1.7,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": 1.4,
+      "now": 3.2,
+      "limit": 3,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 15,
+      "now": 2,
+      "limit": 8,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 4,
+      "now": 8.5,
+      "limit": 1,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0.5,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 8,
+      "now": 15.7,
+      "limit": 11,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.1,
+      "now": 0.8,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 4,
+    "liveFails": 1,
+    "worseThanLive": 3,
+    "sellingShare": {
+     "live": 29,
+     "now": 19
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "WhatsApp us (opens WhatsApp)"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://exclusivelane-revamp-preview.vercel.app/collections/spice-boxes/",
+    "liveUrl": "https://exclusivelane.com/collections/spice-boxes",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 0.5,
+      "now": 0.7,
+      "limit": 0.8,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 10,
+      "now": 10,
+      "limit": 6,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 1,
+      "now": 1.5,
+      "limit": 1,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 7.1,
+      "now": 9.8,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 2.1,
+      "now": 0.2,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 1,
+    "liveFails": 1,
+    "worseThanLive": 1,
+    "sellingShare": {
+     "live": 85,
+     "now": 73
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "WhatsApp us (opens WhatsApp)"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://exclusivelane-revamp-preview.vercel.app/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058/",
+    "liveUrl": "https://exclusivelane.com/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "yes",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no (1.4 down)",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 1,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 1.2,
+      "now": 0.1,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 1,
+    "liveFails": 1,
+    "worseThanLive": 1,
+    "sellingShare": {
+     "live": 45,
+     "now": 24
+    },
+    "stickyBar": {
+     "live": "BUY NOW Extra 3% Off on Prepaid Orders",
+     "now": "Add to bag · ₹999"
+    }
+   }
+  }
+ },
+ {
+  "slug": "silwer",
+  "name": "Silwer",
+  "category": "footwear",
+  "storeType": "small-range",
+  "products": 5,
+  "fails": 7,
+  "worseThanLive": 2,
+  "pages": {
+   "home": {
+    "type": "home",
+    "url": "https://silwer-revamp-preview.vercel.app/",
+    "liveUrl": "https://silwer.in/",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": null,
+      "now": 0.3,
+      "limit": 1.2,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "a choice of products",
+      "label": "4th different product, screens down",
+      "live": null,
+      "now": 3.8,
+      "limit": 3,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 0,
+      "now": 1,
+      "limit": 4,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 13,
+      "now": 6,
+      "limit": 1.5,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned before the products",
+      "label": "Scroll held before the products, screens",
+      "live": 0,
+      "now": 1,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 1,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS (live passes)"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens (guide)",
+      "live": 14.5,
+      "now": 11.6,
+      "limit": 9,
+      "livePass": null,
+      "nowPass": null,
+      "soft": true,
+      "verdict": "over the guide"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": null,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.7,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 5,
+    "liveFails": 4,
+    "worseThanLive": 2,
+    "sellingShare": {
+     "live": 0,
+     "now": 35
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Shop Active · ₹5,499"
+    }
+   },
+   "collection": {
+    "type": "collection",
+    "url": "https://silwer-revamp-preview.vercel.app/collections/all/",
+    "liveUrl": "https://silwer.in/collections/all",
+    "rows": [
+     {
+      "id": "first product",
+      "label": "First product with a price, screens down",
+      "live": 1,
+      "now": 0.6,
+      "limit": 0.9,
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "products in the first 3 screens",
+      "label": "Products in the first 3 screens",
+      "live": 3,
+      "now": 5,
+      "limit": 6,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "longest stretch with nothing to buy",
+      "label": "Longest stretch with nothing to buy, screens",
+      "live": 2.5,
+      "now": 4,
+      "limit": 1,
+      "livePass": false,
+      "nowPass": false,
+      "soft": false,
+      "verdict": "FAILS"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held in all, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "page length",
+      "label": "Page length, screens",
+      "live": 8.3,
+      "now": 7.5,
+      "limit": "",
+      "livePass": null,
+      "nowPass": null,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "product pictures arrive",
+      "label": "Product pictures still blank after 1.5 s",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.5,
+      "now": 0.4,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 2,
+    "liveFails": 3,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 64,
+     "now": 33
+    },
+    "stickyBar": {
+     "live": null,
+     "now": "Shop Active · ₹5,499"
+    }
+   },
+   "product": {
+    "type": "product",
+    "url": "https://silwer-revamp-preview.vercel.app/products/silwer-active-ink-blue/",
+    "liveUrl": "https://silwer.in/products/silwer-active-ink-blue",
+    "rows": [
+     {
+      "id": "price in the first screen",
+      "label": "Price in the first phone screen",
+      "live": "no",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "buy button in the first screen",
+      "label": "Buy button in the first phone screen",
+      "live": "no",
+      "now": "yes",
+      "limit": "yes",
+      "livePass": false,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "scroll pinned",
+      "label": "Scroll held, screens",
+      "live": 0,
+      "now": 0,
+      "limit": 0,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     },
+     {
+      "id": "first second",
+      "label": "Headline and a button readable, seconds",
+      "live": 0.9,
+      "now": 0.8,
+      "limit": 1.5,
+      "livePass": true,
+      "nowPass": true,
+      "soft": false,
+      "verdict": "ok"
+     }
+    ],
+    "fails": 0,
+    "liveFails": 2,
+    "worseThanLive": 0,
+    "sellingShare": {
+     "live": 11,
+     "now": 21
+    },
+    "stickyBar": {
+     "live": "ADD TO CART",
+     "now": "Add to bag"
+    }
+   }
+  }
+ }
+]

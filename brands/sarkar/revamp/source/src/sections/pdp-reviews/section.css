@@ -1,0 +1,33 @@
+/* pdp-reviews: summary + distribution in board cells, then the written reviews. Ivory square. */
+.prv { padding-block: clamp(56px, 8vw, 128px); }
+.prv__grid { display: grid; gap: var(--s-7); }
+.prv__sum { display: grid; gap: 16px; align-content: start; }
+.prv__title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 0; }
+.prv__avg { font: 600 clamp(56px, 7vw, 104px)/.9 var(--display); letter-spacing: -.03em; }
+.prv__of { font: 400 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.prv__bars { display: grid; margin: 0; border-top: 1px solid var(--line); }
+.prv__row { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.prv__row dt { font: 500 12px/1 var(--mono); }
+.prv__row dt span[aria-hidden] { color: var(--metal); margin-left: 2px; }
+.prv__row dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 92px; align-items: center; gap: 12px; }
+.prv__n { font: 400 11.5px/1 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.prv__n span { color: var(--rule-ink); }
+.cmeter.prv__meter { display: block; height: 8px; background: color-mix(in oklab, var(--ink) 9%, transparent); overflow: hidden; }
+.prv__meter i { display: block; height: 100%; width: 100%; background: var(--piece); transform-origin: 0 50%; transform: scaleX(0); }
+.prv__meter.is-filled i { transform: scaleX(var(--v)); transition: transform 1100ms var(--ease-out); }
+.prv__meter.no-anim i { transition: none; }
+.prv__note { font: 400 12px/1.5 var(--body); color: var(--ink-soft); max-width: 40ch; }
+
+.prv__list { display: grid; gap: 16px; align-content: start; }
+.prv__qs { display: grid; gap: 2px; margin: 0; }
+.prv__q figure { display: grid; gap: 12px; margin: 0; padding: 18px 18px 16px; background: var(--stone); }
+.prv__q blockquote { margin: 0; font: 400 16px/1.5 var(--body); }
+.prv__q blockquote:focus { outline: none; }
+.prv__q figcaption { font: 400 10.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.prv__more { justify-self: start; }
+
+@media (min-width: 768px) { .prv__qs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .prv__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 112px); }
+  .prv__sum { position: sticky; top: calc(var(--header-h) + 32px); }
+}

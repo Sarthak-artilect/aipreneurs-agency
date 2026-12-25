@@ -1,0 +1,38 @@
+/* Which protein is mine? (home): four pastel tiles, each in its own pouch world, pouch cut-out top-right. 2 x 2 on
+   phones (short tiles, the line clamps to 3), one row of four from 768 px. Press: 1 px drop + thicker rule. */
+.hch { padding-block: var(--s-7) var(--s-6); background: var(--paper); }
+.hch .hch__h { margin-bottom: var(--s-5); }
+.hch__h .line { white-space: nowrap; }
+.hch__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: var(--rule); border-left: var(--rule); }
+.hch__t { display: flex; border-right: var(--rule); border-bottom: var(--rule); background: var(--metal); }
+.hch__a {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-2); width: 100%; min-height: 168px;
+  padding: var(--s-3); overflow: hidden; transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.hch__a:active { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--label-ink); }
+.hch__a:focus-visible { outline-offset: -4px; }
+.hch__img { display: flex; justify-content: center; align-items: flex-end; height: 112px; padding: 8px 8px 0; background: var(--paper); box-shadow: inset 0 0 0 1px var(--label-ink); }
+.hch__img img { width: auto; height: 96px; max-width: 100%; object-fit: contain; object-position: center bottom; transition: transform var(--t-base) var(--ease-out); }
+.hch__name { font: 800 20px/1 var(--display); font-stretch: 80%; letter-spacing: -0.01em; }
+.hch__line { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hch__go { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 4px; font-size: 13px; font-weight: 600; }
+.hch__from { grid-column: 1; }
+.hch__count { grid-column: 1; font-weight: 400; }
+.hch__arrow { grid-column: 2; grid-row: 1 / 3; font-size: 18px; transition: transform var(--t-fast) var(--ease-out); }
+@media (max-width: 767px) { .hch__line { display: none; } .hch__a { min-height: 0; } }
+@media (min-width: 768px) {
+  .hch { padding-block: var(--section-quiet); }
+  .hch__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hch__a { padding: var(--s-5); min-height: 280px; gap: var(--s-3); }
+  .hch__img { height: 180px; padding: 12px 12px 0; }
+  .hch__img img { height: 160px; }
+  .hch__name { font-size: 30px; }
+  .hch__line { font-size: var(--fs-sm); }
+  .hch__go { font-size: var(--fs-sm); }
+}
+@media (min-width: 768px) { .hch__go { grid-template-columns: auto 1fr auto; column-gap: var(--s-2); } .hch__count { grid-column: 2; } .hch__arrow { grid-column: 3; grid-row: 1; } }
+@media (hover: hover) {
+  .hch__a:hover .hch__img img { transform: translateY(-4px) rotate(-2deg); }
+  .hch__a:hover .hch__arrow { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .hch__a, .hch__img img, .hch__arrow { transition: none; } }

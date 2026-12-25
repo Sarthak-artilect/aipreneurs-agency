@@ -1,0 +1,46 @@
+/* Chapter heads and rails (palm, downtown, marina-bay, groups; plan 0.7 screen each; DESIGN-DIRECTION §4.2 "The view widens").
+   The open frame (strip edge to edge, name expanded and solid) is the CSS default; only html.motion-ok waits, and only while the head is below the screen. */
+.chap { max-width: var(--max); margin: 0 auto; padding: 20px 0 8px; }
+.chead { position: relative; padding: 0 var(--gutter); }
+.chead__strip { position: relative; height: 80px; margin-inline: calc(var(--gutter) * -1); overflow: hidden; clip-path: inset(0 round 0); background: var(--shade); }
+.chead__pic, .chead__pic img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--lqip, var(--shade)) center / cover; }
+.chead__sheer { position: absolute; top: 0; bottom: 0; width: 26%; background: repeating-linear-gradient(90deg, var(--sheer) 0, rgb(231 224 211 / .88) calc(100% / 14), var(--sheer) calc(100% / 7)); transition: transform 700ms var(--ease-inout); }
+.chead__sheer--l { left: 0; transform: translateX(-100%); } .chead__sheer--r { right: 0; transform: translateX(100%); }
+.chead__name { container-type: inline-size; margin-top: 8px; display: block; text-align: left; }
+.chead__l { display: block; font-size: calc(100cqw * var(--fit, .08)); line-height: .98; font-stretch: 125%; font-weight: 720; color: var(--black); -webkit-text-stroke: 1.5px var(--black); }
+.chead__count { margin-top: 4px; font: 560 14px/20px var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; }
+.chead .chead__tags { display: flex; gap: 6px; margin: 4px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.chead__tags::-webkit-scrollbar { display: none; }
+.chead__tags li { flex: none; padding: 3px 10px; border: 1px solid var(--gold); border-radius: var(--radius-pill); font: 500 14px/18px var(--body); font-stretch: 90%; color: var(--black-2); white-space: nowrap; }
+/* waiting frame: only with JS + motion, only while below the screen */
+html.motion-ok .chead[data-reveal="open"]:not(.is-in) .chead__strip { clip-path: inset(0 12px round 12px); }
+html.motion-ok .chead[data-reveal="open"]:not(.is-in) .chead__sheer { transform: none; }
+html.motion-ok .chead[data-reveal="open"]:not(.is-in) .chead__l { font-stretch: 62%; font-weight: 300; color: transparent; }
+html.motion-ok .chead[data-reveal="open"].is-in .chead__strip { transition: clip-path 900ms var(--ease-out); }
+html.motion-ok .chead[data-reveal="open"].is-in .chead__l { transition: font-stretch 900ms var(--ease-out), font-weight 900ms var(--ease-out), color 600ms var(--ease-out) 300ms; }
+html.motion-ok .chead[data-reveal="open"].is-instant * { transition: none !important; }
+.chap .rail-nav { display: none; }
+.chap__rail { margin-top: 10px; }
+.chap .rail { padding-inline: var(--gutter); }
+.chap .rail__i { flex-basis: 62%; max-width: 300px; }
+.chap .card__body { padding: 6px 10px 8px; gap: 0; }
+.chap .card__name { line-height: 1.2; min-height: 2.4em; font-size: 16px; font-stretch: 87%; }
+.chap .card__photo { aspect-ratio: 16 / 10; }
+.chap .card__price { margin-top: 2px; line-height: 1.25; }
+.chap__links { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0 var(--gutter); }
+@media (min-width: 768px) {
+  .chap { padding-top: var(--s-7); --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+  .chead { padding-inline: var(--edge); }
+  .chead__strip { height: 140px; margin-inline: calc(var(--edge) * -1); }
+  .chead__sheer { width: 12px; background: repeating-linear-gradient(90deg, var(--sheer) 0, rgb(231 224 211 / .88) 3px, var(--sheer) 6px); transition-delay: 100ms; }
+  .chead .chead__tags { margin-inline: 0; padding: 0; flex-wrap: wrap; }
+  .chap .rail-nav { display: flex; position: absolute; right: var(--edge); bottom: 0; }
+  .chap .rail { padding-left: var(--edge); scroll-padding-inline: var(--edge); }
+  .chap .rail__i { flex-basis: calc((100% - var(--edge) - 3 * 12px) / 4.2); max-width: none; }
+  .chap__links { padding-left: var(--edge); }
+}
+/* §4.2: the strip is 280 px from 1024 px (the 36:7 crops, 1440 x 280); phones keep 80 px */
+@media (min-width: 1024px) { .chead__strip { height: 280px; } }
+
+/* the rail arrows sit in the count row (44 px) with at least 16 px under the name's last line, so "THE WHOLE GROUP" never meets them */
+@media (min-width: 768px) { .chead:not(:has(.chead__tags)) .chead__count { display: flex; align-items: center; min-height: 44px; margin-top: 16px; } .chead__count { padding-right: 112px; } }

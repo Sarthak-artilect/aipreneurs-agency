@@ -1,0 +1,12 @@
+/* 02 What's not: huge mono list on the pastel; each line is sized by its length to fill the measure (nowrap, so the
+   strike rule is one line), then struck through in turn. */
+.chnot { background: var(--isolate); } /* V2-PLAN §6: ch-02 on the isolate peach */
+.chnot__src { max-width: 40rem; font-size: var(--fs-sm); line-height: 1.5; margin-bottom: var(--s-6); }
+.chnot__who { display: block; margin-top: var(--s-1); color: var(--ink-2); font-size: var(--fs-xs); }
+.chnot__list { margin: 0; padding: 0; border-top: var(--rule); }
+.chnot__item { padding: var(--s-3) 0; border-bottom: var(--rule); }
+.chnot__item .strike {
+  white-space: nowrap; letter-spacing: -0.04em;
+  font: 600 min(132px, calc((min(100vw, var(--max)) - 2 * var(--gutter)) / (var(--chars) * 0.6))) / 1.1 var(--mono);
+}
+.chnot__item .strike::after { left: 0; right: 0; height: clamp(2px, 0.35vw, 5px); }

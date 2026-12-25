@@ -1,0 +1,521 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-26T14:20:32.789Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 0.9,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 0.9"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "founders",
+      "desktop": 2241,
+      "phone": 1831,
+      "desktopVisual": 0.0895,
+      "phoneVisual": 0.1595
+    },
+    {
+      "section": "getup",
+      "desktop": 249,
+      "phone": 364,
+      "desktopVisual": 0.3804,
+      "phoneVisual": 0.3657
+    },
+    {
+      "section": "sleep",
+      "desktop": 230,
+      "phone": 185,
+      "desktopVisual": 0.1992,
+      "phoneVisual": 0.2689
+    },
+    {
+      "section": "studio",
+      "desktop": 160,
+      "phone": 156,
+      "desktopVisual": 0.0164,
+      "phoneVisual": 0.0674
+    },
+    {
+      "section": "match",
+      "desktop": 141,
+      "phone": 115,
+      "desktopVisual": 0.0755,
+      "phoneVisual": 0.0603
+    },
+    {
+      "section": "slay",
+      "desktop": 111,
+      "phone": 85,
+      "desktopVisual": 0.1676,
+      "phoneVisual": 0.1301
+    },
+    {
+      "section": "page",
+      "desktop": 57,
+      "phone": 9,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "capture",
+      "desktop": 52,
+      "phone": 52,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "portals",
+      "desktop": 18,
+      "phone": 18,
+      "desktopVisual": 0.3777,
+      "phoneVisual": 0.4339
+    },
+    {
+      "section": "site-header",
+      "desktop": 15,
+      "phone": 3,
+      "desktopVisual": 0.0243,
+      "phoneVisual": 0
+    },
+    {
+      "section": "sbar",
+      "desktop": 2,
+      "phone": 5,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.2941,
+        "perSection": {
+          "site-header": 0.0243,
+          "getup": 0.3804,
+          "bestsellers": 0
+        },
+        "hits": {
+          "capture": 4,
+          "getup": 249,
+          "site-header": 5,
+          "page": 2
+        }
+      },
+      {
+        "step": 1,
+        "y": 712,
+        "visual": 0,
+        "perSection": {
+          "getup": 0,
+          "bestsellers": 0,
+          "trust": 0,
+          "portals": 0
+        },
+        "hits": {
+          "page": 7,
+          "sbar": 1,
+          "capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1424,
+        "visual": 0.2665,
+        "perSection": {
+          "trust": 0,
+          "portals": 0.3777,
+          "sleep": 0.1259
+        },
+        "hits": {
+          "page": 4,
+          "portals": 18,
+          "sleep": 218,
+          "capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2136,
+        "visual": 0.1859,
+        "perSection": {
+          "sleep": 0.1992,
+          "slay": 0
+        },
+        "hits": {
+          "page": 6,
+          "sleep": 12,
+          "site-header": 5,
+          "capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 2847,
+        "visual": 0.1481,
+        "perSection": {
+          "sleep": 0,
+          "slay": 0.1676
+        },
+        "hits": {
+          "page": 6,
+          "slay": 102,
+          "site-header": 5,
+          "capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 3559,
+        "visual": 0.1137,
+        "perSection": {
+          "slay": 0.1312,
+          "studio": 0
+        },
+        "hits": {
+          "page": 4,
+          "slay": 9,
+          "capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 4271,
+        "visual": 0.0153,
+        "perSection": {
+          "slay": 0,
+          "studio": 0.0164
+        },
+        "hits": {
+          "page": 4,
+          "studio": 160,
+          "capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 4983,
+        "visual": 0.0516,
+        "perSection": {
+          "studio": 0,
+          "match": 0.0755
+        },
+        "hits": {
+          "page": 4,
+          "match": 141,
+          "capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 5695,
+        "visual": 0,
+        "perSection": {
+          "match": 0,
+          "offers": 0
+        },
+        "hits": {
+          "page": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 6407,
+        "visual": 0.0477,
+        "perSection": {
+          "match": 0,
+          "offers": 0,
+          "founders": 0.0895
+        },
+        "hits": {
+          "page": 4,
+          "founders": 1308,
+          "capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 7118,
+        "visual": 0.0009,
+        "perSection": {
+          "founders": 0.0019,
+          "faq": 0,
+          "capture": 0
+        },
+        "hits": {
+          "founders": 933,
+          "page": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 7830,
+        "visual": 0,
+        "perSection": {
+          "faq": 0,
+          "capture": 0,
+          "closing": 0
+        },
+        "hits": {
+          "page": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 8542,
+        "visual": 0,
+        "perSection": {
+          "closing": 0,
+          "site-footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "sbar": 1,
+          "capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 192,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.2901,
+        "perSection": {
+          "site-header": 0,
+          "getup": 0.3657,
+          "bestsellers": 0
+        },
+        "hits": {
+          "capture": 4,
+          "getup": 364,
+          "site-header": 1,
+          "page": 2
+        }
+      },
+      {
+        "step": 1,
+        "y": 661,
+        "visual": 0,
+        "perSection": {
+          "getup": 0,
+          "bestsellers": 0,
+          "trust": 0,
+          "portals": 0
+        },
+        "hits": {
+          "page": 3,
+          "sleep": 1,
+          "capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1322,
+        "visual": 0.2838,
+        "perSection": {
+          "trust": 0,
+          "portals": 0.4339,
+          "sleep": 0.0606
+        },
+        "hits": {
+          "sbar": 2,
+          "portals": 18,
+          "sleep": 178,
+          "capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 1983,
+        "visual": 0.2428,
+        "perSection": {
+          "sleep": 0.2689,
+          "slay": 0.1301
+        },
+        "hits": {
+          "sleep": 6,
+          "site-header": 1,
+          "page": 2,
+          "slay": 79,
+          "capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 2643,
+        "visual": 0.039,
+        "perSection": {
+          "slay": 0.0398
+        },
+        "hits": {
+          "slay": 6,
+          "site-header": 1,
+          "page": 2,
+          "capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 3304,
+        "visual": 0,
+        "perSection": {
+          "slay": 0,
+          "studio": 0
+        },
+        "hits": {
+          "capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 3965,
+        "visual": 0.0648,
+        "perSection": {
+          "studio": 0.0674,
+          "match": 0.0603
+        },
+        "hits": {
+          "studio": 156,
+          "match": 115,
+          "capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 4626,
+        "visual": 0,
+        "perSection": {
+          "match": 0,
+          "offers": 0
+        },
+        "hits": {
+          "capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 5287,
+        "visual": 0.0851,
+        "perSection": {
+          "match": 0,
+          "offers": 0,
+          "founders": 0.1595
+        },
+        "hits": {
+          "founders": 1181,
+          "capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 5948,
+        "visual": 0.011,
+        "perSection": {
+          "founders": 0.016,
+          "faq": 0
+        },
+        "hits": {
+          "founders": 650,
+          "capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 6608,
+        "visual": 0,
+        "perSection": {
+          "faq": 0,
+          "capture": 0,
+          "closing": 0
+        },
+        "hits": {
+          "capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 7269,
+        "visual": 0,
+        "perSection": {
+          "capture": 0,
+          "closing": 0,
+          "site-footer": 0
+        },
+        "hits": {
+          "sbar": 3,
+          "capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 7930,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0
+        },
+        "hits": {
+          "capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 188,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 4,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

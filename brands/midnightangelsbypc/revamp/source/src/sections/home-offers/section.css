@@ -1,0 +1,22 @@
+.offers { padding-block: var(--s-7); }
+.offers__h { margin-bottom: var(--s-4); }
+.offers__list { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.offer {
+  position: relative; display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) var(--s-5) var(--s-5);
+  background: var(--haze); border-radius: var(--radius-label); box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.offer::before { content: ""; position: absolute; inset: 6px auto 6px 6px; width: 1px; background: repeating-linear-gradient(180deg, var(--angel) 0 4px, transparent 4px 7px); }
+.offer::after { content: ""; position: absolute; top: 0; right: 0; width: 16px; height: 16px; background: linear-gradient(225deg, var(--bg) 50%, var(--accent-line) 50%); border-top-right-radius: var(--radius-label); }
+.offer__t { font: 700 var(--fs-lg)/1.35 var(--body); }
+.offer__code { padding: 1px 8px; border-radius: 6px; background: var(--blush); color: var(--angel-deep); font-weight: 700; }
+.offer__btn { justify-self: start; margin-top: var(--s-1); }
+@media (min-width: 768px) { .offers__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); } }
+/* Phone: the three offers as one snap row (keeps the page short; the third card peeks in). */
+@media (max-width: 767px) {
+  .offers__list.offers__list {
+    grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--s-1); scroll-padding-inline: var(--gutter);
+  }
+  .offers__list::-webkit-scrollbar { display: none; }
+  .offer { scroll-snap-align: start; }
+}

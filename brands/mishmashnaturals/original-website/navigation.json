@@ -1,0 +1,87 @@
+{
+  "source": "https://www.mishmashnaturals.com/",
+  "header": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Shop All",
+      "href": "/collections/shop-all"
+    },
+    {
+      "label": "Makeup",
+      "href": "/collections/beauty"
+    },
+    {
+      "label": "Personal Care",
+      "href": "/collections/personal-care"
+    },
+    {
+      "label": "Bestseller Combo",
+      "href": "/collections/festive-gift-combos-for-kids"
+    },
+    {
+      "label": "Blog",
+      "href": "/pages/blog"
+    },
+    {
+      "label": "About Us",
+      "href": "/pages/about-us"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Shop",
+      "href": "/collections/shop-all"
+    },
+    {
+      "label": "Makeup",
+      "href": "/collections/beauty"
+    },
+    {
+      "label": "Bodycare",
+      "href": "/collections/personal-care"
+    },
+    {
+      "label": "Bestseller Combos",
+      "href": "/collections/festive-gift-combos-for-kids"
+    },
+    {
+      "label": "Sitemap",
+      "href": "/pages/sitemap"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/people/Mishmash-Naturals/61558591453769/"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/mishmash_naturals/"
+    },
+    {
+      "label": "Youtube",
+      "href": "https://www.youtube.com/@mishmash_naturals"
+    },
+    {
+      "label": "Privacy policy",
+      "href": "/policies/privacy-policy"
+    },
+    {
+      "label": "Terms of service",
+      "href": "/policies/terms-of-service"
+    },
+    {
+      "label": "Shipping policy",
+      "href": "/policies/shipping-policy"
+    },
+    {
+      "label": "Refund policy",
+      "href": "/policies/refund-policy"
+    },
+    {
+      "label": "Crafted by",
+      "href": "https://www.hexcode.design"
+    }
+  ]
+}

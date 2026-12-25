@@ -1,0 +1,21 @@
+{
+  "slug": "artilect",
+  "name": "Artilect Designs",
+  "liveOrigin": "https://artilect-website.vercel.app",
+  "currency": "AED",
+  "locale": "en-AE",
+  "research": "research/futuristic-moves.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    }
+  },
+  "scope": "Homepage only. v3 concept preview in clients/artilect/preview (engine starter). site/ stays as the Next.js base for the later port.",
+  "reference_pages": {
+    "interior": "/interior-design",
+    "pm": "/design-pm",
+    "sustainability": "/sustainability"
+  }
+}

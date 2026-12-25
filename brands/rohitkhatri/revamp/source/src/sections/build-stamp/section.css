@@ -1,0 +1,56 @@
+/* 01 BUILD · The Stamp. Phone: stacked cards, each with its own arm. >= 1024: a row of 5 on the drafting table. */
+.build { overflow-x: clip; }
+.build__kicker, .learn__kicker, .share__kicker, .open__kicker, .beyond__kicker, .proof__kicker, .repeat__kicker { color: var(--graphite); display: flex; gap: var(--s-2); margin-bottom: var(--s-3); }
+.build__kicker span { color: var(--ink); }
+.build__title { font: 800 var(--fs-h2)/0.95 var(--display); letter-spacing: -0.03em; max-width: 16ch; }
+.build__sub { margin-top: var(--s-4); max-width: 52ch; color: var(--graphite); }
+.build__table { position: relative; margin-top: var(--s-7); }
+.build__row { display: grid; gap: var(--s-5); }
+.bcard {
+  position: relative; min-height: 230px; padding: var(--s-5) var(--s-5) 88px;
+  background: var(--paper); border-radius: var(--radius-card);
+  outline: 1.5px dashed var(--pencil); outline-offset: -1px;
+}
+.bcard__frame { position: absolute; inset: 0; border: var(--border); border-radius: inherit; pointer-events: none; }
+.bcard__k { color: var(--graphite); margin-bottom: var(--s-3); }
+.bcard__t { font: 800 var(--fs-h4)/1.05 var(--display); letter-spacing: -0.015em; }
+.bcard__t.inkable { display: block; overflow-wrap: normal; word-break: normal; hyphens: manual; } /* never "Microsof t" */
+.bcard__l { margin-top: var(--s-3); font-size: var(--fs-sm); }
+/* Stamps. Red only on ink (SHIPPED is signal ink on a signal outline, text on paper ≥ 4.5:1 is the ink colour). */
+.stamp {
+  position: absolute; right: var(--s-4); bottom: var(--s-4);
+  padding: 6px 12px; border-radius: 6px;
+  font: 800 16px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase;
+  rotate: -4deg; opacity: var(--bleed, 1);
+}
+.stamp--shipped { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 3px var(--signal), 0 0 0 3px var(--ink); }
+.stamp--now { color: var(--ink); border: 3px solid var(--ink); }
+.stamp--pending { color: color-mix(in oklab, var(--pencil) 62%, var(--ink)); border: 2px dashed var(--pencil); text-transform: none; letter-spacing: 0; font: 500 14px/1 var(--body); }
+.bcard__arm { position: absolute; right: 10px; bottom: 10px; width: 96px; pointer-events: none; opacity: 0; }
+/* Phone / tablet: the three venture placeholders collapse into one card; the stamp sits 16 px inside the edge. */
+.bcard--venture { display: none; }
+.bcard--merged { min-height: auto; }
+.stamp { right: 16px; bottom: 16px; }
+.build__arm { display: none; }
+.sarm { width: 100%; height: auto; overflow: visible; }
+.sarm__skin { fill: var(--skin); } .sarm__tee { fill: var(--tee); }
+.sarm__knob { fill: #2B2B2E; } .sarm__neck { fill: #3A3A3E; } .sarm__base { fill: var(--paper); }
+.sarm__rubber { fill: var(--ink); } .sarm--shipped .sarm__rubber { fill: var(--signal); } .sarm--pending .sarm__rubber { fill: var(--pencil); }
+.sarm__ink { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (min-width: 640px) and (max-width: 1023.98px) { .build__row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .build .container { padding-left: calc(var(--gutter) + 24px); }
+  .build__row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); }
+  .bcard { min-height: 300px; }
+  .bcard--venture { display: block; }
+  .bcard--merged { display: none; }
+  .bcard__arm { display: none; }
+  .build__arm { display: block; position: absolute; left: 0; top: 0; width: 120px; opacity: 0; pointer-events: none; z-index: 2; }
+  .bcard:hover .stamp { translate: 0 -2px; transition: translate var(--t-fast) var(--ease-out); }
+}
+/* 1024–1279: five columns left ~120 px per title; three columns (3 + 2) keep the titles whole. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .build__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bcard { min-height: 260px; }
+}

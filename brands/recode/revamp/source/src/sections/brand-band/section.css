@@ -1,0 +1,19 @@
+/* Brand band: big type on white; fills ink once in view. */
+.band { --fill: var(--ink); }
+.band__in { display: grid; gap: var(--s-6); }
+.band__big { font: 800 clamp(44px, 8vw, 128px)/0.95 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.035em; }
+.band__big > span { display: block; }
+.band__l2 .fill__ink { color: var(--ink); }
+.band__recode { position: relative; display: inline-block; }
+.band__swipe { position: absolute; left: -4%; right: -4%; bottom: -0.1em; height: 0.28em; z-index: -1; }
+.band__swipe .swipe { width: 100%; height: 100%; }
+.band__swipe path { stroke-width: 14px; }
+.band .fill { isolation: isolate; }
+.band__copy { display: grid; gap: var(--s-4); max-width: 62ch; justify-items: start; }
+.band__indian { font: 700 var(--fs-lg)/1.3 var(--body); }
+.band__copy .link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+@media (min-width: 1024px) {
+  .band__in { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: var(--s-8); }
+}
+.band .fill__base { transition: -webkit-text-stroke-color 300ms var(--ease-out) 560ms; }
+.band .fill.is-in .fill__base, html:not(.motion-ok) .band .fill__base { -webkit-text-stroke-color: transparent; }

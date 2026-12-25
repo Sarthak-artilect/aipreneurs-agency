@@ -1,0 +1,141 @@
+/* #5 Engage / Capture / Convert (New Leaf; 6b fix round 1). Tabs (fern progress, not sprout: sprout means sent) + a
+   stage built from the hero's phone and dashboard (hero-demo CSS), switched by [data-step] with transforms / opacity. */
+.hw__lead { max-width: 34em; font: 500 20px/1.5 var(--body); color: var(--ink); text-wrap: pretty; }
+/* M2: one fern 2 px underline under "creator conversion platform", drawn once (it grows across line breaks). */
+.hw__ul { padding-bottom: 2px; background: linear-gradient(var(--fern), var(--fern)) 0 100% / 100% 2px no-repeat; transition: background-size 600ms var(--ease); }
+.hw.is-armed .hw__ul:not(.is-in) { background-size: 0% 2px; }
+.hw__stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
+
+/* Phone / tablet: a 3-segment tab row + Pause at its end. */
+.hw__nav { display: flex; align-items: stretch; gap: 8px; }
+.hw__tabs { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: var(--mist); }
+.hw__tab {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; height: 48px; padding: 0 6px;
+  border-radius: 12px; border: 1.5px solid transparent; color: var(--ink-soft); text-align: left;
+  transition: background-color var(--t-state) var(--ease), border-color var(--t-state) var(--ease), color var(--t-state) var(--ease);
+}
+.hw__tab[aria-selected="true"] { background: var(--page); border-color: var(--ink); color: var(--ink); }
+.hw__tab:focus-visible { box-shadow: var(--ring); border-radius: 12px; }
+@media (hover: hover) { .hw__tab[aria-selected="false"]:hover { color: var(--ink); } }
+.hw__n { font: 400 14px/1 var(--mono); }
+.hw__tab[aria-selected="true"] .hw__n { color: var(--fern); }
+.hw__t { font: 650 16px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; }
+/* L7: below 400 px the numeral steps aside so the titles keep their padding. */
+@media (max-width: 399px) { .hw__tab .hw__n { display: none; } }
+.hw__tab .hw__b, .hw__tab .hw__fs { display: none; }
+.hw__prog { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; opacity: 0; }
+.hw__tab[aria-selected="true"] .hw__prog { opacity: 1; }
+.hw__prog i { --p: 0; display: block; width: 100%; height: 100%; background: var(--fern); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+html.rm .hw__prog { display: none; }
+.hw .hw__pause { width: 52px; height: auto; border-radius: 16px; }
+.hw .hw__pause:focus-visible { border-radius: 16px; }
+.hw__pl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The active step's body + features (phone / tablet). All three stacked, so the height never changes. */
+.hw__info { display: grid; margin-bottom: 16px; }
+.hw__inf { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity var(--t-state) var(--ease), visibility 0s var(--t-state); }
+.hw__inf.is-on { visibility: visible; opacity: 1; transition: opacity var(--t-row) var(--ease) 120ms; }
+.hw__ib { font: 500 17px/1.45 var(--body); color: var(--ink); }
+.hw__fs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; }
+.hw__f { display: inline-flex; align-items: center; gap: 6px; font: 500 15px/1.3 var(--body); color: var(--ink-soft); }
+.hw__f-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-content: center; color: var(--fern); border: 1.5px solid var(--fern); }
+.hw__f-ic svg { width: 11px; height: 11px; }
+
+/* ---------- The stage: the hero's phone (+ its step-③ card on phones) and dashboard, at hero scale ---------- */
+.hw__mockwrap { display: grid; padding: 16px 16px 18px; border-radius: 24px; background: radial-gradient(120% 120% at 0% 0%, var(--match), var(--mist) 60%); }
+.hw__sc { display: grid; justify-items: center; align-content: start; min-width: 0; transition: opacity var(--t-row) var(--ease); }
+.hw__sc--db { display: none; }
+.hw__lab { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; font: 400 14px/1.2 var(--mono); color: var(--ink); white-space: nowrap; }
+.hw__lab .tag-sample { padding: 2px 6px; }
+.hw .ph-wrap { width: 100%; }
+html.js:not(.rm) .hw .ph, .hw .ph { transform: none; }   /* the hero's load pose / tilt are the hero's own */
+/* Phone comments: the posted comment on top, the three people under it. */
+.hw .ph .sheet__rows > .cmt:nth-child(2) { transform: translateY(var(--row)); }
+.hw .ph .sheet__rows > .cmt:nth-child(3) { transform: translateY(calc(var(--row) * 2)); }
+.hw .ph .sheet__rows > .cmt:nth-child(4) { transform: translateY(calc(var(--row) * 3)); }
+/* 01 → 02: the phone pushes to the DM screen (320 ms, the hero's push), then the thread fills in. */
+.hw .scr { transition: transform var(--t-row) var(--ease); }
+.hw:is([data-step="2"], [data-step="3"]) .scr--dm { transform: none; }
+.hw:is([data-step="2"], [data-step="3"]) .scr--reel { transform: translateX(-28%); }
+.hw .dm__in, .hw .dm__out, .hw .dm__sys {
+  --in: 0ms; opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 240ms var(--ease), transform var(--t-row) var(--ease), visibility 0s linear 240ms;
+}
+.hw:is([data-step="2"], [data-step="3"]) :is(.dm__in, .dm__out, .dm__sys) {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 240ms var(--ease) var(--in), transform var(--t-row) var(--ease) var(--in), visibility 0s linear var(--in);
+}
+.hw[data-step="2"] .dm__in { --in: 380ms; }
+.hw[data-step="2"] .dm__out { --in: 760ms; }
+.hw[data-step="2"] .dm__sys { --in: 1100ms; }
+/* The trigger: "FREE → DM", lit while the comment posts (01). */
+.hw__trig { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+.hw__kw, .hw__to { display: inline-grid; place-items: center; height: 36px; padding: 0 14px; border-radius: var(--r-pill); font: 400 15px/1 var(--mono); letter-spacing: .06em; }
+.hw__kw { background: var(--page); color: var(--ink); border: 1.5px solid var(--ink-soft); transition: background-color var(--t-state) var(--ease), border-color var(--t-state) var(--ease); }
+.hw[data-step="1"] .hw__kw { background: var(--sprout); border-color: var(--ink); }
+.hw__to { background: var(--ink); color: var(--page); }
+.hw__arr { width: 18px; height: 18px; color: var(--ink-soft); }
+
+/* Phone (< 768): 03 = the hero's dark dashboard card rising over the dimmed crop; the DM's lower lines step aside. */
+@media (max-width: 767px) {
+  .hw[data-step="3"] :is(.hw__sc--ph > .hw__lab, .ph, .hw__trig) { opacity: .45; }
+  .hw .hw__lab, .hw .hw__trig { transition: opacity var(--t-row) var(--ease); }
+  .hw[data-step="3"] .ph :is(.dm__out, .dm__sys) { opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease), visibility 0s linear 200ms; }
+  .hw .ph3 { transition: opacity 300ms var(--ease), transform 300ms var(--ease), visibility 0s linear 300ms; }
+  .hw[data-step="3"] .ph3 { opacity: 1; visibility: visible; transform: none; transition: opacity 300ms var(--ease) 180ms, transform 300ms var(--ease) 180ms, visibility 0s 180ms; }
+  .hw .ph3 :is(.ph3__arr, .ph3__b, .ph3__d) { transition-delay: 0ms; }
+  .hw[data-step="3"] .ph3 :is(.ph3__arr, .ph3__b, .ph3__d) { opacity: 1; transform: none; transition-delay: 520ms; }
+}
+
+/* Tablet / desktop: phone + dashboard side by side; the screen not in the step dims to 45 % (as in the hero). */
+@media (min-width: 768px) {
+  .hw__lead { font-size: 24px; }
+  .hw__mockwrap { grid-template-columns: auto auto; justify-content: center; align-items: start; column-gap: 28px; padding: 32px; border-radius: 32px; }
+  .hw__sc--db { display: grid; }
+  .hw .db { width: 300px; }
+  .hw .ph-wrap { width: auto; }
+  .hw[data-step="3"] .hw__sc--ph, .hw:is([data-step="1"], [data-step="2"]) .hw__sc--db { opacity: .45; }
+  /* 03 on the dashboard: the viewer's row lands on top, the rows move down, three cells tick +1 (312 → 313). */
+  .hw .db__rows > .cmt { transition: transform var(--t-row) var(--ease), opacity var(--t-row) var(--ease), background-color var(--t-state) var(--ease), border-color var(--t-state) var(--ease); }
+  .hw .hw__new { opacity: 0; visibility: hidden; }
+  .hw[data-step="3"] .hw__new { opacity: 1; visibility: visible; transition-delay: 260ms; }
+  .hw[data-step="3"] .db__rows > .cmt:nth-child(2) { transform: translateY(calc(var(--dbr) + var(--dbg))); }
+  .hw[data-step="3"] .db__rows > .cmt:nth-child(3) { transform: translateY(calc((var(--dbr) + var(--dbg)) * 2)); }
+  .hw[data-step="3"] .db__rows > .cmt:nth-child(4) { transform: translateY(calc((var(--dbr) + var(--dbg)) * 3)); opacity: 0; }
+  .hw .db__r { transition: background-color var(--t-state) var(--ease); }
+  .hw[data-step="3"] .db__r:is([data-r="0"], [data-r="1"], [data-r="2"]) { background: var(--match); transition-delay: 420ms; }
+  .hw[data-step="3"] .db__r:is([data-r="0"], [data-r="1"], [data-r="2"]) .db__d { opacity: 1; transform: none; transition-delay: 420ms; }
+  .hw[data-step="3"] .db__r:is([data-r="0"], [data-r="1"], [data-r="2"]) [data-snap] { display: none; }
+  .hw[data-step="3"] .db__r:is([data-r="0"], [data-r="1"], [data-r="2"]) .db__rm { display: inline; }
+}
+@media (min-width: 1024px) {
+  .hw__lead { max-width: 34em; }
+  .hw__stage { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; margin-top: 48px; align-items: center; }
+  .hw__nav { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hw__tabs { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 0; background: none; }
+  .hw__tab {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; justify-content: stretch; gap: 4px 6px;
+    height: auto; padding: 18px 20px 18px 26px; border-radius: 18px; border-color: var(--line);
+  }
+  .hw__tab[aria-selected="true"] { box-shadow: var(--shadow-card); }
+  .hw__n { font-size: 15px; }
+  .hw__t { font-size: 26px; line-height: 1.1; }
+  .hw__tab .hw__b { display: block; grid-column: 2; font: 400 16px/1.45 var(--body); color: var(--ink-soft); }
+  .hw__tab[aria-selected="true"] .hw__b { color: var(--ink); }
+  .hw__tab .hw__fs { display: flex; grid-column: 2; margin-top: 6px; }
+  .hw__prog { left: 10px; right: auto; top: 18px; bottom: 18px; width: 3px; height: auto; }
+  .hw__prog i { transform: scaleY(var(--p)); transform-origin: 50% 0; }
+  .hw .hw__pause { align-self: flex-start; width: auto; height: 44px; grid-auto-flow: column; gap: 8px; padding: 0 18px 0 14px; border-radius: var(--r-pill); }
+  .hw .hw__pause svg { grid-area: auto; }
+  .hw .hw__pause:focus-visible { border-radius: var(--r-pill); }
+  .hw__pl { position: static; width: auto; height: auto; overflow: visible; clip: auto; font: 600 15px/1 var(--body); }
+  .hw__info { display: none; }
+  .hw__mockwrap { padding: 36px 24px; column-gap: 20px; }
+  .hw .db { width: 260px; }
+  .hw .ph { transform: perspective(1400px) rotateY(6deg) rotateX(2deg); }
+  html.js:not(.rm) .hw .ph { transform: perspective(1400px) rotateY(6deg) rotateX(2deg); }
+}
+@media (min-width: 1280px) {
+  .hw__mockwrap { padding: 40px 32px; column-gap: 28px; }
+  .hw .db { width: 300px; }
+}

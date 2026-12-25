@@ -1,0 +1,162 @@
+/* Hero V2: The Unfold. Mobile first (390 px). The hero slides up under the sticky header (--chrome-h = announce + bar),
+   so the stage owns the whole first screen. Frame 0 (V2-PLAN §6, owner decision 2): the 1 kg cocoa whey pouch on a
+   whey-blue panel. Phones: H1 60 on paper, then the panel full-bleed from under the H1 with the pouch at 100 vw and the
+   stamp + CTAs on the pastel. Desktop: copy on paper left, a 56 vw whey panel right, the pouch 820 px wide overlapping
+   the panel's left edge by 80 px, standing on a 1 px shelf rule. Static (no JS / reduced motion) = the same frame 0 +
+   the 5-cell label grid under it. */
+.hero { --chrome-h: 101px; position: relative; margin-top: calc(-1 * var(--chrome-h)); }
+.hero__stage {
+  position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; align-items: stretch;
+  padding: calc(var(--chrome-h) + var(--s-4)) var(--gutter) var(--s-4);
+}
+.hero__panel { display: none; }
+.hero__copy { position: relative; z-index: 5; display: grid; gap: var(--s-2); }
+.hero__kicker { color: var(--ink); max-width: 30rem; }
+.hero .hero__h { font-size: var(--fs-h1); font-stretch: 100%; line-height: 0.9; letter-spacing: -0.02em; margin-top: var(--s-1); }
+.hero__h .line { display: block; white-space: nowrap; }
+.hero__line { font-size: var(--fs-sm); letter-spacing: 0.01em; }
+.hero__proof { display: flex; align-items: center; gap: var(--s-3); font-size: var(--fs-base); font-weight: 600; letter-spacing: -0.01em; }
+.hero__proof .stamp { flex: none; }
+.hero__cue { position: relative; z-index: 5; display: none; margin-top: var(--s-2); font-size: var(--fs-xs); color: var(--ink); }
+.hero__cue span { display: inline-block; animation: hero-cue 1.8s var(--ease-inout) infinite; }
+@keyframes hero-cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* The pack: the pouch at 100 vw (phones), bleeding to the screen edges; the whey panel is its ::before, full-bleed from
+   just above the pouch to the stage bottom (the stage clips it). */
+.hero__pack { position: relative; margin: var(--s-3) calc(-1 * var(--gutter)) 0; width: 100vw; max-width: none; align-self: center; }
+.hero__pack::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -12px; height: 200vh; background: var(--whey);
+  border-top: var(--rule);
+}
+.hero__pouch, .hero__raster img { display: block; width: 100%; height: auto; }
+.hero__pouch { position: relative; z-index: 2; }
+.hero__raster { position: absolute; inset: 0; z-index: 3; }
+.hero__raster .unfold__hd { object-fit: fill; transition: opacity var(--t-base) linear; }
+
+.hero__act { position: relative; z-index: 5; display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+.hero__ctas { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s-2); }
+.hero__ctas .btn { min-height: 52px; padding: 0 var(--s-3); font-size: 13px; }
+.hero__ctas .btn--ghost { background: var(--paper); }
+.hero__price { font-weight: 600; }
+
+.hero__flood { position: absolute; inset: 0; z-index: 1; background: var(--metal); clip-path: circle(0% at 50% 50%); pointer-events: none; }
+
+/* ④ the five label panels. Static form (no JS / reduced motion): a grid of pastel tiles under the hero, each a link
+   to its chapter (2 columns on phones, 05 full width; one row of five on desktop). */
+.hero__label {
+  position: relative; z-index: 4; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin-top: var(--s-6);
+}
+.hero__label-h { grid-column: 1 / -1; }
+.lpanel { position: relative; display: block; min-height: 44px; color: var(--label-ink); }
+.lpanel__box { display: none; }
+.lpanel__c {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: var(--s-3); row-gap: 6px;
+  height: 100%; padding: var(--s-3); background: var(--tile, #fff); border: 2px solid var(--label-ink);
+}
+.lpanel:last-of-type { grid-column: 1 / -1; }
+.lpanel__k { grid-column: 1; grid-row: 1; font: 800 30px/0.95 var(--display); font-stretch: 80%; letter-spacing: -0.015em; white-space: nowrap; }
+.lpanel__n { grid-column: 2; grid-row: 1; justify-self: end; font: 800 30px/0.9 var(--display); font-stretch: 62%; letter-spacing: -0.02em; }
+.lpanel__fig { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; align-self: end; min-width: 0; }
+.lpanel__fv { font: 800 36px/1 var(--display); font-stretch: 75%; letter-spacing: -0.02em; white-space: nowrap; }
+.lpanel__fv .fn { font-size: 13px; }
+.lpanel__fl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 600 13px/1.3 var(--mono); }
+.lpanel__fl .stamp { flex: none; }
+.lpanel__ph { grid-column: 1 / -1; grid-row: 3; font: 400 13px/1.3 var(--mono); }
+.lpanel__more { display: none; }
+.lpanel--strip .lpanel__fl { font-size: 15px; }
+.lpanel:hover .lpanel__k, .lpanel:focus-visible .lpanel__k { text-decoration: underline; text-underline-offset: 3px; }
+.lpanel__rows, .lpanel__strikes, .lpanel__tests { display: grid; }
+.lpanel__row { display: flex; align-items: baseline; gap: 12px; padding-top: 10px; border-top: var(--rule); font: 600 15px/1.2 var(--mono); }
+.lpanel__row + .lpanel__row { margin-top: 10px; }
+.lpanel__pv { font: 800 40px/1 var(--display); font-stretch: 75%; letter-spacing: -0.02em; white-space: nowrap; }
+.lpanel__pv .fn { font-size: 13px; }
+.lpanel__strikes { gap: 6px; font: 600 17px/1.25 var(--mono); }
+.lpanel__strikes s { text-decoration-thickness: 2px; }
+.lpanel__tests { grid-template-columns: 1fr 1fr; gap: 4px var(--s-3); font: 400 13px/1.3 var(--mono); }
+.lpanel__tests span::before { content: "✓ "; font-weight: 600; }
+.lpanel__line { font: 800 30px/1 var(--display); font-stretch: 80%; letter-spacing: -0.015em; }
+.lpanel__line .fn { font-size: 13px; }
+
+@media (min-width: 768px) {
+  .hero__label { gap: var(--s-3); }
+  .lpanel__c { padding: var(--s-4); }
+  .hero { --chrome-h: 101px; }
+  .hero__stage {
+    display: grid; min-height: 100svh; column-gap: 0;
+    grid-template-columns: minmax(0, calc(44vw - var(--gutter))) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr auto; align-items: start;
+    padding: calc(var(--chrome-h) + var(--s-5)) var(--gutter) var(--s-7);
+  }
+  .hero__panel { display: block; position: absolute; z-index: 0; top: 0; right: 0; width: 56vw; height: 100svh; background: var(--whey); }
+  .hero__shelf { position: absolute; left: 0; right: 0; bottom: var(--s-7); height: 1px; background: var(--label-ink); }
+  .hero__copy { grid-column: 1; grid-row: 2; padding-right: var(--s-5); }
+  .hero__act { grid-column: 1; grid-row: 3; margin-top: var(--s-6); justify-items: start; }
+  .hero__ctas { display: flex; flex-wrap: wrap; }
+  .hero__ctas .btn { padding: 0 var(--s-5); font-size: var(--fs-sm); min-height: 56px; }
+  .hero__cue { grid-column: 1; grid-row: 5; align-self: end; }
+  .hero__pack {
+    grid-column: 2; grid-row: 1 / 6; align-self: end; justify-self: start; margin: 0 0 0 -80px;
+    width: min(820px, calc(56vw + 80px - var(--gutter)), calc((100svh - var(--chrome-h) - 96px) * 1.273));
+  }
+  .hero__pack::before { display: none; }
+  .hero__line { font-size: var(--fs-base); margin-top: var(--s-3); }
+  .hero .hero__h { font-stretch: 62%; }
+  .hero__proof { font-size: var(--fs-lg); }
+  .hero__label { grid-column: 1 / -1; grid-row: 6; grid-template-columns: repeat(5, 1fr); }
+  .lpanel:last-of-type { grid-column: auto; }
+}
+@media (min-width: 1440px) { .hero { --chrome-h: 57px; } }
+
+/* ---- Live: JS is on and motion is allowed. The runway exists from first paint (no CLS when the moment boots).
+   Height = the stage (100svh) + the timeline runway (110 svh phones / 100 svh desktop; hero mount runway()) + one more
+   screen that the page after the hero overlaps (margin-bottom), so the trust strip and the products rise over the
+   pinned stage from ~0.68 of the runway (phones; desktop: see the W3 r2 note below): the landed frame is the docked
+   index over the page, never a bare field. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero:not(.is-static) { height: 290svh; margin-bottom: -115svh; background: var(--whey); }
+  html.js .hero:not(.is-static) ~ section { position: relative; z-index: 2; }
+  html.js .hero:not(.is-static) .hero__stage {
+    position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--paper);
+    padding-bottom: max(var(--s-4), env(safe-area-inset-bottom));
+  }
+  html.js .hero:not(.is-static) .hero__cue { display: block; }
+  /* ④ as an overlay over the whole stage. unfold() lays each panel out at its unfolded rect (px). */
+  html.js .hero:not(.is-static) .hero__label {
+    position: absolute; inset: 0; width: auto; height: auto; display: block; visibility: hidden; grid-area: auto;
+    margin: 0; pointer-events: none; z-index: 4;
+  }
+  html.js .hero.is-live .hero__label { visibility: visible; }
+  html.js .hero:not(.is-static) .hero__label-h { display: none; }
+  html.js .hero:not(.is-static) .lpanel { position: absolute; z-index: 1; min-height: 0; }
+  html.js .hero:not(.is-static) .lpanel__box {
+    display: block; position: absolute; inset: 0; border: 2px solid var(--label-ink); background: var(--tile, #fff); transform-origin: 0 0;
+  }
+  html.js .hero:not(.is-static) .lpanel__c { position: absolute; inset: 0; height: auto; background: none; border: 0; padding: 12px 14px; }
+  html.js .hero.is-live .lpanel { opacity: 0; }
+  @media (min-width: 768px) {
+    /* W3 r2: desktop = stage + runway only; the trust strip starts on the pouch's shelf line (the stage's bottom padding),
+       so it never rises through the landed pouch, and the landed frame then scrolls away as one page. */
+    html.js .hero:not(.is-static) { height: 200svh; margin-bottom: calc(-1 * var(--s-7)); }
+    html.js .hero:not(.is-static) .hero__stage { padding-bottom: var(--s-7); }
+    html.js .hero:not(.is-static) .lpanel__c { padding: var(--s-5) var(--s-5) var(--s-4); grid-template-rows: auto auto 1fr; row-gap: var(--s-2); }
+    html.js .hero:not(.is-static) .lpanel__k { font-size: clamp(36px, 3vw, 48px); align-self: end; }
+    html.js .hero:not(.is-static) .lpanel__n { font-size: clamp(72px, 6.4vw, 112px); line-height: 0.78; }
+    html.js .hero:not(.is-static) .lpanel__fig { grid-row: 2; align-self: start; }
+    html.js .hero:not(.is-static) .lpanel__fv { font-size: clamp(56px, 4.6vw, 80px); }
+    html.js .hero:not(.is-static) .lpanel__fl { font-size: 15px; }
+    html.js .hero:not(.is-static) .lpanel__ph { display: none; }
+    html.js .hero:not(.is-static) .lpanel__more { display: block; grid-column: 1 / -1; grid-row: 3; align-self: end; min-width: 0; }
+    html.js .hero:not(.is-static) .lpanel--not .lpanel__fl { display: none; }
+    html.js .hero:not(.is-static) .lpanel--not .lpanel__fv { display: none; }
+    html.js .hero:not(.is-static) .lpanel--not .lpanel__strikes { font-size: clamp(17px, 1.5vw, 22px); }
+    html.js .hero:not(.is-static) .lpanel--strip .lpanel__c { grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: 1fr; align-items: center; column-gap: var(--s-5); padding-block: var(--s-2); }
+    html.js .hero:not(.is-static) .lpanel--strip .lpanel__n { grid-column: 1; grid-row: 1; font-size: clamp(48px, 4vw, 64px); justify-self: start; }
+    html.js .hero:not(.is-static) .lpanel--strip .lpanel__k { grid-column: 2; grid-row: 1; align-self: center; }
+    html.js .hero:not(.is-static) .lpanel--strip .lpanel__fig { grid-column: 3; grid-row: 1; align-self: center; }
+    html.js .hero:not(.is-static) .lpanel--strip .lpanel__fl { font: 800 clamp(30px, 2.4vw, 40px)/1 var(--display); font-stretch: 80%; letter-spacing: -0.015em; }
+  }
+}
+@media (max-height: 760px) and (max-width: 767px) {
+  .hero__line { display: none; }
+  html.js .hero:not(.is-static) .hero__cue { display: none; }
+}

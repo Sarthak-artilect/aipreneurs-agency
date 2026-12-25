@@ -1,0 +1,624 @@
+{
+ "opacity0 waiting (load)": [],
+ "hero": {
+  "kicker": "CONTENT INTELLIGENCE FOR SHORT-FORM CREATORS",
+  "kickerPx": "12px",
+  "h1": "Go viral. Grow faster.",
+  "lead": "Find viral Reels in your niche, uncover what makes them stand out, and turn creative patterns into original content ideas.",
+  "sentences": 1,
+  "friction": "Planned pricing from ₹999 or $19 a month, before applicable taxes · Try the demo without an account",
+  "byline": "Rohit Khatri · Founder & Creator · @rohitkhatri.ai",
+  "portraitBottom": 475,
+  "portraitAlt": "Rohit Khatri",
+  "ctaTop": 322,
+  "ctaBottom": 374,
+  "seeBg": "rgba(0, 0, 0, 0)",
+  "seeHref": "#demo"
+ },
+ "header": {
+  "h": 72,
+  "pos": "static",
+  "menu": [
+   44,
+   44
+  ],
+  "menuLabel": "Menu"
+ },
+ "pill every stop (390)": "on screen and on top at every stop",
+ "email step": {
+  "inputs": [
+   {
+    "type": "email",
+    "label": "Email"
+   }
+  ],
+  "notConnectedBeforeContinue": true,
+  "text": "Get early access | Get early access to Viralfind | Email | [consent wording — needs client input] | Sign-up is not connected yet. Nothing is saved or sent. | Continue",
+  "afterSubmit": "Get early access | Get early access to Viralfind | [consent wording — needs client input] | That is as far as this version goes. Nothing was saved or sent. | Back to the demo",
+  "requestsAfterOpen": [],
+  "closedByEsc": true
+ },
+ "pricing sheets": [
+  "india 0: Register interest · Creator · India · INR | Get early access to Viralfind | Email",
+  "india 1: Register interest · Growth · India · INR | Get early access to Viralfind | Email",
+  "global 0: Register interest · Creator · Global · USD | Get early access to Viralfind | Email",
+  "global 1: Register interest · Growth · Global · USD | Get early access to Viralfind | Email"
+ ],
+ "demo controls 390": {
+  "winTop": 536,
+  "tabs": [
+   {
+    "t": "⌕ Explore",
+    "w": 101,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "✦ Inspiration",
+    "w": 101,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "◉ Watchlist",
+    "w": 101,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "▤ Swipe Files",
+    "w": 101,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "▥ Reel Intelligence",
+    "w": 101,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "◎ Creator Intelligence",
+    "w": 101,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "▦ Plan your week",
+    "w": 102,
+    "h": 47,
+    "vis": true
+   }
+  ],
+  "chips": [
+   {
+    "t": "All niches",
+    "w": 72,
+    "h": 46,
+    "vis": true
+   },
+   {
+    "t": "AI & Tech",
+    "w": 72,
+    "h": 46,
+    "vis": true
+   },
+   {
+    "t": "Fitness",
+    "w": 72,
+    "h": 46,
+    "vis": true
+   },
+   {
+    "t": "Business",
+    "w": 72,
+    "h": 46,
+    "vis": true
+   },
+   {
+    "t": "Finance",
+    "w": 72,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "Beauty",
+    "w": 72,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "Lifestyle",
+    "w": 72,
+    "h": 47,
+    "vis": true
+   }
+  ],
+  "rank": [
+   {
+    "t": "Views",
+    "w": 69,
+    "h": 44,
+    "vis": true
+   },
+   {
+    "t": "Outlier",
+    "w": 69,
+    "h": 44,
+    "vis": true
+   }
+  ]
+ },
+ "demo re-sort 390": {
+  "before": [
+   "@rajshamani 4.8× ",
+   "@komalpandeyofficial 6.7× ",
+   "@rajshamani 3.9× ",
+   "@jeffnippard 2.5× ",
+   "@chrisheria 7.2× ",
+   "@komalpandeyofficial 2.6× "
+  ],
+  "atRestChanged": false,
+  "timeline": [
+   {
+    "ms": 415,
+    "first": "@ankurwarikoo 7.1× "
+   },
+   {
+    "ms": 724,
+    "first": "@ankurwarikoo 7.1× "
+   },
+   {
+    "ms": 829,
+    "first": "@chrisheria 7.2× "
+   }
+  ],
+  "after": [
+   "@chrisheria 7.2× ",
+   "@ankurwarikoo 7.1× ",
+   "@komalpandeyofficial 6.7× ",
+   "@masoomminawala 5.8× ",
+   "@humphreytalks 5.7× ",
+   "@mrunu 5.2× "
+  ],
+  "changedLater": false,
+  "scrollHeldOrMoved": [
+   0,
+   422
+  ],
+  "infiniteAnims": []
+ },
+ "demo text 390": {
+  "captured": false,
+  "nov30": false,
+  "illustrative": false
+ },
+ "demo controls 1440": {
+  "winTop": 623,
+  "tabs": [
+   {
+    "t": "⌕ Explore",
+    "w": 147,
+    "h": 48,
+    "vis": true
+   },
+   {
+    "t": "✦ Inspiration",
+    "w": 148,
+    "h": 48,
+    "vis": true
+   },
+   {
+    "t": "◉ Watchlist",
+    "w": 148,
+    "h": 49,
+    "vis": true
+   },
+   {
+    "t": "▤ Swipe Files",
+    "w": 149,
+    "h": 49,
+    "vis": true
+   },
+   {
+    "t": "▥ Reel Intelligence",
+    "w": 150,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "◎ Creator Intelligence",
+    "w": 150,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "▦ Plan your week",
+    "w": 151,
+    "h": 50,
+    "vis": true
+   }
+  ],
+  "chips": [
+   {
+    "t": "All niches",
+    "w": 71,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "AI & Tech",
+    "w": 68,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "Fitness",
+    "w": 55,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "Business",
+    "w": 66,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "Finance",
+    "w": 59,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "Beauty",
+    "w": 54,
+    "h": 50,
+    "vis": true
+   },
+   {
+    "t": "Lifestyle",
+    "w": 64,
+    "h": 50,
+    "vis": true
+   }
+  ],
+  "rank": [
+   {
+    "t": "Views",
+    "w": 68,
+    "h": 47,
+    "vis": true
+   },
+   {
+    "t": "Outlier",
+    "w": 68,
+    "h": 47,
+    "vis": true
+   }
+  ]
+ },
+ "demo re-sort 1440": {
+  "before": [
+   "@rajshamani 4.8× ",
+   "@komalpandeyofficial 6.7× ",
+   "@rajshamani 3.9× ",
+   "@jeffnippard 2.5× ",
+   "@chrisheria 7.2× ",
+   "@komalpandeyofficial 2.6× "
+  ],
+  "atRestChanged": false,
+  "timeline": [
+   {
+    "ms": 207,
+    "first": "@komalpandeyofficial 6.7× "
+   },
+   {
+    "ms": 412,
+    "first": "@komalpandeyofficial 6.7× "
+   },
+   {
+    "ms": 1129,
+    "first": "@komalpandeyofficial 6.7× "
+   },
+   {
+    "ms": 1445,
+    "first": "@chrisheria 7.2× "
+   }
+  ],
+  "after": [
+   "@chrisheria 7.2× ",
+   "@ankurwarikoo 7.1× ",
+   "@komalpandeyofficial 6.7× ",
+   "@masoomminawala 5.8× ",
+   "@humphreytalks 5.7× ",
+   "@mrunu 5.2× "
+  ],
+  "changedLater": false,
+  "scrollHeldOrMoved": [
+   0,
+   450
+  ],
+  "infiniteAnims": []
+ },
+ "demo text 1440": {
+  "captured": false,
+  "nov30": false,
+  "illustrative": false
+ },
+ "demo reduced motion": [
+  "@chrisheria 7.2×",
+  "@ankurwarikoo 7.1×",
+  "@komalpandeyofficial 6.7×",
+  "@masoomminawala 5.8×",
+  "@humphreytalks 5.7×",
+  "@mrunu 5.2×"
+ ],
+ "mcp reduced motion": "08 | INTEGRATIONS | Connect Viralfind to ChatGPT and Claude. | Ask what’s going viral in your niche, investigate creative patterns and use your research as input to your AI conversations. | MCP | Find interesting AI & tech Reels and help me identify three original angles. | VIRALFIND RESEARCH CONTEXT | @thevarunmayya | 4.9× | @rourke | 4.3× | @rourke | 3.5× | Explore relevant references, compare p",
+ "ranking rows": {
+  "outlier": [
+   "Boyfriend duties nobody tells you Lifestyle · @komalpandeyofficial 14.4M views · normally 2.15M 6.7×",
+   "Is Costco Executive worth $65? Finance · @humphreytalks 555K views · normally 97K 5.7×",
+   "Aapko hi dekhna hoga ab toh Beauty · @mrunu 3.3M views · normally 636K 5.2×",
+   "Brandolini's Law Business · @rajshamani 15.7M views · normally 3.25M 4.8×"
+  ],
+  "views": [
+   "Brandolini's Law Business · @rajshamani 15.7M views · normally 3.25M 4.8×",
+   "Boyfriend duties nobody tells you Lifestyle · @komalpandeyofficial 14.4M views · normally 2.15M 6.7×",
+   "Aapko hi dekhna hoga ab toh Beauty · @mrunu 3.3M views · normally 636K 5.2×",
+   "Is Costco Executive worth $65? Finance · @humphreytalks 555K views · normally 97K 5.7×"
+  ],
+  "eng": [
+   "Brandolini's Law Business · @rajshamani 15.7M views · normally 3.25M · 7.0% engaged 4.8×",
+   "Aapko hi dekhna hoga ab toh Beauty · @mrunu 3.3M views · normally 636K · 5.1% engaged 5.2×",
+   "Is Costco Executive worth $65? Finance · @humphreytalks 555K views · normally 97K · 0.59% engaged 5.7×",
+   "Boyfriend duties nobody tells you Lifestyle · @komalpandeyofficial 14.4M views · normally 2.15M · 0.30% engaged 6.7×"
+  ]
+ },
+ "ranking heights": {
+  "outlier": 1075,
+  "views": 1075,
+  "eng": 1075
+ },
+ "ranking sizes": [
+  "106x48",
+  "106x48",
+  "106x48"
+ ],
+ "ranking text": "02 | BE THE OUTLIER | Don’t follow the feed. Stand out in it. | Views | How many people saw it. Mostly the size of the account. | Outlier | This Reel’s views ÷ what the creator normally gets. | Engagement | (Likes + comments) ÷ views. | Find the top 1% Reels in every niche. | 4 of the 18 demo Reels, three measures | Outlier | Views | Engagement | Boyfriend duties nobody tells you | Lifestyle · @komalpandeyofficial | 14.4M views · normally 2.15M | 6.7× | Is Costco Executive worth $65? | Finance · @humphreytalks | 555K views · normally 97K | 5.7× | Aapko hi dekhna hoga ab toh | Beauty · @mrunu | 3.3M views · normally 636K | 5.2× | Brandolini's Law | Business · @rajshamani | 15.7M views · normally 3.25M | 4.8× | Sorted by outlier: 1, Boyfriend duties nobody tells you | A 555K Reel from a creator who normally gets 97K outranks 3.3M from one who normally gets 636K. | Creative observations suggest hypotheses, not proven causes of virality. | Get early access",
+ "worked example count": {
+  "97K": 2,
+  "636K": 2,
+  "normally gets 97K": 1
+ },
+ "founder": {
+  "nameToCta": 99,
+  "portraitNameSameScreen": true,
+  "alt": "Rohit Khatri",
+  "handle": {
+   "href": "https://www.instagram.com/rohitkhatri.ai/",
+   "target": "_blank",
+   "rel": "noopener",
+   "label": null,
+   "text": "@rohitkhatri.ai"
+  },
+  "small": [
+   {
+    "t": "Entrepreneur, product builder and educator from De",
+    "px": "14px"
+   },
+   {
+    "t": "Find ideas worth creating",
+    "px": "14px"
+   },
+   {
+    "t": "Build a stronger opening",
+    "px": "14px"
+   },
+   {
+    "t": "Turn inspiration into your own angle",
+    "px": "14px"
+   },
+   {
+    "t": "Sample lesson outlines. Recorded walkthroughs and ",
+    "px": "14px"
+   },
+   {
+    "t": "Register interest in the playbook",
+    "px": "16px"
+   }
+  ],
+  "text": "03 | FOUNDER | Rohit Khatri | Founder & Creator @rohitkhatri.ai | Entrepreneur, product builder and educator from Delhi. TEDx speaker and UNESCO awardee. | Get early access | Don't just find viral content. Learn how to create it. | Find ideas worth creating | Build a stronger opening | Turn inspiration into your own angle | Sample lesson outlines. Recorded walkthroughs and access details are planned. Founder content examples, not customer testimonials or product-attributed results. | Register interest in the playbook"
+ },
+ "founder bg in launch.json": true,
+ "features": {
+  "n": 8,
+  "titles": [],
+  "chips": [
+   "Alex 5.2m Varun 1.2m Huda 56.1m Discover successful creators in your niche Creator Intelligence",
+   "7.2× 7.1× 6.7× Find winning videos from your top creators Explore",
+   "3 hooks Script Get dozens of options to recreate a Reel Reel Intelligence",
+   "Alex Rourke Keep an eye on your competitors Watchlist",
+   "Your script 1 Headline Instantly create scripts Swipe Files",
+   "Transcript Watch viral video scripts Reel Intelligence",
+   "Hook 5/5 Story 3/5 Understand how to get your video viral Reel Intelligence",
+   "Mon Tue Edit Wed Use projects to plan your content Plan your week",
+   "Get early access"
+  ],
+  "hiddenWords": 0,
+  "text": "04 | FEATURES | Never start from a blank page. | Everything you need to create winning short-form videos. | Alex | 5.2m | Varun | 1.2m | Huda | 56.1m | Discover successful creators in your niche | Creator Intelligence | 7.2× | 7.1× | 6.7× | Find winning videos from your top creators | Explore | 3 hooks | Script | Get dozens of options to recreate a Reel | Reel Intelligence | Alex | Rourke | Keep an eye on your competitors | Watchlist | Your script | 1 | Headline | Instantly create scripts | Swipe Files | Transcript | Watch viral video scripts | Reel Intelligence | Hook | 5/5 | Story | 3/5 | Understand how to get your video viral | Reel Intelligence | Mon | Tue | Edit | Wed | Use projects to plan your content | Plan your week | Get early access"
+ },
+ "feature opens demo": {
+  "want": "creator",
+  "pressed": [
+   "creator"
+  ],
+  "demoTopNow": 80
+ },
+ "how": {
+  "tabs": 4,
+  "sizes": [
+   "84x48",
+   "84x48",
+   "84x48",
+   "84x48"
+  ],
+  "autoAdvance": false,
+  "pressed0": 0,
+  "pressed6": 0,
+  "heights": [
+   934,
+   934,
+   934,
+   934
+  ],
+  "struck": 0,
+  "text": "05 | THE CREATOR WORKFLOW | Better ideas. Stronger videos. | THE OLD WAY | Endless scrolling | Scattered bookmarks | Guessing what works | WITH VIRALFIND | A feed of outliers from your creators | One place for every reference | Scripts from patterns that worked | 1 | 2 | 3 | 4 | Write winning scripts | Turn the pattern into your own script and film it. | Script · your version | HOOK | Nvidia just lost its founder. Here is what happens next. | BEATS | 1 | Headline | 2 | The Jobs analogy | 3 | The two-week timeline | Try the demo without an account. | Get early access | See it in action"
+ },
+ "how step screens": [
+  null,
+  null,
+  null,
+  null
+ ],
+ "pricing": {
+  "firstPriceFromAnchor": 332,
+  "switch": [
+   "India · INR 174x48",
+   "Global · USD 174x48"
+  ],
+  "text": "07 | PRICING | Invest in your creative advantage. | India · INR | Global · USD | Creator | For independent creators finding their next winning idea. | ₹999 | a month | Before applicable taxes · Not open yet | Register interest | 25 intelligence credits | Up to 15 monitored creators | 1 brand · 1 user | Catalog discovery | Video & profile intelligence | Growth | Flagship plan | For professional creators building a repeatable content engine. | ₹1,999 | a month | Before applicable taxes · Not open yet | Register interest | 2.4× the credits · 3.3× the monitored creators | 60 intelligence credits | Up to 50 monitored creators | 3 brands · 1 user | Catalog discovery | Video & profile intelligence | Not open yet | No payment is collected when you join early access | Integration preview · compatible clients, tools and access subject to verification."
+ },
+ "pricing global": {
+  "prices": [
+   "$19\na month",
+   "$39\na month"
+  ],
+  "h": 1240
+ },
+ "mcp": {
+  "h": 713,
+  "screens": 0.845,
+  "inputs": 0,
+  "small": [
+   "Integration preview · compatible clients 14px"
+  ],
+  "text": "08 | INTEGRATIONS | Connect Viralfind to ChatGPT and Claude. | Ask what’s going viral in your niche, investigate creative patterns and use your research as input to your AI conversations. | MCP | Find interesting AI & tech Reels and help me identify three original angles. | VIRALFIND RESEARCH CONTEXT | @thevarunmayya | 4.9× | @rourke | 4.3× | @rourke | 3.5× | Explore relevant references, compare public performance snapshots and build a research shortlist. | Integration preview · compatible clients, tools and access subject to verification. Third-party marks identify intended clients, not endorsement."
+ },
+ "faq": {
+  "n": 8,
+  "sizes": [
+   52,
+   52,
+   52,
+   52,
+   52,
+   52,
+   52,
+   52
+  ],
+  "open": 0,
+  "qs": [
+   "What is Viralfind?",
+   "Which platforms does Viralfind support?",
+   "What are intelligence credits?",
+   "How does creator monitoring work?",
+   "Can I try or buy Viralfind today?",
+   "Does Viralfind guarantee virality?",
+   "Do I need to connect my social account?",
+   "Is Viralfind a video generator?"
+  ]
+ },
+ "faq answers": [
+  [
+   "What is Viralfind?",
+   "A content research and intelligence platform designed to help short-form creators discover standout Reels, learn from creative patterns and build original ideas."
+  ],
+  [
+   "Which platforms does Viralfind support?",
+   "The initial commercial focus is Instagram Reels. Additional platform coverage is not promised in this preview."
+  ],
+  [
+   "What are intelligence credits?",
+   "Credits represent an allowance for intelligence operations. Exact consumption rules will be confirmed with the commercial offering."
+  ],
+  [
+   "How does creator monitoring work?",
+   "Monitoring is adaptive rather than guaranteed at a fixed refresh interval. The proposed plans support up to 15 or 50 monitored creators; refresh rules and coverage will be confirmed before launch."
+  ],
+  [
+   "Can I try or buy Viralfind today?",
+   "You can explore the demo on this page without signing up. Billing is not connected, and commercial trial terms are not yet confirmed."
+  ],
+  [
+   "Does Viralfind guarantee virality?",
+   "No. Results depend on your audience, execution, distribution and other factors."
+  ],
+  [
+   "Do I need to connect my social account?",
+   "Viralfind is designed to work without connecting your social account. Optional connections will be described when available."
+  ],
+  [
+   "Is Viralfind a video generator?",
+   "No. It helps you find and adapt ideas, not produce or publish finished videos."
+  ]
+ ],
+ "closing": {
+  "friction": "Planned pricing from ₹999 or $19 a month, before applicable taxes · Try the demo without an account",
+  "heroFriction": "Planned pricing from ₹999 or $19 a month, before applicable taxes · Try the demo without an account",
+  "same": true,
+  "bylineGap": 64.59375,
+  "next": null,
+  "text": "DISCOVER. UNDERSTAND. ADAPT. | Your next viral video starts here. | Get early access | Planned pricing from ₹999 or $19 a month, before applicable taxes · Try the demo without an account | Rohit Khatri · Founder & Creator | @rohitkhatri.ai"
+ },
+ "footer": {
+  "inFooter": 6,
+  "aboveFooter": [],
+  "links": [
+   "#top",
+   "#demo",
+   "#how",
+   "#pricing",
+   "#faq"
+  ],
+  "deadIn": [],
+  "smallText": [],
+  "h": 493,
+  "text": "Content intelligence for short-form creators. | Demo | How it works | Pricing | FAQ | Contact | [email and WhatsApp — needs client input] | Company | [legal name and address — needs client input] | Privacy policy | [link — needs client input] | Terms of service | [link — needs client input] | Trial and refund terms | [to be confirmed — needs client input] | Intelligence credits | [what one credit buys — needs client input] | Private review version for the founders. Billing and sign-up are not connected."
+ },
+ "header links (1440 check below)": "see next",
+ "banned words": {
+  "Sandcastles": 0,
+  "GST": 0,
+  "GSTIN": 0,
+  "all-inclusive": 0,
+  "Most popular": 0,
+  "Best value": 0,
+  "Studio": 0,
+  "4,999": 0,
+  "$99": 0,
+  "160 credits": 0,
+  "yearly": 0,
+  "Yearly": 0,
+  "2 months free": 0,
+  "captured": 0,
+  "30 Nov": 0,
+  "llustrative": 0,
+  "unlike": 0,
+  "exclusive": 0,
+  "available now": 0,
+  "Fictional sample": 0,
+  "testimonial": 1,
+  "Featured": 0,
+  "Flagship plan": 1
+ },
+ "first/only words": [],
+ "header links 1440": [
+  "How it works -> #how ok",
+  "Product -> #features ok",
+  "Integrations -> #mcp ok",
+  "Learn -> #founder ok",
+  "Pricing -> #pricing ok"
+ ],
+ "header 1440 pill": "rgb(49, 94, 234)"
+}

@@ -1,0 +1,18 @@
+.ft { padding: 30px 0 calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+.ft__in { display: grid; gap: 16px; }
+.ft__brand { display: grid; gap: 8px; }
+.ft__brand .logo { display: inline-flex; align-items: center; min-height: 32px; }
+.ft__brand .logo img { height: 22px; width: auto; }
+.ft__brand p { font-size: 14px; color: var(--ink-soft); max-width: 34em; }
+.ft__nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 14px; font-weight: 500; }
+.ft__nav a { display: inline-flex; align-items: center; min-height: 32px; }
+.ft__legal, .ft__note { font-size: 14px; color: var(--ink-soft); }
+.ft__legal { display: grid; gap: 4px; margin: 0; padding: 0; }
+.ft__legal b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+@media (min-width: 760px) { .ft__legal { grid-template-columns: 1fr 1fr 1fr; gap: 6px 24px; } }
+@media (min-width: 760px) {
+  .ft__in { grid-template-columns: minmax(0, 1fr) auto; gap: 14px 40px; align-items: start; }
+  .ft__nav { justify-self: end; }
+  .ft__legal, .ft__note { grid-column: 1 / -1; }
+}
+@media (pointer: coarse) { .ft__nav a, .ft__brand .logo { min-height: 44px; } }

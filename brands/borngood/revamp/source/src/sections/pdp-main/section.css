@@ -1,0 +1,187 @@
+/* Product main (§5 Product row 1, CRO-SPEC §5 first phone screen). Phones: breadcrumb, a full-bleed ≈ 280 px gallery on
+   the pack's own flat ground, then the buy block, all of it (to the policy line) inside 390 × 844, and the Add button
+   inside 375 × 667. Desktop: gallery 7 columns with thumbnails, the buy column 5 columns and sticky. Bright: paper page,
+   the sky ground only behind the photos, the selected pill and the wave. */
+.pdp { padding-bottom: var(--s-7); }
+.pdp__in { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* breadcrumb: one line, the product name ellipsised; "Home" from 768 px */
+.pdp__crumb { padding: 6px 0 4px; font: 500 var(--fs-sm)/20px var(--body); color: var(--ink-soft); min-width: 0; }
+.pdp__crumb ol { display: flex; gap: 0; margin: 0; padding: 0; white-space: nowrap; min-width: 0; }
+.pdp__crumb li { flex: none; display: inline-flex; align-items: center; }
+.pdp__crumb li + li::before { content: "/"; margin: 0 8px; color: var(--ink-soft); }
+.pdp__crumb li[aria-current] { flex: 1 1 auto; min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.pdp__crumb a { display: inline-flex; align-items: center; min-height: 20px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+.pdp__crumb-home { display: none !important; }
+.pdp__crumb li:nth-child(2)::before { content: none; }
+
+/* ---- gallery ---- */
+.pg { position: relative; min-width: 0; margin-inline: calc(var(--gutter) * -1); }
+.pg__stage { position: relative; height: 276px; overflow: hidden; background: var(--sky); }
+.pg__track {
+  display: flex; height: 100%; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.pg__track::-webkit-scrollbar { display: none; }
+.pg__track:focus-visible { outline-offset: -4px; }
+.pg__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: var(--ground, var(--sky)); }
+.pg__zoom { position: relative; display: flex; justify-content: center; align-items: flex-end; width: 100%; height: 100%; padding: 6px 0 22px; cursor: zoom-in; overflow: hidden; }
+/* the photo box = the photo (its own aspect), so the badge cut below is measured on the photo itself */
+.pg__img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; transform-origin: var(--zx, 50%) var(--zy, 50%);
+  transition: transform var(--t-base) var(--ease-out); }
+/* "AS SEEN ON TV" corner box on some pack shots (grounds.json badge): cut away; the slide ground behind is the same colour */
+.pg__img--badge { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+.pg__zoom.is-zoom .pg__img { transform: scale(1.8); }
+.pg__dots { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.pg__dot { width: 7px; height: 7px; border-radius: 4px; background: color-mix(in oklab, var(--ink) 28%, transparent); transition: width var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
+.pg__dot.is-on { width: 20px; background: var(--ink); }
+.pg__foot { position: absolute; left: 0; right: 0; bottom: -1px; height: 16px; pointer-events: none; }
+.pg__foot .wipe__in { height: 100%; }
+.pg__wave { height: 16px; }
+.pg__thumbs { display: none; }
+
+/* ---- buy block ---- */
+.pdp__side { min-width: 0; }
+.pb { padding-top: 6px; }
+.pb__h { font: 400 23px/1.1 var(--display); letter-spacing: -0.01em; text-wrap: balance; color: var(--ink); }
+.pb__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-top: 3px; font: 500 var(--fs-sm)/20px var(--body); }
+.pb__sub { color: var(--ink-soft); }
+.pb__rev { display: inline-flex; align-items: center; white-space: nowrap; }
+.pb__rev-a { font-weight: 650; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+.pb__fn { padding: 0 4px; font-weight: 700; color: var(--ink); }
+/* 44 px hit areas in a 20 px line: the links grow into the line's own padding, the layout does not move */
+.pb__rev-a, .pb__fn { display: inline-block; padding-block: 12px; margin-block: -12px; line-height: 20px; }
+.pb__fn { min-width: 24px; text-align: center; }
+.pb__price { margin-top: 4px; }
+.pb__row { display: flex; align-items: center; gap: 4px 10px; min-height: 46px; }
+.pb__now { font: 750 24px/1 var(--body); font-variant-numeric: tabular-nums; }
+.pb__was { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.pb__off { font: 700 var(--fs-sm)/1.2 var(--body); color: var(--forest); }
+.pb__off .computed { font-weight: 400; }
+.pb__qty { margin-left: auto; flex: none; }
+.pb__unit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: var(--fs-sm); line-height: 20px; }
+.pb__tax { color: var(--ink-soft); }
+
+/* pills: fragrance (swatch = the label foot of that fragrance) and pack (price + ₹/L). Selected = the room ground + ink ring. */
+.pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+/* the pack row: "₹/L computed" once, beside the rail (not on every pill) */
+.pick-pack { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-width: 0; }
+.pick-pack__c { flex: none; display: grid; font: 400 14px/1.15 var(--mono); color: var(--ink-soft); }
+.pick-pack__c .t-mono { font-weight: 600; color: var(--ink); }
+.pick--pack { flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; margin: 0; padding: 2px 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 16px;
+  /* a deliberate swipe rail inside the column: the right edge fades while more pills sit past it */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); }
+.pick--pack.is-end { -webkit-mask-image: none; mask-image: none; }
+.pick--pack::-webkit-scrollbar { display: none; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px;
+  border-radius: var(--radius-pill); background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--bottle-2);
+  font: 600 var(--fs-sm)/1.15 var(--body); text-align: center;
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.pill:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pill[aria-pressed="true"] { background: var(--haze); box-shadow: inset 0 0 0 2px var(--ink); }
+.pill__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--foot); box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--ink) 25%, transparent); }
+.pill--frag { gap: 6px; padding: 0 8px; white-space: nowrap; }
+.pill--pack { flex: none; flex-direction: column; gap: 2px; min-height: 48px; padding: 4px 11px; border-radius: 16px; }
+.pill__k { font-weight: 700; white-space: nowrap; }
+.pill__v { font: 500 var(--fs-sm)/1.15 var(--body); white-space: nowrap; color: var(--ink-soft); }
+.pill__v .t-mono { font-size: 14px; }
+/* Rosewood's refills: one line under the pack pills (Rosewood only); each refill a 44 px tap in a 20 px line */
+.pb__refills { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin-top: 2px; font: 500 var(--fs-sm)/20px var(--body); color: var(--ink-soft); }
+.pb__refills[hidden] { display: none; }
+.pb__rf { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--ink); font: 500 var(--fs-sm)/20px var(--body);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+.pb__rf b { font-weight: 700; }
+.pb__rf[aria-pressed="true"] { text-decoration-thickness: 2px; text-decoration-color: var(--ink); font-weight: 700; }
+.pb__rf-dot { color: var(--ink-soft); }
+.pill[aria-pressed="true"] .pill__v { color: var(--ink); }
+/* a pack this fragrance lacks: greyed before the tap, dashed, "Cypress only"; tapping it switches the fragrance */
+.pill.is-other { background: transparent; color: var(--ink-soft); box-shadow: none; outline: 1.5px dashed var(--bottle-2); outline-offset: -1.5px; }
+.pill.is-other .pill__k { font-weight: 600; }
+.pill.is-other:hover { outline-color: var(--ink-soft); }
+
+.pb__buy { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.pb__buy .btn { min-height: 52px; padding: 0 12px; font-size: var(--fs-base); white-space: nowrap; }
+.pb__policy { margin-top: 8px; }
+
+/* ---- delivery block ---- */
+.pd { margin-top: var(--s-6); padding: var(--s-5) var(--s-4); border-radius: var(--radius-card); background: var(--bottle); display: grid; gap: var(--s-3); }
+.pd__h { font: 400 var(--fs-h4)/1.2 var(--display); }
+.pd__list { display: grid; gap: var(--s-2); margin: 0; font: 400 var(--fs-sm)/1.5 var(--body); }
+.pd__list b { font-weight: 700; }
+.pd__list a { font-weight: 650; }
+.pin { display: grid; gap: 6px; }
+.pin__l { font: 650 var(--fs-sm)/1.3 var(--body); }
+.pin__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.pin__in { min-height: 48px; padding: 0 16px; border: 1.5px solid var(--bottle-2); border-radius: var(--radius-pill); background: var(--paper); font: 500 var(--fs-base)/1 var(--body); }
+.pin__in:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+.pin__go { min-height: 48px; padding: 0 20px; font-size: var(--fs-sm); }
+.pin__out { font: 500 var(--fs-sm)/1.45 var(--body); }
+.pd__pay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-sm); }
+.pd__pay b { margin-right: 4px; }
+.pd__mark { padding: 3px 8px; border-radius: 6px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--bottle-2); font: 600 var(--fs-xs)/1.2 var(--body); }
+.pd__more { color: var(--ink-soft); }
+.pd__help { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-soft); }
+
+/* ---- zoom view ---- */
+.pz { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--paper); }
+.pz::backdrop { background: color-mix(in oklab, var(--ink) 30%, transparent); }
+.pz__img { width: 100%; height: 100%; object-fit: contain; }
+.pz__x { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 1; background: var(--bottle); }
+
+/* ---- sticky buy bar: Add (solid, names the pack) + Buy now (tonal) ---- */
+.sbar--pdp .sbar__in { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); grid-auto-flow: row; }
+.sbar--pdp .btn { font-size: 15px; padding: 0 10px; white-space: nowrap; }
+/* the Add names fragrance, pack, quantity and total: on 375 px phones it steps down to 14 px so it never clips */
+@media (max-width: 389px) { .sbar--pdp .btn { font-size: 14px; padding: 0 8px; letter-spacing: -0.01em; } }
+
+/* ---- short phones (iPhone SE, 375 × 667): the gallery gives way so the Add stays in the first screen ---- */
+@media (max-width: 767px) and (max-height: 760px) {
+  .pg__stage { height: 154px; }
+  .pg__zoom { padding: 4px 0 18px; }
+  .pg__dots { bottom: 16px; }
+  .pb__h { font-size: 21px; }
+}
+
+/* ---- tablet ---- */
+@media (min-width: 768px) {
+  .pdp__crumb { padding: 12px 0; }
+  .pdp__crumb-home { display: inline-flex !important; }
+  .pdp__crumb li:nth-child(2)::before { content: "/"; }
+  .pg { margin-inline: 0; }
+  .pg__stage { height: 460px; border-radius: var(--radius-card); }
+  .pb { padding-top: var(--s-5); }
+  .pb__h { font-size: var(--fs-h3); }
+  .pick--pack { flex-wrap: wrap; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .pick-pack { align-items: flex-start; }
+  .pick-pack__c { padding-top: 6px; }
+}
+
+/* ---- desktop: gallery 7 columns with thumbnails, buy column 5 and sticky ---- */
+@media (min-width: 1024px) {
+  .pdp__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-8); align-items: start; }
+  .pdp__crumb { grid-column: 1 / -1; }
+  .pg { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--s-4); position: sticky; top: calc(var(--hdr-h) + 16px); }
+  .pg__stage { grid-column: 2; grid-row: 1; height: clamp(420px, calc(100vh - 220px), 720px); }
+  .pg__zoom { padding: 24px 24px 34px; }
+  .pg__dots { display: none; }
+  .pg__track { overflow: hidden; }
+  .pg__thumbs { grid-column: 1; grid-row: 1; display: grid; align-content: start; gap: var(--s-2); max-height: clamp(420px, calc(100vh - 220px), 720px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px; margin: -2px; }
+  .pg__thumb { display: block; width: 76px; aspect-ratio: 1125 / 1300; border-radius: var(--radius-sm); overflow: hidden; background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--bottle-2); }
+  .pg__thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .pg__thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+  .pdp__side { position: sticky; top: calc(var(--hdr-h) + 16px); }
+  .pb { padding-top: 0; }
+  .pb__h { font-size: clamp(32px, 2.6vw, 44px); }
+  .pb__meta { margin-top: var(--s-2); }
+  .pb__price { margin-top: var(--s-3); }
+  .pb__now { font-size: 30px; }
+  .pick, .pick-pack { margin-top: var(--s-4); }
+  .pick-pack .pick--pack { margin-top: 0; }
+  .pb__buy { margin-top: var(--s-4); }
+  .pd { margin-top: var(--s-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg__img, .pill, .pg__dot { transition: none; }
+}

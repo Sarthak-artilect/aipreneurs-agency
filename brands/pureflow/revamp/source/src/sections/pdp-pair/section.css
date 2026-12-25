@@ -1,0 +1,18 @@
+/* Pairs with: the combo card on wall, the Mouth Tape mini card with its cautions, then the next step. */
+.ppair { position: relative; z-index: 1; padding-block: var(--s-7); }
+.ppair .t-h2 { margin: var(--s-2) 0 var(--s-5); }
+.ppair__grid { display: grid; gap: var(--s-5); }
+.ppair__combo { display: grid; gap: var(--s-3); padding: var(--s-4); background: var(--wall); border-radius: var(--radius-card); border-top: 3px solid var(--flow); }
+.ppair__media { aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--radius-card); background: var(--flow); }
+.ppair__media img { width: 100%; height: 100%; object-fit: cover; }
+.ppair__p { font: 600 var(--fs-base)/1.4 var(--body); }
+.ppair__sum { font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-2); }
+.ppair__btn { width: 100%; }
+.ppair__tape { display: grid; gap: var(--s-3); align-content: start; }
+.ppair__line { font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink); }
+.ppair__not { padding: var(--s-4); background: var(--wall); border-left: 3px solid var(--tide); }
+.ppair__nh { font: 700 var(--fs-base)/1.3 var(--body); margin-bottom: var(--s-2); }
+.ppair__not ul { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; font: 400 var(--fs-sm)/1.5 var(--body); color: var(--ink); }
+.ppair__not li:first-child { font-weight: 700; }
+.ppair__next { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .ppair__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: start; } }

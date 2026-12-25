@@ -1,0 +1,42 @@
+{
+ "_source": "intake/drafts-2026-11-30 (owner's own config, confirmed 2026-11-30). Monthly, before applicable taxes. Future plans and notes: plans-aside.json",
+ "currencies": {
+  "india": {
+   "symbol": "₹",
+   "label": "India · INR"
+  },
+  "global": {
+   "symbol": "$",
+   "label": "Global · USD"
+  }
+ },
+ "plans": [
+  {
+   "name": "Creator",
+   "india": 999,
+   "global": 19,
+   "credits": 25,
+   "creators": 15,
+   "brands": 1,
+   "users": 1,
+   "for": "For independent creators finding their next winning idea.",
+   "open": false
+  },
+  {
+   "name": "Growth",
+   "india": 1999,
+   "global": 39,
+   "credits": 60,
+   "creators": 50,
+   "brands": 3,
+   "users": 1,
+   "for": "For professional creators building a repeatable content engine.",
+   "open": false,
+   "featured": true
+  }
+ ],
+ "all": [
+  "Catalog discovery",
+  "Video & profile intelligence"
+ ]
+}

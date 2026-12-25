@@ -1,0 +1,246 @@
+{
+ "date": "2026-11-24T09:51:52.590Z",
+ "url": "http://localhost:4411",
+ "viewport": "390 × 844, isMobile, @2x",
+ "pages": {
+  "home": {
+   "h1": {
+    "text": "We bring India's craft lanes to your home.",
+    "top": 139,
+    "bottom": 259,
+    "w": 317,
+    "h": 120
+   },
+   "cta": {
+    "text": "Shop spice boxes · from ₹999",
+    "top": 347,
+    "bottom": 395,
+    "w": 263,
+    "h": 48
+   },
+   "trust": {
+    "text": "Free shipping in India on prepaid ordersCOD shipping flat ₹49Return or replacement if dama",
+    "top": 449,
+    "bottom": 486,
+    "w": 350,
+    "h": 36
+   },
+   "tagAdd": {
+    "text": "+ Add",
+    "top": 569,
+    "bottom": 613,
+    "w": 72,
+    "h": 44
+   },
+   "price": {
+    "text": "₹999",
+    "top": 596,
+    "bottom": 624,
+    "w": 36,
+    "h": 28
+   },
+   "stickyTap": {
+    "barOn": true,
+    "button": "Shop spice boxes · from ₹999",
+    "buttonBox": {
+     "top": 784,
+     "bottom": 832,
+     "w": 246,
+     "h": 48
+    },
+    "bar": {
+     "top": 771,
+     "bottom": 844
+    },
+    "points": [
+     {
+      "x": 80,
+      "y": 808,
+      "onButton": true,
+      "hit": "a.btn.btn--solid.btn--block"
+     },
+     {
+      "x": 195,
+      "y": 808,
+      "onButton": true,
+      "hit": "a.btn.btn--solid.btn--block"
+     },
+     {
+      "x": 310,
+      "y": 808,
+      "onButton": true,
+      "hit": "a.btn.btn--solid.btn--block"
+     }
+    ],
+    "onButton": 3
+   }
+  },
+  "collection": {
+   "h1": {
+    "text": "Spice Boxes",
+    "top": 150,
+    "bottom": 187,
+    "w": 300,
+    "h": 37
+   },
+   "countLine": {
+    "text": "20",
+    "top": 192,
+    "bottom": 208,
+    "w": 18,
+    "h": 16
+   },
+   "trust": {
+    "text": "Free shipping in India on prepaid orders·COD ₹49·Return or replacement if damaged, wrong o",
+    "top": 378,
+    "bottom": 419,
+    "w": 350,
+    "h": 41
+   },
+   "firstAdd": {
+    "text": "+ Add",
+    "top": 736,
+    "bottom": 780,
+    "w": 72,
+    "h": 44
+   },
+   "firstPrice": {
+    "text": "Azaad Ji · Sheesham Spice Box With Spoon In Sheesham Wood Sheesham Wood · 9 compartments ·",
+    "top": 443,
+    "bottom": 780,
+    "w": 169,
+    "h": 337
+   },
+   "stickyTap": {
+    "barOn": true,
+    "button": "Filter & sort · 20 boxes",
+    "buttonBox": {
+     "top": 784,
+     "bottom": 832,
+     "w": 246,
+     "h": 48
+    },
+    "bar": {
+     "top": 771,
+     "bottom": 844
+    },
+    "points": [
+     {
+      "x": 80,
+      "y": 808,
+      "onButton": true,
+      "hit": "button.btn.btn--ghost.btn--block.bx-bar__open"
+     },
+     {
+      "x": 195,
+      "y": 808,
+      "onButton": true,
+      "hit": "span."
+     },
+     {
+      "x": 310,
+      "y": 808,
+      "onButton": true,
+      "hit": "button.btn.btn--ghost.btn--block.bx-bar__open"
+     }
+    ],
+    "onButton": 3
+   },
+   "chooser": {
+    "firstChip": {
+     "top": 320,
+     "bottom": 364
+    },
+    "chipsVisibleInFirstScreen": 2,
+    "filterButton": {
+     "top": 320,
+     "bottom": 364
+    },
+    "nineChip": "9 spices 4 boxes",
+    "after9": {
+     "countLine": "4 of 20 boxes · ₹999–₹1,699",
+     "cardsShown": 4
+    }
+   }
+  },
+  "product": {
+   "h1": {
+    "text": "Spice Box With Spoon In Sheesham Wood",
+    "top": 470,
+    "bottom": 532,
+    "w": 350,
+    "h": 62
+   },
+   "reviews": {
+    "text": "67 reviews · 34 five-star, 33 four-star",
+    "top": 525,
+    "bottom": 569,
+    "w": 223,
+    "h": 44
+   },
+   "price": {
+    "text": "₹999",
+    "top": 564,
+    "bottom": 595,
+    "w": 55,
+    "h": 31
+   },
+   "add": {
+    "text": "Add to bag · ₹999",
+    "top": 605,
+    "bottom": 657,
+    "w": 220,
+    "h": 52
+   },
+   "policy": {
+    "text": "Free shipping in India on prepaid orders · COD shipping flat ₹49 · Return or replacement i",
+    "top": 721,
+    "bottom": 782,
+    "w": 350,
+    "h": 61
+   },
+   "highlights": {
+    "text": "At a glance Material Sheesham Wood Lid Attached glass lid Compartments 9 · 50 ml each Size",
+    "top": 1262,
+    "bottom": 1637,
+    "w": 390,
+    "h": 374
+   },
+   "stickyTap": {
+    "barOn": true,
+    "button": "Add to bag · ₹999",
+    "buttonBox": {
+     "top": 784,
+     "bottom": 832,
+     "w": 253,
+     "h": 48
+    },
+    "bar": {
+     "top": 771,
+     "bottom": 844
+    },
+    "points": [
+     {
+      "x": 24,
+      "y": 808,
+      "onButton": true,
+      "hit": "button.btn.btn--solid.btn--block.pbar__add"
+     },
+     {
+      "x": 142,
+      "y": 808,
+      "onButton": true,
+      "hit": "button.btn.btn--solid.btn--block.pbar__add"
+     },
+     {
+      "x": 261,
+      "y": 808,
+      "onButton": true,
+      "hit": "button.btn.btn--solid.btn--block.pbar__add"
+     }
+    ],
+    "onButton": 3
+   }
+  }
+ }
+}

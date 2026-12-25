@@ -1,0 +1,35 @@
+/* 01 What's in (V2): the Unfold's landed label as a page section. White label boxes with 2 px ink rules on paper: the pack photo of the four powders, the ingredient panel with the printed percentages at display size, then the
+   other four panels (02–05) as a ruled strip of links. Stacked on phones. */
+.chin { background: var(--paper); }
+.chin__grid { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+.chin__img { border: 2px solid var(--label-ink); background-color: #fff; }
+.chin__panel { border: 2px solid var(--label-ink); background: #fff; padding: var(--s-4); align-self: stretch; }
+.chin__for { padding-bottom: var(--s-3); border-bottom: 2px solid var(--label-ink); }
+.chin__bar { display: flex; height: 16px; margin: var(--s-4) 0 var(--s-2); border: 2px solid var(--label-ink); }
+.chin__bar i { flex: 0 0 calc(var(--v) * 1%); min-width: 3px; background: var(--label-ink); }
+.chin__bar i + i { background: var(--whey); border-left: var(--rule); }
+.chin__bar i + i + i { background: var(--paper); }
+.chin__rows { margin: 0; padding: 0; }
+.chin__row {
+  display: grid; grid-template-columns: 8.4rem 1fr; column-gap: var(--s-3); row-gap: 4px; align-items: baseline;
+  padding: var(--s-4) 0; border-bottom: var(--rule);
+}
+.chin__row:last-child { border-bottom: 0; }
+.chin__pct { grid-row: span 2; font: 800 44px/0.95 var(--display); font-stretch: 75%; letter-spacing: -0.01em; white-space: nowrap; } /* value + footnote sup stay on one line */
+.chin__name { font: 600 var(--fs-base)/1.25 var(--mono); }
+.chin__notes { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--ink); }
+.chin__notes span + span::before { content: "· "; }
+@media (min-width: 768px) {
+  /* The pack photo is a wide strip of the four powders: full width on top, cropped to 4:1; the panel's rows sit in three
+     columns under it, as in the Unfold's landed frame. */
+  .chin__grid { gap: var(--s-5); }
+  .chin__img { aspect-ratio: 4 / 1; }
+  .chin__img img { height: 100%; object-fit: cover; }
+  .chin__panel { padding: var(--s-6); }
+  .chin__rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .chin__row { grid-template-columns: 1fr; align-content: start; border-bottom: 0; }
+  .chin__pct { grid-row: auto; }
+  .chin__pct { font-size: clamp(56px, 5vw, 88px); }
+  .chin__name { font-size: var(--fs-lg); }
+  .chin__notes { font-size: var(--fs-sm); }
+}

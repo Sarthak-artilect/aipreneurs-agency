@@ -1,0 +1,22 @@
+.fn { position: relative; overflow: hidden; background: var(--haze); transition: background-color var(--t-base) var(--ease-out); }
+.fn__sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fn__lines line { stroke: var(--accent-line); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .35; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fn__stars circle { fill: var(--metal); }
+/* Armed (motion ok): sky waits for the words, then stars fade in and lines draw (CSS, after .is-drawn). */
+.fn.is-armed .fn__stars circle { opacity: 0; transition: opacity 1s var(--ease-out); }
+.fn.is-armed .fn__lines line { stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-inout); }
+.fn.is-armed.is-drawn .fn__stars circle { opacity: 1; }
+.fn.is-armed.is-drawn .fn__lines line { stroke-dashoffset: 0; transition-delay: .4s; }
+.fn__inner { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--s-6); }
+.fn__title { letter-spacing: .24em; }
+.fn__quote { max-width: 46ch; display: grid; gap: 1em; font: 400 clamp(20px, 1.3vw + 14px, 32px)/1.45 var(--display); font-variation-settings: "opsz" 24; letter-spacing: -0.005em; text-wrap: pretty; }
+.fn__sign { display: grid; gap: var(--s-2); justify-items: center; }
+.fn__name { font: italic 400 clamp(36px, 3vw + 20px, 72px)/1 var(--display); color: var(--metal-text); letter-spacing: -0.02em; }
+.fn__role { font-size: var(--fs-mono-xs); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Founder reach: the real follower count, linked to her profile. */
+.fn__ig-link { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; padding: var(--s-2) var(--s-5) var(--s-2) var(--s-4); border: 1px solid var(--line); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--bg) 50%, transparent); transition: border-color var(--t-fast) var(--ease-out); }
+.fn__ig-link:hover { border-color: var(--ink); }
+.fn__ig-num { font: 400 40px/1 var(--display); letter-spacing: -0.02em; }
+.fn__ig-txt { text-align: left; font-size: var(--fs-mono-xs); letter-spacing: .12em; text-transform: uppercase; line-height: 1.5; color: var(--ink-soft); }
+.fn__ig-handle { color: var(--ink); letter-spacing: .04em; text-transform: none; }

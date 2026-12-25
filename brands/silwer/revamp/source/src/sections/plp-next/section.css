@@ -1,0 +1,35 @@
+/* Collection 7 · Next step: a sage band (help left, the priced pair right from 1024 px) + the size-guide sheet. */
+.pln { padding: var(--s-2) 0 var(--s-7); }
+.pln__band { display: grid; gap: var(--s-6); padding: var(--s-6) var(--s-5); border-radius: var(--radius-card); background: var(--world); color: var(--char); }
+.pln__eyebrow { color: var(--char); }
+.pln__h { margin-top: var(--s-2); font-size: clamp(30px, 8vw, 56px); max-width: 12ch; }
+.pln__fit { margin-top: var(--s-3); font: 400 var(--fs-base)/1.45 var(--body); max-width: 40ch; }
+.pln__acts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+.pln__acts .btn svg { width: 22px; height: 22px; }
+.pln__eng { margin-top: var(--s-2); color: var(--char); font-weight: 700; }
+.pln__eng .ext { display: inline-block; text-decoration: none; } /* the ↗ stays on the line of "Body Science" */
+.pln__buy { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid color-mix(in oklab, var(--char) 18%, transparent); }
+.pln__ready { font: 700 var(--fs-base)/1.35 var(--body); }
+.pln__ctas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+.pln__ctas .btn { padding: 0 var(--s-4); white-space: nowrap; }
+.pln__promise { font: 400 var(--fs-sm)/1.45 var(--body); }
+
+/* Size guide sheet (bottom sheet on phones, a right drawer from 1024 px) */
+.plp-size__in { display: grid; gap: var(--s-4); padding-top: var(--s-3); }
+.plp-size__k { display: block; font: 700 var(--fs-sm)/1.3 var(--body); }
+/* Sizes: one plain labelled line (not capsules: nothing here is tappable) */
+.plp-size__row { font: 400 var(--fs-lg)/1.4 var(--body); }
+.plp-size__row .plp-size__k { margin-bottom: 2px; }
+.plp-size__row .num { font-weight: 700; word-spacing: .08em; }
+.plp-size__fit { font: 700 var(--fs-base)/1.45 var(--body); }
+.plp-size__tip { font: 400 var(--fs-base)/1.5 var(--body); }
+.plp-size__in .btn svg { width: 22px; height: 22px; }
+
+@media (min-width: 1024px) {
+  .pln { padding-bottom: var(--s-9); }
+  .pln__band { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: end; padding: var(--s-8); }
+  .pln__fit { font-size: var(--fs-lg); }
+  .pln__buy { padding: 0 0 0 var(--s-6); border-top: 0; border-left: 1px solid color-mix(in oklab, var(--char) 18%, transparent); }
+  .pln__ready { font-size: var(--fs-lg); }
+  .plp-size .sheet__panel { inset: 0 0 0 auto; width: min(480px, 100vw); max-height: none; border-radius: 0; transform: translateX(100%); }
+}

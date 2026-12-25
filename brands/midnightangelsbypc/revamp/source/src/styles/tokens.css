@@ -1,0 +1,94 @@
+/* Tokens: Sleep to Slay (design/DESIGN-DIRECTION.md §2, approved 2026-11-15). Every section uses only these names.
+   Two families only (owner decision 5): Anybody (variable wdth 50–150, wght 100–900) + Figtree (400–700), self-hosted.
+   Martian Mono is NOT loaded: its role (sizes, counts, chart numbers) is Figtree 500 tabular, +0.04em (.t-num). */
+@font-face {
+  font-family: "Anybody";
+  src: url("/fonts/anybody-var-latin.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 50% 150%; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-var-latin.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face { /* ₹ (U+20B9) and accented names; fetched only when such a glyph is on the page */
+  font-family: "Figtree";
+  src: url("/fonts/figtree-var-latin-ext.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Metric-matched fallbacks so text set before the webfont lands does not shift (§4 Fonts). */
+@font-face { font-family: "Anybody Fallback"; src: local("Arial Narrow"), local("ArialNarrow"), local("Arial"); size-adjust: 96%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Figtree Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"); size-adjust: 101%; ascent-override: 94%; descent-override: 25%; line-gap-override: 0%; }
+
+:root {
+  /* palette: sampled from the brand's files (§2) */
+  --sheet: #F7F2E8;       /* Sleep surface */
+  --blush: #FDEAF1;       /* Slay surface */
+  --angel: #E05098;       /* logo pink: fills, display ≥ 32 px, focus ring. Never small text on light */
+  --angel-deep: #B8246E;  /* primary button fill, small pink text */
+  --gingham: #A0282E;     /* SLEEP chapter accent, Sale label */
+  --sea: #2B5C8A;         /* MATCH chapter accent */
+  --plum: #1F1420;        /* ink */
+  --plum-2: #5E4E5A;      /* secondary text (never grey on cream) */
+
+  /* starter surface names: SLEEP mode (default) */
+  --bg: var(--sheet);
+  --ink: var(--plum);
+  --metal: var(--angel-deep);   /* brand accent: primary buttons, active chips, price chips */
+  --haze: #FFFFFF;              /* cards, drawers, sheets */
+  --accent-line: #E3D9C8;       /* stitched hairlines, woven-label borders */
+  --focus: var(--angel);
+  --chapter: var(--angel-deep);
+  --ink-soft: var(--plum-2);
+  --line: color-mix(in oklab, var(--plum) 14%, transparent);
+  --glass: color-mix(in oklab, var(--bg) 90%, transparent);
+  --on-metal: var(--sheet);     /* text on --metal fills (5.67:1) */
+  --stitch: repeating-linear-gradient(90deg, var(--accent-line) 0 7px, transparent 7px 12px); /* sheet seam */
+
+  /* type */
+  --display: "Anybody", "Anybody Fallback", "Arial Narrow", sans-serif;
+  --body: "Figtree", "Figtree Fallback", system-ui, sans-serif;
+  --mono: var(--body);          /* no third family: numbers use .t-num (tabular Figtree) */
+
+  /* motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(56px, 9vw, 136px);
+  --max: 1440px;
+  --radius-pill: 999px;
+  --radius-card: 18px;          /* soft like a pillow corner */
+  --radius-label: 6px;          /* woven-label tags */
+  --announce-h: 32px;
+  --header-h: 56px;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+
+  /* type scale (phone-first; 14 px floor for every readable line, owner rule) */
+  --fs-xs: 14px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: clamp(17px, 0.6vw + 14px, 20px);
+  --fs-h4: clamp(20px, 1vw + 16px, 26px);
+  --fs-h3: clamp(24px, 1.8vw + 17px, 38px);
+  --fs-h2: clamp(30px, 3.4vw, 48px); /* one H2 token for every section; giant type only for the kinetic words and 1500/- */
+  --fs-h1: clamp(30px, 4.2vw + 16px, 76px);
+  --fs-kinetic: clamp(64px, 14vw + 8px, 220px); /* SLEEP / SLAY / MATCH words */
+}
+
+/* SLAY mode: <html data-mode="slay"> (lib/mode.js). Both modes are bright. */
+:root[data-mode="slay"] {
+  --bg: var(--blush);
+  --accent-line: #F4C6D9;
+  --focus: var(--angel-deep);
+}
+/* Chapter accents (data-chapter on the section, not the page) */
+[data-chapter="sleep"] { --chapter: var(--gingham); }
+[data-chapter="slay"]  { --chapter: var(--angel-deep); }
+[data-chapter="match"] { --chapter: var(--sea); }

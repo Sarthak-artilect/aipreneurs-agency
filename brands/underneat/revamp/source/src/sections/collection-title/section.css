@@ -1,0 +1,38 @@
+/* Collection title (§5 row 2). Tokens only. */
+.ctitle { padding-block: var(--s-4) var(--s-5); }
+.ctitle__inner { display: grid; gap: var(--s-3); }
+.ctitle__crumbs ol { display: flex; flex-wrap: wrap; gap: var(--s-2); font: 400 var(--fs-xs)/1.4 var(--mono); letter-spacing: 0.02em; }
+.ctitle__crumbs li + li::before { content: "/"; margin-right: var(--s-2); color: var(--ink-soft); }
+.ctitle__crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -14px; }
+.ctitle__crumbs [aria-current] { color: var(--ink-soft); }
+.ctitle__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); }
+.ctitle__h { font-size: clamp(40px, 3.6vw + 16px, 72px); }
+.ctitle__count { color: var(--accent-text); white-space: nowrap; }
+.ctitle__intro { color: var(--ink); }
+/* Phones: two-line intro with an inline More / Less toggle, tighter padding so the outfit chips reach the first screen. */
+.ctitle__introwrap { position: relative; }
+.ctitle__more[hidden] { display: none; }
+@media (max-width: 767.98px) {
+  .ctitle { padding-block: var(--s-2) var(--s-3); }
+  .ctitle__inner { gap: var(--s-2); }
+  .ctitle__h { font-size: clamp(34px, 6vw + 12px, 44px); }
+  .ctitle__intro { font-size: var(--fs-base); line-height: 1.45; }
+  .ctitle__introwrap:not(.is-open) .ctitle__intro { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .ctitle__introwrap:not(.is-open) .ctitle__more {
+    position: absolute; right: 0; bottom: 0; padding-left: 2.5em;
+    background: linear-gradient(to right, transparent, var(--bg) 2em);
+  }
+  .ctitle__more {
+    font: 500 var(--fs-base)/1.45 var(--body); color: var(--ink);
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  }
+  .ctitle__more::after { content: ""; position: absolute; inset: -10px -4px; } /* 44 px tap target */
+  .ctitle__introwrap.is-open .ctitle__more { position: relative; margin-top: var(--s-1); }
+}
+@media (min-width: 768px) { .ctitle__more { display: none; } }
+@media (min-width: 1024px) {
+  .ctitle { padding-block: var(--s-4) var(--s-6); }
+  .ctitle__inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--s-8); align-items: end; }
+  .ctitle__crumbs { grid-column: 1 / -1; }
+  .ctitle__intro { padding-bottom: 0.3em; font-size: var(--fs-base); }
+}

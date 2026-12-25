@@ -1,0 +1,30 @@
+/* Founder: photo + quote; stacked on phones. V2-PLAN §6: on the yeast pink (he holds the yeast pack). */
+.founder { background: var(--yeast); }
+.founder__grid { display: grid; gap: var(--s-6); align-items: center; }
+/* Plain photo on paper inside a 1 px rule: no blurred placeholder, no blend (it left a smudgy halo round the figure). */
+.founder__img.media { border: var(--rule); background: var(--paper); aspect-ratio: 4 / 5; padding: var(--s-4); }
+.founder__img img { display: block; height: 100%; object-fit: cover; object-position: 50% 15%; clip-path: inset(0.6%); transform: scale(1.013); } /* trims the photo's own dark edge line */
+.founder__body { margin: 0; display: grid; gap: var(--s-4); }
+.founder__q { margin: 0; }
+.founder__q p { font: 800 clamp(28px, 3vw + 14px, 60px)/1.08 var(--display); font-stretch: 88%; letter-spacing: -0.01em; }
+.founder__by { display: grid; gap: 2px; font-size: var(--fs-sm); border-top: var(--rule); padding-top: var(--s-3); }
+.founder__name { font-weight: 600; }
+@media (min-width: 768px) {
+  .founder__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-8); }
+}
+/* OWN Rules as the founder's fine print (V2): mono rows under a 2 px rule; Rule 4 at display size. */
+.founder__rules { margin-top: var(--s-8); }
+.founder__rh { padding-bottom: var(--s-3); border-bottom: 2px solid var(--label-ink); }
+.frules { margin: 0; padding: 0; }
+.frule { display: grid; gap: var(--s-1); padding: var(--s-3) 0; border-bottom: var(--rule); }
+.frule__n { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.frule__t { font: 400 14px/1.5 var(--mono); max-width: 58rem; }
+.frule--big { padding: var(--s-5) 0; }
+.frule--big .frule__t { display: grid; max-width: none; font: 800 clamp(26px, 3.4vw + 10px, 60px)/1.04 var(--display); letter-spacing: -0.01em; }
+.frule__ghost, .frule__live { grid-area: 1 / 1; font-stretch: 100%; }
+.frule__ghost { visibility: hidden; }
+html.motion-ok .founder [data-reveal].frule__live { --widen-to: 100%; }
+@media (min-width: 768px) {
+  .frule { grid-template-columns: 8rem 1fr; align-items: baseline; }
+  .founder__rules { margin-top: var(--s-9); }
+}

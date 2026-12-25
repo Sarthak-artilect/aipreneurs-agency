@@ -1,0 +1,148 @@
+/* Tokens: DESIGN-DIRECTION §2 "Show Your Work" (approved 2026-11-06), with the motion director's §4 font changes
+   (DM Mono dropped, Caveat lazy). Starter names (--bg, --ink, --metal, --haze, --accent-line, --focus) are kept;
+   base.css and every section use only the names in this file. */
+
+/* ---------- Fonts: self-hosted Latin subsets (public/fonts/, built from Google Fonts, OFL) ----------
+   Bricolage Grotesque: variable wght 300–800, opsz pinned at 72 (display only), 34 KB, preloaded.
+   DM Sans: variable wght 400–700, opsz pinned at 14, includes ₹ and arrows, 21 KB, preloaded.
+   Caveat 500: 17 KB, NOT preloaded; font-display: optional, so it is fetched only when a margin note uses it
+   and never swaps in late (it is decorative, aria-hidden text). */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage.woff2") format("woff2");
+  font-weight: 300 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dmsans.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: optional;
+}
+/* Metric-matched fallbacks, so the swap moves nothing (CLS). Values measured from the subset files vs Arial. */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  size-adjust: 94%; ascent-override: 98.9%; descent-override: 28.7%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 101%; ascent-override: 98.2%; descent-override: 30.7%; line-gap-override: 0%;
+}
+
+/* --bg is the chapter tint of the section an element sits in. Each [data-tint] section fixes its own --bg (below), so
+   art never restyles while scrolling; the page colour between chapters is one fixed backdrop (chapterTint()). */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #FFF01F;
+}
+
+:root {
+  /* Constants: the brand design guide, flipped bright */
+  --volt:     #FFF01F;  /* brand yellow; here it is the paper, never text on light */
+  --ink:      #0D0D0D;  /* 16.4:1 on volt, 18.6:1 on paper */
+  --graphite: #4A4A48;  /* secondary text, >= 6.7:1 on every tint */
+  --pencil:   #3D6FD9;  /* construction lines and >= 18 px labels only; never body text */
+  --signal:   #FF3030;  /* SHIPPED stamp + the one primary CTA chip, always on ink */
+  --paper:    #FAFAF5;  /* cool off-white */
+
+  /* Chapter tints (backgrounds only; ink text on all) */
+  --t-spec:     #FFF01F; /* 00 THINK */
+  --t-build:    #FAFAF5; /* 01 BUILD */
+  --t-learn:    #CFE4FF; /* 02 LEARN */
+  --t-share:    #FFF8B8; /* 03 SHARE */
+  --t-workshop: #C6F2D6; /* 04 OPEN */
+  --t-beyond:   #E4E0F5; /* 05 BEYOND */
+  --t-repeat:   #FFF01F; /* 06 REPEAT */
+  /* World tints (doors, cards, worlds page) */
+  --w-school:  #C6F2D6;
+  --w-agency:  #FFD4DE;
+  --w-content: #FFF01F;
+  --w-dharma:  #E4E0F5;
+
+  /* Character (CHARACTER.md §1, sampled from source/assets/owner). Skin, hair and beard NEVER re-tint. */
+  --skin: #E0AD8B; --skin-shade: #B57C5D; --skin-deep: #7D543F; --hair: #121010; --tee: #1A1A1A;
+
+  /* Starter surface names, mapped (DESIGN-DIRECTION §2 "Starter mapping").
+     --bg is the registered property above: the page tint at :root, each section's own tint inside [data-tint]. */
+  --bg: var(--t-spec);
+  --metal: var(--volt);          /* the signature accent */
+  --haze: var(--paper);          /* soft secondary surface */
+  --accent-line: var(--pencil);  /* lines, needs-input tags (the "still a sketch" colour) */
+  --focus: #0D0D0D;              /* 3 px ink outline + volt halo, visible on every tint (base.css) */
+  --ink-soft: var(--graphite);
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+  --grid-line: color-mix(in oklab, var(--pencil) 18%, transparent); /* graph paper */
+  --grid-size: 28px;
+
+
+  /* Type: 2 families preloaded + Caveat lazy. DM Mono dropped (motion director §4): the "spec" voice is
+     DM Sans uppercase + tabular numbers, via --mono so starter styles keep working. */
+  --display: "Bricolage Grotesque", "Bricolage Fallback", "DM Sans", system-ui, sans-serif;
+  --body:    "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
+  --hand:    "Caveat", "Bradley Hand", "Segoe Print", cursive; /* margin notes only, never essential copy */
+  --mono:    var(--body);
+  --spec-tracking: 0.12em;  /* uppercase spec labels */
+
+  /* Motion. GSAP map: --ease-out expo.out · --ease-in power4.in · --ease-inout power3.inOut */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.7, 0, .84, 0);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 220ms; --t-base: 560ms; --t-slow: 1000ms;
+
+  /* Line weights (CHARACTER.md §2) */
+  --stroke-ink: 2.5px;     /* ink monoline at 390 */
+  --stroke-pencil: 1.25px; /* construction lines */
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(72px, 12vw, 176px);
+  --max: 1440px;
+  --header-h: 56px;
+  --radius-pill: 999px;
+  --radius-card: 14px;   /* X-box / door radius */
+  --border: 2px solid var(--ink);
+  --z-nav: 50; --z-rail: 55; --z-sheet: 60; --z-toast: 70;
+
+  /* Type scale (390 first; the H1 sets "Rohit / Khatri" on 2 lines at 390 with 16 px margins) */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: clamp(18px, 1.1vw + 13px, 21px);
+  --fs-h4: clamp(22px, 1.4vw + 16px, 30px);
+  --fs-h3: clamp(28px, 2.4vw + 18px, 44px);
+  --fs-h2: clamp(40px, 4.6vw + 22px, 88px);
+  --fs-h1: clamp(56px, 17vw, 72px);
+  --fs-note: clamp(20px, 1vw + 16px, 26px); /* Caveat margin notes */
+  --lh-tight: 0.9;
+}
+/* Derived from --bg: re-declared on every tinted section so they resolve against that section's own tint.
+   Character shading (CHARACTER.md §4); skin is never in this list. */
+:root, [data-tint] {
+  --glass: color-mix(in oklab, var(--bg) 80%, transparent);
+  --tee-tint: color-mix(in oklab, var(--tee) 88%, var(--bg));
+  --cloth-shade: color-mix(in oklab, var(--ink) 70%, var(--bg));
+  --rim: color-mix(in oklab, var(--bg) 60%, #fff);
+}
+/* Each chapter's fixed tint (first paint; chapterTint() also writes it inline for any other data-tint value). */
+[data-tint="--t-spec"] { --bg: var(--t-spec); }
+[data-tint="--t-build"] { --bg: var(--t-build); }
+[data-tint="--t-learn"] { --bg: var(--t-learn); }
+[data-tint="--t-share"] { --bg: var(--t-share); }
+[data-tint="--t-workshop"] { --bg: var(--t-workshop); }
+[data-tint="--t-beyond"] { --bg: var(--t-beyond); }
+[data-tint="--t-repeat"] { --bg: var(--t-repeat); }
+
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: clamp(72px, 8.4vw, 136px);
+    --stroke-ink: 3px;
+    --header-h: 64px;
+  }
+}

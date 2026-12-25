@@ -1,0 +1,221 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/collections/all/",
+  "mode": "preview",
+  "date": "2026-11-22T00:01:14.239Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Every mile deserves better feet.\" at 140 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Quick add to bag: Active — Ice Blue, choose your size\" at 394 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Shop Active · ₹5,499\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "56 tracked elements, 22 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (2 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 6304,
+    "screens": 7.5,
+    "overflow": false,
+    "h1": {
+      "text": "Every mile deserves better feet.",
+      "y": 140,
+      "h": 64,
+      "w": 358
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 637,
+      "h": 27,
+      "w": 57
+    },
+    "buyCta": {
+      "text": "Quick add to bag: Active — Ice Blue, choose your size",
+      "tracked": true,
+      "y": 394,
+      "h": 48,
+      "w": 48
+    },
+    "anyCta": {
+      "text": "Quick add to bag: Active — Ice Blue, choose your size",
+      "y": 394,
+      "h": 48,
+      "w": 48
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.5,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 2,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 56,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_whatsapp",
+        "header_bag",
+        "menu_whatsapp",
+        "collection_bar_shop",
+        "collection_filter",
+        "collection_filters_open",
+        "collection_filters_clear",
+        "collection_sort",
+        "collection_filters_apply",
+        "collection_card_sizes",
+        "collection_compare_jump",
+        "collection_notify",
+        "collection_compare_shop",
+        "collection_size_guide",
+        "collection_whatsapp",
+        "collection_bodyscience",
+        "collection_next_shop",
+        "footer_capture_submit",
+        "footer_whatsapp",
+        "footer_notify"
+      ]
+    },
+    "addButtons": 5,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Shop Active · ₹5,499",
+      "h": 65
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 6,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6336,
+    "screens": 7,
+    "overflow": false,
+    "h1": {
+      "text": "Every mile deserves better feet.",
+      "y": 162,
+      "h": 58,
+      "w": 1344
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 805,
+      "h": 28,
+      "w": 60
+    },
+    "buyCta": {
+      "text": "Quick add to bag: Active — Ice Blue, choose your size",
+      "tracked": true,
+      "y": 445,
+      "h": 48,
+      "w": 48
+    },
+    "anyCta": {
+      "text": "Quick add to bag: Active — Ice Blue, choose your size",
+      "y": 445,
+      "h": 48,
+      "w": 48
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.5,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 2,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 56,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_whatsapp",
+        "header_bag",
+        "menu_whatsapp",
+        "collection_bar_shop",
+        "collection_filter",
+        "collection_filters_open",
+        "collection_filters_clear",
+        "collection_sort",
+        "collection_filters_apply",
+        "collection_card_sizes",
+        "collection_compare_jump",
+        "collection_notify",
+        "collection_compare_shop",
+        "collection_size_guide",
+        "collection_whatsapp",
+        "collection_bodyscience",
+        "collection_next_shop",
+        "footer_capture_submit",
+        "footer_whatsapp",
+        "footer_notify"
+      ]
+    },
+    "addButtons": 5,
+    "errors": []
+  }
+}

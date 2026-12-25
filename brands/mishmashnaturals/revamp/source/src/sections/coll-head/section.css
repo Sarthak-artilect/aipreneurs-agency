@@ -1,0 +1,70 @@
+/* Collection 1 · Header: breadcrumb, H1 over the "Shop all" puff, the curated count, the description (3–14) */
+.chead { position: relative; padding-block: 12px 4px; overflow-x: clip; }
+.chead__in { position: relative; isolation: isolate; display: grid; gap: 4px; }
+
+.crumbs__l { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; padding: 0; font: 700 var(--fs-sm)/1.3 var(--body); color: var(--cocoa-soft); }
+.crumbs__l li { display: inline-flex; align-items: center; gap: 6px; }
+/* a full 48 px tap target, drawn as one text line */
+.crumbs__a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -14px; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.crumbs [aria-current] { color: var(--cocoa); }
+
+/* The puff word (decorative, aria-hidden): a soft marigold bubble word with the marigold offset, Nunito 1000.
+   Phones (close-out): its two words stand on two lines in the free space right of the H1's two lines, right-aligned,
+   never over the heading. Desktop (≥ 1024): one line, large, behind the right side of the header. */
+.chead__title { position: relative; isolation: isolate; padding-block: 6px 2px; }
+.chead__puff {
+  position: absolute; z-index: -1; right: 2px; top: 1px; margin: 0;
+  font: 1000 clamp(34px, 10.4vw, 44px)/0.77 var(--body); letter-spacing: -0.03em; color: var(--marigold-soft);
+  text-shadow: 3px 3px 0 color-mix(in oklab, var(--marigold) 70%, var(--marigold-soft)); white-space: nowrap; pointer-events: none; user-select: none;
+}
+.chead__pw { display: inline-block; white-space: nowrap; }
+@media (max-width: 1023px) {
+  .chead__puff .pl { display: grid; justify-items: end; }
+  .chead__puff .pl__sp { display: none; }
+  .chead__puff .pl__c { line-height: 0.77; } /* one puff line per H1 line (30 px × 1.04) */
+}
+.chead__puff .pl__c { --pw: 1000; }
+.chead__h1 { position: relative; font-size: clamp(30px, 3vw + 14px, 58px); line-height: 1.04; max-width: 13ch; }
+.chead__count { position: relative; font: 800 var(--fs-sm)/1.4 var(--body); color: var(--cocoa); } /* paints over the puff, which may reach it on short phones */
+.chead__desc { position: relative; max-width: 62ch; }
+.chead__d { font: 500 16px/1.45 var(--body); color: var(--cocoa); text-wrap: pretty; }
+/* Clamped only when JS can open it; "more" shows only where the clamp cuts */
+html.js .chead__d:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+/* short phones (≤ 700 px tall): one line and "more", so the first card row's prices lift toward the fold (fix round 1);
+   the count line then carries the age, which the one-line clamp hides (close-out) */
+.chead__age { display: none; }
+@media (max-width: 767px) and (max-height: 700px) {
+  html.js .chead__d:not(.is-open) { -webkit-line-clamp: 1; line-clamp: 1; }
+  html.js .chead__age { display: inline; }
+}
+.chead__d:focus { outline: none; }
+.chead__more {
+  position: absolute; right: 0; bottom: -12px; display: inline-flex; align-items: center; gap: 2px; min-height: var(--tap); min-width: var(--tap);
+  padding: 0 0 0 28px; font: 800 var(--fs-sm)/1 var(--body); color: var(--navy); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+  background: linear-gradient(90deg, transparent 0, var(--cream) 22px) 0 50% / 100% 26px no-repeat; /* only behind its own text line: the 48 px tap area never veils the line above */
+}
+.chead__more svg { width: 16px; height: 16px; }
+
+/* The opening (§4.3): the letters wait hidden (3 s safety), then puff 300 → 1000 one by one, once */
+html.js .chead__puff[data-print="wait"] .pl__c { opacity: 0; animation: pl-safety 1ms linear 3s both; }
+.chead__puff[data-print="go"] .pl__c {
+  animation: coll-puff 600ms var(--ease-out) calc(var(--i, 0) * 60ms) both, pl-in 120ms linear calc(var(--i, 0) * 60ms) both;
+}
+@keyframes coll-puff { from { transform: translateY(10px) scale(0.55); --pw: 300; } to { transform: none; --pw: 1000; } }
+
+@media (min-width: 768px) {
+  .chead { padding-block: 20px 8px; }
+  .chead__in { gap: 8px; }
+  .chead__h1 { max-width: none; }
+  .chead__d { font-size: var(--fs-base); }
+  html.js .chead__d:not(.is-open) { -webkit-line-clamp: 2; line-clamp: 2; }
+}
+@media (min-width: 1024px) {
+  .chead { padding-block: 16px 6px; }
+  .chead__title { padding-block: 8px 2px; }
+  .chead__title { position: static; isolation: auto; }
+  .chead__puff { left: auto; right: calc(var(--gutter) + 6px); top: 50%; translate: 0 -50%; font-size: clamp(96px, 8.4vw, 150px); line-height: 0.9; letter-spacing: -0.035em; text-shadow: 6px 6px 0 color-mix(in oklab, var(--marigold) 70%, var(--marigold-soft)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chead__puff[data-print] .pl__c { opacity: 1 !important; animation: none !important; }
+}

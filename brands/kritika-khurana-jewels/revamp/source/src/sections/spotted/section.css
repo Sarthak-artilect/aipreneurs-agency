@@ -1,0 +1,24 @@
+/* Spotted: a swipe rail of on-body frames (phones: snap; desktop: 5 across), then the reviews slot. */
+.spot { overflow: hidden; }
+.spot__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); }
+.spot__head .eyebrow { margin-bottom: var(--s-3); }
+.spot__label { margin-top: var(--s-4); font-size: var(--fs-xs); letter-spacing: .04em; color: var(--ink-soft); }
+.spot__ig .mono { font-size: var(--fs-mono-xs); opacity: .7; }
+.spot .spot__rail { display: flex; gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding: var(--s-6) var(--gutter) var(--s-4); scrollbar-width: none; overscroll-behavior-x: contain; }
+.spot__rail::-webkit-scrollbar { display: none; }
+.spot__rail:focus-visible { outline-offset: -2px; }
+.spot__item { flex: 0 0 58vw; scroll-snap-align: start; }
+.spot__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card); background: var(--lqip, none) center / cover no-repeat, var(--haze); }
+.spot__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease-out); }
+.spot__media:hover img { transform: scale(1.04); }
+.spot__cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--s-3); padding-top: var(--s-2); }
+.spot__name { grid-column: 1 / -1; font: 400 20px/1.1 var(--display); }
+.spot__add { justify-self: end; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 10px; margin-right: -10px; font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; }
+.spot__add span { color: var(--metal); font-size: 1.3em; line-height: 1; }
+.spot__add:hover { color: var(--metal-text); }
+.spot__reviews { display: grid; gap: var(--s-2); margin-top: var(--s-6); padding: var(--s-5); border: 1px dashed var(--line); border-radius: var(--radius-card); max-width: 640px; }
+.spot__reviews .small { color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .spot__item { flex: 1 0 0; min-width: 0; }
+  .spot .spot__rail { padding-inline: max(var(--gutter), (100vw - var(--max)) / 2 + var(--gutter)); }
+}

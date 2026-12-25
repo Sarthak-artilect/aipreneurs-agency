@@ -1,0 +1,341 @@
+{
+  "stylesheets": [
+    "https://fastrr-boost-ui.pickrr.com/assets/styles/shopify.css",
+    "https://exclusivelane.com/undefined",
+    "https://exclusivelane.com/cdn/shop/t/208/assets/slick.1.8.1.min.css?v=99639561323254153231741585787",
+    "https://exclusivelane.com/cdn/shop/t/208/assets/slick.1.8.1.theme.css?v=154572330992693840251741585787",
+    "https://exclusivelane.com/cdn/shop/t/208/assets/theme.css?v=115184008816068047931784710292",
+    "https://exclusivelane.com/cdn/shop/t/208/assets/app_wishlist-king_templates.css?v=20269004198478631331741585787",
+    "https://exclusivelane.com/undefined",
+    "https://exclusivelane.com/undefined"
+  ],
+  "css_bytes": 2068417,
+  "color_vars": {
+    "--colorSmallImageBg": "#ffffff",
+    "--colorSmallImageBgDark": "#f7f7f7",
+    "--colorLargeImageBg": "#e7e7e7",
+    "--colorLargeImageBgLight": "#ffffff",
+    "--wk-link--color": "white",
+    "--wk-button--color": "currentColor",
+    "--wk-button__icon--color": "currentColor",
+    "--wk-product-form__submit--background": "var(--colorBtnPrimary)",
+    "--wk-product-form__submit--color": "var(--colorBtnPrimaryText)",
+    "--wk-share-button--color": "white",
+    "--wk-share-button--background": "black",
+    "--colorBtnPrimary": "#000000",
+    "--colorBtnPrimaryLight": "#1a1a1a",
+    "--colorBtnPrimaryDim": "#000000",
+    "--colorBtnPrimaryText": "#ffffff",
+    "--colorCartDot": "#ba4444",
+    "--colorCartDotText": "#fff",
+    "--colorLink": "#000000",
+    "--colorTextBody": "#000000",
+    "--colorPrice": "#1c1d1d",
+    "--colorTextSavings": "#ba4444",
+    "--colorSaleTag": "#ba4444",
+    "--colorSaleTagText": "#ffffff",
+    "--colorBody": "#ffffff",
+    "--colorBodyDim": "#f2f2f2",
+    "--colorFooter": "#f9f9fb",
+    "--colorFooterBorder": "#e7e7e7",
+    "--colorFooterText": "#242430",
+    "--colorBorder": "#000000",
+    "--colorNav": "#fff",
+    "--colorNavText": "#000000",
+    "--colorToolbar": "#111111",
+    "--colorToolbarText": "#ffffff",
+    "--colorNavSearch": "#fff",
+    "--colorModalBg": "#e0e0e0",
+    "--colorScheme1Text": "#000000",
+    "--colorScheme1Bg": "#ffffff",
+    "--colorScheme2Text": "#ffffff",
+    "--colorScheme2Bg": "#acc6c3",
+    "--colorScheme3Text": "#000000",
+    "--colorScheme3Bg": "#ffffff",
+    "--color-body-text": "#000000",
+    "--color-body": "#ffffff",
+    "--color-bg": "#ffffff"
+  },
+  "font_vars": {},
+  "spacing_vars": {
+    "--typeHeaderSpacing": "0.0em",
+    "--typeBaseSpacing": "0.0em",
+    "--btnPadding": "11px 20px",
+    "--productTileMargin": "0%",
+    "--collectionTileMargin": "0%",
+    "--header-padding-bottom": "0",
+    "--pageTopPadding": "35px",
+    "--pageWidthPadding": "40px",
+    "--indexSectionPadding": "60px",
+    "--textFrameMargin": "10px"
+  },
+  "radius_vars": {
+    "--buttonRadius": "0px"
+  },
+  "button_vars": {
+    "--buttonRadius": "0px",
+    "--btnPadding": "11px 20px",
+    "--wk-button--color": "currentColor",
+    "--wk-button__icon--color": "currentColor",
+    "--wk-button__icon--size": "17px",
+    "--wk-share-button--color": "white",
+    "--wk-share-button--background": "black",
+    "--wk-share-button--size": "26px",
+    "--colorBtnPrimary": "#000000",
+    "--colorBtnPrimaryLight": "#1a1a1a",
+    "--colorBtnPrimaryDim": "#000000",
+    "--colorBtnPrimaryText": "#ffffff"
+  },
+  "font_faces": [
+    "Montserrat",
+    "FontAwesome",
+    "JudgemeStar",
+    "slick"
+  ],
+  "font_families_used": [
+    [
+      "Montserrat",
+      20
+    ],
+    [
+      "var(--typeBasePrimary),var(--typeBaseFallback)",
+      11
+    ],
+    [
+      "'JudgemeStar'",
+      8
+    ],
+    [
+      "\"Work Sans\",\"HelveticaNeue\",\"Helvetica Neue\",sans-serif",
+      8
+    ],
+    [
+      "inherit",
+      4
+    ],
+    [
+      "'FontAwesome'",
+      4
+    ],
+    [
+      "\"Work Sans\", sans-serif",
+      4
+    ],
+    [
+      "Work Sans,\"HelveticaNeue\",\"Helvetica Neue\",sans-serif",
+      4
+    ],
+    [
+      "inherit !important",
+      4
+    ],
+    [
+      "var(--typeHeaderPrimary),var(--typeHeaderFallback)",
+      4
+    ],
+    [
+      "Helvetica, sans-serif",
+      3
+    ],
+    [
+      "Sans-Serif",
+      3
+    ],
+    [
+      "slick",
+      3
+    ],
+    [
+      "\"object-fit: cover\"",
+      2
+    ],
+    [
+      "\"Open Sans\", sans-serif",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#000",
+      240
+    ],
+    [
+      "#000000",
+      175
+    ],
+    [
+      "#ffffff",
+      127
+    ],
+    [
+      "#fff",
+      68
+    ],
+    [
+      "#108474",
+      48
+    ],
+    [
+      "#fbcd0a",
+      29
+    ],
+    [
+      "#111111",
+      20
+    ],
+    [
+      "#eee",
+      13
+    ],
+    [
+      "#6371c7",
+      13
+    ],
+    [
+      "#333",
+      13
+    ],
+    [
+      "#ccc",
+      12
+    ],
+    [
+      "#ba4444",
+      12
+    ],
+    [
+      "#fafafa",
+      11
+    ],
+    [
+      "#989898",
+      10
+    ],
+    [
+      "#f9fafb",
+      9
+    ],
+    [
+      "#7b7b7b",
+      9
+    ],
+    [
+      "#f9f9f9",
+      9
+    ],
+    [
+      "#444",
+      9
+    ],
+    [
+      "#e3dfdf",
+      8
+    ],
+    [
+      "#e7e7e7",
+      7
+    ],
+    [
+      "#999",
+      7
+    ],
+    [
+      "#557b97",
+      7
+    ],
+    [
+      "#3f4eae",
+      7
+    ],
+    [
+      "#b12704",
+      7
+    ],
+    [
+      "#b6b6b6",
+      7
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "12px",
+      29
+    ],
+    [
+      "14px",
+      27
+    ],
+    [
+      "calc(var(--typeBaseSize) + 2px)",
+      18
+    ],
+    [
+      "10px",
+      15
+    ],
+    [
+      "19.35px",
+      12
+    ],
+    [
+      "45px",
+      12
+    ],
+    [
+      "0.8em",
+      11
+    ],
+    [
+      "1em",
+      10
+    ],
+    [
+      "18px",
+      9
+    ],
+    [
+      "calc(var(--typeBaseSize) + 1px)",
+      9
+    ],
+    [
+      "var(--typeBaseSize)",
+      8
+    ],
+    [
+      "calc(var(--typeBaseSize) - 3px)",
+      8
+    ],
+    [
+      "21px",
+      7
+    ],
+    [
+      "16px",
+      7
+    ],
+    [
+      "1.5em",
+      6
+    ],
+    [
+      "calc(var(--typeBaseSize)*0.85)",
+      6
+    ],
+    [
+      "11px",
+      6
+    ],
+    [
+      "15px",
+      5
+    ],
+    [
+      "30px",
+      5
+    ],
+    [
+      "calc(var(--typeBaseSize) - 1px)",
+      5
+    ]
+  ]
+}

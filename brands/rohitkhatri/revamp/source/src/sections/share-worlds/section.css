@@ -1,0 +1,51 @@
+/* 03 SHARE. Phone first: full-width bands, prop above the words; two 9:16 reel slots + a "reels pending" chip.
+   >= 1024: bands alternate left/right with the prop on the outer edge. */
+.share { overflow-x: clip; }
+.share__kicker span { color: var(--ink); }
+.share__title, .open__title, .proof__title { font: 800 var(--fs-h2)/0.95 var(--display); letter-spacing: -0.03em; }
+.share__bands { list-style: none; padding: 0; display: grid; gap: var(--s-5); margin-top: var(--s-7); }
+.band { position: relative; isolation: isolate; border: var(--border); border-radius: var(--radius-card); padding: var(--s-6) var(--s-5); display: grid; gap: var(--s-4); }
+.band__fill { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--band-tint); }
+.band--content .band__fill { background: var(--ink); }
+.band--content { color: var(--paper); }
+.band--content .needs-input { color: var(--volt); border-color: var(--volt); background: transparent; }
+.band--content .spec { color: color-mix(in oklab, var(--paper) 75%, var(--ink)); }
+.band__prop { width: 84px; height: 84px; overflow: visible; }
+.band__prop circle { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.band__prop path { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.band__n { color: var(--graphite); }
+.band__name { font: 800 var(--fs-h3)/1 var(--display); letter-spacing: -0.02em; margin: var(--s-2) 0 var(--s-4); }
+.band__dl { display: grid; gap: var(--s-3); }
+.band__dl dt { color: var(--graphite); margin-bottom: 2px; }
+.band__dl dd { margin: 0; max-width: 56ch; }
+.band__act {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s-5); margin-top: var(--s-5);
+  border-radius: var(--radius-pill); background: var(--ink); color: var(--volt); font: 700 var(--fs-sm)/1 var(--body);
+}
+.band__act--todo { background: none; color: inherit; padding: 0; min-height: 0; }
+.share__all { margin-top: var(--s-6); }
+
+.creator { margin-top: var(--section-y); }
+.creator__title { font: 800 var(--fs-h3)/1 var(--display); letter-spacing: -0.02em; }
+.creator__row { list-style: none; padding: 0; margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); font-size: var(--fs-sm); }
+.creator__item { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.creator__k { font-weight: 700; }
+.creator__link { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+/* Phone: unconfirmed worlds collapse their three fields into one chip (the URL chip stays as the action). */
+.band__collapsed { display: none; }
+@media (max-width: 1023.98px) {
+  .band__dl--todo { display: none; }
+  .band__collapsed { display: block; }
+  .band__name { font-size: clamp(26px, 7.2vw, 34px); text-wrap: balance; }
+}
+/* Placeholders in bands and links: one 12 px line, never a block (full text in the title attribute). */
+.share .needs-input { display: inline-block; max-width: 100%; vertical-align: bottom; font-size: 12px; line-height: 1.5; padding: 0 0.45em; border-width: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (min-width: 1024px) {
+  .share .container { padding-left: calc(var(--gutter) + 24px); }
+  .band { grid-template-columns: 140px minmax(0, 1fr); align-items: start; padding: var(--s-7) var(--s-7); column-gap: var(--s-7); width: 88%; }
+  .band:nth-child(even) { justify-self: end; grid-template-columns: minmax(0, 1fr) 140px; }
+  .band:nth-child(even) .band__prop { order: 2; }
+  .band__prop { width: 140px; height: 140px; }
+  .band__dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+}

@@ -1,0 +1,272 @@
+{
+  "at": "2026-10-31T03:26:04.897Z",
+  "pass": true,
+  "failed": 0,
+  "results": [
+    {
+      "name": "build",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "isolation",
+      "pass": true,
+      "detail": "Isolation PASS: 1 real view(s) + 1 test view, 6 projects, 4 files"
+    },
+    {
+      "name": "content-parity",
+      "pass": true,
+      "detail": "rohit: 108 strings, 26 marked metrics, 0 problems | Content parity PASS"
+    },
+    {
+      "name": "budget inline JS",
+      "pass": true,
+      "detail": "4737 B (≤5200)"
+    },
+    {
+      "name": "budget inline JS gz",
+      "pass": true,
+      "detail": "2598 B (≤2600)"
+    },
+    {
+      "name": "budget HTML",
+      "pass": true,
+      "detail": "59641 B (≤61440)"
+    },
+    {
+      "name": "budget HTML gz",
+      "pass": true,
+      "detail": "19344 B (≤20000)"
+    },
+    {
+      "name": "overflow phone",
+      "pass": true,
+      "detail": "0 px"
+    },
+    {
+      "name": "page errors phone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "third-party requests phone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tap targets ≥ 44 px on phone",
+      "pass": true,
+      "detail": "0 too small"
+    },
+    {
+      "name": "overflow desktop",
+      "pass": true,
+      "detail": "0 px"
+    },
+    {
+      "name": "page errors desktop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "third-party requests desktop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "words phone",
+      "pass": true,
+      "detail": "211 (≤225), first screen 111 (target 110, recorded, not gated)"
+    },
+    {
+      "name": "screens phone",
+      "pass": true,
+      "detail": "2.74 (≤2.75)"
+    },
+    {
+      "name": "words desktop",
+      "pass": true,
+      "detail": "211 (≤225), first screen 128 (target 110, recorded, not gated)"
+    },
+    {
+      "name": "screens desktop",
+      "pass": true,
+      "detail": "2.05 (≤2.4)"
+    },
+    {
+      "name": "nothing hidden: no-js",
+      "pass": true,
+      "detail": "0 hidden"
+    },
+    {
+      "name": "nothing hidden: reduced-motion",
+      "pass": true,
+      "detail": "0 hidden"
+    },
+    {
+      "name": "clock 2026-10-30",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clock 2026-10-31",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clock 2026-11-01",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clock 2026-11-03",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clock 2026-11-10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clock 2026-12-01",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture one-project",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture eight-projects",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture nine-projects",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture twelve-projects",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture all-done",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture week-only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture past-eta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture three-now",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture one-step",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture far-eta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture seven-steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture owner-fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "impact phone",
+      "pass": true,
+      "detail": "median travel 537 px (≥140), 27/27 tiles moved, 0 left at the end, 33.6% pixels (not gated)"
+    },
+    {
+      "name": "impact desktop",
+      "pass": true,
+      "detail": "median travel 788 px (≥350), 27/27 tiles moved, 0 left at the end, 27.4% pixels (not gated)"
+    },
+    {
+      "name": "scroll range phone",
+      "pass": true,
+      "detail": "s0 84, s1 930, 846 px (≥600), 27 of 27 tiles in flight at peak"
+    },
+    {
+      "name": "no tile on text phone",
+      "pass": true,
+      "detail": "0 hits"
+    },
+    {
+      "name": "scroll range short phone",
+      "pass": true,
+      "detail": "s0 264, s1 930, 666 px (≥600), 27 of 27 tiles in flight at peak"
+    },
+    {
+      "name": "no tile on text short phone",
+      "pass": true,
+      "detail": "0 hits"
+    },
+    {
+      "name": "scroll range desktop",
+      "pass": true,
+      "detail": "s0 30, s1 636, 606 px (≥400), 27 of 27 tiles in flight at peak"
+    },
+    {
+      "name": "no tile on text desktop",
+      "pass": true,
+      "detail": "0 hits"
+    },
+    {
+      "name": "scroll range wide",
+      "pass": true,
+      "detail": "s0 30, s1 636, 606 px (≥400), 27 of 27 tiles in flight at peak"
+    },
+    {
+      "name": "no tile on text wide",
+      "pass": true,
+      "detail": "0 hits"
+    },
+    {
+      "name": "scroll range tall",
+      "pass": true,
+      "detail": "s0 30, s1 534, 504 px (≥400), 27 of 27 tiles in flight at peak"
+    },
+    {
+      "name": "no tile on text tall",
+      "pass": true,
+      "detail": "0 hits"
+    },
+    {
+      "name": "motion parity",
+      "pass": true,
+      "detail": "    t-all                           125 →    129   pixels 0.0 % → 0.0 %     page                              1 →      1   pixels 0.0 % → 0.0 %   report: <workspace>/01_Projects/sarthak-work-revamp/clients/sarthak-work/audit/gates/motion-parity/home.json  filmstrip: <workspace>/01_Projects/sarthak-work-revamp/clients/sarthak-work/audit/gates/motion-parity/home.jpg"
+    },
+    {
+      "name": "lighthouse mobile",
+      "pass": true,
+      "detail": "perf 100 a11y 100 LCP 1023 ms CLS 0"
+    },
+    {
+      "name": "lighthouse desktop",
+      "pass": true,
+      "detail": "perf 100 a11y 100 LCP 255 ms CLS 0"
+    }
+  ]
+}

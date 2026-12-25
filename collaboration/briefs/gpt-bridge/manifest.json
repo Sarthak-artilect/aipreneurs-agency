@@ -1,0 +1,42 @@
+{
+ "schema": "gpt-manifest/1",
+ "project_id": "aipreneurs-agency",
+ "current_context": "ctx-20261208T091432Z-a78ce5",
+ "consults": [
+  "cons-20261223T123622Z-3ce0a0",
+  "cons-20261210T114201Z-6f7b83"
+ ],
+ "history": [
+  {
+   "id": "cons-20261223T123622Z-3ce0a0",
+   "kind": "consult",
+   "sha256": "1b3dab38ce1126a7e0e9eff4ae488c132d5582cc04133f84dd040fbb8b0c3779",
+   "words": 863,
+   "published": "2026-12-23T18:06:36+05:30",
+   "handoff_snapshot": "snap-20261223T123457Z-74a1da",
+   "topic": "first-scroll motion for the home page's second section (Version C, Today): premium, attention-grabbing, not laggy",
+   "file": "gpt/snapshots/cons-20261223T123622Z-3ce0a0.md"
+  },
+  {
+   "id": "cons-20261210T114201Z-6f7b83",
+   "kind": "consult",
+   "sha256": "5641b40e82bb0f06ed91c9999efb37b6d6e4df54247f18714412f7d2c639f8d5",
+   "words": 956,
+   "published": "2026-12-10T17:12:54+05:30",
+   "handoff_snapshot": "snap-20261210T112304Z-d1e4ee",
+   "topic": "Agency site hero: the owner prefers version C, dislikes B, and has an idea of their own. Help shape that idea into one final hero direction and a brief Claude can build.",
+   "file": "gpt/snapshots/cons-20261210T114201Z-6f7b83.md"
+  },
+  {
+   "id": "ctx-20261208T091432Z-a78ce5",
+   "kind": "context",
+   "sha256": "dd1cf23588297108b2b55d9d0b0f14c4e9c1d031e07aa23dedab83cf3c61c925",
+   "words": 1487,
+   "published": "2026-12-08T14:45:54+05:30",
+   "handoff_snapshot": "snap-20261208T091426Z-026949",
+   "topic": null,
+   "file": "gpt/snapshots/ctx-20261208T091432Z-a78ce5.md"
+  }
+ ],
+ "updated": "2026-12-23T18:06:36+05:30"
+}

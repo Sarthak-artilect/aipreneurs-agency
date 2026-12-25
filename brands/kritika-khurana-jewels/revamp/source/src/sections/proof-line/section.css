@@ -1,0 +1,26 @@
+/* Proof line: founder reach + press, in the metal hairline language of the trust strip. */
+.proof { display: grid; gap: var(--s-2); color: var(--ink); font-size: var(--fs-sm); line-height: 1.45; }
+.proof p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s-3); }
+.proof__k { flex: none; min-width: 9.5ch; font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.proof__v { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.proof__name { font: 400 1.25em/1 var(--display); letter-spacing: -0.01em; }
+.proof__n { color: var(--metal-text); font-size: var(--fs-sm); }
+.proof__unit { color: var(--ink-soft); }
+.proof__sep { color: var(--ink-soft); }
+.proof a { display: inline-block; padding-block: 10px; margin-block: -10px; } /* 44 px tap height, no layout shift */
+
+/* PDP: a ruled block right after "Why Kritika Khurana Jewels" */
+.proof--line { padding: var(--s-4) 0; border-block: 1px solid var(--line); }
+
+/* Top of a collection: one quiet row under the intro */
+.proof--bar { gap: 6px; font-size: 13px; }
+.proof--bar .proof__name { font-size: 1.2em; }
+
+/* Collection grid interstitial: full width, larger, centred between rows */
+.proof--tile { justify-items: center; text-align: center; gap: var(--s-3); padding: var(--s-6) var(--s-3); border-block: 1px solid var(--line); }
+.proof--tile p { justify-content: center; }
+.proof--tile .proof__name { font-size: clamp(28px, 2.4vw + 18px, 44px); }
+.proof--tile .proof__n { font-size: var(--fs-lg); }
+.proof__quote { max-width: 40ch; font: italic 400 var(--fs-lg)/1.35 var(--display); color: var(--ink-soft); }
+.proof__quote q { quotes: "“" "”"; }
+.proof__quote .mono { margin-left: 6px; font-style: normal; font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; }

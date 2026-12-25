@@ -1,0 +1,4 @@
+/* Trust strip under the hero (shared .trust styles in base.css). Bright: paper cells on a bottle hairline. */
+.home-trust { position: relative; z-index: 1; background: var(--paper); }
+.home-trust__in { max-width: var(--max); margin-inline: auto; }
+@media (min-width: 768px) { .home-trust .trust__i { min-height: 72px; } }

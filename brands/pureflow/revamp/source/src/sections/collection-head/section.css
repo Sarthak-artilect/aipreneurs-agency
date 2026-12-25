@@ -1,0 +1,81 @@
+/* Collection head (DESIGN-DIRECTION §5 Collection 1, §4.2 collection variant). Compact: the first row of cards must sit
+   inside the first screen (CRO-SPEC §5: phone price ≤ ~620 at 390 × 844, visible at 390 × 664; desktop price ≤ 760 at
+   1440 × 900). Its first-paint rules are also inlined in collections/frontpage/index.html (prerendered, critical CSS).
+   One row: crumb (+ the count on phones) · count line and description from 768 px. Then the passage, full bleed: the
+   words are the h1; the pouches stand on its bottom edge. Phones: 3 words stacked, pouches in a row under them. Desktop:
+   one line, each pouch under its word. */
+.chead { position: relative; padding-top: var(--s-2); }
+.chead__in { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--s-3); }
+.chead__crumb ol { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); margin: 0; padding: 0; font: 500 var(--fs-sm)/1.4 var(--body); color: var(--ink-2); }
+.chead__crumb li + li::before { content: "/"; margin-right: var(--s-2); color: var(--ink-2); }
+.chead__crumb a { color: var(--tide); text-decoration: underline; text-underline-offset: .2em; }
+.chead__crumb [aria-current] { color: var(--ink); }
+.chead__n { font: 500 var(--fs-sm)/1.4 var(--mono); font-stretch: 87.5%; color: var(--ink); white-space: nowrap; }
+/* Phones: the count line is read by screen readers only (the count is shown in the crumb row); the description closes the grid. */
+.chead__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.chead__desc { display: none; }
+.chead__count .t-mono { font-weight: 500; white-space: nowrap; }
+
+/* ---- The passage: full bleed, fixed height, so nothing below it ever moves. ----
+   --fs word size, --pw pouch width (the cut-outs are 320 × 211: visible height .66 × width). The surface opens from the
+   centre (scaleX, transform only); the words widen on wdth with a fixed font-size (width changes, never height); the
+   pouches move by `translate` from --t (1 = overlapped at the centre, 0 = in place). Phones at 390: words 26 px, three
+   lines × .9 = 70 px; pouches 97 px; channel 150. At 360: 24 px, 71 px pouches, channel 128. */
+.chead__channel {
+  --fs: clamp(24px, 6.67vw, 32px); --pw: clamp(64px, calc(86.7vw - 241px), 112px); --pad: 10px; --gap: 6px;
+  position: relative; height: calc(var(--pad) + 2.7 * var(--fs) + var(--gap) + .66 * var(--pw)); margin-top: var(--s-2);
+  display: grid; justify-items: center; align-items: start; padding-top: var(--pad);
+  overflow: hidden; contain: layout paint; isolation: isolate;
+}
+.chead__surface { position: absolute; inset: 0; z-index: -1; background: var(--flow); transform-origin: 50% 50%; will-change: transform; }
+html.js .chead__surface { transform: scaleX(.3); } /* the narrow passage at first paint; the opening owns it from here */
+.chead__words {
+  --t: 0; display: grid; justify-items: center; margin: 0; color: var(--ink);
+  font-family: var(--display); font-weight: 900; font-size: var(--fs); line-height: .9; letter-spacing: -0.01em; text-transform: uppercase;
+  white-space: nowrap; font-variation-settings: "wdth" 125;
+}
+html.js .chead__words { --t: 1; font-variation-settings: "wdth" 62; }
+.chead__w { display: block; }
+.chead__sep { display: none; }
+/* Phones: a row of three under the stacked words, centred in thirds of the content width. */
+.chead__pouch {
+  --col: calc((100vw - 2 * var(--gutter)) / 3);
+  position: absolute; bottom: 0; left: calc(var(--gutter) + var(--col) * .5 - var(--pw) / 2); width: var(--pw); height: auto; max-width: none;
+  translate: calc(var(--t) * var(--dx, 0px)) 0; scale: calc(1 - .08 * var(--t)); transform-origin: 50% 100%;
+}
+.chead__pouch[data-i="0"] { --dx: calc(var(--col) * .85); z-index: 3; }
+.chead__pouch[data-i="1"] { left: calc(50% - var(--pw) / 2); z-index: 2; }
+.chead__pouch[data-i="2"] { left: calc(100% - var(--gutter) - var(--col) * .5 - var(--pw) / 2); --dx: calc(var(--col) * -.85); z-index: 1; }
+
+@media (min-width: 768px) {
+  .chead { padding-top: var(--s-3); }
+  .chead__in { flex-wrap: nowrap; gap: var(--s-6); }
+  .chead__n { display: none; }
+  .chead__crumb { flex: none; }
+  /* Count line + description: one paragraph to the right of the crumb, up to two lines. */
+  .chead__text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+    max-width: 78ch; font: 400 var(--fs-sm)/1.5 var(--body); color: var(--ink-2); text-align: right; text-wrap: pretty; }
+  .chead__count { color: var(--ink); font-weight: 500; }
+  .chead__desc { display: inline; }
+  /* One line of words, ~1030 px wide at 1440 when open (18.7 em at wdth 125); each pouch stands under its word. */
+  .chead__channel { --fs: clamp(36px, 3.8vw, 68px); --pw: clamp(100px, 10vw, 168px); --pad: 14px; --gap: 8px; height: calc(var(--pad) + .8 * var(--fs) + var(--gap) + .66 * var(--pw)); margin-top: var(--s-3); }
+  .chead__words { display: flex; align-items: flex-start; gap: .28em; line-height: .8; }
+  .chead__sep { display: inline; }
+  /* Each pouch stands under its word, placed from the channel's centre (bottom edge), so the parting is transform only and
+     never a layout shift: --x is the word's measured centre at wdth 125 (−6.26 · −0.08 · 6.18 em); --dx brings it to 15 %
+     of that at the start (overlapped at the centre). */
+  .chead__pouch[data-i] { left: calc(50% + var(--x) - var(--pw) / 2); --dx: calc(var(--x) * -.85); }
+  .chead__pouch[data-i="0"] { --x: -6.26em; }
+  .chead__pouch[data-i="1"] { --x: -0.08em; }
+  .chead__pouch[data-i="2"] { --x: 6.18em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .chead__surface { transform: none; }
+  html.js .chead__words { --t: 0; font-variation-settings: "wdth" 100; }
+}
+/* Reduced motion from 768 px: the words stay at wdth 100, so the pouches stand under those centres (±5.29 · 5.23 em). */
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  html.js .chead__pouch[data-i="0"] { --x: -5.29em; }
+  html.js .chead__pouch[data-i="1"] { --x: -0.06em; }
+  html.js .chead__pouch[data-i="2"] { --x: 5.23em; }
+}

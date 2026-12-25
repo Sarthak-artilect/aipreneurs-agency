@@ -1,0 +1,22 @@
+/* The Eclipse overlay (built by lib/sky.js). */
+.eclipse { position: fixed; inset: 0; z-index: var(--z-eclipse); pointer-events: none; contain: strict; }
+.eclipse__veil { position: absolute; inset: 0; background: color-mix(in oklab, var(--bg) 70%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.eclipse__stage { position: absolute; left: 50%; top: 50%; width: min(42vmin, 320px); aspect-ratio: 1; translate: -50% -50%; }
+.eclipse__sun, .eclipse__moon { position: absolute; inset: 0; border-radius: 50%; }
+.eclipse__sun {
+  --corona: 0;
+  background: radial-gradient(circle at 38% 34%, #f6d58c 0%, var(--sol-gold) 46%, var(--sol-ember) 100%);
+  box-shadow:
+    0 0 calc(20px + 90px * var(--corona)) calc(4px + 26px * var(--corona)) color-mix(in oklab, var(--sol-gold) 70%, transparent),
+    0 0 calc(160px * var(--corona)) calc(40px * var(--corona)) color-mix(in oklab, #fff3d6 40%, transparent);
+}
+.eclipse__moon {
+  opacity: 0;
+  background: radial-gradient(circle at 62% 38%, #1a1d27 0%, var(--luna-bg) 70%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--luna-silver) 45%, transparent);
+}
+.eclipse__cover { position: absolute; inset: 0; clip-path: circle(0% at 50% 50%); }
+
+/* Sections that carry their own sky ([data-sky] pinned, or [data-sky-follow] = the visitor's chosen sky)
+   paint their own surface, so the page reads the same in a full-page capture and a live scroll. */
+:where([data-sky-follow]) { background-color: var(--bg); color: var(--ink); transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out); }

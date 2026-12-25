@@ -1,0 +1,210 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "http://localhost:4327/products/recode-velvet-vibes-lip-crayon-1-5-g/",
+  "mode": "preview",
+  "date": "2026-11-15T16:57:46.911Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Velvet Vibes Lip Crayon\" at 396 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹299 at 433 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Add to bag · ₹299\" at 639 px = 0.8 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag · ₹299\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "28 tracked elements, 14 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 5822,
+    "screens": 6.9,
+    "overflow": false,
+    "h1": {
+      "text": "Velvet Vibes Lip Crayon",
+      "y": 396,
+      "h": 26,
+      "w": 237
+    },
+    "price": {
+      "text": "₹299",
+      "y": 433,
+      "h": 24,
+      "w": 358
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹299",
+      "tracked": true,
+      "y": 639,
+      "h": 52,
+      "w": 240
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹299",
+      "y": 639,
+      "h": 52,
+      "w": 240
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 39,
+    "tracked": {
+      "count": 28,
+      "events": [
+        "nav_tab",
+        "header_search_open",
+        "header_bag_open",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_whatsapp",
+        "pdp_pairs_add",
+        "pdp_end_lips",
+        "footer_whatsapp",
+        "footer_call",
+        "footer_email",
+        "footer_track_order",
+        "pdp_bar_add_to_bag"
+      ]
+    },
+    "addButtons": 6,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag · ₹299",
+      "h": 69
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 4455,
+    "screens": 5,
+    "overflow": false,
+    "h1": {
+      "text": "Velvet Vibes Lip Crayon",
+      "y": 194,
+      "h": 98,
+      "w": 416
+    },
+    "price": {
+      "text": "₹299",
+      "y": 304,
+      "h": 31,
+      "w": 535
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹299",
+      "tracked": true,
+      "y": 562,
+      "h": 52,
+      "w": 413
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹299",
+      "y": 562,
+      "h": 52,
+      "w": 413
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.6,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 39,
+    "tracked": {
+      "count": 28,
+      "events": [
+        "nav_tab",
+        "header_search_open",
+        "header_bag_open",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_whatsapp",
+        "pdp_pairs_add",
+        "pdp_end_lips",
+        "footer_whatsapp",
+        "footer_call",
+        "footer_email",
+        "footer_track_order",
+        "pdp_bar_add_to_bag"
+      ]
+    },
+    "addButtons": 6,
+    "errors": []
+  }
+}

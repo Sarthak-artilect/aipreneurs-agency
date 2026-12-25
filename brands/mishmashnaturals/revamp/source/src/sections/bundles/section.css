@@ -1,0 +1,58 @@
+/* Collection 6 · Pouch bundles (kit + pouch = the set, with the computed difference) + the Buy 1 Get 1 offer block */
+.bund { background: linear-gradient(180deg, color-mix(in oklab, var(--mint) 26%, var(--cream)) 0, color-mix(in oklab, var(--pink) 30%, var(--cream)) 100%); }
+.bund__head { display: grid; gap: 8px; margin-bottom: var(--s-5); }
+.bund__eyebrow { display: flex; align-items: center; gap: 8px; }
+.bund__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--rb-blue); box-shadow: 0 0 0 2px var(--cream), 0 0 0 3px var(--line-strong); }
+.bund__h { max-width: 18ch; }
+.bund__note { font: 700 var(--fs-sm)/1.4 var(--body); color: var(--cocoa); }
+
+.bund__grid { display: grid; gap: 14px; align-items: stretch; }
+.bund__card { position: relative; display: grid; gap: 14px; padding: 16px; border-radius: var(--radius-card); background: var(--canvas); }
+.bund__card::before { content: ""; position: absolute; inset: 4px; border: var(--stitch); border-radius: 21px; pointer-events: none; }
+.bund__sum { position: relative; display: flex; align-items: center; gap: 8px; }
+.bund__tile { display: block; width: 104px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--pink); }
+.bund__tile[data-ground="peach"] { background: var(--peach); }
+.bund__tile img { width: 100%; height: 100%; object-fit: cover; }
+.bund__tile--pouch { display: grid; place-items: center; background: var(--stage); }
+.bund__tile--pouch img { width: 88%; height: auto; object-fit: contain; }
+.bund__op { font: 1000 30px/1 var(--body); color: var(--cocoa); }
+.bund__txt { position: relative; display: grid; gap: 6px; align-content: start; }
+.bund__name a { color: var(--cocoa); }
+.bund__meta { font: 700 var(--fs-sm)/1.35 var(--body); color: var(--cocoa-soft); }
+.bund__meta .t-rating { color: var(--cocoa); }
+.bund__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.bund__less { font: 600 var(--fs-sm)/1.45 var(--body); }
+.bund__less a {
+  /* a ≥ 44 px tap area around an inline link, drawn as text (close-out) */
+  display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--navy);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+}
+.bund__add { justify-self: start; margin-top: 4px; }
+.bund__policy { margin-top: var(--s-5); max-width: 62ch; }
+
+/* The offer block: a marigold coupon, never a product card */
+.offer { position: relative; display: grid; gap: 8px; align-content: start; padding: 20px 18px; border-radius: var(--radius-card); background: var(--marigold); color: var(--cocoa); }
+.offer::before { content: ""; position: absolute; inset: 5px; border: 2px dashed color-mix(in oklab, var(--cocoa) 30%, transparent); border-radius: 20px; pointer-events: none; }
+.offer__code { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--cream); font: 800 var(--fs-sm)/1.2 var(--body); }
+.offer__code .num { font-weight: 900; letter-spacing: 0.04em; color: var(--navy); }
+.offer__k { color: var(--cocoa-soft); }
+.offer__h { position: relative; font: 400 var(--fs-h4)/1.15 var(--display); }
+.offer__d { position: relative; font: 600 var(--fs-base)/1.45 var(--body); }
+.offer__terms, .offer__link { position: relative; }
+.offer__terms .needs-input { color: var(--cocoa); background: color-mix(in oklab, var(--cream) 55%, transparent); }
+.offer__link { color: var(--cocoa); justify-self: start; }
+
+@media (min-width: 768px) {
+  .bund__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .bund__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--s-6); }
+  .bund__eyebrow { grid-column: 1 / -1; }
+  .bund__note { justify-self: end; text-align: right; }
+  .bund__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.78fr); gap: 20px; }
+  .offer { grid-column: auto; padding: 26px 24px; }
+  .bund__card { padding: 20px; }
+  .bund__tile { width: 120px; }
+}
+.bund.section { padding-top: var(--s-7); }

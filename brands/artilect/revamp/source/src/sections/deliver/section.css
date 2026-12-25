@@ -1,0 +1,21 @@
+/* How we deliver (§5.7): Sand, vertical list, Ochre rules (lines only, never text on Sand) */
+.deliver { position: relative; z-index: 3; background: var(--bg); color: var(--ink); padding-block: 72px 80px; }
+.deliver__head { display: grid; gap: 14px; }
+.deliver__lead { font: var(--w-head) var(--fs-meaning)/1.15 var(--sans); letter-spacing: var(--track); }
+.deliver__steps { margin-top: 36px; }
+.step { display: grid; gap: 8px; padding-block: 22px 24px; border-top: 2px solid var(--ochre); }
+.step:last-child { border-bottom: 2px solid var(--ochre); }
+.step__dur { font: var(--w-head) var(--fs-figure)/1 var(--sans); letter-spacing: var(--track); }
+.step__body { display: grid; gap: 4px; }
+.step__title { display: flex; gap: 12px; align-items: baseline; font: 500 18px/1.25 var(--body); letter-spacing: 0; }
+.step__n { font: 400 12px/1 var(--mono); letter-spacing: var(--track-mono); color: var(--ink-soft); min-width: 1.6em; } /* step numbers: Geist Mono */
+.step__sum { font: 400 16px/1.5 var(--body); color: var(--ink-soft); max-width: 40ch; }
+@media (min-width: 768px) {
+  .deliver { padding-block: 128px 136px; }
+  .deliver__head { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 40px; }
+  .deliver__lead { padding-bottom: 6px; }
+  .deliver__steps { margin-top: 64px; }
+  .step { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 40px; padding-block: 26px 22px; }
+  .step__title { font-size: 20px; }
+  .step__sum { font-size: var(--fs-lg); }
+}

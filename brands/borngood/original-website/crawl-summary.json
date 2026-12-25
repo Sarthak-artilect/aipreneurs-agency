@@ -1,0 +1,81 @@
+{
+  "origin": "https://www.borngood.in",
+  "slug": "borngood",
+  "platform": "shopify",
+  "started": "2026-11-15T12:29:29.018Z",
+  "finished": "2026-11-15T12:45:05.443Z",
+  "requests": 601,
+  "pages": {
+    "discovered": 189,
+    "fetched": 94,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "page": 21,
+      "collection": 33,
+      "policy": 4,
+      "product": 12,
+      "blog": 2,
+      "other": 1,
+      "article": 20
+    }
+  },
+  "catalogue": {
+    "products": 55,
+    "collections": [
+      "5% GST (0)",
+      "All (55)",
+      "bestsellers (20)",
+      "Buy 1 Get 1 Free (12)",
+      "Buy 3 for ₹699 (21)",
+      "buy-one-get-one (0)",
+      "Clothes (13)",
+      "Clothing Care (10)",
+      "Combo (1)",
+      "Combo for you bathroom (2)",
+      "Combo for you clothes (4)",
+      "Combo for you home (5)",
+      "combo's (6)",
+      "Concentrate Cleaners (2)",
+      "CRED exclusive (8)",
+      "Eco-Friendly 2L Refill Packs (12)",
+      "Eco-friendly home cleaners trial packs (4)",
+      "Ecofriendly Cleaning (13)",
+      "Evergreen Classics (17)",
+      "Five Litre Packs Born Good (0)",
+      "Fragrance & Liquid Detergent For Washing Machine | Born Good (0)",
+      "Freebies Above 799 (13)",
+      "Hand Wash (0)",
+      "Home (14)",
+      "Household Cleaning (11)",
+      "Insect repellents (3)",
+      "Kitchen (2)",
+      "Kitchen care (9)",
+      "Laundry Detergents (11)",
+      "Mess free & cost effective tablets (2)",
+      "Refill Packs Born Good (0)",
+      "Safe, Non-Toxic & Effective Plant-Based Cleaners  | Born Good (27)",
+      "value combo packs (8)"
+    ],
+    "price_range": [
+      0,
+      1399
+    ],
+    "categories": [
+      "Plant-based Detergent",
+      "Japanese Cypress"
+    ]
+  },
+  "assets": {
+    "product_images": 443,
+    "brand_media": 8,
+    "failed": 0
+  },
+  "gaps": [
+    "High: 1 of 55 products have little or no description.",
+    "High: 52 products state no material. Do not invent materials; ask the client.",
+    "Medium: 55 products state no dimensions or size.",
+    "Low: 443 product images have no alt text.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

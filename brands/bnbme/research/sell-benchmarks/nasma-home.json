@@ -1,0 +1,390 @@
+{
+  "name": "nasma-home",
+  "type": "home",
+  "url": "https://book.nasmaluxurystays.com/en",
+  "mode": "url",
+  "category": "gifting-home-decor",
+  "storeType": null,
+  "date": "2026-11-28T05:15:22.541Z",
+  "gates": {
+    "firstProductMaxScreens": 1.7,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 11,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "headline and a button readable at 6.2 s (limit 1.5 s): \"Apartment\"",
+      "value": 6168,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": false,
+      "text": "no product with a picture and a price anywhere on the page",
+      "value": null,
+      "limit": 1.7
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": false,
+      "text": "0 products in the first 3 screens (need 4); 0 on the whole page, 0 with quick add",
+      "value": 0,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": false,
+      "text": "fewer than 4 products on the page (0)",
+      "value": null,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "10.6 phone screens long (guide 11; a guide, not a gate)",
+      "value": 10.6,
+      "limit": 11,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "something to buy on every screen",
+      "value": 0,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 10.6,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 6168,
+      "ctaMs": 2220,
+      "imageMs": null,
+      "headline": "Apartment",
+      "cta": "Search"
+    },
+    "firstProduct": null,
+    "firstBuy": {
+      "screens": 1,
+      "text": "Book Now"
+    },
+    "cards": {
+      "first1": 0,
+      "first3": 0,
+      "first5": 0,
+      "total": 0,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": null,
+      "fourth": null
+    },
+    "images": {
+      "judged": 0,
+      "onTime": 0,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 100,
+    "readyMs": 6168,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 398,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 820,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1242,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1664,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2086,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2508,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2930,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3352,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3748,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4170,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4235,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 4657,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5079,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5501,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 5923,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6345,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 6767,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7189,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 7611,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8033,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 8111,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    }
+  ]
+}

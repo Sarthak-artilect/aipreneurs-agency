@@ -1,0 +1,45 @@
+{
+  "origin": "https://onlywhatsneeded.in",
+  "slug": "onlywhatsneeded",
+  "platform": "nextjs",
+  "started": "2026-10-27T07:40:56.488Z",
+  "finished": "2026-10-27T07:42:49.536Z",
+  "requests": 136,
+  "pages": {
+    "discovered": 23,
+    "fetched": 23,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "page": 4,
+      "product": 7,
+      "other": 11
+    }
+  },
+  "catalogue": {
+    "products": 7,
+    "collections": [
+      "Only What's Needed - by Food Pharmer (6)",
+      "One Stop Place for All Our Products - Only Whats Needed (14)"
+    ],
+    "price_range": [
+      699,
+      3899
+    ],
+    "categories": [
+      "nutrition"
+    ]
+  },
+  "assets": {
+    "product_images": 80,
+    "brand_media": 27,
+    "failed": 0
+  },
+  "gaps": [
+    "Medium: No shipping policy page found.",
+    "High: 6 products state no material. Do not invent materials; ask the client.",
+    "Medium: 7 products state no dimensions or size.",
+    "Low: 80 product images have no alt text.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

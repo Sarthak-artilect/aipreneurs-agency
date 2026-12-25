@@ -1,0 +1,218 @@
+/* English /pricing, Ink and Lime version (Vytas, 2026-11-03). Template: frontend/pricing/pricing_ink.pug.
+   Loads after ink/home.css, which holds the tokens, sheets, buttons, header, footer, reviews and FAQ rows.
+   This file adds the pricing pieces only. Heads are centred on this page (Vytas, 2026-10-30).
+   Growth stands out by its badge and lime button only: no dark card, no green border, neutral ticks. */
+
+/* ---------- Shared on this page ---------- */
+html body.ikp:not(#_) .ikp-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 28px; text-align: center; }
+html body.ikp:not(#_) .ikp-head h2.ik-h2 { margin: 0 auto; text-align: center; }
+html body.ikp:not(#_) .ikp-head p.ik-lead { max-width: 640px; margin: 12px auto 0; text-align: center; text-wrap: balance; }
+html body.ikp:not(#_) .ikp-price { display: inline-flex; align-items: baseline; gap: 2px; color: inherit; }
+html body.ikp:not(#_) .ikp-price__cur { align-self: flex-start; margin-top: .3em; font-size: .42em; font-weight: 500; }
+html body.ikp:not(#_) .ikp-price .price-amount { font-size: 1em !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: -.045em; color: inherit !important; }
+html body.ikp:not(#_) .ikp-price .period-text { margin-left: 4px; font-size: .3em; font-weight: 400; letter-spacing: 0; color: var(--cf-text-3); }
+
+/* ---------- 1. Hero ---------- */
+/* The header sits on top of the hero (position absolute, 76px), so the top padding adds its height. */
+/* Room under the header: the H1 is the first thing here, with no label above it (Vytas, 2026-11-03: "slight more spacing on top"). */
+html body.ikp:not(#_) .ikp-hero { padding: calc(76px + clamp(40px, 3.6vw, 56px)) 0 clamp(28px, 2.6vw, 36px); }
+.ikp-hero__in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+html body.ikp:not(#_):not(#_) h1.ikp-h1 { max-width: 900px; margin: 0 auto; font-size: clamp(40px, 4.4vw, 64px) !important; line-height: 1.02; }
+html body.ikp:not(#_) p.ikp-hero__sub { max-width: 620px; margin: 20px auto 0; text-wrap: balance; }
+.ikp-hero__sub > span { display: block; }
+/* Trust facts under the sub as on the homepage hero, then the switch, which sits next to the prices it changes (Vytas, 2026-11-03: "improve layout"). */
+html body.ikp:not(#_) .ikp-hero .ikp-proof { margin-top: 24px; }
+html body.ikp:not(#_) .ikp-toggle { display: inline-flex; margin-top: 36px; gap: 4px; padding: 4px; border: 1px solid var(--cf-ink-line); border-radius: 999px; background: var(--cf-ink-2); }
+html body.ikp:not(#_):not(#_) .ikp-toggle .billing-option { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; font-size: 15px !important; font-weight: 500 !important; color: var(--cf-on-ink-2) !important; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+html body.ikp:not(#_):not(#_) .ikp-toggle .billing-option.active { background: var(--cf-on-ink) !important; color: var(--cf-ink) !important; }
+html body.ikp:not(#_) .ikp-toggle__save { padding: 3px 8px; border-radius: 999px; background: var(--cf-lime); font-size: 12px; font-weight: 600; color: var(--cf-ink); }
+@media (hover: hover) { html body.ikp:not(#_):not(#_) .ikp-toggle .billing-option:not(.active):hover { color: var(--cf-on-ink) !important; } }
+
+/* ---------- 2. Plans ---------- */
+/* A full sheet as on the homepage, with less air: the cards are the content. */
+html body.ikp:not(#_) section.ikp-plans { padding: clamp(24px, 3vw, 40px) 0; }
+.ikp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html body.ikp:not(#_) .ikp-card { display: flex; flex-direction: column; padding: 22px 24px 24px; border: 1px solid var(--cf-line); border-radius: 24px; background: #fff; color: var(--cf-text); }
+/* The three cards share rows, so a wrapped line or price badge in one card moves all three buttons together. */
+@media (min-width: 900px) {
+  @supports (grid-template-rows: subgrid) {
+    .ikp-cards { grid-template-rows: repeat(5, auto) 1fr; column-gap: 12px; row-gap: 0; }
+    html body.ikp:not(#_) .ikp-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+  }
+}
+.ikp-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+html body.ikp:not(#_):not(#_) [role="main"] h2.ikp-card__name { font-size: 24px !important; line-height: 1.1; letter-spacing: -.03em; color: var(--cf-text); text-align: left; }
+html body.ikp:not(#_) .ikp-card__badge { padding: 5px 12px; border-radius: 999px; background: var(--cf-lime); font-size: 13px; font-weight: 600; color: var(--cf-ink); }
+html body.ikp:not(#_) p.ikp-card__who { margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--cf-text-2); text-align: left; }
+html body.ikp:not(#_) .ikp-card__price { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--cf-mist); }
+.ikp-card__row { display: flex; min-height: 46px; align-items: flex-start; justify-content: space-between; gap: 12px; }
+html body.ikp:not(#_) .ikp-card__price .ikp-price { font-size: 46px; color: var(--cf-text); }
+/* One row, so the three price tiles are the same height and the three buttons line up. */
+.ikp-card__save { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; padding-top: 6px; font-size: 13px; }
+html body.ikp:not(#_) .ikp-card__save .price-original { color: var(--cf-text-3); text-decoration: line-through; }
+html body.ikp:not(#_) .ikp-card__save .savings-text { padding: 3px 8px; border-radius: 999px; background: #fff; font-weight: 600; color: var(--cf-text); }
+html body.ikp:not(#_) p.ikp-card__billed { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--cf-text-2); text-align: left; }
+html body.ikp:not(#_) p.ikp-card__billed span { color: inherit; font-size: inherit; }
+html body.ikp:not(#_) a.ikp-card__cta { width: 100%; margin-top: 12px; }
+html body.ikp:not(#_) p.ikp-card__note { margin-top: 8px; font-size: 13px; color: var(--cf-text-3); text-align: center; }
+html body.ikp:not(#_) p.ikp-card__inc { margin-top: 24px; font-size: 14px; font-weight: 600; color: var(--cf-text); text-align: left; }
+html body.ikp:not(#_) .ikp-card__list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+html body.ikp:not(#_) .ikp-card__list li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.4; color: var(--cf-text-2); text-align: left; }
+html body.ikp:not(#_) .ikp-card__list svg, html body.ikp:not(#_) .ikp-pick__list svg { flex: none; width: 20px; height: 20px; margin-top: 0; padding: 3px; border-radius: 50%; background: var(--cf-mist); color: var(--cf-text); }
+
+.ikp-extras { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+html body.ikp:not(#_) .ikp-extra { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px 26px; border: 1px solid var(--cf-line); border-radius: 24px; background: #fff; color: var(--cf-text); }
+html body.ikp:not(#_) .ikp-extra p.ik-p { color: var(--cf-text-2); }
+html body.ikp:not(#_) .ikp-extra h3.ik-h3 { color: var(--cf-text); }
+.ikp-packs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+html body.ikp:not(#_) .ikp-packs li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--cf-mist); }
+.ikp-packs__dms { font-size: 13px; color: var(--cf-text-2); }
+.ikp-packs__price { font-size: 22px; font-weight: 500; letter-spacing: -.02em; color: var(--cf-text); }
+.ikp-extra__act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+html body.ikp:not(#_) a.ikp-extra__mail { font-size: 15px; color: var(--cf-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 3. Plan picker ---------- */
+.ikp-pick__body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; }
+html body.ikp:not(#_) .ikp-pick__qs { display: flex; flex-direction: column; gap: 22px; padding: 26px; border: 1px solid var(--cf-ink-line); border-radius: 28px; background: var(--cf-ink-2); }
+html body.ikp:not(#_) p.ikp-pick__text { font-size: 16px; font-weight: 500; color: var(--cf-on-ink); text-align: left; }
+.ikp-pick__opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+html body.ikp:not(#_):not(#_) button.ikp-pick__opt { min-height: 46px; padding: 8px 10px; border: 1px solid var(--cf-ink-line); border-radius: 12px; background: var(--cf-ink-3); font: inherit; font-size: 14px; font-weight: 500; color: var(--cf-on-ink); cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); }
+html body.ikp:not(#_):not(#_) button.ikp-pick__opt[aria-pressed="true"] { border-color: var(--cf-lime); background: var(--cf-lime); color: var(--cf-ink); }
+@media (hover: hover) { html body.ikp:not(#_):not(#_) button.ikp-pick__opt:not([aria-pressed="true"]):hover { border-color: #4a4a50; } }
+html body.ikp:not(#_) .ikp-pick__frame { display: flex; padding: 24px; border-radius: 28px; }
+html body.ikp:not(#_) .ikp-pick__res { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 26px; border-radius: 20px; background: #fff; color: var(--cf-text); }
+html body.ikp:not(#_) .ikp-pick__ans[hidden] { display: none; }
+/* Empty state: the three answers as rows. A row turns ink with a tick and shows the answer once chosen. */
+.ikp-pick__empty { display: flex; flex-direction: column; }
+html body.ikp:not(#_) .ikp-pick__track { display: flex; flex-direction: column; margin-top: 12px; border-top: 1px solid var(--cf-line); }
+html body.ikp:not(#_) .ikp-pick__step { display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--cf-line); font-size: 15px; color: var(--cf-text-2); }
+.ikp-pick__num { position: relative; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid var(--cf-field); border-radius: 50%; font-size: 13px; font-weight: 600; color: var(--cf-text-2); transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+.ikp-pick__num svg { display: none; }
+html body.ikp:not(#_) .ikp-pick__what { flex: 1; text-align: left; }
+html body.ikp:not(#_) .ikp-pick__val { font-weight: 500; color: var(--cf-text-3); text-align: right; }
+html body.ikp:not(#_) .ikp-pick__step.is-done { color: var(--cf-text); }
+html body.ikp:not(#_) .ikp-pick__step.is-done .ikp-pick__num { border-color: var(--cf-ink); background: var(--cf-ink); color: var(--cf-lime); }
+.ikp-pick__step.is-done .ikp-pick__n { display: none; }
+.ikp-pick__step.is-done .ikp-pick__num svg { display: block; }
+html body.ikp:not(#_) .ikp-pick__step.is-done .ikp-pick__val { color: var(--cf-text); }
+html body.ikp:not(#_) p.ikp-pick__hint { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--cf-text-2); text-align: left; }
+.ikp-pick__label { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--cf-text-3); }
+.ikp-pick__sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-top: 6px; }
+.ikp-pick__plan { font-size: 30px; font-weight: 500; letter-spacing: -.03em; }
+.ikp-pick__cost { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+html body.ikp:not(#_) .ikp-pick__cost .ikp-price { font-size: 40px; }
+html body.ikp:not(#_) .ikp-pick__billed, html body.ikp:not(#_) .ikp-pick__billed span { font-size: 13px; color: var(--cf-text-2); }
+html body.ikp:not(#_) p.ikp-pick__why { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--cf-text-2); text-align: left; }
+html body.ikp:not(#_) .ikp-pick__list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+html body.ikp:not(#_) .ikp-pick__list li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--cf-text-2); text-align: left; }
+html body.ikp:not(#_) a.ikp-pick__cta { width: 100%; margin-top: 18px; }
+html body.ikp:not(#_) p.ikp-pick__note { margin-top: 8px; font-size: 13px; color: var(--cf-text-3); text-align: center; }
+
+/* ---------- 4. Compare table ---------- */
+html body.ikp:not(#_) .ikp-cmp__scroll { overflow-x: auto; border: 1px solid var(--cf-line); border-radius: 24px; background: #fff; }
+html body.ikp:not(#_) table.ikp-table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 15px; color: var(--cf-text); }
+.ikp-table__cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html body.ikp:not(#_) .ikp-table thead th { padding: 20px 16px 16px; border-bottom: 1px solid var(--cf-line); background: #fff; vertical-align: top; }
+html body.ikp:not(#_) .ikp-table th.ikp-table__corner { width: 34%; font-size: 14px; font-weight: 600; color: var(--cf-text-2); text-align: left; padding-left: 24px; }
+html body.ikp:not(#_) .ikp-table th.ikp-table__head { text-align: center; }
+.ikp-table__plan { display: block; font-size: 18px; font-weight: 500; }
+html body.ikp:not(#_) .ikp-table__head .ikp-price { margin-top: 6px; font-size: 34px; color: var(--cf-text); }
+html body.ikp:not(#_) a.ikp-table__cta { display: flex; width: 100%; max-width: 220px; height: 42px; margin: 14px auto 0; padding: 0 14px; font-size: 14px; }
+html body.ikp:not(#_) .ikp-table tbody th, html body.ikp:not(#_) .ikp-table tbody td { padding: 9px 16px; border-bottom: 1px solid #f0f0f2; }
+html body.ikp:not(#_) .ikp-table tbody tr:last-child > * { border-bottom: 0; }
+html body.ikp:not(#_) .ikp-table th.ikp-table__feat { padding-left: 24px; font-weight: 400; color: var(--cf-text); text-align: left; }
+html body.ikp:not(#_) .ikp-table td { text-align: center; color: var(--cf-text-2); }
+html body.ikp:not(#_) .ikp-table .is-pick { background: #fafafa; }
+html body.ikp:not(#_) .ikp-table thead th.is-pick { background: #fafafa; }
+html body.ikp:not(#_) .ikp-table tr.ikp-table__grp th { padding: 18px 24px 8px; border-bottom: 1px solid var(--cf-line); background: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--cf-text-3); text-align: left; }
+.ikp-yes { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cf-mist); color: var(--cf-text); vertical-align: middle; }
+.ikp-no { color: #a1a1aa; }
+.ikp-val { color: var(--cf-text); }
+
+/* ---------- 5. Growth case, reviews ---------- */
+html body.ikp:not(#_) .ikp-why .ik-tp__list { row-gap: 32px; }
+
+/* ---------- 7. Closing card ---------- */
+html body.ikp:not(#_) .ikp-close { padding: 12px 12px 0; }
+html body.ikp:not(#_) .ikp-close__card { display: flex; flex-direction: column; align-items: center; padding: clamp(40px, 5vw, 64px) 24px; border-radius: 32px; background: var(--cf-lime); color: var(--cf-ink); text-align: center; }
+.ikp-close__proof { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #2e3300; }
+html body.ikp:not(#_) .ikp-close__proof .ik-faces img { border-color: var(--cf-lime); }
+html body.ikp:not(#_):not(#_) [role="main"] h2.ikp-close__title { margin-top: 16px; font-size: clamp(30px, 3.4vw, 48px) !important; line-height: 1.05; letter-spacing: -.04em; color: var(--cf-ink); text-align: center; text-wrap: balance; }
+html body.ikp:not(#_) p.ikp-close__text { max-width: 560px; margin: 14px auto 0; font-size: 17px; line-height: 1.5; color: #2e3300; text-align: center; text-wrap: pretty; }
+html body.ikp:not(#_) .ikp-close__btns { justify-content: center; margin-top: 26px; }
+html body.ikp:not(#_) a.ikp-close__main { border: 1px solid #383838; background: var(--cf-grad-ink); color: #fff; }
+html body.ikp:not(#_) a.ikp-close__alt { border: 1px solid rgba(20, 20, 20, .35); background: transparent; color: var(--cf-ink); }
+@media (hover: hover) {
+  html body.ikp:not(#_) a.ikp-close__main:hover { background: var(--cf-ink); }
+  html body.ikp:not(#_) a.ikp-close__alt:hover { border-color: var(--cf-ink); background: var(--cf-ink); color: #fff; }
+}
+html body.ikp:not(#_) .footer-modern { margin-top: 12px; }
+
+/* Laptop windows with little height (Vytas, 2026-11-03: "on first screen i cannot see buttons to start").
+   The plan buttons must show on the first screen down to about 1000x560. */
+@media (min-width: 900px) and (max-height: 820px) {
+  html body.ikp:not(#_) .ikp-hero { padding: calc(76px + 28px) 0 24px; }
+  html body.ikp:not(#_) p.ikp-hero__sub { margin-top: 12px; }
+  html body.ikp:not(#_) .ikp-hero .ikp-proof { margin-top: 16px; }
+  html body.ikp:not(#_) .ikp-toggle { margin-top: 22px; }
+  html body.ikp:not(#_) section.ikp-plans { padding-top: 16px; }
+  html body.ikp:not(#_) .ikp-card { padding-top: 20px; }
+  html body.ikp:not(#_) .ikp-card__price { margin-top: 12px; padding: 12px 16px; }
+  html body.ikp:not(#_) .ikp-card__price .ikp-price { font-size: 40px; }
+  html body.ikp:not(#_) a.ikp-card__cta { height: 46px; margin-top: 10px; }
+}
+
+/* Three plan cards side by side down to 900px wide, so a laptop window sees all three buttons. */
+@media (max-width: 899px) { .ikp-cards { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; } }
+@media (min-width: 900px) and (max-width: 1099px) { html body.ikp:not(#_) .ikp-card { padding-left: 18px; padding-right: 18px; } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1099px) {
+  .ikp-extras { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .ikp-pick__body { grid-template-columns: 1fr; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  html body.ikp:not(#_) section.ikp-plans { padding: 12px 0; border-radius: 26px; }
+  html body.ikp:not(#_) section.ikp-plans .ik-w { width: calc(100% - 24px); }
+  /* 481 to 767px: the page edge is 24px and the sheet 8px in, so the cards start 16px inside it, on the edge. */
+  @media (min-width: 481px) { html body.ikp:not(#_) section.ikp-plans .ik-w { width: calc(100% - 32px); } }
+  html body.ikp:not(#_) .ikp-card { padding: 22px 20px; }
+  html body.ikp:not(#_) .ikp-card__price .ikp-price { font-size: 42px; }
+  .ikp-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body.ikp:not(#_) .ikp-extra { padding: 22px 20px; }
+  .ikp-pick__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body.ikp:not(#_) .ikp-pick__qs { padding: 20px; }
+  html body.ikp:not(#_) .ikp-pick__frame { padding: 14px; border-radius: 24px; }
+  html body.ikp:not(#_) .ikp-pick__res { padding: 20px; }
+  html body.ikp:not(#_) .ikp-toggle .billing-option { padding: 0 16px !important; }
+  html body.ikp:not(#_) .ikp-cmp__scroll { margin: 0 -12px; border-radius: 20px; }
+  html body.ikp:not(#_) table.ikp-table { min-width: 660px; font-size: 14px; }
+  html body.ikp:not(#_) .ikp-table th.ikp-table__corner { width: 30%; }
+  html body.ikp:not(#_) .ikp-table__head .ikp-price { font-size: 28px; }
+  html body.ikp:not(#_) a.ikp-table__cta { height: 40px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+  html body.ikp:not(#_) .ikp-close__btns { flex-direction: column; align-items: stretch; width: 100%; max-width: 360px; }
+}
+
+/* ---------- Ease of use on phones (audit 2026-11-03) ---------- */
+/* The empty state and each answer use the hidden attribute; their display rules must not bring them back. */
+html body.ikp:not(#_) .ikp-pick__res [hidden] { display: none !important; }
+/* "/mo" never smaller than 12px, however small the price next to it. */
+html body.ikp:not(#_) .ikp-price .period-text { font-size: max(12px, .3em); }
+/* Tap targets at least 44px tall. */
+html body.ikp:not(#_):not(#_) .ikp-toggle .billing-option { height: 44px; }
+@media (max-width: 767px) {
+  /* Compare table: the feature names stay on screen while the plan columns swipe sideways. */
+  html body.ikp:not(#_) table.ikp-table { min-width: 500px; }
+  html body.ikp:not(#_) .ikp-table th.ikp-table__corner,
+  html body.ikp:not(#_) .ikp-table th.ikp-table__feat,
+  html body.ikp:not(#_) .ikp-table tr.ikp-table__grp th { position: sticky; left: 0; z-index: 2; background: #fff; }
+  html body.ikp:not(#_) .ikp-table th.ikp-table__corner, html body.ikp:not(#_) .ikp-table th.ikp-table__feat { width: 132px; min-width: 132px; padding-left: 16px; padding-right: 10px; border-right: 1px solid #f0f0f2; }
+  html body.ikp:not(#_) .ikp-table tr.ikp-table__grp th { padding-left: 16px; }
+  html body.ikp:not(#_) .ikp-table th.ikp-table__head { padding-left: 8px; padding-right: 8px; }
+  html body.ikp:not(#_) a.ikp-table__cta { height: auto; min-height: 44px; padding: 6px 10px; }
+  /* Growth bars: narrower name column so the bars keep their length on small phones. */
+  /* The bottom bar must not cover the last lines of the footer. */
+  html body.ikp:not(#_) .footer-modern { padding-bottom: 88px !important; }
+}

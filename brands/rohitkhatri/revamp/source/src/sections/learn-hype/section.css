@@ -1,0 +1,55 @@
+/* 02 LEARN · The Hype Filter. Phone first: in-flow column (sticky bust, words, paragraph, closing line).
+   >= 768: one sticky stage; words float round the centred paragraph. */
+.learn { height: auto; }
+.learn__stage { position: relative; height: auto; overflow: visible; padding: var(--section-y) var(--gutter); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-5); }
+.learn__kicker span { color: var(--ink); }
+.learn__title { font: 800 var(--fs-h2)/0.95 var(--display); letter-spacing: -0.03em; }
+.learn__host {
+  position: sticky; top: calc(var(--header-h) + var(--s-2)); z-index: 2; justify-self: end;
+  width: min(28svh * 288 / 336, 150px); aspect-ratio: 288 / 336; margin-bottom: calc(-1 * var(--s-5));
+}
+.learn__host .rk { width: 100%; height: 100%; }
+.learn__story { max-width: 46ch; font-size: var(--fs-lg); }
+.learn__words { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.hw { position: relative; justify-self: start; font: 700 clamp(28px, 8vw, 40px)/1.1 var(--display); letter-spacing: -0.02em; color: var(--graphite); }
+.hw del { text-decoration: none; }
+/* Phone: staggered left offsets so the struck words read as a scattered list, not a column (r2). */
+@media (max-width: 767.98px) {
+  .hw:nth-child(1) { margin-left: 0; } .hw:nth-child(2) { margin-left: 24px; } .hw:nth-child(3) { margin-left: 8px; }
+  .hw:nth-child(4) { margin-left: 32px; } .hw:nth-child(5) { margin-left: 16px; }
+}
+.hw__strike { position: absolute; left: -4%; top: 50%; width: 108%; height: 0.55em; translate: 0 -50%; overflow: visible; pointer-events: none; }
+.hw__strike path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
+.learn__rules { display: grid; gap: var(--s-2); justify-items: start; }
+.learn__credit { color: var(--graphite); }
+.learn__close { font: 800 var(--fs-h3)/1.05 var(--display); letter-spacing: -0.02em; max-width: 20ch; }
+.learn__src { font: 700 var(--fs-sm)/1 var(--body); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (min-width: 768px) {
+  .learn { height: calc(100svh + var(--scene-len)); }
+  .learn__stage { position: sticky; top: 0; height: 100svh; overflow: clip; padding: 0; display: block; max-width: none; }
+  .learn__head { position: absolute; left: 50%; top: 13%; translate: -50% 0; text-align: center; }
+  .learn__kicker { justify-content: center; }
+  .learn__story { position: absolute; left: 50%; top: 42%; translate: -50% 0; width: min(46ch, 44vw); text-align: center; }
+  .learn__words { position: absolute; inset: 0; display: block; }
+  .hw { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); font-size: clamp(30px, 3.2vw, 52px); }
+  .learn__host { position: absolute; top: auto; left: calc(var(--gutter) + 24px); bottom: 8svh; width: clamp(180px, 16vw, 240px); margin: 0; }
+  .learn__rules { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; width: min(720px, 56vw); justify-items: center; text-align: center; }
+  .learn__close { font-size: clamp(30px, 3.2vw, 52px); width: 100%; max-width: none; }
+}
+/* Tablet / small laptop (768–1279): the headline is wider than the stage slots allow, so "game-changer" drops below
+   it on the left, and the closing rules sit right of the bust. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .hw:nth-child(1) { left: max(4%, calc(var(--gutter) + 24px)); top: 30%; } /* clear of the >= 1024 rail */
+  .hw:nth-child(5) { top: 62%; } /* "the secret to" clear of the closing rules */
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .learn__host { width: 140px; }
+  .learn__rules { left: calc(50% + 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw__strike path { stroke-dashoffset: 0; }
+  .learn { height: auto; }
+  .learn__stage { min-height: 100svh; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) { .learn__stage { position: relative; height: 100svh; } }

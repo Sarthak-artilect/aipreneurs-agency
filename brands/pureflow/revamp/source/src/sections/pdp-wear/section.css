@@ -1,0 +1,19 @@
+/* "When to wear?" pair: full bleed, two photos side by side on every width, the brand's lines under each. */
+.wear { position: relative; z-index: 1; padding-block: var(--s-7) 0; }
+.wear__head { margin-bottom: var(--s-4); }
+.wear__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 0; padding: 0; list-style: none; background: var(--flow); }
+.wear__item { min-width: 0; background: var(--paper); }
+.wear__fig { margin: 0; display: grid; }
+.wear__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--lqip, none) center / cover no-repeat, var(--wall); }
+.wear__img img { width: 100%; height: 100%; object-fit: cover; }
+.wear__cap { padding: var(--s-3) var(--gutter) var(--s-4); font: 400 var(--fs-sm)/1.45 var(--body); color: var(--ink); border-top: 3px solid var(--flow); }
+.wear__cap strong { display: block; font: 700 var(--fs-base)/1.3 var(--body); margin-bottom: 2px; }
+@media (min-width: 768px) {
+  /* Each photo at most 640 CSS px wide (the athlete's source is 700 px), centred on the passage's cyan. */
+  .wear__item { display: grid; background: var(--flow); }
+  .wear__fig { grid-template-rows: auto 1fr; }
+  .wear__img { aspect-ratio: 16 / 10; width: min(100%, 640px, calc(62vh * 1.6)); justify-self: center; margin-block: var(--s-5); border-radius: var(--radius-card); }
+  .wear__cap { background: var(--paper); }
+  .wear__cap { padding: var(--s-4) var(--gutter) var(--s-5); font-size: var(--fs-base); }
+  .wear__cap strong { font-size: var(--fs-lg); }
+}

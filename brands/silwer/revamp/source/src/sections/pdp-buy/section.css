@@ -1,0 +1,191 @@
+/* Product 1 · Buy block (+ delivery card, sheets, the sticky bar). Phone: one column in the CRO-SPEC §5 order (title
+   and price, the 250 px gallery, the picker), every row sized so the policy line ends inside 844 px. Desktop: gallery
+   7 columns as a 2-up grid, the info column 5 columns, sticky. Tokens only; 14 px floor; 48 px targets. */
+.pdp { padding: 6px 0 var(--s-6); }
+.pdp__grid { display: flex; flex-direction: column; }
+.pdp__info { display: contents; }
+.pdp__top { order: 1; }
+.pdp__gallery { order: 2; }
+.pdp__pick { order: 3; }
+
+/* Title block (phone: 110–242 px) */
+.pdp__crumb ol { display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0; list-style: none; font: 400 var(--fs-xs)/20px var(--body); color: var(--ink-soft); white-space: nowrap; overflow: hidden; }
+.pdp__crumb li + li::before { content: "/"; padding: 0 6px; color: var(--line-strong); }
+.pdp__crumb a { color: var(--slate); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .2em; }
+.pdp__crumb [aria-current] { color: var(--char); font-weight: 700; }
+.pdp__h1 { margin-top: 4px; font: 700 clamp(22px, 6.2vw, 26px)/1.15 var(--display); font-stretch: 104%; letter-spacing: -0.015em; text-wrap: balance; }
+.pdp__series { white-space: nowrap; }
+.pdp__type { font: 400 var(--fs-sm)/20px var(--body); color: var(--ink-soft); }
+/* Price row: price + rating on one line, "Inclusive of all taxes" under it. Under 390 px the rating moves onto the
+   tax line, so "₹5,499 MRP ₹5,999 · 8% off" stays one line and the row never wraps to three (fix round 2) */
+.pdp__pricerow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "price rating" "tax tax"; align-items: center; column-gap: var(--s-2); margin-top: 6px; }
+.pdp__price { grid-area: price; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); min-height: 32px; }
+.pdp__price .t-price--lg { font-size: 24px; line-height: 32px; }
+.pdp__was { white-space: nowrap; } /* "MRP ₹5,999 · 8% off" stays on one line (360 px) */
+.pdp__rating { grid-area: rating; display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0; padding: 0 2px; color: var(--char); }
+.pdp__rating .rating__n { color: var(--char); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .25em; }
+.pdp__rating:hover .rating__n { text-decoration-color: currentColor; }
+.pdp__tax { grid-area: tax; font: 400 var(--fs-xs)/18px var(--body); color: var(--ink-soft); }
+@media (max-width: 389px) {
+  .pdp__pricerow { grid-template-areas: "price price" "tax rating"; }
+  .pdp__price { flex-wrap: nowrap; white-space: nowrap; }
+  /* the 44 px target centred on the 18 px tax line, above the gallery's top edge */
+  .pdp__rating { position: relative; z-index: 1; margin: -13px 0; }
+}
+
+/* Gallery (phone: a 250 px swipe track; desktop: a 2-up grid) */
+.gal { position: relative; margin: 6px calc(-1 * var(--gutter)) 0; }
+.gal__track { position: relative; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.gal__track::-webkit-scrollbar { display: none; }
+.gal__track:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.gal__s { position: relative; flex: 0 0 100%; height: 250px; scroll-snap-align: start; scroll-snap-stop: always; background: var(--g, var(--paper)); }
+.gal__btn { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.gal__img { width: 100%; height: 100%; object-fit: contain; }
+.gal__s.is-cover .gal__img { object-fit: cover; object-position: 50% 58%; }
+.gal__ui { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: var(--s-3); pointer-events: none; }
+.gal__dots { display: flex; gap: 5px; padding: 6px 8px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--cream) 88%, transparent); }
+.gal__dot { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--char) 30%, transparent); transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.gal__dot.is-on { background: var(--char); transform: scale(1.25); }
+.gal__all { display: none; }
+.gal__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.gal__count { position: absolute; right: var(--gutter); padding: 2px 10px; border-radius: var(--radius-pill); background: var(--cream); font-size: var(--fs-xs); line-height: 22px; font-weight: 700; }
+
+/* Picker (phone: 506–838 px) */
+.pdp__label { font: 400 var(--fs-sm)/20px var(--body); }
+.pdp__label strong, .pdp__label .num { font-weight: 700; }
+.pdp__colour { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 48px; margin-top: 8px; }
+.sw { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sw__a { display: block; width: 48px; height: 48px; border-radius: var(--radius-sm); overflow: hidden; border: 1.5px solid var(--line); background: var(--world); }
+.sw__a img { width: 100%; height: 100%; object-fit: cover; }
+.sw__a.is-on { border: 2px solid var(--char); box-shadow: inset 0 0 0 2px var(--cream); }
+a.sw__a:hover { border-color: var(--char); }
+.pdp__sizes { margin-top: 8px; }
+/* the head is 28 px and the guide's 44 px tap area overhangs it by 8 px each way: it meets the swatches and the sizes
+   without overlapping either (8 px above, the sizes' 8 px margin below) */
+.pdp__sizehead { display: flex; align-items: center; justify-content: space-between; height: 28px; }
+.pdp__guide { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -8px -4px; padding: 0 4px; font: 700 var(--fs-sm)/1 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: .25em; }
+.pdp__guide svg { width: 20px; height: 20px; }
+.pdp__sizes .sizes { margin-top: 8px; }
+.size__in { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+label.size { position: relative; cursor: pointer; user-select: none; }
+label.size:has(:checked) { background: var(--char); border-color: var(--char); color: var(--cream); }
+label.size:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+label.size.is-sold { cursor: not-allowed; }
+.pdp__sizes.is-asking .sizes { animation: ask 360ms var(--ease-out); }
+/* "tap a size" (a buy button tapped without a size) is written into the label, so the fit line is always in view and
+   nothing below moves (fix round 2) */
+.pdp__sizehead .pdp__label { white-space: nowrap; }
+.pdp__picked.is-ask { font-weight: 700; color: var(--slate); }
+.pdp__fit { margin-top: 2px; font: 400 var(--fs-xs)/18px var(--body); color: var(--ink-soft); }
+.pdp__buyrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: center; margin-top: 6px; }
+.pdp__buyrow .qty { margin: 0; height: 52px; }
+.pdp__add { min-width: 0; padding: 0 var(--s-4); white-space: nowrap; }
+.pdp__now { margin-top: 6px; }
+.pdp__policy { display: block; width: 100%; margin-top: 4px; padding: 0; text-align: left; font: 400 var(--fs-sm)/22px var(--body); color: var(--char); }
+.pdp__policy .num { font-weight: 600; }
+.pdp__chev { display: inline-flex; vertical-align: -3px; color: var(--slate); }
+.pdp__chev svg { width: 16px; height: 16px; }
+.pdp__policy:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .25em; }
+.pdp__help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); margin-top: var(--s-3); padding-top: var(--s-2); border-top: 1px solid var(--line); }
+.pdp__wa { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); font: 400 var(--fs-base)/1.3 var(--body); }
+.pdp__wa svg { width: 22px; height: 22px; flex: none; color: var(--slate); }
+.pdp__u { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.pdp__share { min-height: var(--tap); padding: 0 var(--s-2); margin-inline: calc(-1 * var(--s-2));font: 700 var(--fs-base)/1 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: .25em; }
+
+/* Delivery card (P11, P12): a stone card under the buy block */
+.dlv { margin-top: var(--s-4); padding: var(--s-5) var(--s-4); border-radius: var(--radius-card); background: var(--stone); }
+.dlv__h { font: 700 var(--fs-lg)/1.2 var(--display); font-stretch: 112%; }
+.dlv__form { margin-top: var(--s-3); }
+.dlv__label { display: block; font: 700 var(--fs-sm)/1.3 var(--body); }
+.dlv__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); margin-top: 6px; }
+.dlv__in { min-height: var(--tap); padding: 0 var(--s-4); border-radius: var(--radius-pill); border: 1.5px solid var(--line-strong); background: var(--cream); font: 600 var(--fs-base)/1 var(--mono); font-stretch: 100%; letter-spacing: .04em; }
+.dlv__in:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--char); }
+.dlv__in[aria-invalid="true"] { border-color: var(--slate); }
+.dlv__go { background: var(--cream); }
+.dlv__msg { display: grid; gap: 6px; font: 400 var(--fs-sm)/1.45 var(--body); }
+.dlv__msg:not(:empty) { margin-top: var(--s-2); }
+.dlv__list { display: grid; gap: var(--s-3); margin: var(--s-4) 0 0; padding: var(--s-4) 0 0; border-top: 1px solid var(--line); list-style: none; font: 400 var(--fs-sm)/1.45 var(--body); }
+.dlv__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+.dlv__ic { width: 24px; height: 24px; color: var(--slate); }
+.dlv__pay { margin-top: var(--s-3); font: 700 var(--fs-sm)/1.45 var(--body); }
+
+@media (max-width: 1023px) { .dlv { padding: var(--s-4); } .dlv__list { gap: var(--s-2); margin-top: var(--s-3); padding-top: var(--s-3); } }
+
+/* Sheets */
+.pdp-share__list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.pdp-share__list li { border-bottom: 1px solid var(--line); }
+.pdp-share__a { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 52px; font: 600 var(--fs-base)/1 var(--body); text-align: left; }
+.pdp-share .t-small { margin-top: var(--s-3); }
+.plp-size__stock { font: 700 var(--fs-base)/1.4 var(--body); }
+.pdp-zoom__panel { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--cream); opacity: 0; transition: opacity 240ms var(--ease-out); }
+.pdp-zoom.is-open .pdp-zoom__panel { opacity: 1; }
+.pdp-zoom__top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 var(--s-2) 0 var(--gutter); border-bottom: 1px solid var(--line); }
+.pdp-zoom__n { font-size: var(--fs-sm); }
+.pdp-zoom__stage { position: relative; overflow: hidden; cursor: zoom-in; touch-action: pinch-zoom; }
+.pdp-zoom__img { width: 100%; height: 100%; object-fit: contain; transition: transform 240ms var(--ease-out); }
+.pdp-zoom__stage.is-zoomed { cursor: zoom-out; }
+.pdp-zoom__stage.is-zoomed .pdp-zoom__img { transform: scale(2); }
+.pdp-zoom__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.pdp-zoom__hint { font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); text-align: center; }
+
+/* Sticky phone bar (Product 12): thumb · variant line + price · Add to bag */
+.sbar--pdp .sbar__in { grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--s-3); }
+.sbar__thumb { display: block; width: 48px; height: 48px; border-radius: var(--radius-sm); overflow: hidden; background: var(--world); }
+.sbar__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.sbar__meta { display: grid; min-width: 0; }
+.sbar__var { font: 400 var(--fs-sm)/1.3 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar__price { font-size: var(--fs-base); font-weight: 700; line-height: 1.3; }
+.sbar--pdp .sbar__add { padding: 0 var(--s-5); }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .gal__s { height: 420px; }
+}
+/* Short phones (fix round 2): the gallery gives up height so the sizes, the fit line and Add to bag are inside the
+   first screen at 390 × 664 and 360 × 640 (the policy line may fall below there). 250 px from 748 px tall up, so
+   390 × 844 is unchanged; 150 px at the least. At 700 px and under the steps between rows tighten too. */
+@media (max-width: 767px) {
+  .gal__s { height: clamp(150px, calc(100svh - 498px), 250px); }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .pdp { padding-top: 2px; }
+  .pdp__pricerow { margin-top: 2px; }
+  .gal { margin-top: 4px; }
+  .gal__s { height: clamp(150px, calc(100svh - 482px), 250px); }
+  .pdp__colour { margin-top: 4px; }
+  .pdp__sizes { margin-top: 4px; }
+  .pdp__sizes .sizes { margin-top: 6px; }
+  .pdp__buyrow { margin-top: 4px; }
+}
+/* under 390 px the rating's 44 px target hangs 13 px below the tax line: the gallery starts under it, so its top edge
+   is never the rating's tap area (final review; after the short-screen block so it wins there too) */
+@media (max-width: 389px) { .gal { margin-top: 13px; } }
+
+/* Desktop: gallery 7 columns (2-up grid) + sticky info column 5 columns */
+@media (min-width: 1024px) {
+  .pdp { padding: var(--s-5) 0 var(--s-8); }
+  .pdp__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: start; }
+  .pdp__info { display: block; grid-column: 2; grid-row: 1; position: sticky; top: var(--pdp-top, 96px); }
+  .pdp__gallery { grid-column: 1; grid-row: 1; }
+  .pdp__h1 { margin-top: var(--s-3); font-size: clamp(34px, 2.6vw, 44px); line-height: 1.05; font-stretch: 112%; }
+  .pdp__type { margin-top: 4px; font-size: var(--fs-base); }
+  .pdp__pricerow { margin-top: var(--s-4); }
+  .pdp__price .t-price--lg { font-size: 30px; }
+  .pdp__colour { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .pdp__sizes { margin-top: var(--s-4); }
+  .pdp__label, .pdp__fit { font-size: var(--fs-base); line-height: 1.4; }
+  .pdp__sizehead { height: 28px; }
+  .pdp__fit { font-size: var(--fs-sm); }
+  .pdp__fit { margin-top: var(--s-2); }
+  .pdp__buyrow { margin-top: var(--s-4); }
+  .pdp__now { margin-top: var(--s-2); }
+  .pdp__policy { margin-top: var(--s-3); }
+  .gal { margin: 0; }
+  .gal__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); overflow: visible; }
+  .gal__s { height: auto; aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; }
+  .gal__img, .gal__s.is-cover .gal__img { object-fit: cover; object-position: 50% 50%; }
+  .gal__ui { display: none; }
+  .gal__s:nth-child(n + 7) { display: none; } /* tiles 7–10 (worn shots and the brand cards) live in the viewer */
+  .gal__all { display: inline-flex; margin-top: var(--s-4); }
+  .pdp-zoom__panel { inset: 24px; border-radius: var(--radius-card); overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .pdp__sizes.is-asking .sizes { animation: none; } .pdp-zoom__img { transition: none; } }

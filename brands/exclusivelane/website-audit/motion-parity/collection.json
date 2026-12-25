@@ -1,0 +1,481 @@
+{
+  "page": "collection",
+  "url": "http://localhost:4327/collections/spice-boxes/",
+  "date": "2026-11-24T07:53:09.608Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.56,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.56"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "1 % long frames, p95 33 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.004, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "box-chooser",
+      "desktop": 209,
+      "phone": 209,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 48,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "next-lane",
+      "desktop": 42,
+      "phone": 42,
+      "desktopVisual": 0.0985,
+      "phoneVisual": 0.0554
+    },
+    {
+      "section": "coll-grid",
+      "desktop": 36,
+      "phone": 48,
+      "desktopVisual": 0.354,
+      "phoneVisual": 0.4289
+    },
+    {
+      "section": "sticky-bar",
+      "desktop": 9,
+      "phone": 5,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "coll-header",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "compare",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.184,
+      "phoneVisual": 0.1996
+    },
+    {
+      "section": "header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "coll-faq",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.0729,
+      "phoneVisual": 0.0558
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "header": 0,
+          "coll-header": 0,
+          "box-chooser": 0,
+          "coll-grid": 0
+        },
+        "hits": {
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 1,
+        "y": 441,
+        "visual": 0.0017,
+        "perSection": {
+          "coll-grid": 0.0017
+        },
+        "hits": {
+          "page": 4,
+          "coll-header": 6,
+          "header": 3,
+          "sticky-bar": 4,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 2,
+        "y": 882,
+        "visual": 0,
+        "perSection": {
+          "coll-grid": 0
+        },
+        "hits": {
+          "page": 4,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 3,
+        "y": 1324,
+        "visual": 0.3521,
+        "perSection": {
+          "coll-grid": 0.3521
+        },
+        "hits": {
+          "page": 4,
+          "coll-grid": 12,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 4,
+        "y": 1765,
+        "visual": 0.354,
+        "perSection": {
+          "coll-grid": 0.354
+        },
+        "hits": {
+          "page": 4,
+          "coll-grid": 12,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 5,
+        "y": 2206,
+        "visual": 0.2781,
+        "perSection": {
+          "coll-grid": 0.2781
+        },
+        "hits": {
+          "page": 4,
+          "coll-grid": 12,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 6,
+        "y": 2647,
+        "visual": 0.0128,
+        "perSection": {
+          "coll-grid": 0,
+          "compare": 0.0275
+        },
+        "hits": {
+          "page": 4,
+          "compare": 3,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 7,
+        "y": 3088,
+        "visual": 0.1748,
+        "perSection": {
+          "coll-grid": 0,
+          "compare": 0.184
+        },
+        "hits": {
+          "page": 4,
+          "sticky-bar": 5,
+          "compare": 3,
+          "box-chooser": 17
+        }
+      },
+      {
+        "step": 8,
+        "y": 3529,
+        "visual": 0.0219,
+        "perSection": {
+          "compare": 0,
+          "coll-faq": 0.0729
+        },
+        "hits": {
+          "page": 4,
+          "coll-faq": 3,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 9,
+        "y": 3971,
+        "visual": 0.0181,
+        "perSection": {
+          "compare": 0,
+          "coll-faq": 0,
+          "next-lane": 0.0985
+        },
+        "hits": {
+          "page": 4,
+          "next-lane": 3,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 10,
+        "y": 4412,
+        "visual": 0,
+        "perSection": {
+          "coll-faq": 0,
+          "next-lane": 0
+        },
+        "hits": {
+          "page": 4,
+          "next-lane": 9,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 11,
+        "y": 4853,
+        "visual": 0.0181,
+        "perSection": {
+          "next-lane": 0.0328,
+          "footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "next-lane": 15,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 12,
+        "y": 5294,
+        "visual": 0,
+        "perSection": {
+          "next-lane": 0,
+          "footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "next-lane": 15,
+          "box-chooser": 16
+        }
+      }
+    ],
+    "run": {
+      "n": 83,
+      "long": 0,
+      "p95": 33.400000000001455,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0.004419499133284037
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "header": 0,
+          "coll-header": 0,
+          "coll-grid": 0
+        },
+        "hits": {
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 1,
+        "y": 617,
+        "visual": 0.0039,
+        "perSection": {
+          "coll-grid": 0.0039
+        },
+        "hits": {
+          "header": 3,
+          "sticky-bar": 2,
+          "coll-header": 6,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 2,
+        "y": 1234,
+        "visual": 0.4289,
+        "perSection": {
+          "coll-grid": 0.4289
+        },
+        "hits": {
+          "coll-grid": 12,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 3,
+        "y": 1851,
+        "visual": 0.4078,
+        "perSection": {
+          "coll-grid": 0.4078
+        },
+        "hits": {
+          "coll-grid": 12,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 4,
+        "y": 2467,
+        "visual": 0.3605,
+        "perSection": {
+          "coll-grid": 0.3605
+        },
+        "hits": {
+          "coll-grid": 12,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 5,
+        "y": 3084,
+        "visual": 0.195,
+        "perSection": {
+          "coll-grid": 0.195
+        },
+        "hits": {
+          "coll-grid": 6,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 6,
+        "y": 3701,
+        "visual": 0.2511,
+        "perSection": {
+          "coll-grid": 0.3713,
+          "compare": 0.0861
+        },
+        "hits": {
+          "compare": 3,
+          "coll-grid": 6,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 7,
+        "y": 4318,
+        "visual": 0.1891,
+        "perSection": {
+          "compare": 0.1996,
+          "coll-faq": 0
+        },
+        "hits": {
+          "compare": 3,
+          "box-chooser": 17
+        }
+      },
+      {
+        "step": 8,
+        "y": 4935,
+        "visual": 0.044,
+        "perSection": {
+          "compare": 0,
+          "coll-faq": 0.0558
+        },
+        "hits": {
+          "coll-faq": 3,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 9,
+        "y": 5552,
+        "visual": 0.0338,
+        "perSection": {
+          "coll-faq": 0,
+          "next-lane": 0.0554,
+          "footer": 0
+        },
+        "hits": {
+          "next-lane": 15,
+          "sticky-bar": 3,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 10,
+        "y": 6168,
+        "visual": 0.0081,
+        "perSection": {
+          "next-lane": 0.0373,
+          "footer": 0
+        },
+        "hits": {
+          "next-lane": 21,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 11,
+        "y": 6785,
+        "visual": 0,
+        "perSection": {
+          "footer": 0
+        },
+        "hits": {
+          "next-lane": 6,
+          "box-chooser": 16
+        }
+      },
+      {
+        "step": 12,
+        "y": 7402,
+        "visual": 0,
+        "perSection": {
+          "footer": 0
+        },
+        "hits": {
+          "box-chooser": 16
+        }
+      }
+    ],
+    "run": {
+      "n": 99,
+      "long": 1,
+      "p95": 33.400000000001455,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

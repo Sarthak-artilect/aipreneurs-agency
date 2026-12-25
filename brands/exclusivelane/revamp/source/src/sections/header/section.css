@@ -1,0 +1,85 @@
+/* Header: announcement (jute, mono 14 px), bar (chuna, the 80 × 60 logo with the lane line beside it), mega menu,
+   phone drawer. #header-root is the sticky box; the header inside it slides up on scroll down (240 ms). */
+#header-root { position: sticky; top: 0; z-index: var(--z-nav); pointer-events: none; }
+/* The sticky box keeps its height while the header inside it slides away: only the header takes taps, so a hidden
+   header never leaves a dead strip over the page (the collection's grid and dock sit under it). */
+#header-root > * { pointer-events: auto; }
+.hdr { position: relative; transition: transform var(--t-fast) var(--ease-out); }
+.hdr.is-hidden { transform: translateY(-100%); }
+html.menu-open .hdr.is-hidden, .hdr:focus-within { transform: none; }
+
+/* Announcement: one static line, 36 px, › steps (no auto-rotation). The › keeps a full 44 × 44 box: it overhangs the
+   bar by 4 px above and below (negative margins) and sits above the header bar. Phones: free shipping and the COD
+   charge on one line at 360 px (the hero strip carries the other two facts). */
+.ann { background: var(--jute); color: var(--ink); border-bottom: 1px solid var(--line-soft); }
+.ann__in { display: flex; align-items: center; justify-content: center; gap: 0; min-height: var(--announce-h); padding-left: var(--s-3); padding-right: 0; }
+.ann__text { flex: 1 1 auto; min-width: 0; text-align: center; font: 400 var(--fs-xs)/1.25 var(--body); } /* fills the row: the › stays pinned right whatever the message length */
+.ann__msg[hidden] { display: none; }
+a.ann__msg { text-decoration: underline; text-underline-offset: .2em; }
+.ann__next { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); margin-block: calc((var(--announce-h) - var(--tap)) / 2); color: var(--ink); }
+.ann__next::before { content: ""; position: absolute; inset: 6px 4px; border-radius: var(--radius-card); transition: background-color var(--t-fast) var(--ease-out); }
+.ann__next:hover::before { background: color-mix(in oklab, var(--kraft) 50%, transparent); }
+.ann__next svg { position: relative; }
+@media (min-width: 768px) { .ann__in { gap: var(--s-2); } .ann__text { font-family: var(--mono); letter-spacing: 0.02em; } }
+
+/* Bar */
+.hdr__bar { background: var(--chuna); border-bottom: 1px solid var(--line); }
+.hdr.is-scrolled .hdr__bar { background: color-mix(in oklab, var(--chuna) 94%, transparent); backdrop-filter: blur(8px); }
+.hdr__in { display: flex; align-items: center; gap: var(--s-2); min-height: var(--header-h); padding-inline: var(--s-2); }
+@media (min-width: 1024px) { .hdr__in { padding-inline: var(--gutter); gap: var(--s-4); } }
+.hdr__logo { position: relative; display: flex; align-items: flex-end; flex: none; margin-right: auto; padding-block: 2px; }
+.hdr__logo img { width: 80px; height: 60px; image-rendering: auto; }
+/* The lane line continues the wordmark's dashed underline to the right (a graphic beside the logo, not part of it). */
+.hdr__lane { display: block; width: 28px; height: 2px; margin: 0 0 3px 2px; background: var(--lane-dash-x); }
+@media (min-width: 1024px) { .hdr__lane { width: 56px; } .hdr__logo { margin-right: var(--s-4); } }
+.hdr__menu { margin-right: var(--s-1); }
+.hdr__tools { display: flex; align-items: center; gap: 2px; flex: none; }
+.hdr__acct { display: none; }
+@media (min-width: 1024px) { .hdr__menu { display: none; } .hdr__acct { display: inline-grid; } .hdr__tools { margin-left: auto; } }
+
+/* Desktop nav + mega menu */
+.hdr__nav { display: none; }
+@media (min-width: 1024px) { .hdr__nav { display: block; } }
+.hdr__list { display: flex; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+.hdr__top { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-3); font: 600 var(--fs-sm)/1 var(--body); color: var(--ink); border-radius: var(--radius-card); }
+.hdr__top::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: 8px; height: 2px; background: var(--lane-dash-x); transform: scaleX(0); transform-origin: left; transition: transform var(--t-fast) var(--ease-out); }
+.hdr__li.is-open .hdr__top::after, .hdr__top:hover::after { transform: none; }
+.mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--chuna); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -32px color-mix(in oklab, var(--sheesham) 40%, transparent); }
+.mega[hidden] { display: none; }
+.mega__in { display: grid; gap: var(--s-5); padding-block: var(--s-6) var(--s-6); }
+.mega__groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+.mega__group { display: grid; gap: var(--s-3); align-content: start; }
+.mega__group ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.mega__link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 36px; font: 400 var(--fs-base)/1.3 var(--body); }
+.mega__link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.mega__all { justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+.nav-n { font: 400 var(--fs-xs)/1 var(--mono); color: var(--ink-soft); }
+
+/* Phone drawer */
+.drw { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.drw[hidden] { display: none; }
+.drw__scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity 300ms var(--ease-out); }
+.drw__panel {
+  position: absolute; inset: 0 auto 0 0; width: min(420px, 92vw); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--chuna); transform: translateX(-100%); transition: transform 300ms var(--ease-out);
+}
+.drw__panel::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 2px; background: var(--lane-dash-y); }
+.drw.is-open .drw__scrim { opacity: 1; }
+.drw.is-open .drw__panel { transform: none; }
+.drw__head { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); padding: 0 var(--s-2) 0 var(--s-4); border-bottom: 1px solid var(--line); }
+.drw__nav { padding: var(--s-2) var(--s-4); }
+.drw__item { border-bottom: 1px solid var(--line-soft); }
+.drw__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 56px; font: 600 var(--fs-lg)/1.2 var(--display); cursor: pointer; list-style: none; }
+.drw__top::-webkit-details-marker { display: none; }
+.drw__top::after { content: "+"; margin-left: auto; font: 400 22px/1 var(--body); color: var(--ink-soft); }
+.drw__item[open] > .drw__top::after { content: "−"; }
+.drw__top .nav-n { margin-left: auto; margin-right: var(--s-2); }
+.drw__body { display: grid; gap: var(--s-1); padding: 0 0 var(--s-4); }
+.drw__body ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.drw__group { margin-top: var(--s-3); }
+.drw__link { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap); font-size: var(--fs-base); }
+.drw__all { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--s-2); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+.drw__foot { display: grid; gap: var(--s-3); padding: var(--s-5) var(--s-4) calc(var(--s-6) + env(safe-area-inset-bottom)); margin-top: auto; border-top: 1px solid var(--line); }
+.drw__foot .btn svg { flex: none; }
+@media (min-width: 1024px) { .drw { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hdr, .drw__panel, .drw__scrim { transition: none !important; } }

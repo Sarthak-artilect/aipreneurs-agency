@@ -1,0 +1,10 @@
+/* The wider lanes under the "Pick a lane" grid: one row of chips with in-stock counts, between two lane lines. */
+.pal { padding-block: var(--s-5) var(--s-2); }
+.pal__in { display: grid; gap: var(--s-3); }
+.pal__row { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.pal__chip { font-size: var(--fs-base); padding: 0 var(--s-4); min-height: 48px; }
+.pal__chip .chip__n { font: 400 var(--fs-xs)/1 var(--mono); }
+@media (min-width: 768px) {
+  .pal { padding-block: var(--s-6) 0; }
+  .pal__in { grid-template-columns: auto 1fr; align-items: center; gap: var(--s-5); max-width: min(1100px, 92vw); padding-inline: 0; }
+}

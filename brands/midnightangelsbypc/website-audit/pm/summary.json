@@ -1,0 +1,35 @@
+{
+  "verdict": "Partly sells: product and collection pass, but the home page puts the first product 2.3 screens down and leaves a 2.5-screen stretch with nothing to buy.",
+  "sells": "partly",
+  "liveBetterOn": [
+    "First product on home at 0.7 screens (new: 2.3)",
+    "26 products in the first 3 screens (new: 2)",
+    "Something to buy on every home screen (new: 2.5-screen gap)",
+    "4th product at 0.7 screens (new: 3.6)"
+  ],
+  "previewBetterOn": [
+    "Buy button in screen 1 of product (live: 1.4 screens down)",
+    "Headline readable in 0.6 s (live 2.0 s)",
+    "Quick add on 26 of 32 collection cards (live: none)",
+    "Honest policy lines under the button, with a buy bar showing the price"
+  ],
+  "topFixes": [
+    { "fix": "Add an 8-card Bestsellers rail right under the category tiles, ahead of the SLEEP and SLAY chapters", "pxl": 12 },
+    { "fix": "Cut the 2.5-screen stretch with nothing to buy to 1 screen: shop buttons or card rails in each block", "pxl": 12 },
+    { "fix": "Quick add on every home card (4 of 10 have it now)", "pxl": 9 },
+    { "fix": "Turn the hero product chip into a full card with name, price, rating and add so screen 1 holds one product", "pxl": 9 },
+    { "fix": "Merge the repeated shipping, returns and COD cards into one trust strip to bring home from 9.8 to about 7 screens", "pxl": 8 }
+  ],
+  "homeOrder": [
+    "Announcement bar · 0.05",
+    "Hero with product card and shop button · 0.9",
+    "Shop by who and what, 6 tiles · 0.6",
+    "Bestsellers rail, 8 cards · 1.0",
+    "One trust strip · 0.15",
+    "SLAY T-shirt PJs rail · 0.9",
+    "MATCH family rail · 0.9",
+    "What makes it different · 0.6",
+    "Reviews and Shark Tank proof · 0.6",
+    "Founders, FAQ, closing button · 1.4"
+  ]
+}

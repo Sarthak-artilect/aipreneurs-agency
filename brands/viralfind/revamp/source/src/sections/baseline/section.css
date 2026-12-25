@@ -1,0 +1,33 @@
+.bl { padding: 56px 0; overflow: clip; }
+.bl__in { display: grid; gap: 28px; }
+.bl__copy { display: grid; gap: 14px; align-content: center; }
+.defs { display: grid; gap: 4px; margin: 6px 0 0; }
+.defs div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid rgb(255 255 255 / .12); font-size: 14px; line-height: 1.4; }
+.defs dt { font-weight: 700; color: var(--brand-lit); }
+.defs dd { margin: 0; color: var(--dark-soft); }
+.bl__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.bl__label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.bl__tool .chrome .seg { margin-left: 4px; }
+.bl__tool .chrome { flex-wrap: wrap; padding-block: 6px; }
+.rk__list { display: grid; margin: 0; padding: 6px 10px; list-style: none; }
+.rk { display: grid; grid-template-columns: 22px 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 6px; border-top: 1px solid var(--line); will-change: transform; }
+.rk:first-child { border-top: 0; }
+.rk__n { font-size: 13px; font-weight: 700; color: var(--ink-soft); text-align: center; }
+.rk:first-child .rk__n { color: var(--brand); }
+.rk__cv { position: relative; width: 44px; aspect-ratio: 9 / 13; border-radius: 8px; overflow: hidden; background: var(--paper); }
+.rk__cv img { width: 100%; height: 100%; object-fit: cover; }
+.rk__cv .vid { left: 4px; bottom: 4px; min-height: 16px; padding: 0 4px; font-size: 9px; }
+.rk__t { display: grid; gap: 1px; min-width: 0; }
+.rk__t b { font-size: 14px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk__t span { font-size: 13px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk__t span b { font-weight: 600; color: var(--ink); }
+.bl__note { margin: 4px 16px 0; padding: 10px 12px; border-radius: 10px; background: var(--paper); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.bl__fine { padding: 8px 16px 14px; font-size: 12.5px; color: var(--ink-soft); }
+@media (max-width: 419px) { .rk { grid-template-columns: 18px 40px minmax(0, 1fr) auto; gap: 8px; } }
+@media (min-width: 900px) {
+  .bl { padding: var(--section-y) 0; }
+  .bl__in { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(36px, 4vw, 72px); align-items: center; }
+  .rk { padding: 14px 8px; gap: 14px; grid-template-columns: 24px 52px minmax(0, 1fr) auto; }
+  .rk__cv { width: 52px; }
+  .rk__t b { font-size: 15px; }
+}

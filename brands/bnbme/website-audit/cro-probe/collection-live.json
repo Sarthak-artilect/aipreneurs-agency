@@ -1,0 +1,205 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://bnbmehomes.com/stays/dubai",
+  "mode": "live",
+  "date": "2026-11-28T04:55:45.453Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Explore Dubai\" at 127 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no CTA found"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "10 tap targets under 44 px, e.g. \"Cookie preferences\" 115x18, \"AED\" 72x36, \"Metro nearby\" 122x38"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 6889,
+    "screens": 8.2,
+    "overflow": false,
+    "h1": {
+      "text": "Explore Dubai",
+      "y": 127,
+      "h": 36,
+      "w": 342
+    },
+    "price": {
+      "text": "AED 1,433",
+      "y": 732,
+      "h": 19,
+      "w": 76
+    },
+    "buyCta": null,
+    "anyCta": null,
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 10,
+      "worst": [
+        {
+          "text": "Cookie preferences",
+          "y": 6851,
+          "h": 18,
+          "w": 115
+        },
+        {
+          "text": "AED",
+          "y": 16,
+          "h": 36,
+          "w": 72
+        },
+        {
+          "text": "Metro nearby",
+          "y": 309,
+          "h": 38,
+          "w": 122
+        },
+        {
+          "text": "Pets allowed",
+          "y": 309,
+          "h": 38,
+          "w": 118
+        },
+        {
+          "text": "Work friendly",
+          "y": 309,
+          "h": 38,
+          "w": 123
+        },
+        {
+          "text": "Map",
+          "y": 309,
+          "h": 38,
+          "w": 83
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 2530,
+    "screens": 2.8,
+    "overflow": false,
+    "h1": {
+      "text": "Explore Dubai",
+      "y": 159,
+      "h": 50,
+      "w": 768
+    },
+    "price": {
+      "text": "AED 1,433",
+      "y": 786,
+      "h": 19,
+      "w": 76
+    },
+    "buyCta": null,
+    "anyCta": null,
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 17,
+      "worst": [
+        {
+          "text": "Cookie preferences",
+          "y": 2460,
+          "h": 18,
+          "w": 115
+        },
+        {
+          "text": "Stays",
+          "y": 20,
+          "h": 32,
+          "w": 76
+        },
+        {
+          "text": "Search",
+          "y": 18,
+          "h": 36,
+          "w": 36
+        },
+        {
+          "text": "AED",
+          "y": 18,
+          "h": 36,
+          "w": 72
+        },
+        {
+          "text": "Metro nearby",
+          "y": 384,
+          "h": 38,
+          "w": 122
+        },
+        {
+          "text": "Pets allowed",
+          "y": 384,
+          "h": 38,
+          "w": 118
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

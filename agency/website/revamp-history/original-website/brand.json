@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "slug": "the-aipreneurs",
+    "written_by": "dev-brief-analyst",
+    "at": "2026-10-28",
+    "rule": "Every value carries its source. null = not known; see missing.md. The parent brand (The AiPreneurs School) supplies visual identity only: no positioning, taglines, courses or voice carried over."
+  },
+  "name": { "value": "The AiPreneurs", "source": "BRIEF D4; intake/docs/owner-brief-2026-10-28.md" },
+  "legal_name": null,
+  "tagline": null,
+  "category": { "value": "Agency selling services to D2C brands: store/website development, performance marketing, workflow automation and manpower reduction, WhatsApp/email/chatbot/AI-call agents, AI content production, app development, video ads, custom workflow builds", "source": "BRIEF A1" },
+  "relationship": { "value": "Sister agency of The AiPreneurs School (same owners). Separate business: the School teaches, the agency sells services.", "source": "intake/docs/owner-brief-2026-10-28.md (owner verbatim: \"That is a school in which we will be teaching; The AIpreneurs is more of an agency, which will sell services.\")" },
+  "market": { "value": "India + global: Indian D2C brands first, open to international (UAE/US/UK) clients", "source": "BRIEF A2" },
+  "locale": { "value": "en", "source": "BRIEF A2 (\"English copy\"); D5 languages still open" },
+  "currency": null,
+  "pricing": { "value": "Price on request for all services", "source": "BRIEF A3; Decisions 2026-10-28 A3" },
+  "price_tier": { "value": "premium", "source": "BRIEF A5" },
+  "tone": { "value": ["bold", "technical", "premium/calm"], "source": "BRIEF D3" },
+  "primary_action": { "value": { "label_fact": "Book a free call", "what": "Free 30-minute call; visitor leaves with an action plan of what to fix/automate first", "url": null }, "source": "BRIEF C1, A7, C6; booking URL pending (G2)" },
+  "secondary_action": null,
+  "after_action": { "value": "Booking confirmation via email automation, to be set up later by the owner", "source": "BRIEF C3 (reply time unknown)" },
+  "contact": {
+    "phone": { "value": "+91 96677 52043", "source": "BRIEF G2; owner-brief-2026-10-28.md" },
+    "whatsapp": { "value": "+91 96677 52043", "source": "BRIEF G2 (\"WhatsApp/phone\")" },
+    "email": { "value": "tech@theaipreneurs.com", "source": "BRIEF G2; owner-brief-2026-10-28.md" },
+    "address": { "value": "Gurugram, India (city only; no street address supplied)", "source": "BRIEF G2" },
+    "hours": null,
+    "booking_url": null
+  },
+  "socials": null,
+  "domain": null,
+  "platform": null,
+  "team_credentials": {
+    "value": [
+      { "person": "Rohit Khatri", "line": "Senior PM at Microsoft", "rule": "Use exactly this line. Do NOT reuse the removed '2 startups / 1 exit / 10+ D2C brands / VP' bio." },
+      { "person": "Sarthak (owner)", "line": "Team from a ₹200 Cr+ D2C brand", "rule": "Owner-supplied; brand stays unnamed by owner's choice; no brand logos." }
+    ],
+    "source": "BRIEF F2, D1; intake/docs/owner-brief-2026-10-28.md 'Notes for the analyst'"
+  },
+  "services_structure": { "value": ["Automate", "Converse", "Build", "Grow", "Create"], "source": "research/service-fit.md §3 (ranked); BRIEF A3 owner: \"keep the services for now\"" },
+  "hero_offer_candidate": { "value": "One workflow, automated — on your real data. Free 30-min call → map manual work → ranked action plan; first build is a single-workflow pilot.", "source": "research/service-fit.md §3 HERO (research recommendation; BRIEF A4 still 'need' — not owner-confirmed)" },
+  "identity": {
+    "colours": {
+      "value": { "primary_green": "#007049", "mint": "#B7E2C7", "black": "#000000", "white": "#FFFFFF", "agency_accent": null },
+      "source": "BRIEF E2; intake/docs/parent-brand-taps.md 'Colours'. agency_accent: owner decision to add one, proposed at stage 5"
+    },
+    "look": { "value": "Dark-forward: black ↔ green radial-glow gradients (parent kit). The bright glow-green is a gradient, not a flat token.", "source": "intake/docs/parent-brand-taps.md 'Colours'" },
+    "fonts": {
+      "value": {
+        "display": { "family": "Clash Display", "files": "intake/brand/fonts/ClashDisplay-*.otf (6 weights)" },
+        "body": { "family": "Neue Haas Grotesk", "files": null, "licence": "TRIAL files only, not shippable: needs a licence or a substitute" }
+      },
+      "source": "BRIEF E2; intake/brand/fonts/; parent-brand-taps.md 'Typography'"
+    },
+    "logo": {
+      "value": { "mark": "»» triple right-chevron", "wordmark": "»» AiPreneurs (one line, no 'School')", "files": "intake/brand/logo-primary-horizontal-{green,mint,white,black,green-mint,mint-green}.svg; logo-icon-{green,mint,white,black}.svg", "do_not_use": "logo-secondary-lockup-* (if it carries 'The AiPreneurs School')" },
+      "source": "BRIEF E1; parent-brand-taps.md 'Logo'"
+    },
+    "imagery": { "value": "Generate all, provisional: futuristic, animated; kit colours + own accent", "source": "BRIEF E3" }
+  },
+  "never": { "value": ["hype", "guarantees", "ROAS/revenue number promises", "fake urgency", "the word 'guaranteed'", "School taglines, courses, positioning or voice"], "source": "BRIEF D2, D4; owner-brief-2026-10-28.md" }
+}

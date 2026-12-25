@@ -1,0 +1,12 @@
+/* Before you book (plan row `faq`, 0.7 screen): five <details> on shade, closed by default; a 220 ms height transition where the browser supports it. */
+.faq { max-width: var(--max); margin: 0 auto; padding: 24px var(--gutter); }
+.faq__list { margin-top: 10px; border-radius: 12px; background: var(--shade); overflow: hidden; }
+.faq__d { border-top: 1px solid var(--line); }
+.faq__d:first-child { border-top: 0; }
+.faq__q { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 14px; font: 600 16px/1.25 var(--body); cursor: pointer; list-style: none; }
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after { content: "+"; flex: none; font: 400 22px/1 var(--body); color: var(--gold-ink); }
+.faq__d[open] .faq__q::after { content: "–"; }
+.faq__a { padding: 0 14px 14px; font: 400 15px/22px var(--body); color: var(--black-2); }
+@supports (interpolate-size: allow-keywords) { .faq__d { interpolate-size: allow-keywords; } .faq__d::details-content { block-size: 0; overflow: clip; transition: block-size 220ms var(--ease-out), content-visibility 220ms allow-discrete; } .faq__d[open]::details-content { block-size: auto; } }
+@media (min-width: 768px) { .faq { padding-block: var(--s-8); max-width: 960px; } }

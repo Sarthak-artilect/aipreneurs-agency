@@ -1,0 +1,25 @@
+/* Type scale (DESIGN-DIRECTION §2). Unbounded for display and triplets only (max 2 sizes per viewport),
+   Hanken Grotesk for reading, Martian Mono for prices, counts, ml, hours and board labels a–h / 1–8. */
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
+
+.t-h1      { font: 700 var(--fs-h1)/1.02 var(--display); letter-spacing: -0.015em; text-transform: none; }
+.t-h2      { font: 600 var(--fs-h2)/1.04 var(--display); letter-spacing: -0.01em; }
+.t-h3      { font: 600 var(--fs-h3)/1.08 var(--display); }
+.t-h4      { font: 500 var(--fs-h4)/1.15 var(--display); }
+/* Triplet: the brand's three-word voice ("ABSOLUTE. DARK. UNRIVALLED."). The wght axis is animated per word. */
+.t-triplet { font: 300 var(--fs-triplet)/0.98 var(--display); text-transform: uppercase; letter-spacing: 0; font-variation-settings: "wght" var(--wght, 300); }
+/* Quote (THE IDENTITY): light display, long measure. */
+.t-quote   { font: 300 clamp(22px, 2.2vw + 14px, 48px)/1.22 var(--display); letter-spacing: -0.005em; }
+
+.t-lead    { font: 400 var(--fs-lg)/1.5 var(--body); }
+.t-body    { font: 400 var(--fs-base)/1.6 var(--body); }
+.t-small   { font: 400 var(--fs-sm)/1.5 var(--body); }
+
+/* Mono: eyebrows, labels, prices, counts. Uppercase with tracking; numbers tabular. */
+.t-eyebrow { font: 500 var(--fs-xs)/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.t-mono    { font: 400 var(--fs-mono)/1.5 var(--mono); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.t-label   { font: 500 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-line); }
+
+.t-upper   { text-transform: uppercase; }
+.t-soft    { color: var(--ink-soft); }
+.t-measure { max-width: 62ch; }

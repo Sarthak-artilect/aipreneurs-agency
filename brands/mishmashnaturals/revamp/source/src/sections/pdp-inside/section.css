@@ -1,0 +1,65 @@
+/* Product 5 · What's inside: piece cards that turn over (§4.5). Phones: a snap rail; desktop: 5 up. */
+.pins__head { display: grid; gap: 6px; margin-bottom: var(--s-5); }
+.pins__sub { font: 600 var(--fs-base)/1.45 var(--body); color: var(--cocoa-soft); }
+.pins__list {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(76%, 300px); gap: 12px; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px;
+  list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.pins__list::-webkit-scrollbar { display: none; }
+.pins__list--one { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; overflow: visible; }
+.pi { position: relative; scroll-snap-align: start; perspective: 900px; --gnd: var(--pink); min-width: 0; }
+.pi[data-ground="peach"] { --gnd: var(--peach); }
+.pi[data-ground="mint"] { --gnd: var(--mint); }
+.pi[data-ground="sky"] { --gnd: var(--sky); }
+.pi[data-ground="canvas"] { --gnd: var(--cream); }
+.pi__in { display: grid; height: 100%; transform-style: preserve-3d; transition: transform 400ms var(--ease-inout); }
+.pi.is-turned .pi__in { transform: rotateY(180deg); }
+.pi__face {
+  grid-area: 1 / 1; display: grid; align-content: start; gap: 8px; padding: 10px 10px 72px; border-radius: var(--radius-card);
+  background: var(--canvas); backface-visibility: hidden; -webkit-backface-visibility: hidden; position: relative;
+}
+.pi__face::before { content: ""; position: absolute; inset: 4px; border: var(--stitch); border-radius: 21px; pointer-events: none; }
+.pi__back { transform: rotateY(180deg); background: var(--cream); padding: 22px 18px 72px; gap: 10px; }
+.pi__media { display: grid; place-items: end center; height: 170px; padding: 14px 10px 12px; border-radius: 18px; background: var(--gnd); overflow: hidden; }
+.pi__cut { height: 140px; width: auto; max-width: 100%; object-fit: contain; }
+.pi__photo { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.pi--wide .pi__media { height: auto; padding: 0; place-items: stretch; }
+.pi--wide .pi__photo { height: auto; aspect-ratio: auto; }
+.pi__blk { display: grid; place-items: center; width: 110px; height: 110px; border-radius: 18px; background: var(--cream); font: 900 var(--fs-base)/1 var(--body); color: var(--cocoa); }
+.pi__name { padding: 2px 6px 0; font: 400 21px/1.15 var(--display); text-wrap: balance; }
+.pi__note { padding: 0 6px; font: 700 var(--fs-sm)/1.35 var(--body); color: var(--cocoa-soft); }
+.pi__row { display: grid; gap: 2px; padding: 0 6px; }
+.pi__k { font: 900 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.04em; text-transform: uppercase; color: var(--cocoa); }
+.pi__as { font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--cocoa-soft); }
+.pi__v { font: 500 var(--fs-sm)/1.5 var(--body); text-wrap: pretty; }
+.pi__list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font: 500 var(--fs-sm)/1.45 var(--body); }
+.pi__list strong { font-weight: 800; }
+.pi__bk { font: 900 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
+.pi__bn { font: 400 22px/1.15 var(--display); }
+.pi__use { font: 600 var(--fs-base)/1.5 var(--body); }
+.pi__tip { padding: 10px 12px; border-radius: 14px; background: var(--mint); font: 700 var(--fs-sm)/1.45 var(--body); }
+.pi__turn {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--tap); padding: 0 18px; border-radius: var(--radius-pill); background: var(--cocoa); color: var(--cream);
+  font: 800 var(--fs-sm)/1 var(--body);
+}
+.pi__turn:hover { background: color-mix(in oklab, var(--cocoa) 86%, var(--rb-red)); }
+.pi.is-turned .pi__turn { background: var(--cream); color: var(--cocoa); box-shadow: inset 0 0 0 2px var(--cocoa); }
+.pins__shades { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; margin: var(--s-5) 0 0; padding: 10px; border-radius: var(--radius-card); background: var(--canvas); }
+.pins__shades img { width: 112px; height: 112px; object-fit: cover; border-radius: 16px; }
+.pins__shades figcaption { display: grid; gap: 4px; justify-items: start; font: 600 var(--fs-sm)/1.45 var(--body); }
+.pins__shades strong { font: 900 var(--fs-base)/1.3 var(--body); }
+@media (min-width: 768px) { .pins__list--one { grid-template-columns: minmax(0, 560px); } .pins__list--one .pi__face { grid-template-columns: 220px minmax(0, 1fr); column-gap: 18px; } .pins__list--one .pi__media { grid-row: span 4; } }
+@media (min-width: 1024px) {
+  .pi--single .pi__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; } /* fix round 1, D7 */
+  .pins__list--one .pi--single:not(.pi--wide) .pi__face { grid-template-columns: minmax(0, 1fr); }
+  .pins__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .pins__list { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0; padding: 0; overflow: visible; gap: 14px; }
+  .pins__list--one { grid-template-columns: minmax(0, 960px); }
+  .pins__list--one .pi__face { grid-template-columns: 280px minmax(0, 1fr); }
+  .pi { transition: transform var(--t-fast) var(--ease-out); }
+  .pins__shades { grid-template-columns: 180px minmax(0, 1fr); max-width: 640px; }
+  .pins__shades img { width: 180px; height: 180px; }
+}
+@media (hover: hover) { .pi:hover { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .pi__in, .pi { transition: none; } }

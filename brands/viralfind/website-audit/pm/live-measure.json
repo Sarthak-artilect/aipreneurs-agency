@@ -1,0 +1,505 @@
+{
+ "_doc": "PM measurements of the live v5 page (https://viralfind-preview.vercel.app/) on 2026-12-01, made for the brief: the hover and tap states of the action button (owner report: \"on hover the button get early access has some issue\"), solid action buttons per scroll stop, and section positions on a phone. Scripts: hover.mjs, hover2.mjs, solid.mjs, sections.mjs in this folder (Chrome via Playwright, read-only apart from one tap that opens and closes the sign-up sheet). Pictures: hover-live-buttons.png (rows: header at top, hero, Don’t follow the feed band, MCP band, closing band; left at rest, right hovered at 1440), hover-live-header.png (header button scrolled at rest, scrolled hovered, back at top while hovered).",
+ "date": "2026-12-01",
+ "hover": {
+  "rules": "base.css: .btn:hover translateY(-1px); .btn--solid:hover background #315eea → #234bd5 (--brand-deep); .hd--quiet .hd__btn:hover background #fff → #f3f6fc. None of them is inside @media (hover: hover).",
+  "desktop1440": [
+   {
+    "button": "header, top of page (quiet: hero button on screen)",
+    "rest": "#ffffff on ink, border #d9e1ef",
+    "hover": "#f3f6fc, border #c9d2e3, up 1 px",
+    "change": "1.08 : 1 between rest and hover fill"
+   },
+   {
+    "button": "header, scrolled",
+    "rest": "#315eea, white text",
+    "hover": "#234bd5, up 1 px; glow stays rgba(49,94,234,.7)"
+   },
+   {
+    "button": "hero",
+    "rest": "#315eea",
+    "hover": "#234bd5, up 1 px"
+   },
+   {
+    "button": "navy bands: Don’t follow the feed, Connect to ChatGPT and Claude, Playbook, closing",
+    "rest": "#315eea on #101b36 = 3.18 : 1",
+    "hover": "#234bd5 on #101b36 = 2.47 : 1 (under the 3 : 1 line for a control against its ground)"
+   },
+   {
+    "button": "pricing Creator (ghost) / Growth (solid)",
+    "rest": "#fff / #315eea",
+    "hover": "#f3f6fc / #234bd5"
+   }
+  ],
+  "headerStateSwitch": "Hovered at the top the header button is pale (#f3f6fc, ink text); scrolled it is cobalt (#315eea, white text): one action, two looks.",
+  "phone390": {
+   "hoverCapable": false,
+   "heroAtRest": "#315eea, no transform",
+   "afterTapAndClose": "#234bd5, translateY(-1px): the hover look sticks after the sign-up sheet is closed",
+   "sheet": "opens: Get early access to Viralfind · Email · Sign-up is not connected yet. Nothing is saved or sent. · Continue"
+  },
+  "textContrast": {
+   "whiteOnBrand": "5.36 : 1",
+   "whiteOnBrandDeep": "6.91 : 1"
+  }
+ },
+ "solidButtonsPerStop": {
+  "_how": "Half-screen scroll stops; a button counts when its fill is the cobalt and it is at least 40 × 30 px on screen.",
+  "phone": {
+   "stops": 28,
+   "twoOrMore": 14,
+   "at": [
+    3.5,
+    4,
+    5.5,
+    6,
+    6.5,
+    7,
+    7.5,
+    9.5,
+    10,
+    11,
+    11.5,
+    12.5,
+    13,
+    13.5
+   ],
+   "detail": [
+    {
+     "screen": 0,
+     "solid": [
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 0.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 1,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 1.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 2,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 2.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 3,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 3.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 4,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 4.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 5.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 6,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 6.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 7,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 7.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 8,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 8.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 9,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 9.5,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest in the playb"
+     ]
+    },
+    {
+     "screen": 10,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest in the playb"
+     ]
+    },
+    {
+     "screen": 10.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 11,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest →"
+     ]
+    },
+    {
+     "screen": 11.5,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest →"
+     ]
+    },
+    {
+     "screen": 12,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 12.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 13,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 13.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    }
+   ]
+  },
+  "desktop": {
+   "stops": 20,
+   "twoOrMore": 15,
+   "at": [
+    0.5,
+    1,
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5,
+    5.5,
+    6,
+    6.5,
+    7,
+    7.5,
+    8,
+    9,
+    9.5
+   ],
+   "maxOnOneStop": 3,
+   "detail": [
+    {
+     "screen": 0,
+     "solid": [
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 0.5,
+     "solid": [
+      "Get early access → [header]",
+      "Make your version"
+     ]
+    },
+    {
+     "screen": 1,
+     "solid": [
+      "Get early access → [header]",
+      "Make your version"
+     ]
+    },
+    {
+     "screen": 1.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 2,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 2.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 3,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 3.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 4,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 4.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 5.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 6,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 6.5,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest in the playb"
+     ]
+    },
+    {
+     "screen": 7,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest in the playb",
+      "Register interest →"
+     ]
+    },
+    {
+     "screen": 7.5,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest →"
+     ]
+    },
+    {
+     "screen": 8,
+     "solid": [
+      "Get early access → [header]",
+      "Register interest →"
+     ]
+    },
+    {
+     "screen": 8.5,
+     "solid": [
+      "Get early access → [header]"
+     ]
+    },
+    {
+     "screen": 9,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    },
+    {
+     "screen": 9.5,
+     "solid": [
+      "Get early access → [header]",
+      "Get early access →"
+     ]
+    }
+   ]
+  }
+ },
+ "sectionsPhone390": {
+  "_how": "Top edge and height in 844 px screens after a full scroll; words = innerText words of the section.",
+  "pageScreens": 14.32,
+  "mainWords": 1453,
+  "h1": "46 px, weight 730, top 129 px",
+  "appFrameTop": "489 px",
+  "actionTops": [
+   0.02,
+   0.38,
+   4.12,
+   6.45,
+   7.84,
+   10.29,
+   11.19,
+   11.72,
+   13.42
+  ],
+  "sideways": "the demo window’s screen tab row (.side) is 336 px wide with 884 px of content: 3 of the 7 screens show, 4 need a sideways swipe",
+  "sections": [
+   [
+    "hero",
+    0.09,
+    1.41,
+    218
+   ],
+   [
+    "features",
+    1.5,
+    1.97,
+    171
+   ],
+   [
+    "baseline (Don’t follow the feed)",
+    3.47,
+    1.4,
+    174
+   ],
+   [
+    "how",
+    4.87,
+    1.72,
+    237
+   ],
+   [
+    "top 1%",
+    6.6,
+    0.92,
+    138
+   ],
+   [
+    "mcp",
+    7.52,
+    1.5,
+    132
+   ],
+   [
+    "founder + playbook",
+    9.02,
+    1.42,
+    137
+   ],
+   [
+    "pricing",
+    10.44,
+    1.85,
+    150
+   ],
+   [
+    "faq",
+    12.29,
+    0.82,
+    47
+   ],
+   [
+    "closing",
+    13.11,
+    0.56,
+    49
+   ],
+   [
+    "footer",
+    13.66,
+    0.65,
+    82
+   ]
+  ]
+ },
+ "sectionsDesktop1440": {
+  "pageScreens": 10.26,
+  "mainWords": 1795,
+  "h1": "108 px, weight 730"
+ }
+}

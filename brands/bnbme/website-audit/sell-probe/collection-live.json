@@ -1,0 +1,813 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://bnbmehomes.com/stays/dubai",
+  "mode": "live",
+  "category": "default",
+  "storeType": null,
+  "date": "2026-11-28T04:54:54.196Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 6,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.7 s (limit 1.5 s): \"Explore Dubai\"",
+      "value": 675,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Recently booked PALM JUMEIRAH Palm Tower 1BR | Burj Al Arab \", AED 1,433) 0.6 screens down (limit 0.8)",
+      "value": 0.6,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": false,
+      "text": "5 products in the first 3 screens (need 6); 56 on the whole page, 0 with quick add",
+      "value": 5,
+      "limit": 6
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": false,
+      "text": "2.5 screens with no product, no buy button and no sticky buy bar (screens 28 to 30.5; limit 1)",
+      "value": 2.5,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "56 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 56 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 37.2,
+    "truncated": true,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 675,
+      "ctaMs": 675,
+      "imageMs": 675,
+      "headline": "Explore Dubai",
+      "cta": "Metro nearby"
+    },
+    "firstProduct": {
+      "screens": 0.6,
+      "name": "Recently booked PALM JUMEIRAH Palm Tower 1BR | Burj Al Arab ",
+      "price": "AED 1,433",
+      "quickAdd": false
+    },
+    "firstBuy": null,
+    "cards": {
+      "first1": 1,
+      "first3": 5,
+      "first5": 9,
+      "total": 56,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": 1.1,
+      "fourth": 2.1
+    },
+    "images": {
+      "judged": 56,
+      "onTime": 56,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 92,
+    "readyMs": 675,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 2.5,
+      "from": 28,
+      "to": 30.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 2.5,
+      "from": 28,
+      "to": 30.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": {
+        "text": "Explore Dubai",
+        "top": 127
+      },
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 8018,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8440,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 8862,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 9284,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 23,
+      "scrollY": 9706,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 24,
+      "scrollY": 10128,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 25,
+      "scrollY": 10550,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 26,
+      "scrollY": 10972,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 27,
+      "scrollY": 11394,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 28,
+      "scrollY": 11816,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 29,
+      "scrollY": 12238,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 30,
+      "scrollY": 12660,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 31,
+      "scrollY": 13082,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 32,
+      "scrollY": 13504,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 33,
+      "scrollY": 13926,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 34,
+      "scrollY": 14348,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 35,
+      "scrollY": 14770,
+      "cards": 3,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 36,
+      "scrollY": 15192,
+      "cards": 3,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 37,
+      "scrollY": 15614,
+      "cards": 3,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 38,
+      "scrollY": 16036,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 39,
+      "scrollY": 16458,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 40,
+      "scrollY": 16880,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 41,
+      "scrollY": 17302,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 42,
+      "scrollY": 17724,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 43,
+      "scrollY": 18146,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 44,
+      "scrollY": 18568,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 45,
+      "scrollY": 18990,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 46,
+      "scrollY": 19412,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 47,
+      "scrollY": 19834,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 48,
+      "scrollY": 20256,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 49,
+      "scrollY": 20678,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 50,
+      "scrollY": 21100,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 51,
+      "scrollY": 21522,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 52,
+      "scrollY": 21944,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 53,
+      "scrollY": 22366,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 54,
+      "scrollY": 22788,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 55,
+      "scrollY": 23210,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 56,
+      "scrollY": 23632,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 57,
+      "scrollY": 24054,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 58,
+      "scrollY": 24476,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 59,
+      "scrollY": 24898,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 60,
+      "scrollY": 25320,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    }
+  ]
+}

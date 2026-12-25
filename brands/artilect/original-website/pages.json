@@ -1,0 +1,1643 @@
+[
+  {
+    "url": "http://localhost:3457/",
+    "type": "home",
+    "title": "Artilect Designs — Interior Design, Project Management & AI",
+    "meta_description": "Artilect Designs creates spaces that elevate experience, inspire people, and drive success — interior design, design-led project management, and AI-native design intelligence for the GCC.",
+    "canonical": "https://artilectdesigns.com",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Spaces that elevate experience, inspire people, and drive success."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Spaces that elevate experience, inspire people, and drive success."
+      },
+      {
+        "level": "h2",
+        "text": "Three capabilities, one studioThree capabilities, one studio"
+      },
+      {
+        "level": "h2",
+        "text": "Theme-based design, built around the brand"
+      },
+      {
+        "level": "h2",
+        "text": "Recent visualisationsRecent visualisations"
+      },
+      {
+        "level": "h2",
+        "text": "We believe design is the most intimate form of brand-building — spaces shape how people feel, decide, and return."
+      },
+      {
+        "level": "h2",
+        "text": "Project filmsProject films"
+      },
+      {
+        "level": "h2",
+        "text": "Recently deliveredRecently delivered"
+      },
+      {
+        "level": "h2",
+        "text": "ClientsClients"
+      },
+      {
+        "level": "h2",
+        "text": "Let's design what's next"
+      },
+      {
+        "level": "h3",
+        "text": "Spaces that elevate experience"
+      },
+      {
+        "level": "h3",
+        "text": "Design intent, delivered on site"
+      },
+      {
+        "level": "h3",
+        "text": "Built in from the first decision"
+      },
+      {
+        "level": "h3",
+        "text": "Theme-Based Interiors"
+      },
+      {
+        "level": "h3",
+        "text": "Store Modernization"
+      },
+      {
+        "level": "h3",
+        "text": "Brand Concept Integration"
+      },
+      {
+        "level": "h3",
+        "text": "Briefing From Client"
+      },
+      {
+        "level": "h3",
+        "text": "Concept Development"
+      },
+      {
+        "level": "h3",
+        "text": "3D Visual & Video Walk-Thru"
+      },
+      {
+        "level": "h3",
+        "text": "Detail Drawing Pack"
+      },
+      {
+        "level": "h3",
+        "text": "Aftercare"
+      },
+      {
+        "level": "h3",
+        "text": "Gharnata"
+      },
+      {
+        "level": "h3",
+        "text": "Café Delice"
+      },
+      {
+        "level": "h3",
+        "text": "Marina Mall"
+      },
+      {
+        "level": "h3",
+        "text": "Saars Green"
+      }
+    ],
+    "word_count": 661,
+    "image_count": 24,
+    "images_missing_alt": 1,
+    "structured_data": [
+      "ProfessionalService"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/home.md"
+  },
+  {
+    "url": "http://localhost:3457/contact",
+    "type": "other",
+    "title": "Contact — Start a project or request a demo · Artilect Designs",
+    "meta_description": "Tell us about your space, your brand, or your AI ambitions. Artilect Designs — Dubai, UAE.",
+    "canonical": "https://artilectdesigns.com/contact",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Get in touch."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Get in touch."
+      }
+    ],
+    "word_count": 44,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService",
+      "ContactPage"
+    ],
+    "ctas": [
+      "Send Message"
+    ],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/contact",
+      "http://localhost:3457/",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/contact.md"
+  },
+  {
+    "url": "http://localhost:3457/about",
+    "type": "other",
+    "title": "Studio — About Artilect Designs · Artilect Designs",
+    "meta_description": "Artilect Designs is a Dubai interior design studio creating spaces that elevate experience, inspire people, and drive success.",
+    "canonical": "https://artilectdesigns.com/about",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "A design studio for the built environment.A design studio for the built environment."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "A design studio for the built environment.A design studio for the built environment."
+      },
+      {
+        "level": "h2",
+        "text": "A multi-disciplinary design studio that translates brand intent into impactful, narrative-driven environments."
+      },
+      {
+        "level": "h2",
+        "text": "What guides the studioWhat guides the studio"
+      },
+      {
+        "level": "h2",
+        "text": "FounderFounder"
+      },
+      {
+        "level": "h2",
+        "text": "Design leadershipDesign leadership"
+      },
+      {
+        "level": "h2",
+        "text": "Selected clientsSelected clients"
+      },
+      {
+        "level": "h2",
+        "text": "Completed projectsCompleted projects"
+      },
+      {
+        "level": "h2",
+        "text": "ClientsClients"
+      },
+      {
+        "level": "h2",
+        "text": "Work with the studio"
+      },
+      {
+        "level": "h3",
+        "text": "Brand before ornament"
+      },
+      {
+        "level": "h3",
+        "text": "Design intent, protected to handover"
+      },
+      {
+        "level": "h3",
+        "text": "Intelligence by design"
+      },
+      {
+        "level": "h3",
+        "text": "Honest materials, considered detail"
+      },
+      {
+        "level": "h3",
+        "text": "Girish Mishra"
+      },
+      {
+        "level": "h3",
+        "text": "Bhupali"
+      },
+      {
+        "level": "h3",
+        "text": "Hamza Mehazzem"
+      },
+      {
+        "level": "h3",
+        "text": "Aravind Krishnan"
+      }
+    ],
+    "word_count": 683,
+    "image_count": 14,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/about",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/about.md"
+  },
+  {
+    "url": "http://localhost:3457/interior-design",
+    "type": "other",
+    "title": "Interior Design — Studio · Artilect Designs",
+    "meta_description": "Artilect Designs creates spaces that elevate experience, inspire people, and drive success — across retail, offices, residential, and F&B.",
+    "canonical": "https://artilectdesigns.com/interior-design",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Spaces that elevate experience."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Spaces that elevate experience."
+      },
+      {
+        "level": "h2",
+        "text": "CapabilitiesCapabilities"
+      },
+      {
+        "level": "h2",
+        "text": "Our processOur process"
+      },
+      {
+        "level": "h2",
+        "text": "SectorsSectors"
+      },
+      {
+        "level": "h2",
+        "text": "ProjectsProjects"
+      },
+      {
+        "level": "h2",
+        "text": "We treat interior design as the most intimate form of brand-building — spaces shape how people feel, decide, and return."
+      },
+      {
+        "level": "h2",
+        "text": "Let's design what's next"
+      },
+      {
+        "level": "h3",
+        "text": "Theme-Based Interiors"
+      },
+      {
+        "level": "h3",
+        "text": "Store Modernization"
+      },
+      {
+        "level": "h3",
+        "text": "Brand Concept Integration"
+      },
+      {
+        "level": "h3",
+        "text": "Briefing From Client"
+      },
+      {
+        "level": "h3",
+        "text": "Concept Development"
+      },
+      {
+        "level": "h3",
+        "text": "3D Visual & Video Walk-Thru"
+      },
+      {
+        "level": "h3",
+        "text": "Detail Drawing Pack"
+      },
+      {
+        "level": "h3",
+        "text": "Aftercare"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Calidus Drive-Thru, Bahrain"
+      },
+      {
+        "level": "h3",
+        "text": "La Terrace"
+      },
+      {
+        "level": "h3",
+        "text": "Pret A Manger — Al Jabriya Drive-Thru"
+      },
+      {
+        "level": "h3",
+        "text": "Key — Saadiyat Island"
+      },
+      {
+        "level": "h3",
+        "text": "Café Delice — Gulf Hotel Group, Bahrain"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Riyadh Park"
+      }
+    ],
+    "word_count": 430,
+    "image_count": 8,
+    "images_missing_alt": 1,
+    "structured_data": [
+      "ProfessionalService",
+      "Service"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy",
+      "http://localhost:3457/work/joe-the-juice-calidus-bahrain",
+      "http://localhost:3457/work/la-terrace",
+      "http://localhost:3457/work/pret-a-manger-al-jabriya",
+      "http://localhost:3457/work/key-saadiyat-island",
+      "http://localhost:3457/work/cafe-delice-bahrain",
+      "http://localhost:3457/work/joe-the-juice-riyadh-park"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/interior-design.md"
+  },
+  {
+    "url": "http://localhost:3457/design-pm",
+    "type": "other",
+    "title": "Project Management — Design-Led Delivery · Artilect Designs",
+    "meta_description": "Artilect bridges the gap between approved drawings and built reality — bringing design intelligence to every material call, quality checkpoint, and contractor interaction.",
+    "canonical": "https://artilectdesigns.com/design-pm",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Design-Led Project Management. Delivered.Design-Led Project Management. Delivered."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Design-Led Project Management. Delivered.Design-Led Project Management. Delivered."
+      },
+      {
+        "level": "h2",
+        "text": "Four disciplinesFour disciplines"
+      },
+      {
+        "level": "h2",
+        "text": "Our processOur process"
+      },
+      {
+        "level": "h2",
+        "text": "Why ArtilectWhy Artilect"
+      },
+      {
+        "level": "h2",
+        "text": "The workThe work"
+      },
+      {
+        "level": "h2",
+        "text": "We are designers who oversee — protecting creative intent through every phase of fit-out execution, from drawing review to final snag sign-off."
+      },
+      {
+        "level": "h2",
+        "text": "Protect your design intent on site."
+      },
+      {
+        "level": "h3",
+        "text": "Material Selection & Approval"
+      },
+      {
+        "level": "h3",
+        "text": "Shop Drawing & Submittal Review"
+      },
+      {
+        "level": "h3",
+        "text": "Site Inspection & Quality Compliance"
+      },
+      {
+        "level": "h3",
+        "text": "Reporting, Coordination & Handover"
+      },
+      {
+        "level": "h3",
+        "text": "Briefing"
+      },
+      {
+        "level": "h3",
+        "text": "Submittal Review"
+      },
+      {
+        "level": "h3",
+        "text": "Site Inspection"
+      },
+      {
+        "level": "h3",
+        "text": "Reporting"
+      },
+      {
+        "level": "h3",
+        "text": "Snag & Handover"
+      }
+    ],
+    "word_count": 425,
+    "image_count": 7,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService",
+      "Service"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/design-pm.md"
+  },
+  {
+    "url": "http://localhost:3457/sustainability",
+    "type": "other",
+    "title": "Sustainability Advisory — LEED ID+C · Artilect Designs",
+    "meta_description": "Artilect integrates sustainability into interior projects — from early design decisions to material selection, contractor coordination, and LEED ID+C certification strategy.",
+    "canonical": "https://artilectdesigns.com/sustainability",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Sustainability is not a final checklist.Sustainability is not a final checklist."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Sustainability is not a final checklist.Sustainability is not a final checklist."
+      },
+      {
+        "level": "h2",
+        "text": "Sustainability that arrives at handover is a cost, not a strategySustainability that arrives at handover is a cost, not a strategy"
+      },
+      {
+        "level": "h2",
+        "text": "The Green Thread — seven disciplines, one systemThe Green Thread — seven disciplines, one system"
+      },
+      {
+        "level": "h2",
+        "text": "Six steps from intent to impactSix steps from intent to impact"
+      },
+      {
+        "level": "h2",
+        "text": "The credential, and the scale it works onThe credential, and the scale it works on"
+      },
+      {
+        "level": "h2",
+        "text": "What certification is worthWhat certification is worth"
+      },
+      {
+        "level": "h2",
+        "text": "Choose your level of supportChoose your level of support"
+      },
+      {
+        "level": "h2",
+        "text": "Built for the markets we knowBuilt for the markets we know"
+      },
+      {
+        "level": "h2",
+        "text": "Sustainability is no longer only about certification — it's about better decisions, healthier spaces, responsible materials, and long-term brand value."
+      },
+      {
+        "level": "h2",
+        "text": "Let's make your next project more responsible."
+      },
+      {
+        "level": "h3",
+        "text": "Sustainability Strategy"
+      },
+      {
+        "level": "h3",
+        "text": "LEED ID+C Feasibility"
+      },
+      {
+        "level": "h3",
+        "text": "Design-Stage Advisory"
+      },
+      {
+        "level": "h3",
+        "text": "Material & Finish Review"
+      },
+      {
+        "level": "h3",
+        "text": "Contractor Coordination"
+      },
+      {
+        "level": "h3",
+        "text": "Documentation & Certification"
+      },
+      {
+        "level": "h3",
+        "text": "Brand-Rollout Framework"
+      },
+      {
+        "level": "h3",
+        "text": "Sustainability Kickoff"
+      },
+      {
+        "level": "h3",
+        "text": "Feasibility & LEED Scorecard"
+      },
+      {
+        "level": "h3",
+        "text": "Design Integration"
+      },
+      {
+        "level": "h3",
+        "text": "Procurement Guidance"
+      },
+      {
+        "level": "h3",
+        "text": "Site Coordination"
+      },
+      {
+        "level": "h3",
+        "text": "Final Documentation & Certification"
+      },
+      {
+        "level": "h3",
+        "text": "Girish Mishra"
+      },
+      {
+        "level": "h3",
+        "text": "Sustainability Starter Review"
+      },
+      {
+        "level": "h3",
+        "text": "Sustainable Fit-Out Advisory"
+      },
+      {
+        "level": "h3",
+        "text": "LEED ID+C Certification Support"
+      },
+      {
+        "level": "h3",
+        "text": "Brand Rollout Framework"
+      },
+      {
+        "level": "h3",
+        "text": "One contact. A full team behind you."
+      }
+    ],
+    "word_count": 1245,
+    "image_count": 12,
+    "images_missing_alt": 2,
+    "structured_data": [
+      "ProfessionalService",
+      "Service"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/sustainability.md"
+  },
+  {
+    "url": "http://localhost:3457/work",
+    "type": "other",
+    "title": "Work — Selected Projects · Artilect Designs",
+    "meta_description": "Selected interior projects across the GCC, Europe and the US — cafés, restaurants, retail, workplaces and global brand rollouts including Joe & The Juice, SALT and Pret A Manger.",
+    "canonical": "https://artilectdesigns.com/work",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Spaces, built with intent.Spaces, built with intent."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Spaces, built with intent.Spaces, built with intent."
+      },
+      {
+        "level": "h2",
+        "text": "Project gallery"
+      },
+      {
+        "level": "h2",
+        "text": "Let's discuss your next project"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Al Hamra Mall, Ras Al Khaimah"
+      },
+      {
+        "level": "h3",
+        "text": "SALT — Makkah"
+      },
+      {
+        "level": "h3",
+        "text": "Café Delice — Gulf Hotel Group, Bahrain"
+      },
+      {
+        "level": "h3",
+        "text": "SALT — Seven Malls, Abha"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Calidus Drive-Thru, Bahrain"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Riyadh Park"
+      },
+      {
+        "level": "h3",
+        "text": "Pret A Manger — Al Jabriya Drive-Thru"
+      },
+      {
+        "level": "h3",
+        "text": "Aggreko — Corporate Office, Jebel Ali"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — 360 Mall, Kuwait"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Pittsburgh International Airport"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Streeterville, Chicago"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — 322 7th Avenue, Manhattan"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Manchester"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Heathrow, London"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Nyborg, Denmark"
+      },
+      {
+        "level": "h3",
+        "text": "Key — Saadiyat Island"
+      },
+      {
+        "level": "h3",
+        "text": "La Terrace"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Financial Harbour, Bahrain"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — One Central, Dubai"
+      },
+      {
+        "level": "h3",
+        "text": "Marine Interiors — Yacht"
+      },
+      {
+        "level": "h3",
+        "text": "Kimbo Café — Al Zahia Mall"
+      },
+      {
+        "level": "h3",
+        "text": "SNKR — 360 Mall, Kuwait"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Al Khawaneej Kiosk"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Al Maryah Island, Abu Dhabi"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Eastern Mangroves, Abu Dhabi"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Riffa Drive-Thru, Bahrain"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Khoja, Jeddah"
+      },
+      {
+        "level": "h3",
+        "text": "Joe & The Juice — Los Angeles"
+      },
+      {
+        "level": "h3",
+        "text": "Emtelle — Office Interiors, Jebel Ali"
+      },
+      {
+        "level": "h3",
+        "text": "Würth — Showroom, Dubai"
+      },
+      {
+        "level": "h3",
+        "text": "Benne Confiserie — Dubai Mall"
+      },
+      {
+        "level": "h3",
+        "text": "Dave's Hot Chicken — Riyadh Drive-Thru"
+      }
+    ],
+    "word_count": 464,
+    "image_count": 32,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService",
+      "CollectionPage"
+    ],
+    "ctas": [
+      "All",
+      "F&B",
+      "Retail",
+      "Corporate",
+      "Hospitality",
+      "Marine"
+    ],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/work",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy",
+      "http://localhost:3457/work/joe-the-juice-ras-al-khaimah",
+      "http://localhost:3457/work/salt-makkah",
+      "http://localhost:3457/work/cafe-delice-bahrain",
+      "http://localhost:3457/work/salt-seven-malls-abha",
+      "http://localhost:3457/work/joe-the-juice-calidus-bahrain",
+      "http://localhost:3457/work/joe-the-juice-riyadh-park",
+      "http://localhost:3457/work/pret-a-manger-al-jabriya",
+      "http://localhost:3457/work/aggreko-jebel-ali",
+      "http://localhost:3457/work/joe-the-juice-360-mall-kuwait",
+      "http://localhost:3457/work/joe-the-juice-pittsburgh-airport",
+      "http://localhost:3457/work/joe-the-juice-chicago-streeterville",
+      "http://localhost:3457/work/joe-the-juice-manhattan",
+      "http://localhost:3457/work/joe-the-juice-manchester",
+      "http://localhost:3457/work/joe-the-juice-heathrow",
+      "http://localhost:3457/work/joe-and-the-juice-nyborg",
+      "http://localhost:3457/work/key-saadiyat-island",
+      "http://localhost:3457/work/la-terrace",
+      "http://localhost:3457/work/joe-the-juice-financial-harbour-bahrain",
+      "http://localhost:3457/work/joe-the-juice-one-central-dubai",
+      "http://localhost:3457/work/marine-yacht",
+      "http://localhost:3457/work/kimbo-cafe-al-zahia",
+      "http://localhost:3457/work/snkr-360-mall-kuwait",
+      "http://localhost:3457/work/joe-the-juice-al-khawaneej-kiosk",
+      "http://localhost:3457/work/joe-the-juice-al-maryah-island-abu-dhabi",
+      "http://localhost:3457/work/joe-the-juice",
+      "http://localhost:3457/work/joe-the-juice-riffa-dt-bahrain",
+      "http://localhost:3457/work/joe-the-juice-khoja-jeddah",
+      "http://localhost:3457/work/opt-01b",
+      "http://localhost:3457/work/emetell",
+      "http://localhost:3457/work/wurth-showroom",
+      "http://localhost:3457/work/benne-confiserie",
+      "http://localhost:3457/work/daves-hot-chicken"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/work.md"
+  },
+  {
+    "url": "http://localhost:3457/press",
+    "type": "other",
+    "title": "Openings & Press — Artilect Designs · Artilect Designs",
+    "meta_description": "Recent project openings delivered by Artilect Designs across the UAE — new retail spaces now open at Madinati Mall, Shakhbout City and Marina Mall, Abu Dhabi.",
+    "canonical": "https://artilectdesigns.com/press",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Recent openings across the UAERecent openings across the UAE"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Recent openings across the UAERecent openings across the UAE"
+      },
+      {
+        "level": "h2",
+        "text": "Now openNow open"
+      },
+      {
+        "level": "h2",
+        "text": "Madinati Mall, Shakhbout CityMadinati Mall, Shakhbout City"
+      },
+      {
+        "level": "h2",
+        "text": "Marina Mall, Abu DhabiMarina Mall, Abu Dhabi"
+      },
+      {
+        "level": "h2",
+        "text": "Bring your next opening to life"
+      },
+      {
+        "level": "h3",
+        "text": "Now Open — Madinati Mall, Shakhbout City"
+      },
+      {
+        "level": "h3",
+        "text": "Now Open — Marina Mall, Abu Dhabi"
+      }
+    ],
+    "word_count": 139,
+    "image_count": 10,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/press",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/press.md"
+  },
+  {
+    "url": "http://localhost:3457/work-process",
+    "type": "other",
+    "title": "Our Process — From Brief to Aftercare · Artilect Designs",
+    "meta_description": "How Artilect Designs works: briefing, concept development, 3D visual & video walk-through, detail drawing pack, and aftercare.",
+    "canonical": "https://artilectdesigns.com/work-process",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "From brief to built reality.From brief to built reality."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "From brief to built reality.From brief to built reality."
+      },
+      {
+        "level": "h2",
+        "text": "Five stepsFive steps"
+      },
+      {
+        "level": "h2",
+        "text": "Ready to start your project"
+      },
+      {
+        "level": "h3",
+        "text": "Briefing From Client"
+      },
+      {
+        "level": "h3",
+        "text": "Concept Development"
+      },
+      {
+        "level": "h3",
+        "text": "3D Visual & Video Walk-Thru"
+      },
+      {
+        "level": "h3",
+        "text": "Detail Drawing Pack"
+      },
+      {
+        "level": "h3",
+        "text": "Aftercare"
+      }
+    ],
+    "word_count": 205,
+    "image_count": 1,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/work-process.md"
+  },
+  {
+    "url": "http://localhost:3457/industries",
+    "type": "other",
+    "title": "Industries — Sectors We Design For · Artilect Designs",
+    "meta_description": "Interior design across F&B, retail, hospitality, offices, and residential — Dubai-based, delivered across the GCC and internationally.",
+    "canonical": "https://artilectdesigns.com/industries",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Sectors we design for.Sectors we design for."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Sectors we design for.Sectors we design for."
+      },
+      {
+        "level": "h2",
+        "text": "SectorsSectors"
+      },
+      {
+        "level": "h2",
+        "text": "Let's design what's next"
+      },
+      {
+        "level": "h3",
+        "text": "Food & Beverage"
+      },
+      {
+        "level": "h3",
+        "text": "Retail"
+      },
+      {
+        "level": "h3",
+        "text": "Hospitality"
+      },
+      {
+        "level": "h3",
+        "text": "Offices"
+      },
+      {
+        "level": "h3",
+        "text": "Residential"
+      }
+    ],
+    "word_count": 121,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/industries",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/faq",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/industries.md"
+  },
+  {
+    "url": "http://localhost:3457/faq",
+    "type": "other",
+    "title": "FAQ — Artilect Designs · Artilect Designs",
+    "meta_description": "Common questions about Artilect Designs — services, coverage across the GCC, Project Management, Artilect AI, and our process.",
+    "canonical": "https://artilectdesigns.com/faq",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Questions, answered.Questions, answered."
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Questions, answered.Questions, answered."
+      },
+      {
+        "level": "h2",
+        "text": "What clients askWhat clients ask"
+      },
+      {
+        "level": "h2",
+        "text": "Still have a question"
+      }
+    ],
+    "word_count": 283,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService",
+      "FAQPage"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/faq",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/privacy"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/faq.md"
+  },
+  {
+    "url": "http://localhost:3457/privacy",
+    "type": "other",
+    "title": "Privacy Policy · Artilect Designs",
+    "meta_description": "How Artilect Designs collects and uses information from this website.",
+    "canonical": "https://artilectdesigns.com/privacy",
+    "og_title": "Artilect Designs — Interior Design, Project Management & AI",
+    "og_image": "https://artilectdesigns.com/og.jpg",
+    "h1": [
+      "Privacy PolicyPrivacy Policy"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Privacy PolicyPrivacy Policy"
+      },
+      {
+        "level": "h2",
+        "text": "What we collect"
+      },
+      {
+        "level": "h2",
+        "text": "How we use it"
+      },
+      {
+        "level": "h2",
+        "text": "Third parties"
+      },
+      {
+        "level": "h2",
+        "text": "Your choices"
+      },
+      {
+        "level": "h2",
+        "text": "Contact"
+      }
+    ],
+    "word_count": 125,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ProfessionalService"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Start a Project",
+        "href": "/contact"
+      }
+    ],
+    "footer_nav": [
+      {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "label": "Our Process",
+        "href": "/work-process"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "+971 58 560 9718",
+        "href": "tel:+971585609718"
+      },
+      {
+        "label": "info@artilect.ai",
+        "href": "mailto:info@artilect.ai"
+      }
+    ],
+    "internal_links": [
+      "http://localhost:3457/privacy",
+      "http://localhost:3457/",
+      "http://localhost:3457/contact",
+      "http://localhost:3457/about",
+      "http://localhost:3457/interior-design",
+      "http://localhost:3457/design-pm",
+      "http://localhost:3457/sustainability",
+      "http://localhost:3457/work",
+      "http://localhost:3457/press",
+      "http://localhost:3457/work-process",
+      "http://localhost:3457/industries",
+      "http://localhost:3457/faq"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/privacy.md"
+  }
+]

@@ -1,0 +1,69 @@
+{
+ "competitor": {
+  "visible": 0,
+  "allText": 0,
+  "html": 0,
+  "bundle": 0
+ },
+ "taxAmount": {
+  "visible": 0,
+  "all": 0,
+  "bundle": 0
+ },
+ "taxWordNoAmount": {
+  "visible": 4,
+  "examples": [
+   "m ₹999 or $19 a month, before applicable taxes · Try the demo without an account 01 ·",
+   "999 / month Monthly · before applicable taxes · not open yet Register interest → 25 ",
+   "999 / month Monthly · before applicable taxes · not open yet Register interest → 2.",
+   "m ₹999 or $19 a month, before applicable taxes · Try the demo without an account Rohi"
+  ]
+ },
+ "captured": {
+  "visible": 0,
+  "all": 0,
+  "bundle": 0,
+  "examplesVisible": [],
+  "examplesBundle": []
+ },
+ "capturedOnOnly": {
+  "visible": 0,
+  "bundle": 0
+ },
+ "illustrativeOnly": {
+  "visible": 0,
+  "all": 0,
+  "bundle": 0,
+  "ex": []
+ },
+ "bundles": [
+  [
+   "eview.vercel.app/assets/home-CCw5c-f8.js",
+   37401
+  ],
+  [
+   "eview.vercel.app/assets/home-C7I6T1q6.js",
+   66316
+  ]
+ ],
+ "head": {
+  "title": "Viralfind: content intelligence for short-form creators",
+  "desc": "Find viral Reels in your niche, uncover what makes them stand out, and turn creative patterns into original content ideas.",
+  "robots": "noindex,nofollow",
+  "og": [
+   "og:type=website",
+   "og:title=Viralfind: go viral, grow faster",
+   "og:description=Find viral Reels in your niche, uncover what makes them stan",
+   "og:url=https://viralfind-preview.vercel.app/",
+   "og:image=https://viralfind-preview.vercel.app/og.jpg"
+  ],
+  "ld": 0,
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 59,
+  "imgs": 62,
+  "lang": "en-IN"
+ },
+ "words": 1824,
+ "placeholders": 6
+}

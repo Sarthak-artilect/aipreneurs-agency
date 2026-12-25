@@ -1,0 +1,12 @@
+/* Home 2 · trust strip: straight under the hero runway, before the first chapter. */
+.trust-band { padding: var(--s-5) 0 0; }
+@media (min-width: 1024px) { .trust-band { padding-top: var(--s-6); } }
+/* Phones under 440 px (fix round 3): four single rows (icon, the title, its sub-line under it) instead of the 2 × 2,
+   so "10-day return or exchange / free pickup (serviceable pin codes)" reads in two lines, not five, with its condition
+   in full. 1 px rules between rows; the stone card is unchanged. */
+@media (max-width: 439px) {
+  .trust-band .trust:not(.trust--line) { grid-template-columns: minmax(0, 1fr); }
+  .trust-band .trust:not(.trust--line) .trust__i { align-items: center; min-height: 0; padding: 10px var(--s-4); border-left: 0; }
+  .trust-band .trust:not(.trust--line) .trust__i + .trust__i { border-top: 1px solid var(--line); }
+  .trust-band .trust__t { gap: 0; }
+}

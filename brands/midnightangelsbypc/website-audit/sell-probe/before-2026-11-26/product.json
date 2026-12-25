@@ -1,0 +1,312 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "https://midnightangelsbypc-revamp-preview.vercel.app/products/pretty-gangsta-tshirt-pjs-by-pc/",
+  "mode": "hosted",
+  "category": "apparel-fashion",
+  "storeType": "wide-catalogue",
+  "date": "2026-11-26T13:56:22.793Z",
+  "gates": {
+    "buyInFirstScreen": true,
+    "priceInFirstScreen": true,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.3 s (limit 1.5 s): \"Pretty Gangsta\"",
+      "value": 326,
+      "limit": 1500
+    },
+    {
+      "id": "price in the first screen",
+      "ok": true,
+      "text": "price ₹1,799 at 406 px",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "buy button in the first screen",
+      "ok": true,
+      "text": "\"Add to bag · ₹1,799\" at 562 px",
+      "value": 0.7,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "4 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "rail pictures ready before the swipe",
+      "ok": true,
+      "text": "13 rail cards beside the screen already show their pictures",
+      "value": 0,
+      "limit": 0,
+      "soft": true
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 7.6,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 326,
+      "ctaMs": 326,
+      "imageMs": 326,
+      "headline": "Pretty Gangsta",
+      "cta": "Add to bag · ₹1,799"
+    },
+    "firstProduct": {
+      "screens": 0.7,
+      "name": "Pretty Gangsta",
+      "price": "₹1,799",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.7,
+      "text": "Add to bag · ₹1,799"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 2,
+      "first5": 2,
+      "total": 17,
+      "withQuickAdd": 16
+    },
+    "choice": {
+      "second": 1.3,
+      "fourth": 6.1
+    },
+    "images": {
+      "judged": 4,
+      "onTime": 4,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 13,
+      "railHidden": 0
+    },
+    "sellingShare": 46,
+    "readyMs": 326,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 3.5,
+      "from": 2,
+      "to": 5.5,
+      "bar": "Add to bag · ₹1,799",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": true,
+    "pinnedScreens": 0,
+    "stickyBar": "Add to bag · ₹1,799",
+    "firstScreen": {
+      "h1": {
+        "text": "Pretty Gangsta",
+        "top": 406
+      },
+      "price": {
+        "text": "₹1,799",
+        "top": 406,
+        "h": 36
+      },
+      "buy": {
+        "text": "Add to bag · ₹1,799",
+        "top": 562,
+        "docY": 562,
+        "h": 52,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 1,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 2,
+      "buys": 1,
+      "shops": 1,
+      "bar": "Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 2,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 14,
+      "scrollY": 5580,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

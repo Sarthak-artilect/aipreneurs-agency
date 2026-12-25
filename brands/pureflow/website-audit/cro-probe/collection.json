@@ -1,0 +1,211 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4328/collections/frontpage/",
+  "mode": "preview",
+  "date": "2026-11-26T16:48:10.035Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"BREATHE SLEEP RECOVER\" at 147 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"+ Add\" at 624 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Find yours ↗ (live site, not in this preview)\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "35 tracked elements, 17 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (2 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 7573,
+    "screens": 9,
+    "overflow": false,
+    "h1": {
+      "text": "BREATHE SLEEP RECOVER",
+      "y": 147,
+      "h": 70,
+      "w": 166
+    },
+    "price": {
+      "text": "₹749",
+      "y": 577,
+      "h": 20,
+      "w": 169
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 624,
+      "h": 44,
+      "w": 44
+    },
+    "anyCta": {
+      "text": "+ Add",
+      "y": 624,
+      "h": 44,
+      "w": 44
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 2,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 39,
+    "tracked": {
+      "count": 35,
+      "events": [
+        "header_announce_step",
+        "menu_whatsapp",
+        "collection_filter",
+        "collection_sort",
+        "collection_card_quick",
+        "collection_card_add",
+        "collection_feature_quick",
+        "collection_lineup_quick",
+        "collection_lineup_quiz",
+        "collection_combo_add",
+        "collection_bundle_add",
+        "collection_next_quiz",
+        "collection_next_deepsleep",
+        "collection_next_combo",
+        "footer_whatsapp",
+        "collection_bar_finder",
+        "collection_bar_shop"
+      ]
+    },
+    "addButtons": 3,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Find yours ↗ (live site, not in this preview)",
+      "h": 80
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 5170,
+    "screens": 5.7,
+    "overflow": false,
+    "h1": {
+      "text": "BREATHE · SLEEP · RECOVER",
+      "y": 169,
+      "h": 44,
+      "w": 1026
+    },
+    "price": {
+      "text": "₹749",
+      "y": 722,
+      "h": 20,
+      "w": 314
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 775,
+      "h": 44,
+      "w": 44
+    },
+    "anyCta": {
+      "text": "+ Add",
+      "y": 775,
+      "h": 44,
+      "w": 44
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 2,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 39,
+    "tracked": {
+      "count": 35,
+      "events": [
+        "header_announce_step",
+        "menu_whatsapp",
+        "collection_filter",
+        "collection_sort",
+        "collection_card_quick",
+        "collection_card_add",
+        "collection_feature_quick",
+        "collection_lineup_quick",
+        "collection_lineup_quiz",
+        "collection_combo_add",
+        "collection_bundle_add",
+        "collection_next_quiz",
+        "collection_next_deepsleep",
+        "collection_next_combo",
+        "footer_whatsapp",
+        "collection_bar_finder",
+        "collection_bar_shop"
+      ]
+    },
+    "addButtons": 3,
+    "errors": []
+  }
+}

@@ -1,0 +1,5 @@
+/* Next on the shelf: the shared rail and stall card (styles/components.css). */
+.psh { padding-bottom: var(--s-8); }
+/* The "↗" of a card whose page is on the live site, on the photo's corner (stallCard mark: the same rules as coll-grid). */
+.psh .card__live { position: absolute; top: var(--s-2); right: var(--s-2); z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 3px; background: var(--chuna); color: var(--ink-soft); font: 400 15px/1 var(--body); pointer-events: none; }
+.psh .card--live a.card__link[data-unbuilt]::after { content: none; }

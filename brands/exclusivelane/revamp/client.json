@@ -1,0 +1,25 @@
+{
+  "slug": "exclusivelane",
+  "name": "ExclusiveLane",
+  "liveOrigin": "https://exclusivelane.com",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/exclusivelane/research/handcrafted-homeware-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/spice-boxes/index.html",
+      "route": "/collections/spice-boxes/",
+      "live": "/collections/spice-boxes"
+    },
+    "product": {
+      "html": "products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058/index.html",
+      "route": "/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058/",
+      "live": "/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058"
+    }
+  }
+}

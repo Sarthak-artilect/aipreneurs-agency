@@ -1,0 +1,37 @@
+{
+  "name": "revamp-engine",
+  "private": true,
+  "type": "module",
+  "description": "Reusable website-revamp workflow: URL -> crawl -> audit -> direction -> animated preview -> pitch. One repo per brand.",
+  "scripts": {
+    "crawl": "node engine/crawl/index.js",
+    "new-client": "node engine/tools/new-client.js",
+    "dev": "node engine/tools/preview.js dev",
+    "build": "node engine/tools/preview.js build",
+    "snap": "node engine/tools/snap.js",
+    "cro-probe": "node engine/tools/cro-probe.js",
+    "shoot": "node engine/tools/shoot.js",
+    "contact-sheet": "node engine/tools/contact-sheet.js",
+    "new-brand": "node engine/tools/new-brand.js",
+    "catalog-sections": "node engine/tools/catalog-sections.js",
+    "outreach": "node engine/tools/outreach.js",
+    "outreach-film": "node engine/tools/outreach-film.js",
+    "sell-probe": "node engine/tools/sell-probe.js",
+    "pm-check": "node engine/tools/pm-check.js",
+    "models": "node engine/tools/models.js",
+    "sell-compare": "node engine/tools/sell-compare.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.11",
+    "node-html-parser": "^6.1.13",
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.1",
+    "vite": "^7.1.7"
+  }
+}

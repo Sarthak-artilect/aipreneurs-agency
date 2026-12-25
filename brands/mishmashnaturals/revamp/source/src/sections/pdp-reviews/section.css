@@ -1,0 +1,31 @@
+/* Product 7 · Reviews: the summary card (score, count, bars where captured), the export placeholder, the brand's own
+   "mother says" quotes (fix round 1, C2). Desktop: the summary left, the quotes right (D7). */
+.prv { padding-top: var(--s-5); }
+.prv__in { display: grid; gap: var(--s-5); }
+.prv__left { display: grid; gap: var(--s-4); align-content: start; }
+.prv__card { display: grid; gap: 12px; justify-items: start; max-width: 560px; padding: 20px; border-radius: var(--radius-card); background: var(--marigold-soft); }
+.prv__score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.prv__big { font: 1000 52px/1 var(--body); }
+/* five stars filled to the score (close-out, 1): the glyphs are painted by a gradient clipped to the text */
+.prv__stars {
+  font-size: 22px; letter-spacing: 2px; color: transparent;
+  background: linear-gradient(90deg, var(--cocoa) var(--fill, 100%), color-mix(in oklab, var(--cocoa) 22%, transparent) 0);
+  -webkit-background-clip: text; background-clip: text;
+}
+.prv__n { font: 800 var(--fs-base)/1.2 var(--body); }
+.prv__src { font: 600 var(--fs-xs)/1.45 var(--body); color: var(--cocoa); }
+.prv__bars { display: grid; gap: 6px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.prv__bar { display: grid; grid-template-columns: 30px minmax(0, 1fr) 36px; gap: 10px; align-items: center; font: 800 var(--fs-sm)/1 var(--body); }
+.prv__track { height: 10px; border-radius: var(--radius-pill); background: var(--cream); overflow: hidden; }
+.prv__fill { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--cocoa); }
+.prv__bn { text-align: right; }
+.prv__qs { display: grid; gap: 10px; align-content: start; }
+.prv__qcap { font: 700 var(--fs-xs)/1.4 var(--body); color: var(--cocoa-soft); }
+.prv__quotes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.prv__q { padding: 16px 18px; border-radius: 20px; background: var(--canvas); }
+@media (min-width: 1024px) {
+  .prv__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: start; }
+  .prv__qs { padding-top: calc(var(--fs-h2) + var(--s-4)); }
+  .prv__quotes { gap: 14px; }
+  .prv__q { padding: 20px 22px; }
+}

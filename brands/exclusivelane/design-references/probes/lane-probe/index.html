@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lane probe</title>
+<!-- Into the Lane: scene probe (motion director, 2026-11-21). Reference for the builder of sections/hero-lane + lib/lane.js;
+     NOT preview code. Setup, from the repo root:
+       mkdir -p clients/exclusivelane/design/probes/lane-probe/{img,vendor,fonts}
+       node clients/exclusivelane/design/probes/lane-probe/make-img.mjs clients/exclusivelane/design/probes/lane-probe/img
+       cp node_modules/gsap/dist/{gsap,ScrollTrigger}.min.js clients/exclusivelane/design/probes/lane-probe/vendor/
+       Anek Devanagari Latin woff2 (wdth+wght variable) -> fonts/anek.woff2
+       node clients/exclusivelane/design/probes/lane-probe/run.mjs clients/exclusivelane/design/probes/lane-probe
+     Measured 2026-11-21, headless Chrome, two runs. 30 fps compositor: 390x844 @3x CPU 4x 1.7 % frames > 50 ms, p95 33.5 ms;
+     1470x840 / 1920x1080 @2x 1.6-1.9 % > 1.45x the display frame. 60 fps: 0 % > 50 ms everywhere, 0.9-2.3 % > 1.45x 16.7 ms.
+     9 composited layers. Known fixes already applied: boards hidden until p .20, copy gone by .08, hero translateZ(1px). -->
+<style>
+@font-face { font-family: Anek; src: url(fonts/anek.woff2) format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
+:root { --chuna:#fbf8f1; --jute:#f2e9d8; --kraft:#ead6ae; --ink:#2e1b0e; --lane:#00aeee; --haldi:#f8e5b0; --haldi-ink:#7a5300; --mitti:#f4dbc4; --mitti-ink:#8a4b17; --neel:#dce6f3; --neel-ink:#1b4f8f; --patta:#dee9d2; --patta-ink:#2f5220; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--chuna); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; }
+body { overflow-x: clip; }
+.hdr { height: 92px; display: flex; align-items: center; padding: 0 20px; font: 600 14px system-ui; border-bottom: 1px solid #d9c9ae; }
+.runway { position: relative; height: calc(100svh + var(--travel)); --travel: 140svh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; perspective: var(--persp, 760px); perspective-origin: 50% 22%; display: grid; grid-template-rows: auto 1fr; }
+.copy { padding: 20px 20px 12px; position: relative; z-index: 3; }
+.copy h1 { font: 600 38px/1.08 Anek, sans-serif; margin: 6px 0 10px; }
+.copy p { font-size: 16px; }
+.copy .cta { display: inline-block; margin-top: 12px; background: var(--lane); padding: 12px 16px; border-radius: 6px; font-weight: 600; }
+.floor { position: relative; transform-style: preserve-3d; transform-origin: 50% 100%; z-index: 1; }
+.track { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ground { position: absolute; left: 0; right: 0; bottom: 0; background: var(--jute); opacity: 0; }
+.ground::before { content: ''; position: absolute; left: calc(50% - 2px); width: 4px; top: 0; bottom: 0; background: repeating-linear-gradient(to bottom, var(--lane) 0 18px, transparent 18px 36px); }
+.stall { position: absolute; width: var(--sw); aspect-ratio: 1; background: var(--chuna) center/cover; }
+.stall b { position: absolute; left: 0; bottom: -24px; font: 700 13px/1 'Courier New', monospace; background: var(--kraft); padding: 4px 6px; text-transform: uppercase; }
+.hero { position: absolute; left: 0; right: 0; bottom: 0; top: 0; transform-origin: 0 100%; }
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero .tag { position: absolute; left: 10px; top: 10px; background: var(--kraft); padding: 6px 10px; font: 600 14px system-ui; }
+.board { position: absolute; left: 8px; right: 8px; height: 70px; transform-origin: 50% 100%; display: grid; place-items: center; font: 700 44px/1 Anek, sans-serif; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; contain: layout paint; }
+.cross { position: absolute; left: 0; right: 0; padding: 0 16px; }
+.cross h2 { font: 600 30px/1.1 Anek, sans-serif; margin-bottom: 12px; }
+.cross .g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cross a { display: block; color: inherit; text-decoration: none; }
+.cross a i { display: block; aspect-ratio: 1; background: center/cover; max-height: calc((100svh - 230px) / 3); }
+.cross a span { display: block; font: 600 15px system-ui; padding: 6px 0 0; opacity: var(--lbl, 0); }
+.haze { position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; background: linear-gradient(to bottom, var(--chuna) 0 19%, rgb(251 248 241 / 0) 42%); }
+.after { padding: 40px 20px; height: 120vh; }
+@media (min-width: 1024px) {
+  .runway { --travel: 200svh; }
+  .stage { --persp: 1100px; perspective-origin: 50% 20%; grid-template-rows: 1fr; grid-template-columns: 1fr; }
+  .copy { grid-area: 1/1; width: 40%; padding: 80px 40px; }
+  .copy h1 { font-size: 64px; }
+  .floor { grid-area: 1/1; width: 1100px; justify-self: center; }
+  .hero { left: auto; right: -150px; width: 760px; top: 70px; bottom: 30px; }
+  .board { left: 40px; right: 40px; height: 120px; font-size: 84px; }
+  .cross .g { grid-template-columns: repeat(3, 1fr); }
+  .cross a i { max-height: calc((100svh - 260px) / 2); }
+}
+</style></head>
+<body>
+<div class="hdr">ExclusiveLane · header (92 px)</div>
+<section class="runway" data-section="hero-lane">
+  <div class="stage">
+    <div class="copy"><small>HANDCRAFTED IN INDIA · FOUNDED IN 2012</small><h1>We bring India's craft lanes to your home.</h1><p>Spice boxes, lamps, Warli pots and dinner sets, handcrafted and hand-painted with artisans across India.</p><span class="cta">Shop spice boxes · from ₹999</span></div>
+    <div class="floor"><div class="track">
+      <div class="ground"></div>
+      <div class="hero"><img src="img/hero.webp" alt="" fetchpriority="high"><span class="tag">Spice Box With Spoon · ₹999 · 67 reviews · + Add</span></div>
+      <div class="cross"><h2>Pick a lane</h2><div class="g"></div></div>
+    </div></div>
+    <div class="haze"></div>
+  </div>
+</section>
+<section class="after" data-section="after"><h2>Best-Sellers…</h2></section>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const desk = matchMedia('(min-width: 1024px)').matches;
+const Q = (s) => document.querySelector(s);
+const floor = Q('.floor'), track = Q('.track'), ground = Q('.ground'), hero = Q('.hero'), copy = Q('.copy'), haze = Q('.haze'), cross = Q('.cross');
+const W = floor.offsetWidth, FH = floor.offsetHeight, copyH = copy.offsetHeight;
+const cols = desk ? 4 : 2, gut = desk ? 80 : 40, pad = desk ? 30 : 8;
+const sw = desk ? (W - 2 * pad - gut - 2 * 24) / 4 : (W - 2 * pad - gut) / 2;
+const pitch = sw + 40, boardGap = desk ? 170 : 110;
+const xs = desk ? [pad, pad + sw + 24, W / 2 + gut / 2, W / 2 + gut / 2 + sw + 24] : [pad, W / 2 + gut / 2];
+const boards = [['KITCHEN', '--haldi'], ['KARIGARS', '--neel'], ['ART FORMS', '--mitti'], ['GIFTS', '--patta']];
+let y = 0, si = 0, html = '';
+const heroSlot = desk ? 2 : 0;
+// row 0: near row (hero takes its slot)
+xs.forEach((x, c) => { if (c !== heroSlot) html += `<div class="stall" style="left:${x}px;bottom:${y}px;--sw:${sw}px;background-image:url(img/s${si++ % 12}.webp)"></div>`; });
+y += pitch;
+const boardEls = [];
+for (const [name, tint] of boards) {
+  y += 10; boardEls.push({ y, name, tint }); y += boardGap;
+  const perRow = cols;
+  xs.forEach((x) => { html += `<div class="stall" style="left:${x}px;bottom:${y}px;--sw:${sw}px;background-image:url(img/s${si++ % 12}.webp)"><b>${name.toLowerCase()}</b></div>`; });
+  y += pitch;
+}
+const crossY = y + 40; // plane distance of the cross block's bottom from the near edge
+const L = crossY + 900;
+ground.style.height = L + 'px'; ground.innerHTML = html;
+for (const b of boardEls) {
+  const el = document.createElement('div'); el.className = 'board'; el.textContent = b.name; el.setAttribute('aria-hidden', 'true');
+  el.style.bottom = b.y + 'px'; el.style.background = `var(${b.tint})`; el.style.color = `var(${b.tint}-ink)`;
+  track.appendChild(el); b.el = el;
+}
+const g = cross.querySelector('.g');
+['Spice Boxes 20', 'Jars & Containers 39', 'Coffee Mugs 74', 'Table Lamps 52', 'Pendant Lamps 27', 'Dinner Sets 5'].forEach((t, i) => g.insertAdjacentHTML('beforeend', `<a href="#"><i style="background-image:url(img/s${(i * 2 + 1) % 12}.webp)"></i><span>${t}</span></a>`));
+cross.style.bottom = crossY + 'px';
+const crossH = cross.offsetHeight;
+// where the track must be at the end so the cross block's top sits at stage y 64 with the floor flat
+// cross top (floor coords, from floor box top) = FH - crossY - crossH ; stage y = floorTop + that + trackY
+const floorTop = desk ? 0 : copyH;
+const trackEnd = 64 - floorTop - (FH - crossY - crossH);
+const walkEnd = trackEnd - (desk ? 380 : 260);
+// hero slot transform (scale from bottom-left origin), relative to the hero's own box
+const hb = { x: hero.offsetLeft, w: hero.offsetWidth, h: hero.offsetHeight, bottom: FH - (hero.offsetTop + hero.offsetHeight) };
+const s = sw / hb.w, hx = xs[heroSlot] - hb.x, hy = -hb.bottom; // move to slot (bottom aligned with near edge)
+const TH = 55;
+const lerp = (a, b, t) => a + (b - a) * t, cl = (t) => Math.max(0, Math.min(1, t)), seg = (p, a, b) => cl((p - a) / (b - a));
+const io = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+let lastW = new Map();
+function render(p) {
+  const t = io(seg(p, 0, .25)), w = seg(p, .25, .8), c = io(seg(p, .8, 1));
+  const th = TH * t * (1 - c);
+  const ty = lerp(0, walkEnd, w) + (trackEnd - walkEnd) * c;
+  floor.style.transform = `rotateX(${th.toFixed(2)}deg)`;
+  track.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
+  hero.style.transform = `translate3d(${(hx * t).toFixed(1)}px,${(hy * t).toFixed(1)}px,1px) scale(${lerp(1, s, t).toFixed(4)})`;
+  copy.style.transform = `translate3d(0,${(-60 * seg(p, 0, .2)).toFixed(1)}%,0)`; copy.style.opacity = (1 - seg(p, 0, .08)).toFixed(3); copy.style.pointerEvents = p > .06 ? 'none' : '';
+  const gOp = seg(p, .06, .2) * (1 - seg(p, .8, .9)); ground.style.opacity = gOp.toFixed(3);
+  haze.style.opacity = (seg(p, .05, .25) * (1 - c)).toFixed(3);
+  cross.style.setProperty('--lbl', seg(p, .9, 1).toFixed(3));
+  for (const b of boardEls) {
+        const dist = b.y - ty;
+    const k = 1 - cl((dist - pitch * .4) / (pitch * 1.6));
+    const stand = -TH * k * (1 - c);
+    b.el.style.transform = `rotateX(${stand.toFixed(2)}deg)`; b.el.style.opacity = (seg(p, .2, .28) * (1 - seg(p, .8, .9))).toFixed(3);
+    const wd = Math.round((75 + 50 * k) / 5) * 5;
+    if (lastW.get(b) !== wd) { b.el.style.fontVariationSettings = `"wdth" ${wd}`; lastW.set(b, wd); }
+  }
+}
+const live = [floor, track, hero, ...boardEls.map((b) => b.el)];
+live.forEach((el) => (el.style.willChange = 'transform'));
+const proxy = { p: 0 };
+gsap.to(proxy, { p: 1, ease: 'none', onUpdate: () => render(proxy.p),
+  scrollTrigger: { trigger: '.runway', start: desk ? 'top top' : 0, end: 'bottom bottom', scrub: .5 } });
+render(0);
+window.__lane = { render, layers: live.length + 2, ground: { w: W, h: L }, sw, walkEnd, trackEnd };
+</script>
+</body></html>

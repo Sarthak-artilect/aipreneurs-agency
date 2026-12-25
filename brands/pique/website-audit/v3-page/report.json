@@ -1,0 +1,887 @@
+{
+  "date": "2026-11-15T22:11:10.985Z",
+  "url": "http://localhost:4394/",
+  "desktop": {
+    "ymap": {
+      "h1": [
+        261,
+        486
+      ],
+      "cta": [
+        598,
+        650
+      ],
+      "more": [
+        662,
+        706
+      ],
+      "chips": [
+        827,
+        871
+      ]
+    },
+    "overflow": [
+      {
+        "id": "hero-demo",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "surfaces",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "by-hand",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "recipes",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "how-it-works",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "audience",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "safety",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "why",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "plans",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "faq",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "waitlist",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      },
+      {
+        "id": "footer",
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "offenders": []
+      }
+    ],
+    "overflowMax": 0,
+    "smallText": [],
+    "tapTargets": [],
+    "pageHeight": 8721,
+    "screens": 9.7,
+    "errors": []
+  },
+  "phone": {
+    "ymap": {
+      "h1": [
+        96,
+        216
+      ],
+      "cta": [
+        675,
+        727
+      ],
+      "more": [
+        731,
+        775
+      ],
+      "chips": [
+        615,
+        663
+      ]
+    },
+    "overflow": [
+      {
+        "id": "hero-demo",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "surfaces",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "by-hand",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "recipes",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "how-it-works",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "audience",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "safety",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "why",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "plans",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "faq",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "waitlist",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      },
+      {
+        "id": "footer",
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": []
+      }
+    ],
+    "overflowMax": 0,
+    "smallText": [],
+    "tapTargets": [],
+    "pageHeight": 9498,
+    "screens": 11.3,
+    "errors": []
+  },
+  "se": {
+    "ymap": {
+      "h1": [
+        84,
+        204
+      ],
+      "cta": [
+        570,
+        622
+      ],
+      "more": [
+        626,
+        650
+      ],
+      "chips": [
+        520,
+        564
+      ]
+    },
+    "overflow": [
+      {
+        "id": "hero-demo",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "surfaces",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "by-hand",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "recipes",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "how-it-works",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "audience",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "safety",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "why",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "plans",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "faq",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "waitlist",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      {
+        "id": "footer",
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      }
+    ],
+    "overflowMax": 0,
+    "smallText": [],
+    "tapTargets": [],
+    "pageHeight": 9442,
+    "screens": 14.2,
+    "errors": []
+  },
+  "desktopReducedMotion": {
+    "invisibleText": [],
+    "endStates": {
+      "surfacesDmShown": true,
+      "byHandWithPique": true,
+      "recipesFinished": true,
+      "howStep01": true,
+      "audienceMatched": 3,
+      "whyTicksDrawn": true,
+      "snapshotFinal": "1,248 1,103 312 189"
+    },
+    "errors": []
+  },
+  "phoneReducedMotion": {
+    "invisibleText": [],
+    "endStates": {
+      "surfacesDmShown": true,
+      "byHandWithPique": true,
+      "recipesFinished": true,
+      "howStep01": true,
+      "audienceMatched": 3,
+      "whyTicksDrawn": true,
+      "snapshotFinal": "1,248 1,103 312 189"
+    },
+    "errors": []
+  },
+  "cls": {
+    "desktopHero": {
+      "total": 0.0003,
+      "shifts": 1,
+      "by": {
+        "hero-demo:ul.db__rows": 0.0003,
+        "hero-demo:div.db__r": 0.0003,
+        "hero-demo:p.db__t": 0.0003,
+        "hero-demo:p.hd__eyebrow": 0.0003,
+        "nav:a.btn": 0.0003
+      }
+    },
+    "desktopPage": {
+      "total": 0.0003,
+      "shifts": 1,
+      "by": {
+        "hero-demo:ul.db__rows": 0.0003,
+        "hero-demo:div.db__r": 0.0003,
+        "hero-demo:p.db__t": 0.0003,
+        "hero-demo:p.hd__eyebrow": 0.0003,
+        "nav:a.btn": 0.0003
+      }
+    },
+    "phoneHero": {
+      "total": 0,
+      "shifts": 0,
+      "by": {}
+    },
+    "phonePage": {
+      "total": 0,
+      "shifts": 0,
+      "by": {}
+    }
+  },
+  "keyboard": {
+    "order": [
+      "skip",
+      "nav",
+      "hero-demo",
+      "surfaces",
+      "by-hand",
+      "recipes",
+      "how-it-works",
+      "audience",
+      "why",
+      "plans",
+      "faq",
+      "waitlist",
+      "footer"
+    ],
+    "monotonic": true,
+    "heroCtaStop": 8,
+    "firstSectionStop": 16,
+    "finalFormStop": 35,
+    "footerStop": 37,
+    "pass": true
+  },
+  "howTabs": {
+    "desktop": {
+      "afterOneDwell": {
+        "tab": 1,
+        "p": 0.115,
+        "btn": "Pause"
+      },
+      "paused": {
+        "tab": 1,
+        "p": 0.125,
+        "btn": "Play"
+      },
+      "after2s": {
+        "tab": 1,
+        "p": 0.125,
+        "btn": "Play"
+      },
+      "resumed": {
+        "tab": 1,
+        "p": 0.365,
+        "btn": "Pause"
+      },
+      "visitorPicked01": {
+        "tab": 0,
+        "p": 1,
+        "btn": "Play"
+      },
+      "sixSecondsLater": {
+        "tab": 0,
+        "p": 1,
+        "btn": "Play"
+      },
+      "pass": true
+    },
+    "phone": {
+      "afterOneDwell": {
+        "tab": 1,
+        "p": 0.115,
+        "btn": "Pause"
+      },
+      "paused": {
+        "tab": 1,
+        "p": 0.125,
+        "btn": "Play"
+      },
+      "after2s": {
+        "tab": 1,
+        "p": 0.125,
+        "btn": "Play"
+      },
+      "resumed": {
+        "tab": 1,
+        "p": 0.365,
+        "btn": "Pause"
+      },
+      "visitorPicked01": {
+        "tab": 0,
+        "p": 1,
+        "btn": "Play"
+      },
+      "sixSecondsLater": {
+        "tab": 0,
+        "p": 1,
+        "btn": "Play"
+      },
+      "pass": true
+    }
+  },
+  "solidPerScreen": {
+    "phone": {
+      "stops": 22,
+      "notOne": [],
+      "pass": true
+    },
+    "se": {
+      "stops": 28,
+      "notOne": [],
+      "pass": true
+    }
+  },
+  "doubleTap": {
+    "waitlist_submit": 1,
+    "waitlist_change_email": 0,
+    "label": "Change email",
+    "pass": true
+  },
+  "firstScreen": {
+    "375x667": {
+      "svh": 667,
+      "cta": [
+        570,
+        622
+      ],
+      "moreBox": [
+        626,
+        650
+      ],
+      "freemiumText": [
+        628,
+        648
+      ],
+      "chips": [
+        520,
+        564
+      ],
+      "crop": [
+        320,
+        517
+      ],
+      "sub": [
+        212,
+        279
+      ],
+      "capTxt": "Comment GUIDE and I’ll DM you my free guide.",
+      "capFull": true,
+      "sw": 375,
+      "step2": {
+        "bubbleTop": 472,
+        "threadTop": 383,
+        "clearOfFade": true
+      },
+      "step3": {
+        "bubble": [
+          391,
+          434
+        ],
+        "fadeTop": 391,
+        "card": [
+          438,
+          510
+        ],
+        "firstLineClear": true,
+        "cardClearOfBubble": true
+      },
+      "pass": true
+    },
+    "390x664": {
+      "svh": 664,
+      "cta": [
+        570,
+        622
+      ],
+      "moreBox": [
+        626,
+        650
+      ],
+      "freemiumText": [
+        628,
+        648
+      ],
+      "chips": [
+        520,
+        564
+      ],
+      "crop": [
+        319,
+        516
+      ],
+      "sub": [
+        212,
+        279
+      ],
+      "capTxt": "Comment GUIDE and I’ll DM you my free guide.",
+      "capFull": true,
+      "sw": 390,
+      "step2": {
+        "bubbleTop": 472,
+        "threadTop": 383,
+        "clearOfFade": true
+      },
+      "step3": {
+        "bubble": [
+          391,
+          434
+        ],
+        "fadeTop": 391,
+        "card": [
+          438,
+          510
+        ],
+        "firstLineClear": true,
+        "cardClearOfBubble": true
+      },
+      "pass": true
+    },
+    "393x659": {
+      "svh": 659,
+      "cta": [
+        570,
+        622
+      ],
+      "moreBox": [
+        626,
+        650
+      ],
+      "freemiumText": [
+        628,
+        648
+      ],
+      "chips": [
+        520,
+        564
+      ],
+      "crop": [
+        320,
+        517
+      ],
+      "sub": [
+        212,
+        279
+      ],
+      "capTxt": "Comment GUIDE and I’ll DM you my free guide.",
+      "capFull": true,
+      "sw": 393,
+      "step2": {
+        "bubbleTop": 472,
+        "threadTop": 383,
+        "clearOfFade": true
+      },
+      "step3": {
+        "bubble": [
+          391,
+          434
+        ],
+        "fadeTop": 391,
+        "card": [
+          438,
+          510
+        ],
+        "firstLineClear": true,
+        "cardClearOfBubble": true
+      },
+      "pass": true
+    },
+    "390x844": {
+      "svh": 844,
+      "cta": [
+        675,
+        727
+      ],
+      "moreBox": [
+        731,
+        775
+      ],
+      "freemiumText": [
+        743,
+        763
+      ],
+      "chips": [
+        615,
+        663
+      ],
+      "crop": [
+        348,
+        605
+      ],
+      "sub": [
+        226,
+        298
+      ],
+      "capTxt": "Comment GUIDE and I’ll DM you my free guide.",
+      "capFull": true,
+      "sw": 390,
+      "step2": {
+        "bubbleTop": 561,
+        "threadTop": 422,
+        "clearOfFade": true
+      },
+      "step3": {
+        "bubble": [
+          452,
+          495
+        ],
+        "fadeTop": 430,
+        "card": [
+          503,
+          575
+        ],
+        "firstLineClear": true,
+        "cardClearOfBubble": true
+      },
+      "pass": true
+    }
+  },
+  "desktopSolid": {
+    "stops": 19,
+    "firstScreen": {
+      "y": 0,
+      "n": 2,
+      "which": [
+        "cta_waitlist_nav",
+        "cta_waitlist_hero"
+      ],
+      "headerQuiet": false
+    },
+    "notOneBelowHero": [],
+    "quietStops": [
+      5400,
+      5850,
+      7200,
+      7650,
+      7821
+    ],
+    "pass": true
+  },
+  "trackingSemantics": {
+    "autoplayEvents": [
+      "demo_autoplay"
+    ],
+    "afterChip": [
+      "demo_autoplay",
+      "demo_keyword:chip"
+    ],
+    "buttonAfterJoin": {
+      "label": "Change email",
+      "solid": "rgb(255, 255, 255)"
+    },
+    "waitlist_submit": 1,
+    "waitlist_change_email": 1,
+    "cardName": "Second Try",
+    "pass": true
+  },
+  "tracking": {
+    "events": [
+      "cta_how_hero",
+      "cta_waitlist_hero",
+      "cta_waitlist_nav",
+      "cta_waitlist_plans",
+      "cta_waitlist_sticky",
+      "cta_waitlist_why",
+      "demo_back",
+      "demo_keyword",
+      "demo_link_tap",
+      "demo_pause",
+      "faq_toggle",
+      "link_faq_safety",
+      "link_safety",
+      "recipe_replay",
+      "recipe_try",
+      "tab_audience",
+      "tab_step",
+      "tab_step_pause",
+      "toggle_byhand",
+      "waitlist_submit",
+      "waitlist_submit_sheet"
+    ],
+    "joinButtons": 6,
+    "joinUntracked": [],
+    "forms": [
+      "comp:UNTRACKED",
+      "comp:UNTRACKED",
+      "wl__form:waitlist_submit",
+      "jsh__form:waitlist_submit_sheet"
+    ],
+    "joinFallback": true,
+    "missing": []
+  },
+  "flows": {
+    "phoneSheet": {
+      "open": true,
+      "focus": "js-email",
+      "barHidden": true,
+      "invalidEmailError": "Enter a valid email, like you@example.com",
+      "ok": true,
+      "name": "Maya Kapoor",
+      "whyCard": "Maya Kapoor",
+      "finalForm": "Change email",
+      "events": [
+        "cta_waitlist_hero",
+        "waitlist_submit_sheet"
+      ],
+      "postedNothing": true,
+      "otherOrigins": [],
+      "errors": []
+    },
+    "desktopSheet": {
+      "open": true,
+      "focus": "js-email",
+      "barHidden": true,
+      "invalidEmailError": "Enter a valid email, like you@example.com",
+      "ok": true,
+      "name": "Maya Kapoor",
+      "whyCard": "Maya Kapoor",
+      "finalForm": "Change email",
+      "events": [
+        "cta_waitlist_hero",
+        "waitlist_submit_sheet"
+      ],
+      "postedNothing": true,
+      "otherOrigins": [],
+      "errors": []
+    },
+    "phoneFinal": {
+      "label": "Change email",
+      "card": true,
+      "name": "Arjun Mehta",
+      "marked": true,
+      "toast": "You’re on the list · preview, not sent",
+      "toastOn": true,
+      "sheetInSync": true,
+      "events": [
+        "waitlist_submit"
+      ],
+      "postedNothing": true,
+      "otherOrigins": [],
+      "errors": []
+    },
+    "desktopFinal": {
+      "label": "Change email",
+      "card": true,
+      "name": "Arjun Mehta",
+      "marked": true,
+      "toast": "You’re on the list · preview, not sent",
+      "toastOn": true,
+      "sheetInSync": true,
+      "events": [
+        "waitlist_submit"
+      ],
+      "postedNothing": true,
+      "otherOrigins": [],
+      "errors": []
+    }
+  },
+  "stickyBar": {
+    "atTop": false,
+    "afterHero": true,
+    "overWhyCta": false,
+    "overFinalForm": false,
+    "backAtRecipes": true,
+    "sheetOpen": true,
+    "whileSheetOpen": false,
+    "sheetTopLayer": true,
+    "afterSheetClosed": true,
+    "pass": true
+  },
+  "anchorsAndRecipe": {
+    "seeHowItWorks": {
+      "top": 64,
+      "focus": "how-it-works",
+      "hash": "#how-it-works"
+    },
+    "recipeTryLink": {
+      "scrollY": 0,
+      "pressed": "true",
+      "step": "3",
+      "line": "You comment LINK",
+      "focus": "link",
+      "events": [
+        {
+          "event": "recipe_try",
+          "kw": "link"
+        },
+        {
+          "event": "demo_keyword",
+          "kw": "link",
+          "source": "recipe"
+        }
+      ],
+      "stillLinkAfter7s": "You comment LINK"
+    },
+    "pass": true
+  },
+  "noJs": {
+    "hash": "#waitlist",
+    "formTop": 64,
+    "hasForm": true,
+    "sections": [
+      "nav",
+      "hero-demo",
+      "surfaces",
+      "by-hand",
+      "recipes",
+      "how-it-works",
+      "audience",
+      "safety",
+      "why",
+      "plans",
+      "faq",
+      "waitlist",
+      "footer"
+    ],
+    "pass": true
+  },
+  "fonts": {
+    "fragment-mono-latin-400.woff2": 10812,
+    "funnel-display-latin-wght.woff2": 10436,
+    "funnel-sans-latin-wght.woff2": 10248
+  },
+  "fontsKB": 30.8,
+  "lighthouseMobile": {
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": "1.8 s",
+    "fcp": "1.7 s",
+    "tbt": "0 ms",
+    "cls": "0",
+    "si": "1.7 s",
+    "lcpElement": "<h1 class=\"hd__h1\" id=\"hd-title\">"
+  }
+}

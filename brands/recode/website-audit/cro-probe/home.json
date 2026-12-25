@@ -1,0 +1,217 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-26T14:46:15.657Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"We make affordable luxury colour for every day of your week.\" at 110 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Shop Velvet Vibes · ₹299\" at 276 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add Sunday · ₹299\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "53 tracked elements, 20 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 10245,
+    "screens": 12.1,
+    "overflow": false,
+    "h1": {
+      "text": "We make affordable luxury colour for every day of your week.",
+      "y": 110,
+      "h": 123,
+      "w": 273
+    },
+    "price": {
+      "text": "₹299",
+      "y": 241,
+      "h": 24,
+      "w": 109
+    },
+    "buyCta": {
+      "text": "Add Sunday · ₹299",
+      "tracked": true,
+      "y": 689,
+      "h": 52,
+      "w": 240
+    },
+    "anyCta": {
+      "text": "Shop Velvet Vibes · ₹299",
+      "y": 276,
+      "h": 52,
+      "w": 358
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 59,
+    "tracked": {
+      "count": 53,
+      "events": [
+        "nav_tab",
+        "header_search_open",
+        "header_bag_open",
+        "home_hero_shop",
+        "home_hero_lips",
+        "home_hero_add",
+        "home_card_add",
+        "home_best_more",
+        "home_moods_add",
+        "home_moods_all",
+        "home_door",
+        "home_truestay_add",
+        "home_end_shop",
+        "home_end_lips",
+        "footer_whatsapp",
+        "footer_call",
+        "footer_email",
+        "footer_track_order",
+        "home_bar_shop",
+        "home_bar_add"
+      ]
+    },
+    "addButtons": 22,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add Sunday · ₹299",
+      "h": 69
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 8230,
+    "screens": 9.1,
+    "overflow": false,
+    "h1": {
+      "text": "We make affordable luxury colour for every day of your week.",
+      "y": 275,
+      "h": 243,
+      "w": 426
+    },
+    "price": {
+      "text": "₹299",
+      "y": 534,
+      "h": 36,
+      "w": 164
+    },
+    "buyCta": {
+      "text": "Add Sunday · ₹299",
+      "tracked": true,
+      "y": 687,
+      "h": 52,
+      "w": 240
+    },
+    "anyCta": {
+      "text": "Shop Velvet Vibes · ₹299",
+      "y": 590,
+      "h": 52,
+      "w": 252
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 59,
+    "tracked": {
+      "count": 53,
+      "events": [
+        "nav_tab",
+        "header_search_open",
+        "header_bag_open",
+        "home_hero_shop",
+        "home_hero_lips",
+        "home_hero_add",
+        "home_card_add",
+        "home_best_more",
+        "home_moods_add",
+        "home_moods_all",
+        "home_door",
+        "home_truestay_add",
+        "home_end_shop",
+        "home_end_lips",
+        "footer_whatsapp",
+        "footer_call",
+        "footer_email",
+        "footer_track_order",
+        "home_bar_shop",
+        "home_bar_add"
+      ]
+    },
+    "addButtons": 22,
+    "errors": []
+  }
+}

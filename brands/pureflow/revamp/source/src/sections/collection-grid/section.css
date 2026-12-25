@@ -1,0 +1,169 @@
+/* Collection grid: sticky chip rail, trust line, store cards (lib/card.js; styles in components.css), the line-up item.
+   Linked in collections/frontpage/index.html too (prerendered first screen). */
+.cgrid { position: relative; padding-top: var(--s-3); padding-bottom: var(--s-8); }
+
+/* ---- Sticky chip rail: under the header; when the header hides on scroll down, it rides up into its place. ---- */
+.cfilter { position: sticky; top: var(--header-h); z-index: 40; background: var(--paper); transition: transform 320ms var(--ease-out), box-shadow var(--t-fast); }
+.cfilter.is-stuck { box-shadow: 0 1px 0 var(--line); }
+body:has(#header-root.is-hidden) .cfilter.is-stuck { transform: translateY(calc(-1 * var(--header-h))); }
+.cfilter__in { display: flex; align-items: center; gap: var(--s-2); padding-block: var(--s-2); }
+.cfilter__chips {
+  display: flex; flex: 1 1 auto; gap: var(--s-2); min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  margin-block: -4px; padding-block: 4px; /* room for the focus ring inside the scroller */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  padding-right: 24px;
+}
+.cfilter__chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s-4);
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--paper); color: var(--ink);
+  font: 600 var(--fs-sm)/1 var(--body); white-space: nowrap;
+  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), transform 120ms var(--ease-out);
+}
+.chip:hover { border-color: var(--ink); }
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { border-color: var(--tide); background: var(--mist); box-shadow: inset 0 0 0 1px var(--tide); }
+.chip__n { font-size: var(--fs-sm); font-weight: 500; color: var(--tide); }
+.chip--toggle::before { content: ""; width: 14px; height: 14px; border: 1.5px solid var(--ink); border-radius: 3px; }
+.chip--toggle[aria-pressed="true"]::before { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.2l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.cfilter__clear[hidden] { display: none; }
+.cfilter__clear { border-color: var(--ink); }
+
+/* Sort: a visible "Sort" pill with the native select laid over it (keyboard, screen readers and the phone picker). */
+.cfilter__sort { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); font: 600 var(--fs-sm)/1 var(--body); color: var(--ink); cursor: pointer; }
+.cfilter__sort::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.cfilter__sort:hover { border-color: var(--ink); }
+.cfilter__sort:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cfilter__sort select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.cfilter__sortval { display: none; }
+@media (min-width: 768px) { .cfilter__sortval { display: inline; font-weight: 500; color: var(--ink-2); } }
+
+/* ---- Trust line (C5): one mono line under the chips from 768 px; on phones a full-width row right under card row 1
+   (order 3: after the cards with order 0 and 2), on wall white with the tide hairline, beside the first "+" buttons. ---- */
+.cgrid__trust.trust--line { display: block; margin-top: var(--s-2); }
+.cgrid__trustrow { grid-column: 1 / -1; order: 3; list-style: none; }
+.cgrid__trustrow .cgrid__trust.trust--line { margin: 0; padding: 10px var(--s-3); background: var(--wall); border-top: 1px solid var(--tide); }
+@media (max-width: 767px) { .container > .cgrid__trust { display: none; } }
+@media (min-width: 768px) { .cgrid__trustrow { display: none; } }
+/* Inline items: the line wraps as one sentence (two lines on phones) instead of one fact per row. */
+.cgrid__trust .trust__i { display: inline; font-size: var(--fs-sm); line-height: 1.4; letter-spacing: -0.035em; }
+.cgrid__trust .trust__i + .trust__i::before { margin: 0 6px 0 4px; }
+
+/* ---- Grid ---- */
+.cgrid__list { margin-top: var(--s-4); }
+.cgrid__list > [hidden] { display: none !important; }
+.cgrid__empty { margin-top: var(--s-6); font: 500 var(--fs-base)/1.5 var(--body); text-align: center; }
+.cgrid__empty .link-arrow { min-height: 44px; }
+.cgrid__empty[hidden] { display: none; }
+/* Placement by CSS order (cards carry order 0, 2, 4 …). Phones (2-up): row 1 · trust row (3) · the feature tile (3, after
+   the trust row in source) · row 2 · the line-up (7). 768–1199 (3-up): row 1 · the tile, a full row (5) · row 2 · the
+   line-up (11) · row 3. From 1200 (4-up): row 1 · the tile over three columns beside card 5 (7) · the line-up (9) ·
+   cards 6–9: 9 cards + a 3-column tile = 12 places, so no row is left short. */
+.cgrid__list > .lu { order: 7; }
+.cgrid__list > .cfeat { order: 3; grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .cgrid__list > .lu { order: 11; }
+  .cgrid__list > .cfeat { order: 5; }
+  /* One row template shared by the cards of a row (subgrid): image, name, price, per-strip, then the reviews with the "+"
+     (lifted under the per-strip line, as on phones, so the first "+" is in the first screen), variant, chip.
+     Gaps live in margins, not grid gaps: a subgrid whose gap differs from its parent's adds half the difference
+     around its items, which spread name, price and per-strip apart. */
+  .cgrid__list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  .cgrid__list .card { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--s-7); }
+  .cgrid__list > .lu, .cgrid__list > .cfeat { margin-bottom: var(--s-7); }
+  .cgrid__list .card__body { display: contents; }
+  .cgrid__list .card__body > * { margin-top: 6px; }
+  .cgrid__list .card__body > .card__name { margin-top: var(--s-3); }
+  .cgrid__list .card__body > .card__foot { margin-top: var(--s-2); }
+  .cgrid__list .card__media { grid-row: 1; }
+  .cgrid__list .card__name { grid-row: 2; }
+  .cgrid__list .card__price { grid-row: 3; }
+  .cgrid__list .card__unit { grid-row: 4; }
+  .cgrid__list .card__foot { grid-row: 5; align-self: start; align-items: center; }
+  .cgrid__list .card__var { grid-row: 6; }
+  .cgrid__list .card__chip { grid-row: 7; align-self: start; }
+}
+/* From 1200: 4-up, 4:3 media. Packshots on cyan are contained (the cyan runs on at the sides); the Pro and Junior packs
+   stand on the bottom edge (their crops end mid-pouch) and the photos fill the frame. */
+@media (min-width: 1200px) {
+  .cgrid__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cgrid__list > .cfeat { order: 7; grid-column: span 3; grid-row: span 7; }
+  .cgrid__list > .lu { order: 9; }
+  .cgrid__list .card__media { aspect-ratio: 4 / 3; }
+  .cgrid__list .card__img { object-fit: cover; object-position: 50% 50%; }
+  .cgrid__list [data-handle="pureflow-mouth-tape"] .card__img:not(.card__img--alt),
+  .cgrid__list [data-handle="pureflow-nasal-strips-classic"] .card__img:not(.card__img--alt),
+  .cgrid__list [data-handle="pureflow-magnesium-body-lotion"] .card__img:not(.card__img--alt) { object-fit: contain; }
+  .cgrid__list [data-handle="pureflow-nasal-strips"] .card__img:not(.card__img--alt),
+  .cgrid__list [data-handle="pureflow-junior-nasal-strips"] .card__img:not(.card__img--alt) { object-position: 50% 100%; }
+  .cgrid__list [data-handle="deep-sleep-pillow-by-pureflow"] .card__img { object-position: 50% 62%; }
+  .cgrid__list [data-handle="purple-grid-pillow"] .card__img { object-position: 50% 70%; }
+}
+
+/* ---- The feature tile (KK-style break): photo + a cyan panel with the word, the Pro price and a ringed "+". ---- */
+.cfeat { position: relative; display: grid; list-style: none; border-radius: var(--radius-card); overflow: hidden; background: var(--flow); }
+.cfeat__media { position: relative; aspect-ratio: 4 / 3; background: var(--lqip, none) center / cover no-repeat, var(--wall); }
+.cfeat__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.cfeat__body { container-type: inline-size; display: grid; align-content: end; gap: var(--s-2); min-width: 0; padding: var(--s-5) var(--s-4) var(--s-4); color: var(--ink); }
+.cfeat__eyebrow { color: var(--ink); }
+/* The word fills the panel's width: PERFORM is 6.53 em at wdth 125 (phones), 4.77 em at wdth 87 (desktop's narrow panel). */
+.cfeat__word {
+  margin: 0; font-family: var(--display); font-weight: 900; font-size: calc(100cqi / 6.62); line-height: .82;
+  letter-spacing: -0.01em; text-transform: uppercase; font-variation-settings: "wdth" 125; white-space: nowrap;
+}
+.cfeat__line { font: 500 var(--fs-base)/1.4 var(--body); }
+.cfeat__buy { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-2); padding-top: var(--s-3); border-top: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); }
+.cfeat__meta { flex: 1 1 auto; display: grid; justify-items: start; gap: 2px; min-width: 0; }
+.cfeat__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+.cfeat__link { font: 700 var(--fs-sm)/1.3 var(--body); letter-spacing: .01em; color: var(--ink); }
+.cfeat__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.cfeat__link:focus-visible { outline: none; }
+.cfeat:has(.cfeat__link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; }
+.cfeat .card__from, .cfeat .t-strike { color: var(--ink); }
+.cfeat__add { background: var(--flow); }
+@media (hover: hover) and (pointer: fine) { .cfeat__add:hover { background: var(--paper); } .cfeat:hover .cfeat__link { text-decoration: underline; text-underline-offset: 3px; } }
+@media (min-width: 768px) {
+  .cfeat { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .cfeat__media { aspect-ratio: auto; min-height: 320px; }
+  .cfeat__img { object-position: 50% 30%; }
+  .cfeat__body { padding: var(--s-6) var(--s-5) var(--s-5); }
+  .cfeat__word { font-size: calc(100cqi / 4.86); font-variation-settings: "wdth" 87; }
+  .cfeat__link { font-size: var(--fs-base); }
+}
+/* Beside card 5 the tile takes the card's height (its content never stretches the shared row tracks). */
+@media (min-width: 1200px) {
+  .cfeat { align-self: stretch; }
+  .cfeat__media { min-height: 0; }
+  .cfeat > * { min-height: 0; }
+  .cfeat__body { overflow: hidden; }
+}
+
+@media (min-width: 768px) { .cgrid { padding-top: var(--s-4); } .cgrid__list { margin-top: var(--s-5); } }
+@media (prefers-reduced-motion: reduce) { .cfilter, .chip { transition: none; } }
+
+/* ---- Phones: the first row must complete high in the first screen (CRO-SPEC §5). Tighter rail, and a card body in the
+   desktop order (name, price, per-strip, variant, chip), except that the reviews with the "+" beside them sit right under
+   the per-strip line so row 1 is complete in the first screen; the chip is clamped to one line. Same card
+   component and data (lib/card.js); only the placement changes, through grid areas on this page. ---- */
+.cgrid__desc { margin-top: var(--s-7); font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink-2); max-width: 46ch; }
+@media (min-width: 768px) { .cgrid__desc { display: none; } }
+@media (max-width: 767px) {
+  .cgrid { padding-top: var(--s-2); }
+  .cfilter__in { padding-block: 4px; }
+  .cgrid__list { margin-top: var(--s-3); row-gap: var(--s-6); }
+  .cgrid__list .card { gap: 10px; }
+  .cgrid__list .card__body {
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; row-gap: 4px;
+    grid-template-areas: "name name" "price price" "unit unit" "rev add" "var var" "chip chip";
+  }
+  .cgrid__list .card__foot, .cgrid__list .card__meta { display: contents; }
+  .cgrid__list .card__name { grid-area: name; }
+  .cgrid__list .card__price { grid-area: price; }
+  .cgrid__list .card__unit { grid-area: unit; }
+  .cgrid__list .card__rev { grid-area: rev; align-self: center; }
+  .cgrid__list .card__var { grid-area: var; }
+  .cgrid__list .card__chip { grid-area: chip; max-width: 100%; } /* wraps to two lines on a 2-up card ("Ultra Strong single spring band") */
+  .cgrid__list .card__add, .cgrid__list .card__sold { grid-area: add; align-self: center; }
+  .cgrid__list .card.is-sold .card__body { grid-template-areas: "name name" "price price" "unit unit" "rev rev" "add add" "var var" "chip chip"; }
+  .cgrid__list .card.is-sold .card__sold { justify-self: start; padding-inline: 0; }
+}

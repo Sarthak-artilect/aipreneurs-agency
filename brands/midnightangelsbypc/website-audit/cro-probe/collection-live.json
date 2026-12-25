@@ -1,0 +1,179 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://midnightangelsbypc.com/collections/all-sleepwear-women",
+  "mode": "live",
+  "date": "2026-11-15T15:12:57.050Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Collection: All Sleepwear (Women)\" at 155 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no CTA found"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 5348,
+    "screens": 6.3,
+    "overflow": false,
+    "h1": {
+      "text": "Collection: All Sleepwear (Women)",
+      "y": 155,
+      "h": 96,
+      "w": 227
+    },
+    "price": {
+      "text": "Rs.1,799",
+      "y": 596,
+      "h": 18,
+      "w": 153
+    },
+    "buyCta": null,
+    "anyCta": null,
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch"
+    ],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6491,
+    "screens": 7.2,
+    "overflow": false,
+    "h1": {
+      "text": "Collection: All Sleepwear (Women)",
+      "y": 213,
+      "h": 48,
+      "w": 424
+    },
+    "price": {
+      "text": "Rs.1,799",
+      "y": 958,
+      "h": 24,
+      "w": 401
+    },
+    "buyCta": null,
+    "anyCta": null,
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 16,
+      "worst": [
+        {
+          "text": "Availability",
+          "y": 275,
+          "h": 21,
+          "w": 98
+        },
+        {
+          "text": "Price",
+          "y": 275,
+          "h": 21,
+          "w": 53
+        },
+        {
+          "text": "Product type",
+          "y": 275,
+          "h": 21,
+          "w": 111
+        },
+        {
+          "text": "Size",
+          "y": 275,
+          "h": 21,
+          "w": 46
+        },
+        {
+          "text": "facets__reset link underlined-link",
+          "y": 332,
+          "h": 25,
+          "w": 41
+        },
+        {
+          "text": "facets__reset link underlined-link",
+          "y": 332,
+          "h": 25,
+          "w": 41
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "Failed to fetch",
+      "Failed to fetch"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+/* Chapter bands (DESIGN-DIRECTION §4.2) + chapter bodies. The band is shared with the closing section. */
+.band {
+  position: relative; display: grid; place-content: center; justify-items: center; gap: var(--s-3);
+  height: clamp(200px, 36svh, 320px); padding-inline: 20px; overflow: hidden; isolation: isolate; contain: paint;
+}
+/* Desktop: a shorter band (less white around the part-open surface); label + word fit inside its first .6 frame. */
+@media (min-width: 768px) { .band { height: clamp(280px, 44vh, 460px); } }
+.band__surface { position: absolute; inset: 0; z-index: -1; background: var(--flow); transform-origin: 50% 50%; will-change: transform; }
+.band__eyebrow { color: var(--ink); text-align: center; }
+.band__word { display: grid; justify-items: center; margin: 0; font: inherit; }
+/* Fixed font-size, only wdth moves: PERFORM at wdth 125 = 6.60 em → 335 px at 390, 309 px at 360 (§4.2 sizes).
+   Desktop cap 150 px: label + word (≈ 170 px) stay inside the band's .6 opening at 44vh. */
+.band__line { display: block; font-size: clamp(40px, 13vw, 150px); }
+
+/* PERFORM / RECOVER: the band is a cyan passage (no surface scale) holding the label, the word and a full-bleed photo
+   that opens from a channel (section.js photoMotion). Height: the whole band fits one screen under the header, so the
+   payoff frame (band bottom on the screen's bottom edge) shows the word and the whole photo. */
+.band.band--photo {
+  height: auto; place-content: start stretch; justify-items: center; gap: var(--s-3);
+  padding: var(--s-7) 0 0; background: var(--flow);
+}
+.band--photo .band__surface { display: none; }
+.band__photo {
+  position: relative; justify-self: stretch; width: 100%; margin: var(--s-4) 0 0; overflow: hidden;
+  height: clamp(320px, calc(100svh - 300px), 560px);
+}
+.band__open { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 50%; will-change: transform; background: var(--lqip, none) center / cover no-repeat, var(--flow); }
+.band__pic { display: block; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; }
+.band__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 768px) {
+  .band.band--photo { padding-top: var(--s-8); }
+  .band__photo { margin-top: var(--s-5); height: clamp(380px, calc(100vh - 340px), 640px); }
+}
+
+.chap { position: relative; z-index: 1; padding-bottom: var(--section-y); }
+.chap__body { display: grid; gap: var(--s-6); }
+/* BREATHE's image moment: the large packshot, rising into the band's lower edge (it sits above the band surface). */
+.chap__hero {
+  position: relative; z-index: 2; margin: calc(-1 * var(--s-7)) 0 0; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--lqip, none) center / cover no-repeat, var(--wall);
+}
+.chap__hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chap__hero--square { aspect-ratio: 5 / 4; background-color: var(--flow); }
+.chap__hero--square img { object-position: 50% 100%; } /* the pack rises from the lower edge; less empty cyan above */
+.chap__main { display: grid; gap: var(--s-6); min-width: 0; }
+.chap--photo .chap__body { padding-top: var(--s-7); }
+/* The one verbatim line: a lead, not a paragraph. */
+.chap__line { font: 700 var(--fs-h4)/1.35 var(--display); font-variation-settings: "wdth" 92; color: var(--ink); max-width: 34ch; text-wrap: pretty; }
+.chap__shop { display: grid; gap: var(--s-3); }
+.chap__safe { font: 500 var(--fs-sm)/1.5 var(--body); color: var(--ink); background: var(--mist); padding: var(--s-3) var(--s-4); }
+.chap__safe strong { font-weight: 700; }
+
+@media (min-width: 768px) {
+  /* PERFORM / RECOVER: the line on the left, the mini cards on the right, both under the open photo. */
+  .chap--photo .chap__main { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--s-8); align-items: start; }
+  /* BREATHE: the packshot on the right, rising into the band; line and cards on the left. */
+  .chap--square .chap__body { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; column-gap: var(--s-8); }
+  .chap--square .chap__hero { grid-column: 2; grid-row: 1; margin-top: calc(-1 * var(--s-9)); }
+  .chap--square .chap__main { grid-column: 1; grid-row: 1; padding-top: var(--s-7); }
+}

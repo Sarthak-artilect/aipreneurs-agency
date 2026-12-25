@@ -1,0 +1,92 @@
+/* Silwer tokens: DESIGN-DIRECTION §2 "Part by Part" (approved 2026-11-21). base.css, components.css and every section
+   use only these names. Palette values are sampled from the brand's own files (comment = source) or marked derived. */
+
+/* Fonts: self-hosted (scripts/fonts.sh), both preloaded by the prerender plugin. Two families only (§4 budget):
+   Archivo instanced to wdth 100–125 / wght 600–700 (35 KB, has ₹ and →), Atkinson Hyperlegible Next 400–700 (19 KB,
+   has ₹, no →). The Mono is dropped: numbers are Archivo with tabular-nums (--mono). */
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-weight: 600 700; font-stretch: 100% 125%; font-display: swap;
+  src: url("/fonts/archivo-silwer.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/fonts/atkinson-next-silwer.woff2") format("woff2");
+}
+/* Metric-matched fallbacks (Arial), so the swap does not move the H1 or the buy row (CLS ≤ 0.1). */
+@font-face {
+  font-family: "Archivo Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Roboto");
+  size-adjust: 113.2%; ascent-override: 77.6%; descent-override: 18.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Atkinson Fallback"; src: local("Arial"), local("ArialMT"), local("Roboto");
+  size-adjust: 97.8%; ascent-override: 100.6%; descent-override: 32.3%; line-gap-override: 0%;
+}
+
+:root {
+  /* Palette */
+  --cream:     #fbfaf6; /* page ground: live --background (source/current-tokens.json) */
+  --paper:     #f3f1eb; /* derived: cream −4 % L; the bench behind teardown layers, part tiles, spec rows */
+  --stone:     #ece8df; /* live --accent #ece7dd; icon tiles brand/home-image-5…7: cards, sheets, trust strip */
+  --char:      #13110f; /* live --foreground; logo-1.svg wordmark. 18.0:1 on cream */
+  --char-soft: #645d51; /* live --muted-foreground. 6.2:1 on cream, 5.8:1 on paper. Never on sage or ember */
+  --sage:      #c4d3ca; /* ACTIVE world: photo ground of products/silwer-active-ink-blue-1 (top band). Char 12.1:1 */
+  --sage-hi:   #dce6df; /* derived: lighter sage for large Active panels carrying text. Char 14.7:1 */
+  --ember:     #e2562a; /* EASE world: photo ground of products/silwer-ease-castle-grey-1/-5. Char text only (5.0:1) */
+  --lime:      #bed442; /* logo-1.svg S mark. Fills only (char on lime 11.4:1); never text or lines on cream */
+  --slate:     #3f5961; /* derived from favicon ground #4d6972: links, dimension lines, focus ring. 7.15:1 on cream */
+  --moss:      #4a5a1a; /* derived: lime darkened, 7.3:1 on cream: small accent text (eyebrows, "8% off") */
+
+  /* Starter surface names (kept: every shared file uses them) */
+  --bg: var(--cream);
+  --ink: var(--char);
+  --metal: var(--lime);          /* the brand accent: primary button fill, the S, contact bar */
+  --haze: var(--stone);          /* cards, sheets, trust strip */
+  --accent-line: var(--slate);   /* rulers, dimension lines, needs-input tags */
+  --focus: var(--slate);
+  --ink-soft: var(--char-soft);  /* fixed value (not a mix): guarantees 6.2:1 */
+  --line: color-mix(in oklab, var(--char) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--char) 32%, transparent);
+  --glass: color-mix(in oklab, var(--cream) 88%, transparent);
+  --world: var(--sage);          /* series surface; [data-series="ease"] → ember */
+  --world-hi: var(--sage-hi);
+
+  /* Type: Archivo (display, numbers) + Atkinson Hyperlegible Next (body, UI) */
+  --display: "Archivo", "Archivo Fallback", Arial, system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Atkinson Fallback", system-ui, sans-serif;
+  --mono: var(--display);        /* numbers, sizes, counters: Archivo, font-stretch 100 %, tabular-nums (.num) */
+
+  /* Type scale (phone → desktop). Nothing under 14 px anywhere */
+  --fs-xs: 14px;                                  /* floor: legal lines, source lines, helper text only */
+  --fs-sm: 15px;                                  /* labels, card meta */
+  --fs-base: clamp(17px, .3vw + 16px, 18px);      /* body: 17 px on phones, 18 px on desktop */
+  --fs-lg: clamp(19px, .6vw + 16px, 22px);
+  --fs-h4: clamp(22px, 1vw + 18px, 28px);
+  --fs-h3: clamp(26px, 2vw + 18px, 40px);
+  --fs-h2: clamp(34px, 3.6vw + 20px, 72px);
+  --fs-h1: clamp(48px, 7vw + 20px, 128px);
+  --lh-body: 1.55;
+
+  /* Shape: the S mark is two capsules; the icon tiles are rounded squares */
+  --radius-pill: 999px;
+  --radius-card: 20px;
+  --radius-sm: 12px;
+  --tap: 48px;                   /* minimum target (owner rule, 40+) */
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-lift: cubic-bezier(.2, .8, .2, 1);   /* parts lifting and closing: firm, no overshoot */
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --section-y: clamp(64px, 9vw, 144px);
+  --max: 1440px;
+  --promise-h: 48px;             /* static promise bar: the map says 36 px; 48 px keeps its one button a full tap target (owner rule) */
+  --header-h: 56px;
+  --bar-h: 64px;                 /* sticky phone bar, without the safe area */
+  --z-nav: 50; --z-bar: 55; --z-sheet: 60; --z-toast: 70;
+}
+[data-series="ease"] { --world: var(--ember); --world-hi: var(--ember); }
+[data-series="active"] { --world: var(--sage); --world-hi: var(--sage-hi); }

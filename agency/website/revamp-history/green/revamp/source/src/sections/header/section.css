@@ -1,0 +1,79 @@
+/* Header: floating bar over the page. Colours come from its own data-scheme (night | paper). */
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-nav);
+  view-transition-name: site-nav;
+  color: var(--ink);
+  transition: transform var(--t-base) var(--ease-out), color var(--t-fast) var(--ease-out);
+  pointer-events: none; /* the bar is see-through; only its controls take clicks */
+}
+/* always on screen; past the top it gets a glass backing in the colours of the surface under it (data-scheme) */
+.site-header__bar { transition: background-color var(--t-fast) var(--ease-out); }
+.site-header.is-scrolled .site-header__bar {
+  background: color-mix(in oklab, var(--bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.site-header__bar {
+  display: flex; align-items: center; gap: var(--s-4);
+  height: var(--header-h); padding: 0 var(--gutter);
+  padding-top: env(safe-area-inset-top);
+}
+.site-header__bar > * { pointer-events: auto; }
+.site-header__logo { display: block; margin-right: auto; color: var(--logo); padding: var(--s-2) 0; border-radius: 4px; }
+.site-header__mark { width: clamp(118px, 10vw, 156px); height: auto; transition: color var(--t-fast) var(--ease-out); }
+
+/* Desktop nav: a glass pill so the links read over any frame. */
+.site-header__nav { display: none; }
+.site-header__nav ul {
+  display: flex; gap: 2px; padding: 4px; border-radius: var(--radius-pill);
+  background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+}
+.site-header__link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s-4); border-radius: var(--radius-pill);
+  font: 500 var(--fs-sm)/1 var(--body); transition: background-color var(--t-fast) var(--ease-out);
+}
+.site-header__link:hover, .site-header__link[aria-current="page"] { background: color-mix(in oklab, var(--ink) 12%, transparent); }
+
+.site-header__cta { min-height: 44px; padding: 0 var(--s-5); white-space: nowrap; }
+.site-header__menu {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; padding: 0 var(--s-4);
+  border-radius: var(--radius-pill); border: 1px solid var(--line);
+  background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font: 600 var(--fs-sm)/1 var(--body);
+}
+.site-header__menu:active { transform: scale(.97); }
+
+@media (min-width: 1024px) {
+  .site-header__nav { display: block; position: absolute; left: 50%; translate: -50% 0; }
+  .site-header__menu { display: none; }
+}
+/* Phones: Menu only. The hero and the sticky bar carry the one ember CTA per view (the sheet keeps its own). */
+@media (max-width: 767px) { .site-header__cta { display: none; } }
+@media (max-width: 400px) {
+  .site-header__bar { gap: var(--s-2); }
+  .site-header__mark { width: 104px; }
+  .site-header__cta { padding: 0 var(--s-4); }
+  .site-header__cta .chev { display: none; }
+  .site-header__menu { min-width: 56px; padding: 0 var(--s-3); }
+}
+
+/* Phone menu sheet: full screen, big type, same CTA. */
+.site-menu {
+  position: fixed; inset: 0; z-index: -1; pointer-events: auto;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: calc(var(--header-h) + var(--s-7) + env(safe-area-inset-top)) var(--gutter) max(var(--s-6), env(safe-area-inset-bottom));
+  background: var(--bg); color: var(--ink);
+  clip-path: inset(0 0 100% 0); transition: clip-path var(--t-base) var(--ease-inout);
+}
+.site-menu.is-open { clip-path: inset(0 0 0 0); }
+.site-menu ul { display: grid; gap: var(--s-1); }
+.site-menu__link { display: block; padding: var(--s-1) 0; font: 600 clamp(40px, 11vw, 72px)/1 var(--display); letter-spacing: -.02em; }
+.site-menu__link[aria-current="page"] { color: var(--metal); }
+.site-menu__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+html.menu-open { overflow: hidden; }
+html.menu-open .site-header { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-menu { transition: none; }
+}

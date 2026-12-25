@@ -1,0 +1,14 @@
+/* Our story: the founding line large in display type, the vision and the founders beside it. Stacked on phones. */
+.st__in { display: grid; gap: var(--s-6); }
+.st__main { display: grid; gap: var(--s-4); }
+.st__eyebrow { font: 400 var(--fs-xs)/1.35 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.st__line { font: 600 clamp(30px, 3.4vw + 16px, 64px)/1.1 var(--display); letter-spacing: -.01em; max-width: 17em; text-wrap: balance; }
+.st__side { display: grid; gap: var(--s-3); align-content: start; }
+.st__rule { width: 96px; margin-bottom: var(--s-2); }
+.st__who { font: 400 var(--fs-xs)/1.4 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink); }
+/* The team, on its own below the asks (a hairline apart), so it never reads as the vision's signature. */
+.st__team { display: grid; gap: var(--s-2); justify-items: start; margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.st__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); }
+@media (min-width: 900px) {
+  .st__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: end; }
+}

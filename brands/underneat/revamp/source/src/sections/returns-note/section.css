@@ -1,0 +1,42 @@
+/* Honest returns note (§5 row 3): a slim petal strip; the verbatim policy lines sit in a disclosure. Tokens only. */
+.rnote { padding-bottom: var(--s-5); }
+.rnote__card {
+  display: grid; gap: var(--s-3) var(--s-5); padding: var(--s-4) var(--s-5); border-radius: var(--radius-card);
+  background: var(--haze); border: 1px solid var(--line);
+}
+.rnote__lead { display: grid; gap: 2px; }
+.rnote__h { font: 500 var(--fs-base)/1.4 var(--body); text-wrap: balance; }
+.rnote__sub { font-size: var(--fs-sm); line-height: 1.45; color: var(--ink); }
+.rnote__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.rnote__more { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+.rnote__sum {
+  list-style: none; display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap); cursor: pointer;
+  font: 500 var(--fs-sm)/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.rnote__sum::-webkit-details-marker { display: none; }
+.rnote__sum::after { content: "+"; font: 400 18px/1 var(--body); text-decoration: none; }
+.rnote__more[open] .rnote__sum::after { content: "–"; }
+.rnote__detail { display: grid; gap: var(--s-2); padding-bottom: var(--s-3); font-size: var(--fs-sm); line-height: 1.5; max-width: 72ch; }
+.rnote__list span { white-space: nowrap; }
+.rnote__list span + span::before { content: " · "; white-space: normal; }
+.rnote__policy { font-weight: 500; }
+.rnote__cond ul { margin: var(--s-1) 0 0; padding-left: 1.2em; list-style: disc; }
+@media (min-width: 900px) {
+  .rnote__card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--s-4) var(--s-6); }
+  .rnote__more { border-top: 0; margin-top: calc(var(--s-3) * -1); }
+}
+
+/* Phones (< 768 px): one compact row + the disclosure (fix round 2: product photos reach the first screen). */
+.rnote__short { display: none; }
+@media (max-width: 767.98px) {
+  .rnote { padding-bottom: var(--s-4); }
+  .rnote__wide { display: none; }
+  .rnote__card { gap: 0; padding: var(--s-1) var(--s-4); }
+  .rnote__short { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s-2); min-height: var(--tap); font-size: var(--fs-sm); }
+  .rnote__shorth { font: 500 var(--fs-sm)/1.3 var(--body); }
+  .rnote__guide { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-weight: 500; }
+  .rnote__sum { font-weight: 400; }
+  .rnote__full { font-weight: 500; }
+  .rnote__detail .rnote__links { padding-top: var(--s-2); }
+}
+@media (min-width: 768px) { .rnote__narrow { display: none; } }

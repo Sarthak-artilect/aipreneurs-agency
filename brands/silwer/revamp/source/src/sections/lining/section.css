@@ -1,0 +1,79 @@
+/* Home 5 · The Silwer Lining. Phone: the five cards in a snap rail (about 1.1 visible), each a paper tile (its part)
+   over the text. Desktop: a sticky paper tile (5 cols, 56 vh, the part at 80 % of its width) beside five 38 vh rows
+   (7 cols). Part names in wide caps; numbers and sources in the body face. */
+.ln__head { max-width: 900px; margin-bottom: var(--s-5); }
+.ln__h { margin-top: var(--s-2); }
+.ln__grid { display: grid; }
+.ln__stick { display: none; }
+.ln .ln__rows {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(86vw, 360px); gap: var(--s-3); align-items: start;
+  margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--s-2); list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.ln__rows::-webkit-scrollbar { display: none; }
+.ln__row { display: grid; gap: var(--s-3); scroll-snap-align: start; }
+.ln__tile, .ln__stile { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-card); background: var(--paper); }
+.ln__tile { height: 168px; }
+/* The art box fills its tile; the image is placed absolutely so its intrinsic height never stretches the tile */
+.ln__art { --px: 24px; --py: 16px; position: relative; display: block; width: 100%; height: 100%; }
+.ln__art img { position: absolute; left: var(--px); top: var(--py); width: calc(100% - 2 * var(--px)); height: calc(100% - 2 * var(--py)); max-width: none; object-fit: contain; }
+.ln__art--photo, .ln__art--photo-white, .ln__art--heel { --px: 0px; --py: 0px; }
+/* The side profile and the heel keep the whole shoe part (the toe and heel lift ARE the point): contained on the
+   photo's own ground (#b6c8bb–#c1d2c8, never --sage), edges feathered into it so the photo has no visible frame */
+.ln__art--photo, .ln__art--heel { background: #b9cbbf; } /* sampled from the edges of active-side-780 / active-heel-380 */
+.ln__art--photo img { object-fit: contain; -webkit-mask-image: radial-gradient(ellipse 75% 72% at 50% 55%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 75% 72% at 50% 55%, #000 72%, transparent 100%); }
+/* the heel crop cuts through the upper on its left edge: the image keeps its own box (its 380 × 540 aspect, centred,
+   full tile height), so the mask runs over the photo itself and that cut edge dissolves completely into the photo's
+   own ground (fix round 2: a mask on the full-tile box left a hard two-tone seam on phones and desktop) */
+.ln__art--heel img {
+  left: 0; right: 0; margin-inline: auto; width: auto; height: 100%; aspect-ratio: 380 / 540; object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+}
+.ln__art--photo-white img { mix-blend-mode: multiply; object-fit: cover; object-position: 50% 40%; }
+.ln__text { display: grid; gap: var(--s-2); }
+.ln__count { color: var(--moss); }
+.ln__part { position: relative; justify-self: start; font-size: clamp(26px, 7vw, 56px); padding-bottom: 10px; }
+.ln__rule { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--slate); transform-origin: 0 50%; }
+.ln__resp { font: 400 var(--fs-base)/1.45 var(--body); max-width: 36ch; }
+.ln__why { margin: var(--s-1) 0 0; padding: var(--s-3) var(--s-4); border-left: 3px solid var(--lime); background: var(--paper); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.ln__stat p { font: 700 var(--fs-base)/1.4 var(--body); }
+.ln__stat { margin: 0; }
+.ln__cite { margin-top: 4px; font: 400 var(--fs-xs)/1.4 var(--body); color: var(--ink-soft); }
+.ln__foot { margin-top: var(--s-4); max-width: 70ch; font: 400 var(--fs-xs)/1.5 var(--body); color: var(--ink-soft); }
+.ln__foot .link { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; font-size: var(--fs-sm); }
+
+@media (min-width: 1024px) {
+  .ln__head { margin-bottom: var(--s-6); }
+  .ln__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-7); align-items: start; }
+  .ln__stick { display: block; position: sticky; top: 96px; height: 56vh; }
+  .ln__stile { height: 100%; }
+  .ln__slide { position: absolute; inset: 0; }
+  .ln__slide .ln__art { --px: 10%; --py: 32px; } /* the part at 80 % of the tile's width */
+  .ln__slide .ln__art--photo, .ln__slide .ln__art--photo-white, .ln__slide .ln__art--heel { --px: 0px; --py: 0px; }
+  .ln__scount { position: absolute; left: var(--s-4); bottom: var(--s-4); padding: 8px 14px; border-radius: var(--radius-pill); background: var(--cream); font: 600 var(--fs-base)/1 var(--body); }
+  .ln__tile { height: auto; }
+  .ln .ln__rows { grid-auto-flow: row; grid-auto-columns: auto; gap: 0; margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
+  .ln__row { min-height: 38vh; align-content: center; padding-block: var(--s-5); }
+  .ln__row .ln__tile { display: none; }
+  .ln__resp { font-size: var(--fs-h4); line-height: 1.3; }
+  .ln__foot { margin-top: var(--s-6); }
+  .ln__foot .link { display: flex; width: fit-content; } /* "Read the Body Science ↗" on its own line */
+}
+/* Reduced motion (desktop): each row keeps its own small image; the sticky tile is hidden */
+@media (min-width: 1024px) {
+  .ln.is-still .ln__stick { display: none; }
+  .ln.is-still .ln__grid { grid-template-columns: 1fr; }
+  .ln.is-still .ln__row { min-height: 0; grid-template-columns: 320px minmax(0, 1fr); gap: var(--s-6); padding-block: var(--s-5); }
+  .ln.is-still .ln__row .ln__tile { display: grid; height: 220px; }
+}
+.ln__slide:not(.is-on) { visibility: hidden; }
+@media (min-width: 1024px) {
+  html:not(.js) .ln__stick { display: none; }
+  html:not(.js) .ln__grid { grid-template-columns: 1fr; }
+  html:not(.js) .ln__row { min-height: 0; grid-template-columns: 320px minmax(0, 1fr); gap: var(--s-6); padding-block: var(--s-5); }
+  html:not(.js) .ln__row .ln__tile { display: grid; height: 220px; }
+}
+
+/* Home chapters run tighter on phones (target length, DESIGN-DIRECTION §5 Home) */
+@media (max-width: 767px) { #lining.section { padding-block: 40px; } } /* home-section-y */
+@media (min-width: 1024px) { #lining.section { padding-block: 80px; } } /* home-section-y: ~160 px between chapters on desktop */

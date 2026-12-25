@@ -1,0 +1,56 @@
+{
+  "origin": "https://www.sarkar.store",
+  "slug": "sarkar",
+  "platform": "shopify",
+  "started": "2026-11-26T17:43:14.141Z",
+  "finished": "2026-11-26T17:43:54.389Z",
+  "requests": 81,
+  "pages": {
+    "discovered": 151,
+    "fetched": 48,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "product": 12,
+      "page": 19,
+      "collection": 9,
+      "blog": 1,
+      "article": 6
+    }
+  },
+  "catalogue": {
+    "products": 114,
+    "collections": [
+      "100ml Perfume (0)",
+      "Also like cart (5)",
+      "LEGACY ALL (9)",
+      "Pack of 2 (9)",
+      "Perfume For Men (6)",
+      "Perfume Gift Sets (3)",
+      "Perfumes For Unisex (6)",
+      "Perfumes For Women (6)",
+      "Shop All (15)",
+      "Value Sets (9)"
+    ],
+    "price_range": [
+      0,
+      11996
+    ],
+    "categories": [
+      "BYOB",
+      "Perfume"
+    ]
+  },
+  "assets": {
+    "product_images": 0,
+    "brand_media": 0,
+    "failed": 0
+  },
+  "gaps": [
+    "High: No About / Our Story page found. Founder story must come from the client or Instagram, not be written from scratch.",
+    "High: 95 of 114 products have little or no description.",
+    "High: 93 products state no material. Do not invent materials; ask the client.",
+    "Medium: 99 products state no dimensions or size.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

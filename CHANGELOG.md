@@ -1,0 +1,21 @@
+# CHANGELOG
+
+## 2026-12-25: the repository becomes the public knowledge base
+- **Visibility:** private → public (owner's instruction, 2026-12-25). The full earlier history is mirrored privately in `Sarthak-artilect/aipreneurs-agency-history` and in a local bundle under `00_System/backups/`.
+- **Structure added:** `CONTEXT.md`, `AGENTS.md`, `STATUS.md`, `CHANGELOG.md`, `FONTS.md`; `agency/`, `brands/INDEX.md` + per-brand `README.md` / `CONTEXT.md` / `STATUS.md` and standard folders, `research/`, `sales/`, `workflows/`, `collaboration/`, `archive/`; `tools/sync-knowledge.py`, `tools/build-brand-docs.py`, `tools/SYNC.md`.
+- **Migrated (3,380 text files, ~45 MB):** every brand's revamp docs, research notes, audit reports, outreach kits and preview source from its local folder; the agency site's revamp history; the Revamp Engine and Development Engine docs; the GPT bridge briefs and contexts.
+- **Excluded, and why** (counts from `tools/sync-manifest.json`):
+  | What | Count | Why |
+  |---|---|---|
+  | Images, video, audio, font binaries | 17,090 files | size (hundreds of MB per brand) and rights: product photography belongs to the brands; fonts are licensed |
+  | Prospects' own site copy (`source/content`, `products.json`, `collections.json`) | 1,242 files | third-party copy of companies we have not contacted; kept locally only. Own and partner brands keep theirs |
+  | Raw captures of other companies' websites (`research/reverse`, `captures*`, `award`, `capture`, `twt`, `meta-ads`) | folders skipped | third-party material; also the biggest text dumps (artilect alone 200 MB) |
+  | Lighthouse dumps and preview screenshots | folders skipped | size; the Lighthouse JSON of live sites also carried those sites' public browser keys and pixel tokens |
+  | JSON over 300 KB, TXT over 200 KB, other binaries, lock files | 80 files | size / noise |
+  | `clients/the-aipreneurs/intake/` media, originals, `.vercel/`, `dist/`, `node_modules/` | already ignored | unchanged |
+- **Clash Display font files** untracked and ignored (Fontshare licence: self-hosting yes, redistribution no). They remain in commits before this date; the history was not rewritten. `FONTS.md` says how to restore them locally.
+- **Redaction in copies:** the owner's machine paths are replaced by `<workspace>` / `<home>` in synced files. Business contact emails and phone numbers that the brands publish on their own sites stay (they are public); no credentials found in the tree or in the git history (regex scan, 2026-12-25).
+- **Nothing else changed:** the local workspace keeps its layout; brand code stays in each brand's own folder and private repo.
+
+## Before 2026-12-25
+See `HANDOFF.md`, `.claude/handoffs/` and `LAUNCH-TRACKER.md` for the session-by-session history of the agency site (v1 to v4 hero, 11 to 23 Dec) and `brands/<slug>/BRAND.md` for each brand.

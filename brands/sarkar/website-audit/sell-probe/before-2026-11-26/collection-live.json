@@ -1,0 +1,250 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://www.sarkar.store/collections/shop-all",
+  "mode": "live",
+  "category": "fragrance",
+  "storeType": "small-range",
+  "date": "2026-11-26T13:54:55.350Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 6,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 1.1 s (limit 1.5 s): \"SHOP THE COLLECTION\"",
+      "value": 1059,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Crest (100ml)\", ₹ 1,199) 0.7 screens down (limit 0.8)",
+      "value": 0.7,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "12 products in the first 3 screens (need 6); 15 on the whole page, 15 with quick add",
+      "value": 12,
+      "limit": 6
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "something to buy on every screen",
+      "value": 0,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "15 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 15 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 4.9,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 1059,
+      "ctaMs": 589,
+      "imageMs": 589,
+      "headline": "SHOP THE COLLECTION",
+      "cta": "Skip to content"
+    },
+    "firstProduct": {
+      "screens": 0.7,
+      "name": "Crest (100ml)",
+      "price": "₹ 1,199",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.1,
+      "text": "Buy Now"
+    },
+    "cards": {
+      "first1": 2,
+      "first3": 12,
+      "first5": 15,
+      "total": 15,
+      "withQuickAdd": 15
+    },
+    "choice": {
+      "second": 0.7,
+      "fourth": 1.1
+    },
+    "images": {
+      "judged": 15,
+      "onTime": 15,
+      "late": 0,
+      "never": 0,
+      "neverList": []
+    },
+    "sellingShare": 100,
+    "readyMs": 1059,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": {
+        "text": "₹ 1,199",
+        "top": 664,
+        "h": 14
+      },
+      "buy": {
+        "text": "Buy Now",
+        "top": 39,
+        "docY": 39,
+        "h": 24,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 2,
+      "buys": 3,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 6,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 6,
+      "buys": 6,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 6,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 3,
+      "buys": 3,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3299,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

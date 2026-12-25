@@ -1,0 +1,74 @@
+{
+ "founder": {
+  "name": "Rohit Khatri",
+  "role": "Founder & Creator",
+  "handle": "@rohitkhatri.ai",
+  "background": "Entrepreneur, product builder and educator from Delhi. TEDx speaker and UNESCO awardee.",
+  "_background": "Cut to the lines his own site lists as verified (founder-context.md; FACTS.md TEDx and UNESCO). 'One with an exit' (FACTS.md: conflicts with 'three-time founder') and 'senior product leadership at Upscalio' (role and dates unknown) wait for Rohit's confirmation; the full line is kept in background_full_unconfirmed.",
+  "images": "intake/founder-2026-11-30/ (his own Reel covers from the V11 draft; a portrait would be better)",
+  "background_source": "rohitkhatri-revamp/clients/rohitkhatri/source/founder-context.md and FACTS.md (his own site, 2026-11-14 to 11-30); Microsoft is past employment",
+  "portrait": "img/founder/rohit-portrait.webp (newlook-sidelit-portrait.png from his site source)",
+  "background_full_unconfirmed": "Entrepreneur, product builder and educator from Delhi. Built multiple startups, one with an exit; senior product leadership at Upscalio; earlier at Microsoft on Xbox Commerce. TEDx speaker and UNESCO awardee."
+ },
+ "playbook": {
+  "kicker": "Learn the craft",
+  "title": "Don't just find viral content. Learn how to create it.",
+  "lead": "Practical founder-led guidance on finding ideas, building strong openings and developing your own creative angles.",
+  "name": "The Viralfind Creator Playbook",
+  "with": "With Rohit Khatri · Founder & Creator",
+  "lessons": [
+   [
+    "Find ideas worth creating",
+    [
+     "Start with a topic your audience cares about.",
+     "Compare relevant Reels in context.",
+     "Save references that offer a useful mechanism."
+    ]
+   ],
+   [
+    "Build a stronger opening",
+    [
+     "Study the first seconds of a Reel.",
+     "State a specific benefit or question.",
+     "Make the payoff clear with your own evidence."
+    ]
+   ],
+   [
+    "Turn inspiration into your own angle",
+    [
+     "Identify the creative mechanism, not the exact script.",
+     "Choose a transformation that fits your expertise.",
+     "Show your own example and save the reference."
+    ]
+   ]
+  ],
+  "status": "Sample lesson outlines. Recorded walkthroughs and access details are planned.",
+  "disclaimer": "Founder content examples, not customer testimonials or product-attributed results."
+ },
+ "mcp": {
+  "kicker": "Intelligence in the tools you use",
+  "title": "Connect Viralfind to ChatGPT and Claude.",
+  "lead": "Ask what’s going viral in your niche, investigate creative patterns and use your research as input to your AI conversations.",
+  "status": "Integration preview · compatible clients, tools and access subject to verification.",
+  "example": {
+   "label": "Example AI conversation",
+   "ask": "Find interesting AI & tech Reels and help me identify three original angles.",
+   "context": "Viralfind research context",
+   "reply": "Explore relevant references, compare public performance snapshots and build a research shortlist.",
+   "note": "Illustrative request · no live connection."
+  },
+  "_competitor": "Sandcastles lists MCP in its own nav, so this is parity, not an edge. Never claim first or only.",
+  "marks_note": "Third-party marks identify intended clients, not endorsement.",
+  "_marks_note_source": "V10.6 draft (owner), confirmed 2026-11-30"
+ },
+ "platform": {
+  "focus": "Instagram Reels",
+  "line": "The initial commercial focus is Instagram Reels. Additional platform coverage is not promised in this preview."
+ },
+ "audiences": [
+  "Creators",
+  "Personal brands",
+  "Content strategists"
+ ],
+ "hero_sub_v11": "Find ideas worth creating, learn from standout Reels and turn the patterns behind successful content into your next original video."
+}

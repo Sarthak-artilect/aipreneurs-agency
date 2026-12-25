@@ -1,0 +1,6 @@
+/* PDP wear it with (§5 row 8). Tokens only; card + rail styles in styles/components.css. */
+.ppair { border-top: 1px solid var(--line); }
+.ppair__head { margin-bottom: var(--s-6); }
+.ppair__quote { font-size: var(--fs-lg); line-height: 1.45; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
+.ppair__item { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+.ppair__label { color: var(--accent-text); letter-spacing: 0.1em; text-transform: uppercase; }

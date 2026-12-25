@@ -1,0 +1,274 @@
+/* Base: reset, surfaces, focus, utilities and the conversion shell (bag drawer, quantity stepper, trust strip, sticky
+   phone bar), restyled in Part by Part's language: cream ground, capsule buttons (lime fill + char label), stone
+   sheets, series tiles, 17 px body, 48 px targets. Class names are the starter's (lib/bag.js, lib/sticky-bar.js). */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+::selection { background: var(--lime); color: var(--char); }
+
+/* Focus: always visible for keyboard users (slate, 7:1 on cream; a cream halo keeps it visible on sage and ember). */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--cream) 80%, transparent);
+}
+.skip-link {
+  position: fixed; left: var(--s-4); top: var(--s-4); z-index: calc(var(--z-toast) + 1);
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-5);
+  background: var(--ink); color: var(--bg); font: 700 var(--fs-base)/1 var(--body); border-radius: var(--radius-pill);
+  transform: translateY(-200%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+[hidden] { display: none !important; }
+
+/* Missing facts render visibly, never invented: one short slate line per component above the footer. */
+.needs-input {
+  display: inline-block;
+  font: 600 var(--fs-xs)/1.35 var(--body); letter-spacing: 0;
+  padding: 0.15em 0.6em; border: 1px dashed currentColor; border-radius: var(--radius-pill);
+  color: var(--slate); background: color-mix(in oklab, var(--slate) 7%, transparent);
+  white-space: normal;
+}
+[data-series] .needs-input { color: var(--char); background: color-mix(in oklab, var(--cream) 55%, transparent); }
+
+/* Buttons: capsules. Primary = lime fill + char label (11.4:1); secondary = char outline on cream, cream on a world. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45em;
+  min-height: var(--tap); padding: 0 var(--s-5);
+  border-radius: var(--radius-pill); border: 1.5px solid transparent;
+  font: 700 var(--fs-base)/1.1 var(--body); letter-spacing: 0; text-align: center;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform 120ms var(--ease-out);
+  touch-action: manipulation;
+}
+.btn:active { transform: scale(.97); }
+.btn .num { font-weight: 700; }
+.btn--solid { background: var(--lime); color: var(--char); border-color: color-mix(in oklab, var(--char) 18%, var(--lime)); }
+.btn--solid:hover { background: color-mix(in oklab, var(--lime) 86%, var(--char)); }
+.btn--ink { background: var(--char); color: var(--cream); }
+.btn--ink:hover { background: color-mix(in oklab, var(--char) 82%, var(--slate)); }
+.btn--ghost { border-color: var(--char); color: var(--char); background: transparent; }
+.btn--ghost:hover { background: color-mix(in oklab, var(--char) 6%, transparent); }
+[data-series] .btn--ghost, .on-world .btn--ghost { background: var(--cream); border-color: var(--cream); }
+.btn--lg { min-height: 52px; padding: 0 var(--s-6); }
+.btn--block { width: 100%; }
+.btn[aria-disabled="true"], .btn:disabled { opacity: .5; cursor: not-allowed; }
+.link-underline { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size var(--t-base) var(--ease-out); }
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--radius-pill);
+  color: var(--char); position: relative; transition: background-color var(--t-fast) var(--ease-out);
+}
+.icon-btn:hover { background: color-mix(in oklab, var(--char) 7%, transparent); }
+.icon-btn svg { width: 24px; height: 24px; }
+
+/* Rating: SVG star (no font has ★) + the verbatim score and count */
+.rating { display: inline-flex; align-items: center; gap: 0.3em; font: 700 var(--fs-sm)/1.2 var(--body); white-space: nowrap; }
+.rating svg { width: 1em; height: 1em; flex: none; color: var(--char); }
+.rating .num { font-weight: 700; }
+.rating__n { font-weight: 400; color: var(--ink-soft); }
+[data-series] .rating__n { color: var(--char); }
+
+/* Reveal states: only hidden when JS + motion are available, so content never disappears. */
+html.motion-ok [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); }
+html.motion-ok [data-reveal].is-in { opacity: 1; transform: none; transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word > span { display: inline-block; will-change: transform; }
+/* sliceLines (lib/motion.js): the heading stays in flow (transparent) for layout and screen readers; strips sit on it */
+.sliced { position: relative; color: transparent !important; }
+.sliced > .slice { position: absolute; inset: 0; color: var(--slice-color, var(--ink)); pointer-events: none; will-change: transform, opacity; }
+
+/* Toast ("not in this preview", Checkout, Buy now) */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--s-5) + env(safe-area-inset-bottom)); z-index: var(--z-toast);
+  translate: -50% 0; padding: var(--s-3) var(--s-5); border-radius: var(--radius-pill);
+  background: var(--char); color: var(--cream); font: 600 var(--fs-sm)/1.35 var(--body);
+  width: max-content; max-width: calc(100vw - 32px); text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
+html.sbar-on .toast { bottom: calc(var(--bar-h) + var(--s-4) + env(safe-area-inset-bottom)); }
+
+/* Page stub (removed once a page's sections are built) */
+.page-stub { min-height: 60svh; display: grid; place-content: center; gap: var(--s-4); text-align: center; padding: var(--s-9) var(--gutter); }
+
+/* ---- Page transitions: cross-document View Transitions (<= 400 ms) ---- */
+@view-transition { navigation: auto; }
+/* fade through, never both pages' text at once (fix round 2): the old page is gone before the new one starts */
+::view-transition-old(root) { animation: 140ms ease-in both vt-out; }
+::view-transition-new(root) { animation: 300ms var(--ease-out) 100ms both vt-in; }
+/* The promise bar and the header are named, so they stay put as one layer instead of showing doubled while the page
+   under them crossfades (fix round 1) */
+.promise { view-transition-name: promise-bar; }
+.site-header { view-transition-name: site-nav; }
+::view-transition-group(site-nav), ::view-transition-group(promise-bar) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
+/* Card → product: the card's photo (4:5) morphs into gallery tile 1 (its own box), cropped, never stretched */
+::view-transition-group(pdp-shoe) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(pdp-shoe), ::view-transition-new(pdp-shoe) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
+/* one photo morphs: the new tile 1 only (the card's photo would ghost under it as a second shoe at 390) */
+::view-transition-old(pdp-shoe) { animation: none; opacity: 0; }
+::view-transition-new(pdp-shoe) { animation: none; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 1ms !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation: none !important; }
+}
+
+/* ================= Conversion shell (library/conversion/PAGE-ESSENTIALS.md "Every page") ================= */
+html.dialog-open { overflow: hidden; }
+
+/* Trust strip (brand.trust): 4 verbatim facts with line icons. 2 × 2 on a stone card (phones), one row from 768 px. */
+.trust {
+  display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none;
+  background: var(--stone); border-radius: var(--radius-card); overflow: hidden;
+}
+.trust__i { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); align-items: start; min-height: 72px; padding: var(--s-4); }
+.trust__i:nth-child(even) { border-left: 1px solid var(--line); }
+.trust__i:nth-child(n + 3) { border-top: 1px solid var(--line); }
+.trust__ic { width: 28px; height: 28px; color: var(--slate); }
+@media (max-width: 767px) { /* 2 × 2 on phones: a narrower icon column keeps "90-day limited warranty" to two lines */
+  .trust:not(.trust--line) .trust__i { grid-template-columns: 22px minmax(0, 1fr); gap: var(--s-2); min-height: 64px; padding: var(--s-3); }
+  .trust:not(.trust--line) .trust__ic { width: 22px; height: 22px; }
+}
+.trust__t { display: grid; gap: 2px; font: 700 var(--fs-base)/1.25 var(--body); }
+.trust__d { font: 400 var(--fs-sm)/1.35 var(--body); color: var(--ink-soft); }
+.trust--line { display: flex; flex-wrap: wrap; gap: var(--s-2); background: none; border-radius: 0; overflow: visible; }
+.trust--line .trust__i { display: inline-flex; align-items: center; min-height: 44px; padding: var(--s-2) var(--s-4); border: 0 !important; border-radius: var(--radius-pill); background: var(--stone); font: 600 var(--fs-sm)/1.3 var(--body); }
+.trust--line .trust__ic { width: 20px; height: 20px; }
+@media (min-width: 768px) {
+  .trust:not(.trust--line) { display: flex; }
+  .trust:not(.trust--line) .trust__i { flex: 1 1 0; border-top: 0 !important; border-left: 0; }
+  .trust:not(.trust--line) .trust__i + .trust__i { border-left: 1px solid var(--line); }
+}
+
+/* Sticky phone bar (lib/sticky-bar.js): hidden until JS shows it; phones and tablets only. Cream glass, two capsules. */
+.sbar {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-bar);
+  background: var(--cream); border-top: 1px solid var(--line); /* solid: no backdrop-filter on anything that moves (§3) */
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform 300ms var(--ease-out), visibility 0s;
+}
+html.js .sbar:not(.is-on) { transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s 300ms; }
+.sbar.is-instant { transition: none !important; } /* the hand-over from a page's docked pair (lib/sticky-bar.js handoff) */
+.sbar__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-2); align-items: center; min-height: var(--bar-h); padding: var(--s-2) var(--gutter); }
+.sbar .btn { min-height: var(--tap); padding: 0 var(--s-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-base); }
+/* Home and collection shop bar (lib/shell.js shopBar): set like the home hero's CTA row, so the hand-over keeps one geometry */
+.sbar--shop .sbar__in { grid-template-columns: auto auto; justify-content: stretch; }
+.sbar--shop .btn { padding: 0 10px; font-size: 16px; }
+@media (max-width: 374px) { .sbar--shop .btn { padding: 0 8px; font-size: 15px; } }
+html:not(.js) .sbar { display: none; }
+.sbar__item { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; }
+@media (min-width: 1024px) { .sbar { display: none; } }
+
+/* Bag drawer (lib/bag.js): slides from the right in 300 ms; full width on phones. */
+.bag { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.bag[hidden] { display: none; }
+.bag__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--char) 45%, transparent); opacity: 0; transition: opacity 300ms var(--ease-out); }
+.bag__panel {
+  position: absolute; inset: 0 0 0 auto; width: min(460px, 100vw); display: flex; flex-direction: column;
+  background: var(--cream); color: var(--ink); outline: none;
+  transform: translateX(100%); transition: transform 300ms var(--ease-out);
+}
+.bag.is-open .bag__scrim { opacity: 1; }
+.bag.is-open .bag__panel { transform: none; }
+.bag__top { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 64px; padding: 0 var(--s-2) 0 var(--gutter); border-bottom: 1px solid var(--line); }
+.bag__h { display: flex; align-items: center; gap: var(--s-2); font: 700 var(--fs-lg)/1 var(--display); font-stretch: 112%; }
+.bag__n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--lime); color: var(--char); font: 700 var(--fs-sm)/1 var(--mono); font-stretch: 100%; font-variant-numeric: tabular-nums; }
+.bag__n.is-empty { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); } /* an empty bag's "0": outline, not lime */
+.bag__scroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
+.bag .bag__list { margin: 0; padding: 0 var(--gutter); }
+.bag__item { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.bag__thumb { display: block; width: 84px; aspect-ratio: 1; background: var(--world, var(--stone)); overflow: hidden; border-radius: var(--radius-sm); }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bag__thumb.is-new img { animation: bag-drop 300ms 120ms var(--ease-lift) both; }
+@keyframes bag-drop { from { transform: translateY(-16px); opacity: 0; } }
+.bag__body { display: grid; gap: var(--s-1); min-width: 0; }
+.bag__name { font: 700 var(--fs-base)/1.3 var(--body); }
+.bag__var { font: 400 var(--fs-sm)/1.35 var(--body); color: var(--ink-soft); }
+.bag__end { display: grid; gap: var(--s-1); justify-items: end; text-align: right; }
+.bag__price { font: 700 var(--fs-base)/1.3 var(--mono); font-stretch: 100%; font-variant-numeric: tabular-nums; }
+.bag__rm { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-1); font: 600 var(--fs-sm)/1 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: 0.2em; }
+.bag__empty { padding: var(--s-6) var(--gutter); font-size: var(--fs-base); display: grid; gap: var(--s-4); justify-items: start; }
+.bag__empty[hidden] { display: none; }
+.bag__foot { flex: none; display: grid; gap: var(--s-3); padding: var(--s-4) var(--gutter) calc(var(--s-4) + env(safe-area-inset-bottom)); background: var(--stone); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 700 var(--fs-lg)/1.3 var(--body); }
+.bag__sub [data-bag-sub] { font-family: var(--mono); font-stretch: 100%; font-variant-numeric: tabular-nums; }
+.bag__policy { font: 400 var(--fs-sm)/1.45 var(--body); color: var(--char); }
+.bag__note { font: 400 var(--fs-xs)/1.4 var(--body); color: var(--ink-soft); }
+.bag__checkout { width: 100%; min-height: 52px; }
+.bag__checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+/* Size step inside the drawer (lib/bag.js "pick"): a [data-add] without a size opens the bag on this step. */
+.pick { display: grid; gap: var(--s-4); margin: var(--s-4) var(--gutter); padding: var(--s-4); border-radius: var(--radius-card); background: var(--paper); }
+.pick__head { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--s-3); align-items: center; }
+.pick__name { font: 700 var(--fs-base)/1.3 var(--body); }
+.pick__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); margin-top: 2px; }
+.pick__label { display: flex; justify-content: space-between; align-items: baseline; font: 700 var(--fs-sm)/1.3 var(--body); }
+.pick__msg { font: 600 var(--fs-sm)/1.35 var(--body); color: var(--slate); min-height: 1.35em; }
+.pick__row { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.pick__row .qty { margin: 0; }
+.pick__fit { font: 400 var(--fs-xs)/1.45 var(--body); color: var(--ink-soft); }
+/* Size chips (shared: the drawer step and the product page). Sold out = struck and greyed before the tap. */
+.sizes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.size {
+  display: grid; place-items: center; width: 100%; min-height: var(--tap); border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line-strong); background: var(--cream); color: var(--char);
+  font: 700 var(--fs-base)/1 var(--mono); font-stretch: 100%; font-variant-numeric: tabular-nums;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.size:hover { border-color: var(--char); }
+.size[aria-checked="true"] { background: var(--char); border-color: var(--char); color: var(--cream); }
+.size.is-sold { color: color-mix(in oklab, var(--char) 45%, var(--cream)); background: var(--stone); border-style: dashed; text-decoration: line-through; cursor: not-allowed; }
+.pick.is-asking .sizes { animation: ask 360ms var(--ease-out); }
+@keyframes ask { 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+
+/* Quantity stepper: hairline capsule, 48 px buttons */
+.qty { display: inline-flex; align-items: center; justify-self: start; margin-top: var(--s-1); border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--cream); }
+.qty__b { display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--radius-pill); font: 600 22px/1 var(--mono); font-stretch: 100%; }
+.qty__b:hover:not(:disabled) { background: color-mix(in oklab, var(--char) 7%, transparent); }
+.qty__b:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty__n { min-width: 28px; text-align: center; font: 700 var(--fs-base)/var(--tap) var(--mono); font-stretch: 100%; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .bag__panel, .bag__scrim, .sbar { transition: none !important; } .bag__thumb.is-new img, .pick.is-asking .sizes { animation: none !important; } }
+
+/* Links to pages outside the preview (data.js linkAttrs, brand.live()): marked before the tap. */
+a[data-unbuilt] { text-decoration: underline dashed 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); cursor: help; }
+.ext { display: inline-block; margin-left: 0.15em; font-family: var(--display); font-stretch: 100%; font-weight: 600; font-size: max(14px, 0.9em); }

@@ -1,0 +1,43 @@
+/* Which protein is mine? A snap rail on phones, 4 ruled tiles from 768 px, each in its pouch pastel. Press: 1 px drop + thicker rule. */
+.chooser { padding-block: var(--s-7) var(--s-6); background: var(--paper); }
+.chooser__h { font-size: var(--fs-h3); margin-bottom: var(--s-5); }
+.chooser__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: var(--rule); border-left: var(--rule); }
+.ptile { display: flex; border-right: var(--rule); border-bottom: var(--rule); background: var(--metal); }
+.ptile__btn {
+  display: flex; flex-direction: column; gap: var(--s-3); width: 100%; padding: var(--s-3); text-align: left; border-radius: 0;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.ptile__btn:active { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--label-ink); }
+.ptile__btn[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--label-ink); }
+.ptile__btn:focus-visible { outline-offset: -4px; }
+.ptile__top { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--s-2); border-bottom: var(--rule); font-size: 13px; }
+.ptile__top .t-num { font-weight: 400; }
+.ptile__lines { display: grid; gap: var(--s-2); font-size: 13px; line-height: 1.35; }
+.ptile__line { display: block; }
+.ptile__go { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-xs); font-weight: 600; }
+.ptile__arrow { font-size: 16px; }
+/* Phones (fix round 1): one snap rail of ~150 px tiles, first line only. The rail scrolls inside the section, which
+   clips it, so the page never overflows sideways. */
+@media (max-width: 767px) {
+  .chooser { padding-block: var(--s-5) var(--s-3); overflow: hidden; }
+  .chooser__h { font-size: var(--fs-h4, 24px); margin-bottom: var(--s-3); }
+  .chooser .chooser__grid {
+    display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scroll-padding-inline: var(--gutter);
+    border: 0; scrollbar-width: none;
+  }
+  .chooser__grid::-webkit-scrollbar { display: none; }
+  .ptile { flex: 0 0 min(72vw, 280px); height: 150px; scroll-snap-align: start; border: var(--rule); }
+  .ptile__btn { gap: var(--s-2); padding: 12px; }
+  .ptile__top { padding-bottom: 6px; }
+  .ptile__line + .ptile__line { display: none; }
+  .ptile__line { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (min-width: 768px) {
+  .chooser__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ptile__btn { padding: var(--s-5); }
+  .ptile__top { font-size: var(--fs-xs); }
+  .ptile__lines { font-size: var(--fs-sm); }
+}
+@media (hover: hover) { .ptile__btn:hover .ptile__arrow { transform: translateX(3px); } .ptile__arrow { transition: transform var(--t-fast) var(--ease-out); } }
+@media (prefers-reduced-motion: reduce) { .ptile__btn, .ptile__arrow { transition: none; } }

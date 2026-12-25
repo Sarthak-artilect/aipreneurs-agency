@@ -1,0 +1,63 @@
+/* Filter bar: a sticky rail of square-cut chips under the header. Scrolls sideways inside itself on phones. */
+.fbar {
+  position: sticky; top: 0; z-index: calc(var(--z-nav) - 1);
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.2) blur(14px); backdrop-filter: saturate(1.2) blur(14px);
+  border-block: 1px solid var(--line);
+  transition: top var(--t-base) var(--ease-inout), transform var(--t-base) var(--ease-inout), opacity var(--t-fast) linear;
+}
+.fbar.is-under { top: var(--header-h); }
+.fbar.is-tucked { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+.fbar.is-tucked:not(.is-under) { transform: translateY(-110%); }
+.fbar__inner { display: flex; align-items: center; gap: var(--s-3); min-height: 60px; padding-inline: 0; }
+.fbar__rail {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--s-4);
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding: 8px var(--gutter); scroll-padding-inline: var(--gutter);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 48px), transparent);
+}
+.fbar__rail::-webkit-scrollbar { display: none; }
+@media (max-width: 1023px) { .fbar__rail.is-end { mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter)); } }
+.fbar__group { display: flex; align-items: center; gap: 4px; flex: none; }
+.fbar__lab { margin-right: 6px; }
+.fbar__sep { flex: none; width: 1px; height: 24px; background: var(--line); }
+.fchip {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); background: transparent;
+  font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  transition: background-color var(--t-fast) linear, color var(--t-fast) linear, border-color var(--t-fast) linear;
+}
+.fchip:hover { border-color: var(--ink); }
+.fchip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fchip[aria-pressed="true"] .pdot { outline-color: var(--bg); }
+.fchip:focus-visible { outline-offset: 2px; }
+.fchip[aria-disabled="true"] { opacity: .42; border-style: dashed; cursor: not-allowed; }
+.fchip[aria-disabled="true"]:hover { border-color: var(--line); }
+.fbar__end { flex: none; align-self: stretch; display: flex; align-items: center; gap: var(--s-2); padding-right: var(--gutter);
+  padding-left: 12px; background: var(--bg); border-left: 1px solid var(--line); position: relative; z-index: 1; }
+.fbar__more { min-height: 44px; padding: 0 4px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  text-decoration: underline; text-underline-offset: 4px; }
+.fbar__more[hidden] { display: none; }
+.fbar__count { font: 500 12px/1 var(--mono); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fbar__of { color: var(--accent-line); font-weight: 400; }
+.fbar__clear {
+  min-height: 44px; padding: 0 10px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+@media (max-width: 599px) { .fbar__of { display: none; } }
+@media (min-width: 1024px) {
+  .fbar__inner { padding-inline: var(--gutter); }
+  .fbar__rail { padding-inline: 0; mask-image: none; overflow: visible; flex-wrap: wrap; }
+  .fbar__end { padding-right: 0; padding-left: 0; background: none; border-left: 0; align-self: auto; }
+  .fbar__more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fbar { transition: none; } }
+
+/* Fix round 1, phones: chips first. No FAMILY label, no result count; PRICE is a chip like the others. */
+@media (max-width: 599px) {
+  .fbar__lab, .fbar__count { display: none; }
+  .fbar__more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line);
+    font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+}
+@media (max-width: 599px) { .fbar__more[hidden] { display: none; } }

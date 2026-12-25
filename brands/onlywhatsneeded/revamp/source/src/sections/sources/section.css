@@ -1,0 +1,17 @@
+/* Sources (W3): a closed <details> right above the footer, ruled like it; opens on a footnote mark or with ?sources. */
+.sources { padding-block: 0; border-top: var(--rule); background: var(--paper); }
+.sources__sum { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 56px; cursor: pointer; list-style: none; }
+.sources__sum::-webkit-details-marker { display: none; }
+.sources__sum:focus-visible { outline-offset: -3px; }
+.sources__h { margin: 0; }
+.sources__plus { position: relative; flex: none; width: 14px; height: 14px; }
+.sources__plus::before, .sources__plus::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--label-ink); }
+.sources__plus::after { transform: rotate(90deg); }
+.sources__d[open] .sources__plus::after { transform: none; }
+.sources__list { margin: 0 0 var(--s-5); padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.45; color: var(--ink); max-width: 60rem; }
+.sources__list li { display: grid; grid-template-columns: 2.2em 1fr; gap: var(--s-2); scroll-margin-top: 96px; }
+.sources__list li:target, .sources__list li:focus { outline: none; color: var(--ink); background: color-mix(in oklab, var(--metal) 50%, transparent); }
+.sources__n { font-weight: 600; color: var(--ink); }
+.sources__path { display: none; }
+html.show-sources .sources__path { display: inline; }
+@media (min-width: 768px) { .sources__list { grid-template-columns: 1fr 1fr; column-gap: var(--s-7); font-size: var(--fs-xs); } }

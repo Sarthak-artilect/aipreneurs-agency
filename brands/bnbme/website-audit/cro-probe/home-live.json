@@ -1,0 +1,203 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://bnbmehomes.com/",
+  "mode": "live",
+  "date": "2026-11-28T04:55:30.406Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Stay somewhere worth the journey\" at 182 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"01 Dubai Explore homes\" at 2909 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "5 tap targets under 44 px, e.g. \"Cookie preferences\" 115x18, \"AED\" 72x36, \"Essential only\" 124x38"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9397,
+    "screens": 11.1,
+    "overflow": false,
+    "h1": {
+      "text": "Stay somewhere worth the journey",
+      "y": 182,
+      "h": 76,
+      "w": 342
+    },
+    "price": {
+      "text": "AED 1,433",
+      "y": 1424,
+      "h": 19,
+      "w": 76
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "01 Dubai Explore homes",
+      "y": 2909,
+      "h": 438,
+      "w": 350
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 5,
+      "worst": [
+        {
+          "text": "Cookie preferences",
+          "y": 9359,
+          "h": 18,
+          "w": 115
+        },
+        {
+          "text": "AED",
+          "y": 16,
+          "h": 36,
+          "w": 72
+        },
+        {
+          "text": "Essential only",
+          "y": 778,
+          "h": 38,
+          "w": 124
+        },
+        {
+          "text": "Accept all",
+          "y": 778,
+          "h": 38,
+          "w": 107
+        },
+        {
+          "text": "Open menu",
+          "y": 14,
+          "h": 40,
+          "w": 40
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 5953,
+    "screens": 6.6,
+    "overflow": false,
+    "h1": {
+      "text": "Stay somewhere worth the journey",
+      "y": 277,
+      "h": 143,
+      "w": 896
+    },
+    "price": {
+      "text": "AED 1,433",
+      "y": 1333,
+      "h": 19,
+      "w": 76
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "01 Dubai Explore homes",
+      "y": 2841,
+      "h": 537,
+      "w": 403
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 5,
+      "worst": [
+        {
+          "text": "Cookie preferences",
+          "y": 5883,
+          "h": 18,
+          "w": 115
+        },
+        {
+          "text": "Stays",
+          "y": 20,
+          "h": 32,
+          "w": 76
+        },
+        {
+          "text": "AED",
+          "y": 18,
+          "h": 36,
+          "w": 72
+        },
+        {
+          "text": "Essential only",
+          "y": 818,
+          "h": 38,
+          "w": 124
+        },
+        {
+          "text": "Accept all",
+          "y": 818,
+          "h": 38,
+          "w": 107
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

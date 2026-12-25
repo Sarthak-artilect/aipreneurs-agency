@@ -1,0 +1,215 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://exclusivelane.com/",
+  "mode": "live",
+  "date": "2026-11-21T16:40:11.874Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Handcrafted In India\" at 535 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"SHOP NOW\" at 451 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "10 tap targets under 44 px, e.g. \"Pause slideshow\" 12x2, \"jdgm-prev-badge__stars\" 90x18, \"jdgm-prev-badge__stars\" 90x18"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 6588,
+    "screens": 7.8,
+    "overflow": false,
+    "h1": {
+      "text": "Handcrafted In India",
+      "y": 535,
+      "h": 27,
+      "w": 356
+    },
+    "price": {
+      "text": "Rs. 999",
+      "y": 1266,
+      "h": 26,
+      "w": 62
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "SHOP NOW",
+      "y": 451,
+      "h": 43,
+      "w": 133
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 10,
+      "worst": [
+        {
+          "text": "Pause slideshow",
+          "y": 7,
+          "h": 2,
+          "w": 12
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1222,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1222,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1261,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1820,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1840,
+          "h": 18,
+          "w": 90
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6606,
+    "screens": 7.3,
+    "overflow": false,
+    "h1": {
+      "text": "Handcrafted In India",
+      "y": 748,
+      "h": 36,
+      "w": 1360
+    },
+    "price": {
+      "text": "Rs. 999",
+      "y": 1617,
+      "h": 26,
+      "w": 62
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "SHOP NOW",
+      "y": 509,
+      "h": 50,
+      "w": 151
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 10,
+      "worst": [
+        {
+          "text": "Pause slideshow",
+          "y": 6,
+          "h": 2,
+          "w": 12
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1592,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1592,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1612,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 1592,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 2310,
+          "h": 18,
+          "w": 90
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

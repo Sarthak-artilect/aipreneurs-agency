@@ -1,0 +1,110 @@
+{
+ "ok": true,
+ "state": "validated",
+ "brief_id": "brief-today-workload-compression-20261223",
+ "project_id": "aipreneurs-agency",
+ "references": "cons-20261223T123622Z-3ce0a0",
+ "received": "2026-12-23T18:34:05+05:30",
+ "sha256": "b3e4e2cdf9adeae5e9b940caac8edf1c12e5f56524f69068b91206e1182e4694",
+ "findings": [
+  {
+   "level": "warn",
+   "code": "STALE_SOURCES",
+   "text": "sources changed since cons-20261223T123622Z-3ce0a0: HANDOFF.md, HANDOFF.md - recommendations may rest on old state"
+  },
+  {
+   "level": "info",
+   "code": "CONSULT_REF",
+   "text": "brief answers consultation cons-20261223T123622Z-3ce0a0 (not the full context ctx-20261208T091432Z-a78ce5)"
+  }
+ ],
+ "recommendations": [
+  {
+   "recommendation": "0\u2013100 ms | Complete Today composition is immediately readable | None",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "100\u2013450 ms | Existing parcels move rapidly towards the manual-processing gate | `power2.out`",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "450\u2013700 ms | Leading parcel stops; following parcels close their gaps into a queue | `power3.out`",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "700\u2013900 ms | Queue settles into its normal operating state | `power2.out`",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "After 900 ms | Existing parcel simulation and scroll-driven camera continue naturally | Existing easing",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "sub_points": 3
+  }
+ ],
+ "tasks": [
+  {
+   "task": "1. **Replace the arrival sequence.** Inspect the existing Today animation and remove its sequential tag, line, gate and headline entrance without affecting subs",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "new_files": []
+  },
+  {
+   "task": "2. **Reuse the existing canvas parcel system.** Implement the arrival as a temporary motion offset from the canonical parcel positions. Reduce that offset smoot",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "new_files": []
+  },
+  {
+   "task": "3. **Synchronize with scroll progress.**",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "new_files": [
+    ".07",
+    ".21"
+   ]
+  },
+  {
+   "task": "4. **Implement responsive and reduced-motion behavior.** On mobile, reduce travel distance rather than adding animation duration. For reduced motion, display th",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "new_files": []
+  },
+  {
+   "task": "5. **Validate performance.** Reuse canvas, GSAP and Lenis. Keep one rendering loop, avoid per-frame DOM measurements, cache static drawing operations and cap ca",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "new_files": []
+  },
+  {
+   "task": "6. **Prepare one review implementation.** Preserve a recoverable baseline and capture desktop and mobile recordings, including slow scrolling, fast scrolling an",
+   "verdict": "revise",
+   "why": "based on stale sources",
+   "basis": "deterministic",
+   "new_files": []
+  }
+ ],
+ "assessment": {
+  "deterministic": "findings (schema, brief_id, project, reference, fingerprints, sections, duplicates, secrets, unparsed sections) and items with basis 'deterministic' (path, pattern, stale-source checks)",
+  "heuristic": "items with basis 'heuristic': keyword screening only; 'accept' means no rule fired, not that the item is right. Claude's review and the owner's decision come next"
+ },
+ "note": "validation is not execution approval; the owner approves each item before anything is implemented"
+}

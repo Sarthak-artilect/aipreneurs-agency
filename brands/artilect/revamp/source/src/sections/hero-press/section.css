@@ -1,0 +1,116 @@
+/* The Press, v6 (DIRECTION-v6 §1). A sand plate (--plate) of 8 opaque columns, one glyph of the real logo in each, over the
+   playing film. The film is never masked or clipped: the stage clips its own box (overflow), the columns simply move off.
+   CSS lays out the rest frame from container units (the stage is a size container), so no-JS and reduced motion get the same
+   plate; JS writes the measured px into the same variables. At rest every glyph is the file: no transform at all.
+   --u: px per logo unit. --cw: a column's width in logo units. Logo units: cap top 1.6, baseline 76, viewBox height 77.6. */
+.press { position: relative; z-index: 1; background: var(--plate); --mS: 24px; --mE: 24px; }
+.press__stage { position: relative; height: 100svh; overflow: hidden; container-type: size; }
+html.live .press { height: calc(100svh + var(--T, 130svh)); }
+html.live .press__stage { position: sticky; top: 0; }
+@media (min-width: 768px) and (min-aspect-ratio: 9/10) {
+  html.live .press { height: calc(100vh + var(--T, 140vh)); }
+  html.live .press__stage { height: 100vh; }
+  .press { --u: calc((100cqw - 48px) / 657.7); --cap-top: max(68px, 9.556cqh); }
+}
+
+/* Film: fills the stage; at rest it rides lower so the room's 60 % line sits in the visible strip's centre */
+.press__film { position: absolute; inset: 0; z-index: 1; transform: translate3d(0, var(--k, 12svh), 0); background: var(--plate); }
+.press__film picture { position: absolute; inset: 0; }
+.press__film img, .press__film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+html.js .film__video { opacity: 0; transition: opacity .6s linear; }
+html.js .film__video.is-on { opacity: 1; }
+
+/* Plate */
+.press__ground { display: none; }
+.press__plate {
+  position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: var(--plate-h, calc(var(--cap-top) + 74.4 * var(--u) + 158px));
+  display: flex; pointer-events: none;
+}
+.col {
+  position: relative; flex: none; height: 100%; margin-right: -1px; overflow: hidden; background: var(--plate);
+  box-shadow: 0 -24px 0 0 var(--plate); /* the anticipation sinks columns 10 px: no sliver at the top edge */
+  width: calc(var(--cw) * var(--u) + 1px);
+}
+.col:first-child { width: calc(var(--cw) * var(--u) + var(--mS) + 1px); }
+.col:last-child { width: calc(var(--cw) * var(--u) + var(--mE)); margin-right: 0; }
+.press.is-near .col { will-change: transform; }
+.ltr-v, .ltr { display: block; }
+/* the glyph box is the column's slice of the logo at full height: width cw·u × 77.6·u, the viewBox's own ratio */
+.ltr-v {
+  position: absolute; left: 0; top: calc(var(--cap-top) - 1.6 * var(--u));
+  width: calc(var(--cw) * var(--u)); height: calc(77.6 * var(--u));
+  transform-origin: 50% 2.062%; /* the cap top */
+}
+.col:first-child .ltr-v { left: var(--mS); }
+.ltr { width: 100%; height: 100%; transform-origin: 50% 2.062%; }
+.ltr-i { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 97.938%; /* the baseline */ }
+html.intro .ltr-i { transform: scaleY(.08); }
+
+/* Copy on the plate, under the logo (Umber on Sand 11.9:1). Leaves by p .09, before any column bottom reaches it */
+.press__copy {
+  position: absolute; z-index: 3; left: 24px; right: 24px; top: calc(var(--cap-top) + 74.4 * var(--u) + max(24px, 3.4cqh));
+  display: grid; gap: 14px; color: var(--umber);
+}
+.press__h1 { font: 300 var(--fs-h1)/1.15 var(--sans); letter-spacing: var(--track); text-transform: none; max-width: 520px; text-wrap: balance; }
+.plinks { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.plink { display: inline-flex; flex-direction: column; min-height: 44px; justify-content: center; }
+.plink__name { font: 500 14px/1.2 var(--body); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.plink__line, .plink__go { display: none; }
+.plink:hover .plink__name { text-decoration-thickness: 2px; }
+
+/* Scroll cue (fix round 2): bottom centre above the dock, a cream capsule (no bare text on the film); leaves with the copy */
+.press__cue {
+  position: absolute; z-index: 3; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); translate: -50% 0; display: grid; justify-items: center; gap: 8px;
+  padding: 10px 16px 12px; border-radius: 999px; background: var(--glass); color: var(--umber); font: 400 12px/1 var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; pointer-events: none;
+}
+.press__cue-line { width: 2px; height: 40px; background: currentColor; transform-origin: 50% 0; }
+html.live .press__cue-line { animation: cue 1.8s var(--ease-inout) infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: 50% 0; } 51% { transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+@media (max-width: 767px), (max-aspect-ratio: 9/10) { .press__cue { bottom: calc(80px + env(safe-area-inset-bottom)); padding: 8px 14px 10px; } }
+@media (max-width: 767px) { .press__cue { display: none; } } /* fix round 3: phones keep only the chip and the dock */
+
+/* Chip: the film's play/pause control */
+.film__chip { left: auto; right: 12px; bottom: calc(176px + env(safe-area-inset-bottom)); z-index: 4; } /* portrait tablet: above the cue */
+@media (max-width: 767px) { .film__chip { bottom: calc(80px + env(safe-area-inset-bottom)); } } /* phone: no cue, so just above the dock (dock top at 68) */
+.film__chip[data-state="playing"]::before { width: 8px; height: 10px; border: 0; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+
+/* Phone and portrait tablet: the logo turned 90°, reading bottom to top up the left edge (DIRECTION-v6 §1).
+   The plate's local frame is the screen rotated: width = the stage height, height (--plate-h) = the strip's width.
+   translateY(100cqh) rotate(-90deg): local (x, y) → screen (y, H − x). The copy sits beside the strip on a sand ground. */
+@media (max-width: 767px), (max-aspect-ratio: 9/10) {
+  .press { --mS: 84px; --mE: 60px; --u: calc((100cqh - 144px) / 657.7); --cap-top: 10px; }
+  .press__plate {
+    width: 100cqh; height: var(--plate-h, calc(22px + 74.4 * var(--u)));
+    transform: translateY(100cqh) rotate(-90deg); transform-origin: 0 0;
+  }
+  .press__ground { display: block; position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: var(--ground-h, 42svh); background: var(--plate); box-shadow: 0 -24px 0 0 var(--plate); }
+  .press.is-near .press__ground { will-change: transform; }
+  .press__film { transform: translate3d(0, var(--k, 6svh), 0); }
+  .press__copy { left: calc(var(--plate-h, calc(22px + 74.4 * var(--u))) + 12px); right: 16px; top: 68px; gap: 10px; }
+  .press__h1 { font-size: 19px; }
+  /* three stacked service rows, each ≥ 44 px: name + Explore on one line, the serif meaning under it */
+  .plinks { display: grid; gap: 0; border-top: 1px solid rgba(42, 26, 19, .25); }
+  .plink { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 10px; min-height: 44px; padding: var(--row-pad, 7px) 0; border-bottom: 1px solid rgba(42, 26, 19, .25); }
+  .plink__name { font: 500 15px/1.2 var(--body); text-decoration: none; }
+  .plink__line { display: block; grid-column: 1 / -1; grid-row: 2; font: 400 14px/1.3 var(--body); color: var(--umber-70); }
+  .plink__go { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/1 var(--body); }
+  .plink__go .arrow { width: 14px; height: 10px; }
+}
+@media (max-width: 767px) and (max-height: 700px) { .press { --row-pad: 3px; } .press__copy { gap: 6px; top: 62px; } }
+/* portrait tablets: wider copy column, so the h1 can be the desktop size */
+@media (min-width: 768px) and (max-aspect-ratio: 9/10) { .press__copy { top: 84px; right: 32px; } .press__h1 { font-size: var(--fs-h1); } }
+
+/* Desktop: H1 bottom left, three service links to its right */
+@media (min-width: 768px) and (min-aspect-ratio: 9/10) {
+  .press__copy { grid-template-columns: minmax(0, 520px) repeat(3, minmax(0, 1fr)); align-items: end; gap: 0 clamp(24px, 3vw, 56px); }
+  .plinks { display: contents; }
+  .plink { display: grid; gap: 4px; align-content: end; padding-bottom: 2px; }
+  .plink__name { font: 500 15px/1.2 var(--body); text-decoration: none; }
+  .plink__line { display: block; font: 400 14px/1.3 var(--body); color: var(--umber-70); }
+  .plink__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font: 500 14px/1 var(--body); }
+  .plink__go .arrow { width: 16px; height: 12px; transition: transform var(--t-fast) var(--ease-out); }
+  .plink:hover .plink__go .arrow { transform: translateX(4px); }
+  .plink:hover .plink__go { text-decoration: underline; text-underline-offset: 3px; }
+  .film__chip { right: 20px; bottom: 22px; }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 9/10) { .press__h1 { font-weight: var(--w-head); } } /* ExtraLight from 27 px up; 300 at the phone's 19 px */

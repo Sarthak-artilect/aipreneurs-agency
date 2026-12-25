@@ -1,0 +1,14 @@
+/* Things to know: closed accordions on shade. Phone: 0.6 screen with the answers closed. */
+.pdp-ttk { background: var(--shade); padding: 20px var(--gutter) 16px; }
+.pdp-ttk__in { max-width: var(--max); margin-inline: auto; }
+.pdp-ttk__l { margin-top: 8px; border-top: 1px solid var(--line); }
+.pdp-q { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.pdp-q summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; font: 600 16px/1.25 var(--body); font-stretch: 94%; }
+.pdp-q summary::-webkit-details-marker { display: none; }
+.pdp-q summary::after { content: "+"; flex: none; margin-left: 12px; font: 400 22px/1 var(--body); color: var(--gold-ink); }
+.pdp-q[open] summary::after { content: "−"; }
+.pdp-q__a { padding: 0 0 12px; display: grid; gap: 8px; font: 400 14px/20px var(--body); }
+.pdp-q::details-content { block-size: 0; overflow: hidden; transition: block-size 220ms var(--ease-out), content-visibility 220ms allow-discrete; }
+.pdp-q[open]::details-content { block-size: auto; }
+@media (min-width: 768px) { .pdp-ttk { padding-block: var(--s-7); } .pdp-q__a { max-width: 70ch; } }
+@media (prefers-reduced-motion: reduce) { .pdp-q::details-content { transition: none; } }

@@ -1,0 +1,19 @@
+/* Details: Specifications open, then description, care, shipping & returns. Accordion: styles/components.css .acc. */
+.pdt__in { display: grid; gap: var(--s-5); }
+.pdt__head { display: grid; gap: var(--s-3); align-content: start; }
+.pdt__specs { display: grid; margin: 0; }
+.pdt__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-3); padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.pdt__row:first-child { padding-top: 0; }
+.pdt__row dt { font: 400 var(--fs-xs)/1.45 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); padding-top: 2px; }
+.pdt__row dd { margin: 0; font: 400 var(--fs-base)/1.45 var(--body); color: var(--ink); }
+.pdt__notes { display: grid; gap: var(--s-2); margin: var(--s-4) 0 0; padding: 0; }
+.pdt__notes li { position: relative; padding-left: 22px; font-size: var(--fs-sm); color: var(--ink); }
+.pdt__notes li::before { content: ""; position: absolute; left: 0; top: .72em; width: 14px; height: 2px; background: var(--lane-dash-x); background-size: 14px 2px; }
+.pdt__item .acc__a { display: grid; gap: var(--s-3); }
+.pdt__feat { display: grid; gap: 6px; margin: 0; padding-left: 1.2em; }
+.pdt__from { font: 400 var(--fs-xs)/1.4 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); }
+.pdt__ask { color: var(--ink-soft); }
+@media (min-width: 1024px) {
+  .pdt__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); }
+  .pdt__head { position: sticky; top: calc(var(--announce-h) + var(--header-h) + var(--s-5)); }
+}

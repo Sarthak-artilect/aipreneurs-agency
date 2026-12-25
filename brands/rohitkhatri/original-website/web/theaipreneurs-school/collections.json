@@ -1,0 +1,22 @@
+[
+  {
+    "handle": "courses",
+    "title": "Courses",
+    "source_url": "https://www.theaipreneurs.school/collections/courses",
+    "description_text": "",
+    "image": null,
+    "products_count": 1,
+    "product_handles": [
+      "ai-foundations"
+    ]
+  },
+  {
+    "handle": "e-books",
+    "title": "E-Books",
+    "source_url": "https://www.theaipreneurs.school/collections/e-books",
+    "description_text": "Unlock Knowledge, Anytime, Anywhere! Explore our curated collection of E-books designed to help you master new skills, grow your expertise, and achieve financial success. From business and finance to marketing and personal development, gain valuable insights from industry experts—all at your fingertips! 📚✨",
+    "image": null,
+    "products_count": 0,
+    "product_handles": []
+  }
+]

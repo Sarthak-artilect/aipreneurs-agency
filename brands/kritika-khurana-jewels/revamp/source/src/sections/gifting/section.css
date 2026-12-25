@@ -1,0 +1,28 @@
+/* Gifting: box fact + price chips, then a snap rail of real pieces under the cap. */
+.gift { overflow: hidden; }
+.gift__head { display: grid; gap: var(--s-5); }
+.gift__intro { display: grid; gap: var(--s-3); max-width: 46ch; }
+.gift__box { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--fs-lg); line-height: 1.45; }
+.gift__glyph { flex: none; width: 22px; height: 18px; margin-top: 4px; border: 1.3px solid var(--metal); border-radius: 2px; position: relative; }
+.gift__glyph::before { content: ""; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 1.3px; background: var(--metal); }
+.gift__glyph::after { content: ""; position: absolute; left: -1px; right: -1px; top: 6px; height: 1.3px; background: var(--metal); }
+.gift__note { font-size: var(--fs-xs); color: var(--ink-soft); }
+.gift__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); align-self: end; }
+.gift__chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 var(--s-5); border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--fs-sm); transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.gift__chip .mono { font-size: var(--fs-mono-xs); opacity: .75; }
+.gift__chip:hover { border-color: var(--ink); }
+.gift__chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.gift__arrows { display: none; gap: var(--s-2); margin-left: var(--s-3); }
+.gift__btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; }
+.gift__btn:hover { border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .gift__arrows { display: inline-flex; } }
+.gift__count { margin-top: var(--s-5); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--ink-soft); }
+.gift .gift__rail { display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding: var(--s-4) var(--gutter) var(--s-2); scrollbar-width: none; overscroll-behavior-x: contain; }
+.gift__rail::-webkit-scrollbar { display: none; }
+.gift__rail:focus-visible { outline-offset: -2px; }
+.gift__item { flex: 0 0 46vw; scroll-snap-align: start; }
+@media (min-width: 900px) {
+  .gift__head { grid-template-columns: 1fr auto; align-items: end; }
+  .gift__item { flex-basis: clamp(200px, 17vw, 260px); }
+  .gift .gift__rail { padding-inline: max(var(--gutter), (100vw - var(--max)) / 2 + var(--gutter)); }
+}

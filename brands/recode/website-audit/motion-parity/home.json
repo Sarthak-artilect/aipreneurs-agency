@@ -1,0 +1,457 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-26T14:43:12.927Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 0.97,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 0.97"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.013"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "page",
+      "desktop": 54,
+      "phone": 10,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hero",
+      "desktop": 33,
+      "phone": 56,
+      "desktopVisual": 0.019,
+      "phoneVisual": 0.0191
+    },
+    {
+      "section": "moods",
+      "desktop": 32,
+      "phone": 32,
+      "desktopVisual": 0.0922,
+      "phoneVisual": 0.1222
+    },
+    {
+      "section": "gp",
+      "desktop": 21,
+      "phone": 18,
+      "desktopVisual": 0.1139,
+      "phoneVisual": 0.0947
+    },
+    {
+      "section": "doors",
+      "desktop": 20,
+      "phone": 20,
+      "desktopVisual": 0.0226,
+      "phoneVisual": 0.038
+    },
+    {
+      "section": "best",
+      "desktop": 16,
+      "phone": 32,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0095
+    },
+    {
+      "section": "band",
+      "desktop": 10,
+      "phone": 10,
+      "desktopVisual": 0.1146,
+      "phoneVisual": 0.1649
+    },
+    {
+      "section": "hdr",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "ftr",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0.0402,
+      "phoneVisual": 0.0379
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0017,
+        "perSection": {
+          "hdr": 0,
+          "hero": 0.0018
+        },
+        "hits": {
+          "hero": 33,
+          "page": 1
+        }
+      },
+      {
+        "step": 1,
+        "y": 611,
+        "visual": 0.0054,
+        "perSection": {
+          "hero": 0.019,
+          "best": 0
+        },
+        "hits": {
+          "page": 5,
+          "hdr": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1222,
+        "visual": 0,
+        "perSection": {
+          "best": 0,
+          "after-hero": 0,
+          "irl": 0
+        },
+        "hits": {
+          "page": 6,
+          "best": 16
+        }
+      },
+      {
+        "step": 3,
+        "y": 1833,
+        "visual": 0.0267,
+        "perSection": {
+          "best": 0,
+          "after-hero": 0,
+          "irl": 0,
+          "moods": 0.0434
+        },
+        "hits": {
+          "page": 4,
+          "moods": 8
+        }
+      },
+      {
+        "step": 4,
+        "y": 2443,
+        "visual": 0.0922,
+        "perSection": {
+          "moods": 0.0922
+        },
+        "hits": {
+          "page": 4,
+          "moods": 24
+        }
+      },
+      {
+        "step": 5,
+        "y": 3054,
+        "visual": 0,
+        "perSection": {
+          "moods": 0,
+          "doors": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 3665,
+        "visual": 0.0113,
+        "perSection": {
+          "doors": 0.0226,
+          "ts": 0
+        },
+        "hits": {
+          "page": 4,
+          "doors": 20
+        }
+      },
+      {
+        "step": 7,
+        "y": 4276,
+        "visual": 0.0167,
+        "perSection": {
+          "ts": 0,
+          "band": 0.0833
+        },
+        "hits": {
+          "page": 4,
+          "band": 3
+        }
+      },
+      {
+        "step": 8,
+        "y": 4887,
+        "visual": 0.0649,
+        "perSection": {
+          "ts": 0,
+          "band": 0.1146,
+          "gp": 0
+        },
+        "hits": {
+          "page": 4,
+          "band": 7
+        }
+      },
+      {
+        "step": 9,
+        "y": 5498,
+        "visual": 0.1139,
+        "perSection": {
+          "gp": 0.1139
+        },
+        "hits": {
+          "page": 4,
+          "gp": 21
+        }
+      },
+      {
+        "step": 10,
+        "y": 6108,
+        "visual": 0,
+        "perSection": {
+          "gp": 0,
+          "svc": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 6719,
+        "visual": 0.0194,
+        "perSection": {
+          "svc": 0,
+          "ftr": 0.0402
+        },
+        "hits": {
+          "page": 6,
+          "ftr": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 7330,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 166,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0168,
+        "perSection": {
+          "hdr": 0,
+          "hero": 0.0191,
+          "best": 0
+        },
+        "hits": {
+          "hero": 56,
+          "page": 1
+        }
+      },
+      {
+        "step": 1,
+        "y": 783,
+        "visual": 0.0095,
+        "perSection": {
+          "best": 0.0095
+        },
+        "hits": {
+          "hdr": 4,
+          "page": 5,
+          "best": 16
+        }
+      },
+      {
+        "step": 2,
+        "y": 1567,
+        "visual": 0,
+        "perSection": {
+          "best": 0
+        },
+        "hits": {
+          "best": 12
+        }
+      },
+      {
+        "step": 3,
+        "y": 2350,
+        "visual": 0,
+        "perSection": {
+          "best": 0,
+          "after-hero": 0,
+          "irl": 0
+        },
+        "hits": {
+          "best": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 3134,
+        "visual": 0.0733,
+        "perSection": {
+          "irl": 0,
+          "moods": 0.0984
+        },
+        "hits": {
+          "moods": 20
+        }
+      },
+      {
+        "step": 5,
+        "y": 3917,
+        "visual": 0.0674,
+        "perSection": {
+          "moods": 0.1222,
+          "doors": 0.0219
+        },
+        "hits": {
+          "moods": 12,
+          "doors": 8
+        }
+      },
+      {
+        "step": 6,
+        "y": 4701,
+        "visual": 0.0159,
+        "perSection": {
+          "doors": 0.038,
+          "ts": 0
+        },
+        "hits": {
+          "doors": 12
+        }
+      },
+      {
+        "step": 7,
+        "y": 5484,
+        "visual": 0.0698,
+        "perSection": {
+          "ts": 0,
+          "band": 0.1649
+        },
+        "hits": {
+          "band": 10
+        }
+      },
+      {
+        "step": 8,
+        "y": 6267,
+        "visual": 0.061,
+        "perSection": {
+          "band": 0,
+          "gp": 0.0947
+        },
+        "hits": {
+          "gp": 10
+        }
+      },
+      {
+        "step": 9,
+        "y": 7051,
+        "visual": 0,
+        "perSection": {
+          "gp": 0,
+          "svc": 0
+        },
+        "hits": {
+          "gp": 8
+        }
+      },
+      {
+        "step": 10,
+        "y": 7834,
+        "visual": 0.0286,
+        "perSection": {
+          "svc": 0,
+          "ftr": 0.0379
+        },
+        "hits": {
+          "ftr": 4,
+          "page": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 8618,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 12,
+        "y": 9401,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 185,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0.01348391338227595
+    }
+  },
+  "reducedMotionHidden": []
+}

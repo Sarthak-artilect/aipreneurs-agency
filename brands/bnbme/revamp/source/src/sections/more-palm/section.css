@@ -1,0 +1,13 @@
+/* Rails on the product page (more-palm, more-dubai, "Homes you opened"): heading + link on one row, then the snap rail of store cards. No motion. */
+/* one container for every pdp section (var(--max), var(--gutter)); rails start on the same left edge and bleed to the viewport's right edge */
+.pdp-rail { --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); padding: 20px 0 12px; }
+.pdp-rail__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-3); padding: 0 var(--gutter) 8px var(--edge); }
+.pdp-rail .rail, .pdp-rail__more { padding-left: var(--edge); scroll-padding-inline: var(--edge); }
+.pdp-rail__more { padding-top: 4px; }
+.pdp-rail__top .pdp-h2 { flex: 1 1 auto; }
+.pdp-rail .rail { padding-bottom: 4px; }
+.pdp-rail .rail__i { flex-basis: 70%; }
+.pdp-rail__viewed { padding-top: 12px; }
+.pdp-rail__viewed .rail { padding-left: var(--edge); }
+.pdp-rail__viewed[hidden] { display: none; }
+@media (min-width: 768px) { .pdp-rail .rail__i { flex-basis: calc((100% - var(--edge) - 2 * 12px) / 3.2); max-width: none; } .pdp-rail { padding-top: var(--s-6); } }

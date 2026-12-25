@@ -1,0 +1,172 @@
+/* Hero · The Inking. 390 first (stacked < 1024): name on top, credentials, host in the bottom 55 %; the doors wait
+   below the stage and rise into the freed screen as the host docks. >= 1024: name | host | 2x2 doors in an arc. */
+.hero { position: relative; overflow-x: clip; } /* the camera push-in scales the stage past the viewport */
+/* "Skip to worlds" lands at 97 % of the scene (the payoff frame), never past it. */
+.hero__anchor { position: absolute; left: 0; top: calc(var(--scene-len) * 0.97); width: 1px; height: 1px; }
+.hero__stage {
+  position: sticky;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: calc(var(--header-h) + var(--s-4)) var(--gutter) calc(84px + env(safe-area-inset-bottom)); /* host's feet clear of the chapter pill */
+  max-width: var(--max); margin-inline: auto;
+  will-change: transform;
+}
+.hero__kicker { color: var(--graphite); display: flex; gap: var(--s-2); margin-bottom: var(--s-3); }
+.hero__kicker span { color: var(--ink); }
+.hero__name {
+  font: 800 var(--fs-h1)/var(--lh-tight) var(--display);
+  letter-spacing: -0.035em;
+  width: fit-content;
+}
+.hero__cred { margin-top: var(--s-4); font: 700 var(--fs-sm)/1.4 var(--body); max-width: 34ch; }
+.hero__dot { color: var(--graphite); }
+.hero__line { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--graphite); max-width: 36ch; }
+
+.hero__host {
+  position: relative; min-height: 0; height: 100%;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding-top: var(--s-4); padding-left: 6vw;
+}
+.hero__fig { height: 100%; max-height: 55svh; aspect-ratio: 400 / 900; cursor: pointer; will-change: transform; }
+.hero__fig { position: relative; }
+/* Bust-crop windows (JS docks the figure with transforms on these; see mount()). Default: the fig box, no clipping. */
+.hero__win, .hero__win-m, .hero__win-i { position: absolute; inset: 0; }
+.hero__fig .rk { height: 100%; width: 100%; }
+
+/* Speech bubble: anchored by the head, never over the H1. A real button (tap to advance). */
+.hero__bubble {
+  position: absolute; right: 0; top: var(--s-5); z-index: 2; max-width: min(46%, 240px);
+  padding: var(--s-3) var(--s-4); text-align: left;
+  background: var(--paper); border: var(--border); border-radius: 16px 16px 16px 4px;
+  font: 500 var(--fs-sm)/1.35 var(--body); color: var(--ink);
+  min-height: 48px;
+}
+.hero__bubble-n { display: block; margin-bottom: 2px; color: var(--graphite); }
+.hero__bubble::after { /* tail toward the head */
+  content: ""; position: absolute; left: -9px; bottom: 10px; width: 14px; height: 14px;
+  background: var(--paper); border-left: var(--border); border-bottom: var(--border); transform: skewY(-30deg);
+}
+
+/* Caveat margin notes (decorative). Stacked: all on the right of the figure. */
+.hero__note { position: absolute; z-index: 3; right: var(--s-2); white-space: nowrap; font-size: 20px; pointer-events: none; }
+.hero__note { font-size: 18px; }
+.hero__note--1 { top: 56%; } /* torso level, well clear of the head */
+.hero__note--3 { bottom: 10%; right: 12%; }
+.hero__note--1::before { content: "↙ "; }
+
+/* Worlds: four doors. Stacked: absolutely placed in the freed top of the stage (2x2); above the dock. */
+.hero__worlds {
+  position: absolute; z-index: 3;
+  inset: calc(var(--header-h) + var(--s-3)) var(--gutter) auto;
+  height: auto; /* r2: doors size to their content (no stretched empty cards) */
+}
+.hero__doors { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: var(--s-3); height: auto; }
+.door {
+  position: relative; isolation: isolate; min-width: 0;
+  border-radius: var(--radius-card);
+  outline: 1.5px dashed var(--pencil); outline-offset: -2px; /* sits under the inked frame once it draws */
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.door:active { transform: scale(.97); }
+.door__fill { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--door-tint); }
+.door--content .door__fill { background: var(--ink); } /* "volt-on-ink": the content world is his Instagram look */
+.door { min-height: auto; }
+.door__frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.door__trace { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+/* The pen tip that rides each frame as it draws, and the pencil lead joining it to the raised pencil (JS + motion). */
+.hero__pen {
+  position: absolute; left: 0; top: 0; z-index: 6; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 3px var(--volt), 0 0 0 4.5px var(--ink); pointer-events: none; visibility: hidden; opacity: 0;
+}
+.hero__lead { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; overflow: visible; pointer-events: none; visibility: hidden; opacity: 0; }
+.hero__lead line { stroke: var(--pencil); stroke-width: 1.5; stroke-dasharray: 4 5; stroke-linecap: round; }
+.door__todo { margin-top: 6px; }
+.door__x { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.door__x path { fill: none; stroke: var(--pencil); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.door__body {
+  height: 100%; padding: var(--s-3); display: flex; flex-direction: column; gap: 6px; min-width: 0;
+}
+.door__num { color: var(--graphite); font-size: 11px; }
+.door__name { font: 700 clamp(16px, 4.4vw, 22px)/1.05 var(--display); letter-spacing: -0.01em; }
+.door__line, .door__meta { font-size: 13px; line-height: 1.35; }
+.door__meta { font-weight: 700; }
+/* Placeholders inside doors: one 12 px line, never a block. Full text stays in the title attribute. */
+.door .needs-input { display: block; max-width: 100%; font-size: 12px; line-height: 1.5; padding: 0 0.45em; border-width: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.door__draft { color: color-mix(in oklab, var(--pencil) 62%, var(--ink)); }
+.door__draft .hand { font-size: 20px; line-height: 1; }
+.door__confirm { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.door--content .door__draft { color: var(--volt); }
+.door__act {
+  margin-top: var(--s-2); align-self: flex-start;
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s-3);
+  border-radius: var(--radius-pill); background: var(--ink); color: var(--volt);
+  font: 700 12px/1.2 var(--body);
+}
+.door--content .door__act { background: var(--volt); color: var(--ink); }
+.door--content .door__body { color: var(--paper); }
+.door--content .door__num { color: color-mix(in oklab, var(--paper) 75%, var(--ink)); }
+.door--content .needs-input { color: var(--volt); border-color: var(--volt); background: transparent; }
+
+/* Sketch first frame (JS + motion only): X-boxes in pencil, nothing filled; GSAP scrubs to the final frame. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero .door__fill { clip-path: inset(0 100% 0 0); }
+  html.js .hero .door__trace { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
+  html.js .hero .door__body { opacity: 0; visibility: hidden; }
+  html.js .hero .hero__note { clip-path: inset(-10% 100% -10% 0); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023.98px) {
+  html.js .hero .hero__worlds { transform: translateY(110svh); }
+  /* Stacked: the figure is cropped to its box + 12 % above + 30 % right (was clip-path inset(-12% -30% 0 0)). */
+  html.js .hero__win { inset: -12% -30% 0 0; overflow: hidden; }
+  html.js .hero__win-m { overflow: hidden; border-radius: 0 0 18px 18px; will-change: transform; }
+  html.js .hero__win-i { inset: auto; left: 0; top: calc(12% / 1.12); width: calc(100% / 1.3); height: calc(100% / 1.12); will-change: transform; }
+}
+
+@media (min-width: 1024px) {
+  .hero__stage {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 0.56fr) minmax(0, 1.32fr); /* wide doors: one line each, ~70 % height */
+    grid-template-rows: 1fr; align-items: center; column-gap: var(--s-6);
+    padding-bottom: var(--s-6);
+    padding-left: calc(var(--gutter) + 40px); /* clear of the chapter rail */
+  }
+  .hero__name { font-size: clamp(72px, 7.6vw, 128px); }
+  .hero__cred { font-size: var(--fs-lg); max-width: 26ch; }
+  .hero__line { font-size: var(--fs-base); }
+  .hero__host { padding: 0; align-items: center; justify-content: center; height: auto; }
+  .hero__fig { height: min(76svh, 660px); max-height: none; }
+  .hero__bubble { right: auto; left: -30%; top: 2%; max-width: 220px; border-radius: 16px 16px 4px 16px; }
+  .hero__bubble::after { left: auto; right: -9px; transform: skewY(30deg); border-left: 0; border-right: var(--border); }
+  .hero__note { font-size: var(--fs-note); }
+  /* Anchored left of the figure at chest level (left of x≈600 at 1440); the arrow tip stops at the tee. */
+  .hero__note--1 { left: auto; right: calc(50% + 132px); top: 84%; } /* below the credentials, left of the ruler */
+  .hero__note--1::before { content: ""; }
+  .hero__note--1::after { content: " →"; }
+  .hero__note--3 { bottom: 4%; right: -14%; }
+  .hero__worlds { position: relative; inset: auto; height: auto; }
+  .hero__doors { grid-auto-rows: minmax(148px, auto); gap: var(--s-4); height: auto; }
+  .door:nth-child(2) { translate: 0 -24px; }
+  .door:nth-child(3) { translate: 0 24px; }
+  .door__body { padding: var(--s-4); gap: 6px; }
+  .door__meta { font-size: 13px !important; }
+  .door__name { font-size: clamp(19px, 1.5vw, 24px); }
+  .door__line, .door__meta { font-size: var(--fs-sm); }
+  .door:hover { transform: perspective(700px) rotateY(-8deg); }
+  .door__act { min-height: 44px; font-size: 13px; }
+}
+
+/* Reduced motion / no JS: calm stacked page, the finished frame in normal flow. */
+@media (prefers-reduced-motion: reduce) {
+  .door__x { display: none; } /* finished frame: the wireframe X is gone */
+  .hero__stage { min-height: 100svh; }
+  .hero__fig { height: 55svh; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1023.98px) {
+  .hero__stage { grid-template-rows: auto auto auto; padding-bottom: var(--s-8); }
+  .hero__worlds { position: relative; inset: auto; height: auto; margin-top: var(--s-6); }
+  .hero__doors { height: auto; grid-auto-rows: auto; }
+}
+html:not(.js) .door__x { display: none; }
+html:not(.js) .hero__stage { position: relative; height: auto; min-height: 100svh; }
+@media (max-width: 1023.98px) {
+  html:not(.js) .hero__worlds { position: relative; inset: auto; height: auto; margin: var(--s-6) 0; }
+}

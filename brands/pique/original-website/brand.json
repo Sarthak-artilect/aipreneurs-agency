@@ -1,0 +1,42 @@
+{
+  "name": "Pique",
+  "domain": "usepique.io",
+  "status": "Coming soon",
+  "category": "Creator conversion platform (Instagram comment-to-DM automation, SaaS)",
+  "source_of_truth": "brief/pique-brief.png (owner-supplied one-pager, 2026-11-10). Every Pique fact comes from this file only.",
+  "reference_site": "https://manychat.com (structure and category reference only: none of its claims, stats, testimonials or partner badges belong to Pique)",
+  "headline": "Turn audience interest into growth.",
+  "subhead": "Pique helps creators turn comments, DMs, and engagement into leads, conversations, and customers.",
+  "tagline": "Pique — creator conversations that convert.",
+  "problem": [
+    "Creators get attention, but miss conversion opportunities.",
+    "Manual replies are slow and inconsistent.",
+    "Leads, freebies, and sales conversations get lost in DMs.",
+    "There is little visibility into what content actually converts."
+  ],
+  "solution": "Pique is a creator conversion platform that automates audience engagement workflows — from comment-to-DM to lead capture and conversion tracking.",
+  "how_it_works": [
+    { "step": 1, "title": "Engage", "body": "A viewer comments on a post or Reel." },
+    { "step": 2, "title": "Capture", "body": "Pique sends the right DM, resource, or link instantly." },
+    { "step": 3, "title": "Convert", "body": "Creators collect leads, drive actions, and track outcomes." }
+  ],
+  "features": ["Comment-to-DM automation", "Keyword triggers", "Lead capture", "Freebie / link delivery", "Campaign analytics", "Simple creator workflows"],
+  "audience": ["Creators and educators", "Coaches and consultants", "Digital product sellers", "Small creator-led brands"],
+  "why_it_wins": [
+    "Built for creator conversions, not generic chat automation",
+    "Faster setup than complex flow builders",
+    "Tracks what engagement actually drives business results",
+    "India-friendly pricing with global SaaS positioning"
+  ],
+  "business_model": ["Freemium entry", "Paid creator plans", "Team / agency upgrades"],
+  "ui_mock": {
+    "note": "Illustrative dashboard numbers from the brief's phone mock. Show only inside a UI mock labelled as a sample, never as a claim.",
+    "panel": "Campaign Snapshot · Last 7 days",
+    "rows": { "Comments Triggered": 1248, "DMs Sent": 1103, "Leads Captured": 312, "Link Clicks": 189 },
+    "cta": "Create Flow"
+  },
+  "visual": {
+    "theme": "near-black (#0b0d0b-ish) with lime/acid-green accent (#c6f36b → #9fe03a glow), glowing green light sweeps, glass cards, rounded geometric sans",
+    "logo": "green leaf/blade mark + 'Pique' wordmark (only in the brief image; no vector file)"
+  }
+}

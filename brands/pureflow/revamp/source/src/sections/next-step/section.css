@@ -1,0 +1,18 @@
+/* Next step (C8): a short passage band (chapter-band's .band) + one solid ask and two links. */
+.cnext { position: relative; }
+.band--next {
+  /* Two lines at line-height .9 stay inside the surface from its first frame (scaleY .8): height ≥ 2 × .9 × fs / .8 + label. */
+  --next-fs: clamp(44px, 12.8vw, 140px);
+  height: auto; min-height: max(clamp(220px, 34svh, 360px), calc(2 * .9 * var(--next-fs) / .8 + 72px)); padding-block: var(--s-6);
+}
+.band--next .band__line { font-size: var(--next-fs); line-height: .9; }
+.cnext__cta { display: grid; justify-items: center; gap: var(--s-4); padding-top: var(--s-6); text-align: center; }
+.cnext__btn { width: 100%; max-width: 420px; }
+.cnext__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-6); margin: 0; padding: 0; }
+.cnext__links .link-arrow { display: inline-flex; align-items: center; min-height: 44px; }
+/* From 768 px the quiz ask is outlined (CRO ★2): the combo's "Add both to bag" can share a desktop screen with it, and
+   a desktop screen holds one solid button. Phones keep it solid; the sticky bar goes quiet beside it there. */
+@media (min-width: 768px) {
+  .cnext__btn.btn--solid { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .cnext__btn.btn--solid:hover { background: var(--wall); }
+}

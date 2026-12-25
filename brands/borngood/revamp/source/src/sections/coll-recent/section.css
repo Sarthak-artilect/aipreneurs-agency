@@ -1,0 +1,8 @@
+/* Recently viewed (§5 row 8): hidden when empty; snap rail on phones. */
+.rv[hidden] { display: none; }
+.rv { padding-top: 0; }
+.rv__h { margin-bottom: var(--s-4); }
+.rv .rv__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 46%); gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; scrollbar-width: none; }
+.rv__rail::-webkit-scrollbar { display: none; }
+.rv__rail > * { scroll-snap-align: start; }
+@media (min-width: 768px) { .rv .rv__rail { grid-auto-columns: minmax(0, calc((100% - 3 * var(--s-4)) / 4)); gap: var(--s-4); margin: 0; padding: 0; } }

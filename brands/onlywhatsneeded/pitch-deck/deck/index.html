@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OWN Growth Audit</title>
+<style>
+@font-face { font-family: "Clash Display"; src: url(fonts/clash-display-medium.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Clash Display"; src: url(fonts/clash-display-semibold.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin.woff2) format("woff2"); font-weight: 400 800; }
+
+:root {
+  --paper: #FAFAF6;
+  --paper-2: #F0F2EC;
+  --ink: #0E1411;
+  --ink-2: #4A544E;
+  --mute: #7A847E;
+  --line: #D9DED8;
+  --green: #007049;
+  --mint: #B7E2C7;
+  --mint-2: #E4F3EA;
+  --marigold: #FFB224;
+  --flag: #B3261E;
+  --flag-bg: #FBE9E7;
+  --whey: #C3E2EC;
+  --display: "Clash Display", "Schibsted Grotesk", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, sans-serif;
+  --s: 1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #DCE0DA; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.deck { display: flex; flex-direction: column; align-items: center; gap: calc(24px * var(--s)); padding: calc(24px * var(--s)) 0; }
+.frame { width: calc(1920px * var(--s)); height: calc(1080px * var(--s)); overflow: hidden; box-shadow: 0 2px 24px rgb(0 0 0 / .08); }
+.slide {
+  width: 1920px; height: 1080px; transform: scale(var(--s)); transform-origin: 0 0;
+  background: var(--paper); position: relative; padding: 96px 120px 88px; display: flex; flex-direction: column;
+}
+
+/* type */
+.eyebrow { font-size: 22px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green); display: flex; gap: 18px; align-items: center; }
+.eyebrow b { background: var(--ink); color: var(--paper); padding: 6px 12px; letter-spacing: .08em; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; line-height: 1.02; }
+h1 { font-size: 112px; }
+h2 { font-size: 76px; margin-top: 22px; max-width: 1560px; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 38px; line-height: 1.1; }
+.lede { font-size: 32px; line-height: 1.35; color: var(--ink-2); margin-top: 22px; max-width: 1400px; }
+.small { font-size: 20px; color: var(--mute); line-height: 1.4; }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 36px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: var(--mute); }
+.foot img { height: 26px; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.ph { background: var(--flag-bg); color: var(--flag); border: 2px dashed var(--flag); padding: 2px 10px; font-weight: 600; }
+
+/* grids */
+.row { display: flex; gap: 32px; }
+.grid { display: grid; gap: 28px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+
+.card { background: #fff; border: 1.5px solid var(--line); padding: 36px; }
+.card p { font-size: 25px; line-height: 1.38; color: var(--ink-2); margin-top: 14px; }
+.num { font-family: var(--display); font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.02em; }
+.tile .num { font-size: 80px; }
+.tile .lab { font-size: 24px; color: var(--ink-2); margin-top: 14px; line-height: 1.3; }
+.tile.hero { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tile.hero .lab { color: #C9D1CB; }
+.tile.hero .num { color: var(--mint); }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; font-size: 25px; }
+th { text-align: left; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; padding: 0 20px 16px 0; border-bottom: 2px solid var(--ink); }
+td { padding: 19px 20px 19px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.32; }
+td.k { font-weight: 700; color: var(--ink); }
+td .t { color: var(--ink-2); }
+.tag { display: inline-block; font-size: 18px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; text-transform: uppercase; }
+.tag.no { background: var(--flag-bg); color: var(--flag); }
+.tag.yes { background: var(--mint-2); color: var(--green); }
+.tag.part { background: #FFF1D6; color: #7A4B00; }
+.up { color: var(--green); font-weight: 700; }
+.bad { color: var(--flag); font-weight: 700; }
+
+/* bars */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 24px; font-size: 26px; }
+.bar .track { position: relative; height: 54px; }
+.bar .fill { height: 100%; background: var(--ink-2); border-radius: 0 4px 4px 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 14px; color: #fff; font-weight: 700; font-size: 24px; min-width: 4px; }
+.bar.own .fill { background: transparent; color: var(--flag); justify-content: flex-start; padding-left: 16px; border-left: 4px solid var(--flag); border-radius: 0; }
+.bar.own .name { font-weight: 800; }
+
+/* phones */
+.phone { border: 9px solid var(--ink); border-radius: 40px; overflow: hidden; background: #fff; width: 272px; height: 589px; flex: none; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.phone.wide img { object-fit: cover; object-position: top left; width: 100%; }
+.cap { font-size: 21px; line-height: 1.32; margin-top: 16px; color: var(--ink-2); max-width: 300px; }
+.cap b { color: var(--ink); display: block; font-size: 24px; margin-bottom: 4px; }
+.cap .bad { display: block; }
+
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.step { padding: 36px 34px; border: 1.5px solid var(--line); background: #fff; position: relative; }
+.step + .step { border-left: none; }
+.step .n { font-family: var(--display); font-size: 26px; color: var(--green); font-weight: 600; }
+.step h3 { margin-top: 10px; }
+.step ul { margin-top: 18px; padding-left: 0; list-style: none; }
+.step li { font-size: 23px; line-height: 1.35; color: var(--ink-2); padding: 10px 0; border-top: 1px solid var(--line); }
+.step.accent { background: var(--mint-2); }
+
+.cover { background: var(--paper); padding: 0; display: grid; grid-template-columns: 1.15fr .85fr; }
+.cover .l { padding: 96px 0 96px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .r { background: var(--whey); position: relative; overflow: hidden; }
+.cover .r img { position: absolute; width: 470px; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .18)); }
+
+.zero { font-family: var(--display); font-weight: 600; font-size: 460px; line-height: .8; color: var(--ink); letter-spacing: -.04em; }
+.divider { background: var(--ink); color: var(--paper); }
+.divider .eyebrow { color: var(--mint); }
+.divider h2 { color: var(--paper); }
+.divider .lede { color: #C9D1CB; }
+.divider .foot { color: #9AA39D; }
+
+.ad { width: 300px; flex: none; }
+.ad img { width: 300px; height: 480px; object-fit: cover; object-position: top; display: block; border: 1.5px solid var(--line); }
+.ad .cap { max-width: 300px; }
+.live { display: inline-block; background: var(--marigold); color: var(--ink); font-size: 17px; font-weight: 800; padding: 3px 9px; letter-spacing: .06em; margin-bottom: 6px; }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: var(--paper); }
+  :root { --s: 1 !important; }
+  .deck { padding: 0; gap: 0; }
+  .frame { box-shadow: none; break-after: page; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 Cover -->
+<section class="frame"><div class="slide cover">
+  <div class="l">
+    <img src="img/logo-primary-horizontal-green.svg" alt="The AiPreneurs" style="height:52px;width:auto;align-self:flex-start">
+    <div>
+      <div class="eyebrow">Growth audit · November 2026</div>
+      <h1 style="font-size:88px;margin-top:28px">Your proof is ready.<br>Your store and your ads aren't, yet.</h1>
+      <p class="lede">Only What's Needed: a website audit, a Meta ads audit and our proposal. Prepared for Revant Himatsingka (Food Pharmer).</p>
+    </div>
+    <p class="small">Every fact in this deck comes from OWN's own site and public sources, checked 27 Oct to 9 Nov 2026. Sources are listed on the last page.</p>
+  </div>
+  <div class="r">
+    <img src="img/home-image-10-pouch-480.webp" alt="" style="left:40px;top:120px;transform:rotate(-7deg)">
+    <img src="img/whey-protein-1-pouch-480.webp" alt="OWN whey protein pouch" style="left:250px;top:420px;transform:rotate(5deg)">
+  </div>
+</div></section>
+
+<!-- 2 What you built -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">Where you are</div>
+  <h2 style="font-size:68px">You crossed ₹1.36 crore without a single ad.</h2>
+  <div class="body">
+    <div class="grid g4">
+      <div class="card tile hero"><div class="num">₹1.36 Cr</div><div class="lab">in sales "without a single ad" (OWN Journal, July 2025)</div></div>
+      <div class="card tile"><div class="num">4M</div><div class="lab">Instagram followers, @foodpharmer</div></div>
+      <div class="card tile"><div class="num">2.22M</div><div class="lab">YouTube subscribers</div></div>
+      <div class="card tile"><div class="num">210K</div><div class="lab">followers on @onlywhatsneeded</div></div>
+      <div class="card tile"><div class="num">255,036</div><div class="lab">people voted for the product</div></div>
+      <div class="card tile"><div class="num">7</div><div class="lab">lab tests on every batch, every result public</div></div>
+      <div class="card tile"><div class="num">★4.5</div><div class="lab">from 1,396 reviews (1 kg whey)</div></div>
+      <div class="card tile"><div class="num">14</div><div class="lab">products: whey, isolate, plant, yeast, shaker</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: onlywhatsneeded.in, Instagram, YouTube, 9 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 3 The gap -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">The short version</div>
+  <h2>Growth now depends on how often you post. Two things can change that.</h2>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="eyebrow"><b>01</b> Website</div><h3 style="margin-top:22px">Phone shoppers wait and drop</h3><p>Main image takes 9 to 15 seconds on a phone. The bestseller page is squeezed sideways and the price is cut off.</p></div>
+      <div class="card"><div class="eyebrow"><b>02</b> Meta ads</div><h3 style="margin-top:22px">Zero paid reach, zero tracking</h3><p>No Meta ads, ever. The Meta pixel isn't set up, so visitors who leave can't be brought back.</p></div>
+      <div class="card" style="background:var(--mint-2);border-color:var(--mint)"><div class="eyebrow"><b>03</b> Proposal</div><h3 style="margin-top:22px">Store + funnel, built on your proof</h3><p>A faster store we have already built, plus a paid funnel that runs on content you already make.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>The AiPreneurs × Only What's Needed</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 4 Divider: website -->
+<section class="frame"><div class="slide divider">
+  <div class="body">
+    <div class="eyebrow">01 · Website audit</div>
+    <h2 style="font-size:120px">On a phone, the store breaks where it matters most.</h2>
+    <p class="lede">Audited: home, Shop All and the 1 kg whey product page, on phone and desktop.</p>
+  </div>
+  <div class="foot"><span>The AiPreneurs × Only What's Needed</span><img src="img/logo-primary-horizontal-white.svg" alt=""></div>
+</div></section>
+
+<!-- 5 Speed -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">01 · Website · Speed</div>
+  <h2>On a phone, the main image takes 9 to 15 seconds to appear.</h2>
+  <div class="body">
+    <div class="row" style="gap:72px">
+      <div style="flex:1">
+        <h3>Seconds until the main image shows</h3>
+        <p class="small" style="margin:8px 0 26px">Google's "good" line is 2.5 s</p>
+        <div class="bars">
+          <div class="bar"><span class="name">Home</span><div class="track"><div class="fill" style="width:70.7%;background:var(--flag)">10.4 s</div></div></div>
+          <div class="bar"><span class="name">Shop All</span><div class="track"><div class="fill" style="width:100%;background:var(--flag)">14.7 s</div></div></div>
+          <div class="bar"><span class="name">Product</span><div class="track"><div class="fill" style="width:61.9%;background:var(--flag)">9.1 s</div></div></div>
+          <div class="bar"><span class="name" style="color:var(--green)">Good</span><div class="track"><div class="fill" style="width:17%;background:var(--green)">2.5 s</div></div></div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <h3>Google speed score, phone (out of 100)</h3>
+        <p class="small" style="margin:8px 0 26px">90+ counts as good</p>
+        <div class="bars">
+          <div class="bar"><span class="name">Home</span><div class="track"><div class="fill" style="width:64%">64</div></div></div>
+          <div class="bar"><span class="name">Shop All</span><div class="track"><div class="fill" style="width:52%">52</div></div></div>
+          <div class="bar"><span class="name">Product</span><div class="track"><div class="fill" style="width:56%">56</div></div></div>
+          <div class="bar"><span class="name" style="color:var(--green)">Good</span><div class="track"><div class="fill" style="width:90%;background:var(--green)">90</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Lighthouse 12.8.2, mobile profile, 27 Oct 2026, one run per page</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 6 What a phone shopper sees -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">01 · Website · Phone</div>
+  <h2 style="font-size:64px;margin-bottom:28px">What a phone shopper sees today</h2>
+  <div class="body">
+    <div class="row" style="gap:64px;justify-content:center;align-items:flex-start">
+      <div><div class="phone"><img src="img/live-home-phone.jpg" alt="Live home page on a phone"></div>
+        <div class="cap"><b>Home</b>Headline is baked into an image: Google and screen readers can't read it. No help choosing a protein.</div></div>
+      <div><div class="phone"><img src="img/live-collection-phone.jpg" alt="Live Shop All page on a phone"></div>
+        <div class="cap"><b>Shop All</b>No heading, no filters. The 500 g whey (99K units sold) and the 2 kg packs aren't listed.</div></div>
+      <div><div class="phone wide"><img src="img/live-product-phone.jpg" alt="Live product page on a phone, squeezed sideways"></div>
+        <div class="cap"><b>Product (bestseller)</b><span class="bad">The page is wider than the phone. Name, price and buttons are cut off on the right.</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Screenshots of onlywhatsneeded.in at 390 px width, 27 Oct 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 7 Top problems -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">01 · Website · Problems</div>
+  <h2 style="font-size:64px">The 8 problems that cost the most orders</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:44px">#</th><th style="width:46%">Problem</th><th>Why it costs orders</th></tr>
+      <tr><td>1</td><td class="k">Bestseller page breaks on phones</td><td class="t">Price and "Order Now" are cut off on the screen most people buy from</td></tr>
+      <tr><td>2</td><td class="k">Main image takes 9 to 15 s on phones</td><td class="t">Shoppers leave before they see the product</td></tr>
+      <tr><td>3</td><td class="k">Tracking scripts freeze the phone (~1.2 s a page)</td><td class="t">Slower taps; the Facebook script loads but tracks nothing</td></tr>
+      <tr><td>4</td><td class="k">Headline, test stamps, nutrition and reviews are pictures</td><td class="t">Your best proof is invisible to Google and screen readers</td></tr>
+      <tr><td>5</td><td class="k">Delivery, cancellation and replacement are buried in policy pages</td><td class="t">The last doubts before paying go unanswered</td></tr>
+      <tr><td>6</td><td class="k">No way to compare whey, isolate, plant and yeast, or ₹ per kg</td><td class="t">Unsure shoppers don't pick, so they don't buy</td></tr>
+      <tr><td>7</td><td class="k">Product cards show stars without the review count</td><td class="t">Hides your strongest number (1,396 reviews)</td></tr>
+      <tr><td>8</td><td class="k">Wrong descriptions in Google; generic Terms page; two prices for unflavoured whey (₹3,499 / ₹3,399)</td><td class="t">Wrong text in search results, and less trust</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>From our page-by-page audit of onlywhatsneeded.in, 27 Oct 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 8 Divider: Meta -->
+<section class="frame"><div class="slide divider">
+  <div class="body">
+    <div class="eyebrow">02 · Meta ads audit</div>
+    <h2 style="font-size:120px">We went looking for your Meta ads.</h2>
+    <p class="lede">Meta Ad Library, India and worldwide, active and past ads. We searched the brand, the founder, the company name, the handle and the domain.</p>
+  </div>
+  <div class="foot"><span>Checked 9 Nov 2026</span><img src="img/logo-primary-horizontal-white.svg" alt=""></div>
+</div></section>
+
+<!-- 9 Zero -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Inventory</div>
+  <div class="body">
+    <div class="row" style="align-items:center;gap:96px">
+      <div class="zero">0</div>
+      <div style="flex:1">
+        <h2 style="margin-top:0;font-size:72px">Meta ads run by Only What's Needed. Ever.</h2>
+        <table style="margin-top:40px">
+          <tr><td class="k">OWN brand Page on Facebook</td><td><span class="tag no">Doesn't exist</span></td></tr>
+          <tr><td class="k">Ads paid by the Food Pharmer Page</td><td><span class="tag no">0</span></td></tr>
+          <tr><td class="k">Meta pixel on onlywhatsneeded.in</td><td><span class="tag no">Not set up</span></td></tr>
+          <tr><td class="k">Google search ads on the brand name</td><td><span class="tag yes">2 live</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Meta Ad Library (IN + all countries), Google Ads Transparency Center, 9 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 10 Funnel today -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Funnel</div>
+  <h2 style="font-size:64px">Your funnel today: strong at the top, open everywhere else</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:24%">Stage</th><th style="width:42%">What exists</th><th style="width:17%">Organic / owned</th><th>Paid</th></tr>
+      <tr><td class="k">Reach new people</td><td class="t">Founder reels, YouTube, press</td><td><span class="tag yes">Strong</span></td><td><span class="tag no">None</span></td></tr>
+      <tr><td class="k">Build trust</td><td class="t">"Label Checks" highlights, batch reports, the public vote</td><td><span class="tag yes">Strong</span></td><td><span class="tag no">None</span></td></tr>
+      <tr><td class="k">Convert</td><td class="t">Bio links to product pages; Google brand search</td><td><span class="tag part">Partial</span></td><td><span class="tag part">Google only</span></td></tr>
+      <tr><td class="k">Bring back visitors</td><td class="t">No Meta pixel, so no retargeting audience</td><td><span class="tag no">None</span></td><td><span class="tag no">None</span></td></tr>
+      <tr><td class="k">Show the catalogue</td><td class="t">14 products, never shown as catalog ads</td><td>–</td><td><span class="tag no">None</span></td></tr>
+      <tr><td class="k">Keep buyers</td><td class="t">App, OWN Wallet (save 5%), WhatsApp</td><td><span class="tag yes">Exists</span></td><td><span class="tag no">None</span></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Meta doesn't publish spend or targeting for Indian ads. "Paid" means ads visible in the Ad Library.</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 11 Competitors -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Category</div>
+  <h2 style="font-size:64px">Competitors are paying for the angles you own</h2>
+  <div class="body">
+    <div class="row" style="gap:80px;align-items:center">
+      <div style="flex:1.2">
+        <p class="small" style="margin-bottom:24px">Active Meta ads in India, 9 Nov 2026 (Meta's own approximate count)</p>
+        <div class="bars">
+          <div class="bar"><span class="name">The Whole Truth</span><div class="track"><div class="fill" style="width:100%">~190</div></div></div>
+          <div class="bar"><span class="name">TATA 1mg Wellness</span><div class="track"><div class="fill" style="width:68.4%">~130</div></div></div>
+          <div class="bar"><span class="name">ClearSupps</span><div class="track"><div class="fill" style="width:34.7%">~66</div></div></div>
+          <div class="bar"><span class="name">Mille</span><div class="track"><div class="fill" style="width:21.6%">~41</div></div></div>
+          <div class="bar"><span class="name">foodstrong</span><div class="track"><div class="fill" style="width:14.7%">~28</div></div></div>
+          <div class="bar own"><span class="name">Only What's Needed</span><div class="track"><div class="fill">0</div></div></div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <table>
+          <tr><th>They pay to say</th><th>Who</th></tr>
+          <tr><td class="k">"Every batch of our protein is tested"</td><td class="t">The Whole Truth</td></tr>
+          <tr><td class="k">"Batch tested"</td><td class="t">ClearSupps</td></tr>
+          <tr><td class="k">"Ultra clean whey", "DCD &amp; DHT tested"</td><td class="t">TATA 1mg</td></tr>
+          <tr><td class="k">Yeast protein, "no bloat"</td><td class="t">Mille</td></tr>
+        </table>
+        <p class="lede" style="font-size:27px">Testing every batch is your story. On Meta, shoppers hear it from them.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Meta Ad Library, India, 9 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 12 Your face, their ads -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Your content</div>
+  <h2 style="font-size:64px">Other brands already pay to run your face</h2>
+  <div class="body">
+    <div class="row" style="gap:48px;align-items:flex-start">
+      <div class="ad"><img src="img/ad-1769178057476826.jpg" alt="Orange Health Labs ad featuring Food Pharmer"><div class="cap"><span class="live">LIVE</span><b>Orange Health Labs</b>Your video, with "Install now" and "Book now" buttons. 3 ads live.</div></div>
+      <div class="ad"><img src="img/ad-1595860825181682.jpg" alt="Orange Health Labs partnership ad with Food Pharmer"><div class="cap"><b>Orange Health Labs × Food Pharmer</b>Paid partnership, Dec 2025 to Jan 2026</div></div>
+      <div class="ad"><img src="img/ad-1603713124317933.jpg" alt="India Clean Food Summit ad featuring Revant Himatsingka"><div class="cap"><span class="live">LIVE</span><b>India Clean Food Summit</b>Uses your name to sell tickets</div></div>
+      <div style="flex:1;align-self:center">
+        <div class="num" style="font-size:150px">12</div>
+        <p class="lede" style="margin-top:8px">ads by other brands feature you or your name. <b style="color:var(--ink)">0</b> sell OWN.</p>
+        <p class="lede" style="font-size:27px">Your reels work as paid ads. You're just not running them for your own brand.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Meta Ad Library records: 1769178057476826, 1595860825181682, 1603713124317933</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 13 Tracking leaks -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Tracking</div>
+  <h2 style="font-size:64px">Three leaks before any ad can work</h2>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><h3>Meta pixel: loaded, not set up</h3><p>The Facebook script loads on every page, but 0 pixels are set up and 0 events fire.</p><p class="bad" style="font-size:24px">No retargeting audience is being built, and the script still slows the phone.</p></div>
+      <div class="card"><h3>Link tags don't match</h3><p>Bio links are tagged <b>ig</b>, <b>instagram</b> and <b>Instagram</b>, with 3 different campaign names.</p><p class="bad" style="font-size:24px">Instagram sales split into separate rows, so the channel can't be measured cleanly.</p></div>
+      <div class="card"><h3>4M followers land on the least-proven product</h3><p>The @foodpharmer bio link goes to yeast protein: ★5.0 from <b>1</b> review.</p><p class="bad" style="font-size:24px">The 1 kg whey has ★4.5 from 1,396 reviews.</p></div>
+    </div>
+    <p class="small" style="margin-top:28px">Pixel check: one browser session on 9 Nov 2026. A delayed or consent-gated pixel is possible; Events Manager access would confirm.</p>
+  </div>
+  <div class="foot"><span>onlywhatsneeded.in, Linktree, Instagram bios, 9 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 14 Divider: proposal -->
+<section class="frame"><div class="slide divider">
+  <div class="body">
+    <div class="eyebrow">03 · Our proposal</div>
+    <h2 style="font-size:120px">Fix the store first. Then put paid reach behind your proof.</h2>
+    <p class="lede">Part 1 is already built as a private preview. Part 2 runs on content you already make.</p>
+  </div>
+  <div class="foot"><span>The AiPreneurs × Only What's Needed</span><img src="img/logo-primary-horizontal-white.svg" alt=""></div>
+</div></section>
+
+<!-- 15 Store before/after -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Part 1 · The store</div>
+  <h2 style="font-size:64px;margin-bottom:20px">Already built: a store as honest as your label</h2>
+  <div class="body">
+    <div class="row" style="gap:44px;justify-content:center;align-items:flex-start">
+      <div><div class="phone wide"><img src="img/live-product-phone.jpg" alt="Live product page on a phone"></div><div class="cap"><b>Product, today</b><span class="bad">Squeezed sideways, price cut off</span></div></div>
+      <div style="align-self:center;font-family:var(--display);font-size:80px;color:var(--green)">→</div>
+      <div><div class="phone"><img src="img/v2-product-phone.jpg" alt="New product page on a phone"></div><div class="cap"><b>Product, new</b>Price, ₹/kg, sizes and Add to bag on the first screen</div></div>
+      <div><div class="phone"><img src="img/v2-home-phone.jpg" alt="New home page on a phone"></div><div class="cap"><b>Home, new</b>Live headline, "7 tests PASSED", price on the button</div></div>
+      <div><div class="phone"><img src="img/v2-collection-phone.jpg" alt="New Shop All page on a phone"></div><div class="cap"><b>Shop All, new</b>All 14 products, filters, first product near the top</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Private, noindex preview. Built only from facts on your own site; your live store is untouched.</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 16 Measured -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Part 1 · Measured</div>
+  <h2 style="font-size:64px">Today → new store, measured the same way</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:34%">Measure (phone)</th><th>Home</th><th>Shop All</th><th>Product</th></tr>
+      <tr><td class="k">Google speed score</td><td><span class="bad">64</span> → <span class="up">96</span></td><td><span class="bad">52</span> → <span class="up">95</span></td><td><span class="bad">56</span> → <span class="up">97</span></td></tr>
+      <tr><td class="k">Main image appears</td><td><span class="bad">10.4 s</span> → <span class="up">2.7 s</span></td><td><span class="bad">14.7 s</span> → <span class="up">3.0 s</span></td><td><span class="bad">9.1 s</span> → <span class="up">2.6 s</span></td></tr>
+      <tr><td class="k">Accessibility score</td><td>84 → <span class="up">100</span></td><td>93 → <span class="up">100</span></td><td>79 → <span class="up">100</span></td></tr>
+      <tr><td class="k">Must-have store features missing, new store</td><td><span class="up">0</span> of 14</td><td><span class="up">0</span> of 7</td><td><span class="up">0</span> of 18</td></tr>
+      <tr><td class="k">Price and Add to bag on the first screen</td><td>"Order Now · ₹3,899" on the hero</td><td>First product at 425 px</td><td>Price at 541 px, Add to bag at 793 px (screen: 844 px)</td></tr>
+    </table>
+    <p class="small" style="margin-top:28px">Lighthouse on our machine, one run per page. The preview has no CDN and none of your analytics tags; the real store adds those back. Home and Shop All are still a little above the 2.5 s line.</p>
+  </div>
+  <div class="foot"><span>Lighthouse mobile profile; today = 27 Oct 2026, new store = 5 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 17 Funnel proposal -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Part 2 · The funnel</div>
+  <h2 style="font-size:64px">A paid funnel built from what you already have</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="step accent"><div class="n">1 · Track</div><h3>See every visit</h3><ul><li>Meta pixel + server-side Conversions API</li><li>Events: view, add to bag, checkout, purchase</li><li>Product feed for the 14 products</li><li>One link-tagging rule for every channel</li></ul></div>
+      <div class="step"><div class="n">2 · Reach</div><h3>Your reels, as ads</h3><ul><li>Partnership ads from your best @foodpharmer reels</li><li>Creator posts from the "Expert OWNers" programme</li><li>Instagram bio → protein chooser or best-reviewed product</li></ul></div>
+      <div class="step"><div class="n">3 · Prove</div><h3>Ads only you can run</h3><ul><li>"7 tests on every batch, results public"</li><li>"255,036 people voted for this"</li><li>The full label on the front of the pack</li></ul></div>
+      <div class="step"><div class="n">4 · Bring back</div><h3>Close the loop</h3><ul><li>Retarget product viewers with batch-report proof</li><li>Bag leavers: cancel before delivery, 7-day replacement</li><li>Catalog ads across all 14 products</li><li>Past buyers: refill and isolate / 2 kg upsell</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Every ad claim comes from your site. Nothing is invented.</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 18 Now -> propose -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Now → we propose</div>
+  <h2 style="font-size:64px">Ranked by impact</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:44px">#</th><th style="width:38%">Now</th><th>We propose</th><th style="width:150px">Effort</th></tr>
+      <tr><td>1</td><td class="k">Pixel loads, tracks nothing</td><td class="t">Meta pixel + Conversions API + product feed</td><td>Days</td></tr>
+      <tr><td>2</td><td class="k">Phone product page broken and slow</td><td class="t">Ship the new store before any ad spend</td><td>Built</td></tr>
+      <tr><td>3</td><td class="k">No retargeting</td><td class="t">Always-on proof ads for product viewers and bag leavers</td><td>Days</td></tr>
+      <tr><td>4</td><td class="k">Founder reels only organic</td><td class="t">Partnership ads from your best reels</td><td>1–3 weeks</td></tr>
+      <tr><td>5</td><td class="k">No catalog ads</td><td class="t">Catalog ads across 14 products, with ₹/kg and review count</td><td>1–3 weeks</td></tr>
+      <tr><td>6</td><td class="k">Competitors own "batch tested" on Meta</td><td class="t">A proof-led creative series: 7 tests, the vote, the label</td><td>1–3 weeks</td></tr>
+      <tr><td>7</td><td class="k">Bio link → product with 1 review</td><td class="t">Send it to a protein chooser or the ★4.5 · 1,396 page</td><td>Days</td></tr>
+      <tr><td>8</td><td class="k">Mixed link tags</td><td class="t">One tagging rule + one dashboard (GA4, Mixpanel, Meta)</td><td>Days</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Effort: days = under a week; weeks = 1 to 3 weeks of work</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 19 Roadmap -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Roadmap</div>
+  <h2 style="font-size:64px">Four steps, each one proven before the next</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="step accent"><div class="n">Step 1</div><h3>Fix and track</h3><ul><li>Quick wins on the live site (~3 dev-days)</li><li>Pixel, Conversions API, feed, link tags</li><li>Bio link fix</li></ul></div>
+      <div class="step"><div class="n">Step 2</div><h3>New product page, tested</h3><ul><li>Port the new product page first</li><li>50/50 test against today's page for 2–4 weeks</li><li>Compare add-to-bag rate and orders per visit</li></ul></div>
+      <div class="step"><div class="n">Step 3</div><h3>Meta test</h3><ul><li>Partnership + proof + retargeting ads</li><li>Test budget: <span class="ph">to agree</span></li><li>Weekly report: cost per purchase, return on spend</li></ul></div>
+      <div class="step"><div class="n">Step 4</div><h3>Scale what works</h3><ul><li>Catalog ads and buyer audiences</li><li>Port Shop All and home</li><li>Full store port: ≈75 dev-days, ±30%</li></ul></div>
+    </div>
+    <p class="small" style="margin-top:28px">We won't quote a sales uplift before the tests run. Store platform limits are confirmed with Mosaic Wellness before the port.</p>
+  </div>
+  <div class="foot"><span>Estimates from our implementation plan; dev-days are ±30%</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 20 What we need + next -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">Next steps</div>
+  <h2 style="font-size:64px">What we need from you, and what happens next</h2>
+  <div class="body">
+    <div class="row" style="gap:64px">
+      <div style="flex:1">
+        <h3>Access and inputs</h3>
+        <table style="margin-top:20px">
+          <tr><td class="k">Meta Business: Events Manager + Ads Manager</td></tr>
+          <tr><td class="k">Store analytics (Mosaic Wellness, GA4, Mixpanel), view only</td></tr>
+          <tr><td class="k">Delivery window, shipping fee, COD</td></tr>
+          <tr><td class="k">Review text and photos, and the 10 FAQ answers</td></tr>
+          <tr><td class="k">11 smaller content items (list ready to send)</td></tr>
+        </table>
+      </div>
+      <div style="flex:1">
+        <h3>Next</h3>
+        <table style="margin-top:20px">
+          <tr><td style="width:44px">1</td><td class="k">Open the store preview on your phone: <span class="ph">preview link</span></td></tr>
+          <tr><td>2</td><td class="k">30-minute call to walk through it</td></tr>
+          <tr><td>3</td><td class="k">Share access, then start Step 1</td></tr>
+          <tr><td>4</td><td class="k">Investment: <span class="ph">AiPreneurs to fill</span></td></tr>
+        </table>
+        <div class="card" style="margin-top:36px;background:var(--ink);color:var(--paper);border-color:var(--ink)">
+          <img src="img/logo-primary-horizontal-white.svg" alt="The AiPreneurs" style="height:40px">
+          <p style="color:#C9D1CB"><span class="ph" style="background:transparent;color:var(--marigold);border-color:var(--marigold)">Contact: name · phone · email</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: OWN site crawl (27 Oct 2026), Lighthouse reports, Meta Ad Library, Google Ads Transparency Center, Instagram, YouTube, Linktree (9 Nov 2026). Full source list on request</span></div>
+</div></section>
+
+</main>
+<script>
+  function fit() {
+    if (matchMedia('print').matches) return;
+    var s = Math.min(1, (window.innerWidth - 32) / 1920);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  fit(); addEventListener('resize', fit);
+  addEventListener('beforeprint', function () { document.documentElement.style.setProperty('--s', 1); });
+  addEventListener('afterprint', fit);
+  addEventListener('keydown', function (e) {
+    var f = Array.from(document.querySelectorAll('.frame'));
+    var i = f.findIndex(function (x) { return x.getBoundingClientRect().top > 10; });
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); (f[i] || f[f.length - 1]).scrollIntoView({ behavior: 'smooth' }); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); (f[Math.max(0, i - 2)] || f[0]).scrollIntoView({ behavior: 'smooth' }); }
+  });
+</script>
+</body>
+</html>

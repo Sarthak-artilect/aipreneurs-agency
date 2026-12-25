@@ -10,3 +10,7 @@ clients/*/intake/**/*.mp4
 clients/*/intake/**/*.mov
 clients/*/preview/dist/
 clients/*/audit/preview-shots/
+
+# Clash Display (Fontshare licence allows self-hosting, not redistribution): the files stay on the owner's machine. See FONTS.md.
+**/ClashDisplay*.otf
+**/clash-display*.woff2

@@ -1,0 +1,233 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-30T20:39:22.671Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Go viral. Grow faster.\" at 129 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Get early access →\" at 21 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "no [data-add] button on this page"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "42 tracked elements, 20 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (6 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 12057,
+    "screens": 14.3,
+    "overflow": false,
+    "h1": {
+      "text": "Go viral. Grow faster.",
+      "y": 129,
+      "h": 90,
+      "w": 358
+    },
+    "price": {
+      "text": "₹999",
+      "y": 432,
+      "h": 16,
+      "w": 34
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "Get early access →",
+      "y": 21,
+      "h": 44,
+      "w": 169
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 6,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 42,
+      "events": [
+        "cta_header",
+        "cta_hero",
+        "cta_demo",
+        "demo_niche",
+        "cta_niche",
+        "cta_mcp_strip",
+        "features_more",
+        "cta_outlier",
+        "demo_rank",
+        "cta_how",
+        "cta_mcp",
+        "founder_lesson",
+        "cta_playbook",
+        "pricing_period",
+        "pricing_region",
+        "cta_plan",
+        "faq_open",
+        "cta_closing",
+        "signup_submit",
+        "cta_back_demo"
+      ]
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null,
+    "bag": {
+      "tried": false
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 9223,
+    "screens": 10.2,
+    "overflow": false,
+    "h1": {
+      "text": "Go viral. Grow faster.",
+      "y": 184,
+      "h": 106,
+      "w": 978
+    },
+    "price": {
+      "text": "₹999",
+      "y": 457,
+      "h": 16,
+      "w": 34
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "Get early access →",
+      "y": 27,
+      "h": 44,
+      "w": 173
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 21,
+      "worst": [
+        {
+          "text": "All niches",
+          "y": 679,
+          "h": 32,
+          "w": 81
+        },
+        {
+          "text": "AI & Tech",
+          "y": 679,
+          "h": 32,
+          "w": 78
+        },
+        {
+          "text": "Fitness",
+          "y": 679,
+          "h": 32,
+          "w": 66
+        },
+        {
+          "text": "Business",
+          "y": 679,
+          "h": 32,
+          "w": 77
+        },
+        {
+          "text": "Finance",
+          "y": 679,
+          "h": 32,
+          "w": 70
+        },
+        {
+          "text": "Beauty",
+          "y": 679,
+          "h": 32,
+          "w": 65
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 6,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 42,
+      "events": [
+        "cta_header",
+        "cta_hero",
+        "cta_demo",
+        "demo_niche",
+        "cta_niche",
+        "cta_mcp_strip",
+        "features_more",
+        "cta_outlier",
+        "demo_rank",
+        "cta_how",
+        "cta_mcp",
+        "founder_lesson",
+        "cta_playbook",
+        "pricing_period",
+        "pricing_region",
+        "cta_plan",
+        "faq_open",
+        "cta_closing",
+        "signup_submit",
+        "cta_back_demo"
+      ]
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

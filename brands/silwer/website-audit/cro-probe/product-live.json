@@ -1,0 +1,235 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://silwer.in/products/silwer-active-ink-blue",
+  "mode": "live",
+  "date": "2026-11-20T21:31:04.447Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"SILWER ACTIVE — INK BLUE\" at 196 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹5,499 at 771 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"ADD TO CART\" at 784 px = 0.9 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"ADD TO CART\""
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "15 tap targets under 44 px, e.g. \"DESIGN\" 358x16, \"MATERIAL\" 358x16, \"SPECIFICATIONS\" 358x16"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 8760,
+    "screens": 10.4,
+    "overflow": false,
+    "h1": {
+      "text": "SILWER ACTIVE — INK BLUE",
+      "y": 196,
+      "h": 28,
+      "w": 358
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 771,
+      "h": 37,
+      "w": 92
+    },
+    "buyCta": {
+      "text": "ADD TO CART",
+      "tracked": false,
+      "y": 784,
+      "h": 48,
+      "w": 184
+    },
+    "anyCta": {
+      "text": "ADD TO CART",
+      "y": 784,
+      "h": 48,
+      "w": 184
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 15,
+      "worst": [
+        {
+          "text": "DESIGN",
+          "y": 1731,
+          "h": 16,
+          "w": 358
+        },
+        {
+          "text": "MATERIAL",
+          "y": 1788,
+          "h": 16,
+          "w": 358
+        },
+        {
+          "text": "SPECIFICATIONS",
+          "y": 1845,
+          "h": 16,
+          "w": 358
+        },
+        {
+          "text": "OTHER INFORMATION",
+          "y": 1902,
+          "h": 16,
+          "w": 358
+        },
+        {
+          "text": "Subscribe",
+          "y": 8069,
+          "h": 16,
+          "w": 16
+        },
+        {
+          "text": "SIZE GUIDE",
+          "y": 1039,
+          "h": 18,
+          "w": 73
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "ADD TO CART",
+      "h": 73
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 10423,
+    "screens": 11.6,
+    "overflow": false,
+    "h1": {
+      "text": "SILWER ACTIVE — INK BLUE",
+      "y": 238,
+      "h": 101,
+      "w": 492
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 354,
+      "h": 42,
+      "w": 103
+    },
+    "buyCta": {
+      "text": "ADD TO CART",
+      "tracked": false,
+      "y": 750,
+      "h": 46,
+      "w": 265
+    },
+    "anyCta": {
+      "text": "ADD TO CART",
+      "y": 750,
+      "h": 46,
+      "w": 265
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 16,
+      "worst": [
+        {
+          "text": "DESIGN",
+          "y": 1354,
+          "h": 16,
+          "w": 492
+        },
+        {
+          "text": "MATERIAL",
+          "y": 1411,
+          "h": 16,
+          "w": 492
+        },
+        {
+          "text": "SPECIFICATIONS",
+          "y": 1468,
+          "h": 16,
+          "w": 492
+        },
+        {
+          "text": "OTHER INFORMATION",
+          "y": 1525,
+          "h": 16,
+          "w": 492
+        },
+        {
+          "text": "Subscribe",
+          "y": 10155,
+          "h": 16,
+          "w": 16
+        },
+        {
+          "text": "Shop",
+          "y": 10036,
+          "h": 17,
+          "w": 34
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

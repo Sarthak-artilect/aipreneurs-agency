@@ -1,0 +1,141 @@
+/* Tokens: Only What's Needed, "Front of Pack" (design/DESIGN-DIRECTION.md §2, §3.5).
+   base.css and every section use only these names. Two worlds: SHELF (studio white, default) and
+   LABEL (<html data-world="label">: the pouch pastel). <html data-pack> picks the pouch (lib/world.js). */
+
+/* ---------- Fonts: self-hosted woff2, Latin subset (public/fonts). No Google Fonts request. ----------
+   The Latin files carry no ₹; a 1-2 KB ₹-only file per face loads through unicode-range only when ₹ is on the page.
+   Archivo is variable: wdth 62-125, wght 600-900 (instanced down from 100-900 to fit the 45 KB budget). */
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-display: swap;
+  font-weight: 600 900; font-stretch: 62% 125%;
+  src: url(/fonts/archivo-var-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2122;
+}
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-display: swap;
+  font-weight: 600 900; font-stretch: 62% 125%;
+  src: url(/fonts/archivo-var-rupee.woff2) format("woff2");
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/ibm-plex-mono-400-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2122;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/ibm-plex-mono-400-rupee.woff2) format("woff2");
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/ibm-plex-mono-600-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B0, U+00B7, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2122;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/ibm-plex-mono-600-rupee.woff2) format("woff2");
+  unicode-range: U+20B9;
+}
+/* Metric-matched fallbacks so the swap causes no CLS. Archivo 800 at wdth 100 measured against Arial Bold
+   (advance ratio 1.03); ascent/descent are Archivo's 878/210 divided by that ratio. Plex Mono and Courier New
+   share a 0.6 em advance, so only the vertical metrics are overridden. */
+@font-face {
+  font-family: "Archivo Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Roboto");
+  size-adjust: 103%; ascent-override: 85.2%; descent-override: 20.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Mono Fallback"; src: local("Courier New"), local("CourierNewPSMT"), local("Courier");
+  size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%;
+}
+
+/* The pouch colour is a registered colour property, so a data-pack change transitions every surface (§3.2). */
+@property --metal { syntax: "<color>"; inherits: true; initial-value: #C3E4ED; }
+
+:root {
+  /* Shelf world (studio) */
+  --paper:      #FAFAF5; /* live CSS --athena-color-warm_white-2 */
+  --label-ink:  #111111; /* logo square + label print; 17.4:1 on paper */
+  --ink-2:      #4A4A48; /* DERIVED: secondary text; >= 6.4:1 on paper and every pastel */
+
+  /* Pouch pastels (product worlds), sampled from the pack shots */
+  --whey:       #C3E4ED;
+  --whey-deep:  #79C7D3;
+  --plant:      #D2DCF6;
+  --plant-poll: #C7D0EB;
+  --isolate:    #FAD5BB;
+  --yeast:      #EDDAD3;
+  --unflav:     #DDDCD2;
+
+  /* Status: never a surface (OWN Rule: packaging is never green) */
+  --pass:       #4CC85A; /* fill only, ink text on it 8.2:1 */
+  --pass-text:  #1E7A3C; /* small green text on paper, 5.01:1 */
+
+  /* Starter surface names: SHELF scheme (default) */
+  --bg: var(--paper);
+  --ink: var(--label-ink);
+  --metal: var(--whey);            /* current pack colour; set by data-pack */
+  --haze: color-mix(in oklab, var(--metal) 45%, var(--paper));
+  --accent-line: var(--label-ink); /* label hairlines: the brand's 1 px rules */
+  --focus: #1D5F8A;                /* 6.39:1 on paper */
+  --ink-soft: var(--ink-2);
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+  --glass: color-mix(in oklab, var(--bg) 62%, transparent);
+  --rule: 1px solid var(--label-ink);
+  --rule-2: 2px solid var(--label-ink);
+
+  /* Type (owner decision 4: body is system-ui, no Plex Sans) */
+  --display: "Archivo", "Archivo Fallback", "Arial Narrow", sans-serif;
+  --body:    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:    "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, monospace;
+  --wdth-min: 62; --wdth-base: 100; --wdth-max: 125; /* kinetic width axis ("larger than the minimum") */
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-stamp: cubic-bezier(.2, 1.4, .4, 1); /* stamp press only: the one allowed overshoot */
+  --t-fast: 200ms; --t-base: 500ms; --t-slow: 900ms;
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  /* V2 rhythm (V2-PLAN §6): loud sections 120 px, quiet strips 64 px. --section-y = loud (legacy name). */
+  --section-loud: clamp(80px, 8.34vw, 120px);
+  --section-quiet: 64px;
+  --section-y: var(--section-loud);
+  --max: 1440px;
+  --radius-pill: 999px;
+  --radius-card: 0;    /* labels are ruled boxes, not rounded cards */
+  --header-h: 56px;    /* bar height; sticky things sit under it */
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+
+  /* Type scale V2 (V2-PLAN §6): Archivo H1 128/60, H2 96/48, H3 44/30 (1440/390); mono floor 13 px (no 10-12 px rule
+     anywhere); body 17/16; prices and counters mono 600 at 18 and 48-160. --ink-2 is for text >= 14 px only. */
+  --fs-xs: 13px;      /* mono floor: captions, tags, footnotes, nav */
+  --fs-sm: 14px;
+  --fs-base: 16px;    /* 17 px from 1024 px (below) */
+  --fs-lg: clamp(18px, 1.1vw + 13px, 21px);
+  --fs-h4: clamp(22px, 1.4vw + 16px, 30px);
+  --fs-h3: clamp(30px, 1.33vw + 24.8px, 44px);
+  --fs-h2: clamp(48px, 4.57vw + 30.2px, 96px);
+  --fs-h1: clamp(60px, 6.48vw + 34.7px, 128px);
+  --fs-price: 18px;                            /* card price, mono 600 */
+  --fs-counter: clamp(48px, 10.7vw + 6px, 160px); /* the numbers that matter: 255,036, 7/7, the PDP price */
+  --fs-card-name: 22px;                        /* Archivo card name */
+
+  /* Components (lib/components): the one stamp, the store card, the sticky bars */
+  --stamp-w: 96px; --stamp-h: 40px; --stamp-fs: 20px;
+  --stamp-s-w: 64px; --stamp-s-h: 28px; --stamp-s-fs: 14px;
+  --card-tile: 4 / 5;
+  --bar-h: 64px;      /* phone sticky bars */
+}
+@media (min-width: 1024px) { :root { --fs-base: 17px; } }
+
+/* LABEL world: The Unfold sets <html data-world="label">; data-pack picks the pouch */
+:root[data-world="label"]      { --bg: var(--metal); --haze: var(--paper); }
+/* data-pack works on <html> (site-wide pouch world) and on any section (home ch.04 forces plant) */
+[data-pack="whey"]        { --metal: var(--whey); }
+[data-pack="plant"]       { --metal: var(--plant); }
+[data-pack="isolate"]     { --metal: var(--isolate); }
+[data-pack="yeast"]       { --metal: var(--yeast); }
+[data-pack="unflavoured"] { --metal: var(--unflav); }

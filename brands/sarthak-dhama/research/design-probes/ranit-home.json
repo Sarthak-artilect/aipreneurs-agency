@@ -1,0 +1,129 @@
+{
+  "name": "ranit-home",
+  "type": "landing",
+  "url": "https://ranit.in/",
+  "mode": "url",
+  "category": "service-lead-gen",
+  "storeType": null,
+  "date": "2026-11-29T13:01:37.619Z",
+  "gates": {
+    "actionInFirstScreen": true,
+    "maxLengthScreens": 11,
+    "maxNoSellStretchScreens": 3,
+    "maxPinnedScreens": 1,
+    "headlineByMs": 1500
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "no readable headline in the first 6 s",
+      "value": null,
+      "limit": 1500
+    },
+    {
+      "id": "the action in the first screen",
+      "ok": false,
+      "text": "no button matching \"book a call|book a|schedule|let's talk|whatsapp|contact|hire|get in touch|work with\" found",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "1 phone screens long (guide 11; a guide, not a gate)",
+      "value": 1,
+      "limit": 11,
+      "soft": true
+    },
+    {
+      "id": "longest stretch without the action",
+      "ok": true,
+      "text": "0.5 screens with no action button (screens 0 to 0.5; limit 3)",
+      "value": 0.5,
+      "limit": 3
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 1)",
+      "value": 0,
+      "limit": 1
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 1,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": null,
+      "ctaMs": null,
+      "imageMs": null,
+      "headline": null,
+      "cta": null
+    },
+    "firstProduct": null,
+    "firstBuy": null,
+    "cards": {
+      "first1": 0,
+      "first3": 0,
+      "first5": 0,
+      "total": 0,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": null,
+      "fourth": null
+    },
+    "images": {
+      "judged": 0,
+      "onTime": 0,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 0,
+    "readyMs": null,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0.5,
+      "from": 0,
+      "to": 0.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0.5,
+      "from": 0,
+      "to": 0.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    }
+  ]
+}

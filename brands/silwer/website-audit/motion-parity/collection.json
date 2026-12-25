@@ -1,0 +1,504 @@
+{
+  "page": "collection",
+  "url": "http://localhost:4327/collections/all/",
+  "date": "2026-11-22T00:05:40.328Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.66,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.66"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "side-by-side",
+      "desktop": 3058,
+      "phone": 2674,
+      "desktopVisual": 0.1203,
+      "phoneVisual": 0.2165
+    },
+    {
+      "section": "shop",
+      "desktop": 943,
+      "phone": 946,
+      "desktopVisual": 0.105,
+      "phoneVisual": 0.2444
+    },
+    {
+      "section": "foot__capture",
+      "desktop": 52,
+      "phone": 52,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 49,
+      "phone": 5,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "tester-notes",
+      "desktop": 9,
+      "phone": 3,
+      "desktopVisual": 0.2809,
+      "phoneVisual": 0.2554
+    },
+    {
+      "section": "site-header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "next-step",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.0633,
+      "phoneVisual": 0.1624
+    },
+    {
+      "section": "plp-head",
+      "desktop": 0,
+      "phone": 10,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "plp-head": 0,
+          "shop": 0
+        },
+        "hits": {
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 453,
+        "visual": 0.105,
+        "perSection": {
+          "shop": 0.105
+        },
+        "hits": {
+          "page": 5,
+          "site-header": 3,
+          "shop": 79,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 906,
+        "visual": 0,
+        "perSection": {
+          "shop": 0,
+          "side-by-side": 0
+        },
+        "hits": {
+          "side-by-side": 1,
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 1359,
+        "visual": 0,
+        "perSection": {
+          "shop": 0,
+          "side-by-side": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 1812,
+        "visual": 0.1003,
+        "perSection": {
+          "side-by-side": 0.1003
+        },
+        "hits": {
+          "side-by-side": 989,
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 2265,
+        "visual": 0.0526,
+        "perSection": {
+          "side-by-side": 0.0526
+        },
+        "hits": {
+          "side-by-side": 545,
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 2718,
+        "visual": 0.1203,
+        "perSection": {
+          "side-by-side": 0.1203
+        },
+        "hits": {
+          "side-by-side": 1522,
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 3171,
+        "visual": 0.1358,
+        "perSection": {
+          "side-by-side": 0,
+          "tester-notes": 0.2809
+        },
+        "hits": {
+          "page": 4,
+          "tester-notes": 9,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 3624,
+        "visual": 0,
+        "perSection": {
+          "tester-notes": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 4077,
+        "visual": 0.0137,
+        "perSection": {
+          "tester-notes": 0,
+          "next-step": 0.0633
+        },
+        "hits": {
+          "side-by-side": 1,
+          "page": 4,
+          "next-step": 3,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 4530,
+        "visual": 0,
+        "perSection": {
+          "tester-notes": 0,
+          "next-step": 0,
+          "site-footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 4983,
+        "visual": 0,
+        "perSection": {
+          "next-step": 0,
+          "site-footer": 0,
+          "foot__capture": 0,
+          "foot__brand": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 5436,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0,
+          "foot__capture": 0,
+          "foot__brand": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 132,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "plp-head": 0,
+          "shop": 0
+        },
+        "hits": {
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 455,
+        "visual": 0.053,
+        "perSection": {
+          "shop": 0.053
+        },
+        "hits": {
+          "site-header": 3,
+          "page": 1,
+          "shop": 76,
+          "side-by-side": 1,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 910,
+        "visual": 0.2444,
+        "perSection": {
+          "shop": 0.2444
+        },
+        "hits": {
+          "shop": 78,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 1365,
+        "visual": 0,
+        "perSection": {
+          "shop": 0,
+          "side-by-side": 0
+        },
+        "hits": {
+          "side-by-side": 1,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 1820,
+        "visual": 0.0846,
+        "perSection": {
+          "side-by-side": 0.0875
+        },
+        "hits": {
+          "side-by-side": 370,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 2275,
+        "visual": 0.0921,
+        "perSection": {
+          "side-by-side": 0.0921
+        },
+        "hits": {
+          "side-by-side": 692,
+          "plp-head": 2,
+          "page": 1,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 2730,
+        "visual": 0.0608,
+        "perSection": {
+          "side-by-side": 0.0608
+        },
+        "hits": {
+          "side-by-side": 412,
+          "plp-head": 3,
+          "page": 1,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 3185,
+        "visual": 0.2368,
+        "perSection": {
+          "side-by-side": 0.2165,
+          "tester-notes": 0.2554
+        },
+        "hits": {
+          "side-by-side": 1197,
+          "tester-notes": 3,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 3640,
+        "visual": 0.0188,
+        "perSection": {
+          "tester-notes": 0.0188
+        },
+        "hits": {
+          "side-by-side": 1,
+          "plp-head": 2,
+          "page": 1,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 4095,
+        "visual": 0.0859,
+        "perSection": {
+          "tester-notes": 0,
+          "next-step": 0.1624
+        },
+        "hits": {
+          "next-step": 3,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 4550,
+        "visual": 0,
+        "perSection": {
+          "next-step": 0,
+          "site-footer": 0,
+          "foot__capture": 0
+        },
+        "hits": {
+          "plp-head": 3,
+          "page": 1,
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 5005,
+        "visual": 0,
+        "perSection": {
+          "next-step": 0,
+          "site-footer": 0,
+          "foot__capture": 0,
+          "foot__brand": 0
+        },
+        "hits": {
+          "shop": 72,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 5460,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0,
+          "foot__capture": 0,
+          "foot__brand": 0
+        },
+        "hits": {
+          "shop": 72,
+          "foot__capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 151,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 4,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

@@ -1,0 +1,46 @@
+{
+  "name": "AI content production",
+  "kind": "Engine",
+  "status": "queued",
+  "summary": "V1 is built, output is not up to the mark. Workflow and engine upgrade next week.",
+  "eta": "week:2026-11-02",
+  "etaNote": "Workflow + engine upgrade",
+  "tags": [
+    "AI video editing",
+    "AI asset generation"
+  ],
+  "steps": [
+    {
+      "label": "V1 built",
+      "state": "done"
+    },
+    {
+      "label": "V1 output reviewed",
+      "state": "done"
+    },
+    {
+      "label": "Upgrade workflow",
+      "state": "next"
+    },
+    {
+      "label": "Upgrade engine",
+      "state": "next"
+    }
+  ],
+  "lastDone": [
+    "V1 tested. Output was below the bar."
+  ],
+  "pending": [
+    "Upgrade the workflow",
+    "Upgrade the engine"
+  ],
+  "sources": [
+    {
+      "file": "Ai-content Production/HANDOFF.md"
+    },
+    {
+      "file": "Ai-content Production/brands/rohit-khatri-ai/output"
+    }
+  ],
+  "health": "On track"
+}

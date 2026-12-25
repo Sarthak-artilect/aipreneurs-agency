@@ -1,0 +1,101 @@
+/* Two Skies chapter: sticky wordmark stage, products scroll over it. */
+.chapter { position: relative; background: var(--bg); color: var(--ink); isolation: isolate; overflow-x: clip; }
+.chapter__pin { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.chapter__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; z-index: 0; pointer-events: none; }
+.chapter__light { position: absolute; inset: -20%; }
+.chapter--sol .chapter__light { background: radial-gradient(70% 62% at 50% 55%, color-mix(in oklab, var(--sol-gold) 70%, transparent), color-mix(in oklab, #f6d58c 38%, transparent) 48%, transparent 80%); }
+.chapter--luna .chapter__light { background: radial-gradient(36% 32% at 50% 50%, color-mix(in oklab, var(--luna-glow) 16%, transparent), transparent 70%); }
+.chapter__stars { position: absolute; inset: 0; opacity: .65; } /* points painted by section.js (paintStars) */
+
+.chapter__body { position: relative; z-index: 1; padding-top: 6svh; padding-bottom: var(--section-y); }
+/* Sticky head: the wordmark stays while the cards scroll over it. */
+.chapter__head { position: sticky; top: 76px; z-index: 0; display: grid; gap: var(--s-3); margin-bottom: var(--s-5); }
+.chapter__titlerow { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3) var(--s-5); }
+.chapter__word {
+  --mask: 100%;
+  color: var(--metal); white-space: nowrap; font-size: clamp(62px, 16.5vw, 280px); line-height: .8; padding-bottom: .04em;
+  font-variation-settings: "wght" 400, "opsz" 96;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--mask) - 22%), transparent var(--mask));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--mask) - 22%), transparent var(--mask));
+}
+/* Luna glow lives on an unmasked, blurred layer behind the word (a text-shadow would be cut by the mask box). */
+.chapter--luna .chapter__titlerow::before {
+  content: ""; position: absolute; z-index: -1; left: 0; top: 10%; width: min(70%, 900px); height: 70%; pointer-events: none;
+  border-radius: 50%; background: color-mix(in oklab, var(--luna-glow) 22%, transparent); filter: blur(40px);
+}
+.chapter__cta { flex: none; min-height: 48px; }
+.chapter .chapter__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-4); }
+.chapter__item .card__media { box-shadow: 0 40px 80px -50px color-mix(in oklab, var(--ink) 60%, transparent); }
+/* Luna: no light glow under the photo (it washed over the names); names sit on their own layer above the media. */
+.chapter--luna .chapter__item .card__media { box-shadow: 0 30px 60px -36px rgb(0 0 0 / .9); }
+.chapter__item .card__meta, .chapter__item .card__sky { position: relative; z-index: 1; }
+
+/* Solaris: pieces rise further, into the light (desktop only; phones get the plain reveal inside the rail) */
+@media (min-width: 768px) {
+  html.motion-ok .chapter--sol [data-reveal] { transform: translate3d(0, 80px, 0); }
+  html.motion-ok .chapter--sol [data-reveal].is-in { transform: none; }
+}
+html.motion-ok .chapter--sol .card__img:not(.card__img--alt) { filter: brightness(1.25) saturate(.5) sepia(.25); }
+html.motion-ok .chapter--sol .is-in .card__img:not(.card__img--alt) { filter: none; transition-duration: 1.8s; transition-delay: calc(var(--reveal-delay, 0ms) + 150ms); }
+/* Luna: pieces surface from darkness (brightness .2 -> 1 is scrubbed on .chapter__dim in section.js) */
+html.motion-ok .chapter--luna .card__img:not(.card__img--alt) { filter: grayscale(.6) contrast(1.2); }
+html.motion-ok .chapter--luna .is-in .card__img:not(.card__img--alt) { filter: none; transition-duration: 1.6s; transition-delay: calc(var(--reveal-delay, 0ms) + 200ms); }
+html.motion-ok .chapter--luna [data-reveal] { transform: none; }
+
+/* Full-bleed shoppable portrait that breaks the grid after card 3 */
+.chapter__feature { grid-column: 1 / -1; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: var(--s-6); }
+/* The whole portrait stays in frame (sharp, centred); the band is filled with its own blurred colour field. */
+.chapter__portrait { position: relative; margin: 0; height: min(92svh, 1000px); min-height: 520px; overflow: hidden; isolation: isolate; }
+.chapter__portrait::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: var(--lqip, none) center / cover no-repeat, var(--haze); filter: blur(30px) saturate(1.1); opacity: .55; }
+.chapter__portrait::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+.chapter__frame { position: relative; height: 100%; aspect-ratio: 2 / 3; max-width: 100%; margin-inline: auto; }
+.chapter__frame img { width: 100%; height: 100%; object-fit: cover; }
+.chapter__spot { position: absolute; z-index: 2; left: var(--x); top: var(--y); display: flex; align-items: center; gap: var(--s-3); min-height: 48px; min-width: 48px; color: var(--ink); }
+.chapter__spot-dot { position: relative; flex: none; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: color-mix(in oklab, #fff 88%, transparent); box-shadow: 0 0 0 1px rgb(0 0 0 / .15), 0 4px 18px rgb(0 0 0 / .3); }
+.chapter__spot-dot::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid #fff; animation: ping 2.8s var(--ease-out) infinite; }
+.chapter__spot-tag { display: grid; gap: 2px; padding: var(--s-3) var(--s-4); border-radius: 6px; background: var(--glass); border: 1px solid var(--line);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: var(--fs-xs); letter-spacing: .06em; transition: transform var(--t-base) var(--ease-out); }
+.chapter__spot-name { font: 400 22px/1.1 var(--display); letter-spacing: 0; }
+.chapter__spot:hover .chapter__spot-tag { transform: translateX(4px); }
+@keyframes ping { 0% { transform: scale(.6); opacity: .9; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chapter__spot-dot::after { animation: none; opacity: 0; } }
+@media (max-width: 599px) {
+  /* Tag centred under the dot so it never runs off the 390 px frame or over the piece. */
+  .chapter__spot { translate: -24px -50%; justify-content: center; }
+  .chapter__spot-dot { margin-left: 0; }
+  .chapter__spot-tag { position: absolute; top: calc(100% + 2px); left: 24px; translate: -50% 0; white-space: nowrap; }
+}
+
+@media (min-width: 768px) {
+  .chapter__body { padding-top: 12svh; }
+  /* The first card row rises over the wordmark's dissolving lower edge (about 80 px of overlap), no blank band. */
+  .chapter__head { top: 96px; margin-bottom: -120px; }
+  .chapter__cta { margin-bottom: 1.2vw; }
+  .chapter .chapter__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-9) clamp(24px, 4vw, 72px); padding-inline: clamp(0px, 4vw, 64px); }
+  /* The grid box overlaps the sticky head (negative margin above); only its cards take clicks, so the
+     "Enter" button stays clickable through the empty grid area. */
+  .chapter .chapter__grid { pointer-events: none; }
+  .chapter .chapter__grid > li { pointer-events: auto; }
+  .chapter__item:nth-child(3n + 2 of .chapter__item) { margin-top: 18svh; }
+  /* Right column starts lower so it never covers the "Enter" button beside the wordmark. */
+  .chapter__item:nth-child(3n + 3 of .chapter__item) { margin-top: 14svh; }
+  .chapter__feature { margin-block: 14svh 4svh; }
+}
+/* Phones: each chapter is one horizontal scroll-snap rail (6 cards at 72vw, the shoppable portrait as slide 4).
+   No stagger, no parallax, no vertical voids. */
+@media (max-width: 767px) {
+  .chapter__body { padding-top: var(--s-7); padding-bottom: var(--s-7); }
+  .chapter__head { position: relative; top: auto; margin-bottom: var(--s-6); }
+  .chapter .chapter__grid {
+    display: flex; gap: var(--s-4); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .chapter .chapter__grid::-webkit-scrollbar { display: none; }
+  .chapter__item { flex: 0 0 72vw; scroll-snap-align: start; min-width: 0; }
+  .chapter__feature { flex: 0 0 72vw; width: auto; margin: 0; scroll-snap-align: start; }
+  .chapter__portrait { height: auto; min-height: 0; aspect-ratio: 2 / 3; border-radius: var(--radius-card); }
+  .chapter__portrait::before, .chapter__portrait::after { display: none; }
+  .chapter__frame { width: 100%; height: 100%; }
+  .chapter__spot-name { font-size: 19px; }
+}

@@ -1,0 +1,282 @@
+{
+  "stylesheets": [
+    "https://bnbmehomes.com/_next/static/css/e2075cf7fa804842.css?dpl=dpl_GFgYkEDRPQjzvEG6tSvBZPTMSEoM"
+  ],
+  "css_bytes": 80009,
+  "color_vars": {
+    "--tw-shadow-color": "initial",
+    "--tw-inset-shadow-color": "initial",
+    "--tw-ring-color": "initial",
+    "--tw-inset-ring-color": "initial",
+    "--tw-ring-offset-color": "#fff",
+    "--tw-drop-shadow-color": "initial",
+    "--color-black": "#000",
+    "--color-white": "#fff"
+  },
+  "font_vars": {
+    "--tw-font-weight": "initial",
+    "--font-mono": "ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,\"Liberation Mono\",\"Courier New\",monospace",
+    "--font-weight-normal": "400",
+    "--font-weight-medium": "500",
+    "--font-weight-semibold": "600",
+    "--font-weight-bold": "700",
+    "--default-font-family": "var(--font-montserrat),Arial,Helvetica,sans-serif",
+    "--default-mono-font-family": "var(--font-mono)",
+    "--font-playfair": "\"Playfair Display\",\"Playfair Display Fallback\"",
+    "--font-montserrat": "\"Montserrat\",\"Montserrat Fallback\""
+  },
+  "spacing_vars": {
+    "--tw-numeric-spacing": "initial",
+    "--spacing": ".25rem"
+  },
+  "radius_vars": {
+    "--radius-ctrl": "var(--radius-ctrl)",
+    "--radius-pop": "var(--radius-pop)",
+    "--radius-card": "0"
+  },
+  "button_vars": {},
+  "font_faces": [
+    "Playfair Display",
+    "Playfair Display Fallback",
+    "Montserrat",
+    "Montserrat Fallback"
+  ],
+  "font_families_used": [
+    [
+      "Playfair Display",
+      32
+    ],
+    [
+      "Montserrat",
+      20
+    ],
+    [
+      "var(--font-playfair),Georgia,\"Times New Roman\",serif",
+      6
+    ],
+    [
+      "var(--font-montserrat),Arial,Helvetica,sans-serif",
+      2
+    ],
+    [
+      "var(--font-montserrat),Arial,sans-serif",
+      2
+    ],
+    [
+      "var(--font-mono)",
+      1
+    ],
+    [
+      "var(--default-font-family,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\")",
+      1
+    ],
+    [
+      "var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,\"Liberation Mono\",\"Courier New\",monospace)",
+      1
+    ],
+    [
+      "inherit!important",
+      1
+    ],
+    [
+      "Playfair Display Fallback",
+      1
+    ],
+    [
+      "Playfair Display,Playfair Display Fallback",
+      1
+    ],
+    [
+      "Montserrat Fallback",
+      1
+    ],
+    [
+      "Montserrat,Montserrat Fallback",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#fff",
+      22
+    ],
+    [
+      "#2e2a26",
+      5
+    ],
+    [
+      "#000",
+      2
+    ],
+    [
+      "#5a4f43",
+      2
+    ],
+    [
+      "#1d1a17",
+      2
+    ],
+    [
+      "#faf7f1",
+      2
+    ],
+    [
+      "#f3eee6",
+      2
+    ],
+    [
+      "#4a4540",
+      1
+    ],
+    [
+      "#6b6560",
+      1
+    ],
+    [
+      "#1b1816",
+      1
+    ],
+    [
+      "#8a8178",
+      1
+    ],
+    [
+      "#b5aca4",
+      1
+    ],
+    [
+      "#e4dfd7",
+      1
+    ],
+    [
+      "#efebe4",
+      1
+    ],
+    [
+      "#f3efe8",
+      1
+    ],
+    [
+      "#fff2d3",
+      1
+    ],
+    [
+      "#d4b779",
+      1
+    ],
+    [
+      "#aa987a",
+      1
+    ],
+    [
+      "#8f7c5c",
+      1
+    ],
+    [
+      "#f6efe0",
+      1
+    ],
+    [
+      "#2f7d4f",
+      1
+    ],
+    [
+      "#a5561b",
+      1
+    ],
+    [
+      "#b3261e",
+      1
+    ],
+    [
+      "#dcc48e",
+      1
+    ],
+    [
+      "#efe9df",
+      1
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "13px",
+      5
+    ],
+    [
+      "11px",
+      4
+    ],
+    [
+      "10.5px",
+      3
+    ],
+    [
+      "11.5px",
+      2
+    ],
+    [
+      "13.5px",
+      2
+    ],
+    [
+      "14px",
+      2
+    ],
+    [
+      "17px",
+      2
+    ],
+    [
+      "44px",
+      2
+    ],
+    [
+      "0",
+      1
+    ],
+    [
+      "inherit",
+      1
+    ],
+    [
+      "1em",
+      1
+    ],
+    [
+      "80%",
+      1
+    ],
+    [
+      "75%",
+      1
+    ],
+    [
+      "10px",
+      1
+    ],
+    [
+      "12.5px",
+      1
+    ],
+    [
+      "12px",
+      1
+    ],
+    [
+      "14.5px",
+      1
+    ],
+    [
+      "15.5px",
+      1
+    ],
+    [
+      "15px",
+      1
+    ],
+    [
+      "16px",
+      1
+    ]
+  ]
+}

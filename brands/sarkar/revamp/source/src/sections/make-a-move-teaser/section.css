@@ -1,0 +1,51 @@
+/* The moves: snap rail of five mini-boards. */
+.moves { padding-block: var(--section-y); overflow: hidden; contain: paint; } /* keeps the rail's scroll width out of the mobile layout viewport */
+.moves__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4) var(--s-6); margin-bottom: var(--s-6); }
+.moves__title { margin-top: var(--s-3); max-width: 16ch; }
+.moves__tools { display: flex; align-items: center; gap: var(--s-5); }
+.moves__own { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding-block: 16px; }
+.rail-nav { display: none; gap: 2px; }
+.rail-nav__btn { width: 44px; height: 44px; border: 1px solid var(--line); font: 400 16px/1 var(--mono); }
+.rail-nav__btn:disabled { opacity: .3; cursor: default; }
+.rail-nav__btn:not(:disabled):hover { background: var(--ink); color: var(--bg); }
+
+.moves .moves__rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 320px); gap: 2px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  padding: 0 var(--gutter) var(--s-3); list-style: none; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.moves__rail::-webkit-scrollbar { display: none; }
+.move { scroll-snap-align: start; display: grid; background: var(--stone); }
+.move__board { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100%; aspect-ratio: 2 / 1.25; overflow: hidden; }
+.move__sq { position: relative; display: grid; place-items: end center; padding-bottom: 12%; background: var(--ivory); }
+.move__sq[data-tone="dark"] { background: var(--ebony); }
+.move__sq[data-tone="dark"]::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(55% 50% at 50% 60%, color-mix(in oklab, var(--piece-lit) 55%, transparent), transparent 72%);
+}
+.move__sq { min-width: 0; }
+.move__sq img { position: absolute; left: 0; right: 0; bottom: 12%; margin-inline: auto; height: 72%; width: auto; }
+.move__arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 1.5px rgb(242 240 236 / .95)); }
+.move__arrow path:first-child {
+  fill: none; stroke: color-mix(in oklab, var(--piece) 85%, transparent); stroke-width: 6; stroke-linecap: butt;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+.move__head { fill: color-mix(in oklab, var(--piece) 85%, transparent); }
+.move__body { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-4) var(--s-5); align-content: start; }
+.move__name { font: 600 clamp(18px, 1vw + 14px, 22px)/1.1 var(--display); }
+.move__name a:hover, .move__name a:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.move__pair { font: 400 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-soft); }
+.move__ml { color: var(--rule-ink); margin-left: 4px; }
+.move__atc { margin-top: var(--s-3); min-height: 44px; }
+
+/* Arrow draws on enter (initReveals adds .is-in). Without JS / reduced motion it is shown drawn. */
+html.motion-ok .move .move__arrow path:first-child { stroke-dashoffset: 1; }
+html.motion-ok .move .move__head { opacity: 0; }
+html.motion-ok .move.is-in .move__arrow path:first-child { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t-base) var(--ease-out) calc(var(--reveal-delay, 0ms) + 380ms); }
+html.motion-ok .move.is-in .move__head { opacity: 1; transition: opacity 120ms linear calc(var(--reveal-delay, 0ms) + 820ms); }
+
+@media (min-width: 768px) { .rail-nav { display: flex; } }
+@media (min-width: 1024px) {
+  .rail-nav { display: none; }
+  .moves .moves__rail { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; max-width: var(--max); margin-inline: auto; }
+}

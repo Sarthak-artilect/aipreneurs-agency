@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1080"><meta name="robots" content="noindex,nofollow">
+<title>Sarkar · your pages, rebuilt for mobile · The AiPreneurs</title><style>/* Pitch deck: upright pages, 1080 x 1350, made to be read alone on a phone (library/pitch, L10). The house look stays
+   (Clash Display + Schibsted Grotesk, paper, ink, green); red is "today" and green is "your preview" on every page.
+   Nothing that matters is under 33 px here: that is 12 px on a phone held upright. Page structure is written by
+   engine/tools/outreach.js; restyle here. The video storyboard is a wide working sheet with its own file, storyboard.css. */
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-medium.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-semibold.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(assets/schibsted-grotesk-latin.woff2) format("woff2"); font-weight: 400 800; }
+@page { size: 1080px 1350px; margin: 0; }
+:root {
+  --paper: #FAFAF6; --paper-2: #F0F2EC; --ink: #0E1411; --ink-2: #4A544E; --mute: #7A847E; --line: #D9DED8;
+  --green: #007049; --mint: #B7E2C7; --mint-2: #E4F3EA; --flag: #B3261E; --flag-bg: #FBE9E7;
+  --panel: #F0F2EC; /* the cover's picture panel: the brand's own ground colour, from outreach.json */
+  --display: "Clash Display", "Schibsted Grotesk", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #DCE0DA; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); margin: 0 auto 24px; padding: 72px 72px 0; break-after: page; }
+.in { height: 1192px; display: flex; flex-direction: column; } /* 1350 - 72 top - 86 footer zone; outreach.js reports a page whose content is taller */
+@media print { html { background: none; } .slide { margin: 0; } }
+a { color: inherit; }
+.pl { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 3px; text-underline-offset: .14em; } /* a person's name, linked to their public profile */
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: 84px; line-height: 1.02; }
+h2 { font-size: 66px; line-height: 1.04; }
+h3 { font-size: 44px; line-height: 1.1; }
+p { font-size: 36px; line-height: 1.34; text-wrap: pretty; }
+.ph { background: var(--flag-bg); color: var(--flag); border: 3px dashed var(--flag); padding: 1px 9px; font-weight: 600; } /* a visible gap */
+.foot { position: absolute; left: 72px; right: 72px; bottom: 28px; display: flex; justify-content: space-between; font-size: 24px; color: var(--mute); }
+.phone { position: relative; flex: none; width: 100%; aspect-ratio: 390 / 844; border: 8px solid var(--ink); border-radius: 42px; overflow: hidden; background: #fff; }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* 1 cover */
+.cover .top { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.cover .logo { height: 32px; } /* the brand's own mark leads; the agency is one small logo and one line */
+.cover .brand-logo { max-height: 72px; max-width: 380px; }
+.cover h1 { margin-top: 60px; }
+.cover .lede { margin-top: 28px; font-size: 38px; color: var(--ink-2); }
+.cover .open { margin-top: 20px; font-size: 38px; font-weight: 700; color: var(--green); }
+.cover .pics { flex: 1; min-height: 0; margin-top: 40px; background: var(--panel); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; overflow: hidden; }
+.cover .pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover .pics .mono { display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 96px; text-align: center; padding: 40px; }
+.cover .by { padding: 22px 0 4px; font-size: 33px; color: var(--ink-2); }
+
+/* 2 the hook: the consequence is the large line, the figure the small one under it */
+.hk-h { font-size: 60px; }
+.stake { margin-top: 16px; font-size: 38px; font-weight: 600; color: var(--flag); }
+.hook { margin-top: 28px; display: grid; align-content: start; }
+.hk { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 34px; align-items: center; padding: 20px 0; border-top: 2px solid var(--line); }
+.crop { width: 190px; height: 228px; border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: #fff; }
+.crop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.crop.wide { width: 190px; height: auto; border-width: 5px; border-radius: 18px; } /* a zoomed strip: the fix in words, readable */
+.crop.wide img { height: auto; }
+.hk h3 { font-size: 46px; }
+.proof { margin-top: 12px; font-size: 34px; color: var(--ink-2); }
+.wayout { margin-top: auto; padding: 22px 0 6px; border-top: 2px solid var(--line); font-size: 38px; font-weight: 700; color: var(--green); }
+
+/* 3 the proof: what we measured, then what it means for the business */
+.pf-h { font-size: 58px; }
+.proofs { margin-top: 28px; display: grid; align-content: start; }
+.pf { display: grid; grid-template-columns: 60px minmax(0, 1fr); padding: 20px 0; border-top: 2px solid var(--line); }
+.pf .n { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--mute); }
+.pf h3 { font-size: 38px; }
+.meas { margin-top: 10px; font-size: 33px; color: var(--ink-2); }
+.means { margin-top: 10px; font-size: 35px; font-weight: 700; color: var(--flag); }
+.how { margin-top: auto; padding-top: 20px; border-top: 2px solid var(--line); font-size: 33px; color: var(--ink-2); }
+.more { margin-top: 18px; background: var(--mint-2); padding: 20px 28px; font-size: 36px; font-weight: 700; color: var(--green); }
+
+/* 4… one fix page per problem: today, small and grey, beside the preview, large */
+.fix .step { font-size: 33px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.fix h2 { margin-top: 14px; font-size: 62px; }
+.pair { margin-top: auto; display: grid; grid-template-columns: 236px 54px 390px minmax(0, 1fr); align-items: end; }
+.cap { display: block; margin-bottom: 12px; font-size: 33px; font-weight: 700; color: var(--mute); }
+.now .cap { color: var(--green); }
+.cap small { display: block; font-size: 33px; font-weight: 400; color: var(--mute); }
+.was .phone { border-width: 6px; border-radius: 32px; border-color: var(--mute); }
+.tag { display: block; margin-top: 14px; min-height: 126px; font-size: 34px; font-weight: 700; line-height: 1.22; color: var(--flag); text-wrap: balance; }
+.pair .arrow { position: relative; align-self: center; height: 4px; background: var(--green); margin: 0 6px 0 10px; }
+.pair .arrow::after { content: ""; position: absolute; right: -2px; top: -11px; width: 22px; height: 22px; border-top: 4px solid var(--green); border-right: 4px solid var(--green); transform: rotate(45deg); }
+.gain { padding-left: 28px; display: flex; flex-direction: column; }
+.gain .lab { font-size: 33px; font-weight: 700; color: var(--mute); line-height: 1.2; }
+.gain .w { margin-top: 14px; font-family: var(--display); font-weight: 600; font-size: 36px; line-height: 1.1; color: var(--flag); }
+.gain .n { margin-top: 12px; font-family: var(--display); font-weight: 600; font-size: 50px; line-height: 1.04; letter-spacing: -.01em; color: var(--green); }
+.gain .go { margin-top: 34px; padding-top: 26px; border-top: 2px solid var(--line); display: grid; gap: 12px; font-size: 33px; font-weight: 700; color: var(--green); }
+
+/* a fix made of words: the same place on both, zoomed until the type inside can be read on a phone */
+.strips { margin-top: auto; display: flex; flex-direction: column; }
+.strip { border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; }
+.strip img { display: block; width: 100%; }
+.strips .was { width: 62%; }
+.strips .was .strip { border-width: 5px; border-color: var(--mute); border-radius: 20px; }
+.strips .tag { min-height: 0; margin-top: 10px; }
+.strips .now { margin-top: 24px; }
+.gainrow { margin-top: 22px; padding-top: 20px; border-top: 2px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+.gainrow .lab { font-size: 33px; font-weight: 700; color: var(--mute); }
+.gainrow .w { font-family: var(--display); font-weight: 600; font-size: 36px; color: var(--flag); }
+.gainrow .arr { font-size: 36px; color: var(--mute); }
+.gainrow .n { font-family: var(--display); font-weight: 600; font-size: 44px; color: var(--green); }
+.gainrow .go { margin-left: auto; font-size: 33px; font-weight: 700; color: var(--green); display: flex; gap: 20px; }
+
+/* the ask: one step in the largest type, then one question */
+.dark { background: var(--ink); color: var(--paper); }
+.dark .foot { color: #9AA39D; }
+.ask h2 { font-size: 78px; line-height: 1.02; }
+.biglink { margin-top: 26px; font-size: 40px; font-weight: 700; overflow-wrap: anywhere; }
+.biglink a, .biglink .ph { color: var(--mint); }
+.q { margin-top: 38px; padding-top: 32px; border-top: 2px solid rgb(255 255 255 / .18); font-family: var(--display); font-weight: 600; font-size: 54px; line-height: 1.08; text-wrap: balance; }
+.then { margin-top: 24px; font-size: 38px; color: #C9D1CB; }
+.needs { margin-top: 22px; font-size: 35px; color: #C9D1CB; }
+.also { margin-top: 16px; font-size: 35px; color: #C9D1CB; }
+.also a { color: var(--mint); font-weight: 700; }
+.who { margin-top: auto; padding-top: 26px; border-top: 2px solid rgb(255 255 255 / .18); display: grid; gap: 4px; } /* quiet on purpose: the step and the question are the brightest things on the page */
+.who b { font-family: var(--display); font-weight: 600; font-size: 40px; }
+.who .pl { text-decoration-color: var(--mint); }
+.who span { font-size: 33px; color: #C9D1CB; }
+.who .contact { margin-top: 6px; font-weight: 600; color: var(--mint); }
+.honest { padding: 18px 0 2px; font-size: 33px; color: #9AA39D; }
+</style></head><body><section class="slide cover"><div class="in">
+    <div class="top"><img class="logo" src="assets/logo-primary-horizontal-green.svg" alt="The AiPreneurs"><img class="brand-logo" src="img/logo.png" alt="Sarkar"></div>
+    <h1>Your Home, Shop All and Orion pages, rebuilt for mobile.</h1>
+    <p class="lede">Prepared for the Sarkar team. A working concept, built from your public store.</p>
+    <p class="open"><a href="https://sarkar-revamp-preview.vercel.app">Open it on your phone → sarkar-revamp-preview.vercel.app</a></p>
+    <div class="pics" style="--panel:#F2F0EC"><img src="img/cover-1.jpg" alt=""><img src="img/cover-2.jpg" alt=""></div>
+    <p class="by">The AiPreneurs, led by <a class="pl" href="https://www.instagram.com/rohitkhatri.ai/">Rohit Khatri</a> · November 2026</p>
+  </div></section>
+<section class="slide"><div class="in">
+    <h2 class="hk-h">3 things costing Sarkar sales on mobile</h2>
+    <p class="stake">This is where a phone shopper stops looking.</p>
+    <div class="hook"><div class="hk"><div class="crop"><img src="img/observed-1.jpg" alt="" style="object-position:50% 75%"></div><div><h3>Throne, Orion, Noble, Regal: no price, only Explore.</h3><p class="proof">4.5 screens with nothing to buy</p></div></div><div class="hk"><div class="crop wide"><img src="img/zoom-hook-2.jpg" alt=""></div><div><h3>Your reviews sit far below Orion's price.</h3><p class="proof">They start almost 5 screens down</p></div></div><div class="hk"><div class="crop wide"><img src="img/zoom-hook-3.jpg" alt=""></div><div><h3>Orion never says when it will arrive.</h3><p class="proof">No dispatch or delivery time in view</p></div></div></div>
+    <p class="wayout">All three are already fixed in your preview.</p>
+  </div><div class="foot"><span>The AiPreneurs × Sarkar</span><span>2 / 7</span></div></section>
+<section class="slide"><div class="in">
+    <h2 class="pf-h">Sarkar's prices, reviews and delivery times sit out of sight.</h2>
+    <div class="proofs"><div class="pf"><span class="n">1</span><div><h3>Throne, Orion, Noble, Regal: no price, only Explore.</h3><p class="meas">For 4.5 screens of Home there is no price and no Add to cart.</p><p class="means">To see their price, a shopper has to leave the home page.</p></div></div><div class="pf"><span class="n">2</span><div><h3>Your reviews sit far below Orion's price.</h3><p class="meas">Orion's reviews first appear 4.8 screens down the page.</p><p class="means">A shopper decides at the price before seeing that others bought.</p></div></div><div class="pf"><span class="n">3</span><div><h3>Orion never says when it will arrive.</h3><p class="meas">No dispatch or delivery time shows anywhere on the Orion page.</p><p class="means">A shopper ready to buy must leave Orion to find out.</p></div></div></div>
+    <p class="how">Measured on www.sarkar.store, on a phone-size screen, 29 Nov 2026.</p>
+    
+  </div><div class="foot"><span>The AiPreneurs × Sarkar</span><span>3 / 7</span></div></section>
+<section class="slide fix"><div class="in">
+    <p class="step">1 of 3 · Home</p>
+    <h2>All four up front, priced, with Add to cart.</h2>
+    <div class="pair">
+      <div class="was"><span class="cap">Today<small>3 screens down</small></span><div class="phone "><img src="img/today-1.jpg" alt=""></div><span class="tag">No price, only Explore</span></div>
+      <div class="arrow"></div>
+      <div class="now"><span class="cap">Your preview<small>First screen</small></span><div class="phone "><img src="img/deck-phone-home.jpg" alt=""></div></div>
+      <div class="gain"><span class="lab">The four with a price on Home</span><span class="w">None</span><span class="n">All four</span><div class="go"><a href="https://sarkar-revamp-preview.vercel.app/">Open Home →</a></div></div>
+    </div>
+  </div><div class="foot"><span>The AiPreneurs × Sarkar</span><span>4 / 7</span></div></section>
+<section class="slide fix"><div class="in">
+    <p class="step">2 of 3 · Orion</p>
+    <h2>The rating sits right beside Orion's price.</h2>
+    <div class="strips">
+      <div class="was"><span class="cap">Today</span><div class="strip"><img src="img/zoom-today-2.jpg" alt=""></div><span class="tag">Reviews far below the price</span></div>
+      <div class="now"><span class="cap">Your preview</span><div class="strip"><img src="img/zoom-preview-2.jpg" alt=""></div></div>
+      <div class="gainrow"><span class="lab">Where the reviews start</span><span class="w">4.8 screens down</span><span class="arr">→</span><span class="n">Beside the price</span><span class="go"><a href="https://sarkar-revamp-preview.vercel.app/products/orion/">Open Orion →</a></span></div>
+    </div>
+  </div><div class="foot"><span>The AiPreneurs × Sarkar</span><span>5 / 7</span></div></section>
+<section class="slide fix"><div class="in">
+    <p class="step">3 of 3 · Orion</p>
+    <h2>Orion now says when it ships and arrives.</h2>
+    <div class="strips">
+      <div class="was"><span class="cap">Today</span><div class="strip"><img src="img/zoom-today-3.jpg" alt=""></div><span class="tag">Arrival time not shown</span></div>
+      <div class="now"><span class="cap">Your preview</span><div class="strip"><img src="img/zoom-preview-3.jpg" alt=""></div></div>
+      <div class="gainrow"><span class="lab">Dispatch and delivery time</span><span class="w">Not shown</span><span class="arr">→</span><span class="n">On the page</span><span class="go"><a href="https://sarkar-revamp-preview.vercel.app/products/orion/">Open Orion →</a></span></div>
+    </div>
+  </div><div class="foot"><span>The AiPreneurs × Sarkar</span><span>6 / 7</span></div></section>
+<section class="slide dark ask"><div class="in">
+    <h2>Open your new Orion page on your phone.</h2>
+    <p class="biglink"><a href="https://sarkar-revamp-preview.vercel.app/products/orion/">sarkar-revamp-preview.vercel.app/products/orion</a></p>
+    <p class="q">Which of the three would you want live first?</p>
+    <p class="then">A free 30-minute call: we walk you through the thinking. Then you decide.</p>
+    <p class="needs">This is a concept, built from your public store. Three things need you: your new launch, the gift offer terms, and live prices and review counts.</p>
+    <p class="also">Also rebuilt: <a href="https://sarkar-revamp-preview.vercel.app/collections/shop-all/">Shop All</a></p>
+    <div class="who"><b><a class="pl" href="https://www.instagram.com/rohitkhatri.ai/">Rohit Khatri</a></b><span>Founder, The AiPreneurs</span><span class="contact">+91 96677 52043 · tech@theaipreneurs.com</span></div>
+    <p class="honest">No promised numbers. Every figure here was measured on a phone-size screen, 29 Nov 2026.</p>
+  </div><div class="foot"><span>The AiPreneurs × Sarkar</span><span>7 / 7</span></div></section><script>addEventListener('resize',fit);function fit(){document.body.style.zoom=Math.min(1,innerWidth/1080)}fit()</script></body></html>

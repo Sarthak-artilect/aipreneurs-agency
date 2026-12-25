@@ -1,0 +1,83 @@
+{
+  "source": "https://www.theaipreneurs.school/",
+  "header": [
+    {
+      "label": "AI Foundations",
+      "href": "/products/ai-foundations"
+    },
+    {
+      "label": "How it works",
+      "href": "/pages/how-it-works"
+    },
+    {
+      "label": "AI-readiness quiz",
+      "href": "/pages/quiz"
+    },
+    {
+      "label": "About",
+      "href": "/pages/about"
+    },
+    {
+      "label": "Newsletter",
+      "href": "/pages/newsletter"
+    },
+    {
+      "label": "Enroll — ₹1,999",
+      "href": "/products/ai-foundations"
+    },
+    {
+      "label": "0",
+      "href": "/cart"
+    },
+    {
+      "label": "Review cart (0) →",
+      "href": "/cart"
+    }
+  ],
+  "footer": [
+    {
+      "label": "AI Foundations",
+      "href": "/products/ai-foundations"
+    },
+    {
+      "label": "AI-readiness quiz",
+      "href": "/pages/quiz"
+    },
+    {
+      "label": "Syllabus",
+      "href": "/pages/syllabus"
+    },
+    {
+      "label": "About",
+      "href": "/pages/about"
+    },
+    {
+      "label": "How it works",
+      "href": "/pages/how-it-works"
+    },
+    {
+      "label": "Become a mentor",
+      "href": "/pages/become-a-mentor"
+    },
+    {
+      "label": "Contact",
+      "href": "/pages/contact"
+    },
+    {
+      "label": "Refund policy14-day refund, real",
+      "href": "/pages/refund"
+    },
+    {
+      "label": "FAQ",
+      "href": "/pages/faq"
+    },
+    {
+      "label": "Privacy",
+      "href": "/pages/privacy"
+    },
+    {
+      "label": "Terms",
+      "href": "/pages/terms"
+    }
+  ]
+}

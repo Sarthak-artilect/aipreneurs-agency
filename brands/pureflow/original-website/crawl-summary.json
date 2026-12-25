@@ -1,0 +1,54 @@
+{
+  "origin": "https://www.pureflowtape.com",
+  "slug": "pureflow",
+  "platform": "shopify",
+  "started": "2026-11-15T12:30:35.491Z",
+  "finished": "2026-11-15T12:38:22.843Z",
+  "requests": 169,
+  "pages": {
+    "discovered": 45,
+    "fetched": 44,
+    "failed": 1,
+    "by_type": {
+      "home": 1,
+      "page": 7,
+      "collection": 7,
+      "policy": 5,
+      "product": 9,
+      "blog": 1,
+      "other": 2,
+      "article": 12
+    }
+  },
+  "catalogue": {
+    "products": 9,
+    "collections": [
+      "Apple Watch Giveaway (6)",
+      "Deep Sleep Collection (4)",
+      "Home page (9)",
+      "Thanks! (7)",
+      "The Holy Combo (2)",
+      "Whoop Giveaway (6)"
+    ],
+    "price_range": [
+      549,
+      6499
+    ],
+    "categories": [
+      "Body Lotion"
+    ]
+  },
+  "assets": {
+    "product_images": 85,
+    "brand_media": 11,
+    "failed": 0
+  },
+  "gaps": [
+    "High: No About / Our Story page found. Founder story must come from the client or Instagram, not be written from scratch.",
+    "High: 9 products state no material. Do not invent materials; ask the client.",
+    "Medium: 9 products state no dimensions or size.",
+    "Low: 85 product images have no alt text.",
+    "Medium: 1 pages failed to load.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

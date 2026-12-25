@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>rohitkhatri.ai: concept board (stage 5)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Caveat:wght@500&display=swap">
+<style>
+:root{--volt:#FFF01F;--ink:#0D0D0D;--graphite:#4A4A48;--pencil:#3D6FD9;--signal:#FF3030;--paper:#FAFAF5;
+--skin:#D9A07F;--shade:#9C6548;--hair:#121010;--tee:#1A1A1A;
+--school:#C6F2D6;--agency:#FFD4DE;--content:#FFF01F;--dharma:#E4E0F5;--sky:#CFE4FF;--soft:#FFF8B8}
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em;line-height:1}
+.hand{font-family:Caveat,cursive;color:var(--pencil)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.kicker{font:700 12px/1 "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--graphite);margin-bottom:14px}
+.grid-paper{background-color:var(--volt);background-image:linear-gradient(rgba(61,111,217,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(61,111,217,.18) 1px,transparent 1px);background-size:28px 28px}
+/* top */
+.top{padding:56px 0 40px}
+.top h1{font-size:clamp(40px,7vw,92px);font-weight:800}
+.top p{max-width:640px;margin-top:16px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--paper)}
+.chip.done{background:var(--ink);color:var(--volt)}
+/* inking demo */
+.demo{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;padding:0 5vw}
+.name{position:relative;font-family:"Bricolage Grotesque";font-size:clamp(46px,8.4vw,128px);font-weight:800;line-height:.9}
+.name .pencil{color:transparent;-webkit-text-stroke:1.2px var(--pencil)}
+.name .inked{position:absolute;inset:0;color:var(--ink);clip-path:inset(0 calc(100% - var(--nameP,0%)) 0 0)}
+.cred{margin-top:18px;font-weight:700;font-size:clamp(14px,1.3vw,17px);max-width:420px}
+.bubble{display:inline-block;margin-top:18px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:14px}
+.figure{position:relative;height:min(78vh,620px);display:flex;align-items:flex-end;justify-content:center}
+.figure svg{height:100%;width:auto;overflow:visible}
+.ink path,.ink ellipse,.ink polygon,.ink circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--inkP,0))}
+.pencilL *{fill:none;stroke:var(--pencil);stroke-width:1.3;opacity:calc(1 - var(--fillP,0))}
+.fills{clip-path:inset(0 calc(100% - var(--fillPct,0%)) 0 0)}
+.alive .lid{animation:blink 3.6s 0.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(1);fill:var(--skin)}
+.alive .lid{transform:scaleY(0)}
+.glassesG{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.alive .glassesG{animation:push 1s .3s 1 both}
+@keyframes push{40%{transform:translateY(-7px)}100%{transform:translateY(0)}}
+.doors{position:absolute;left:5vw;right:5vw;bottom:4vh;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;pointer-events:none}
+.door{border:2px dashed var(--pencil);border-radius:14px;height:92px;position:relative;overflow:hidden;background:transparent}
+.door::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 49.4%,var(--pencil) 49.6%,transparent 50%),linear-gradient(-45deg,transparent 49.4%,var(--pencil) 49.6%,transparent 50%);opacity:.5}
+.door .fillw{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--d,0%)) 0 0);border-radius:12px;padding:12px;border:2px solid var(--ink)}
+.door b{font-family:"Bricolage Grotesque";font-size:18px;display:block}
+.door span{font-size:12px}
+.progress{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;font:700 11px "DM Sans";letter-spacing:.1em}
+.progress i{display:block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.progress i.on{background:var(--ink)}
+.note{position:absolute;font-family:Caveat;font-size:22px;color:var(--pencil)}
+@media (max-width:760px){
+ .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:72px 20px 0;align-items:start}
+ .figure{height:42vh}
+ .doors{grid-template-columns:1fr 1fr;bottom:2vh;left:16px;right:16px}
+ .door{height:58px}.door span{display:none}.door b{font-size:14px}.door .fillw{padding:8px 10px}.note{display:none}
+ .progress{display:none}
+}
+@media (prefers-reduced-motion:reduce){.demo{height:auto}.stage{position:relative;height:auto;padding:48px 5vw 160px}}
+/* concepts */
+.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:180px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--ink)}
+.card .body{padding:18px;flex:1}
+.card h3{font-size:28px;margin:6px 0 10px}
+.card ul{padding-left:18px;font-size:14px}
+.card li{margin:4px 0}
+.tag{display:inline-block;font:700 11px "DM Sans";letter-spacing:.1em;background:var(--ink);color:var(--volt);padding:4px 8px;border-radius:6px}
+.tag.alt{background:transparent;color:var(--graphite);border:1.5px solid var(--graphite)}
+.rec{outline:4px solid var(--signal);outline-offset:4px}
+@media (max-width:900px){.concepts{grid-template-columns:1fr}}
+/* storyboard */
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.scene{border:2px solid var(--ink);border-radius:14px;padding:12px;min-height:150px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.scene .n{font:800 26px "Bricolage Grotesque"}
+.scene b{font-size:14px}
+.scene em{font-style:normal;color:var(--graphite);font-size:12px;margin-top:auto}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;vertical-align:top}
+th{background:var(--ink);color:var(--volt);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media (max-width:900px){.twocol{grid-template-columns:1fr}}
+.gl{display:flex;gap:8px;margin:14px 0}
+.gl button{font:700 14px "DM Sans";padding:8px 14px;border:2px solid var(--ink);border-radius:99px;background:#fff;cursor:pointer}
+.gl button[aria-pressed=true]{background:var(--ink);color:var(--volt)}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sw{width:86px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-size:11px;background:#fff}
+.sw div{height:44px}
+.sw p{padding:4px 6px}
+footer{padding:40px 0 80px;color:var(--graphite);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="top grid-paper">
+ <div class="wrap">
+  <div class="kicker">rohitkhatri.ai · revamp engine · stage 5 of 9 · draft for approval</div>
+  <h1>Show Your Work.</h1>
+  <p>Recommended concept for Rohit's personal site. The site gets built in front of you: a pencil sketch inks, colours and comes alive as you scroll. It is drawn from his own line, "credibility shown, not claimed".</p>
+  <div class="chips">
+   <span class="chip done">0 Intake ✓</span><span class="chip done">1 Crawl + REA teardown ✓</span><span class="chip done">2 Scaffold ✓</span><span class="chip done">3 Audit ✓</span><span class="chip done">4 Research ✓</span><span class="chip done">5 Direction + motion ✓</span><span class="chip">⏸ Your approval</span><span class="chip">6 Build</span>
+  </div>
+  <p class="hand" style="margin-top:18px;font-size:24px">↓ scroll: a rough demo of the hero moment, "The Inking"</p>
+ </div>
+</header>
+
+<!-- THE INKING demo -->
+<section class="demo grid-paper" id="inking" style="padding:0">
+ <div class="stage" id="stage">
+  <div>
+   <h2 class="name"><span class="pencil">Rohit<br>Khatri</span><span class="inked" aria-hidden="true">Rohit<br>Khatri</span></h2>
+   <p class="cred">Senior Product Manager at Microsoft · TEDx speaker · UNESCO awardee · three-time founder</p>
+   <span class="bubble" id="bubble">1 of 3 · Scroll to finish the drawing.</span>
+  </div>
+  <div class="figure">
+   <svg id="rk" viewBox="0 0 400 560" aria-label="Illustrated Rohit, concept sketch">
+    <defs>
+     <clipPath id="eyeL"><ellipse cx="167" cy="224" rx="13" ry="7.5"/></clipPath>
+     <clipPath id="eyeR"><ellipse cx="233" cy="224" rx="13" ry="7.5"/></clipPath>
+    </defs>
+    <!-- pencil construction -->
+    <g class="pencilL">
+     <circle cx="200" cy="215" r="112"/>
+     <line x1="200" y1="60" x2="200" y2="560"/>
+     <line x1="80" y1="224" x2="320" y2="224"/>
+     <line x1="80" y1="300" x2="320" y2="300"/>
+     <ellipse cx="200" cy="470" rx="140" ry="60"/>
+    </g>
+    <!-- flat fills (wipe in) -->
+    <g class="fills" id="fills">
+     <path d="M70 560 L104 410 Q200 368 296 410 L330 560 Z" fill="var(--tee)"/>
+     <path d="M174 330 L226 330 L230 392 Q200 404 170 392 Z" fill="var(--shade)"/>
+     <ellipse cx="114" cy="236" rx="14" ry="23" fill="var(--skin)"/>
+     <ellipse cx="286" cy="236" rx="14" ry="23" fill="var(--skin)"/>
+     <path id="face" d="M140 148 L260 148 Q288 160 290 200 L287 282 Q272 344 200 352 Q128 344 113 282 L110 200 Q112 160 140 148 Z" fill="var(--skin)"/>
+     <path d="M262 160 Q288 172 289 210 L286 282 Q276 320 250 338 Q272 280 262 160 Z" fill="var(--shade)" opacity=".55"/>
+     <path id="beard" d="M114 246 Q116 352 200 368 Q284 352 286 246 Q276 300 244 304 Q200 290 156 304 Q124 300 114 246 Z" fill="var(--hair)"/>
+     <path d="M162 302 Q200 286 238 302 Q222 312 200 307 Q178 312 162 302 Z" fill="var(--hair)"/>
+     <path d="M186 320 Q200 329 214 320 Q200 324 186 320 Z" fill="#7D543F"/>
+     <path id="hair" d="M106 222 Q92 118 152 88 Q196 52 258 62 Q318 70 322 128 Q306 110 286 114 Q306 146 294 196 Q288 162 262 150 Q214 128 150 150 Q118 162 110 222 Z" fill="var(--hair)"/>
+     <path d="M150 92 Q186 70 238 74 Q206 80 182 98 Z" fill="#3a3330"/>
+     <path d="M146 194 L188 189 L189 200 L146 204 Z" fill="var(--hair)"/>
+     <path d="M254 194 L212 189 L211 200 L254 204 Z" fill="var(--hair)"/>
+     <ellipse cx="167" cy="224" rx="13" ry="7.5" fill="#fff"/>
+     <ellipse cx="233" cy="224" rx="13" ry="7.5" fill="#fff"/>
+     <g id="pupils"><circle cx="168" cy="225" r="4.6" fill="var(--ink)"/><circle cx="234" cy="225" r="4.6" fill="var(--ink)"/></g>
+     <rect class="lid" x="152" y="215" width="30" height="17" clip-path="url(#eyeL)"/>
+     <rect class="lid" x="218" y="215" width="30" height="17" clip-path="url(#eyeR)"/>
+    </g>
+    <!-- ink outlines (draw on) -->
+    <g class="ink">
+     <path pathLength="1" d="M106 222 Q92 118 152 88 Q196 52 258 62 Q318 70 322 128 Q306 110 286 114 Q306 146 294 196"/>
+     <path pathLength="1" d="M140 148 L260 148 Q288 160 290 200 L287 282 Q272 344 200 352 Q128 344 113 282 L110 200 Q112 160 140 148 Z"/>
+     <path pathLength="1" d="M114 246 Q116 352 200 368 Q284 352 286 246"/>
+     <path pathLength="1" d="M70 560 L104 410 Q200 368 296 410 L330 560"/>
+     <path pathLength="1" d="M174 352 L172 392 M226 352 L228 392"/>
+     <ellipse pathLength="1" cx="114" cy="236" rx="14" ry="23"/>
+     <ellipse pathLength="1" cx="286" cy="236" rx="14" ry="23"/>
+    </g>
+    <!-- glasses (owner option) -->
+    <g class="glassesG" id="glasses">
+     <g class="ink" id="g-hex">
+      <polygon pathLength="1" points="140,214 148,206 188,206 194,214 188,238 148,238"/>
+      <polygon pathLength="1" points="260,214 252,206 212,206 206,214 212,238 252,238"/>
+      <path pathLength="1" d="M194 214 Q200 208 206 214 M140 214 L112 212 M260 214 L288 212"/>
+     </g>
+     <g class="ink" id="g-round" hidden>
+      <circle pathLength="1" cx="167" cy="223" r="21"/><circle pathLength="1" cx="233" cy="223" r="21"/>
+      <path pathLength="1" d="M188 220 Q200 212 212 220 M146 219 L112 212 M254 219 L288 212"/>
+     </g>
+     <path id="glint" d="M150 212 L158 210" stroke="var(--volt)" stroke-width="3" stroke-linecap="round" opacity="0"/>
+    </g>
+   </svg>
+   <span class="note" style="right:4%;top:6%" id="note1">wave hair · beard U · glasses bar</span>
+  </div>
+  <div class="doors" id="doors">
+   <div class="door"><div class="fillw" style="background:var(--school)"><b>The AiPreneurs School</b><span>Live, mentor-led AI cohorts</span></div></div>
+   <div class="door"><div class="fillw" style="background:var(--agency)"><b>The Agency</b><span>[needs client input]</span></div></div>
+   <div class="door"><div class="fillw" style="background:var(--content);"><b>Content &amp; experiments</b><span>Instagram · YouTube</span></div></div>
+   <div class="door"><div class="fillw" style="background:var(--dharma)"><b>The Dharma Code</b><span>[needs client input]</span></div></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i data-b="0"></i>sketch<i data-b="1"></i>ink<i data-b="2"></i>colour<i data-b="3"></i>alive<i data-b="4"></i>worlds</div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="kicker">Decision 1 · concept</div>
+  <h2 style="font-size:clamp(32px,4vw,52px);margin-bottom:24px">Three concepts. One signature moment each.</h2>
+  <div class="concepts">
+   <article class="card rec">
+    <div class="art grid-paper"><svg width="200" height="140" viewBox="0 0 200 140"><rect x="20" y="20" width="70" height="100" rx="8" fill="none" stroke="#3D6FD9" stroke-dasharray="4 4" stroke-width="2"/><path d="M20 20 L90 120 M90 20 L20 120" stroke="#3D6FD9" stroke-width="1"/><rect x="110" y="20" width="70" height="100" rx="8" fill="#C6F2D6" stroke="#0D0D0D" stroke-width="3"/><text x="145" y="76" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="16">INKED</text><path d="M93 70 L107 70" stroke="#0D0D0D" stroke-width="3" marker-end=""/></svg></div>
+    <div class="body"><span class="tag">A · RECOMMENDED</span><h3>Show Your Work</h3>
+     <ul><li><b>Moment:</b> The Inking: sketch → ink → colour → alive, then 4 worlds fill in by screen 2</li><li><b>From:</b> "credibility shown, not claimed" and "you can show your work" (his own lines)</li><li><b>Pages:</b> SHIPPED stamps, Hype Filter, The Lift (worlds), The Shadow Board (free tools)</li><li><b>Keeps his brand:</b> Instagram yellow + ink, made bright</li></ul></div>
+   </article>
+   <article class="card">
+    <div class="art" style="background:var(--sky)"><svg width="160" height="140" viewBox="0 0 160 140"><circle cx="80" cy="70" r="56" fill="none" stroke="#0D0D0D" stroke-width="3"/><g font-family="DM Sans" font-weight="700" font-size="10" text-anchor="middle"><text x="80" y="22">THINK</text><text x="134" y="62">BUILD</text><text x="116" y="122">LEARN</text><text x="44" y="122">SHARE</text><text x="26" y="62">REPEAT</text></g><circle cx="80" cy="14" r="5" fill="#FF3030"/></svg></div>
+    <div class="body"><span class="tag alt">B</span><h3>The Loop</h3>
+     <ul><li><b>Moment:</b> a 5-station dial rotates as you scroll; Rohit walks its rim</li><li><b>From:</b> Think. Build. Learn. Share. Repeat.</li><li><b>Risk:</b> 5 stations ≠ 4 worlds; text on a ring reads badly on phones</li></ul></div>
+   </article>
+   <article class="card">
+    <div class="art" style="background:var(--dharma)"><svg width="160" height="140" viewBox="0 0 160 140"><circle cx="80" cy="150" r="90" fill="#C6F2D6" stroke="#0D0D0D" stroke-width="3"/><rect x="72" y="36" width="16" height="26" rx="4" fill="#0D0D0D"/><circle cx="80" cy="30" r="9" fill="#D9A07F" stroke="#0D0D0D" stroke-width="2"/><circle cx="30" cy="30" r="8" fill="#FFF01F" stroke="#0D0D0D" stroke-width="2"/></svg></div>
+    <div class="body"><span class="tag alt">C</span><h3>Small Planet</h3>
+     <ul><li><b>Moment:</b> scroll turns each world over the horizon of a tiny planet</li><li><b>From:</b> the brief's "four worlds" structure</li><li><b>Risk:</b> weakest personal evidence; needs canvas/WebGL to look right on phones</li></ul></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section style="background:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+ <div class="wrap twocol">
+  <div>
+   <div class="kicker">Decision 2 · the character's glasses</div>
+   <h2 style="font-size:40px">Illustrated Rohit</h2>
+   <p style="margin-top:10px">Original hand-built SVG drawing, not traced and not borrowed from Nesil's character. He should read as Rohit from three shapes, even in silhouette: <b>the hair wave, the beard U, the glasses bar</b>. Try the options on the drawing above:</p>
+   <div class="gl" role="group" aria-label="Glasses option">
+    <button data-g="hex" aria-pressed="true">Hexagon (his photo)</button>
+    <button data-g="round" aria-pressed="false">Round (brief)</button>
+    <button data-g="none" aria-pressed="false">None</button>
+   </div>
+   <p class="hand" style="font-size:20px">Only 1 of his 7 photos has glasses (hexagon sunglasses). This drawing is a rough concept; the production rig gets ~70 paths and 8 props.</p>
+  </div>
+  <table>
+   <tr><th>Chapter</th><th>Pose</th></tr>
+   <tr><td>Think (hero)</td><td>Sketch → blinks, pushes glasses up</td></tr>
+   <tr><td>Build</td><td>Walks the drafting table, stamps SHIPPED</td></tr>
+   <tr><td>Learn</td><td>Arms folded, brow rises at each struck hype word</td></tr>
+   <tr><td>Share</td><td>Holds a book / wrench / mic / lamp per world</td></tr>
+   <tr><td>Open</td><td>Takes a tool off the pegboard</td></tr>
+   <tr><td>Beyond</td><td>Cross-legged, eyes closed, colour drains to pencil</td></tr>
+   <tr><td>Repeat</td><td>Offers you the pencil: Learn · Build · Collaborate · Talk</td></tr>
+  </table>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="kicker">Storyboard · home · ~13 phone screens · every scene has a phone version</div>
+  <h2 style="font-size:clamp(32px,4vw,52px);margin-bottom:24px">Seven chapters, one story.</h2>
+  <div class="board">
+   <div class="scene grid-paper"><span class="n">00</span><b>Think</b>The Inking. Four worlds fill in by screen 2.<em>Phone: same beats; doors in a 2×2</em></div>
+   <div class="scene" style="background:var(--paper)"><span class="n">01</span><b>Build</b>Ventures ink in on a drafting table; red SHIPPED stamp on verified ones.<em>Phone: one card per screen</em></div>
+   <div class="scene" style="background:var(--sky)"><span class="n">02</span><b>Learn</b>The Hype Filter strikes through "game-changer", "supercharge"…<em>Phone: one strike per word as it scrolls</em></div>
+   <div class="scene" style="background:var(--soft)"><span class="n">03</span><b>Share</b>Four world bands + the creator rail of reels.<em>Phone: full-width bands, snap rail</em></div>
+   <div class="scene" style="background:var(--school)"><span class="n">04</span><b>Open</b>Pegboard of free tools; each lifts off its painted outline.<em>Phone: 2-column board, bottom sheet</em></div>
+   <div class="scene" style="background:var(--dharma)"><span class="n">05–06</span><b>Beyond → Repeat</b>Colour drains to pencil (Dharma side), then he offers you the pencil.<em>Phone: four thumb-zone buttons</em></div>
+  </div>
+  <div class="twocol" style="margin-top:28px">
+   <table>
+    <tr><th>Page</th><th>Signature moment</th></tr>
+    <tr><td>Home</td><td>The Inking</td></tr>
+    <tr><td>/collections/worlds</td><td>The Lift: four floors, doors open on each world</td></tr>
+    <tr><td>/products/open-workshop</td><td>The Shadow Board: free tools lift off a pegboard</td></tr>
+   </table>
+   <table>
+    <tr><th>Beat the reference</th><th>Ref</th><th>Ours</th></tr>
+    <tr><td>Phone</td><td>"Use a bigger screen" banner</td><td>Full parity, gated</td></tr>
+    <tr><td>Mobile speed</td><td>65 · LCP 6.4 s</td><td>≥ 85 · LCP &lt; 2.5 s</td></tr>
+    <tr><td>Work / worlds</td><td>74% down the page</td><td>Screen 2</td></tr>
+    <tr><td>Contact</td><td>Email only</td><td>Learn · Build · Collaborate · Talk</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section style="background:#fff;border-top:2px solid var(--ink)">
+ <div class="wrap twocol">
+  <div>
+   <div class="kicker">Decision 3 · palette</div>
+   <h2 style="font-size:40px">Yellow + ink, bright</h2>
+   <p style="margin-top:10px"><b>Option A (recommended):</b> his Instagram yellow and ink stay constant, with 5 light tints, one per chapter. <b>Option B:</b> strictly yellow, ink and paper; chapters told apart by pattern only.</p>
+   <div class="swatches">
+    <div class="sw"><div style="background:var(--volt)"></div><p>#FFF01F volt</p></div>
+    <div class="sw"><div style="background:var(--ink)"></div><p>#0D0D0D ink</p></div>
+    <div class="sw"><div style="background:var(--paper)"></div><p>#FAFAF5 paper</p></div>
+    <div class="sw"><div style="background:var(--sky)"></div><p>#CFE4FF learn</p></div>
+    <div class="sw"><div style="background:var(--school)"></div><p>#C6F2D6 open</p></div>
+    <div class="sw"><div style="background:var(--agency)"></div><p>#FFD4DE agency</p></div>
+    <div class="sw"><div style="background:var(--dharma)"></div><p>#E4E0F5 beyond</p></div>
+    <div class="sw"><div style="background:var(--signal)"></div><p>#FF3030 stamp</p></div>
+   </div>
+  </div>
+  <div>
+   <div class="kicker">Needed from Rohit (no blocker for the prototype)</div>
+   <table>
+    <tr><th>#</th><th>Item</th></tr>
+    <tr><td>1</td><td>Career timeline with years; "three-time founder" vs "2 startups, 1 exit"; Upscalio role</td></tr>
+    <tr><td>2</td><td>Agency name, URL, services</td></tr>
+    <tr><td>3</td><td>GitHub links: Claude Code setup, AI video editing, templates</td></tr>
+    <tr><td>4</td><td>YouTube link + ~6 videos to feature</td></tr>
+    <tr><td>5</td><td>Is thedharmacode.in live? (did not load)</td></tr>
+    <tr><td>6</td><td>Real audience numbers (45,000+ vs 2,499 conflict); until then none shown</td></tr>
+    <tr><td>7</td><td>TEDx talk link, UNESCO award name + year, contact email</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Private concept board · draft · facts only from verified sources; gaps shown as [needs client input]. Reference studied: nesilnoble.com (techniques only, nothing copied).</div></footer>
+
+<script>
+(function(){
+ var demo=document.getElementById('inking'),stage=document.getElementById('stage'),rk=document.getElementById('rk');
+ var doors=[].slice.call(document.querySelectorAll('.door .fillw')),dots=[].slice.call(document.querySelectorAll('.progress i'));
+ var bubble=document.getElementById('bubble'),glint=document.getElementById('glint');
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
+ function set(p){
+  stage.style.setProperty('--nameP',(seg(p,0,.22)*100)+'%');
+  rk.style.setProperty('--inkP',seg(p,.05,.45));
+  var f=seg(p,.45,.62);rk.style.setProperty('--fillP',f);
+  document.getElementById('fills').style.setProperty('--fillPct',(f*100)+'%');
+  var alive=p>=.68;rk.classList.toggle('alive',alive);glint.style.opacity=alive?1:0;
+  doors.forEach(function(d,i){d.style.setProperty('--d',(seg(p,.78+i*.04,.86+i*.04)*100)+'%')});
+  var beat=p<.05?0:p<.45?1:p<.62?2:p<.78?3:4;dots.forEach(function(d,i){d.classList.toggle('on',i<=beat)});
+  bubble.textContent=p<.45?'1 of 3 · Scroll to finish the drawing.':p<.78?'2 of 3 · Hi. I build things, then show the work.':'3 of 3 · Pick a world.';
+ }
+ if(reduce){set(1);}else{
+  var tick=false;function on(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var r=demo.getBoundingClientRect();var p=-r.top/(r.height-innerHeight);set(Math.min(1,Math.max(0,p)))})}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+ }
+ // eyes follow pointer / last tap
+ var pupils=document.getElementById('pupils');
+ addEventListener('pointermove',function(e){var b=rk.getBoundingClientRect();var dx=(e.clientX-(b.left+b.width/2))/b.width,dy=(e.clientY-(b.top+b.height*.4))/b.height;pupils.setAttribute('transform','translate('+Math.max(-6,Math.min(6,dx*12))+' '+Math.max(-3,Math.min(3,dy*8))+')')},{passive:true});
+ // glasses option
+ document.querySelectorAll('.gl button').forEach(function(btn){btn.addEventListener('click',function(){
+  var g=btn.dataset.g;document.querySelectorAll('.gl button').forEach(function(x){x.setAttribute('aria-pressed',x===btn)});
+  document.getElementById('g-hex').hidden=g!=='hex';document.getElementById('g-round').hidden=g!=='round';glint.style.display=g==='none'?'none':'';
+ })});
+})();
+</script>
+</body>
+</html>

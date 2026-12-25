@@ -1,0 +1,130 @@
+/* Base: reset, surfaces, focus, utilities shared by every section. Uses only the variables in tokens.css. */
+/* In a layer: the eager section imports land before this file in the bundle, so section rules must win by layer, not order. */
+@layer base {
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--cream); color: var(--ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100svh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3, h4 { overflow-wrap: break-word; font-family: var(--sans); font-weight: var(--w-head); letter-spacing: var(--track); line-height: 1.1; }
+p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+::selection { background: var(--ink); color: var(--bg); }
+
+/* Focus: always visible for keyboard users. */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.skip-link {
+  position: fixed; left: 16px; top: 16px; z-index: calc(var(--z-toast) + 1);
+  padding: 12px 16px; background: var(--night); color: #fff;
+  font: 500 var(--fs-sm)/1 var(--body); border-radius: var(--radius-pill);
+  transform: translateY(-200%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Layout helpers */
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Type */
+/* Type (v6.2, Artilect's own system): Inter ExtraLight 200 headings with tracking-tight and leading 1.1, Inter 400 body, Inter 500 buttons,
+   Geist Mono uppercase (tracking .18em) for eyebrows, labels, captions, counters, pins and step numbers. Display caps (the three service
+   names, the enquiry plate, the plate numbers) are Inter too, set per section. */
+.t-h2 { font: var(--w-head) var(--fs-h2)/1.1 var(--sans); letter-spacing: var(--track); text-transform: none; color: var(--teal-deep); } /* v6 §2 */
+.t-statement { font: var(--w-head) var(--fs-statement)/1.12 var(--sans); letter-spacing: var(--track); }
+.t-line { font: var(--w-head) var(--fs-meaning)/1.12 var(--sans); letter-spacing: var(--track); }
+.t-body { font: 400 var(--fs-lg)/1.6 var(--body); }
+.t-value { font: 500 15px/1.5 var(--body); }
+.t-cap, .t-mono { font: 400 12px/1.6 var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--ink-soft); }
+.t-lead { font: 400 var(--fs-lg)/1.55 var(--body); color: var(--ink-soft); }
+
+/* Buttons: Kiln pill with a white label, 52 px tall (white on Kiln 4.99:1) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 28px; white-space: nowrap;
+  border-radius: var(--radius-pill);
+  font: 500 15px/1 var(--body);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.btn:active { transform: scale(.97); }
+.btn--solid { background: var(--metal); color: var(--btn-label); }
+.btn--solid:hover { background: color-mix(in oklab, var(--metal) 84%, var(--bg)); }
+.arrow { width: 1.1em; height: .8em; flex: none; }
+.btn .arrow { transition: transform var(--t-fast) var(--ease-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+.link-line { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 500 15px/1 var(--body); border-bottom: 1px solid currentColor; }
+
+/* Reveal states: only hidden when JS + motion are available, so content never disappears. */
+html.motion-ok [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); }
+html.motion-ok [data-reveal].is-in { opacity: 1; transform: none; transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.word > span { display: inline-block; will-change: transform; }
+
+/* Media ground while a photo loads */
+.lq { background-size: cover; background-position: center; }
+
+/* Loop media: poster <img> under a <video>; in live mode the video fades in on `playing` (loopSolo) */
+.loop { position: relative; overflow: hidden; background: var(--sand); }
+.loop img, .loop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.loop picture { position: absolute; inset: 0; }
+html.live .loop video { opacity: 0; transition: opacity var(--loop-fade, 400ms) linear; }
+html.live .loop video.is-playing { opacity: 1; }
+.chip {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
+  border-radius: var(--radius-pill); background: var(--glass); color: var(--umber); font: 500 14px/1 var(--body); /* a button: Inter 500 */
+}
+.chip::before { content: ""; width: 0; height: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.chip[aria-pressed="true"]::before { width: 8px; height: 10px; border: 0; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+button.chip { min-height: 44px; }
+.chip[hidden] { display: none; }
+
+/* Snap rail, shared by Work and Films */
+.rail {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+}
+ul.rail[role="list"] { padding: 0 var(--gutter) 8px; } /* beats ul[role="list"] { padding: 0 } */
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; flex: none; }
+.rail-nav { display: none; gap: 8px; }
+.rail-nav__btn { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 18px; transition: opacity var(--t-fast) var(--ease-out); }
+.rail-nav__btn:disabled { opacity: .3; cursor: default; }
+@media (min-width: 768px) { .rail { gap: 24px; } .rail-nav { display: flex; } }
+
+/* Toast kept for lib/ui.js */
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: var(--z-toast);
+  translate: -50% 0; padding: 12px 24px; border-radius: var(--radius-pill);
+  background: var(--night); color: #fff; font: 500 var(--fs-xs)/1.3 var(--body);
+  max-width: calc(100vw - 32px); text-align: center; opacity: 0; pointer-events: none;
+  transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.toast.is-on { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 1ms !important; }
+}
+
+}

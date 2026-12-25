@@ -1,0 +1,35 @@
+/* Board header (sell-plan pass): a compact ebony strip, ≤ 0.25 screen. Eyebrow, H1 + count, the four jump chips in
+   one row. No animation holds the H1. */
+.bhead { position: relative; background: var(--ebony); color: var(--ivory); padding-block: 10px 10px; overflow: clip; }
+.bhead__in { display: grid; gap: 6px; }
+.bhead__eyebrow { display: flex; flex-wrap: wrap; gap: 0 .6em; margin: 0; font-size: 11px; }
+.bhead__eyebrow .t-soft { letter-spacing: .08em; color: var(--ink-soft); }
+.bhead__row { display: flex; align-items: center; justify-content: space-between; gap: 4px var(--s-4); }
+.bhead__title { margin: 0; font: 700 clamp(40px, 7vw, 96px)/1 var(--display); letter-spacing: -.03em; white-space: nowrap; }
+.bhead__title .pnote { font-size: .28em; vertical-align: super; }
+.bhead__count { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; }
+.bhead__n { font: 500 clamp(22px, 3vw, 32px)/.9 var(--mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.bhead__of { display: grid; gap: 0; max-width: none; font: 400 11px/1.35 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+.bhead__ln { white-space: nowrap; }
+
+/* ---- Jump chips: one row ---- */
+.bb__chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.bb__chips li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.bb__chip { position: relative; display: grid; align-content: center; gap: 2px; min-height: 44px; padding: 5px 10px;
+  color: var(--ivory); transition: background-color var(--t-fast) linear; }
+.bb__chip:hover { background: #1D1D1E; }
+.bb__chip:focus-visible { outline-offset: -3px; outline-color: var(--orion-lit); }
+.bb__n { display: none; font: 500 16px/1 var(--mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.bb__name { font: 500 11px/1.25 var(--mono); letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+@media (min-width: 768px) {
+  .bb__chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bhead { padding-block: 16px; }
+  .bhead__in { gap: 10px; }
+      .bb__chip { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; }
+  .bb__n { display: block; font-size: 20px; }
+  .bb__name { font-size: 12px; letter-spacing: .06em; -webkit-line-clamp: 2; }
+}
+@media (max-width: 599px) { .bhead__title { font-size: 34px; } .bhead__of { font-size: 10.5px; letter-spacing: 0; } .bhead__row { gap: 4px 8px; flex-wrap: wrap; } }

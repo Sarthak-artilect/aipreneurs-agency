@@ -1,0 +1,46 @@
+/* Viralfind v5: Rohit's V13.5.1 look system on v4's data (design/OWNER-REVIEW-2026-12-01.md). Inter, white with Electric
+   Cobalt, pale and navy bands, gradient frames with a hairline, soft blue shadows, pill buttons, tight display type. */
+@font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%; }
+:root {
+  --bg: #ffffff; --paper: #f3f6fc; --tint: #eaf0ff;
+  --ink: #10151d; --ink-soft: #596577; --line: #dfe5f0; --bar: #c9d6ff;
+  --brand: #315eea; --brand-deep: #234bd5; --brand-tint: var(--tint);
+  /* navy bands (V11 --dark, V13.5.1 gradients) */
+  --dark: #101b36; --dark-2: #16244a; --dark-3: #1c2d5c; --dark-line: #2a3a66; --dark-ink: #ffffff; --dark-soft: #b7c1d6;
+  --stage: var(--dark); --stage-2: var(--dark-2); --stage-3: var(--dark-3); --stage-line: var(--dark-line); --stage-ink: var(--dark-ink); --stage-soft: var(--dark-soft); --brand-lit: #8eabff;
+  --glow: #c9d6ff;
+  /* the product frames: V13.5.1 hero visual */
+  --frame: linear-gradient(145deg, #17284f, #0b1428); --frame-line: #304579;
+  /* starter names */
+  --metal: var(--brand); --haze: var(--paper); --accent-line: var(--brand); --focus: var(--brand);
+  --glass: rgb(255 255 255 / .92);
+  /* type: one family, like the drafts */
+  --body: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --display: var(--body);
+  --mono: var(--body);
+  --radius-stage: 24px; --radius-panel: 18px; --radius-card: 14px; --radius-pill: 999px; --radius-tile: 12px; --radius-window: 26px;
+  --shadow-card: 0 8px 26px rgb(21 46 104 / .06);
+  --shadow-float: 0 24px 65px rgb(38 62 121 / .16);
+  --shadow-frame: 0 24px 65px rgb(38 62 121 / .18);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 200ms; --t-base: 500ms; --t-slow: 900ms;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --section-y: clamp(64px, 6.5vw, 88px);
+  --max: 1232px;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+  --fs-xs: 14px; --fs-sm: 15px; --fs-base: 16px;
+  --fs-lg: clamp(17px, .5vw + 15px, 20px);
+  --fs-h4: clamp(17px, .4vw + 15px, 20px);
+  --fs-h3: clamp(20px, 1vw + 15px, 25px);
+  --fs-h2: clamp(36px, 4.1vw, 60px);
+  --fs-h1: clamp(46px, 7.5vw, 108px);
+}
+/* Navy band: the drafts' dark sections, a soft vertical gradient. Cards inside stay white. */
+[data-ground="stage"] {
+  --bg: var(--dark); --ink: var(--dark-ink); --ink-soft: var(--dark-soft); --line: var(--dark-line); --paper: var(--dark-2);
+  --focus: var(--brand-lit); --accent-line: var(--brand-lit); --brand-tint: var(--dark-3);
+  position: relative; background: linear-gradient(180deg, #0a1538 0%, #101b36 55%, #0d1a46 100%); color: var(--dark-ink);
+}

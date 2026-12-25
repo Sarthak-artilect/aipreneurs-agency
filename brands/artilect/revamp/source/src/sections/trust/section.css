@@ -1,0 +1,36 @@
+/* Trust (§5.10): Cream. Logos, two stats, the delivered sentence, two testimonials verbatim, the founder in a square frame */
+.trust { position: relative; z-index: 3; background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.trust__in { padding-block: 72px 80px; display: grid; gap: 56px; }
+.logos__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 12px; align-items: center; justify-items: center; margin-top: 28px; }
+.logos__row li { display: flex; justify-content: center; }
+.logos__row img { max-width: 100%; }
+.logos__mug { font: 600 26px/1 var(--body); letter-spacing: -.01em; grid-column: 2; }
+.trust__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 36px; border-top: 2px solid var(--ochre); }
+.stat b { display: block; font: var(--w-head) var(--fs-figure)/1 var(--sans); letter-spacing: var(--track); }
+.stat span { display: block; margin-top: 10px; font: 400 12px/1.5 var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; }
+.trust__sentence { grid-column: 1 / -1; font: var(--w-head) 24px/1.25 var(--sans); letter-spacing: var(--track); }
+.trust__quotes { display: grid; gap: 44px; }
+.quote { display: grid; gap: 14px; }
+.quote__short { font: var(--w-head) var(--fs-quote)/1.2 var(--sans); letter-spacing: var(--track); }
+.quote__long { font: 400 16px/1.6 var(--body); }
+.quote__more { margin-top: 8px; }
+.quote__more summary { font-weight: 500; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.quote__more p { margin-top: 4px; }
+.quote .t-cap b { font-weight: 500; color: var(--ink); }
+.founder { display: grid; gap: 24px; }
+.founder__img { width: min(240px, 70%); aspect-ratio: 1; overflow: hidden; background: var(--sand); }
+.founder__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.founder__text { display: grid; gap: 14px; align-content: center; justify-items: start; }
+.founder__quote { font: var(--w-head) 26px/1.2 var(--sans); letter-spacing: var(--track); }
+@media (min-width: 768px) {
+  .trust__in { padding-block: 128px; gap: 96px; }
+  .logos__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: 56px; }
+  .logos__mug { font-size: 38px; }
+  .trust__stats { grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(40px, 5vw, 96px); align-items: end; padding-top: 56px; }
+  .trust__sentence { grid-column: auto; font-size: clamp(26px, 2.22vw, 42px); }
+  .trust__quotes { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
+  .quote__long { font-size: 17px; }
+  .founder { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(48px, 7vw, 120px); align-items: center; }
+  .founder__img { width: 100%; }
+  .founder__quote { font-size: clamp(30px, 2.78vw, 53px); }
+}

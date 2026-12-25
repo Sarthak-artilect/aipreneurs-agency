@@ -1,0 +1,38 @@
+.slay__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.look { position: relative; margin: 0; }
+.look__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card); background: var(--haze) var(--lqip, none) center / cover no-repeat; }
+.look__media img { width: 100%; height: 100%; object-fit: cover; }
+.look__spot {
+  position: absolute; z-index: 2; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.look__spot::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--haze); box-shadow: 0 0 0 5px color-mix(in oklab, var(--haze) 45%, transparent); }
+.look__spot::after { content: "+"; position: absolute; font: 700 18px/1 var(--body); color: var(--angel-deep); }
+.look__spot[aria-expanded="true"]::after { content: "×"; }
+.look__pop {
+  position: absolute; z-index: 3; left: var(--s-3); right: var(--s-3); bottom: var(--s-3);
+  display: grid; gap: var(--s-3); padding: var(--s-3); border-radius: 16px; background: var(--haze);
+  box-shadow: 0 14px 30px -18px rgb(31 20 32 / .55);
+}
+.look__pop[hidden] { display: none; }
+.look__poptext { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-3); align-items: center; line-height: 1.35; }
+.look__thumb { width: 56px; aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: 10px; }
+.look__name { font: 800 22px/1.1 var(--display); font-variation-settings: "wdth" 130, "wght" 800; }
+.look__add { width: 100%; }
+.look__cap { margin-top: var(--s-2); }
+
+/* print names large in the SLAY rail */
+.chapter--slay .card__name { font: 800 20px/1.1 var(--display); font-variation-settings: "wdth" 125, "wght" 800; }
+
+@media (min-width: 1024px) {
+  .slay__body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .look { position: sticky; top: 100px; }
+  /* .hrail.hrail: chapter.css ships in a shared CSS chunk that loads after this one, so match its specificity + 1 */
+  .slay__rail .hrail.hrail { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .slay__rail .hrail > li:nth-child(n + 7):not(.hrail__end) { display: none; }
+  .slay__rail .hrail__endlink { aspect-ratio: auto; min-height: 120px; }
+  .slay__rail .hrail__end { grid-column: 1 / -1; }
+  .slay__rail .rail-nav { display: none; }
+}
+/* Phone: a square crop of the look keeps the chapter short; the dot (50 % / 47 %) stays on her tee under a centred crop. */
+@media (max-width: 767px) { .look__media { aspect-ratio: 1; } }

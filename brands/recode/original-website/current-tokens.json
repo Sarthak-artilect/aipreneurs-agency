@@ -1,0 +1,378 @@
+{
+  "stylesheets": [
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/grid.css?v=110776282767031809871788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/base.css?v=95603483952321910361788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/modules.css?v=99818029341353796831788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/vendor.css?v=3901215515505418141788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/grid.css?v=110776282767031809871788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/base.css?v=95603483952321910361788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/modules.css?v=99818029341353796831788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/search.css?v=69655803015470906401788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/cart.css?v=157182172988210690801788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/vendor.css?v=3901215515505418141788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/custom-style.css?v=17041353022878122931788953148",
+    "https://shop.recodestudios.com/cdn/shop/t/43/assets/custom.css?v=144983686735163321031788953148"
+  ],
+  "css_bytes": 316321,
+  "color_vars": {
+    "--color-background": "255,255,255",
+    "--gradient-background": "#ffffff",
+    "--color-foreground": "0,0,0",
+    "--color-foreground-secondary": "102,102,102",
+    "--color-button": "29,22,108",
+    "--color-button-text": "255,255,255",
+    "--color-outline-button": "255,255,255",
+    "--color-outline-button-text": "0,0,0",
+    "--color-secondary-button": "255,255,255",
+    "--color-secondary-button-text": "29,22,108",
+    "--color-border": "230,230,230",
+    "--color-price-sale": "224,43,43",
+    "--color-price-regular": "102,102,102",
+    "--color-form-field": "255,255,255",
+    "--color-form-field-text": "34,34,34",
+    "--color-tooltip": "29,22,108",
+    "--color-tooltip-text": "255,255,255",
+    "--color-primary": "255,199,202",
+    "--color-success": "#3a8735",
+    "--color-warning": "#ff706b",
+    "--color-info": "#959595",
+    "--jdgm-primary-color": "#993391",
+    "--jdgm-secondary-color": "#f5edf3",
+    "--jdgm-star-color": "#993391",
+    "--jdgm-write-review-text-color": "white",
+    "--jdgm-write-review-bg-color": "#993391",
+    "--jdgm-paginate-color": "#993391",
+    "--jdgm-reviewer-name-color": "#993391",
+    "--jdgm-snippet-card-color": "#fff",
+    "--jdgm-snippet-text-color": "#000",
+    "--jdgm-snippet-lighter-text-color": "#7B7B7B",
+    "--jdgm-snippet-star-color": "#993391",
+    "--jdgm-snippet-arrows-bg-color": "#fff",
+    "--jdgm-snippet-arrows-color": "#000",
+    "--quinn_loader_color": "#e6e4eb",
+    "--foxkit-text-color": "#666666",
+    "--foxkit-heading-text-color": "#000000",
+    "--foxkit-prices-color": "#000000",
+    "--foxkit-badge-color": "#DA3F3F",
+    "--foxkit-border-color": "#ebebeb",
+    "--background": "#F9D3E8",
+    "--text-color": "#2C414C",
+    "--coupon-code-color": "#cc0f99",
+    "--coupon-border-color": "#cc0f99",
+    "--m-box-shadow-color": "rgba(0,0,0,.1)",
+    "--swiper-theme-color": "#007aff",
+    "--color-progress-bg": "#2aa42a !important"
+  },
+  "font_vars": {
+    "--font-stack-header": "'M-Heading-Font'",
+    "--font-weight-header": "600",
+    "--font-stack-body": "'M-Body-Font'",
+    "--font-weight-body": "500",
+    "--font-base-size": "16",
+    "--font-base-small-size": "14",
+    "--font-btn-size": "16px",
+    "--font-btn-weight": "600",
+    "--font-h1-desktop": "60",
+    "--font-h1-tablet": "42",
+    "--font-h1-mobile": "36",
+    "--font-h2-desktop": "42",
+    "--font-h2-tablet": "33",
+    "--font-h2-mobile": "29",
+    "--font-h3-desktop": "36",
+    "--font-h3-tablet": "28",
+    "--font-h3-mobile": "25",
+    "--font-h4-desktop": "24",
+    "--font-h4-tablet": "19",
+    "--font-h4-mobile": "19",
+    "--font-h5-desktop": "18",
+    "--font-h5-mobile": "16",
+    "--font-h6-desktop": "16",
+    "--font-h6-mobile": "16"
+  },
+  "spacing_vars": {
+    "--btn-letter-spacing": "0px",
+    "--header-letter-spacing": "0px",
+    "--page-width": "1370px",
+    "--toggle-spacing": "10px",
+    "--section-padding-top-laptop": "calc(var(--section-padding-top) * .8)",
+    "--section-padding-bottom-laptop": "calc(var(--section-padding-bottom) * .8)",
+    "--section-padding-top-tablet": "calc(var(--section-padding-top) * .6)",
+    "--section-padding-bottom-tablet": "calc(var(--section-padding-bottom) * .6)",
+    "--min-section-padding-top": "12px",
+    "--column-gap": "8px",
+    "--column-gap-mobile": "8px",
+    "--row-gap": "8px",
+    "--row-gap-mobile": "8px",
+    "--min-section-padding-bottom": "30px",
+    "--m-section-gap": "30px"
+  },
+  "radius_vars": {
+    "--btn-border-radius": "50px",
+    "--inputs-radius": "50px",
+    "--badge-radius": "40px",
+    "--boxed-radius": "0px",
+    "--product-card-corner-radius": "10px",
+    "--collection-card-corner-radius": "0px",
+    "--article-card-corner-radius": "0px",
+    "--corner-radius": "0px",
+    "--jdgm-border-radius": "0",
+    "--jdgm-snippet-border-radius": "8px",
+    "--foxkit-border-radius-btn": "4px",
+    "--border-radius": "0",
+    "--toggle-border-radius": "50px"
+  },
+  "button_vars": {
+    "--color-button": "29,22,108",
+    "--color-button-text": "255,255,255",
+    "--color-outline-button": "255,255,255",
+    "--color-outline-button-text": "0,0,0",
+    "--color-secondary-button": "255,255,255",
+    "--color-secondary-button-text": "29,22,108",
+    "--btn-letter-spacing": "0px",
+    "--btn-border-radius": "50px",
+    "--btn-border-width": "1px",
+    "--btn-line-height": "27px",
+    "--font-btn-size": "16px",
+    "--font-btn-weight": "600",
+    "--foxkit-border-radius-btn": "4px",
+    "--foxkit-height-btn": "45px",
+    "--foxkit-btn-primary-bg": "#212121",
+    "--foxkit-btn-primary-text": "#FFFFFF",
+    "--foxkit-btn-primary-hover-bg": "#000000",
+    "--foxkit-btn-primary-hover-text": "#FFFFFF",
+    "--foxkit-btn-secondary-bg": "#FFFFFF",
+    "--foxkit-btn-secondary-text": "#000000",
+    "--foxkit-btn-secondary-hover-bg": "#000000",
+    "--foxkit-btn-secondary-hover-text": "#FFFFFF",
+    "--button-transform": "calc(var(--nav-transform) + var(--m-swiper-container-offset-top))",
+    "--m-button-size": "44px"
+  },
+  "font_faces": [
+    "M-Heading-Font",
+    "M-Body-Font",
+    "JudgemeStar",
+    "swiper-icons"
+  ],
+  "font_families_used": [
+    [
+      "'JudgemeStar'",
+      4
+    ],
+    [
+      "var(--font-stack-body)",
+      3
+    ],
+    [
+      "var(--font-stack-header)",
+      3
+    ],
+    [
+      "M-Heading-Font",
+      2
+    ],
+    [
+      "M-Body-Font",
+      2
+    ],
+    [
+      "Helvetica",
+      2
+    ],
+    [
+      "inherit",
+      2
+    ],
+    [
+      "Codec Pro,sans-serif",
+      2
+    ],
+    [
+      "swiper-icons",
+      2
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#000",
+      40
+    ],
+    [
+      "#fff",
+      36
+    ],
+    [
+      "#993391",
+      20
+    ],
+    [
+      "#c0fff8",
+      12
+    ],
+    [
+      "#ffffff",
+      9
+    ],
+    [
+      "#000000",
+      9
+    ],
+    [
+      "#ddd",
+      7
+    ],
+    [
+      "#eee",
+      6
+    ],
+    [
+      "#f229a0",
+      6
+    ],
+    [
+      "#ebebeb",
+      5
+    ],
+    [
+      "#2c414c",
+      5
+    ],
+    [
+      "#da3f3f",
+      4
+    ],
+    [
+      "#cc0f99",
+      4
+    ],
+    [
+      "#555",
+      4
+    ],
+    [
+      "#f5f5f5",
+      4
+    ],
+    [
+      "#dcdcdc",
+      4
+    ],
+    [
+      "#f9f9f9",
+      4
+    ],
+    [
+      "#ec008c",
+      4
+    ],
+    [
+      "#333",
+      4
+    ],
+    [
+      "#e40980",
+      3
+    ],
+    [
+      "#f5edf3",
+      2
+    ],
+    [
+      "#7b7b7b",
+      2
+    ],
+    [
+      "#ccc",
+      2
+    ],
+    [
+      "#d39e59",
+      2
+    ],
+    [
+      "#eb0093",
+      2
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "12px",
+      11
+    ],
+    [
+      "14px",
+      11
+    ],
+    [
+      "20px",
+      8
+    ],
+    [
+      "18px",
+      8
+    ],
+    [
+      "16px",
+      7
+    ],
+    [
+      "0",
+      6
+    ],
+    [
+      "40px",
+      4
+    ],
+    [
+      "calc(var(--font-base-size, 16)*1px)",
+      4
+    ],
+    [
+      "30px",
+      4
+    ],
+    [
+      "60px",
+      4
+    ],
+    [
+      "calc(var(--font-base-size, 16) * 1px)",
+      2
+    ],
+    [
+      "15px",
+      2
+    ],
+    [
+      "10px",
+      2
+    ],
+    [
+      "1em",
+      2
+    ],
+    [
+      "80%",
+      2
+    ],
+    [
+      "100%",
+      2
+    ],
+    [
+      "var(--font-btn-size, 1rem)",
+      2
+    ],
+    [
+      "calc(var(--font-base-size, 16)*1px*.75)",
+      2
+    ],
+    [
+      "calc(var(--font-base-size, 16)*1px*.875)",
+      2
+    ],
+    [
+      "calc(var(--font-base-size, 16)*1px*1.125)",
+      2
+    ]
+  ]
+}

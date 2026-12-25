@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "brand": "Recode Studios",
+  "mode": "revamp",
+  "category": "beauty-cosmetics",
+  "subtype": "M: make-up (lips, eyes, face; 67 face and body care products sit beside it)",
+  "storeType": "wide-catalogue",
+  "confidence": "medium",
+  "shopper": {
+    "who": "Women 18 to 34, new to the brand, tapping a reel or ad after seeing one lipstick; basket of Rs 99 to Rs 999, most products under Rs 500 (playbook beauty-cosmetics §1; price range in clients/recode/source/products.json)",
+    "from": "Instagram reels and Meta ads that show one lipstick (the dry-run brief); no ad library data in source/, so the exact ad products are assumed",
+    "landsOn": "Today most likely the home page or the collection; it should land on the advertised product page with the advertised shade preselected (playbook §3.4)",
+    "decision": "impulse",
+    "job": "Get this exact lip colour from the reel, at a small price, delivered, without a second search",
+    "awareness": "product",
+    "mustBelieve": [
+      "This shade suits my skin and looks like it did in the reel",
+      "The price is small and I know the shipping cost before the bag",
+      "It is the real brand and it will reach me (dispatch days and COD where available)"
+    ],
+    "nextAction": "Add the reel's shade to the bag"
+  },
+  "diagnosis": [
+    {
+      "id": "D1",
+      "problem": "Home: nothing to buy for almost four screens, and the first priced card is sold out",
+      "measured": "First product with a price at 3.8 screens (limit 1.7), and it reads \"Sold Out Rs. 599\"; 0 products in the first 3 screens (limit 8); 4th product at 5.5 screens (limit 3)",
+      "source": "clients/recode/audit/sell-probe/home-live.json",
+      "cost": "Reel visitor meets banners and 14 identical tiles, finds no lipstick or price, leaves",
+      "fix": "Open on one product with price and CTA, bestseller grid starts by 0.85 screen, hide sold-out from shelves",
+      "pxl": [
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "D2",
+      "problem": "Product page: no price inside the first phone screen and the real buy button is below it",
+      "measured": "No price inside the first 844 px; the only buy control read in screen 1 is \"Add to wishlist\" at 251 px; first other product 4.7 screens down; headline ready at 1.7 s (limit 1.5 s)",
+      "source": "clients/recode/audit/sell-probe/product-live.json",
+      "cost": "The shopper who tapped the ad cannot see what the shade costs or add it, and scrolls or leaves (this page takes the click)",
+      "fix": "Gallery at 0.42 screen, name, price, shade chips and Add to bag inside 844 px, sticky buy bar after",
+      "pxl": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "D3",
+      "problem": "The phone waits over a minute for the page to be usable",
+      "measured": "Lighthouse mobile 11 (home), usable at 66 s; 5,073 ms blocked; 8.9 MB and 475 requests; 36 third-party vendors; a popup image is the largest paint on the collection (LCP 63.9 s)",
+      "source": "clients/recode/audit/report/BEFORE-AFTER.md",
+      "cost": "On a phone data plan the shopper sees a blank or jumping page and closes it; ad money is spent on a bounce",
+      "fix": "Ship the fast theme: no apps on first load, popup out of the first paint, fonts self-hosted",
+      "pxl": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "D4",
+      "problem": "Collection: sold-out cards lead the list and some pictures never paint",
+      "measured": "First priced card is \"Sold Out Rs. 449\" at 1.3 screens (limit 0.8); 3 of 25 pictures still blank 1.5 s after reaching the screen; 4.2 screens of held scroll (limit 0)",
+      "source": "clients/recode/audit/sell-probe/collection-live.json",
+      "cost": "A shopper taps the first card and finds it unavailable, then judges the whole shelf",
+      "fix": "Sort in-stock first, mark sold-out last, load pictures as the card enters the screen",
+      "pxl": [
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        3,
+        3
+      ]
+    }
+  ],
+  "heroProducts": [
+    {
+      "handle": "recode-velvet-vibes-lip-crayon-1-5-g",
+      "why": "In stock, Rs 299 (MRP Rs 349), 15 named shades (Cocoa Glaze to Saturday), 36 pictures, in the brand's own best-selling collection; the product the audit chose for the product page. Review counts and the ad's product are not in source/"
+    },
+    {
+      "handle": "recode-true-stay-lipstick-3-5g-01-cherry-rush",
+      "why": "In stock, Rs 449, eight shades each its own product, a non-transferable claim in its own description; for the bullet-lipstick shopper"
+    },
+    {
+      "handle": "recode-velvet-vibes-lip-crayon-set-of-8-1-5-g-x-8",
+      "why": "In stock, Rs 999 against Rs 1,599 MRP: the combo that raises the basket, 9 pictures"
+    },
+    {
+      "handle": "recode-bold-blossom-matte-mini-bullet-lipstick-set-of-5",
+      "why": "In stock, Rs 499, set of 5, 9 pictures; sits at the prepaid free-shipping line"
+    }
+  ],
+  "pages": {
+    "home": {
+      "type": "home",
+      "job": "Route a visitor who already knows a little of the brand to the lipstick they want within two screens",
+      "primaryAction": "Shop Velvet Vibes · ₹299",
+      "firstScreen": {
+        "headline": "Lip crayons in 15 shades, one for every day of the week",
+        "shows": [
+          "hero product",
+          "price",
+          "cta",
+          "shade swatches",
+          "top of the first product row"
+        ],
+        "cta": "Shop Velvet Vibes · ₹299",
+        "proof": "Free shipping on prepaid orders above ₹499 (clients/recode/source/content/pages__shipping-policy.md); no rating shown until the reviews export arrives"
+      },
+      "sections": [
+        {
+          "id": "announce-header",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.15,
+          "pinScreens": 0,
+          "content": "One real line (free shipping on prepaid orders above Rs 499, per the shipping policy), logo, search, bag with count; 7 menu items at most",
+          "source": "clients/recode/source/navigation.json",
+          "mustHaves": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "motion": "none",
+          "acceptance": "7 menu items at most (live has 14 flat, each starting with \"Recode\"); one announcement line; the offer line quotes the shipping policy, not the live bar"
+        },
+        {
+          "id": "chip-row",
+          "job": "choose",
+          "sells": false,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "content": "Chips: Lips, Eyes, Face, Nails, Combos, Under Rs 299; each opens its filtered collection",
+          "source": "clients/recode/source/collections.json",
+          "mustHaves": [
+            "H3"
+          ],
+          "motion": "none",
+          "acceptance": "6 chips in one row, no wrapping; each links to an existing collection with its product count"
+        },
+        {
+          "id": "hero",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "content": "Velvet Vibes Lip Crayon shown with the shade swatches (Sunday to Saturday names), price Rs 299 and one CTA; the top edge of the first product row is visible under it",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "H1",
+            "S9"
+          ],
+          "motion": "signature",
+          "acceptance": "H1 is live text naming lip crayon and the price; price and CTA at or above 0.6 screen; tapping a shade swatch changes the picture and the shade name together; nothing pinned; nothing auto-rotates; the first bestseller row top edge is on screen 1"
+        },
+        {
+          "id": "bestsellers",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.8,
+          "pinScreens": 0,
+          "content": "Eight in-stock products in two columns (no -copy handles, no sold-out), each with picture, name, shade line, price with MRP only where real, Quick add; \"Shop all lipsticks\" link",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "H4",
+            "S3",
+            "S9"
+          ],
+          "motion": "reveal",
+          "acceptance": "8 cards, the first inside screen 1.45; pictures painted when the card enters the screen (0 blank at 1.5 s); no card reads Sold Out; ratings shown only if a reviews export exists, else the slot is left out"
+        },
+        {
+          "id": "trust",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.2,
+          "pinScreens": 0,
+          "content": "Four facts from the policies: free shipping on prepaid above Rs 499, dispatch and delivery days, COD where available, the refund rule worded as written",
+          "source": "clients/recode/source/content/pages__shipping-policy.md",
+          "mustHaves": [
+            "H2"
+          ],
+          "motion": "none",
+          "acceptance": "Every number matches the shipping and refund policy pages word for word; no payment mark is shown that the brand does not state"
+        },
+        {
+          "id": "shade-chooser",
+          "job": "choose",
+          "sells": false,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "content": "Find your lip: by format (bullet, crayon, liquid, gloss, liner, mini set), each tile with its count",
+          "source": "clients/recode/source/collections.json",
+          "mustHaves": [
+            "H3"
+          ],
+          "motion": "none",
+          "acceptance": "6 tiles, each with a real product count from collections.json, each opening the filtered Recode Lipsticks collection"
+        },
+        {
+          "id": "combos",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "Super Saver Combos: sets with the saving computed from listed prices (e.g. Lip Crayon Set of 8, Rs 999 against Rs 1,599 MRP)",
+          "source": "clients/recode/source/collections.json",
+          "mustHaves": [
+            "H7"
+          ],
+          "motion": "reveal",
+          "acceptance": "3 to 4 combo cards, each with price, computed saving and Quick add; savings equal MRP minus price from products.json"
+        },
+        {
+          "id": "influencer-picks",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "Influencer picks rail (the brand's own collection of 9): product, price, add",
+          "source": "clients/recode/source/collections.json",
+          "mustHaves": [
+            "H4",
+            "H6"
+          ],
+          "motion": "none",
+          "acceptance": "4 cards from the influencer-picks collection with price and Quick add; no creator video or name is shown unless the client supplies it"
+        },
+        {
+          "id": "proof",
+          "job": "prove",
+          "sells": false,
+          "screens": 0.5,
+          "pinScreens": 0,
+          "content": "Press names (Business Insider, Shark Tank India, CNBC Awaaz, Financial Express, ETRetail) with a visible \"to be confirmed\" tag; rating summary slot [needs client input: reviews export]",
+          "source": "clients/recode/source/content/home.md",
+          "mustHaves": [
+            "H6"
+          ],
+          "motion": "none",
+          "acceptance": "Names only as seen on the live page, each carrying the visible confirm tag; no rating, count or review text appears that is not in a supplied export"
+        },
+        {
+          "id": "new-launches",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "New arrivals grid (the brand's New Arrivals For Homepage, 13 products), in-stock only",
+          "source": "clients/recode/source/collections.json",
+          "mustHaves": [
+            "H4"
+          ],
+          "motion": "reveal",
+          "acceptance": "4 to 6 in-stock cards with price and Quick add"
+        },
+        {
+          "id": "story-faq",
+          "job": "story",
+          "sells": false,
+          "screens": 0.55,
+          "pinScreens": 0,
+          "content": "Brand line in about 60 words from the About page (\"Affordable Luxury\", manufacturing partners in Germany, Taiwan, Thailand as stated), then 4 questions answered from the shipping and refund pages",
+          "source": "clients/recode/source/content/pages__about-us.md",
+          "mustHaves": [
+            "H8",
+            "H9"
+          ],
+          "motion": "none",
+          "acceptance": "Story is 60 words or fewer and appears after two product grids; each FAQ answer quotes a policy page; no founder is named (none in source)"
+        },
+        {
+          "id": "capture-close",
+          "job": "capture",
+          "sells": false,
+          "screens": 0.2,
+          "pinScreens": 0,
+          "content": "One-field WhatsApp or email capture with a consent line, then the closing CTA \"Shop all lipsticks\"",
+          "source": "clients/recode/source/content/home.md",
+          "mustHaves": [
+            "H10",
+            "H11",
+            "S5"
+          ],
+          "motion": "none",
+          "acceptance": "One field plus consent line; submit shows a toast; the page ends on the primary action"
+        },
+        {
+          "id": "footer",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.2,
+          "pinScreens": 0,
+          "content": "Policies, contact (toll free number from the refund policy), payment marks as stated, social, open questions block",
+          "source": "clients/recode/source/navigation.json",
+          "mustHaves": [
+            "S6",
+            "S10"
+          ],
+          "motion": "none",
+          "acceptance": "Links to pages outside the preview are marked before the tap; payment marks only as the shipping policy states them"
+        }
+      ]
+    },
+    "collection": {
+      "type": "collection",
+      "job": "Let a lipstick shopper pick a format and shade from 21 in-stock products without a wrong tap",
+      "primaryAction": "Add to bag from the card",
+      "firstScreen": {
+        "headline": "Recode Lipsticks",
+        "shows": [
+          "count",
+          "filter chips",
+          "first-card",
+          "second row starting"
+        ],
+        "cta": "Quick add",
+        "proof": ""
+      },
+      "sections": [
+        {
+          "id": "header",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.12,
+          "pinScreens": 0,
+          "content": "H1 \"Recode Lipsticks\", 23 products, one line naming the category",
+          "source": "clients/recode/source/collections.json",
+          "mustHaves": [
+            "C1"
+          ],
+          "motion": "none",
+          "acceptance": "H1 and count are live text; one name for the shelf (live uses three)"
+        },
+        {
+          "id": "filters",
+          "job": "choose",
+          "sells": false,
+          "screens": 0.12,
+          "pinScreens": 0,
+          "content": "Sticky chips: format, finish, price; sort",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "C2"
+          ],
+          "motion": "none",
+          "acceptance": "Filters come from real attributes with counts; sticky once scrolled"
+        },
+        {
+          "id": "grid-a",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.5,
+          "pinScreens": 0,
+          "content": "Six in-stock cards in two columns, shade names kept (Cherry Rush, Spiced Scarlet) not buried after \"3.5G-\"",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "C3",
+            "C4",
+            "S9"
+          ],
+          "motion": "reveal",
+          "acceptance": "First card top edge at 0.8 screen at most; 6 cards or more in the first 3 screens; 0 pictures blank at 1.5 s; no Sold Out card above an in-stock one"
+        },
+        {
+          "id": "trust",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.15,
+          "pinScreens": 0,
+          "content": "COD where available, delivery days, refund rule worded as written",
+          "source": "clients/recode/source/content/pages__shipping-policy.md",
+          "mustHaves": [
+            "C5"
+          ],
+          "motion": "none",
+          "acceptance": "Numbers match the policy pages"
+        },
+        {
+          "id": "grid-b",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.0,
+          "pinScreens": 0,
+          "content": "Four more cards",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "C3"
+          ],
+          "motion": "none",
+          "acceptance": "4 cards with price and Quick add"
+        },
+        {
+          "id": "format-guide",
+          "job": "choose",
+          "sells": false,
+          "screens": 0.5,
+          "pinScreens": 0,
+          "content": "Which format is mine: bullet, crayon, liquid, gloss, liner, mini set, one line each from product descriptions",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "C6"
+          ],
+          "motion": "none",
+          "acceptance": "Each line is quoted or paraphrased from a product description; no wear-time claim"
+        },
+        {
+          "id": "grid-c",
+          "job": "sell",
+          "sells": true,
+          "screens": 3.0,
+          "pinScreens": 0,
+          "content": "The remaining in-stock products, 6 per load step, no auto infinite scroll",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "C3",
+            "C9"
+          ],
+          "motion": "none",
+          "acceptance": "21 in-stock products reachable; sold-out ones sit last and are marked"
+        },
+        {
+          "id": "kits-next",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "Lip combos with computed saving, then the sibling collection links and a closing CTA",
+          "source": "clients/recode/source/collections.json",
+          "mustHaves": [
+            "C7",
+            "C8"
+          ],
+          "motion": "none",
+          "acceptance": "Page does not end on the footer; combo savings equal MRP minus price"
+        }
+      ]
+    },
+    "product": {
+      "type": "product",
+      "job": "Turn \"I want this shade\" into Add to bag in the first screen",
+      "primaryAction": "Add to bag · ₹299",
+      "firstScreen": {
+        "headline": "Velvet Vibes Lip Crayon",
+        "shows": [
+          "name",
+          "price",
+          "choice",
+          "buy",
+          "policy",
+          "selected shade name"
+        ],
+        "cta": "Add to bag · ₹299",
+        "proof": "Made in India, manufactured by KASCAP Glass Pvt. Ltd. with licence number (product description in clients/recode/source/products.json); rating shown only from a supplied export"
+      },
+      "sections": [
+        {
+          "id": "buy-block",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.0,
+          "pinScreens": 0,
+          "content": "Gallery at 0.42 screen with the selected shade swatched, name, benefit line, price Rs 299 (MRP Rs 349), 15 shade chips with their names, Add to bag, Buy now, COD and delivery line, refund rule",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "P2",
+            "P3",
+            "P5",
+            "P6",
+            "P7",
+            "P8",
+            "P9",
+            "P10",
+            "P11",
+            "P12"
+          ],
+          "motion": "none",
+          "acceptance": "Name, price, shade chips and an uncovered Add to bag button all inside 844 px (the current preview has the button at 0.8 screen with something covering it); the shade from the ad link is preselected; no drop-down for shades"
+        },
+        {
+          "id": "highlights",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.4,
+          "pinScreens": 0,
+          "content": "Finish, format (lip liner and lipstick in one), soft matte, 15 shades, everyday and travel use, taken from the description",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "P13"
+          ],
+          "motion": "none",
+          "acceptance": "Every bullet is in the description_text; no wear time or ingredient claim"
+        },
+        {
+          "id": "on-skin",
+          "job": "prove",
+          "sells": false,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "The brand's 36 product pictures: swatches and shade shots; arm swatches on three skin tones are [needs client input]",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "P2"
+          ],
+          "motion": "reveal",
+          "acceptance": "A picture per shade where one exists; the missing skin-tone swatches show a visible placeholder, nothing generated"
+        },
+        {
+          "id": "bundle",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "content": "Lip Crayon Set of 8 at Rs 999 against Rs 1,599 MRP, and True Stay Lipstick in 8 shades",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "P17"
+          ],
+          "motion": "none",
+          "acceptance": "Saving shown equals MRP minus price; Quick add works"
+        },
+        {
+          "id": "details",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "content": "How to use, patch-test and external-use lines, manufacturer and licence block as written, ingredients [needs client input]",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "P14"
+          ],
+          "motion": "none",
+          "acceptance": "Compliance block word for word; ingredient list is a visible placeholder until supplied"
+        },
+        {
+          "id": "reviews",
+          "job": "prove",
+          "sells": false,
+          "screens": 1.2,
+          "pinScreens": 0,
+          "content": "Summary and verbatim reviews from the client's reviews-app export; nothing until supplied",
+          "source": "clients/recode/source/missing.md",
+          "mustHaves": [
+            "P4",
+            "P15"
+          ],
+          "motion": "none",
+          "acceptance": "No star, count or quote that is not in the export; the empty state says reviews will appear here"
+        },
+        {
+          "id": "faq-cross-sell",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.9,
+          "pinScreens": 0,
+          "content": "4 questions from the shipping and refund pages, then similar lipsticks and a recently viewed rail",
+          "source": "clients/recode/source/products.json",
+          "mustHaves": [
+            "P16",
+            "P17",
+            "P19"
+          ],
+          "motion": "none",
+          "acceptance": "Cross-sell cards with price and Quick add; session rail shows only products the visitor opened"
+        }
+      ]
+    }
+  },
+  "landing": [
+    {
+      "ad": "A reel or ad showing one lipstick or lip crayon in one shade",
+      "landOn": "product",
+      "why": "Product page with that shade preselected: the click came for it (playbook §3.4, PM-MINDSET §4c rule 1)"
+    },
+    {
+      "ad": "A combo, set of 8, or an under-₹X price offer",
+      "landOn": "collection",
+      "why": "The offer collection (Super Saver Combos) with the rule in its header; home hides it below a hero"
+    },
+    {
+      "ad": "Brand film, founder or press",
+      "landOn": "home",
+      "why": "Home with a product and price in the hero; never the About page"
+    }
+  ],
+  "gates": {
+    "_doc": "Only numbers that differ from library/pm/gates.json for this brand.",
+    "home": {
+      "firstProductMaxScreens": 1.45,
+      "_why": "Playbook beauty-cosmetics §9, make-up: first product card by 1.25 screens, measured at card top + 160 px, so 1.45; the reel shopper is an impulse buyer."
+    }
+  },
+  "team": [
+    {
+      "role": "revamp-auditor",
+      "task": "Verify the existing audit against the live site on the three pages and list every fact the preview may state (shades, prices, MRPs, policy lines, press names); mark each missing proof",
+      "deliverable": "clients/recode/audit/report/FACTS.md",
+      "acceptance": [
+        "Every price and MRP on the plan's hero products matches products.json",
+        "Each missing proof (ratings, ingredients, skin-tone swatches, founder) is listed as a client question",
+        "The shipping and refund lines are quoted word for word"
+      ]
+    },
+    {
+      "role": "revamp-researcher",
+      "task": "Short update of the beauty-cosmetics benchmark table (dated 2026-11-26, so under 90 days): measure two Indian makeup stores with 200+ products using sell-probe.js --url",
+      "deliverable": "clients/recode/research/beauty-cosmetics-references.md",
+      "acceptance": [
+        "Each store has first-product screen, cards in 3 screens and page length measured at 390 px",
+        "Each pattern is rated for phone fit and none is copied wholesale"
+      ]
+    },
+    {
+      "role": "custom:catalogue-curator",
+      "task": "Who you are: a Shopify catalogue editor who cleans a 322-product makeup catalogue for display. Produce the curated shelf lists the plan names: in-stock only, no -copy duplicates, shade names pulled out of titles",
+      "deliverable": "clients/recode/design/CURATED-SHELVES.json",
+      "acceptance": [
+        "No handle ending -copy and no sold-out product in any shelf",
+        "Every handle in the file exists in products.json",
+        "Shelves match the plan: bestsellers 8, combos 4, influencer picks 4, new launches 6"
+      ]
+    }
+  ],
+  "senior": {
+    "asked": false,
+    "question": "",
+    "answer": ""
+  },
+  "openQuestions": [
+    "Which product do the reels and ads actually show? No ad library data is in source/. The plan assumes Velvet Vibes (the product the audit picked); the hero and the landing link change if it is another.",
+    "Ratings and reviews live in a reviews app and are not in source/. Every rating slot is left out or a visible placeholder. Need the export from the client.",
+    "The refund policy says no return or refund once delivered and no exchange of opened products, and the live offer bar says free shipping above ₹999 while the shipping policy says prepaid above ₹499 (both in source/). The plan quotes the policy pages; the client must confirm which is true and whether a replacement for a wrong or damaged item exists. A shade-anxious buyer may hesitate at this line.",
+    "No FAQ page exists. The plan's 4 questions are answered only from the shipping and refund pages; the client may supply more.",
+    "The playbook's shoppable-reels row is replaced by an Influencer picks product rail because no reel or creator video is in source/ (Instagram content was not collected).",
+    "Skincare (67 face and body care products) sits beside make-up. The plan follows sub-type M only; if the ads also sell skincare, a concern chooser is needed (playbook sub-type S).",
+    "Press logos (Shark Tank India and others) were seen on the live home page but are not in source/; the plan shows names with a confirm tag until the client gives context.",
+    "Question for the senior: sell-probe read \"Add to wishlist\" as a buy control on the live product page (251 px), so the live buy-in-first-screen check passes although the real Add to cart is below it. Should the probe ignore wishlist buttons? No gate was changed."
+  ],
+  "status": "draft"
+}

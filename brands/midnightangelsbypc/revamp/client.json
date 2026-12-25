@@ -1,0 +1,29 @@
+{
+  "slug": "midnightangelsbypc",
+  "name": "MidNight Angels by PC",
+  "liveOrigin": "https://midnightangelsbypc.com",
+  "previewOrigin": "https://midnightangelsbypc-preview.vercel.app",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/midnightangelsbypc/research/sleepwear-loungewear-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/all-sleepwear-women/index.html",
+      "route": "/collections/all-sleepwear-women/",
+      "live": "/collections/all-sleepwear-women",
+      "tap": "[data-line=\"tshirt\"]"
+    },
+    "product": {
+      "html": "products/pretty-gangsta-tshirt-pjs-by-pc/index.html",
+      "route": "/products/pretty-gangsta-tshirt-pjs-by-pc/",
+      "live": "/products/pretty-gangsta-tshirt-pjs-by-pc",
+      "tap": "[data-who=\"mini\"]"
+    }
+  },
+  "category": "apparel-fashion"
+}

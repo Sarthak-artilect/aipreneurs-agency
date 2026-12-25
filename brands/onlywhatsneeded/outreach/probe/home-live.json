@@ -1,0 +1,284 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://onlywhatsneeded.in/",
+  "mode": "live",
+  "category": "default",
+  "storeType": null,
+  "date": "2026-12-04T09:23:09.309Z",
+  "gates": {
+    "firstProductMaxScreens": 2,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 12,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 1,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.2 s (limit 1.5 s): \"Our Products\"",
+      "value": 165,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Cocoa Edition 24g Plant Protein Powder | Cocoa | 1kg\", ₹1799) 1.1 screens down (limit 2)",
+      "value": 1.1,
+      "limit": 2
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "6 products in the first 3 screens (need 4); 6 on the whole page, 6 with quick add",
+      "value": 6,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": true,
+      "text": "4th different product 1.4 screens down (limit 3); 2nd at 1.1",
+      "value": 1.4,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "5.3 phone screens long (guide 12; a guide, not a gate)",
+      "value": 5.3,
+      "limit": 12,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": false,
+      "text": "2.5 screens with no product, no buy button and no sticky buy bar (screens 2 to 4.5; limit 1.5)",
+      "value": 2.5,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 1)",
+      "value": 0,
+      "limit": 1
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "6 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 6 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 5.3,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 165,
+      "ctaMs": 165,
+      "imageMs": 369,
+      "headline": "Our Products",
+      "cta": "Order Now"
+    },
+    "firstProduct": {
+      "screens": 1.1,
+      "name": "Cocoa Edition 24g Plant Protein Powder | Cocoa | 1kg",
+      "price": "₹1799",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.7,
+      "text": "Order Now"
+    },
+    "cards": {
+      "first1": 0,
+      "first3": 6,
+      "first5": 6,
+      "total": 6,
+      "withQuickAdd": 6
+    },
+    "choice": {
+      "second": 1.1,
+      "fourth": 1.4
+    },
+    "images": {
+      "judged": 6,
+      "onTime": 6,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 44,
+    "readyMs": 165,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 2.5,
+      "from": 2,
+      "to": 4.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 2.5,
+      "from": 2,
+      "to": 4.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": null,
+      "buy": {
+        "text": "Order Now",
+        "top": 556,
+        "docY": 556,
+        "h": 60,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 2,
+      "buys": 3,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 6,
+      "buys": 6,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3670,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

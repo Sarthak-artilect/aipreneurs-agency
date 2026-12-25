@@ -1,0 +1,39 @@
+{
+  "source": "http://localhost:3457/",
+  "header": [
+    {
+      "label": "Start a Project",
+      "href": "/contact"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Start a project",
+      "href": "/contact"
+    },
+    {
+      "label": "Our Process",
+      "href": "/work-process"
+    },
+    {
+      "label": "Industries",
+      "href": "/industries"
+    },
+    {
+      "label": "FAQ",
+      "href": "/faq"
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy"
+    },
+    {
+      "label": "+971 58 560 9718",
+      "href": "tel:+971585609718"
+    },
+    {
+      "label": "info@artilect.ai",
+      "href": "mailto:info@artilect.ai"
+    }
+  ]
+}

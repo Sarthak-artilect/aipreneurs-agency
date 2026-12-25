@@ -1,0 +1,36 @@
+{
+  "origin": "https://viralfind-preview.vercel.app",
+  "slug": "viralfind",
+  "platform": "generic",
+  "started": "2026-12-01T05:57:47.261Z",
+  "finished": "2026-12-01T05:57:50.584Z",
+  "requests": 7,
+  "pages": {
+    "discovered": 1,
+    "fetched": 1,
+    "failed": 0,
+    "by_type": {
+      "home": 1
+    }
+  },
+  "catalogue": {
+    "products": 0,
+    "collections": [],
+    "price_range": null,
+    "categories": []
+  },
+  "assets": {
+    "product_images": 0,
+    "brand_media": 2,
+    "failed": 0
+  },
+  "gaps": [
+    "High: No About / Our Story page found. Founder story must come from the client or Instagram, not be written from scratch.",
+    "Medium: No contact page found.",
+    "Medium: No FAQ page found.",
+    "Medium: No shipping policy page found.",
+    "Medium: No refund or returns policy page found.",
+    "Low: No Product structured data seen on fetched pages.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

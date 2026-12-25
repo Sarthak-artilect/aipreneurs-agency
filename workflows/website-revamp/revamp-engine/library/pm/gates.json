@@ -1,0 +1,202 @@
+{
+  "_doc": "The numbers a page must meet on a phone (390 x 844; one screen = 844 px). Enforced twice: on the plan by engine/tools/pm-check.js, and on the built page by engine/tools/sell-probe.js (re-judged from saved runs by sell-compare.js). Layers, later wins: default → storeTypes[<type>] → categories[<id>] → categories[<id>].storeTypes[<type>] → the brand's own design/SELL-PLAN.json. A brand may tighten a number with a reason; loosening one needs the senior's recorded answer. Change a number here only with evidence added to library/pm/evidence/ or a source added to the playbook.",
+  "_how_measured": {
+    "firstProductMaxScreens": "How far down the first product card sits: a picture, a price and a link or a buy control. Measured at the point where the card is recognisable (its top edge plus 160 px), so a playbook's 'card top by screen 1.5' is 1.7 here. 1.0 = the bottom of the first screen.",
+    "minCardsFirst3Screens": "Different products met within the first 3 screens. Cards waiting in a swipe rail count.",
+    "maxScreensToFourProducts": "How far down the 4th different product sits: the point where the visitor has a choice.",
+    "maxLeadInScreens": "Plan only: screens of story, explanation, proof or capture before the first section a visitor can buy from.",
+    "maxLengthScreens": "Whole page, footer included. A GUIDE, not a gate: it is reported and never fails a page. The stores that sell best in each category run from 5 to 19 screens (evidence/), and the owner's accepted reference is 17.7. What they share is what the visitor meets in the first three screens.",
+    "maxNoSellStretchScreens": "Longest run of scroll with no product card, no buy button and no sticky bar that carries a real buy button. A sticky 'Shop' bar is navigation and does not count. The site footer is left out.",
+    "maxPinnedScreens": "Scroll during which the middle of the screen does not move on (pinned or scroll-jacked sections), whole page. A hold with the buy button still on screen costs less than a blind one, which is why maxPinnedBeforeProductsScreens is the strict number.",
+    "maxPinnedBeforeProductsScreens": "The part of that which happens before the visitor has met a second product or a buy button.",
+    "headlineByMs": "Headline and a button readable and uncovered, from navigation start, on an unthrottled run. On a mid-range phone on a slow network this is roughly the 2.5 s line.",
+    "maxNeverPainted": "Product pictures still blank 1.5 s after their card reached the screen.",
+    "maxLateShare": "Share of product pictures that needed more than about half a second on screen."
+  },
+  "default": {
+    "home": {
+      "firstProductMaxScreens": 2,
+      "minCardsFirst3Screens": 4,
+      "maxScreensToFourProducts": 3,
+      "maxLeadInScreens": 1,
+      "maxLengthScreens": 12,
+      "maxNoSellStretchScreens": 1.5,
+      "maxPinnedScreens": 1,
+      "maxPinnedBeforeProductsScreens": 0,
+      "headlineByMs": 1500,
+      "maxNeverPainted": 0,
+      "maxLateShare": 0.25,
+      "_why": "TRAFFIC-AND-LANDING.md gates G1 to G6 (57 % of viewing time in the first screen, 74 % in the first two; phone visitors reach 45 % of a page; scroll-jacking 'more pain than benefit', worse on phones). Length: house rule, checked against the benchmark stores in evidence/."
+    },
+    "collection": {
+      "firstProductMaxScreens": 0.8,
+      "minCardsFirst3Screens": 6,
+      "maxLeadInScreens": 0.5,
+      "maxNoSellStretchScreens": 1,
+      "maxPinnedScreens": 0,
+      "headlineByMs": 1500,
+      "maxNeverPainted": 0,
+      "maxLateShare": 0.25,
+      "_why": "Playbooks ask for the first card's top edge by 0.4 of a screen; the probe measures the point where the card is recognisable (top edge + 160 px), so 0.8 leaves a small margin."
+    },
+    "product": {
+      "buyInFirstScreen": true,
+      "priceInFirstScreen": true,
+      "maxPinnedScreens": 0,
+      "headlineByMs": 1500,
+      "maxNeverPainted": 0,
+      "_why": "1 in 3 visits starts on a product page and 61 % of those bounce (Contentsquare 2026, in SELL-PATH-EVIDENCE.md); library/conversion/PATTERNS.md rule 1."
+    },
+    "landing": {
+      "actionInFirstScreen": true,
+      "maxLengthScreens": 9,
+      "maxNoSellStretchScreens": 3,
+      "maxPinnedScreens": 1,
+      "headlineByMs": 1500,
+      "_why": "categories/app-saas-landing.md and service-lead-gen.md §9. The stretch is measured on the action button alone, so it is looser than the playbook's 1.5, which also counts a product visual."
+    }
+  },
+  "storeTypes": {
+    "single-hero": {
+      "home": {
+        "firstProductMaxScreens": 1,
+        "minCardsFirst3Screens": 1,
+        "maxScreensToFourProducts": null,
+        "maxLengthScreens": 9,
+        "maxNoSellStretchScreens": 2,
+        "maxPinnedScreens": 1.5,
+        "_why": "The home page is a product page: buy box with a price in screen 1 to 2 (TRAFFIC G1 to G4, categories/wellness-single-hero.md §9)."
+      }
+    },
+    "small-range": {
+      "home": {
+        "minCardsFirst3Screens": 4,
+        "maxScreensToFourProducts": 3,
+        "maxPinnedScreens": 1.5,
+        "_why": "4 to 20 products: the whole range in one rail by screen 2 to 3 (PM-MINDSET §4c rule 10). Held scroll 1.5 like a one-hero store: a small range leads with one product, and the owner's accepted reference (Only What's Needed, 2026-11-26) holds 1.5 screens with the buy button in view. TRAFFIC G4 proposes 1.0; tighten per brand when nothing sells during the hold."
+      }
+    },
+    "mid-catalogue": {
+      "home": {
+        "minCardsFirst3Screens": 6,
+        "_why": "TRAFFIC G2."
+      }
+    },
+    "wide-catalogue": {
+      "home": {
+        "minCardsFirst3Screens": 8,
+        "maxNoSellStretchScreens": 1,
+        "maxPinnedScreens": 0,
+        "_why": "TRAFFIC G2 to G4: visitors of a wide catalogue are scanning; no pinned scroll at all."
+      }
+    },
+    "landing": {}
+  },
+  "categories": {
+    "apparel-fashion": {
+      "home": {
+        "firstProductMaxScreens": 1.7,
+        "maxLengthScreens": 10,
+        "maxPinnedScreens": 0,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. Benchmark homes ran 4.8 to 9.6 screens; first card tops Nykd 0.9, Dandelion 0.9, Blissclub 1.5, Gymshark 1.5."
+      }
+    },
+    "footwear": {
+      "home": {
+        "firstProductMaxScreens": 1.2,
+        "maxLengthScreens": 9,
+        "maxPinnedScreens": 0,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. Card tops Comet 0.8, Yoho 0.9, Kizik 1.3, Allbirds 1.4; homes 5.5 to 8.4 screens."
+      },
+      "collection": {
+        "firstProductMaxScreens": 0.9,
+        "_why": "Card tops Yoho 0.3, Allbirds 0.6, Neeman's 0.9."
+      }
+    },
+    "jewellery-accessories": {
+      "home": {
+        "firstProductMaxScreens": 2,
+        "maxLengthScreens": 10,
+        "maxPinnedScreens": 0,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. Card tops Missoma 0.8, Salty 0.9, Palmonas 1.7; homes 5.1 to 9.4 screens. Mejuri, Joker & Witch and Giva sit at 4 to 5.8 and are the counter-examples."
+      }
+    },
+    "beauty-cosmetics": {
+      "home": {
+        "firstProductMaxScreens": 1.7,
+        "maxLengthScreens": 10,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. Makeup is tighter: the PM sets firstProductMaxScreens 1.45 and maxPinnedScreens 0 in the brand's plan (playbook §9, sub-section M)."
+      }
+    },
+    "fragrance": {
+      "home": {
+        "firstProductMaxScreens": 1.7,
+        "maxLengthScreens": 10,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin."
+      }
+    },
+    "food-supplements": {
+      "home": {
+        "firstProductMaxScreens": 1.7,
+        "minCardsFirst3Screens": 4,
+        "maxLengthScreens": 10,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. Cards are tall here (label line, size chips), so 4 is enough at any catalogue size."
+      }
+    },
+    "home-care-consumables": {
+      "home": {
+        "firstProductMaxScreens": 1.7,
+        "minCardsFirst3Screens": 4,
+        "maxLengthScreens": 10,
+        "maxPinnedScreens": 0,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. A replenish shopper gains nothing from held scroll."
+      }
+    },
+    "wellness-single-hero": {
+      "home": {
+        "firstProductMaxScreens": 1.2,
+        "minCardsFirst3Screens": 1,
+        "maxScreensToFourProducts": null,
+        "maxLengthScreens": 10,
+        "maxNoSellStretchScreens": 1,
+        "maxPinnedScreens": 1,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. The home page is a landing page: product, outcome and 'from ₹X' in screen 1, the whole buy box by screen 2. These apply whatever the product count."
+      },
+      "collection": {
+        "minCardsFirst3Screens": 2,
+        "_why": "Few products: one or two cards a screen, each carrying the full pitch."
+      }
+    },
+    "gifting-home-decor": {
+      "home": {
+        "firstProductMaxScreens": 1.7,
+        "maxLengthScreens": 11,
+        "maxPinnedScreens": 0,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. The home page is a set of doors (type, room, occasion, recipient, price); tiles are doors, not products."
+      }
+    },
+    "d2c-launch": {
+      "home": {
+        "firstProductMaxScreens": 1.2,
+        "minCardsFirst3Screens": 2,
+        "maxScreensToFourProducts": null,
+        "maxLengthScreens": 9,
+        "_why": "§9 of the playbook, with 0.2 added to card-top numbers (see _how_measured). Length: the playbook's limit plus one screen of margin. The hero is the buy block."
+      }
+    },
+    "app-saas-landing": {
+      "home": {
+        "_why": "Pages of this playbook are type landing: the default landing numbers apply."
+      },
+      "landing": {
+        "maxLengthScreens": 10
+      }
+    },
+    "service-lead-gen": {
+      "landing": {
+        "maxLengthScreens": 11,
+        "_why": "§9: home 10 screens at most, plus one of margin."
+      }
+    }
+  }
+}

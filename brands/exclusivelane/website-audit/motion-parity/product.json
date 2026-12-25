@@ -1,0 +1,499 @@
+{
+  "page": "product",
+  "url": "http://localhost:4327/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058/",
+  "date": "2026-11-24T09:01:32.127Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.36,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.36"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 33 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "pdp-hand-to-home",
+      "desktop": 118,
+      "phone": 138,
+      "desktopVisual": 0.1036,
+      "phoneVisual": 0.2211
+    },
+    {
+      "section": "pdp-main",
+      "desktop": 52,
+      "phone": 52,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 50,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "reviews",
+      "desktop": 19,
+      "phone": 19,
+      "desktopVisual": 0.0647,
+      "phoneVisual": 0.1486
+    },
+    {
+      "section": "pdp-highlights",
+      "desktop": 18,
+      "phone": 18,
+      "desktopVisual": 0.2344,
+      "phoneVisual": 0.2362
+    },
+    {
+      "section": "pdp-shelf",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.4941,
+      "phoneVisual": 0.4391
+    },
+    {
+      "section": "header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "pdp-details",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.026,
+      "phoneVisual": 0.0667
+    },
+    {
+      "section": "pdp-faq",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.044,
+      "phoneVisual": 0.0731
+    },
+    {
+      "section": "sticky-bar",
+      "desktop": 2,
+      "phone": 5,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0492
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "header": 0,
+          "pdp-main": 0
+        },
+        "hits": {
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 555,
+        "visual": 0.0781,
+        "perSection": {
+          "pdp-main": 0,
+          "pdp-highlights": 0.2344,
+          "pdp-hand-to-home": 0
+        },
+        "hits": {
+          "pdp-hand-to-home": 7,
+          "page": 4,
+          "header": 3,
+          "sticky-bar": 1,
+          "pdp-highlights": 18,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1110,
+        "visual": 0,
+        "perSection": {
+          "pdp-highlights": 0,
+          "pdp-hand-to-home": 0
+        },
+        "hits": {
+          "page": 4,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 1665,
+        "visual": 0.0976,
+        "perSection": {
+          "pdp-hand-to-home": 0.0976
+        },
+        "hits": {
+          "page": 5,
+          "pdp-hand-to-home": 36,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 2220,
+        "visual": 0.1036,
+        "perSection": {
+          "pdp-hand-to-home": 0.1036
+        },
+        "hits": {
+          "page": 4,
+          "pdp-hand-to-home": 47,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 2775,
+        "visual": 0.0141,
+        "perSection": {
+          "pdp-hand-to-home": 0.0004,
+          "pdp-details": 0.026
+        },
+        "hits": {
+          "page": 4,
+          "pdp-hand-to-home": 21,
+          "pdp-details": 3,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 3331,
+        "visual": 0,
+        "perSection": {
+          "pdp-details": 0
+        },
+        "hits": {
+          "page": 5,
+          "pdp-hand-to-home": 7,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 3886,
+        "visual": 0.0302,
+        "perSection": {
+          "pdp-details": 0,
+          "reviews": 0.0647
+        },
+        "hits": {
+          "page": 4,
+          "reviews": 12,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 4441,
+        "visual": 0.0276,
+        "perSection": {
+          "reviews": 0.0345,
+          "pdp-faq": 0
+        },
+        "hits": {
+          "page": 4,
+          "reviews": 7,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 4996,
+        "visual": 0.0323,
+        "perSection": {
+          "reviews": 0,
+          "pdp-faq": 0.044,
+          "pdp-shelf": 0
+        },
+        "hits": {
+          "page": 4,
+          "pdp-faq": 3,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 5551,
+        "visual": 0.3623,
+        "perSection": {
+          "pdp-faq": 0,
+          "pdp-shelf": 0.4941
+        },
+        "hits": {
+          "page": 4,
+          "pdp-shelf": 6,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 6106,
+        "visual": 0,
+        "perSection": {
+          "pdp-shelf": 0,
+          "footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "sticky-bar": 1,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 6661,
+        "visual": 0,
+        "perSection": {
+          "footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "pdp-main": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 108,
+      "long": 0,
+      "p95": 33.400000000001455,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "header": 0,
+          "pdp-main": 0
+        },
+        "hits": {
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 700,
+        "visual": 0.0795,
+        "perSection": {
+          "pdp-main": 0,
+          "pdp-highlights": 0.2362,
+          "sticky-bar": 0.0359
+        },
+        "hits": {
+          "header": 3,
+          "sticky-bar": 2,
+          "pdp-highlights": 12,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1400,
+        "visual": 0.0557,
+        "perSection": {
+          "pdp-highlights": 0.1965,
+          "pdp-hand-to-home": 0,
+          "sticky-bar": 0
+        },
+        "hits": {
+          "pdp-hand-to-home": 7,
+          "pdp-highlights": 6,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2099,
+        "visual": 0.2083,
+        "perSection": {
+          "pdp-hand-to-home": 0.2083,
+          "sticky-bar": 0
+        },
+        "hits": {
+          "page": 1,
+          "pdp-hand-to-home": 68,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 2799,
+        "visual": 0.1635,
+        "perSection": {
+          "pdp-hand-to-home": 0.2211,
+          "pdp-details": 0.0667,
+          "sticky-bar": 0
+        },
+        "hits": {
+          "pdp-hand-to-home": 56,
+          "pdp-details": 3,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 3499,
+        "visual": 0,
+        "perSection": {
+          "pdp-details": 0,
+          "sticky-bar": 0
+        },
+        "hits": {
+          "page": 1,
+          "pdp-hand-to-home": 7,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 4199,
+        "visual": 0.0028,
+        "perSection": {
+          "pdp-details": 0,
+          "reviews": 0.0045,
+          "sticky-bar": 0
+        },
+        "hits": {
+          "reviews": 7,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 4898,
+        "visual": 0.1486,
+        "perSection": {
+          "reviews": 0.1486,
+          "sticky-bar": 0
+        },
+        "hits": {
+          "reviews": 9,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 5598,
+        "visual": 0.0842,
+        "perSection": {
+          "reviews": 0.1019,
+          "pdp-faq": 0.0731,
+          "sticky-bar": 0
+        },
+        "hits": {
+          "reviews": 3,
+          "pdp-faq": 3,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 6298,
+        "visual": 0.2681,
+        "perSection": {
+          "pdp-faq": 0,
+          "pdp-shelf": 0.4391,
+          "sticky-bar": 0.0492
+        },
+        "hits": {
+          "pdp-shelf": 6,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 6998,
+        "visual": 0,
+        "perSection": {
+          "pdp-shelf": 0,
+          "footer": 0
+        },
+        "hits": {
+          "sticky-bar": 3,
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 7697,
+        "visual": 0,
+        "perSection": {
+          "footer": 0
+        },
+        "hits": {
+          "pdp-main": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 8397,
+        "visual": 0,
+        "perSection": {
+          "footer": 0
+        },
+        "hits": {
+          "pdp-main": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 110,
+      "long": 0,
+      "p95": 33.400000000001455,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

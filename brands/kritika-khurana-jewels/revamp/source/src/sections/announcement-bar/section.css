@@ -1,0 +1,24 @@
+/* Announcement bar: one thin mono line above the floating nav. In page flow, so it scrolls away;
+   the fixed nav sits below it until then (nav-pill/section.js offsets the nav by the bar's visible height). */
+.ann {
+  position: relative; z-index: calc(var(--z-nav) + 1);
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px 44px; align-items: center;
+  height: var(--ann-h); padding-inline: 0;
+  background: var(--ink); color: var(--bg);
+  transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+}
+.ann__list { position: relative; height: 100%; overflow: hidden; }
+.ann__item {
+  position: absolute; inset: 0; display: grid; place-items: center; padding-inline: 4px;
+  font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; text-align: center; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transform: translateY(60%); transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out);
+}
+.ann__item.is-on { opacity: 1; transform: none; }
+.ann__btn { display: grid; place-items: center; width: 44px; height: var(--ann-h); font-size: 18px; line-height: 1; opacity: .75; }
+.ann__btn:hover { opacity: 1; }
+.ann__btn:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+.ann__pause span { width: 8px; height: 10px; border-inline: 2px solid currentColor; }
+.ann.is-paused .ann__pause span { width: 0; height: 0; border: 0; border-left: 8px solid currentColor; border-block: 5px solid transparent; }
+@media (max-width: 599px) { .ann__item { white-space: normal; line-height: 1.25; letter-spacing: .08em; font-size: 10px; text-wrap: balance; } }
+@media (prefers-reduced-motion: reduce) { .ann__item { transition: opacity 200ms linear; transform: none; } }

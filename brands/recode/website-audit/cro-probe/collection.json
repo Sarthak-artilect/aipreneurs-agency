@@ -1,0 +1,209 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/collections/best-lipsticks/",
+  "mode": "preview",
+  "date": "2026-11-26T14:46:21.502Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Lipsticks\" at 116 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Add 01 Cherry Rush · ₹449\" at 708 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Shop Velvet Vibes · ₹299\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "57 tracked elements, 16 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9215,
+    "screens": 10.9,
+    "overflow": false,
+    "h1": {
+      "text": "Lipsticks",
+      "y": 116,
+      "h": 42,
+      "w": 148
+    },
+    "price": {
+      "text": "₹449",
+      "y": 682,
+      "h": 21,
+      "w": 173
+    },
+    "buyCta": {
+      "text": "Add 01 Cherry Rush · ₹449",
+      "tracked": true,
+      "y": 708,
+      "h": 48,
+      "w": 173
+    },
+    "anyCta": {
+      "text": "Add 01 Cherry Rush · ₹449",
+      "y": 708,
+      "h": 48,
+      "w": 173
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 55,
+    "tracked": {
+      "count": 57,
+      "events": [
+        "nav_tab",
+        "header_search_open",
+        "header_bag_open",
+        "collection_filter",
+        "collection_sort",
+        "collection_card_add",
+        "collection_feature_add",
+        "collection_help_filter",
+        "collection_week_add",
+        "collection_end_shop",
+        "collection_end_top",
+        "footer_whatsapp",
+        "footer_call",
+        "footer_email",
+        "footer_track_order",
+        "collection_bar_shop"
+      ]
+    },
+    "addButtons": 19,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Shop Velvet Vibes · ₹299",
+      "h": 69
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 7417,
+    "screens": 8.2,
+    "overflow": false,
+    "h1": {
+      "text": "Lipsticks",
+      "y": 136,
+      "h": 94,
+      "w": 296
+    },
+    "price": {
+      "text": "₹449",
+      "y": 975,
+      "h": 21,
+      "w": 314
+    },
+    "buyCta": {
+      "text": "Add 01 Cherry Rush · ₹449",
+      "tracked": true,
+      "y": 1001,
+      "h": 48,
+      "w": 314
+    },
+    "anyCta": {
+      "text": "Add 01 Cherry Rush · ₹449",
+      "y": 1001,
+      "h": 48,
+      "w": 314
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.1,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 55,
+    "tracked": {
+      "count": 57,
+      "events": [
+        "nav_tab",
+        "header_search_open",
+        "header_bag_open",
+        "collection_filter",
+        "collection_sort",
+        "collection_card_add",
+        "collection_feature_add",
+        "collection_help_filter",
+        "collection_week_add",
+        "collection_end_shop",
+        "collection_end_top",
+        "footer_whatsapp",
+        "footer_call",
+        "footer_email",
+        "footer_track_order",
+        "collection_bar_shop"
+      ]
+    },
+    "addButtons": 19,
+    "errors": []
+  }
+}

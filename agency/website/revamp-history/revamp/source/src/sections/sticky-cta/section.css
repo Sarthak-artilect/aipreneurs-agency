@@ -1,0 +1,31 @@
+/* Sticky CTA + chapter meter. */
+.sticky { position: fixed; z-index: calc(var(--z-nav) - 1); left: 0; bottom: 0; pointer-events: none; }
+.sticky > * { pointer-events: auto; }
+.sticky__meter { position: fixed; right: var(--gutter); bottom: var(--s-5); display: flex; align-items: center; gap: var(--s-3);
+  padding: 8px 14px 8px 10px; border-radius: var(--radius-pill); background: rgb(0 0 0 / .42); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / .14); color: #fff; transition: opacity var(--t-base) var(--ease-out); }
+.sticky[data-chapter="0"] .sticky__meter { opacity: 0; }
+.sticky__mark { position: relative; width: 26px; height: 25px; display: block; }
+.sticky__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sticky__svg--ghost { color: rgb(255 255 255 / .22); }
+.sticky__svg--fill { color: var(--accent-line); }
+.sticky__svg--fill .mark__c { clip-path: inset(0 100% 0 0); transition: clip-path 600ms var(--ease-inout); }
+.sticky[data-chapter="1"] .sticky__svg--fill .mark__c--1,
+.sticky[data-chapter="2"] .sticky__svg--fill :is(.mark__c--1, .mark__c--2),
+.sticky[data-chapter="3"] .sticky__svg--fill .mark__c { clip-path: inset(0 0 0 0); }
+.sticky__name { font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; min-width: 5ch; }
+.sticky__cta { display: none; }
+
+@media (max-width: 767px) {
+  .sticky { right: 0; display: flex; align-items: center; gap: var(--s-3);
+    padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom)); background: rgb(0 0 0 / .72);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid rgb(255 255 255 / .12);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform var(--t-fast) var(--ease-out), visibility 0s linear var(--t-fast); }
+  .sticky.is-on { transform: none; visibility: visible; transition: transform var(--t-fast) var(--ease-out), visibility 0s; }
+  .sticky__meter { position: static; padding: 0; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; flex-direction: column; gap: 4px; }
+  .sticky[data-chapter="0"] .sticky__meter { opacity: 1; }
+  .sticky__name { display: none; }
+  .sticky__cta { display: inline-flex; flex: 1; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky, .sticky__svg--fill .mark__c { transition: none; } }

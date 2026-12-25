@@ -1,0 +1,22 @@
+/* Ask for your dates on WhatsApp (plan row `ask-for-dates`, 0.6 screen): a paper card with a gold pill header, four fields, one button, one consent line, then 4 compact "Price on request" homes in a snap row. */
+.ask { max-width: var(--max); margin: 0 auto; padding: 16px var(--gutter) 4px; }
+.ask__card { padding: 10px 12px 8px; border-radius: 16px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.ask__pill { display: inline-block; padding: 3px 12px; border-radius: var(--radius-pill); background: var(--band); color: var(--black); font: 600 14px/20px var(--body); font-stretch: 90%; }
+.ask__h { margin-top: 4px; font: 600 20px/26px var(--display); }
+.ask__form { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.ask__f { display: grid; gap: 2px; min-width: 0; font: 560 14px/16px var(--body); font-stretch: 87%; color: var(--black-2); }
+.ask__f--wide { grid-column: 1 / -1; }
+.ask__f input, .ask__f select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--linen); font: 400 16px/1 var(--body); color: var(--black); }
+.ask__go { align-self: end; min-height: 44px; padding-inline: 12px; }
+.ask__consent { margin-top: 6px; font: 400 14px/18px var(--body); color: var(--black-2); }
+.ask .asks--row { display: flex; gap: 8px; margin: 10px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 2px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.ask .asks--row::-webkit-scrollbar { display: none; }
+.ask .asks--row .cards__i { flex: 0 0 82%; scroll-snap-align: start; }
+.ask .asks--row .card--compact .card__link { grid-template-columns: 96px minmax(0, 1fr); }
+.ask .asks--row .card--compact .card__photo { min-height: 96px; }
+.ask__n { margin-top: 6px; }
+@media (min-width: 768px) { .ask { padding-block: var(--s-7); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); align-items: start; } .ask__n { grid-column: 1 / -1; } .ask .ask .asks--row { display: grid; margin: 0; padding: 0; overflow: visible; } .ask .asks--row .cards__i { flex: none; } .ask__form { grid-template-columns: 2fr 1fr 1fr 1fr; } .ask__f--wide { grid-column: auto; } .ask__go { grid-column: auto; } }
+
+.ask__hint { margin-top: 6px; font: 600 14px/18px var(--body); color: #8a2d1c; }
+.ask__live { min-height: 18px; margin-top: 4px; font: 560 14px/18px var(--body); color: var(--black-2); }
+.ask__live:empty { min-height: 0; margin: 0; }

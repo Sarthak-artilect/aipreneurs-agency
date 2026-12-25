@@ -1,0 +1,37 @@
+/* Reviews (§5 Product row 6): summary + histogram (bars fill once) beside a swipe rail of verbatim review cards. */
+.prv { background: color-mix(in oklab, var(--sky) 35%, var(--paper)); }
+.prv__in { display: grid; gap: var(--s-6); }
+.prv__sum { display: grid; gap: var(--s-3); align-content: start; }
+.prv__score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.prv__star { font-size: 28px; color: var(--navy); }
+.prv__n { font: 400 56px/1 var(--display); color: var(--navy); }
+.prv__c { font: 650 var(--fs-base)/1.2 var(--body); }
+.prv__fn { padding: 0 4px; font-weight: 700; }
+.prv__hist { display: grid; gap: 6px; margin: 0; max-width: 28rem; }
+.prv__bar { display: grid; grid-template-columns: 60px minmax(0, 1fr) 76px; align-items: center; gap: var(--s-3); font: 500 var(--fs-sm)/1.2 var(--body); }
+.prv__bn { font-family: var(--mono); text-align: right; }
+.prv__track { height: 10px; border-radius: var(--radius-pill); background: var(--paper); box-shadow: inset 0 0 0 1px var(--accent-line); overflow: hidden; }
+.prv__fill { display: block; height: 100%; width: 100%; background: var(--label-blue); transform-origin: 0 50%; transform: scaleX(var(--pct)); }
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ok .prv__sum .prv__fill { transform: scaleX(0); }
+  html.motion-ok .prv__sum.is-in .prv__fill { transform: scaleX(var(--pct)); transition: transform var(--t-base) var(--ease-wave) 200ms; }
+  html.motion-ok .prv__sum.is-in .prv__bar:nth-child(2) .prv__fill { transition-delay: 290ms; }
+  html.motion-ok .prv__sum.is-in .prv__bar:nth-child(3) .prv__fill { transition-delay: 380ms; }
+  html.motion-ok .prv__sum.is-in .prv__bar:nth-child(4) .prv__fill { transition-delay: 470ms; }
+  html.motion-ok .prv__sum.is-in .prv__bar:nth-child(5) .prv__fill { transition-delay: 560ms; }
+}
+.prv__pooled, .prv__more, .prv__slot { font-size: var(--fs-sm); line-height: 1.5; }
+.prv__pooled span { color: var(--ink-soft); }
+.prv__more a { font-weight: 650; }
+.prv .prv__list { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--s-3); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--s-2); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.prv__list::-webkit-scrollbar { display: none; }
+.prv__card { scroll-snap-align: start; padding: var(--s-5); border-radius: var(--radius-card); background: var(--paper); }
+.prv__card figure { display: grid; gap: var(--s-4); height: 100%; align-content: space-between; margin: 0; }
+.prv__card blockquote { margin: 0; display: grid; gap: var(--s-2); font: 400 var(--fs-base)/1.55 var(--body); }
+.prv__t { font: 400 var(--fs-h4)/1.2 var(--display); }
+.prv__card figcaption { display: flex; align-items: center; gap: var(--s-2); font: 650 var(--fs-sm)/1.2 var(--body); }
+.prv__av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sky); color: var(--navy); font-weight: 700; }
+@media (min-width: 1024px) {
+  .prv__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); }
+  .prv .prv__list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+}

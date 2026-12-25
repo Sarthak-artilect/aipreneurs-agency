@@ -1,0 +1,38 @@
+.proof { position: relative; z-index: 1; }
+.proof__top { display: grid; gap: var(--s-4); justify-items: start; margin-bottom: var(--s-5); }
+/* One ink pill with the cyan seam on top; wraps only at "·". */
+.proof__stamp {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; max-width: 100%;
+  padding: 8px 12px; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper);
+  box-shadow: inset 0 3px 0 var(--flow-logo); font: 600 14px/1.3 var(--mono); font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em;
+}
+.proof__stamp .nw { white-space: nowrap; }
+.proof__dot { white-space: pre; color: var(--flow-logo); }
+.proof ul.proof__quotes {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: var(--s-3); list-style: none;
+  margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding-inline: var(--gutter);
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--paper);
+}
+.proof__quotes::-webkit-scrollbar { display: none; }
+.proof__q { scroll-snap-align: start; display: grid; align-content: space-between; gap: var(--s-5); padding: var(--s-5); background: var(--wall); border-top: 3px solid var(--flow); }
+/* Home only: tighter quote cards on phones (the product page's review quotes share .proof__q and stay as they were). */
+@media (max-width: 767px) { .proof .proof__q { gap: var(--s-4); padding: var(--s-4); } }
+.proof__q blockquote { margin: 0; font: 700 var(--fs-lg)/1.4 var(--display); font-variation-settings: "wdth" 92; color: var(--ink); }
+.proof__who { display: grid; gap: 2px; font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-2); }
+.proof__who strong { color: var(--ink); font-weight: 700; }
+.proof__counts { margin-top: var(--s-5); max-width: 720px; }
+.proof__h3 { font: 700 var(--fs-base)/1.3 var(--body); margin-bottom: var(--s-2); }
+.proof__counts ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--tide); }
+.proof__row { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); min-height: 48px; border-bottom: 1px solid var(--line); font: 600 var(--fs-sm)/1.3 var(--body); }
+.proof__row .t-readout { color: var(--ink-2); white-space: nowrap; }
+@media (min-width: 768px) {
+  .proof ul.proof__quotes { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); margin: 0; padding: 0; overflow: visible; }
+  .proof__q { padding: var(--s-6); }
+}
+
+.proof__buy { margin-top: var(--s-4); max-width: 720px; }
+@media (min-width: 1024px) {
+  .proof__below { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: start; margin-top: var(--s-7); }
+  .proof__below .proof__counts { grid-column: 1 / 8; margin-top: 0; max-width: none; }
+  .proof__below .proof__buy { grid-column: 8 / 13; margin-top: 0; max-width: none; }
+}

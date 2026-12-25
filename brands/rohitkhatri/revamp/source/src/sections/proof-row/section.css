@@ -1,0 +1,12 @@
+/* Proof row: 2x2 on phones, one quiet row of 4 from 1024. */
+.proof { padding-block: var(--s-9); background: var(--paper); border-block: var(--border); } /* its own paper band: too short to own a tint edge */
+.proof__list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-4); margin-top: var(--s-5); }
+.proof__item { border-top: var(--border); padding-top: var(--s-3); min-width: 0; }
+.proof__k { color: var(--graphite); }
+.proof__t { font: 800 var(--fs-h4)/1.05 var(--display); letter-spacing: -0.015em; margin: var(--s-2) 0; }
+.proof__chip { margin-top: var(--s-5); }
+.proof__chip .needs-input { font-size: 12px; }
+@media (min-width: 1024px) {
+  .proof .container { padding-left: calc(var(--gutter) + 24px); }
+  .proof__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+}

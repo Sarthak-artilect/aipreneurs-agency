@@ -1,0 +1,12 @@
+/* The filter sheet (plan row `filters`). The control row, the rail, the chips and the results line are in styles/collection.css (round 4). */
+.chip__n { margin-left: 6px; font-variant-numeric: tabular-nums; font-weight: 400; color: var(--black-2); }
+.chip[aria-pressed="true"] .chip__n, .chip[aria-current="true"] .chip__n, .chip.chip--on .chip__n { color: inherit; }
+.fs { align-content: start; }
+.fs__g { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.fs__l { padding: 0; font: 560 14px/1.2 var(--body); font-stretch: 87%; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-ink); }
+.fs__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.fs__foot { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.fs__foot .btn { min-height: 52px; }
+.sheet[data-filter-sheet].is-open .sheet__scrim { opacity: 1; }
+.sheet[data-filter-sheet].is-open .sheet__panel { transform: none; }
+.sheet .chip { min-height: 44px; }

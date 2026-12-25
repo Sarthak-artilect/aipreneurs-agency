@@ -1,0 +1,132 @@
+/* Born Good tokens: DESIGN-DIRECTION §2 "One Good Bottle" (approved 2026-11-15), sampled from the brand's own files.
+   base.css and every section use only these names. The starter names (--bg --ink --metal --haze --accent-line --focus)
+   are kept; the active room sets --haze / --metal / --room-ink on <html data-room> (lib/room.js).
+   Never register or transition these custom properties on :root (§3 "How the room colour travels"): components
+   transition their own background-color / color instead. */
+
+/* Fonts, self-hosted (§4 budget): woff2 files subset with pyftsubset from the Google Fonts sources, to the characters
+   the site's copy uses (Basic Latin plus § © ® ° · × ÷ – — ‘ ’ “ ” • … ₹ ™ arrows −; source/ has no accented letters,
+   any that appear later fall back glyph by glyph to the metric-matched face below). Bricolage ships as two cuts of the
+   one variable font so the text cut stays small: "text" (opsz fixed at 14, wght 300–800, wdth 75–100) for body and
+   UI, and "display" (opsz fixed at 96, the same wght / wdth axes, lower case and basic punctuation only) for the
+   kinetic words, which are always lower case (§2) and always set "opsz" 96. Young Serif + Bricolage text are preloaded
+   on every page (vite.config.js); the display cut only where a kinetic word is in the first screen (home, collection).
+   The "… Fallback" faces are system fonts scaled to the web font's metrics (size-adjust = average advance ratio,
+   ascent / descent from the web font's hhea), so the swap barely moves a line (CLS ≤ 0.1). */
+@font-face {
+  font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap;
+  src: url("/fonts/bricolage-grotesque-text-latin.woff2") format("woff2");
+}
+/* The ₹ in mono figures: system monospace faces have no ₹ (it fell back to Helvetica). This face is the same preloaded
+   Bricolage text file limited to U+20B9, first in --mono, so the rupee matches the body's and nothing new loads. */
+@font-face {
+  font-family: "Rupee"; font-style: normal; font-weight: 300 800; font-display: swap; unicode-range: U+20B9;
+  src: url("/fonts/bricolage-grotesque-text-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Display"; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap;
+  src: url("/fonts/bricolage-grotesque-display-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Young Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/young-serif-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 95.5%; ascent-override: 97.4%; descent-override: 28.3%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Young Serif Fallback"; src: local("Georgia"), local("Times New Roman"), local("Noto Serif");
+  size-adjust: 112%; ascent-override: 93.4%; descent-override: 32.7%; line-gap-override: 0%;
+}
+
+:root {
+  /* ── bottle (the constant) ── */
+  --paper:   #fffaf3;  /* DERIVED: page base, the cream bottle lightened */
+  --bottle:  #f4ebe4;  /* sampled: bottle shoulder — cards, sheets, footer */
+  --bottle-2:#e9d9ca;  /* sampled: bottle body shade — hairlines on paper, pressed states */
+
+  /* ── rooms: ground = the exact flat background of that room's hero photo ── */
+  --sky:     #b5ddff;  /* laundry */
+  --blush:   #fed1d0;  /* floors & bath */
+  --butter:  #ffea8d;  /* kitchen */
+  --lilac:   #c6c0e2;  /* hands */
+
+  /* ── labels: fills, waves, never small text ── */
+  --label-blue:   #61b1d6;
+  --label-coral:  #f87f7d;
+  --label-yellow: #f2c879;
+  --label-lilac:  #866a9c;
+  --label-red:    #d63248;  /* white text on it 4.76:1 */
+
+  /* ── inks ── */
+  --ink-deep: #13312a;  /* 13.0:1 on paper; ≥ 8:1 on every room ground */
+  --navy:     #022f5d;  /* laundry headings, 9.4:1 on sky */
+  --leaf:     #33ad8d;  /* logo green: fills and icons only, never under text */
+  --forest:   #0b6b55;  /* every primary button; white text 6.46:1 */
+
+  /* ── starter surface names (default = laundry room) ── */
+  --bg: var(--paper);
+  --ink: var(--ink-deep);
+  --metal: var(--label-blue);   /* the active room's label colour: waves, progress, chips, badge */
+  --haze: var(--sky);           /* the active room's ground */
+  --accent-line: var(--bottle-2);
+  --focus: var(--forest);
+  --room-ink: var(--navy);      /* display headings inside a room panel */
+  --ink-soft: color-mix(in oklab, var(--ink) 74%, var(--bg));   /* secondary text, ≥ 7:1 on paper */
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --glass: color-mix(in oklab, var(--bg) 82%, transparent);
+  --on-forest: #ffffff;
+
+  /* ── type: self-hosted (above), each with a metric-matched fallback ── */
+  --display: "Young Serif", "Young Serif Fallback", Georgia, "Times New Roman", serif;
+  --kinetic: "Bricolage Display", "Bricolage Grotesque", "Bricolage Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body:    "Bricolage Grotesque", "Bricolage Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:    "Rupee", ui-monospace, "SF Mono", Menlo, Consolas, monospace;  /* computed figures only, 0 KB */
+
+  /* ── motion ── */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-wave: cubic-bezier(.45, 0, .2, 1);   /* liquid: slow start, soft settle */
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* ── shape: the bottle is soft ── */
+  --radius-card: 22px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --tap: 48px;
+
+  /* ── space and layout ── */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(64px, 8vw, 120px);
+  --max: 1440px;
+  --bar-h: 44px;    /* announcement bar (44 px so its arrows meet the tap-target floor) */
+  --hdr-h: 56px;    /* header row on phones; 72 px from 1024 px */
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+
+  /* ── type scale (styles/type.css): 14 px is the floor everywhere ── */
+  --fs-xs: 14px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: clamp(17px, 0.6vw + 14px, 20px);
+  --fs-h4: clamp(20px, 1vw + 15px, 26px);
+  --fs-h3: clamp(24px, 1.8vw + 16px, 38px);
+  --fs-h2: clamp(32px, 3.6vw + 18px, 72px);
+  --fs-h1: clamp(30px, 4.4vw + 14px, 84px);
+  --fs-kinetic: clamp(56px, 14vw, 20rem);
+}
+@media (min-width: 1024px) { :root { --hdr-h: 72px; } }
+
+/* Rooms (lib/room.js sets <html data-room>; each page's HTML ships its starting room) */
+:root[data-room="laundry"] { --haze: var(--sky);    --metal: var(--label-blue);   --room-ink: var(--navy); }
+:root[data-room="floors"]  { --haze: var(--blush);  --metal: var(--label-coral);  --room-ink: var(--ink-deep); }
+:root[data-room="kitchen"] { --haze: var(--butter); --metal: var(--label-yellow); --room-ink: var(--ink-deep); }
+:root[data-room="hands"]   { --haze: var(--lilac);  --metal: var(--label-lilac);  --room-ink: var(--ink-deep); }
+
+/* Local room scope: any element can carry its own ground (tiles, menu swatches) without touching <html>. */
+[data-ground="laundry"] { --haze: var(--sky);    --metal: var(--label-blue);   --room-ink: var(--navy); }
+[data-ground="floors"]  { --haze: var(--blush);  --metal: var(--label-coral);  --room-ink: var(--ink-deep); }
+[data-ground="kitchen"] { --haze: var(--butter); --metal: var(--label-yellow); --room-ink: var(--ink-deep); }
+[data-ground="hands"]   { --haze: var(--lilac);  --metal: var(--label-lilac);  --room-ink: var(--ink-deep); }
+[data-ground="pests"]   { --haze: var(--blush);  --metal: var(--label-red);    --room-ink: var(--ink-deep); }

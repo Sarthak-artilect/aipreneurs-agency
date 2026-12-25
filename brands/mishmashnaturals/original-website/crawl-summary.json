@@ -1,0 +1,66 @@
+{
+  "origin": "https://www.mishmashnaturals.com",
+  "slug": "mishmashnaturals",
+  "platform": "shopify",
+  "started": "2026-11-21T16:00:36.033Z",
+  "finished": "2026-11-21T16:17:05.851Z",
+  "requests": 1575,
+  "pages": {
+    "discovered": 237,
+    "fetched": 81,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "page": 18,
+      "collection": 19,
+      "policy": 4,
+      "product": 12,
+      "blog": 7,
+      "article": 20
+    }
+  },
+  "catalogue": {
+    "products": 127,
+    "collections": [
+      "5% taxes (46)",
+      "50% Off (7)",
+      "All at 99 (8)",
+      "B1G3 Special Sale (8)",
+      "B2G2 Personal Care (8)",
+      "Beauty (23)",
+      "Best Sellers Recommendation (25)",
+      "Bestseller Combo's (20)",
+      "Body Care (22)",
+      "Buy 1 Get 1 Free – Mishmash Naturals Kids Makeup (13)",
+      "Diwali Gifts (4)",
+      "Eyes (16)",
+      "Face (18)",
+      "Home page (12)",
+      "Lips (21)",
+      "Personalize Pouch (7)",
+      "Renewal Pack (19)",
+      "Safe Kids Makeup & Care (42)",
+      "Travel Kits (1)"
+    ],
+    "price_range": [
+      50,
+      3999
+    ],
+    "categories": [
+      "PPCOD"
+    ]
+  },
+  "assets": {
+    "product_images": 1440,
+    "brand_media": 17,
+    "failed": 0
+  },
+  "gaps": [
+    "Medium: No FAQ page found.",
+    "High: 1 of 127 products have little or no description.",
+    "High: 4 products state no material. Do not invent materials; ask the client.",
+    "Medium: 7 products state no dimensions or size.",
+    "Low: 1440 product images have no alt text.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

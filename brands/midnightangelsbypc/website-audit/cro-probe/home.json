@@ -1,0 +1,228 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-26T14:18:51.180Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"We make sleep, lounge & travel wear for her, and matching sets for the\" at 440 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Pretty Gangsta · ₹1,799 · Add to bag\" at 362 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Shop women's PJs · 77\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "65 tracked elements, 25 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 8774,
+    "screens": 10.4,
+    "overflow": false,
+    "h1": {
+      "text": "We make sleep, lounge & travel wear for her, and matching sets for the",
+      "y": 440,
+      "h": 136,
+      "w": 358
+    },
+    "price": {
+      "text": "₹1,799",
+      "y": 375,
+      "h": 17,
+      "w": 47
+    },
+    "buyCta": {
+      "text": "Pretty Gangsta · ₹1,799 · Add to bag",
+      "tracked": true,
+      "y": 362,
+      "h": 44,
+      "w": 302
+    },
+    "anyCta": {
+      "text": "Pretty Gangsta · ₹1,799 · Add to bag",
+      "y": 362,
+      "h": 44,
+      "w": 302
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.4,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 86,
+    "tracked": {
+      "count": 65,
+      "events": [
+        "menu_whatsapp",
+        "home_hero_quick",
+        "home_hero_shop",
+        "home_hero_match",
+        "home_bestsellers_all",
+        "home_card_quick",
+        "home_portal",
+        "home_sleep_all",
+        "home_look_quick",
+        "home_slay_all",
+        "home_match_family",
+        "home_match_couple",
+        "home_match_mombaby",
+        "home_match_mini",
+        "home_match_pick",
+        "home_bulk_whatsapp",
+        "home_personalise",
+        "home_founders",
+        "home_faq_more",
+        "home_capture_submit",
+        "home_close_shop",
+        "home_close_tshirt",
+        "home_bar_shop",
+        "home_bar_add",
+        "footer_whatsapp"
+      ]
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Shop women's PJs · 77",
+      "h": 64
+    },
+    "bag": {
+      "tried": true,
+      "via": "size sheet",
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 9442,
+    "screens": 10.5,
+    "overflow": false,
+    "h1": {
+      "text": "We make sleep, lounge & travel wear for her, and matching sets for the",
+      "y": 263,
+      "h": 198,
+      "w": 547
+    },
+    "price": {
+      "text": "₹1,799",
+      "y": 670,
+      "h": 19,
+      "w": 54
+    },
+    "buyCta": {
+      "text": "Pretty Gangsta · ₹1,799 · Add to bag",
+      "tracked": true,
+      "y": 654,
+      "h": 52,
+      "w": 303
+    },
+    "anyCta": {
+      "text": "Pretty Gangsta · ₹1,799 · Add to bag",
+      "y": 654,
+      "h": 52,
+      "w": 303
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 86,
+    "tracked": {
+      "count": 65,
+      "events": [
+        "menu_whatsapp",
+        "home_hero_quick",
+        "home_hero_shop",
+        "home_hero_match",
+        "home_bestsellers_all",
+        "home_card_quick",
+        "home_portal",
+        "home_sleep_all",
+        "home_look_quick",
+        "home_slay_all",
+        "home_match_family",
+        "home_match_couple",
+        "home_match_mombaby",
+        "home_match_mini",
+        "home_match_pick",
+        "home_bulk_whatsapp",
+        "home_personalise",
+        "home_founders",
+        "home_faq_more",
+        "home_capture_submit",
+        "home_close_shop",
+        "home_close_tshirt",
+        "home_bar_shop",
+        "home_bar_add",
+        "footer_whatsapp"
+      ]
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

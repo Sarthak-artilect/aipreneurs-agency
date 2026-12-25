@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Only What's Needed · website audit · The AiPreneurs</title><style>/* The detailed audit page: one web page per brand, linked from slides 3 and 6 of the deck for a founder who wants to read more.
+   Read on a phone first (it is opened from a message), in the same house style as the deck. Written by engine/tools/outreach.js. */
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-medium.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-semibold.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(assets/schibsted-grotesk-latin.woff2) format("woff2"); font-weight: 400 800; }
+:root {
+  --paper: #FAFAF6; --paper-2: #F0F2EC; --ink: #0E1411; --ink-2: #4A544E; --mute: #6F7973; --line: #D9DED8;
+  --green: #007049; --mint: #B7E2C7; --mint-2: #E4F3EA; --flag: #B3261E; --flag-bg: #FBE9E7;
+  --display: "Clash Display", "Schibsted Grotesk", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--green); font-weight: 700; text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(36px, 7vw, 68px); margin-top: 14px; }
+h2 { font-size: clamp(27px, 4.4vw, 42px); margin-top: 10px; }
+h3 { font-size: 20px; line-height: 1.2; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.lede { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.45; color: var(--ink-2); margin-top: 16px; max-width: 760px; }
+.ph { background: var(--flag-bg); color: var(--flag); border: 1.5px dashed var(--flag); padding: 0 6px; font-weight: 600; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1.5px solid var(--line); font-size: 14px; color: var(--mute); }
+.top img { height: 26px; display: block; }
+.hero { padding: 44px 0 8px; }
+section { padding: 44px 0 0; }
+
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 24px; }
+.numc { background: #fff; border: 1.5px solid var(--line); padding: 20px 20px 22px; }
+.numc small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.numc b { display: block; font-family: var(--display); font-weight: 600; font-size: 46px; line-height: 1; margin-top: 10px; }
+.numc h3 { margin-top: 12px; }
+.numc p { color: var(--ink-2); margin-top: 6px; font-size: 16px; }
+
+.screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 16px; margin-top: 24px; }
+.screen .phone { width: 100%; max-width: 250px; aspect-ratio: 390 / 844; border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; }
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.screen h3 { margin-top: 12px; font-size: 18px; }
+.screen p { font-size: 15px; color: var(--flag); font-weight: 600; margin-top: 4px; line-height: 1.35; }
+
+.probs { margin-top: 22px; border-top: 2px solid var(--ink); }
+.prob { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.prob .n { font-family: var(--display); font-weight: 600; font-size: 22px; color: var(--mute); }
+.prob h3 { font-size: 19px; }
+.prob .why { grid-column: 2; color: var(--ink-2); }
+.prob .fix { grid-column: 2; margin-top: 6px; font-size: 15.5px; }
+.prob .fix b { display: inline-block; background: var(--mint-2); color: var(--green); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; margin-right: 6px; }
+@media (min-width: 860px) { .prob { grid-template-columns: 44px 1fr 1fr 1fr; align-items: start; } .prob .why, .prob .fix { grid-column: auto; margin-top: 0; } }
+
+.tablewrap { overflow-x: auto; margin-top: 22px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 16px; }
+th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding: 0 16px 10px 0; border-bottom: 2px solid var(--ink); }
+td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 700; }
+td .was { color: var(--flag); font-weight: 600; }
+@media (max-width: 700px) { /* on a phone each measure becomes a small card: no sideways scroll */
+  table { min-width: 0; } tr:first-child { display: none; } tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  td { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border: 0; } td:first-child { display: block; font-size: 17px; padding-bottom: 6px; }
+  td[data-col]::before { content: attr(data-col); color: var(--mute); }
+}
+td .now { color: var(--green); font-weight: 700; }
+
+.pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 22px; }
+.pagec { display: block; background: #fff; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink); }
+.pagec img { display: block; width: 100%; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; border-bottom: 1.5px solid var(--line); }
+.pagec div { padding: 14px 16px 16px; }
+.pagec small { display: block; color: var(--green); font-weight: 700; margin-top: 4px; word-break: break-word; }
+
+.cta { margin-top: 48px; background: var(--ink); color: var(--paper); padding: 34px 24px; }
+.cta h2 { margin: 0; }
+.cta p { color: #C9D1CB; margin-top: 10px; }
+.cta .who { margin-top: 18px; display: grid; gap: 4px; font-weight: 600; }
+.cta a { color: var(--mint); }
+footer { padding: 26px 0 60px; font-size: 13.5px; color: var(--mute); }
+</style></head><body><div class="wrap">
+  <div class="top"><img src="assets/logo-primary-horizontal-green.svg" alt="The AiPreneurs"><span>Website audit · December 2026</span></div>
+  <div class="hero"><div class="eyebrow">Only What's Needed · onlywhatsneeded.in</div><h1>Your products deserve a better digital experience.</h1><p class="lede">Only What's Needed has something rare: food built by public vote, every batch tested, every result public. We reviewed the home page, Shop All and the whey protein page as a shopper on a phone would, on 4 December 2026.</p>
+    <div class="nums"><div class="numc"><small>Home</small><h3>Google can't read your proof.</h3><p></p></div><div class="numc"><small>Whey Protein</small><h3>Your bestseller opens on a video.</h3><p></p></div><div class="numc"><small>Shop All</small><h3>Shoppers can't compare value.</h3><p></p></div></div></div>
+  <section><div class="eyebrow">On a phone</div><h2>What a shopper sees today</h2>
+    <div class="screens"><div class="screen"><div class="phone"><img src="img/audit-1.jpg" alt=""></div><h3>Home, three seconds in</h3><p>A video and a picture headline. The votes and the tests are not in readable text.</p></div><div class="screen"><div class="phone"><img src="img/audit-2.jpg" alt=""></div><h3>Whey Protein, first screen</h3><p>A video and the Order Now bar with the price. The reviews, pack sizes and test results sit a screen below.</p></div><div class="screen"><div class="phone"><img src="img/audit-3.jpg" alt=""></div><h3>Shop All</h3><p>A category rail and cards with a price. No heading, no sort, no price per kg.</p></div></div></section>
+  <section><div class="eyebrow">The problems</div><h2>The 6 problems that cost the most orders</h2>
+    <div class="probs"><div class="prob"><div class="n">01</div><h3>In Google's phone speed test the whey protein page's main picture takes over ten seconds (11.4 s and 11.9 s)</h3><p class="why">On a slow connection a shopper from Instagram waits before seeing the product.</p><p class="fix"><b>In the new store</b>The preview shows its main picture in about two seconds in the same test.</p></div><div class="prob"><div class="n">02</div><h3>The whey protein page opens on a video; the reviews, pack sizes and test results sit a screen below</h3><p class="why">What makes the decision easy is not in front of the shopper when she lands.</p><p class="fix"><b>In the new store</b>Price, sizes, quantity and Add to bag on the first screen, with cancel and replacement terms under the button.</p></div><div class="prob"><div class="n">03</div><h3>Shop All mixes 500 g and 1 kg packs with no price per kg and no sort</h3><p class="why">A shopper cannot weigh whey, isolate, plant and yeast on value.</p><p class="fix"><b>In the new store</b>Price per kg on every card, filters, and sort by price per kg.</p></div><div class="prob"><div class="n">04</div><h3>The home page headline, the vote counts and the test stamps are images</h3><p class="why">Hard to read on a phone, and Google cannot read them at all.</p><p class="fix"><b>In the new store</b>&quot;Food meets democracy.&quot; as a live headline; the votes and the seven tests as text.</p></div><div class="prob"><div class="n">05</div><h3>Delivery, cancellation and replacement terms appear only in policy pages</h3><p class="why">Your best reasons to trust the order are not there when a shopper decides.</p><p class="fix"><b>In the new store</b>Cancel-any-time and replacement lines under the buy button, and a delivery check by PIN code.</p></div><div class="prob"><div class="n">06</div><h3>The home page has no heading and no help choosing a protein until the end</h3><p class="why">A new visitor cannot tell the range apart.</p><p class="fix"><b>In the new store</b>A &quot;Which protein is mine?&quot; chooser on home and Shop All.</p></div></div></section>
+  <section><div class="eyebrow">Measured the same way</div><h2>Today → the new store</h2>
+    <div class="tablewrap"><table><tr><th>On a phone</th><th>Today → the preview</th></tr><tr><td>Main picture on the whey protein page, phone</td><td data-col="Today → the preview"><span class="was">11 to 12 s</span> → <span class="now">about 2 s</span></td></tr><tr><td>Reviews and pack sizes on the whey protein page</td><td data-col="Today → the preview"><span class="was">One screen down</span> → <span class="now">First screen</span></td></tr><tr><td>Price per kg on Shop All</td><td data-col="Today → the preview"><span class="was">None</span> → <span class="now">Every card</span></td></tr><tr><td>Home page headline</td><td data-col="Today → the preview"><span class="was">A picture</span> → <span class="now">Live text</span></td></tr><tr><td>Google speed score, whey protein page, phone</td><td data-col="Today → the preview"><span class="was">44 to 53</span> → <span class="now">98</span></td></tr></table></div></section>
+  <section><div class="eyebrow">Already built</div><h2>See the new store, page by page</h2>
+    <div class="pages"><a class="pagec" href="https://onlywhatsneeded-revamp-preview.vercel.app/"><img src="img/card-home.jpg" alt=""><div><h3>Home</h3><small>onlywhatsneeded-revamp-preview.vercel.app</small></div></a><a class="pagec" href="https://onlywhatsneeded-revamp-preview.vercel.app/products/whey-protein-2/"><img src="img/card-product.jpg" alt=""><div><h3>Whey Protein</h3><small>onlywhatsneeded-revamp-preview.vercel.app/products/whey-protein-2</small></div></a><a class="pagec" href="https://onlywhatsneeded-revamp-preview.vercel.app/collections/shop-all/"><img src="img/card-collection.jpg" alt=""><div><h3>Shop All</h3><small>onlywhatsneeded-revamp-preview.vercel.app/collections/shop-all</small></div></a></div></section>
+  <div class="cta"><h2>Let’s build this together.</h2><p>A free 30-minute call: we walk you through the thinking.</p>
+    <div class="who"><span><a class="pl" href="https://www.instagram.com/rohitkhatri.ai/">Rohit Khatri</a>, The AiPreneurs</span><span>+91 96677 52043 · <a href="mailto:tech@theaipreneurs.com">tech@theaipreneurs.com</a></span></div></div>
+  <footer>Measured on 4 Dec 2026 on a phone-size screen (390 × 844): onlywhatsneeded.in against the preview at onlywhatsneeded-revamp-preview.vercel.app. Positions and visible text were read from the pages themselves; speed from Lighthouse 12.8.2 on its phone profile, two runs each. The preview is a concept: it carries none of your apps or tracking tags, which the real store adds back. We won’t quote a sales uplift before a test runs. This page is private and not indexed.</footer>
+</div></body></html>

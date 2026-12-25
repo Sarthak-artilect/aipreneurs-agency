@@ -1,0 +1,17 @@
+/* "Priced on request" block (plan row `ask-for-dates`, 0.8 screen when closed): a heading, four compact rows (photo left, text right), two buttons. */
+.coll-ask { max-width: var(--max); margin: 24px auto 0; padding: 0 var(--gutter); }
+.coll-ask[hidden] { display: none; }
+.coll-ask__h { font: 500 clamp(20px, 1vw + 17px, 30px)/1.2 var(--display); }
+.asks { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.card--compact .card__link { grid-template-rows: none; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch; }
+.card--compact .card__photo { aspect-ratio: auto; height: 100%; min-height: 84px; border-radius: var(--radius-card) 0 0 var(--radius-card); }
+.card--compact .card__photo img { position: absolute; inset: 0; }
+.card--compact .card__body { padding: 8px 10px; align-content: center; }
+.card--compact .card__area { display: none; }
+.card--compact .card__name { font-size: 15px; min-height: 0; }
+.card--compact .card__price { font-size: 14px; font-weight: 520; color: var(--black-2); }
+.coll-ask__act { display: grid; gap: 8px; margin-top: 12px; }
+.coll-ask__act .btn { min-height: 48px; }
+.coll-ask__n { margin-top: 8px; }
+@media (min-width: 768px) { .asks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .coll-ask__act { grid-auto-flow: column; justify-content: start; } }
+.card--compact .card__tag--fav { display: none; }

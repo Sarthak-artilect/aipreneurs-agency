@@ -1,0 +1,310 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4337/stays/dubai/",
+  "mode": "preview",
+  "category": "gifting-home-decor",
+  "storeType": "mid-catalogue",
+  "date": "2026-11-29T23:00:53.842Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 6,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.0 s (limit 1.5 s): \"Holiday homes in Dubai\"",
+      "value": 46,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Sky-High 1BR Over Downtown Dubai\", AED 957) 0.6 screens down (limit 0.8)",
+      "value": 0.6,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "14 products in the first 3 screens (need 6); 26 on the whole page, 0 with quick add",
+      "value": 14,
+      "limit": 6
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "0.5 screens with no product, no buy button and no sticky buy bar (screens 5 to 5.5; limit 1); sticky bar \"Essential only\" is navigation, not a buy button",
+      "value": 0.5,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "26 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 26 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 7.3,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 46,
+      "ctaMs": 46,
+      "imageMs": 251,
+      "headline": "Holiday homes in Dubai",
+      "cta": "Best price booked direct, no platform feeFree to cancel until five day"
+    },
+    "firstProduct": {
+      "screens": 0.6,
+      "name": "Sky-High 1BR Over Downtown Dubai",
+      "price": "AED 957",
+      "quickAdd": false
+    },
+    "firstBuy": {
+      "screens": 0.3,
+      "text": "Add dates · 2 guests 4.8 across all homes · DTCM licensed Ad"
+    },
+    "cards": {
+      "first1": 4,
+      "first3": 14,
+      "first5": 24,
+      "total": 26,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": 0.6,
+      "fourth": 1
+    },
+    "images": {
+      "judged": 26,
+      "onTime": 26,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 92,
+    "readyMs": 46,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0.5,
+      "from": 5,
+      "to": 5.5,
+      "bar": "Essential only",
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0.5,
+      "from": 5,
+      "to": 5.5,
+      "bar": "Essential only",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": "Essential only",
+    "firstScreen": {
+      "h1": {
+        "text": "Holiday homes in Dubai",
+        "top": 102
+      },
+      "price": {
+        "text": "AED 957",
+        "top": 562,
+        "h": 40
+      },
+      "buy": {
+        "text": "Add dates · 2 guests 4.8 across all homes · DTCM licensed Ad",
+        "top": 224,
+        "docY": 224,
+        "h": 48,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 2,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 6,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 6,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 6,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 6,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 6,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 6,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 6,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5335,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Essential only",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

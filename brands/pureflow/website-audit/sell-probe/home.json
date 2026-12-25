@@ -1,0 +1,530 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4337/",
+  "mode": "preview",
+  "category": "wellness-single-hero",
+  "storeType": "single-hero",
+  "date": "2026-11-26T14:47:58.943Z",
+  "gates": {
+    "firstProductMaxScreens": 1.2,
+    "minCardsFirst3Screens": 6,
+    "maxScreensToFourProducts": null,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 10,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.2 s (limit 1.5 s): \"Breathe better. Live better.\"",
+      "value": 248,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Shop Pro Nasal Strips · from ₹749\", ₹749) 0.2 screens down (limit 1.2)",
+      "value": 0.2,
+      "limit": 1.2
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "9 products in the first 3 screens (need 6); 18 on the whole page, 17 with quick add",
+      "value": 9,
+      "limit": 6
+    },
+    {
+      "id": "page length",
+      "ok": false,
+      "text": "16.5 phone screens long (guide 10; a guide, not a gate)",
+      "value": 16.5,
+      "limit": 10,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "something to buy on every screen",
+      "value": 0,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "18 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 18 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 16.5,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 248,
+      "ctaMs": 248,
+      "imageMs": null,
+      "headline": "Breathe better. Live better.",
+      "cta": "Shop Pro Nasal Strips · from ₹749"
+    },
+    "firstProduct": {
+      "screens": 0.2,
+      "name": "Shop Pro Nasal Strips · from ₹749",
+      "price": "₹749",
+      "quickAdd": false
+    },
+    "firstBuy": {
+      "screens": 1.2,
+      "text": "+ Add"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 9,
+      "first5": 10,
+      "total": 18,
+      "withQuickAdd": 17
+    },
+    "choice": {
+      "second": 1.2,
+      "fourth": 1.6
+    },
+    "images": {
+      "judged": 18,
+      "onTime": 18,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 72,
+    "readyMs": 248,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 1,
+      "from": 8,
+      "to": 9,
+      "bar": "Add to bag · ₹749",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": true,
+    "pinnedScreens": 0,
+    "stickyBar": "Add to bag · ₹749",
+    "firstScreen": {
+      "h1": {
+        "text": "Breathe better. Live better.",
+        "top": 146
+      },
+      "price": {
+        "text": "₹749",
+        "top": 548,
+        "h": 17
+      },
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 3,
+      "buys": 2,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 3,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 3,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 1,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 2,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 3,
+      "buys": 3,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 8018,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8440,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 8862,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 9284,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 23,
+      "scrollY": 9706,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 24,
+      "scrollY": 10128,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 25,
+      "scrollY": 10550,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 26,
+      "scrollY": 10972,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Add to bag · ₹749",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 27,
+      "scrollY": 11394,
+      "cards": 0,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 28,
+      "scrollY": 11816,
+      "cards": 0,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 29,
+      "scrollY": 12238,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 30,
+      "scrollY": 12660,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 31,
+      "scrollY": 13082,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 32,
+      "scrollY": 13120,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

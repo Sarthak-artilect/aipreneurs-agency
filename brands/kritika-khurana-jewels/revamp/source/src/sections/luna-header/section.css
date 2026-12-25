@@ -1,0 +1,103 @@
+/* Luna collection header: kinetic LUNA wordmark over a waxing moon. Sky locked to Luna. */
+.lhead { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); color: var(--ink);
+  min-height: min(76svh, 720px); display: flex; align-items: flex-end; padding: 112px 0 var(--s-7); }
+.lhead__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.lhead__stars { position: absolute; inset: -10% 0; opacity: .7; }
+.lhead__moon { position: absolute; right: -14vw; top: 14%; width: min(78vw, 640px); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 36% 34%, #d9dde4 0%, var(--luna-silver) 28%, #5f6470 64%, #22252e 100%);
+  box-shadow: 0 0 120px 10px color-mix(in oklab, var(--luna-glow) 14%, transparent); opacity: .5; }
+.lhead__moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .35; mix-blend-mode: multiply;
+  background: radial-gradient(12% 10% at 30% 60%, #3a3e48, transparent 70%), radial-gradient(18% 14% at 62% 38%, #444956, transparent 70%), radial-gradient(9% 8% at 70% 72%, #3a3e48, transparent 70%); }
+/* The night side: a dark disc slightly larger than the moon, slid right by scroll (crescent -> full). */
+.lhead__shadow { position: absolute; inset: -6%; border-radius: 50%; background: var(--luna-bg); transform: translateX(22%); box-shadow: -18px 0 40px 6px var(--luna-bg); }
+.lhead::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; z-index: -1; pointer-events: none; background: linear-gradient(to top, var(--bg), transparent); }
+
+.lhead__inner { position: relative; display: grid; gap: var(--s-5); }
+.lhead__crumbs ol { display: flex; gap: var(--s-2); font-size: var(--fs-mono-xs); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+.lhead__crumbs li + li::before { content: "/"; margin-right: var(--s-2); opacity: .5; }
+.lhead__crumbs a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+
+.lhead__word-wrap { will-change: transform; }
+.lhead__word {
+  display: flex; justify-content: space-between; margin-inline: -0.02em;
+  font: 400 clamp(96px, 27vw, 440px)/.8 var(--display); letter-spacing: -0.03em; font-variation-settings: "wght" 400, "opsz" 96;
+}
+.lhead__mask { display: inline-block; overflow: hidden; padding-top: .08em; margin-top: -.08em; }
+/* Chrome per letter (vertical gradient reads as one surface); the shine crosses letter by letter. */
+.lhead__letter {
+  --shine: -60%;
+  display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(100deg, transparent calc(var(--shine) - 18%), rgb(255 255 255 / .95) var(--shine), transparent calc(var(--shine) + 18%)),
+    linear-gradient(180deg, #f4f5f8 0%, var(--luna-silver) 46%, #6d7280 80%, #a9aebb 100%);
+}
+
+.lhead__meta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4) var(--s-6);
+  padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.lhead__count { display: flex; align-items: baseline; gap: var(--s-3); }
+.lhead__num { font-size: clamp(32px, 4vw, 56px); line-height: 1; color: var(--metal-text); letter-spacing: -0.02em; }
+.lhead__types { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.lhead__types span { margin-left: 4px; }
+
+@media (min-width: 1024px) {
+  .lhead { padding-top: 140px; min-height: min(88svh, 900px); }
+  .lhead__moon { right: 6vw; top: 8%; width: min(46vw, 660px); }
+}
+
+/* Phones: the header is an overture, not the whole first screen. Smaller wordmark and moon, no type breakdown
+   (the filter chips right below already carry those counts), so the first row of pieces starts above ~560 px. */
+@media (max-width: 767px) {
+  .lhead { min-height: 0; padding: 104px 0 var(--s-5); }
+  .lhead__inner { gap: var(--s-4); }
+  .lhead__word { font-size: clamp(88px, 26vw, 120px); }
+  .lhead__moon { width: 60vw; right: -8vw; top: 12%; }
+  .lhead__types { display: none; }
+  .lhead__meta { padding-top: var(--s-3); }
+  .lhead__num { font-size: 28px; }
+}
+
+/* Intro line (source facts only) + the collection-story placeholder. Sits between the count and the type list. */
+.lhead__intro { flex: 1 1 320px; max-width: 46ch; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-soft); }
+.lhead__story { display: inline-block; margin-top: 4px; font-size: var(--fs-xs); }
+@media (max-width: 767px) { .lhead__intro { flex-basis: 100%; font-size: 13px; } }
+
+/* Long titles (SOLARIS, 7 letters): the wordmark scales so the word always fits the container in one line. */
+.lhead__word { font-size: min(clamp(96px, 27vw, 440px), calc((100vw - 2 * var(--gutter)) / (var(--letters, 4) * .62))); }
+
+/* ---- Solaris sky: gold chrome wordmark over a sun disc; a day-coloured shadow uncovers it as you scroll ---- */
+.lhead--sol .lhead__stars { display: none; }
+.lhead--sol .lhead__moon { opacity: .9;
+  background: radial-gradient(circle at 38% 34%, #f6d58c 0%, var(--sol-gold) 46%, var(--sol-ember) 100%);
+  box-shadow: 0 0 120px 20px color-mix(in oklab, var(--sol-gold) 30%, transparent); }
+.lhead--sol .lhead__moon::before { display: none; }
+.lhead--sol .lhead__shadow { background: var(--sol-bg); box-shadow: -18px 0 40px 6px var(--sol-bg); }
+.lhead--sol .lhead__letter {
+  background-image: linear-gradient(100deg, transparent calc(var(--shine) - 18%), rgb(255 248 228 / .95) var(--shine), transparent calc(var(--shine) + 18%)),
+    linear-gradient(180deg, #a8741f 0%, var(--sol-gold-text) 46%, #5e3c0c 80%, #8a5c14 100%);
+}
+
+/* Proof row (founder + press) under the intro */
+.lhead .proof { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+
+/* Phones (CRO: first price and Add to bag inside the first 844 px screen): a shorter overture. The wordmark
+   stays the hero but at about two thirds of its old height; intro and proof sit tight under it. */
+@media (max-width: 767px) {
+  .lhead { padding: 84px 0 var(--s-2); }
+  /* The count moves up beside the wordmark; the intro then runs the full width (one line fewer). */
+  .lhead__inner { gap: var(--s-2); grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .lhead__crumbs, .lhead .proof { grid-column: 1 / -1; }
+  .lhead__meta { display: contents; }
+  .lhead__count { grid-column: 2; grid-row: 2; padding-bottom: 6px; }
+  .lhead__intro { grid-column: 1 / -1; padding-top: var(--s-2); border-top: 1px solid var(--line); }
+  .lhead .proof__unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lhead .proof p { flex-wrap: nowrap; }
+  .lhead .proof__v { flex-wrap: nowrap; white-space: nowrap; }
+  .lhead__word { font-size: min(64px, calc((100vw - 2 * var(--gutter)) / (var(--letters, 4) * .62))); justify-content: flex-start; gap: .04em; }
+  .lhead__meta { gap: 4px var(--s-3); padding-top: var(--s-2); flex-wrap: nowrap; align-items: baseline; }
+  .lhead__count { flex: none; gap: 6px; }
+  .lhead__num { font-size: 20px; }
+  .lhead__intro { flex: 1 1 auto; font-size: 12px; line-height: 1.4; }
+  .lhead__story { margin-top: 2px; }
+  .lhead__moon { width: 44vw; right: -6vw; top: 10%; }
+  .lhead .proof { padding-top: var(--s-2); gap: 2px; font-size: 12px; }
+  .lhead .proof__k { min-width: 10ch; }
+}

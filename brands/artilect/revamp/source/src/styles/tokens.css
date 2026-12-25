@@ -1,0 +1,79 @@
+/* Tokens: DESIGN-DIRECTION v5 §2.2 (Pressed Open) + DIRECTION-v6 §1–2 (own logo, teal headings). base.css and every section use only these names. */
+/* Fonts (v6.2): Artilect's own site type system (site/src/app/layout.tsx): Inter for everything (headings ExtraLight 200,
+   body 400, buttons 500) and Geist Mono for eyebrows, labels, captions, counters, pins and step numbers. Self-hosted variable
+   Latin subsets (Google Fonts, OFL), copied from the Handbook Engine assets. Inter axes: opsz 14–32, wght 100–900. */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+/* v6.3: the three service names go back to the v6.1 face on owner request (Bricolage Grotesque 75/800 caps); everything else stays Inter / Geist Mono */
+/* v6.4: the one instance the names use (wght 800, wdth 75, opsz 96), Latin only, 11 KB instead of the 78 KB variable file (scripts/svc-font.py; the original is in scripts/fonts/) */
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-svc-800-75-latin.woff2") format("woff2"); font-weight: 800; font-stretch: 75%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geistmono-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* Palette (§2.1), sampled from the Key renders and the film */
+  --cream: #F5EDE0; --sand: #E8D7BE; --apricot: #F2994A; --terra: #A9472E; --kiln: #C93F16; --ochre: #D59B45;
+  --umber: #2A1A13; --umber-70: #5E4A3E; --teal: #00C09F;
+  /* v6 §2: logo teal for the display names (≥ 80 px, 800 only: 2.0:1 cream, 1.65:1 sand); deep logo teal for the
+     Inter ExtraLight h2s at AA (#006B59: 5.57:1 on cream, 4.59:1 on sand; the spec's #00806B measured 4.20 / 3.46, so darker) */
+  --teal-deep: #006B59;
+  /* v6 §1: the plate's ground. Sand by default (the logo's teal A clashes with apricot); hero-grounds.jpg shows the options */
+  --plate: var(--sand);
+
+  /* Starter surface names */
+  --bg: var(--cream);
+  --ink: var(--umber);
+  --metal: var(--kiln);
+  --btn-label: #FFFFFF;
+  --haze: var(--sand);
+  --accent-line: var(--ochre);
+  --focus: var(--umber);
+  --ink-soft: var(--umber-70);
+  --line: rgba(42, 26, 19, .14);
+  --glass: rgba(245, 237, 224, .92);
+  --night: var(--umber); /* legacy: skip link and toast only, never a section ground */
+
+  /* Type */
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --svc-display: "Bricolage Grotesque", system-ui, sans-serif; /* service names only (v6.3) */
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display: var(--sans); --plate-font: var(--sans); --body: var(--sans); --serif: var(--sans); /* one family; kept names so sections stay readable */
+  --track: -.025em;   /* tracking-tight */
+  --track-mono: .18em; /* eyebrows, labels, captions */
+  --w-head: 200;      /* headings: Inter ExtraLight */
+  --dw: 300;          /* display caps (service names, enquiry plate, plate numbers): Inter, heavier than the headings so logo teal holds on cream (see v6.2 note) */
+  --dtrack: -.04em;   /* display caps: tighter than tracking-tight, as large caps need */
+
+  /* Motion (§3) */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-land: cubic-bezier(.33, 1, .68, 1);
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* Space and layout */
+  --gutter: clamp(18px, 1.67vw, 32px); /* 18 at 390, 24 at 1440 */
+  --max: 1920px;
+  --radius-pill: 999px;
+  --radius-card: 0;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+
+  /* Type scale (§2.3): 390 → 1440, capped at 1920 */
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 17px;
+  --fs-h1: clamp(19px, 1.875vw, 36px);          /* 19 / 27 */
+  --fs-h2: clamp(40px, 5vw, 72px);              /* 40 / 72, Inter ExtraLight */
+  --fs-statement: clamp(34px, 4.44vw, 85px);    /* 34 / 64 */
+  --fs-meaning: clamp(26px, 2.78vw, 53px);      /* 26 / 40 */
+  --fs-quote: clamp(24px, 2.36vw, 45px);        /* 24 / 34 */
+  --fs-figure: 48px;                            /* day counts and stats, Inter ExtraLight */
+}
+
+[data-world="cream"]   { --bg: var(--cream); }
+[data-world="sand"]    { --bg: var(--sand); --haze: var(--cream); }
+[data-world="apricot"] { --bg: var(--apricot); --ink-soft: var(--umber); }
+[data-world="plate"]   { --bg: var(--plate); --ink-soft: var(--umber-70); }
+
+/* v6.2 display weight: 300 from 768 px up; on phones the same caps are only 52–90 px, so they step up to 400 to hold logo teal on cream and sand.
+   --wfit scales the measured em widths (audit/measure-v62.mjs: 400 is ~2.8 % wider than 300) so the lines still fill the measure. */
+:root { --wfit: 1; }
+@media (max-width: 767px) { :root { --dw: 400; --wfit: 1.028; } }

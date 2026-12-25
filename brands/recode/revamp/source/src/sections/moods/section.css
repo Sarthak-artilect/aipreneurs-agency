@@ -1,0 +1,40 @@
+/* The Moods: kinetic shade names. Outline (ink) → filled in the shade (≥ 32 px type only, contrast rule). */
+.moods__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); max-width: 760px; }
+.moods__list { display: grid; gap: 0; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mood {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--s-3);
+  padding: var(--s-3) 0; border-bottom: 1px solid var(--line); position: relative;
+}
+.mood__glyph { position: absolute; left: 0; top: 50%; width: 34px; height: 16px; translate: 0 -50%; opacity: 0.95; }
+.mood__glyph .swipe { width: 100%; height: 100%; }
+.mood__n { grid-column: 1; grid-row: 1; align-self: start; margin-top: -2px; color: var(--ink-soft); position: relative; z-index: 1; background: var(--paper); padding-right: 4px; width: max-content; }
+.mood__name {
+  grid-column: 2; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  font: 800 clamp(34px, 9.4vw, 76px)/1 var(--display); letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 75; transition: font-variation-settings 320ms var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.mood__name:active { transform: scale(0.97); }
+.mood__add {
+  grid-column: 3; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font: 700 var(--fs-sm)/1 var(--body); white-space: nowrap;
+  transition: transform 320ms var(--ease-out) 120ms, background-color var(--t-fast) var(--ease-out);
+}
+.mood__add:hover { background: color-mix(in oklab, var(--ink) 82%, var(--fill)); }
+.mood__add:active { transform: scale(0.97); }
+html.motion-ok .mood:not(:has(.is-in)) .mood__add { transform: translateX(10px); }
+.moods__more { margin-top: var(--s-6); }
+@media (hover: hover) and (pointer: fine) {
+  .mood:hover .mood__name { font-variation-settings: "wdth" 100; }
+}
+@media (min-width: 1024px) {
+  /* Poster scale: one name per line, as on the phone, so the left-to-right fill reads as a moment */
+  .mood { grid-template-columns: 48px minmax(0, 1fr) auto; padding: var(--s-4) 0; }
+  .mood__name { font-size: clamp(56px, 5.6vw, 88px); white-space: nowrap; }
+  .mood__add { justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill__base { -webkit-text-stroke: 0; }
+}
+/* Once filled, the outline steps back so the shade reads clean (no double edge) */
+.mood .fill__base { transition: -webkit-text-stroke-color 300ms var(--ease-out) 560ms; }
+.mood .fill.is-in .fill__base, html:not(.motion-ok) .mood .fill__base { -webkit-text-stroke-color: transparent; }

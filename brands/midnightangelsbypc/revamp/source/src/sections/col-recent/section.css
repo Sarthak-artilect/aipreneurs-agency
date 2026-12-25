@@ -1,0 +1,3 @@
+.colrecent { padding-top: 0; }
+.colrecent[hidden] { display: none; }
+.colrecent__h { margin-bottom: var(--s-4); }

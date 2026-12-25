@@ -1,0 +1,85 @@
+/* Mock bag drawer: right-hand panel (full width on phones), same glass + hairline language as the nav pill. */
+.bag {
+  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0;
+  width: min(440px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  background: var(--bg); color: var(--ink);
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+.bag::backdrop { background: color-mix(in oklab, var(--luna-bg) 46%, transparent); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.bag[open] { animation: bag-in var(--t-base) var(--ease-out) both; }
+.bag[open]::backdrop { animation: bag-fade var(--t-base) var(--ease-out) both; }
+.bag.is-closing { animation: bag-out 280ms var(--ease-inout) both; }
+.bag.is-closing::backdrop { animation: bag-fade 280ms var(--ease-inout) reverse both; }
+@keyframes bag-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes bag-out { to { transform: translateX(100%); } }
+@keyframes bag-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.bag__panel { display: flex; flex-direction: column; height: 100%; }
+.bag__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: max(var(--s-4), env(safe-area-inset-top)) var(--s-4) var(--s-3) var(--s-5); }
+.bag__title { font: 400 var(--fs-h3)/1 var(--display); letter-spacing: -0.01em; }
+.bag__n { font-size: var(--fs-sm); color: var(--ink-soft); letter-spacing: 0; vertical-align: middle; }
+.bag__close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); font-size: 24px; line-height: 1; }
+.bag__close:hover { border-color: var(--ink); }
+
+.bag__ship { display: flex; align-items: center; gap: var(--s-2); margin: 0 var(--s-5); padding: var(--s-3) 0; border-block: 1px solid var(--line); font-size: var(--fs-xs); letter-spacing: .04em; color: var(--ink); }
+.bag__ship-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--metal); box-shadow: 0 0 8px var(--metal); }
+
+.bag__body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--s-5); }
+.bag__lines { display: grid; }
+.bag__line { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.bag__line.is-new .bag__thumb { box-shadow: 0 0 0 1px var(--metal), 0 0 18px -4px var(--metal); }
+.bag__thumb { display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius-card); background: var(--haze); transition: box-shadow var(--t-slow) var(--ease-out); }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bag__info { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.bag__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.bag__name { font: 400 22px/1.05 var(--display); letter-spacing: -0.005em; }
+.bag__name a { display: inline; }
+.bag__price { flex: none; }
+.bag__meta { font-size: var(--fs-mono-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.bag__var { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-xs); color: var(--ink-soft); }
+.bag__var select {
+  min-height: 44px; max-width: 100%; padding: 0 32px 0 12px; border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-xs);
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.bag__var select option { background: var(--bg); color: var(--ink); }
+.bag__row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-3); margin-top: 4px; }
+.bag__qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-pill); }
+.bag__qty button { width: 44px; height: 44px; display: grid; place-items: center; font-size: 18px; border-radius: 50%; }
+.bag__qty button:hover { color: var(--metal-text); }
+.bag__qty button[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
+.bag__qty output { min-width: 20px; text-align: center; }
+.bag__each { font-size: var(--fs-xs); color: var(--ink-soft); }
+.bag__remove { margin-left: auto; min-height: 44px; padding-inline: var(--s-2); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.bag__remove:hover { color: var(--ink); }
+
+.bag__empty { display: grid; gap: var(--s-4); padding-block: var(--s-8); text-align: center; justify-items: center; }
+.bag__empty-title { font: 400 var(--fs-h3)/1.05 var(--display); }
+.bag__empty .small { color: var(--ink-soft); max-width: 30ch; }
+.bag__empty-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-2); }
+.bag__empty-ctas .mono { font-size: var(--fs-mono-xs); opacity: .7; }
+
+.bag__foot { flex: none; display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-5) max(var(--s-4), env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); }
+.bag__foot[hidden] { display: none; }
+.bag__sum { display: grid; gap: 2px; }
+.bag__sum div { display: flex; justify-content: space-between; align-items: baseline; }
+.bag__sum dt { font-size: var(--fs-sm); }
+.bag__sum dd { font-size: var(--fs-sm); }
+.bag__sum div:first-child dd { font-size: var(--fs-base); }
+.bag__sum div + div { color: var(--ink-soft); }
+.bag__checkout { width: 100%; min-height: 52px; }
+.bag__notes { display: grid; gap: 4px; font-size: var(--fs-mono-xs); line-height: 1.45; letter-spacing: .02em; color: var(--ink-soft); }
+.bag__notes li { display: grid; grid-template-columns: 14px 1fr; gap: 4px; }
+.bag__notes span { color: var(--metal); }
+.bag__final { color: var(--ink); }
+
+/* The toast sits inside the open dialog (top layer). Keep it above the Checkout button. */
+.bag .toast { bottom: calc(var(--s-6) + 120px); }
+/* WhatsApp contact (source/content/social-links.md): one quiet line under the notes / empty state. */
+.bag__wa { margin-top: var(--s-3); font-size: var(--fs-mono-xs); letter-spacing: .02em; color: var(--ink-soft); }
+.bag__wa a { color: var(--ink); display: inline-block; padding-block: 12px; margin-block: -12px; }
+.bag__empty .bag__wa { margin-top: var(--s-5); }
+.bag__foot .bag__wa { margin-top: 0; }

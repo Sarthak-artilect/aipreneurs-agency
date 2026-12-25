@@ -1,0 +1,19 @@
+/* What's not inside (V2: a quiet strip ≤ 400 px tall on desktop): the home Strike-out list (chnot__*) on the pouch
+   pastel. Desktop: head | list | scoop in one row; phones: head, list, then the scoop as a short band. */
+.pnot .phead { margin-bottom: var(--s-3); }
+.pnot .phead__h { font-size: var(--fs-h3); }
+.pnot__grid { display: grid; gap: var(--s-4); }
+.pnot__head, .pnot__main { min-width: 0; }
+.pnot__main { container-type: inline-size; }
+.pnot .chnot__src { font-size: var(--fs-xs); }
+.pnot__img { border: var(--rule); align-self: stretch; height: 200px; }
+.pnot__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* One type scale: every item is sized by the LONGEST item (--chars-max on the list), so "colours" is not 3x larger. */
+.pnot .chnot__item .strike { font-size: min(36px, calc(100cqi / (var(--chars-max) * 0.62))); }
+.pnot .chnot__item { padding-block: 6px; }
+@media (min-width: 768px) {
+  .pnot__grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr) minmax(0, 0.5fr); gap: var(--s-6); align-items: center; }
+  .pnot__img { height: 248px; }
+  .pnot .chnot__item .strike { font-size: min(40px, calc(100cqi / (var(--chars-max) * 0.62))); }
+  .pnot .chnot__item { padding-block: 4px; }
+}

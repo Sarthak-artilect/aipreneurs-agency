@@ -1,0 +1,13 @@
+{
+  "slug": "kritika-khurana-jewels",
+  "name": "Kritika Khurana Jewels",
+  "liveOrigin": "https://kritikakhuranajewels.in",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "research/futuristic-jewellery-references.md",
+  "pages": {
+    "home": { "html": "index.html", "route": "/", "live": "/" },
+    "collection": { "html": "collections/luna/index.html", "route": "/collections/luna/", "live": "/collections/luna" },
+    "product": { "html": "products/medusa/index.html", "route": "/products/medusa/", "live": "/products/medusa" }
+  }
+}

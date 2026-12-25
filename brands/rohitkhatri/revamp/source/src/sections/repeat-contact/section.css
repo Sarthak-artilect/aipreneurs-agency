@@ -1,0 +1,47 @@
+/* 06 REPEAT. Phone: host above, 4 full-width buttons in the thumb zone. >= 1024: host left, buttons in a row of 4. */
+.repeat { padding-bottom: calc(var(--section-y) + 40px); }
+.repeat__inner { display: grid; gap: var(--s-5); }
+.repeat__host { width: min(62vw, 260px); justify-self: center; aspect-ratio: 360 / 500; }
+.repeat__host .rk { width: 100%; height: 100%; }
+.repeat__kicker span { color: var(--ink); }
+.repeat__title { font: 800 var(--fs-h2)/0.95 var(--display); letter-spacing: -0.03em; max-width: 14ch; }
+.repeat__intents { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--s-3); margin-top: var(--s-6); }
+.intents__learn .intent { min-height: 120px; align-content: end; }
+.intents__learn .intent__k { font-size: var(--fs-h3); }
+.intent--todo { outline: 2px dashed var(--pencil); background: transparent; color: color-mix(in oklab, var(--pencil) 55%, var(--ink)); min-height: 56px; }
+.intent {
+  position: relative; min-width: 0; isolation: isolate; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px var(--s-3);
+  min-height: 64px; padding: var(--s-3) var(--s-5); border-radius: var(--radius-card);
+  outline: 1.5px dashed var(--pencil); outline-offset: -1px;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.intent:active { transform: scale(.97); }
+.intent__fill { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--paper); }
+.intent--live .intent__fill { background: var(--ink); }
+.intent--live { color: var(--volt); }
+.intent__frame { position: absolute; inset: 0; border: var(--border); border-radius: inherit; pointer-events: none; }
+.intent__k { font: 800 var(--fs-h4)/1 var(--display); letter-spacing: -0.015em; grid-column: 1; }
+.intent__d { grid-column: 1; font-size: var(--fs-sm); min-width: 0; }
+/* Placeholders: one 12 px line, never a block (full text in the title attribute). */
+.intent .needs-input { display: block; max-width: 100%; font-size: 12px; line-height: 1.5; padding: 0 0.45em; border-width: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.intent--live .intent__d { color: var(--paper); }
+.intent__arrow { grid-column: 2; grid-row: 1 / span 2; font-size: 24px; }
+.intent--live:hover { transform: translateY(-2px); }
+.repeat__extra { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); align-items: center; }
+.repeat__news { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.repeat__again { min-height: 44px; padding: 0 var(--s-5); border: var(--border); border-radius: var(--radius-pill); font-weight: 700; background: var(--paper); }
+@media (min-width: 1024px) {
+  .repeat__inner { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr); align-items: center; padding-left: calc(var(--gutter) + 24px); column-gap: var(--s-8); }
+  .repeat__host { width: 100%; max-width: 340px; }
+  .repeat__intents { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .repeat__intents > li { min-width: 0; }
+  .intents__learn { grid-column: span 2; }
+  .intent { min-height: 148px; height: 100%; align-content: end; grid-template-columns: 1fr auto; }
+  .intent--todo { padding: var(--s-3) var(--s-4); }
+  .intent--todo .intent__k { font-size: clamp(17px, 1.35vw, 22px); overflow-wrap: anywhere; }
+}
+/* Start over: the old page wipes off to the right (same-document View Transition, 400 ms). */
+html.vt-start-over::view-transition-old(root) { animation: 400ms var(--ease-inout) both rk-wipe-off; }
+html.vt-start-over::view-transition-new(root) { animation: none; }
+@keyframes rk-wipe-off { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+.intent--todo .needs-input { white-space: normal; overflow: visible; }

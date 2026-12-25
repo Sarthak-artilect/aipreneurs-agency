@@ -19,6 +19,7 @@ The agency's home: every brand we work on is mapped here, and the agency's own w
 - **Facts:** agency facts only from `clients/the-aipreneurs/source/`; brand facts from that brand's own folder. Never invent products, prices, reviews, numbers, press or claims. Copy lives in `design/COPY.md` and every claim traces to `source/`.
 - **Conversion:** `strategy/CONVERSION-PLAN.md` names each page's primary action and proof. The conversion reviewer judges every page in every loop round.
 - **Communication:** Sarthak prefers visual, short answers (tables, lists) and option choices over open questions.
+- **Public knowledge repository (2026-12-25):** this repo is public on GitHub and is the shared knowledge base for people and AI agents (ChatGPT reads it through links; it has no write access). Entry points `CONTEXT.md` → `STATUS.md` → `brands/INDEX.md` → `AGENTS.md`. Synced folders (`brands/<slug>/*` except `BRAND.md`, `agency/website/revamp-history/`, `workflows/*/…-engine/`, `collaboration/briefs/gpt-bridge/`) and the generated brand docs are rebuilt by `tools/sync-knowledge.py` and `tools/build-brand-docs.py` (`tools/SYNC.md`); edit the local source, not the copy. Before every push: no secrets, no font files (`FONTS.md`), no third-party captures; exclusions are logged in `CHANGELOG.md`.
 - After a work block, update `HANDOFF.md` and push.
 
 ## Session continuity

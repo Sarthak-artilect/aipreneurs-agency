@@ -1,0 +1,20 @@
+/* Floating WhatsApp button: glass disc in the nav-pill language, bottom right, follows the page's sky. */
+.wa-float { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: calc(var(--z-sticky) + 1);
+  transition: bottom var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); pointer-events: none; }
+/* Shown once the visitor scrolls (it never sits on a first-screen CTA or the collection's sort control). */
+.wa-float:not(.is-on) { opacity: 0; translate: 0 12px; visibility: hidden; transition: bottom var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out), visibility 0s linear var(--t-base); }
+.wa-float:not(.is-on) .wa-float__btn { pointer-events: none; }
+.wa-float__btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; height: 52px; min-width: 52px; padding: 0 14px;
+  border-radius: var(--radius-pill); color: var(--ink); background: var(--glass); border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 10px 34px -16px color-mix(in oklab, var(--ink) 45%, transparent);
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background-color var(--t-base) var(--ease-out); }
+.wa-float__btn svg { flex: none; color: var(--metal); }
+.wa-float__btn:hover { border-color: var(--ink); }
+.wa-float__label { display: none; font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; }
+@media (min-width: 900px) { .wa-float { right: 24px; bottom: 24px; } .wa-float__label { display: inline; } .wa-float__btn { padding: 0 18px 0 14px; } }
+/* Phones: step above the sticky bars while they are shown (home shop bar, PDP add-to-bag bar). */
+html:has(.sshop.is-on) .wa-float, html:has(.satc.is-on) .wa-float { bottom: calc(84px + env(safe-area-inset-bottom)); }
+/* Out of the way while the menu sheet is open. */
+html:has(.nav.is-open) .wa-float { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }

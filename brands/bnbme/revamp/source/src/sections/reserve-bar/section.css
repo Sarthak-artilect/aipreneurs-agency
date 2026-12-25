@@ -1,0 +1,5 @@
+/* Reserve bar (DESIGN-DIRECTION §4.6): the starter's .sbar, restyled in base.css (navy, gold rod, gold Reserve); here only the product's own bits.
+   The price text crossfades in 160 ms when the dates change; the bar shows at every width, 960 px at most. */
+.reserve-bar .sbar__price { transition: opacity 160ms var(--ease-out); }
+.reserve-bar .sbar__price.is-swap { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .reserve-bar .sbar__price { transition: none; } }

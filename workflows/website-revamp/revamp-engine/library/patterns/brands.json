@@ -1,0 +1,39 @@
+{
+  "kritika-khurana-jewels": {
+    "category": "demi-fine jewellery",
+    "concept": "Two Skies",
+    "scores": {
+      "home": 34,
+      "collection": 32,
+      "product": 32
+    },
+    "cro": {
+      "home": 19,
+      "collection": 18,
+      "product": 18.5
+    }
+  },
+  "underneat": {
+    "category": "lingerie and shapewear",
+    "concept": "Nine to Nine",
+    "scores": {
+      "home": 33,
+      "collection": 33,
+      "product": 34
+    }
+  },
+  "onlywhatsneeded": {
+    "category": "protein powders",
+    "concept": "Front of Pack",
+    "scores": {
+      "home": 35,
+      "collection": 33,
+      "product": 33
+    },
+    "cro": {
+      "home": 20,
+      "collection": 19,
+      "product": 18
+    }
+  }
+}

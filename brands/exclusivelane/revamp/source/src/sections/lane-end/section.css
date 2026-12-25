@@ -1,0 +1,20 @@
+/* End of the lane: a full-width jute band that runs straight into the (jute) footer. The lane line ends at the button. */
+.le { background: var(--jute); padding-block: var(--section-y) var(--s-8); border-bottom: 1px solid var(--line); }
+body[data-page="home"] .ftr { margin-top: 0; }
+body[data-page="home"] .ftr__trust { display: none; } /* the same four facts sit just above, beside the closing ask */
+.le__in { display: grid; gap: var(--s-4); }
+.le__h { font-size: var(--fs-h1); max-width: 12em; }
+.le__road { display: grid; gap: var(--s-4); margin-top: var(--s-3); }
+.le__line { display: block; height: 4px; background: repeating-linear-gradient(to right, var(--lane) 0 18px, transparent 18px 36px); }
+.le__acts { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.le__acts .btn { flex: 1 1 100%; }
+.le__proof { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+.le__count { font: 600 var(--fs-lg)/1.3 var(--body); }
+.le__trust .trust__i { align-items: flex-start; }
+@media (max-width: 767px) { .le__trust { grid-template-columns: minmax(0, 1fr); } } /* one fact per line: no orphan words */
+.le__trust .trust__mark { margin-top: .6em; } /* each dash at the first line of its fact */
+@media (min-width: 768px) {
+  .le__road { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-5); }
+  .le__acts .btn { flex: 0 0 auto; }
+  .le__acts { flex-wrap: nowrap; }
+}

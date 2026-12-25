@@ -1,0 +1,470 @@
+{
+  "page": "collection",
+  "url": "http://localhost:4327/collections/shop-all/",
+  "date": "2026-11-23T07:11:20.036Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 3.09,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 3.09"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "ladder",
+      "desktop": 1744,
+      "phone": 2136,
+      "desktopVisual": 0.0781,
+      "phoneVisual": 0.1163
+    },
+    {
+      "section": "shop",
+      "desktop": 1144,
+      "phone": 1149,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 49,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "grid",
+      "desktop": 24,
+      "phone": 24,
+      "desktopVisual": 0.0901,
+      "phoneVisual": 0.2282
+    },
+    {
+      "section": "bundles",
+      "desktop": 9,
+      "phone": 9,
+      "desktopVisual": 0.1085,
+      "phoneVisual": 0.132
+    },
+    {
+      "section": "site-header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "chips",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0.0875,
+      "phoneVisual": 0.1513
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "coll-head": 0,
+          "chips": 0,
+          "grid": 0
+        },
+        "hits": {
+          "shop": 88
+        }
+      },
+      {
+        "step": 1,
+        "y": 382,
+        "visual": 0.0802,
+        "perSection": {
+          "chips": 0.0875,
+          "grid": 0.0802
+        },
+        "hits": {
+          "page": 5,
+          "site-header": 3,
+          "ladder": 549,
+          "grid": 12,
+          "chips": 1,
+          "shop": 88
+        }
+      },
+      {
+        "step": 2,
+        "y": 764,
+        "visual": 0,
+        "perSection": {
+          "chips": 0,
+          "grid": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 88
+        }
+      },
+      {
+        "step": 3,
+        "y": 1145,
+        "visual": 0.0901,
+        "perSection": {
+          "chips": 0,
+          "grid": 0.0901
+        },
+        "hits": {
+          "page": 4,
+          "grid": 12,
+          "shop": 88
+        }
+      },
+      {
+        "step": 4,
+        "y": 1527,
+        "visual": 0,
+        "perSection": {
+          "chips": 0,
+          "grid": 0,
+          "ladder": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 88
+        }
+      },
+      {
+        "step": 5,
+        "y": 1909,
+        "visual": 0,
+        "perSection": {
+          "chips": 0,
+          "grid": 0,
+          "ladder": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 88
+        }
+      },
+      {
+        "step": 6,
+        "y": 2291,
+        "visual": 0.0781,
+        "perSection": {
+          "ladder": 0.0781
+        },
+        "hits": {
+          "page": 4,
+          "ladder": 927,
+          "shop": 88
+        }
+      },
+      {
+        "step": 7,
+        "y": 2672,
+        "visual": 0,
+        "perSection": {
+          "ladder": 0,
+          "bundles": 0
+        },
+        "hits": {
+          "page": 4,
+          "ladder": 268,
+          "shop": 88
+        }
+      },
+      {
+        "step": 8,
+        "y": 3054,
+        "visual": 0.0651,
+        "perSection": {
+          "ladder": 0,
+          "bundles": 0.1085
+        },
+        "hits": {
+          "page": 4,
+          "bundles": 9,
+          "shop": 88
+        }
+      },
+      {
+        "step": 9,
+        "y": 3436,
+        "visual": 0,
+        "perSection": {
+          "bundles": 0,
+          "next": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 88
+        }
+      },
+      {
+        "step": 10,
+        "y": 3818,
+        "visual": 0,
+        "perSection": {
+          "bundles": 0,
+          "next": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 88
+        }
+      },
+      {
+        "step": 11,
+        "y": 4199,
+        "visual": 0,
+        "perSection": {
+          "bundles": 0,
+          "next": 0,
+          "foot": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 88
+        }
+      },
+      {
+        "step": 12,
+        "y": 4581,
+        "visual": 0,
+        "perSection": {
+          "next": 0,
+          "foot": 0
+        },
+        "hits": {
+          "page": 4,
+          "shop": 88
+        }
+      }
+    ],
+    "run": {
+      "n": 117,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "coll-head": 0,
+          "chips": 0,
+          "grid": 0
+        },
+        "hits": {
+          "shop": 88
+        }
+      },
+      {
+        "step": 1,
+        "y": 739,
+        "visual": 0.0124,
+        "perSection": {
+          "chips": 0.1513,
+          "grid": 0.0124
+        },
+        "hits": {
+          "site-header": 3,
+          "page": 1,
+          "chips": 1,
+          "shop": 88
+        }
+      },
+      {
+        "step": 2,
+        "y": 1479,
+        "visual": 0.1813,
+        "perSection": {
+          "chips": 0,
+          "grid": 0.1813
+        },
+        "hits": {
+          "shop": 90,
+          "page": 1,
+          "grid": 12
+        }
+      },
+      {
+        "step": 3,
+        "y": 2218,
+        "visual": 0.2282,
+        "perSection": {
+          "chips": 0,
+          "grid": 0.2282
+        },
+        "hits": {
+          "grid": 12,
+          "ladder": 175,
+          "shop": 88
+        }
+      },
+      {
+        "step": 4,
+        "y": 2957,
+        "visual": 0.0073,
+        "perSection": {
+          "chips": 0,
+          "grid": 0,
+          "ladder": 0.0102
+        },
+        "hits": {
+          "ladder": 112,
+          "shop": 88
+        }
+      },
+      {
+        "step": 5,
+        "y": 3697,
+        "visual": 0.0553,
+        "perSection": {
+          "ladder": 0.0553
+        },
+        "hits": {
+          "ladder": 392,
+          "shop": 88
+        }
+      },
+      {
+        "step": 6,
+        "y": 4436,
+        "visual": 0.0823,
+        "perSection": {
+          "ladder": 0.0823
+        },
+        "hits": {
+          "ladder": 504,
+          "shop": 88
+        }
+      },
+      {
+        "step": 7,
+        "y": 5175,
+        "visual": 0.1163,
+        "perSection": {
+          "ladder": 0.1163
+        },
+        "hits": {
+          "ladder": 618,
+          "shop": 88
+        }
+      },
+      {
+        "step": 8,
+        "y": 5915,
+        "visual": 0.0595,
+        "perSection": {
+          "ladder": 0.0676,
+          "bundles": 0
+        },
+        "hits": {
+          "ladder": 335,
+          "shop": 88
+        }
+      },
+      {
+        "step": 9,
+        "y": 6654,
+        "visual": 0.1153,
+        "perSection": {
+          "bundles": 0.1153
+        },
+        "hits": {
+          "bundles": 6,
+          "shop": 88
+        }
+      },
+      {
+        "step": 10,
+        "y": 7393,
+        "visual": 0.1104,
+        "perSection": {
+          "bundles": 0.132,
+          "next": 0
+        },
+        "hits": {
+          "bundles": 3,
+          "shop": 88
+        }
+      },
+      {
+        "step": 11,
+        "y": 8133,
+        "visual": 0,
+        "perSection": {
+          "next": 0,
+          "foot": 0
+        },
+        "hits": {
+          "shop": 91,
+          "page": 1
+        }
+      },
+      {
+        "step": 12,
+        "y": 8872,
+        "visual": 0,
+        "perSection": {
+          "foot": 0
+        },
+        "hits": {
+          "shop": 88
+        }
+      }
+    ],
+    "run": {
+      "n": 188,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 4,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

@@ -1,0 +1,229 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-23T05:46:05.179Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Kids Want To Play. Parents Want Safety.\" at 118 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Shop the set with their name · ₹2,499\" at 678 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Shop the set with their name · ₹2,499\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "45 tracked elements, 26 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "3 placeholder tags above the footer (4 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 12300,
+    "screens": 14.6,
+    "overflow": false,
+    "h1": {
+      "text": "Kids Want To Play. Parents Want Safety.",
+      "y": 118,
+      "h": 67,
+      "w": 358
+    },
+    "price": {
+      "text": "₹699",
+      "y": 14,
+      "h": 19,
+      "w": 34
+    },
+    "buyCta": {
+      "text": "Add · ₹50",
+      "tracked": true,
+      "y": 8775,
+      "h": 48,
+      "w": 125
+    },
+    "anyCta": {
+      "text": "Shop the set with their name · ₹2,499",
+      "y": 678,
+      "h": 52,
+      "w": 358
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": 10.4,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 45,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "home_hero_shop",
+        "home_hero_kit",
+        "home_hero_card_add",
+        "home_sheet_add",
+        "home_sheet_pouch_add",
+        "home_bar_shop",
+        "home_chooser",
+        "home_kits_all",
+        "home_card_add",
+        "home_film_play",
+        "home_name_card_add",
+        "home_giftwrap_add",
+        "home_founder_article",
+        "home_capture_submit",
+        "home_close_shop",
+        "home_close_kit",
+        "home_close_body",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 16,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Shop the set with their name · ₹2,499",
+      "h": 64
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 13116,
+    "screens": 14.6,
+    "overflow": false,
+    "h1": {
+      "text": "Kids Want To Play. Parents Want Safety.",
+      "y": 349,
+      "h": 130,
+      "w": 752
+    },
+    "price": {
+      "text": "₹2,499",
+      "y": 570,
+      "h": 20,
+      "w": 55
+    },
+    "buyCta": {
+      "text": "Add · ₹50",
+      "tracked": true,
+      "y": 9901,
+      "h": 48,
+      "w": 125
+    },
+    "anyCta": {
+      "text": "Free gift worth ₹699 on orders above ₹1,499* · Free shipping within In",
+      "y": 0,
+      "h": 48,
+      "w": 1440
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": 11,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 45,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "home_hero_shop",
+        "home_hero_kit",
+        "home_hero_card_add",
+        "home_sheet_add",
+        "home_sheet_pouch_add",
+        "home_bar_shop",
+        "home_chooser",
+        "home_kits_all",
+        "home_card_add",
+        "home_film_play",
+        "home_name_card_add",
+        "home_giftwrap_add",
+        "home_founder_article",
+        "home_capture_submit",
+        "home_close_shop",
+        "home_close_kit",
+        "home_close_body",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 16,
+    "errors": []
+  }
+}

@@ -1,0 +1,3 @@
+/* Best-Sellers rail: the first product rail under the lane. Shared rail and card styles: styles/components.css. */
+.bs { padding-block: var(--s-8) var(--section-y); }
+@media (min-width: 768px) { .bs { padding-top: var(--s-9); } }

@@ -1,0 +1,1016 @@
+{
+ "d": {
+  "H": 10272,
+  "secs": [
+   {
+    "tag": "SECTION",
+    "top": 0,
+    "h": 900,
+    "pct": 8.8,
+    "startPct": 0,
+    "vh": 0,
+    "t": "Spaces that elevate experience, inspire people, an"
+   },
+   {
+    "tag": "SECTION",
+    "top": 900,
+    "h": 396,
+    "pct": 3.9,
+    "startPct": 8.8,
+    "vh": 1,
+    "t": "We design environments where brands come alive and"
+   },
+   {
+    "tag": "SECTION",
+    "top": 1296,
+    "h": 645,
+    "pct": 6.3,
+    "startPct": 12.6,
+    "vh": 1.44,
+    "t": "WHAT WE DO"
+   },
+   {
+    "tag": "SECTION",
+    "top": 1942,
+    "h": 931,
+    "pct": 9.1,
+    "startPct": 18.9,
+    "vh": 2.16,
+    "t": "HOW WE DESIGN"
+   },
+   {
+    "tag": "SECTION",
+    "top": 2872,
+    "h": 1028,
+    "pct": 10,
+    "startPct": 28,
+    "vh": 3.19,
+    "t": "LATEST WORK"
+   },
+   {
+    "tag": "SECTION",
+    "top": 3901,
+    "h": 652,
+    "pct": 6.3,
+    "startPct": 38,
+    "vh": 4.33,
+    "t": "“Architecture should serve the brand and the peopl"
+   },
+   {
+    "tag": "SECTION",
+    "top": 4553,
+    "h": 629,
+    "pct": 6.1,
+    "startPct": 44.3,
+    "vh": 5.06,
+    "t": "ABOUT THE STUDIO"
+   },
+   {
+    "tag": "SECTION",
+    "top": 5182,
+    "h": 243,
+    "pct": 2.4,
+    "startPct": 50.4,
+    "vh": 5.76,
+    "t": "TRUSTED BY"
+   },
+   {
+    "tag": "SECTION",
+    "top": 5425,
+    "h": 1347,
+    "pct": 13.1,
+    "startPct": 52.8,
+    "vh": 6.03,
+    "t": "WALKTHROUGHS"
+   },
+   {
+    "tag": "SECTION",
+    "top": 6771,
+    "h": 1669,
+    "pct": 16.2,
+    "startPct": 65.9,
+    "vh": 7.52,
+    "t": "BUILT WORK"
+   },
+   {
+    "tag": "SECTION",
+    "top": 8441,
+    "h": 655,
+    "pct": 6.4,
+    "startPct": 82.2,
+    "vh": 9.38,
+    "t": "IN THEIR WORDS"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 8927,
+    "h": 41,
+    "pct": 0.4,
+    "startPct": 86.9,
+    "vh": 9.92,
+    "t": "Khalid Saffy"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 8783,
+    "h": 41,
+    "pct": 0.4,
+    "startPct": 85.5,
+    "vh": 9.76,
+    "t": "Najib Yaacoub"
+   },
+   {
+    "tag": "SECTION",
+    "top": 9096,
+    "h": 468,
+    "pct": 4.6,
+    "startPct": 88.6,
+    "vh": 10.11,
+    "t": "GET IN TOUCH"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 9563,
+    "h": 709,
+    "pct": 6.9,
+    "startPct": 93.1,
+    "vh": 10.63,
+    "t": "Let’s design what’s next."
+   }
+  ],
+  "occ": {
+   "Interior Design": [
+    {
+     "top": 1571,
+     "s": "Interior Design"
+    },
+    {
+     "top": 9370,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "interior design": [
+    {
+     "top": 594,
+     "s": "A Dubai interior design studio — for retail, F&B (cafés and speciality"
+    },
+    {
+     "top": 4697,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Project Management": [
+    {
+     "top": 1571,
+     "s": "Project Management"
+    },
+    {
+     "top": 9370,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "project management": [
+    {
+     "top": 4697,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Sustainability": [
+    {
+     "top": 1571,
+     "s": "Sustainability"
+    },
+    {
+     "top": 9370,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "sustainability": [],
+   "Sustainab": [
+    {
+     "top": 1571,
+     "s": "Sustainability"
+    },
+    {
+     "top": 9370,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "AI": [
+    {
+     "top": 594,
+     "s": "A Dubai interior design studio — for retail, F&B (cafés and speciality"
+    },
+    {
+     "top": 4697,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Three capabilities": [
+    {
+     "top": 1324,
+     "s": "Three capabilities, one studio"
+    }
+   ]
+  },
+  "cards": {
+   "top": 1483,
+   "h": 331
+  },
+  "cardItems": [
+   {
+    "top": 1483,
+    "h": 331
+   },
+   {
+    "top": 1483,
+    "h": 331
+   },
+   {
+    "top": 1483,
+    "h": 331
+   }
+  ],
+  "heroBits": [
+   {
+    "t": "Spaces that elevate experience,\ninspire ",
+    "top": 429,
+    "h": 133,
+    "fs": "63.36px",
+    "fw": "200"
+   },
+   {
+    "t": "A Dubai interior design studio — for ret",
+    "top": 594,
+    "h": 126,
+    "fs": "18px",
+    "fw": "400"
+   },
+   {
+    "t": "SEE OUR WORK",
+    "top": 760,
+    "h": 44,
+    "fs": "11px",
+    "fw": "400"
+   },
+   {
+    "t": "START A PROJECT",
+    "top": 760,
+    "h": 44,
+    "fs": "11px",
+    "fw": "400"
+   }
+  ],
+  "allLinks": [
+   {
+    "t": "SEE OUR WORK",
+    "h": "/work"
+   },
+   {
+    "t": "START A PROJECT",
+    "h": "/contact"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/interior-design"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/design-pm"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/sustainability"
+   },
+   {
+    "t": "View all projects",
+    "h": "/work"
+   },
+   {
+    "t": "See recent openings",
+    "h": "/press"
+   },
+   {
+    "t": "START A PROJECT",
+    "h": "/contact"
+   },
+   {
+    "t": "info@artilect.ai",
+    "h": "mailto:info@artilect.ai"
+   },
+   {
+    "t": "+971 58 560 9718",
+    "h": "tel:+971585609718"
+   },
+   {
+    "t": "info@artilect.ai",
+    "h": "mailto:info@artilect.ai"
+   }
+  ],
+  "hs": [
+   "H1: Spaces that elevate experience, inspire ",
+   "H2: Three capabilities, one studio Three cap",
+   "H3: Spaces that elevate experience",
+   "H3: Design intent, delivered on site",
+   "H3: Built in from the first decision",
+   "H2: Theme-based design, built around the bra",
+   "H3: Theme-Based Interiors",
+   "H3: Store Modernization",
+   "H3: Brand Concept Integration",
+   "H3: Briefing From Client",
+   "H3: Concept Development",
+   "H3: 3D Visual & Video Walk-Thru",
+   "H3: Detail Drawing Pack",
+   "H3: Aftercare",
+   "H2: Recent visualisations Recent visualisati",
+   "H2: We believe design is the most intimate f",
+   "H2: Project films Project films",
+   "H3: Gharnata",
+   "H3: Café Delice",
+   "H3: Marina Mall",
+   "H3: Saars Green",
+   "H2: Recently delivered Recently delivered",
+   "H2: Clients Clients",
+   "H2: Let's design what's next"
+  ],
+  "noAlt": 1,
+  "imgCount": 24,
+  "overflow": 0
+ },
+ "m": {
+  "H": 16296,
+  "secs": [
+   {
+    "tag": "SECTION",
+    "top": 0,
+    "h": 844,
+    "pct": 5.2,
+    "startPct": 0,
+    "vh": 0,
+    "t": "Spaces that elevate experience, inspire people, an"
+   },
+   {
+    "tag": "SECTION",
+    "top": 844,
+    "h": 348,
+    "pct": 2.1,
+    "startPct": 5.2,
+    "vh": 1,
+    "t": "We design environments where brands come alive and"
+   },
+   {
+    "tag": "SECTION",
+    "top": 1192,
+    "h": 1302,
+    "pct": 8,
+    "startPct": 7.3,
+    "vh": 1.41,
+    "t": "WHAT WE DO"
+   },
+   {
+    "tag": "SECTION",
+    "top": 2494,
+    "h": 2065,
+    "pct": 12.7,
+    "startPct": 15.3,
+    "vh": 2.95,
+    "t": "HOW WE DESIGN"
+   },
+   {
+    "tag": "SECTION",
+    "top": 4559,
+    "h": 1900,
+    "pct": 11.7,
+    "startPct": 28,
+    "vh": 5.4,
+    "t": "LATEST WORK"
+   },
+   {
+    "tag": "SECTION",
+    "top": 6459,
+    "h": 561,
+    "pct": 3.4,
+    "startPct": 39.6,
+    "vh": 7.65,
+    "t": "“Architecture should serve the brand and the peopl"
+   },
+   {
+    "tag": "SECTION",
+    "top": 7020,
+    "h": 1045,
+    "pct": 6.4,
+    "startPct": 43.1,
+    "vh": 8.32,
+    "t": "ABOUT THE STUDIO"
+   },
+   {
+    "tag": "SECTION",
+    "top": 8065,
+    "h": 303,
+    "pct": 1.9,
+    "startPct": 49.5,
+    "vh": 9.56,
+    "t": "TRUSTED BY"
+   },
+   {
+    "tag": "SECTION",
+    "top": 8367,
+    "h": 1537,
+    "pct": 9.4,
+    "startPct": 51.3,
+    "vh": 9.91,
+    "t": "WALKTHROUGHS"
+   },
+   {
+    "tag": "SECTION",
+    "top": 9904,
+    "h": 3445,
+    "pct": 21.1,
+    "startPct": 60.8,
+    "vh": 11.73,
+    "t": "BUILT WORK"
+   },
+   {
+    "tag": "SECTION",
+    "top": 13349,
+    "h": 964,
+    "pct": 5.9,
+    "startPct": 81.9,
+    "vh": 15.82,
+    "t": "IN THEIR WORDS"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 13902,
+    "h": 41,
+    "pct": 0.3,
+    "startPct": 85.3,
+    "vh": 16.47,
+    "t": "Khalid Saffy"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 14177,
+    "h": 41,
+    "pct": 0.3,
+    "startPct": 87,
+    "vh": 16.8,
+    "t": "Najib Yaacoub"
+   },
+   {
+    "tag": "SECTION",
+    "top": 14313,
+    "h": 770,
+    "pct": 4.7,
+    "startPct": 87.8,
+    "vh": 16.96,
+    "t": "GET IN TOUCH"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 15083,
+    "h": 1214,
+    "pct": 7.4,
+    "startPct": 92.6,
+    "vh": 17.87,
+    "t": "Let’s design what’s next."
+   }
+  ],
+  "occ": {
+   "Interior Design": [
+    {
+     "top": 1494,
+     "s": "Interior Design"
+    },
+    {
+     "top": 14922,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "interior design": [
+    {
+     "top": 420,
+     "s": "A Dubai interior design studio — for retail, F&B (cafés and speciality"
+    },
+    {
+     "top": 7417,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Project Management": [
+    {
+     "top": 1831,
+     "s": "Project Management"
+    },
+    {
+     "top": 14922,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "project management": [
+    {
+     "top": 7417,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Sustainability": [
+    {
+     "top": 2143,
+     "s": "Sustainability"
+    },
+    {
+     "top": 14922,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "sustainability": [],
+   "Sustainab": [
+    {
+     "top": 2143,
+     "s": "Sustainability"
+    },
+    {
+     "top": 14922,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "AI": [
+    {
+     "top": 420,
+     "s": "A Dubai interior design studio — for retail, F&B (cafés and speciality"
+    },
+    {
+     "top": 7417,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Three capabilities": [
+    {
+     "top": 1219,
+     "s": "Three capabilities, one studio"
+    }
+   ]
+  },
+  "cards": {
+   "top": 1414,
+   "h": 984
+  },
+  "cardItems": [
+   {
+    "top": 1414,
+    "h": 336
+   },
+   {
+    "top": 1750,
+    "h": 311
+   },
+   {
+    "top": 2062,
+    "h": 336
+   }
+  ],
+  "heroBits": [
+   {
+    "t": "Spaces that elevate experience, inspire ",
+    "top": 300,
+    "h": 88,
+    "fs": "28px",
+    "fw": "200"
+   },
+   {
+    "t": "A Dubai interior design studio — for ret",
+    "top": 420,
+    "h": 168,
+    "fs": "16px",
+    "fw": "400"
+   },
+   {
+    "t": "SEE OUR WORK",
+    "top": 628,
+    "h": 44,
+    "fs": "11px",
+    "fw": "400"
+   },
+   {
+    "t": "START A PROJECT",
+    "top": 688,
+    "h": 44,
+    "fs": "11px",
+    "fw": "400"
+   }
+  ],
+  "allLinks": [
+   {
+    "t": "SEE OUR WORK",
+    "h": "/work"
+   },
+   {
+    "t": "START A PROJECT",
+    "h": "/contact"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/interior-design"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/design-pm"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/sustainability"
+   },
+   {
+    "t": "View all projects",
+    "h": "/work"
+   },
+   {
+    "t": "See recent openings",
+    "h": "/press"
+   },
+   {
+    "t": "START A PROJECT",
+    "h": "/contact"
+   },
+   {
+    "t": "info@artilect.ai",
+    "h": "mailto:info@artilect.ai"
+   },
+   {
+    "t": "+971 58 560 9718",
+    "h": "tel:+971585609718"
+   },
+   {
+    "t": "info@artilect.ai",
+    "h": "mailto:info@artilect.ai"
+   }
+  ],
+  "hs": [
+   "H1: Spaces that elevate experience, inspire ",
+   "H2: Three capabilities, one studio Three cap",
+   "H3: Spaces that elevate experience",
+   "H3: Design intent, delivered on site",
+   "H3: Built in from the first decision",
+   "H2: Theme-based design, built around the bra",
+   "H3: Theme-Based Interiors",
+   "H3: Store Modernization",
+   "H3: Brand Concept Integration",
+   "H3: Briefing From Client",
+   "H3: Concept Development",
+   "H3: 3D Visual & Video Walk-Thru",
+   "H3: Detail Drawing Pack",
+   "H3: Aftercare",
+   "H2: Recent visualisations Recent visualisati",
+   "H2: We believe design is the most intimate f",
+   "H2: Project films Project films",
+   "H3: Gharnata",
+   "H3: Café Delice",
+   "H3: Marina Mall",
+   "H3: Saars Green",
+   "H2: Recently delivered Recently delivered",
+   "H2: Clients Clients",
+   "H2: Let's design what's next"
+  ],
+  "noAlt": 1,
+  "imgCount": 24,
+  "overflow": 0
+ },
+ "t": {
+  "H": 13032,
+  "secs": [
+   {
+    "tag": "SECTION",
+    "top": 0,
+    "h": 1180,
+    "pct": 9.1,
+    "startPct": 0,
+    "vh": 0,
+    "t": "Spaces that elevate experience, inspire people, an"
+   },
+   {
+    "tag": "SECTION",
+    "top": 1180,
+    "h": 396,
+    "pct": 3,
+    "startPct": 9.1,
+    "vh": 1,
+    "t": "We design environments where brands come alive and"
+   },
+   {
+    "tag": "SECTION",
+    "top": 1576,
+    "h": 1237,
+    "pct": 9.5,
+    "startPct": 12.1,
+    "vh": 1.34,
+    "t": "WHAT WE DO"
+   },
+   {
+    "tag": "SECTION",
+    "top": 2813,
+    "h": 1670,
+    "pct": 12.8,
+    "startPct": 21.6,
+    "vh": 2.38,
+    "t": "HOW WE DESIGN"
+   },
+   {
+    "tag": "SECTION",
+    "top": 4483,
+    "h": 1204,
+    "pct": 9.2,
+    "startPct": 34.4,
+    "vh": 3.8,
+    "t": "LATEST WORK"
+   },
+   {
+    "tag": "SECTION",
+    "top": 5687,
+    "h": 831,
+    "pct": 6.4,
+    "startPct": 43.6,
+    "vh": 4.82,
+    "t": "“Architecture should serve the brand and the peopl"
+   },
+   {
+    "tag": "SECTION",
+    "top": 6518,
+    "h": 866,
+    "pct": 6.6,
+    "startPct": 50,
+    "vh": 5.52,
+    "t": "ABOUT THE STUDIO"
+   },
+   {
+    "tag": "SECTION",
+    "top": 7384,
+    "h": 295,
+    "pct": 2.3,
+    "startPct": 56.7,
+    "vh": 6.26,
+    "t": "TRUSTED BY"
+   },
+   {
+    "tag": "SECTION",
+    "top": 7678,
+    "h": 1034,
+    "pct": 7.9,
+    "startPct": 58.9,
+    "vh": 6.51,
+    "t": "WALKTHROUGHS"
+   },
+   {
+    "tag": "SECTION",
+    "top": 8712,
+    "h": 2020,
+    "pct": 15.5,
+    "startPct": 66.9,
+    "vh": 7.38,
+    "t": "BUILT WORK"
+   },
+   {
+    "tag": "SECTION",
+    "top": 10732,
+    "h": 857,
+    "pct": 6.6,
+    "startPct": 82.4,
+    "vh": 9.09,
+    "t": "IN THEIR WORDS"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 11420,
+    "h": 41,
+    "pct": 0.3,
+    "startPct": 87.6,
+    "vh": 9.68,
+    "t": "Khalid Saffy"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 11132,
+    "h": 41,
+    "pct": 0.3,
+    "startPct": 85.4,
+    "vh": 9.43,
+    "t": "Najib Yaacoub"
+   },
+   {
+    "tag": "SECTION",
+    "top": 11589,
+    "h": 671,
+    "pct": 5.1,
+    "startPct": 88.9,
+    "vh": 9.82,
+    "t": "GET IN TOUCH"
+   },
+   {
+    "tag": "FOOTER",
+    "top": 12260,
+    "h": 772,
+    "pct": 5.9,
+    "startPct": 94.1,
+    "vh": 10.39,
+    "t": "Let’s design what’s next."
+   }
+  ],
+  "occ": {
+   "Interior Design": [
+    {
+     "top": 1843,
+     "s": "Interior Design"
+    },
+    {
+     "top": 12067,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "interior design": [
+    {
+     "top": 874,
+     "s": "A Dubai interior design studio — for retail, F&B (cafés and speciality"
+    },
+    {
+     "top": 6899,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Project Management": [
+    {
+     "top": 2159,
+     "s": "Project Management"
+    },
+    {
+     "top": 12067,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "project management": [
+    {
+     "top": 6899,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Sustainability": [
+    {
+     "top": 2451,
+     "s": "Sustainability"
+    },
+    {
+     "top": 12067,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "sustainability": [],
+   "Sustainab": [
+    {
+     "top": 2451,
+     "s": "Sustainability"
+    },
+    {
+     "top": 12067,
+     "s": "Interior Design · Project Management · Sustainability"
+    }
+   ],
+   "AI": [
+    {
+     "top": 874,
+     "s": "A Dubai interior design studio — for retail, F&B (cafés and speciality"
+    },
+    {
+     "top": 6899,
+     "s": "Artilect Designs is a Dubai-based studio working across interior desig"
+    }
+   ],
+   "Three capabilities": [
+    {
+     "top": 1604,
+     "s": "Three capabilities, one studio"
+    }
+   ]
+  },
+  "cards": {
+   "top": 1763,
+   "h": 923
+  },
+  "cardItems": [
+   {
+    "top": 1763,
+    "h": 315
+   },
+   {
+    "top": 2079,
+    "h": 291
+   },
+   {
+    "top": 2370,
+    "h": 315
+   }
+  ],
+  "heroBits": [
+   {
+    "t": "Spaces that elevate experience,\ninspire ",
+    "top": 766,
+    "h": 76,
+    "fs": "36.08px",
+    "fw": "200"
+   },
+   {
+    "t": "A Dubai interior design studio — for ret",
+    "top": 874,
+    "h": 126,
+    "fs": "18px",
+    "fw": "400"
+   },
+   {
+    "t": "SEE OUR WORK",
+    "top": 1040,
+    "h": 44,
+    "fs": "11px",
+    "fw": "400"
+   },
+   {
+    "t": "START A PROJECT",
+    "top": 1040,
+    "h": 44,
+    "fs": "11px",
+    "fw": "400"
+   }
+  ],
+  "allLinks": [
+   {
+    "t": "SEE OUR WORK",
+    "h": "/work"
+   },
+   {
+    "t": "START A PROJECT",
+    "h": "/contact"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/interior-design"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/design-pm"
+   },
+   {
+    "t": "EXPLORE",
+    "h": "/sustainability"
+   },
+   {
+    "t": "View all projects",
+    "h": "/work"
+   },
+   {
+    "t": "See recent openings",
+    "h": "/press"
+   },
+   {
+    "t": "START A PROJECT",
+    "h": "/contact"
+   },
+   {
+    "t": "info@artilect.ai",
+    "h": "mailto:info@artilect.ai"
+   },
+   {
+    "t": "+971 58 560 9718",
+    "h": "tel:+971585609718"
+   },
+   {
+    "t": "info@artilect.ai",
+    "h": "mailto:info@artilect.ai"
+   }
+  ],
+  "hs": [
+   "H1: Spaces that elevate experience, inspire ",
+   "H2: Three capabilities, one studio Three cap",
+   "H3: Spaces that elevate experience",
+   "H3: Design intent, delivered on site",
+   "H3: Built in from the first decision",
+   "H2: Theme-based design, built around the bra",
+   "H3: Theme-Based Interiors",
+   "H3: Store Modernization",
+   "H3: Brand Concept Integration",
+   "H3: Briefing From Client",
+   "H3: Concept Development",
+   "H3: 3D Visual & Video Walk-Thru",
+   "H3: Detail Drawing Pack",
+   "H3: Aftercare",
+   "H2: Recent visualisations Recent visualisati",
+   "H2: We believe design is the most intimate f",
+   "H2: Project films Project films",
+   "H3: Gharnata",
+   "H3: Café Delice",
+   "H3: Marina Mall",
+   "H3: Saars Green",
+   "H2: Recently delivered Recently delivered",
+   "H2: Clients Clients",
+   "H2: Let's design what's next"
+  ],
+  "noAlt": 1,
+  "imgCount": 24,
+  "overflow": 0
+ }
+}

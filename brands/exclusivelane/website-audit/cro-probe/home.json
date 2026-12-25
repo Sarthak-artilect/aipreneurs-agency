@@ -1,0 +1,233 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-24T09:50:33.479Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"We bring India's craft lanes to your home.\" at 139 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Shop spice boxes · from ₹999\" at 347 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Shop spice boxes · from ₹999\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "83 tracked elements, 28 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "1 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 13213,
+    "screens": 15.7,
+    "overflow": false,
+    "h1": {
+      "text": "We bring India's craft lanes to your home.",
+      "y": 139,
+      "h": 120,
+      "w": 317
+    },
+    "price": {
+      "text": "₹999",
+      "y": 596,
+      "h": 28,
+      "w": 36
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 569,
+      "h": 44,
+      "w": 72
+    },
+    "anyCta": {
+      "text": "Shop spice boxes · from ₹999",
+      "y": 347,
+      "h": 48,
+      "w": 263
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 1
+    },
+    "unbuiltLinks": 226,
+    "tracked": {
+      "count": 83,
+      "events": [
+        "announcement_whatsapp",
+        "header_search_open",
+        "header_whatsapp",
+        "menu_whatsapp",
+        "home_hero_shop",
+        "home_hero_lanes",
+        "home_card_add",
+        "home_lane_board",
+        "home_lane_pick",
+        "home_bar_whatsapp",
+        "home_bar_shop",
+        "home_best_all",
+        "home_kitchen_all",
+        "home_kitchen_chip",
+        "home_karigar_open",
+        "home_art_open",
+        "home_proof_product",
+        "home_gift_open",
+        "home_gift_cards_email",
+        "home_gift_bulk",
+        "home_story_shop",
+        "home_faq_whatsapp",
+        "home_capture_submit",
+        "home_end_shop",
+        "home_end_best",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_call"
+      ]
+    },
+    "addButtons": 19,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Shop spice boxes · from ₹999",
+      "h": 73
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 13422,
+    "screens": 14.9,
+    "overflow": false,
+    "h1": {
+      "text": "We bring India's craft lanes to your home.",
+      "y": 270,
+      "h": 236,
+      "w": 558
+    },
+    "price": {
+      "text": "₹999",
+      "y": 259,
+      "h": 30,
+      "w": 38
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 234,
+      "h": 44,
+      "w": 72
+    },
+    "anyCta": {
+      "text": "Shop spice boxes · from ₹999",
+      "y": 589,
+      "h": 48,
+      "w": 276
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.3,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 1
+    },
+    "unbuiltLinks": 226,
+    "tracked": {
+      "count": 83,
+      "events": [
+        "announcement_whatsapp",
+        "header_search_open",
+        "header_whatsapp",
+        "menu_whatsapp",
+        "home_hero_shop",
+        "home_hero_lanes",
+        "home_card_add",
+        "home_lane_board",
+        "home_lane_pick",
+        "home_bar_whatsapp",
+        "home_bar_shop",
+        "home_best_all",
+        "home_kitchen_all",
+        "home_kitchen_chip",
+        "home_karigar_open",
+        "home_art_open",
+        "home_proof_product",
+        "home_gift_open",
+        "home_gift_cards_email",
+        "home_gift_bulk",
+        "home_story_shop",
+        "home_faq_whatsapp",
+        "home_capture_submit",
+        "home_end_shop",
+        "home_end_best",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_call"
+      ]
+    },
+    "addButtons": 19,
+    "errors": []
+  }
+}

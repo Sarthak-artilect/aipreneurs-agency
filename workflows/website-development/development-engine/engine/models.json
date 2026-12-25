@@ -1,0 +1,48 @@
+{
+  "_doc": "Which model each agent runs on. The engine never depends on the session's own model: every agent is pinned to a tier, so a run gives the same result whichever model the session was started with. Change the profile with: node engine/tools/models.js <profile>. 'inherit' means the agent uses the session's model.",
+  "profile": "balanced",
+  "tiers": {
+    "lead": [
+      "dev-conversion-strategist",
+      "dev-art-director",
+      "dev-motion-director",
+      "dev-critic"
+    ],
+    "build": [
+      "dev-builder",
+      "dev-copywriter"
+    ],
+    "check": [
+      "dev-brief-analyst",
+      "dev-researcher",
+      "dev-conversion-reviewer",
+      "dev-fact-checker"
+    ]
+  },
+  "profiles": {
+    "max": {
+      "lead": "inherit",
+      "build": "inherit",
+      "check": "inherit",
+      "_use": "Everything on the session's model. Highest cost; results change when the session model changes."
+    },
+    "quality": {
+      "lead": "opus",
+      "build": "opus",
+      "check": "sonnet",
+      "_use": "When a build keeps missing the design bar on the balanced profile."
+    },
+    "balanced": {
+      "lead": "opus",
+      "build": "sonnet",
+      "check": "sonnet",
+      "_use": "Default. Decisions on the strong model, building and checking on the fast one."
+    },
+    "lean": {
+      "lead": "sonnet",
+      "build": "sonnet",
+      "check": "haiku",
+      "_use": "When only Sonnet is available, or for a cheap first pass. The playbooks, gate numbers and probes carry the judgement."
+    }
+  }
+}

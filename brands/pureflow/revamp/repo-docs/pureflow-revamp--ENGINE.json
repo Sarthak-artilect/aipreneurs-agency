@@ -1,0 +1,13 @@
+{
+  "engine": "Revamp-Engine",
+  "commit": "9f46c1f",
+  "copied": "2026-11-15T12:29:33.358Z",
+  "updates": [
+    {
+      "at": "2026-11-26T18:59:14+05:30",
+      "from": "Revamp-Engine working tree after e7c2fa5 (uncommitted)",
+      "what": "PM layer: revamp-pm, revamp-growth-lead, library/pm (playbooks, gates), sell-probe, sell-compare, pm-check, models; agents, workflows, templates and tools refreshed",
+      "keptLocal": []
+    }
+  ]
+}

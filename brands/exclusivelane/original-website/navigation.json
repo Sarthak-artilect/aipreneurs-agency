@@ -1,0 +1,955 @@
+{
+  "source": "https://exclusivelane.com/",
+  "header": [
+    {
+      "label": "DINING",
+      "href": "/collections/all-kitchen-dining"
+    },
+    {
+      "label": "Drinkware",
+      "href": "/collections/drinkware"
+    },
+    {
+      "label": "Coffee Mugs",
+      "href": "/collections/coffee-mugs"
+    },
+    {
+      "label": "Tea Cups",
+      "href": "/collections/tea-cups"
+    },
+    {
+      "label": "Tea + Chai Glasses",
+      "href": "/collections/tea-glasses"
+    },
+    {
+      "label": "Kettles + Jugs",
+      "href": "/collections/jugs-kettles"
+    },
+    {
+      "label": "Kullads",
+      "href": "/collections/kullads"
+    },
+    {
+      "label": "Morning Tea Sets",
+      "href": "/collections/morning-tea-sets"
+    },
+    {
+      "label": "Kitchen Storage",
+      "href": "/collections/kitchen-storage"
+    },
+    {
+      "label": "Spice Boxes",
+      "href": "/collections/spice-boxes"
+    },
+    {
+      "label": "Oil Bottles",
+      "href": "/collections/oil-bottles"
+    },
+    {
+      "label": "Jars & Containers",
+      "href": "/collections/jars-containers"
+    },
+    {
+      "label": "Tea Boxes",
+      "href": "/collections/tea-boxes"
+    },
+    {
+      "label": "Serveware",
+      "href": "/collections/serveware"
+    },
+    {
+      "label": "Dip & Chutney Bowls",
+      "href": "https://exclusivelane.com/collections/chutney-dip-bowls"
+    },
+    {
+      "label": "Dining Bowl Katoris",
+      "href": "/collections/dining-bowl-katoris"
+    },
+    {
+      "label": "Serving Bowls",
+      "href": "/collections/serving-bowls"
+    },
+    {
+      "label": "Quarter Plates",
+      "href": "/collections/quarter-plates"
+    },
+    {
+      "label": "Serving Trays",
+      "href": "/collections/trays"
+    },
+    {
+      "label": "Chapati Boxes",
+      "href": "/collections/chapati-boxes"
+    },
+    {
+      "label": "Soup Bowls",
+      "href": "https://exclusivelane.com/collections/soup-bowls"
+    },
+    {
+      "label": "Serving Platters",
+      "href": "/collections/serving-platters"
+    },
+    {
+      "label": "Dinner Sets",
+      "href": "/collections/dinner-sets"
+    },
+    {
+      "label": "Dinner Plates",
+      "href": "/collections/dinner-plates"
+    },
+    {
+      "label": "Salad Bowls",
+      "href": "/collections/salad-bowls"
+    },
+    {
+      "label": "Snack Bowl",
+      "href": "https://exclusivelane.com/collections/snack-bowl"
+    },
+    {
+      "label": "Dessert Plate",
+      "href": "https://exclusivelane.com/collections/dessert-plate"
+    },
+    {
+      "label": "Tableware",
+      "href": "/collections/tableware"
+    },
+    {
+      "label": "Napkin Holders",
+      "href": "/collections/napkin-holders"
+    },
+    {
+      "label": "Coasters",
+      "href": "/collections/coasters"
+    },
+    {
+      "label": "Salt & Pepper Shakers",
+      "href": "/collections/salt-pepper-shakers"
+    },
+    {
+      "label": "Cutlery Holders",
+      "href": "/collections/cutlery-holders"
+    },
+    {
+      "label": "Pickle Holders",
+      "href": "/collections/pickle-holders"
+    },
+    {
+      "label": "More Kitchen & Dining",
+      "href": "/collections/more-kitchen-dining"
+    },
+    {
+      "label": "Cutlery",
+      "href": "/collections/cutlery"
+    },
+    {
+      "label": "Fruit Baskets",
+      "href": "/collections/baskets"
+    },
+    {
+      "label": "Dining Best-Sellers",
+      "href": "https://exclusivelane.com/collections/dining-best-sellers"
+    },
+    {
+      "label": "LIGHTING",
+      "href": "/collections/all-lighting"
+    },
+    {
+      "label": "Lamps",
+      "href": "/collections/all-lamps"
+    },
+    {
+      "label": "Table Lamps",
+      "href": "/collections/table-lamps"
+    },
+    {
+      "label": "Pendant Lamps",
+      "href": "/collections/pendant-lamps"
+    },
+    {
+      "label": "Chandeliers",
+      "href": "https://exclusivelane.com/collections/chandeliers"
+    },
+    {
+      "label": "Tea Lights & Diffusers",
+      "href": "/collections/tea-lights-diffusers"
+    },
+    {
+      "label": "Hanging+Wall Tea Light Holder",
+      "href": "/collections/tea-lights"
+    },
+    {
+      "label": "Aroma Diffusers",
+      "href": "/collections/aroma-diffusers"
+    },
+    {
+      "label": "More Lighting",
+      "href": "/collections/more-lighting"
+    },
+    {
+      "label": "Diyas",
+      "href": "/collections/diyas"
+    },
+    {
+      "label": "Candle Holders",
+      "href": "/collections/candle-holders"
+    },
+    {
+      "label": "Scented Candles",
+      "href": "https://exclusivelane.com/collections/pillar-candles"
+    },
+    {
+      "label": "Festive Lights",
+      "href": "/collections/festive-lights"
+    },
+    {
+      "label": "Lighting Best-Sellers",
+      "href": "/collections/lighting-bestsellers"
+    },
+    {
+      "label": "DECOR",
+      "href": "/collections/all-decor"
+    },
+    {
+      "label": "Wall Decor",
+      "href": "/collections/wall-decor"
+    },
+    {
+      "label": "Spiritual Hangings",
+      "href": "https://exclusivelane.com/collections/spiritual-hangings"
+    },
+    {
+      "label": "Wall Hangings",
+      "href": "/collections/wall-hangings"
+    },
+    {
+      "label": "Key Holders",
+      "href": "/collections/key-holders"
+    },
+    {
+      "label": "Wall Mirrors",
+      "href": "/collections/wall-mirrors"
+    },
+    {
+      "label": "Wall Plates",
+      "href": "/collections/wall-plates"
+    },
+    {
+      "label": "Wall Masks",
+      "href": "https://exclusivelane.com/collections/wall-masks"
+    },
+    {
+      "label": "Showpieces & Idols",
+      "href": "/collections/showpieces-idols"
+    },
+    {
+      "label": "Showpieces",
+      "href": "/collections/showpieces"
+    },
+    {
+      "label": "Idols",
+      "href": "/collections/ganesha-idols"
+    },
+    {
+      "label": "Other Idols",
+      "href": "/collections/shivling-idol"
+    },
+    {
+      "label": "Decorative Vases",
+      "href": "/collections/decorative-vases"
+    },
+    {
+      "label": "Terracotta Vases + Pots",
+      "href": "/collections/terracotta-vases"
+    },
+    {
+      "label": "Ceramic Vases",
+      "href": "/collections/ceramic-vases"
+    },
+    {
+      "label": "More Decor",
+      "href": "/collections/more-decor"
+    },
+    {
+      "label": "Multi Utility Boxes",
+      "href": "/collections/multi-utility-boxes"
+    },
+    {
+      "label": "Wall Clocks",
+      "href": "/collections/wall-clocks"
+    },
+    {
+      "label": "Door Knockers+Handles",
+      "href": "/collections/door-handles"
+    },
+    {
+      "label": "Pooja Essentials",
+      "href": "/collections/pooja-essentials"
+    },
+    {
+      "label": "Ganesha Idols",
+      "href": "/collections/ganesha-idols"
+    },
+    {
+      "label": "Incense Burner",
+      "href": "https://exclusivelane.com/collections/incense-burner"
+    },
+    {
+      "label": "Incense Stick Holder",
+      "href": "/collections/incense-stick-holders"
+    },
+    {
+      "label": "Pooja Spoons",
+      "href": "/collections/pooja-hawan-spoons"
+    },
+    {
+      "label": "Decorative Bells",
+      "href": "https://exclusivelane.com/collections/decorative-bells"
+    },
+    {
+      "label": "Desk Accessories",
+      "href": "/collections/desk-accessories"
+    },
+    {
+      "label": "Magazine Stands",
+      "href": "/collections/magazine-stands"
+    },
+    {
+      "label": "Bookends",
+      "href": "/collections/bookends"
+    },
+    {
+      "label": "Desk Organisers",
+      "href": "/collections/desk-organisers"
+    },
+    {
+      "label": "Bath",
+      "href": "/collections/bath"
+    },
+    {
+      "label": "Bathroom Sets",
+      "href": "/collections/bathroom-sets"
+    },
+    {
+      "label": "Towel Holders",
+      "href": "/collections/towel-holders"
+    },
+    {
+      "label": "Tissue Roll Holders",
+      "href": "/collections/tissue-roll-holders"
+    },
+    {
+      "label": "Festive Decor",
+      "href": "/collections/festive-decor-1"
+    },
+    {
+      "label": "Decor Best-Sellers",
+      "href": "/collections/decor-bestsellers"
+    },
+    {
+      "label": "GARDEN",
+      "href": "/collections/all-garden"
+    },
+    {
+      "label": "Pots & Planters",
+      "href": "/collections/pots-planters"
+    },
+    {
+      "label": "Table Planters",
+      "href": "/collections/table-planters"
+    },
+    {
+      "label": "Wall Planters",
+      "href": "/collections/wall-planters"
+    },
+    {
+      "label": "Hanging Planters",
+      "href": "/collections/hanging-planters"
+    },
+    {
+      "label": "Magnetic Planters",
+      "href": "/collections/magnetic-planters"
+    },
+    {
+      "label": "Garden Decor",
+      "href": "/collections/garden-decor"
+    },
+    {
+      "label": "Bird Feeder + House",
+      "href": "https://exclusivelane.com/collections/bird-house-and-feeder"
+    },
+    {
+      "label": "Garden Showpieces",
+      "href": "https://exclusivelane.com/collections/garden-showpieces"
+    },
+    {
+      "label": "Hangings",
+      "href": "/collections/hangings"
+    },
+    {
+      "label": "Decorative Hangings",
+      "href": "/collections/decorative-hangings"
+    },
+    {
+      "label": "Wind Chimes",
+      "href": "/collections/wind-chimes"
+    },
+    {
+      "label": "Garden Best-Sellers",
+      "href": "/collections/garden-bestsellers"
+    },
+    {
+      "label": "BEST-SELLERS",
+      "href": "/collections/best-sellers"
+    },
+    {
+      "label": "COLLECTIONS",
+      "href": "https://exclusivelane.com/pages/all-collections"
+    },
+    {
+      "label": "Kitchen & Dining",
+      "href": "https://exclusivelane.com/collections/all-kitchen-dining"
+    },
+    {
+      "label": "Warli Village Tales",
+      "href": "/collections/warli-village-tales"
+    },
+    {
+      "label": "Wheat Serenity",
+      "href": "/collections/offwhite-collecion"
+    },
+    {
+      "label": "Spring Garden",
+      "href": "/collections/ceramic-floral-dinner-set"
+    },
+    {
+      "label": "Teal Forest",
+      "href": "/collections/teal-forest"
+    },
+    {
+      "label": "Zen Garden",
+      "href": "/collections/zen-garden"
+    },
+    {
+      "label": "Caribbean Green",
+      "href": "/collections/caribbean-green"
+    },
+    {
+      "label": "New Ceramic Arrivals",
+      "href": "/collections/new-ceramic-arrivals"
+    },
+    {
+      "label": "The Spice Trove",
+      "href": "https://exclusivelane.com/collections/the-spice-trove"
+    },
+    {
+      "label": "Red Chevrons",
+      "href": "/collections/red-chevrons"
+    },
+    {
+      "label": "Coffee Chronicles",
+      "href": "/collections/coffee-chronicles"
+    },
+    {
+      "label": "Whispers Of Warli",
+      "href": "/collections/whispers-of-warli"
+    },
+    {
+      "label": "The Hut Collection",
+      "href": "/collections/the-hut-collection"
+    },
+    {
+      "label": "Amalgamation of Amber & Teal",
+      "href": "/collections/amber-ceramics"
+    },
+    {
+      "label": "Garden",
+      "href": "/collections/garden-decor"
+    },
+    {
+      "label": "Farmhouse Friends",
+      "href": "https://exclusivelane.com/collections/farmhouse-friends"
+    },
+    {
+      "label": "Modern Glass Garden",
+      "href": "https://exclusivelane.com/collections/modern-glass-garden"
+    },
+    {
+      "label": "Hymns of Childhood",
+      "href": "/collections/hymns-of-childhood"
+    },
+    {
+      "label": "Forest Fables",
+      "href": "/collections/forest-fables"
+    },
+    {
+      "label": "Farm Fables",
+      "href": "/collections/farm-fables"
+    },
+    {
+      "label": "Decor",
+      "href": "https://exclusivelane.com/collections/decor-new"
+    },
+    {
+      "label": "Whimsical Showpieces",
+      "href": "/collections/whimsical-showpieces"
+    },
+    {
+      "label": "The Farmyard Sunrise",
+      "href": "/collections/the-farmyard-sunrise-collection"
+    },
+    {
+      "label": "The Brass Beams",
+      "href": "https://exclusivelane.com/collections/the-brass-beams"
+    },
+    {
+      "label": "New arrivals- Showpieces",
+      "href": "/collections/new-arrivals-showpieces"
+    },
+    {
+      "label": "The African Masks",
+      "href": "https://exclusivelane.com/collections/the-african-masks"
+    },
+    {
+      "label": "Jhankar Beats Of Kutch",
+      "href": "https://exclusivelane.com/collections/jhankar-beats-of-kutch"
+    },
+    {
+      "label": "Spiritual Wall Hangings",
+      "href": "https://exclusivelane.com/collections/spiritual-wall-hangings"
+    },
+    {
+      "label": "Miniature huts",
+      "href": "/collections/miniature-huts"
+    },
+    {
+      "label": "The Wooden Chronicles",
+      "href": "/collections/the-wooden-chronicles"
+    },
+    {
+      "label": "Rajasthani Reflections",
+      "href": "/collections/rajasthan-reflections"
+    },
+    {
+      "label": "The Owl Family",
+      "href": "/collections/the-owl-family"
+    },
+    {
+      "label": "Gajra- Indescent Garlands",
+      "href": "/collections/gajra-iridescent-garlands"
+    },
+    {
+      "label": "Lighting",
+      "href": "https://exclusivelane.com/collections/lighting"
+    },
+    {
+      "label": "Scented Candles",
+      "href": "/collections/scented-candles"
+    },
+    {
+      "label": "Mughal Glow",
+      "href": "https://exclusivelane.com/collections/mughal-glow"
+    },
+    {
+      "label": "Shapical Jugnu",
+      "href": "https://exclusivelane.com/collections/shapical-jugnu"
+    },
+    {
+      "label": "Journeys of Jute",
+      "href": "/collections/journeys-of-jute"
+    },
+    {
+      "label": "Metallic Wonders",
+      "href": "/collections/metallic-wonders"
+    },
+    {
+      "label": "Rustic Patina Wonders",
+      "href": "/collections/rustic-patina-wonders"
+    },
+    {
+      "label": "All Collection",
+      "href": "https://exclusivelane.com/pages/all-collections"
+    },
+    {
+      "label": "GIFTING",
+      "href": "/collections/gifting"
+    },
+    {
+      "label": "Diwali Gifts",
+      "href": "https://exclusivelane.com/collections/diwali-gifts"
+    },
+    {
+      "label": "Corporate Gifting",
+      "href": "/pages/corporate-gifting"
+    },
+    {
+      "label": "New Year Gifts",
+      "href": "/collections/new-year-gifts"
+    },
+    {
+      "label": "Wedding Gifts",
+      "href": "https://exclusivelane.com/pages/wedding-gifts"
+    },
+    {
+      "label": "UP TO 45% OFF",
+      "href": "https://exclusivelane.com/collections/minimum-40-off"
+    },
+    {
+      "label": "Valentines Day",
+      "href": "https://exclusivelane.com/collections/valentines-gifting"
+    },
+    {
+      "label": "MORE",
+      "href": "/collections/jewellery"
+    },
+    {
+      "label": "Materials",
+      "href": "/"
+    },
+    {
+      "label": "Terracotta",
+      "href": "https://exclusivelane.com/collections/all-terracotta"
+    },
+    {
+      "label": "Ceramic",
+      "href": "/collections/all-ceramic"
+    },
+    {
+      "label": "Brass",
+      "href": "https://exclusivelane.com/collections/all-brass"
+    },
+    {
+      "label": "Wood",
+      "href": "/collections/all-wood"
+    },
+    {
+      "label": "Iron",
+      "href": "/collections/made-in-iron"
+    },
+    {
+      "label": "Art Forms",
+      "href": "/collections/art-forms"
+    },
+    {
+      "label": "Warli Art",
+      "href": "/collections/warli-art"
+    },
+    {
+      "label": "Madhubani Art",
+      "href": "/collections/madhubani-art"
+    },
+    {
+      "label": "Dhokra Art",
+      "href": "/collections/dhokra-art"
+    },
+    {
+      "label": "Meenakari Art",
+      "href": "/collections/meenakari-art"
+    },
+    {
+      "label": "Pyrography art",
+      "href": "/collections/pyrography-art"
+    },
+    {
+      "label": "Jewellery",
+      "href": "/collections/jewellery"
+    },
+    {
+      "label": "Earrings",
+      "href": "/collections/earrings"
+    },
+    {
+      "label": "Necklaces",
+      "href": "/collections/necklaces"
+    },
+    {
+      "label": "DEALS",
+      "href": "/collections/shark-tank-india-sale"
+    },
+    {
+      "label": "Deals Under 999",
+      "href": "/collections/under-999"
+    },
+    {
+      "label": "Kitchen Sale",
+      "href": "/collections/kitchen-sale"
+    },
+    {
+      "label": "Decor Sale",
+      "href": "/collections/decor-sale"
+    },
+    {
+      "label": "Lighting Sale",
+      "href": "/collections/lighting-sale"
+    },
+    {
+      "label": "Garden Sale",
+      "href": "/collections/garden-sale"
+    },
+    {
+      "label": "Jewellery Sale",
+      "href": "/collections/jewellery-sale"
+    },
+    {
+      "label": "Artisan",
+      "href": "https://exclusivelane.com/collections/artisan"
+    },
+    {
+      "label": "Suman Ji",
+      "href": "https://exclusivelane.com/collections/lady"
+    },
+    {
+      "label": "Pragati Ji",
+      "href": "/collections/pragati-ji"
+    },
+    {
+      "label": "Geeta Ji",
+      "href": "/collections/geeta-ji"
+    },
+    {
+      "label": "Azaad Ji",
+      "href": "/collections/azaad-ji"
+    },
+    {
+      "label": "Anwar Ji",
+      "href": "/collections/anwar-ji"
+    },
+    {
+      "label": "Abdul Ji",
+      "href": "/collections/abdul-ji"
+    },
+    {
+      "label": "Furniture",
+      "href": "/collections/furniture"
+    },
+    {
+      "label": "Bulk",
+      "href": "/pages/b2borders"
+    },
+    {
+      "label": "FLAT 40% OFF",
+      "href": "https://exclusivelane.com/collections/flat-40-off"
+    },
+    {
+      "label": "DIWALI STORE",
+      "href": "/collections/diwali-store"
+    },
+    {
+      "label": "Deals Under 599",
+      "href": "/collections/under599"
+    },
+    {
+      "label": "NEW",
+      "href": "/collections/new-arrivals"
+    },
+    {
+      "label": "Search",
+      "href": "/search"
+    },
+    {
+      "label": "Account",
+      "href": "/account"
+    },
+    {
+      "label": "0 Cart",
+      "href": "/cart"
+    },
+    {
+      "label": "Gift Wrapping",
+      "href": "/products/gift-wrapping?variant=39770574618686"
+    },
+    {
+      "label": "Remove",
+      "href": "/cart/change?id=39770574618686:b756c2a148bee37abb7d47bb2c8259d3&quantity=0"
+    },
+    {
+      "label": "View cart",
+      "href": "/cart"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/all-kitchen-dining"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/drinkware"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/kitchen-storage"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/serveware"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/tableware"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/more-kitchen-dining"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/all-lighting"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/all-lamps"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/tea-lights-diffusers"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/more-lighting"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/all-decor"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/wall-decor"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/showpieces-idols"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/decorative-vases"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/more-decor"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/pooja-essentials"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/desk-accessories"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/bath"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/all-garden"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/pots-planters"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/garden-decor"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/hangings"
+    },
+    {
+      "label": "View all",
+      "href": "https://exclusivelane.com/collections/all-kitchen-dining"
+    },
+    {
+      "label": "View all",
+      "href": "https://exclusivelane.com/collections/decor-new"
+    },
+    {
+      "label": "View all",
+      "href": "https://exclusivelane.com/collections/lighting"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/gifting"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/jewellery"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/art-forms"
+    },
+    {
+      "label": "View all",
+      "href": "/collections/shark-tank-india-sale"
+    },
+    {
+      "label": "View all",
+      "href": "https://exclusivelane.com/collections/artisan"
+    }
+  ],
+  "footer": [
+    {
+      "label": "About us",
+      "href": "https://exclusivelane.com/pages/about-us"
+    },
+    {
+      "label": "Reviews",
+      "href": "/pages/reviews"
+    },
+    {
+      "label": "Blog",
+      "href": "https://exclusivelane.com/blogs/handmade"
+    },
+    {
+      "label": "Coupons",
+      "href": "https://exclusivelane.com/pages/offers-and-coupons"
+    },
+    {
+      "label": "FAQs",
+      "href": "https://exclusivelane.com/pages/faqs"
+    },
+    {
+      "label": "Track Order",
+      "href": "/pages/track-order"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/policies/privacy-policy"
+    },
+    {
+      "label": "Shipping & Returns",
+      "href": "https://exclusivelane.com/pages/shipping-returns"
+    },
+    {
+      "label": "Bulk Orders",
+      "href": "/pages/b2borders"
+    },
+    {
+      "label": "Terms & Conditions",
+      "href": "/pages/terms-conditions"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "+91 9599198374",
+      "href": "tel:+91 9599198374"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/exclusivelane/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/exclusivelane"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://twitter.com/exclusivelane"
+    },
+    {
+      "label": "Pinterest",
+      "href": "https://in.pinterest.com/exclusivelane/"
+    }
+  ]
+}

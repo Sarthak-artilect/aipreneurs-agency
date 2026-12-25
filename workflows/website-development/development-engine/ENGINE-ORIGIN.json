@@ -1,0 +1,6 @@
+{
+  "derived_from": "Revamp-Engine",
+  "commit": "ba67d4f",
+  "date": "2026-10-28",
+  "note": "Crawler (as engine/import), tools, starter, library and agent shapes were copied from the Revamp Engine and adapted for brief-first intake and conversion."
+}

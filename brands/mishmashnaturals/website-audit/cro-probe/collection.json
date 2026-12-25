@@ -1,0 +1,227 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/collections/shop-all/",
+  "mode": "preview",
+  "date": "2026-11-23T07:10:33.032Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Safe Kids Makeup & Care\" at 146 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Add Kids Makeup Set with Personalised Pouch to bag, ₹2,499\" at 508 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Shop the 5-piece kit · ₹1,998\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "97 tracked elements, 25 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9716,
+    "screens": 11.5,
+    "overflow": false,
+    "h1": {
+      "text": "Safe Kids Makeup & Care",
+      "y": 146,
+      "h": 62,
+      "w": 234
+    },
+    "price": {
+      "text": "₹2,499",
+      "y": 738,
+      "h": 26,
+      "w": 55
+    },
+    "buyCta": {
+      "text": "Add Kids Makeup Set with Personalised Pouch to bag, ₹2,499",
+      "tracked": true,
+      "y": 508,
+      "h": 48,
+      "w": 48
+    },
+    "anyCta": {
+      "text": "Add Kids Makeup Set with Personalised Pouch to bag, ₹2,499",
+      "y": 508,
+      "h": 48,
+      "w": 48
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.6,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 97,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "collection_filters_open",
+        "collection_filter",
+        "collection_sort",
+        "collection_filters_clear",
+        "collection_card_add",
+        "collection_more",
+        "collection_filters_apply",
+        "collection_bar_shop",
+        "collection_ladder_add",
+        "collection_ladder_more",
+        "collection_bundle_add",
+        "collection_offer_b1g1",
+        "collection_next_ladder",
+        "collection_next_body",
+        "collection_call",
+        "collection_close_kit",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 41,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Shop the 5-piece kit · ₹1,998",
+      "h": 64
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 5481,
+    "screens": 6.1,
+    "overflow": false,
+    "h1": {
+      "text": "Safe Kids Makeup & Care",
+      "y": 156,
+      "h": 59,
+      "w": 1248
+    },
+    "price": {
+      "text": "₹2,499",
+      "y": 845,
+      "h": 28,
+      "w": 59
+    },
+    "buyCta": {
+      "text": "Add Kids Makeup Set with Personalised Pouch to bag, ₹2,499",
+      "tracked": true,
+      "y": 677,
+      "h": 48,
+      "w": 48
+    },
+    "anyCta": {
+      "text": "Free gift worth ₹699 on orders above ₹1,499* · Free shipping within In",
+      "y": 0,
+      "h": 48,
+      "w": 1440
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 97,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "collection_filters_open",
+        "collection_filter",
+        "collection_sort",
+        "collection_filters_clear",
+        "collection_card_add",
+        "collection_more",
+        "collection_filters_apply",
+        "collection_bar_shop",
+        "collection_ladder_add",
+        "collection_ladder_more",
+        "collection_bundle_add",
+        "collection_offer_b1g1",
+        "collection_next_ladder",
+        "collection_next_body",
+        "collection_call",
+        "collection_close_kit",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 41,
+    "errors": []
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "Brand revamps: audits + demo builds",
+  "kind": "Outreach",
+  "status": "active",
+  "summary": "Demo sites are built for 4 brands. Reaching out to 3 brands next.",
+  "eta": "2026-11-01",
+  "etaNote": "Audits done, 3 brands reached",
+  "steps": [
+    {
+      "label": "Demo builds",
+      "state": "done"
+    },
+    {
+      "label": "Site audits: what lags",
+      "state": "now"
+    },
+    {
+      "label": "Business scope + services",
+      "state": "next"
+    },
+    {
+      "label": "Sarthak's review",
+      "state": "next"
+    },
+    {
+      "label": "Demo links",
+      "state": "next"
+    },
+    {
+      "label": "Mail drafts",
+      "state": "next"
+    },
+    {
+      "label": "3 brands reached",
+      "state": "next"
+    }
+  ],
+  "lastDone": [
+    "Working demo sites built for all 4 brands. Last updates 26–27 Oct."
+  ],
+  "pending": [
+    "Audit each current site: what lags",
+    "List business scope + services per brand",
+    "Sarthak's eye on each demo",
+    "Final demo link + mail draft"
+  ],
+  "matrix": {
+    "title": "Brand by brand",
+    "columns": [
+      "Audit",
+      "Scope",
+      "Demo",
+      "Review",
+      "Link",
+      "Mail"
+    ],
+    "columnNames": [
+      "Site audit: what lags",
+      "Business scope + services",
+      "Demo build",
+      "Sarthak's review",
+      "Demo link to share",
+      "Mail draft"
+    ],
+    "rows": [
+      {
+        "name": "Sarkar",
+        "cells": [
+          "now",
+          "next",
+          "done",
+          "next",
+          "next",
+          "next"
+        ]
+      },
+      {
+        "name": "Underneat",
+        "cells": [
+          "now",
+          "next",
+          "done",
+          "next",
+          "next",
+          "next"
+        ]
+      },
+      {
+        "name": "Only What's Needed",
+        "cells": [
+          "now",
+          "next",
+          "done",
+          "next",
+          "next",
+          "next"
+        ]
+      },
+      {
+        "name": "Kritika Khurana",
+        "cells": [
+          "next",
+          "next",
+          "done",
+          "next",
+          "done",
+          "next"
+        ],
+        "link": "https://kk-revamp-preview.vercel.app/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "repo": "sarkar-revamp"
+    },
+    {
+      "repo": "Underneat-revamp"
+    },
+    {
+      "repo": "onlywhatsneeded-revamp"
+    },
+    {
+      "repo": "KK-revamp"
+    }
+  ],
+  "health": "At risk",
+  "waitingOn": "Sarthak"
+}

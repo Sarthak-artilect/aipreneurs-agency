@@ -1,0 +1,16 @@
+/* Airflow+ feature: daylight photo + the fabric's verbatim line set in the display face. */
+.airflow__inner { display: grid; gap: var(--s-7); align-items: center; }
+.airflow__media {
+  aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+}
+.airflow__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.airflow__copy { display: grid; gap: var(--s-5); justify-items: start; }
+.airflow__title { font-size: clamp(30px, 2.6vw + 18px, 56px); max-width: 18ch; }
+.airflow__facts { display: grid; gap: var(--s-3); width: 100%; max-width: 460px; padding-block: var(--s-4); border-block: 1px solid var(--line); }
+.airflow__facts > div { display: flex; justify-content: space-between; gap: var(--s-4); align-items: baseline; }
+.airflow__facts dt { color: var(--ink-soft); }
+.airflow__facts dd { margin: 0; text-align: right; }
+@media (min-width: 900px) {
+  .airflow__inner { grid-template-columns: 0.9fr 1.1fr; gap: var(--s-9); }
+}

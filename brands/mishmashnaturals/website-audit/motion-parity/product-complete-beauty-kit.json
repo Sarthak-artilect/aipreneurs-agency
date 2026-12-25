@@ -1,0 +1,517 @@
+{
+  "page": "product-complete-beauty-kit",
+  "url": "http://localhost:4327/products/complete-beauty-kit/",
+  "date": "2026-11-23T04:37:57.006Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.2,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.2"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "into-pouch",
+      "desktop": 1337,
+      "phone": 309,
+      "desktopVisual": 0.012,
+      "phoneVisual": 0.0351
+    },
+    {
+      "section": "buy",
+      "desktop": 52,
+      "phone": 62,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 49,
+      "phone": 5,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "pairs",
+      "desktop": 33,
+      "phone": 6,
+      "desktopVisual": 0.1086,
+      "phoneVisual": 0.1662
+    },
+    {
+      "section": "inside",
+      "desktop": 18,
+      "phone": 3,
+      "desktopVisual": 0.2903,
+      "phoneVisual": 0.1831
+    },
+    {
+      "section": "highlights",
+      "desktop": 15,
+      "phone": 15,
+      "desktopVisual": 0.1238,
+      "phoneVisual": 0.1894
+    },
+    {
+      "section": "experts",
+      "desktop": 12,
+      "phone": 12,
+      "desktopVisual": 0.0511,
+      "phoneVisual": 0.1122
+    },
+    {
+      "section": "reviews",
+      "desktop": 9,
+      "phone": 9,
+      "desktopVisual": 0.0526,
+      "phoneVisual": 0.0901
+    },
+    {
+      "section": "site-header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "details",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0.027
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "buy": 0
+        },
+        "hits": {
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 641,
+        "visual": 0.0536,
+        "perSection": {
+          "buy": 0,
+          "highlights": 0.1238,
+          "into-pouch": 0
+        },
+        "hits": {
+          "page": 5,
+          "site-header": 3,
+          "highlights": 15,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1282,
+        "visual": 0.0108,
+        "perSection": {
+          "highlights": 0,
+          "into-pouch": 0.012
+        },
+        "hits": {
+          "page": 4,
+          "into-pouch": 137,
+          "buy": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 1924,
+        "visual": 0.2226,
+        "perSection": {
+          "into-pouch": 0,
+          "inside": 0.2903
+        },
+        "hits": {
+          "page": 4,
+          "into-pouch": 1156,
+          "inside": 15,
+          "buy": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 2565,
+        "visual": 0.0571,
+        "perSection": {
+          "inside": 0.0601,
+          "details": 0
+        },
+        "hits": {
+          "page": 4,
+          "inside": 3,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 3206,
+        "visual": 0,
+        "perSection": {
+          "inside": 0,
+          "details": 0,
+          "reviews": 0
+        },
+        "hits": {
+          "page": 4,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 3847,
+        "visual": 0.0351,
+        "perSection": {
+          "details": 0,
+          "reviews": 0.0526,
+          "faq": 0
+        },
+        "hits": {
+          "page": 4,
+          "reviews": 9,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 4488,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "faq": 0,
+          "experts": 0
+        },
+        "hits": {
+          "page": 4,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 5129,
+        "visual": 0.0366,
+        "perSection": {
+          "faq": 0,
+          "experts": 0.0511,
+          "pairs": 0
+        },
+        "hits": {
+          "page": 4,
+          "experts": 12,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 5771,
+        "visual": 0.0769,
+        "perSection": {
+          "experts": 0,
+          "pairs": 0.0982
+        },
+        "hits": {
+          "page": 4,
+          "pairs": 9,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 6412,
+        "visual": 0.1071,
+        "perSection": {
+          "pairs": 0.1071
+        },
+        "hits": {
+          "page": 4,
+          "pairs": 12,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 7053,
+        "visual": 0.0977,
+        "perSection": {
+          "pairs": 0.1086,
+          "foot": 0
+        },
+        "hits": {
+          "page": 4,
+          "pairs": 12,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 7694,
+        "visual": 0,
+        "perSection": {
+          "pairs": 0,
+          "foot": 0
+        },
+        "hits": {
+          "page": 4,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 177,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "buy": 0
+        },
+        "hits": {
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 738,
+        "visual": 0.0638,
+        "perSection": {
+          "buy": 0,
+          "highlights": 0.1894
+        },
+        "hits": {
+          "site-header": 3,
+          "page": 2,
+          "buy": 6,
+          "highlights": 6,
+          "into-pouch": 48
+        }
+      },
+      {
+        "step": 2,
+        "y": 1477,
+        "visual": 0.1165,
+        "perSection": {
+          "highlights": 0.1443,
+          "into-pouch": 0
+        },
+        "hits": {
+          "highlights": 9,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2215,
+        "visual": 0.0351,
+        "perSection": {
+          "into-pouch": 0.0351
+        },
+        "hits": {
+          "buy": 7,
+          "page": 1,
+          "into-pouch": 206
+        }
+      },
+      {
+        "step": 4,
+        "y": 2953,
+        "visual": 0.1505,
+        "perSection": {
+          "into-pouch": 0,
+          "inside": 0.1831
+        },
+        "hits": {
+          "into-pouch": 15,
+          "inside": 3,
+          "buy": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 3692,
+        "visual": 0.0229,
+        "perSection": {
+          "inside": 0,
+          "details": 0.027
+        },
+        "hits": {
+          "buy": 6,
+          "page": 1,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 4430,
+        "visual": 0.0697,
+        "perSection": {
+          "details": 0,
+          "reviews": 0.0852
+        },
+        "hits": {
+          "reviews": 6,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 5168,
+        "visual": 0.0347,
+        "perSection": {
+          "reviews": 0.0901,
+          "faq": 0
+        },
+        "hits": {
+          "reviews": 3,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 5907,
+        "visual": 0.0431,
+        "perSection": {
+          "faq": 0,
+          "experts": 0.0747
+        },
+        "hits": {
+          "experts": 3,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 6645,
+        "visual": 0.1041,
+        "perSection": {
+          "experts": 0.1122,
+          "pairs": 0
+        },
+        "hits": {
+          "experts": 9,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 7383,
+        "visual": 0.0973,
+        "perSection": {
+          "experts": 0,
+          "pairs": 0.1022
+        },
+        "hits": {
+          "pairs": 3,
+          "buy": 4,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 8122,
+        "visual": 0.1023,
+        "perSection": {
+          "pairs": 0.1662,
+          "foot": 0
+        },
+        "hits": {
+          "pairs": 3,
+          "buy": 7,
+          "page": 1,
+          "into-pouch": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 8860,
+        "visual": 0,
+        "perSection": {
+          "foot": 0
+        },
+        "hits": {
+          "buy": 4,
+          "into-pouch": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 181,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 2,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

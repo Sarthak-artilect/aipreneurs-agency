@@ -1,0 +1,46 @@
+/* Returns note: refund policy + 48-hour claim window in three board cells on an ebony square. */
+.rnote { padding-block: clamp(56px, 8vw, 120px); }
+.rnote__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.rnote__title { font: 600 var(--fs-h3)/1.08 var(--display); }
+.rnote__grid { display: grid; grid-template-columns: minmax(0, 1fr); list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rnote__cell { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.rnote__lab { display: flex; align-items: center; gap: 10px; }
+.rnote__lab .t-label { color: var(--ink); }
+.rnote__big { font: 500 clamp(56px, 12vw, 120px)/.9 var(--mono); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.rnote__big span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-left: 10px; color: var(--accent-line); }
+.rnote__text { font: 400 var(--fs-base)/1.6 var(--body); color: var(--ink-soft); max-width: 46ch; }
+.rnote__foot { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+.rnote__res { font: 400 var(--fs-sm)/1.6 var(--body); color: var(--ink-soft); max-width: 70ch; }
+.rnote__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font: 500 12px/1 var(--mono); letter-spacing: .06em; }
+.rnote__links a { padding-block: 14px; }
+@media (min-width: 1024px) {
+  .rnote__grid { grid-template-columns: 1fr 1.2fr 1fr; border-bottom: 1px solid var(--line); }
+  .rnote__cell { padding: var(--s-6) var(--s-6) var(--s-6) 0; border-bottom: 0; }
+  .rnote__cell + .rnote__cell { padding-left: var(--s-6); border-left: 1px solid var(--line); }
+  .rnote__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+.rnote__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
+.rnote__list li { position: relative; padding-left: 18px; }
+.rnote__list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 7px; height: 7px; background: var(--accent-line, currentColor); }
+
+/* Sell-plan pass: ≤ 0.5 screen on phones. Two cells, then "What you need" closed. */
+.rnote { padding-block: clamp(20px, 3vw, 56px); }
+.rnote__head { margin-bottom: var(--s-3); gap: 2px; }
+.rnote__title { font-size: clamp(18px, 2.4vw, 28px); }
+.rnote__cell { gap: 6px; padding: var(--s-3) 0; }
+.rnote__text { font-size: 13px; line-height: 1.5; }
+.rnote__big { display: none; }
+.rnote__foot { margin-top: var(--s-4); gap: var(--s-2); }
+.rnote__more { border-bottom: 1px solid var(--line); }
+.rnote__more > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; }
+.rnote__more > summary::-webkit-details-marker { display: none; }
+.rnote__more > summary:focus-visible { outline-offset: 2px; }
+.rnote__more > summary .t-label { color: var(--ink); }
+.rnote__plus { margin-left: auto; font: 400 18px/1 var(--mono); }
+.rnote__more[open] .rnote__plus { rotate: 45deg; }
+.rnote__more > .rnote__list { margin-bottom: var(--s-3); }
+@media (min-width: 1024px) {
+  .rnote__grid { grid-template-columns: 1fr 1fr; }
+  .rnote__big { display: block; font-size: 48px; }
+  .rnote__foot { grid-template-columns: minmax(0, 1fr) auto; }
+}

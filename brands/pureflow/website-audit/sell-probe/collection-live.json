@@ -1,0 +1,231 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://www.pureflowtape.com/collections/frontpage",
+  "mode": "live",
+  "category": "wellness-single-hero",
+  "storeType": "single-hero",
+  "date": "2026-11-26T13:54:54.928Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 2,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.9 s (limit 1.5 s): \"Collection: Home page\"",
+      "value": 871,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"PUREFLOW PRO NASAL STRIPS\", Rs.999) 0.7 screens down (limit 0.8)",
+      "value": 0.7,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "9 products in the first 3 screens (need 2); 9 on the whole page, 9 with quick add",
+      "value": 9,
+      "limit": 2
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "something to buy on every screen",
+      "value": 0,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "9 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 9 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 3.6,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 871,
+      "ctaMs": 632,
+      "imageMs": 871,
+      "headline": "Collection: Home page",
+      "cta": "Skip to content"
+    },
+    "firstProduct": {
+      "screens": 0.7,
+      "name": "PUREFLOW PRO NASAL STRIPS",
+      "price": "Rs.999",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.9,
+      "text": "Choose options"
+    },
+    "cards": {
+      "first1": 2,
+      "first3": 9,
+      "first5": 9,
+      "total": 9,
+      "withQuickAdd": 9
+    },
+    "choice": {
+      "second": 0.7,
+      "fourth": 1.1
+    },
+    "images": {
+      "judged": 9,
+      "onTime": 9,
+      "late": 0,
+      "never": 0,
+      "neverList": []
+    },
+    "sellingShare": 100,
+    "readyMs": 871,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": {
+        "text": "Collection: Home page",
+        "top": 229
+      },
+      "price": {
+        "text": "Rs.999",
+        "top": 672,
+        "h": 25
+      },
+      "buy": {
+        "text": "Choose options",
+        "top": 710,
+        "docY": 710,
+        "h": 49,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 403,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 825,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1247,
+      "cards": 5,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1669,
+      "cards": 3,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2091,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 6,
+      "scrollY": 2202,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

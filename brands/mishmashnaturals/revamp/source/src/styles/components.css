@@ -1,0 +1,284 @@
+/* Store shell components in Happiness Inside's language (DESIGN-DIRECTION §5 "Shell", "Card component"): canvas sheets
+   with a stitched inner edge and the pouch's rainbow along their top, cocoa capsules, pastel product grounds.
+   Class names kept from the starter (.bag, .qty, .trust, .sbar) so lib/bag.js, lib/sticky-bar.js and the probes find
+   them. Tokens only. */
+
+/* ---------- Sheets (Our promises, menu, search; later the name sheet): bottom sheet on phones ---------- */
+html.dialog-open { overflow: hidden; }
+.sheet { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.sheet__scrim, .bag__scrim {
+  position: absolute; inset: 0; background: color-mix(in oklab, var(--cocoa) 42%, transparent);
+  opacity: 0; transition: opacity 360ms var(--ease-out);
+}
+.sheet__panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 90svh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--canvas); color: var(--cocoa); border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(100%); transition: transform 360ms var(--ease-out);
+}
+.sheet.is-open .sheet__scrim, .bag.is-open .bag__scrim { opacity: 1; }
+.sheet.is-open .sheet__panel { transform: none; }
+/* The pouch's four-colour rainbow along the sheet's top edge: grows from the left once the sheet opens */
+.sheet__edge, .bag__edge {
+  position: sticky; top: 0; z-index: 2; display: block; height: 6px; background: var(--rainbow-x);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 400ms var(--ease-out) 120ms;
+}
+.sheet.is-open .sheet__edge, .bag.is-open .bag__edge { transform: none; }
+.sheet__top {
+  position: sticky; top: 6px; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+  min-height: 64px; padding: 0 var(--s-3) 0 var(--s-5); background: var(--canvas);
+}
+.sheet__h { font: 400 var(--fs-h4)/1.1 var(--display); }
+@media (min-width: 768px) {
+  .sheet--promises .sheet__panel, .sheet--menu .sheet__panel {
+    left: auto; top: 0; width: min(460px, 100vw); max-height: none; height: 100%;
+    border-radius: var(--radius-card) 0 0 var(--radius-card); transform: translateX(100%);
+  }
+  .sheet--promises .sheet__edge, .sheet--menu .sheet__edge { border-radius: var(--radius-card) 0 0 0; }
+}
+/* Search: full screen on phones, a top sheet on desktop */
+.sheet--search .sheet__panel { top: 0; max-height: none; border-radius: 0; }
+.sheet--search .sheet__edge { border-radius: 0; }
+@media (min-width: 1024px) {
+  .sheet--search .sheet__panel {
+    top: 0; bottom: auto; left: 50%; right: auto; width: min(1180px, calc(100vw - 48px)); max-height: 88vh;
+    border-radius: 0 0 var(--radius-card) var(--radius-card); transform: translate(-50%, -100%);
+  }
+  .sheet--search.is-open .sheet__panel { transform: translate(-50%, 0); }
+}
+.search__form { position: relative; margin: 0 var(--s-5) var(--s-3); }
+.search__ic { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: var(--cocoa-soft); pointer-events: none; }
+.search__in {
+  width: 100%; min-height: 52px; padding: 0 18px 0 50px; border-radius: var(--radius-pill);
+  border: 2px solid var(--cocoa); background: var(--cream); font: 600 var(--fs-base)/1 var(--body); color: var(--cocoa);
+}
+.search__in::placeholder { color: var(--cocoa-soft); opacity: 1; }
+.search__in:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.search__quick { display: flex; gap: 8px; overflow-x: auto; padding: 4px var(--s-5) var(--s-3); scrollbar-width: none; }
+.search__quick::-webkit-scrollbar { display: none; }
+.search__status { padding: 0 var(--s-5) var(--s-3); font: 700 var(--fs-sm)/1.4 var(--body); color: var(--cocoa-soft); }
+.search__results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 var(--s-4) var(--s-6); }
+@media (min-width: 768px) { .search__results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .search__results { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: var(--s-5); } }
+.sheet--search .card { background: var(--cream); }
+
+/* ---------- Chips (search quick links; the collection chip rail reuses them) ---------- */
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 16px;
+  border-radius: var(--radius-pill); background: var(--cream); color: var(--cocoa);
+  border: 2px solid color-mix(in oklab, var(--cocoa) 22%, transparent); font: 800 var(--fs-sm)/1 var(--body); white-space: nowrap;
+}
+.chip:hover { border-color: var(--cocoa); }
+.chip[aria-pressed="true"], .chip.is-on { background: var(--cocoa); color: var(--cream); border-color: var(--cocoa); }
+.chip__n { font-weight: 700; color: var(--cocoa-soft); }
+.chip[aria-pressed="true"] .chip__n, .chip.is-on .chip__n { color: var(--marigold-soft); }
+.chip--quiet { background: transparent; }
+
+/* ---------- Trust strip: four stickers with the pouch's sparkle (H2, C5, P10) ---------- */
+.trust-wrap { padding: var(--s-4) var(--gutter); }
+.trust-wrap--marigold { background: var(--marigold); }
+.trust-wrap--canvas { background: var(--canvas); border-radius: var(--radius-card); }
+.trust { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: var(--max); margin: 0 auto; padding: 0; list-style: none; }
+.trust__i {
+  display: grid; grid-template-columns: 20px 1fr; align-items: center; gap: 8px; min-height: 64px; padding: 10px 12px;
+  border-radius: 18px; background: var(--cream); color: var(--cocoa);
+  font: 700 var(--fs-sm)/1.3 var(--body);
+}
+.trust__ic { display: grid; place-items: center; color: var(--rb-red); }
+.trust__i:nth-child(2) .trust__ic { color: var(--rb-yellow); filter: drop-shadow(0 0 0.5px var(--cocoa)); }
+.trust__i--wide { grid-column: 1 / -1; } /* phones: AYUSH and the returns line run full width (2 + 1 + 1, no empty cell) */
+.trust__i:nth-child(3) .trust__ic { color: var(--rb-green); }
+.trust__i:nth-child(4) .trust__ic { color: var(--rb-blue); }
+.trust__more {
+  display: flex; align-items: center; justify-content: center; gap: 4px; min-height: var(--tap); margin: 6px auto 0;
+  padding: 0 14px; font: 800 var(--fs-sm)/1 var(--body); color: var(--cocoa); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
+}
+.trust__more svg { width: 16px; height: 16px; }
+@media (min-width: 768px) {
+  .trust { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .trust__i--wide { grid-column: auto; }
+  .trust__i { font-size: var(--fs-base); }
+}
+.policy-line { font: 600 var(--fs-xs)/1.5 var(--body); color: var(--cocoa-soft); text-wrap: balance; }
+
+/* ---------- Quantity stepper (48 px) ---------- */
+.qty { display: inline-flex; align-items: center; justify-self: start; border: 2px solid var(--cocoa); border-radius: var(--radius-pill); background: var(--cream); }
+.qty__b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); color: var(--cocoa); }
+.qty__b:hover:not(:disabled) { background: var(--marigold-soft); }
+.qty__b:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty__b svg { width: 18px; height: 18px; }
+.qty__n { min-width: 28px; text-align: center; font: 800 var(--fs-base)/44px var(--body); }
+
+/* ---------- The one product card ---------- */
+.card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--canvas); border-radius: var(--radius-card); padding: 7px 7px 14px; color: var(--cocoa);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.card::before { /* the pouch's stitch line, just inside the edge */
+  content: ""; position: absolute; inset: 4px; border: var(--stitch); border-radius: 21px; pointer-events: none;
+}
+.card__media {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden;
+  background: var(--lqip, none) center / cover no-repeat, var(--pink);
+}
+.card[data-ground="peach"] .card__media { background-color: var(--peach); }
+.card[data-ground="canvas"] .card__media { background-color: var(--cream); }
+.card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card__img--alt { opacity: 0; transition: opacity 400ms var(--ease-out); }
+.card__body { display: grid; gap: 4px; padding: 12px 6px 0; align-content: start; }
+.card__name { font-size: 19px; line-height: 1.18; }
+.card__link { color: inherit; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-card); }
+.card__link:focus-visible { outline: none; }
+.card__link:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+.card__inside { font: 700 var(--fs-sm)/1.3 var(--body); color: var(--cocoa-soft); }
+.card__rating { font: 700 var(--fs-sm)/1.3 var(--body); }
+.card__rating .star { color: var(--cocoa); }
+.rating__n { color: var(--cocoa-soft); font-weight: 600; }
+.card__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 2px; }
+.card__price .t-price { font-size: var(--fs-base); }
+.card__add {
+  position: absolute; z-index: 2; right: 8px; bottom: 8px; display: grid; place-items: center;
+  width: var(--tap); height: var(--tap); border-radius: var(--radius-pill);
+  background: var(--cocoa); color: var(--cream); box-shadow: 0 0 0 3px var(--cream);
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+.card__add:hover { background: color-mix(in oklab, var(--cocoa) 86%, var(--rb-red)); }
+.card__add:active { transform: scale(0.94); }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); }
+  .card:hover .card__img--alt { opacity: 1; }
+}
+@media (min-width: 768px) { .card__name { font-size: 20px; } }
+
+/* ---------- Sticky phone bar: cream, rainbow hairline on top, one cocoa capsule (S7, P18) ---------- */
+.sbar {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-nav);
+  background: var(--cream); padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -10px 24px -16px color-mix(in oklab, var(--cocoa) 40%, transparent);
+  transition: transform 300ms var(--ease-out), visibility 0s;
+}
+.sbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rainbow-x); }
+html.js .sbar:not(.is-on) { transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s 300ms; }
+html:not(.js) .sbar { display: none; }
+.sbar.is-instant { transition: none !important; }
+.sbar__in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 64px; padding: 8px var(--gutter); }
+.sbar__in--one { grid-template-columns: minmax(0, 1fr); }
+.sbar__cta { min-height: var(--tap); padding: 0 var(--s-5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar__thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 12px; background: var(--pink); }
+.sbar__txt { display: grid; gap: 2px; min-width: 0; }
+.sbar__rating { font-size: var(--fs-sm); }
+.sbar__price { font-size: var(--fs-base); }
+@media (min-width: 1024px) { .sbar { display: none; } }
+
+/* ---------- Bag drawer, "the pouch" (lib/bag.js): bottom sheet on phones, right drawer from 768 px ---------- */
+.bag { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.bag[hidden] { display: none; }
+.bag__panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 88svh; display: flex; flex-direction: column;
+  background: var(--canvas); color: var(--cocoa); outline: none; border-radius: var(--radius-card) var(--radius-card) 0 0;
+  transform: translateY(100%); transition: transform 360ms var(--ease-out);
+}
+.bag.is-open .bag__panel { transform: none; }
+.bag__edge { position: relative; flex: none; }
+.bag__top { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 60px; padding: 0 var(--s-3) 0 var(--s-5); }
+.bag__h { display: flex; align-items: center; gap: var(--s-2); font: 400 var(--fs-h4)/1.1 var(--display); }
+.bag__n { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--cocoa); color: var(--cream); font: 800 var(--fs-xs)/1 var(--body); }
+.bag .bag__list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 0 var(--s-4); overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.bag__item {
+  position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: var(--s-3); align-items: start;
+  margin-bottom: 10px; padding: 12px; border-radius: 20px; background: var(--cream);
+}
+.bag__item::before { content: ""; position: absolute; inset: 4px; border: var(--stitch); border-radius: 16px; pointer-events: none; }
+.bag__item.is-new { animation: bag-new var(--t-slow) var(--ease-out) both; }
+@keyframes bag-new { from { background: var(--marigold-soft); } to { background: var(--cream); } }
+.bag__thumb { display: block; width: 84px; aspect-ratio: 1 / 1; background: var(--pink); overflow: hidden; border-radius: 12px; }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bag__body { display: grid; gap: 4px; min-width: 0; }
+.bag__name { font: 800 var(--fs-sm)/1.3 var(--body); }
+.bag__var { font: 600 var(--fs-xs)/1.3 var(--body); color: var(--cocoa-soft); }
+.bag__named { display: grid; gap: 2px; padding: 6px 10px; border-radius: 12px; background: color-mix(in oklab, var(--navy) 7%, var(--cream)); font: 600 var(--fs-xs)/1.35 var(--body); }
+.bag__who strong { color: var(--navy); font-weight: 900; letter-spacing: 0.02em; }
+/* "Add their name" / "Change" and the inline name field in a pouch line (fix round 1, collection CRO 18) */
+.bag__ne {
+  justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0;
+  font: 800 var(--fs-sm)/1.2 var(--body); color: var(--navy); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+}
+.bag__named--edit { gap: 6px; padding: 10px; }
+.bag__nl { font: 800 var(--fs-xs)/1.3 var(--body); color: var(--cocoa); }
+.bag__nf { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 6px; } /* the field takes the line's width (12 letters fit at 360 px), Done under it */
+.bag__nf .bag__ni { width: 100%; }
+.bag__ni {
+  min-width: 0; min-height: var(--tap); padding: 0 12px; border-radius: var(--radius-pill); border: 2px solid var(--cocoa);
+  background: #fff; font: 800 17px/1 var(--body); color: var(--navy); letter-spacing: 0.02em;
+}
+.bag__ni::placeholder { color: var(--cocoa-soft); font-weight: 600; opacity: 1; }
+.bag__ni:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bag__nd { min-height: var(--tap); padding: 0 14px; border-radius: var(--radius-pill); border: 2px solid var(--cocoa); background: var(--cream); color: var(--cocoa); font: 800 var(--fs-sm)/1 var(--body); }
+.bag__call { color: var(--cocoa-soft); }
+.bag__body .qty { margin-top: 4px; }
+.bag__end { display: grid; gap: var(--s-2); justify-items: end; text-align: right; }
+.bag__price { font: 800 var(--fs-sm)/1.3 var(--body); }
+.bag__rm { min-height: var(--tap); padding: 0 4px; font: 700 var(--fs-xs)/1 var(--body); color: var(--navy); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.bag__empty { display: grid; justify-items: start; gap: var(--s-3); padding: var(--s-5); font: 600 var(--fs-base)/1.4 var(--body); }
+.bag__empty[hidden] { display: none; }
+.bag__foot { flex: none; display: grid; gap: 10px; padding: var(--s-4) var(--s-5) calc(var(--s-4) + env(safe-area-inset-bottom)); border-top: 2px dashed var(--line-strong); }
+.bag__gift { display: grid; gap: 8px; }
+.bag__gift[hidden] { display: none; }
+.bag__gift-t { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; font: 700 var(--fs-xs)/1.45 var(--body); }
+.bag__gift-ic { color: var(--rb-red); padding-top: 1px; }
+.bag__gift-t .needs-input { margin-top: 2px; }
+.bag__meter { position: relative; display: block; height: 8px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--cocoa) 12%, transparent); overflow: hidden; }
+.bag__meter > span { position: absolute; inset: 0; background: var(--rainbow-x); transform-origin: 0 50%; transition: transform var(--t-base) var(--ease-out); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 800 var(--fs-base)/1.3 var(--body); }
+.bag__policy { font: 600 var(--fs-xs)/1.45 var(--body); color: var(--cocoa-soft); text-wrap: balance; }
+.bag__note { font: 500 var(--fs-xs)/1.4 var(--body); color: var(--cocoa-soft); }
+.bag__checkout { width: 100%; }
+.bag__checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (min-width: 768px) {
+  .bag__panel { left: auto; top: 0; width: min(460px, 100vw); max-height: none; height: 100%; border-radius: var(--radius-card) 0 0 var(--radius-card); transform: translateX(100%); }
+  .bag__edge { border-radius: var(--radius-card) 0 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bag__panel, .bag__scrim, .sheet__panel, .sheet__scrim, .sbar, .sheet__edge, .bag__edge { transition: none !important; }
+  .bag__item.is-new { animation: none; }
+}
+
+/* ---------- Puffed letters (lib/motion-core.js lettersHtml; lib/motion.js puffLetters): the Name Print, Puff type ---------- */
+.pl { display: inline-block; white-space: nowrap; }
+.pl__c { display: inline-block; font-weight: var(--pw, 900); transform-origin: 50% 80%; }
+.pl__sp { width: 0.28em; }
+
+/* ---------- The pouch figure (lib/pouch.js): the cut-out, the live name on its band, the zip pull and the slit ----------
+   Positions are percentages of the 900 × 589 cut-out (pouch-print-trace.json); the name's size is in container units
+   (cqw = 1 % of the pouch's width), so every pouch prints at the same proportions with no script. The name is navy
+   Nunito 900, like the brand's own print ("AMAY", "GAURISH"); a typed name refits with --fit (lib/pouch.js fitName). */
+@property --pw { syntax: '<number>'; inherits: false; initial-value: 900; }
+.pouch { position: relative; container-type: inline-size; aspect-ratio: 900 / 589; }
+.pouch__img { display: block; width: 100%; height: auto; }
+.pouch__zip { position: absolute; max-width: none; height: auto; pointer-events: none; }
+.pouch__slitw { position: absolute; height: 0; }
+.pouch__slit {
+  position: absolute; left: 0; right: 0; top: 0; height: max(6px, 2.2cqw); translate: 0 -50%; border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--cocoa) 45%, var(--canvas)); transform: scaleX(0); transform-origin: 100% 50%;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--canvas) 55%, #fff); /* the open zip's lit lower lip */
+}
+.pouch__name {
+  position: absolute; display: grid; place-items: center; color: var(--navy);
+  font: 900 8.6cqw/1 var(--body); letter-spacing: 0.01em; white-space: nowrap; pointer-events: none;
+}
+.pouch__name .pl { transform: scale(var(--fit, 1)); transition: transform var(--t-fast) var(--ease-out); }
+/* The Name Print opening (§4.2): the hero's letters wait hidden (3 s safety), then puff in one by one */
+html.js .pouch__name[data-print="wait"] .pl__c { opacity: 0; animation: pl-safety 1ms linear 3s both; }
+.pouch__name[data-print="go"] .pl__c {
+  animation: pl-puff 420ms var(--ease-out) calc(var(--i, 0) * 45ms) both, pl-in 120ms linear calc(var(--i, 0) * 45ms) both;
+}
+@keyframes pl-safety { to { opacity: 1; } }
+@keyframes pl-puff { from { transform: translateY(10px) scale(0.55); --pw: 300; } to { transform: none; --pw: 900; } }
+@keyframes pl-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pouch__name[data-print] .pl__c { opacity: 1 !important; animation: none !important; }
+  .pouch__name .pl { transition: none; }
+}

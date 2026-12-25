@@ -1,0 +1,3763 @@
+{
+ "home": {
+  "url": "https://silwer.in/",
+  "pageHeight": 12236,
+  "fixedEls": [
+   {
+    "tag": "DIV",
+    "cls": "shopify-section",
+    "text": "",
+    "y": 35,
+    "bottom": 100,
+    "h": 65,
+    "w": 390,
+    "x": 0,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "tag": "TH",
+    "cls": "w-[44%] py-5 text-left text-[11px] font-medium uppercase tracking-[0.1",
+    "text": "FEATURE",
+    "y": 6909,
+    "bottom": 6950,
+    "h": 41,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:w-[44%] py-5 text-left text-[11px] font-medium uppercase tra"
+   },
+   {
+    "tag": "TH",
+    "cls": "px-3 py-5 text-center text-[11px] font-medium uppercase tracking-[0.18",
+    "text": "SILWER",
+    "y": 6909,
+    "bottom": 6950,
+    "h": 41,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:px-3 py-5 text-center text-[11px] font-medium uppercase trac"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Designed for the Seasoned",
+    "y": 6950,
+    "bottom": 6992,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 6950,
+    "bottom": 6992,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Easy on/off — no bending",
+    "y": 6992,
+    "bottom": 7034,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 6992,
+    "bottom": 7034,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Spacious toe box",
+    "y": 7034,
+    "bottom": 7076,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 7034,
+    "bottom": 7076,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Optimal stack & heel-to-toe drop",
+    "y": 7076,
+    "bottom": 7118,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 7076,
+    "bottom": 7118,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Premium material & construction",
+    "y": 7118,
+    "bottom": 7161,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 7118,
+    "bottom": 7161,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Breathable, cushioned upper",
+    "y": 7161,
+    "bottom": 7203,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 7161,
+    "bottom": 7203,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "logo.svg?v=1780036095&width=110",
+    "alt": "Silwer",
+    "y": 52,
+    "bottom": 79,
+    "h": 26,
+    "w": 110,
+    "x": 60,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "tag": "IMG",
+    "src": "hero_2_jpg.jpg?v=1787742717&width=1200",
+    "alt": "Man reading the newspaper on a home balcony, wearing Silwer Ease Castle Grey shoes",
+    "y": 100,
+    "bottom": 733,
+    "h": 633,
+    "w": 390,
+    "x": 0,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Breathable_Upper_2x_a805085a-2e6b-4a67-bbdd-f032fad63e0e.png?v=1787723238&width=",
+    "alt": "Silwer breathable upper icon",
+    "y": 745,
+    "bottom": 778,
+    "h": 33,
+    "w": 33,
+    "x": -210,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Cushioned_Insole_2x_5bc77e21-85f5-4dbe-81cf-1c5e6fe4170e.png?v=1787723238&width=",
+    "alt": "Silwer cushioned insole icon",
+    "y": 745,
+    "bottom": 778,
+    "h": 33,
+    "w": 33,
+    "x": 97,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Anti-_slip_traction_2x_4f605851-71da-46d1-b1f0-2487e53d906f.png?v=1787723238&wid",
+    "alt": "Silwer anti-slip traction icon",
+    "y": 745,
+    "bottom": 778,
+    "h": 33,
+    "w": 33,
+    "x": 327,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Arch_Support_1.png?v=1787725081&width=112",
+    "alt": "Silwer arch support icon",
+    "y": 745,
+    "bottom": 778,
+    "h": 33,
+    "w": 33,
+    "x": 564,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Low_Heel_drop_1_2x_df0f276a-a877-4988-8073-a29c7668af8b.png?v=1787723316&width=1",
+    "alt": "Silwer low heel drop icon",
+    "y": 745,
+    "bottom": 778,
+    "h": 33,
+    "w": 33,
+    "x": 760,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Wide_toe_box_2x_2fe996e5-0650-4877-85ad-0016a8a0807d.png?v=1787723238&width=112",
+    "alt": "Silwer wide toe box icon",
+    "y": 745,
+    "bottom": 778,
+    "h": 33,
+    "w": 33,
+    "x": 963,
+    "fixed": null
+   }
+  ],
+  "fontHist": {
+   "10": 9,
+   "11": 21,
+   "12": 69,
+   "14": 33,
+   "16": 12,
+   "36": 4,
+   "44": 2
+  },
+  "h1": [
+   {
+    "text": "For the Seasoned. Mentors Parents Guardians Anchors Gen X Boomers",
+    "tag": "H1",
+    "y": 171,
+    "bottom": 271,
+    "h": 100,
+    "w": 270,
+    "x": 12,
+    "fixed": null
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Chat with us on WhatsApp",
+    "y": 50,
+    "bottom": 82,
+    "h": 32,
+    "w": 32,
+    "x": 274,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "text": "Open cart",
+    "y": 50,
+    "bottom": 82,
+    "h": 32,
+    "w": 32,
+    "x": 346,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "text": "SHOP MEN",
+    "y": 632,
+    "bottom": 677,
+    "h": 45,
+    "w": 130,
+    "x": 12,
+    "fixed": null
+   },
+   {
+    "text": "SHOP WOMEN COMING SOON",
+    "y": 632,
+    "bottom": 677,
+    "h": 45,
+    "w": 130,
+    "x": 152,
+    "fixed": null
+   },
+   {
+    "text": "ON THE MOVE Active Built for movement. Made for more. SHOP",
+    "y": 791,
+    "bottom": 1051,
+    "h": 260,
+    "w": 390,
+    "x": 0,
+    "fixed": null
+   },
+   {
+    "text": "OPEN-TOP CONVENIENCE Ease Opens wide on top. Adapts to you. SHOP",
+    "y": 1051,
+    "bottom": 1311,
+    "h": 260,
+    "w": 390,
+    "x": 0,
+    "fixed": null
+   },
+   {
+    "text": "KNOW MORE",
+    "y": 2730,
+    "bottom": 2776,
+    "h": 46,
+    "w": 175,
+    "x": 107,
+    "fixed": null
+   },
+   {
+    "text": "SHOP THE COLLECTION",
+    "y": 7334,
+    "bottom": 7378,
+    "h": 44,
+    "w": 224,
+    "x": 83,
+    "fixed": null
+   },
+   {
+    "text": "SPORTS & CLINICAL BIOMECHANIST “Most shoes aren't designed for this life stage. They're bu",
+    "y": 7757,
+    "bottom": 8133,
+    "h": 376,
+    "w": 264,
+    "x": -247,
+    "fixed": null
+   },
+   {
+    "text": "SPORTS & EXERCISE MEDICINE SPECIALIST “Comfort and support are not always the same thing. ",
+    "y": 7723,
+    "bottom": 8166,
+    "h": 443,
+    "w": 311,
+    "x": 39,
+    "fixed": null
+   },
+   {
+    "text": "WORLD RECORD-FASTEST KNEE REPLACEMENT “Most people buy shoes for how they look, not for ho",
+    "y": 7757,
+    "bottom": 8133,
+    "h": 376,
+    "w": 264,
+    "x": 372,
+    "fixed": null
+   },
+   {
+    "text": "Previous experts",
+    "y": 8210,
+    "bottom": 8252,
+    "h": 42,
+    "w": 42,
+    "x": 148,
+    "fixed": null
+   },
+   {
+    "text": "More experts",
+    "y": 8210,
+    "bottom": 8252,
+    "h": 42,
+    "w": 42,
+    "x": 200,
+    "fixed": null
+   },
+   {
+    "text": "Previous testimonial",
+    "y": 9352,
+    "bottom": 9386,
+    "h": 34,
+    "w": 34,
+    "x": 155,
+    "fixed": null
+   },
+   {
+    "text": "Next testimonial",
+    "y": 9352,
+    "bottom": 9386,
+    "h": 34,
+    "w": 34,
+    "x": 201,
+    "fixed": null
+   },
+   {
+    "text": "@WEARESILWER",
+    "y": 9583,
+    "bottom": 9599,
+    "h": 17,
+    "w": 116,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "FOLLOW →",
+    "y": 9626,
+    "bottom": 9646,
+    "h": 20,
+    "w": 78,
+    "x": 296,
+    "fixed": null
+   },
+   {
+    "text": "previous post",
+    "y": 9780,
+    "bottom": 9810,
+    "h": 30,
+    "w": 30,
+    "x": 26,
+    "fixed": null
+   },
+   {
+    "text": "next post",
+    "y": 9780,
+    "bottom": 9810,
+    "h": 30,
+    "w": 30,
+    "x": 334,
+    "fixed": null
+   },
+   {
+    "text": "Slippers vs Shoes at Home: What Should Seniors Wear Indoors? Are slippers safe for elderly",
+    "y": 10207,
+    "bottom": 10758,
+    "h": 551,
+    "w": 286,
+    "x": -286,
+    "fixed": null
+   },
+   {
+    "text": "Indoor Walking for Seniors: How to Stay Active on High-AQI Days When the AQI turns Poor, m",
+    "y": 10207,
+    "bottom": 10758,
+    "h": 551,
+    "w": 286,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "What Changes in Your Body After 40 (And Why Your Shoes Should Change Too) Muscle, tendons,",
+    "y": 10207,
+    "bottom": 10758,
+    "h": 551,
+    "w": 286,
+    "x": 319,
+    "fixed": null
+   },
+   {
+    "text": "How to Start a Walking Routine After 60: A Simple Week-by-Week Plan A gentle 6-week plan t",
+    "y": 10207,
+    "bottom": 10758,
+    "h": 551,
+    "w": 286,
+    "x": 621,
+    "fixed": null
+   },
+   {
+    "text": "Previous post",
+    "y": 10802,
+    "bottom": 10836,
+    "h": 34,
+    "w": 34,
+    "x": 155,
+    "fixed": null
+   },
+   {
+    "text": "Next post",
+    "y": 10802,
+    "bottom": 10836,
+    "h": 34,
+    "w": 34,
+    "x": 201,
+    "fixed": null
+   },
+   {
+    "text": "SHOP THE COLLECTION",
+    "y": 11243,
+    "bottom": 11291,
+    "h": 48,
+    "w": 232,
+    "x": 79,
+    "fixed": null
+   },
+   {
+    "text": "Subscribe",
+    "y": 11587,
+    "bottom": 11603,
+    "h": 16,
+    "w": 16,
+    "x": 358,
+    "fixed": null
+   },
+   {
+    "text": "Instagram",
+    "y": 11654,
+    "bottom": 11670,
+    "h": 16,
+    "w": 16,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Facebook",
+    "y": 11654,
+    "bottom": 11670,
+    "h": 16,
+    "w": 16,
+    "x": 52,
+    "fixed": null
+   },
+   {
+    "text": "LinkedIn",
+    "y": 11654,
+    "bottom": 11670,
+    "h": 16,
+    "w": 16,
+    "x": 88,
+    "fixed": null
+   },
+   {
+    "text": "Shop",
+    "y": 11719,
+    "bottom": 11768,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Everyday",
+    "y": 11771,
+    "bottom": 11789,
+    "h": 18,
+    "w": 59,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Active",
+    "y": 11803,
+    "bottom": 11821,
+    "h": 18,
+    "w": 41,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Ease",
+    "y": 11835,
+    "bottom": 11853,
+    "h": 18,
+    "w": 31,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Arrive",
+    "y": 11867,
+    "bottom": 11885,
+    "h": 18,
+    "w": 38,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Silwer",
+    "y": 11905,
+    "bottom": 11953,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Collections",
+    "y": 11956,
+    "bottom": 11974,
+    "h": 18,
+    "w": 73,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Body Science",
+    "y": 11988,
+    "bottom": 12006,
+    "h": 18,
+    "w": 88,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Our Story",
+    "y": 12020,
+    "bottom": 12038,
+    "h": 18,
+    "w": 62,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Blogs",
+    "y": 12052,
+    "bottom": 12070,
+    "h": 18,
+    "w": 34,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Help",
+    "y": 11954,
+    "bottom": 12003,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Return & Refund",
+    "y": 12006,
+    "bottom": 12024,
+    "h": 18,
+    "w": 106,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Warranty",
+    "y": 12038,
+    "bottom": 12056,
+    "h": 18,
+    "w": 60,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "FAQs",
+    "y": 12070,
+    "bottom": 12088,
+    "h": 18,
+    "w": 33,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Contact Us",
+    "y": 12102,
+    "bottom": 12120,
+    "h": 18,
+    "w": 73,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Social",
+    "y": 12004,
+    "bottom": 12052,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Facebook",
+    "y": 12055,
+    "bottom": 12073,
+    "h": 18,
+    "w": 63,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Instagram",
+    "y": 12087,
+    "bottom": 12105,
+    "h": 18,
+    "w": 64,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "LinkedIn",
+    "y": 12119,
+    "bottom": 12137,
+    "h": 18,
+    "w": 53,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Shipping",
+    "y": 12190,
+    "bottom": 12206,
+    "h": 16,
+    "w": 48,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Privacy",
+    "y": 12190,
+    "bottom": 12206,
+    "h": 16,
+    "w": 41,
+    "x": 88,
+    "fixed": null
+   },
+   {
+    "text": "Terms",
+    "y": 12190,
+    "bottom": 12206,
+    "h": 16,
+    "w": 34,
+    "x": 153,
+    "fixed": null
+   }
+  ],
+  "leaf": {
+   "price": [],
+   "mrp": [],
+   "size": [],
+   "guide": [],
+   "rating": [],
+   "trust": [],
+   "color": [],
+   "crumb": [],
+   "buy": [],
+   "ann": [
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 0,
+     "h": 35,
+     "w": 390,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 0,
+     "h": 35,
+     "w": 390,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 8,
+     "h": 17,
+     "w": 358,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "FIRST500",
+     "tag": "SPAN",
+     "y": 9,
+     "h": 14,
+     "w": 54,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "FIRST500",
+     "tag": "SPAN",
+     "y": 9,
+     "h": 14,
+     "w": 54,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Natural splay of the toes and free movement — better balance, fewer calluses and",
+     "tag": "P",
+     "y": 3521,
+     "h": 52,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    }
+   ],
+   "filter": [],
+   "quick": [],
+   "shop": [
+    {
+     "t": "SHOP MEN SHOP WOMEN COMING SOON",
+     "tag": "DIV",
+     "y": 632,
+     "h": 45,
+     "w": 270,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SHOP MEN",
+     "tag": "A",
+     "y": 632,
+     "h": 45,
+     "w": 130,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "SHOP WOMEN COMING SOON",
+     "tag": "A",
+     "y": 632,
+     "h": 45,
+     "w": 130,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "SHOP WOMEN",
+     "tag": "SPAN",
+     "y": 647,
+     "h": 15,
+     "w": 82,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "SHOP",
+     "tag": "SPAN",
+     "y": 1014,
+     "h": 15,
+     "w": 51,
+     "fixed": null,
+     "fs": "10px"
+    },
+    {
+     "t": "SHOP",
+     "tag": "SPAN",
+     "y": 1274,
+     "h": 15,
+     "w": 51,
+     "fixed": null,
+     "fs": "10px"
+    },
+    {
+     "t": "SHOP",
+     "tag": "SPAN",
+     "y": 1534,
+     "h": 15,
+     "w": 51,
+     "fixed": null,
+     "fs": "10px"
+    },
+    {
+     "t": "SHOP",
+     "tag": "SPAN",
+     "y": 1794,
+     "h": 15,
+     "w": 51,
+     "fixed": null,
+     "fs": "10px"
+    },
+    {
+     "t": "SHOP THE COLLECTION",
+     "tag": "DIV",
+     "y": 7334,
+     "h": 44,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SHOP THE COLLECTION",
+     "tag": "A",
+     "y": 7334,
+     "h": 44,
+     "w": 224,
+     "fixed": null,
+     "fs": "12px"
+    }
+   ],
+   "women": [
+    {
+     "t": "SHOP MEN SHOP WOMEN COMING SOON",
+     "tag": "DIV",
+     "y": 632,
+     "h": 45,
+     "w": 270,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SHOP WOMEN COMING SOON",
+     "tag": "A",
+     "y": 632,
+     "h": 45,
+     "w": 130,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "SHOP WOMEN",
+     "tag": "SPAN",
+     "y": 647,
+     "h": 15,
+     "w": 82,
+     "fixed": null,
+     "fs": "11px"
+    }
+   ],
+   "search": [
+    {
+     "t": "Are slippers safe for elderly people at home? What research says about chappals,",
+     "tag": "P",
+     "y": 10643,
+     "h": 60,
+     "w": 286,
+     "fixed": null,
+     "fs": "14px"
+    }
+   ],
+   "account": [],
+   "whatsapp": [],
+   "review": [],
+   "cod": [],
+   "headerIcons": [
+    {
+     "label": null,
+     "href": null,
+     "y": 46,
+     "w": 40,
+     "h": 40
+    },
+    {
+     "label": "/",
+     "href": "/",
+     "y": 52,
+     "w": 110,
+     "h": 26
+    },
+    {
+     "label": "Chat with us on WhatsApp",
+     "href": "https://wa.me/918130346990",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "label": "/account",
+     "href": "/account",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "label": "Open cart",
+     "href": "/cart",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    }
+   ]
+  },
+  "midFixed": [
+   {
+    "frac": 0,
+    "fx": []
+   },
+   {
+    "frac": 0.15,
+    "fx": []
+   },
+   {
+    "frac": 0.35,
+    "fx": []
+   },
+   {
+    "frac": 0.7,
+    "fx": []
+   }
+  ]
+ },
+ "collection": {
+  "url": "https://silwer.in/collections/all",
+  "pageHeight": 6974,
+  "fixedEls": [
+   {
+    "tag": "DIV",
+    "cls": "shopify-section",
+    "text": "",
+    "y": 35,
+    "bottom": 100,
+    "h": 65,
+    "w": 390,
+    "x": 0,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "tag": "FORM",
+    "cls": "sticky top-0 z-30 bg-background/95 backdrop-blur supports-[backdrop-fi",
+    "text": "FILTERS SORT BY: Featured Bestselling Newest Arrivals Price: Low to High Price: High to Lo",
+    "y": 534,
+    "bottom": 591,
+    "h": 57,
+    "w": 390,
+    "x": 0,
+    "fixed": "sticky:sticky top-0 z-30 bg-background/95 backdrop-blur supports-[b"
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "logo.svg?v=1780036095&width=110",
+    "alt": "Silwer",
+    "y": 52,
+    "bottom": 79,
+    "h": 26,
+    "w": 110,
+    "x": 60,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "tag": "VIDEO",
+    "src": "1731fefc674f41ec867ee6546de52390.m3u8?v=0",
+    "autoplay": true,
+    "y": 100,
+    "bottom": 319,
+    "h": 219,
+    "w": 390,
+    "x": 0,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "g-ice_2.jpg?v=1788785603&width=800",
+    "alt": "Silwer Active Ice Blue Men's Shoes, pair shown at a three-quarter angle, light blue mesh upper with black accents, on a mint green background",
+    "y": 687,
+    "bottom": 1134,
+    "h": 448,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "w-ice_2_copy.jpg?v=1788785167&width=800",
+    "alt": "Silwer Active Ink Blue Men's Shoes, pair shown at a three-quarter angle, deep blue mesh upper with black accents, on a mint green background",
+    "y": 1327,
+    "bottom": 1774,
+    "h": 448,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "W-gbg_3.jpg?v=1788784269&width=800",
+    "alt": "Silwer Active Lime White Men's Shoes, pair shown at a three-quarter angle, grey mesh upper with lime accents, on a green background",
+    "y": 1967,
+    "bottom": 2414,
+    "h": 448,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "pdp_hero_jpg.jpg?v=1789363888&width=800",
+    "alt": "Pair of Silwer Ease Castle Grey Men's Shoes, angled view on an orange background showing the hook-and-loop strap",
+    "y": 2607,
+    "bottom": 3054,
+    "h": 448,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "ease_black_2.jpg?v=1789244142&width=800",
+    "alt": "Pair of Silwer Ease Kohl Black Men's Shoes, angled view on an orange background showing the hook-and-loop strap and lightning bolt logo",
+    "y": 3219,
+    "bottom": 3666,
+    "h": 448,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "soni_n.webp?v=1787744192&width=1080",
+    "alt": "Ashok Soni, Silwer wearer from Gurugram",
+    "y": 4120,
+    "bottom": 4617,
+    "h": 496,
+    "w": 279,
+    "x": -279,
+    "fixed": null
+   }
+  ],
+  "fontHist": {
+   "10": 8,
+   "11": 13,
+   "12": 18,
+   "13": 10,
+   "14": 27,
+   "18": 5
+  },
+  "h1": [
+   {
+    "text": "Every mile deserves better feet.",
+    "tag": "H1",
+    "y": 339,
+    "bottom": 414,
+    "h": 76,
+    "w": 297,
+    "x": 46,
+    "fixed": null
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Chat with us on WhatsApp",
+    "y": 50,
+    "bottom": 82,
+    "h": 32,
+    "w": 32,
+    "x": 274,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "text": "Open cart",
+    "y": 50,
+    "bottom": 82,
+    "h": 32,
+    "w": 32,
+    "x": 346,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "text": "ALL SERIES",
+    "y": 482,
+    "bottom": 513,
+    "h": 31,
+    "w": 132,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "ACTIVE",
+    "y": 482,
+    "bottom": 513,
+    "h": 31,
+    "w": 132,
+    "x": 173,
+    "fixed": null
+   },
+   {
+    "text": "EASE",
+    "y": 482,
+    "bottom": 513,
+    "h": 31,
+    "w": 132,
+    "x": 313,
+    "fixed": null
+   },
+   {
+    "text": "FILTERS",
+    "y": 545,
+    "bottom": 578,
+    "h": 33,
+    "w": 113,
+    "x": 16,
+    "fixed": "sticky:sticky top-0 z-30 bg-background/95 backdrop-blur supports-[b"
+   },
+   {
+    "text": "QUICK VIEW SILWER ACTIVE — ICE BLUE 5.0 6 reviews ICE BLUE Selling price ₹5,499 MRP ₹5,999",
+    "y": 687,
+    "bottom": 1263,
+    "h": 576,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "QUICK VIEW SILWER ACTIVE — INK BLUE 5.0 6 reviews INK BLUE Selling price ₹5,499 MRP ₹5,999",
+    "y": 1327,
+    "bottom": 1903,
+    "h": 576,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "QUICK VIEW SILWER ACTIVE — LIME WHITE 5.0 5 reviews LIME WHITE Selling price ₹5,499 MRP ₹5",
+    "y": 1967,
+    "bottom": 2543,
+    "h": 576,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "QUICK VIEW SILWER EASE — CASTLE GREY 4.7 11 reviews CASTLE GREY ₹4,299",
+    "y": 2607,
+    "bottom": 3155,
+    "h": 548,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "QUICK VIEW SILWER EASE — KOHL BLACK 5.0 1 review KOHL BLACK ₹4,299",
+    "y": 3219,
+    "bottom": 3767,
+    "h": 548,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Previous testimonial",
+    "y": 4822,
+    "bottom": 4856,
+    "h": 34,
+    "w": 34,
+    "x": 155,
+    "fixed": null
+   },
+   {
+    "text": "Next testimonial",
+    "y": 4822,
+    "bottom": 4856,
+    "h": 34,
+    "w": 34,
+    "x": 201,
+    "fixed": null
+   },
+   {
+    "text": "Subscribe",
+    "y": 6325,
+    "bottom": 6341,
+    "h": 16,
+    "w": 16,
+    "x": 358,
+    "fixed": null
+   },
+   {
+    "text": "Instagram",
+    "y": 6392,
+    "bottom": 6408,
+    "h": 16,
+    "w": 16,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Facebook",
+    "y": 6392,
+    "bottom": 6408,
+    "h": 16,
+    "w": 16,
+    "x": 52,
+    "fixed": null
+   },
+   {
+    "text": "LinkedIn",
+    "y": 6392,
+    "bottom": 6408,
+    "h": 16,
+    "w": 16,
+    "x": 88,
+    "fixed": null
+   },
+   {
+    "text": "Shop",
+    "y": 6457,
+    "bottom": 6505,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Everyday",
+    "y": 6508,
+    "bottom": 6526,
+    "h": 18,
+    "w": 59,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Active",
+    "y": 6540,
+    "bottom": 6558,
+    "h": 18,
+    "w": 41,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Ease",
+    "y": 6572,
+    "bottom": 6590,
+    "h": 18,
+    "w": 31,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Arrive",
+    "y": 6604,
+    "bottom": 6622,
+    "h": 18,
+    "w": 38,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Silwer",
+    "y": 6642,
+    "bottom": 6691,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Collections",
+    "y": 6694,
+    "bottom": 6712,
+    "h": 18,
+    "w": 73,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Body Science",
+    "y": 6726,
+    "bottom": 6744,
+    "h": 18,
+    "w": 88,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Our Story",
+    "y": 6758,
+    "bottom": 6776,
+    "h": 18,
+    "w": 62,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Blogs",
+    "y": 6790,
+    "bottom": 6808,
+    "h": 18,
+    "w": 34,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Help",
+    "y": 6692,
+    "bottom": 6740,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Return & Refund",
+    "y": 6743,
+    "bottom": 6761,
+    "h": 18,
+    "w": 106,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Warranty",
+    "y": 6775,
+    "bottom": 6793,
+    "h": 18,
+    "w": 60,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "FAQs",
+    "y": 6807,
+    "bottom": 6825,
+    "h": 18,
+    "w": 33,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Contact Us",
+    "y": 6839,
+    "bottom": 6857,
+    "h": 18,
+    "w": 73,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Social",
+    "y": 6741,
+    "bottom": 6790,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Facebook",
+    "y": 6793,
+    "bottom": 6811,
+    "h": 18,
+    "w": 63,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Instagram",
+    "y": 6825,
+    "bottom": 6843,
+    "h": 18,
+    "w": 64,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "LinkedIn",
+    "y": 6857,
+    "bottom": 6875,
+    "h": 18,
+    "w": 53,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Shipping",
+    "y": 6928,
+    "bottom": 6944,
+    "h": 16,
+    "w": 48,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Privacy",
+    "y": 6928,
+    "bottom": 6944,
+    "h": 16,
+    "w": 41,
+    "x": 88,
+    "fixed": null
+   },
+   {
+    "text": "Terms",
+    "y": 6928,
+    "bottom": 6944,
+    "h": 16,
+    "w": 34,
+    "x": 153,
+    "fixed": null
+   }
+  ],
+  "leaf": {
+   "price": [
+    {
+     "t": "Selling price ₹5,499",
+     "tag": "SPAN",
+     "y": 1154,
+     "h": 20,
+     "w": 60,
+     "fixed": null,
+     "fs": "18px"
+    },
+    {
+     "t": "₹5,499",
+     "tag": "SPAN",
+     "y": 1151,
+     "h": 24,
+     "w": 60,
+     "fixed": null,
+     "fs": "18px"
+    },
+    {
+     "t": "₹5,999",
+     "tag": "S",
+     "y": 1157,
+     "h": 16,
+     "w": 40,
+     "fixed": null,
+     "fs": "12px"
+    },
+    {
+     "t": "Selling price ₹5,499",
+     "tag": "SPAN",
+     "y": 1794,
+     "h": 20,
+     "w": 60,
+     "fixed": null,
+     "fs": "18px"
+    },
+    {
+     "t": "₹5,499",
+     "tag": "SPAN",
+     "y": 1791,
+     "h": 24,
+     "w": 60,
+     "fixed": null,
+     "fs": "18px"
+    },
+    {
+     "t": "₹5,999",
+     "tag": "S",
+     "y": 1797,
+     "h": 16,
+     "w": 40,
+     "fixed": null,
+     "fs": "12px"
+    },
+    {
+     "t": "Selling price ₹5,499",
+     "tag": "SPAN",
+     "y": 2434,
+     "h": 20,
+     "w": 60,
+     "fixed": null,
+     "fs": "18px"
+    },
+    {
+     "t": "₹5,499",
+     "tag": "SPAN",
+     "y": 2431,
+     "h": 24,
+     "w": 60,
+     "fixed": null,
+     "fs": "18px"
+    },
+    {
+     "t": "₹5,999",
+     "tag": "S",
+     "y": 2437,
+     "h": 16,
+     "w": 40,
+     "fixed": null,
+     "fs": "12px"
+    },
+    {
+     "t": "₹4,299",
+     "tag": "SPAN",
+     "y": 3074,
+     "h": 20,
+     "w": 59,
+     "fixed": null,
+     "fs": "16px"
+    }
+   ],
+   "mrp": [
+    {
+     "t": "QUICK VIEW SILWER ACTIVE — ICE BLUE 5.0 6 reviews ICE BLUE Selling price ₹5,499 ",
+     "tag": "A",
+     "y": 687,
+     "h": 576,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SILWER ACTIVE — ICE BLUE 5.0 6 reviews ICE BLUE Selling price ₹5,499 MRP ₹5,999 ",
+     "tag": "DIV",
+     "y": 1154,
+     "h": 109,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "MRP ₹5,999",
+     "tag": "SPAN",
+     "y": 1158,
+     "h": 14,
+     "w": 67,
+     "fixed": null,
+     "fs": "12px"
+    },
+    {
+     "t": "QUICK VIEW SILWER ACTIVE — INK BLUE 5.0 6 reviews INK BLUE Selling price ₹5,499 ",
+     "tag": "A",
+     "y": 1327,
+     "h": 576,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SILWER ACTIVE — INK BLUE 5.0 6 reviews INK BLUE Selling price ₹5,499 MRP ₹5,999 ",
+     "tag": "DIV",
+     "y": 1794,
+     "h": 109,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "MRP ₹5,999",
+     "tag": "SPAN",
+     "y": 1798,
+     "h": 14,
+     "w": 67,
+     "fixed": null,
+     "fs": "12px"
+    },
+    {
+     "t": "SILWER ACTIVE — LIME WHITE 5.0 5 reviews LIME WHITE Selling price ₹5,499 MRP ₹5,",
+     "tag": "DIV",
+     "y": 2434,
+     "h": 109,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "MRP ₹5,999",
+     "tag": "SPAN",
+     "y": 2438,
+     "h": 14,
+     "w": 67,
+     "fixed": null,
+     "fs": "12px"
+    }
+   ],
+   "size": [],
+   "guide": [],
+   "rating": [
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 1216,
+     "h": 24,
+     "w": 190,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 1223,
+     "h": 13,
+     "w": 57,
+     "fixed": null,
+     "fs": "13px"
+    },
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 1856,
+     "h": 24,
+     "w": 190,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 1863,
+     "h": 13,
+     "w": 57,
+     "fixed": null,
+     "fs": "13px"
+    },
+    {
+     "t": "5.0 5 reviews",
+     "tag": "DIV",
+     "y": 2496,
+     "h": 24,
+     "w": 199,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "5 reviews",
+     "tag": "SPAN",
+     "y": 2503,
+     "h": 13,
+     "w": 57,
+     "fixed": null,
+     "fs": "13px"
+    },
+    {
+     "t": "4.7 11 reviews",
+     "tag": "DIV",
+     "y": 3108,
+     "h": 24,
+     "w": 269,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "11 reviews",
+     "tag": "SPAN",
+     "y": 3115,
+     "h": 13,
+     "w": 57,
+     "fixed": null,
+     "fs": "13px"
+    },
+    {
+     "t": "5.0 1 review",
+     "tag": "DIV",
+     "y": 3720,
+     "h": 24,
+     "w": 259,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "1 review",
+     "tag": "SPAN",
+     "y": 3727,
+     "h": 13,
+     "w": 46,
+     "fixed": null,
+     "fs": "13px"
+    }
+   ],
+   "trust": [],
+   "color": [],
+   "crumb": [],
+   "buy": [],
+   "ann": [
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 0,
+     "h": 35,
+     "w": 390,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 0,
+     "h": 35,
+     "w": 390,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 8,
+     "h": 17,
+     "w": 358,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "FIRST500",
+     "tag": "SPAN",
+     "y": 9,
+     "h": 14,
+     "w": 54,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "FIRST500",
+     "tag": "SPAN",
+     "y": 9,
+     "h": 14,
+     "w": 54,
+     "fixed": null,
+     "fs": "11px"
+    }
+   ],
+   "filter": [
+    {
+     "t": "FILTERS SORT BY: Featured Bestselling Newest Arrivals Price: Low to High Price: ",
+     "tag": "FORM",
+     "y": 534,
+     "h": 57,
+     "w": 390,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "FILTERS SORT BY: Featured Bestselling Newest Arrivals Price: Low to High Price: ",
+     "tag": "DIV",
+     "y": 534,
+     "h": 56,
+     "w": 390,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "FILTERS",
+     "tag": "DIV",
+     "y": 534,
+     "h": 56,
+     "w": 113,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "FILTERS",
+     "tag": "BUTTON",
+     "y": 545,
+     "h": 33,
+     "w": 113,
+     "fixed": "sticky",
+     "fs": "11px"
+    },
+    {
+     "t": "SORT BY: Featured Bestselling Newest Arrivals Price: Low to High Price: High to ",
+     "tag": "DIV",
+     "y": 553,
+     "h": 17,
+     "w": 168,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "SORT BY:",
+     "tag": "SPAN",
+     "y": 553,
+     "h": 17,
+     "w": 59,
+     "fixed": "sticky",
+     "fs": "11px"
+    }
+   ],
+   "quick": [
+    {
+     "t": "QUICK VIEW SILWER ACTIVE — ICE BLUE 5.0 6 reviews ICE BLUE Selling price ₹5,499 ",
+     "tag": "A",
+     "y": 687,
+     "h": 576,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "QUICK VIEW SILWER ACTIVE — INK BLUE 5.0 6 reviews INK BLUE Selling price ₹5,499 ",
+     "tag": "A",
+     "y": 1327,
+     "h": 576,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "QUICK VIEW SILWER EASE — CASTLE GREY 4.7 11 reviews CASTLE GREY ₹4,299",
+     "tag": "A",
+     "y": 2607,
+     "h": 548,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "QUICK VIEW SILWER EASE — KOHL BLACK 5.0 1 review KOHL BLACK ₹4,299",
+     "tag": "A",
+     "y": 3219,
+     "h": 548,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    }
+   ],
+   "shop": [
+    {
+     "t": "Shop Everyday Active Ease Arrive",
+     "tag": "DIV",
+     "y": 6456,
+     "h": 186,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Shop",
+     "tag": "H4",
+     "y": 6457,
+     "h": 49,
+     "w": 358,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Shop",
+     "tag": "BUTTON",
+     "y": 6457,
+     "h": 49,
+     "w": 358,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Shop",
+     "tag": "SPAN",
+     "y": 6473,
+     "h": 17,
+     "w": 34,
+     "fixed": null,
+     "fs": "11px"
+    }
+   ],
+   "women": [],
+   "search": [],
+   "account": [],
+   "whatsapp": [],
+   "review": [
+    {
+     "t": "QUICK VIEW SILWER ACTIVE — ICE BLUE 5.0 6 reviews ICE BLUE Selling price ₹5,499 ",
+     "tag": "A",
+     "y": 687,
+     "h": 576,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SILWER ACTIVE — ICE BLUE 5.0 6 reviews ICE BLUE Selling price ₹5,499 MRP ₹5,999 ",
+     "tag": "DIV",
+     "y": 1154,
+     "h": 109,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 1216,
+     "h": 24,
+     "w": 190,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 1223,
+     "h": 13,
+     "w": 57,
+     "fixed": null,
+     "fs": "13px"
+    },
+    {
+     "t": "QUICK VIEW SILWER ACTIVE — INK BLUE 5.0 6 reviews INK BLUE Selling price ₹5,499 ",
+     "tag": "A",
+     "y": 1327,
+     "h": 576,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SILWER ACTIVE — INK BLUE 5.0 6 reviews INK BLUE Selling price ₹5,499 MRP ₹5,999 ",
+     "tag": "DIV",
+     "y": 1794,
+     "h": 109,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 1856,
+     "h": 24,
+     "w": 190,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 1863,
+     "h": 13,
+     "w": 57,
+     "fixed": null,
+     "fs": "13px"
+    },
+    {
+     "t": "SILWER ACTIVE — LIME WHITE 5.0 5 reviews LIME WHITE Selling price ₹5,499 MRP ₹5,",
+     "tag": "DIV",
+     "y": 2434,
+     "h": 109,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "5.0 5 reviews",
+     "tag": "DIV",
+     "y": 2496,
+     "h": 24,
+     "w": 199,
+     "fixed": null,
+     "fs": "16px"
+    }
+   ],
+   "cod": [],
+   "headerIcons": [
+    {
+     "label": null,
+     "href": null,
+     "y": 46,
+     "w": 40,
+     "h": 40
+    },
+    {
+     "label": "/",
+     "href": "/",
+     "y": 52,
+     "w": 110,
+     "h": 26
+    },
+    {
+     "label": "Chat with us on WhatsApp",
+     "href": "https://wa.me/918130346990",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "label": "/account",
+     "href": "/account",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "label": "Open cart",
+     "href": "/cart",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    }
+   ]
+  },
+  "midFixed": [
+   {
+    "frac": 0,
+    "fx": []
+   },
+   {
+    "frac": 0.15,
+    "fx": []
+   },
+   {
+    "frac": 0.35,
+    "fx": []
+   },
+   {
+    "frac": 0.7,
+    "fx": []
+   }
+  ]
+ },
+ "product": {
+  "url": "https://silwer.in/products/silwer-active-ink-blue",
+  "pageHeight": 8760,
+  "fixedEls": [
+   {
+    "tag": "DIV",
+    "cls": "shopify-section",
+    "text": "",
+    "y": 35,
+    "bottom": 100,
+    "h": 65,
+    "w": 390,
+    "x": 0,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "tag": "DIV",
+    "cls": "sticky top-[100px] pdp-info-col",
+    "text": "Color: Ink Blue Select Size (UK / INDIA) SIZE GUIDE 6 7 8 9 10 11 The Active Essential A d",
+    "y": 888,
+    "bottom": 1939,
+    "h": 1051,
+    "w": 358,
+    "x": 16,
+    "fixed": "sticky:sticky top-[100px] pdp-info-col"
+   },
+   {
+    "tag": "DIV",
+    "cls": "fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hidden",
+    "text": "ADD TO CART BUY NOW",
+    "y": 771,
+    "bottom": 844,
+    "h": 73,
+    "w": 390,
+    "x": 0,
+    "fixed": "fixed:fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hi"
+   },
+   {
+    "tag": "TH",
+    "cls": "w-[44%] py-5 text-left text-[11px] font-medium uppercase tracking-[0.1",
+    "text": "FEATURE",
+    "y": 4522,
+    "bottom": 4562,
+    "h": 41,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:w-[44%] py-5 text-left text-[11px] font-medium uppercase tra"
+   },
+   {
+    "tag": "TH",
+    "cls": "px-3 py-5 text-center text-[11px] font-medium uppercase tracking-[0.18",
+    "text": "SILWER",
+    "y": 4522,
+    "bottom": 4562,
+    "h": 41,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:px-3 py-5 text-center text-[11px] font-medium uppercase trac"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Designed for the Seasoned",
+    "y": 4562,
+    "bottom": 4605,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 4562,
+    "bottom": 4605,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Easy on/off — no bending",
+    "y": 4605,
+    "bottom": 4647,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 4605,
+    "bottom": 4647,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Spacious toe box",
+    "y": 4647,
+    "bottom": 4689,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 4647,
+    "bottom": 4689,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Optimal stack & heel-to-toe drop",
+    "y": 4689,
+    "bottom": 4731,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 4689,
+    "bottom": 4731,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border py-5 text-foreground/80",
+    "text": "Breathable, cushioned upper",
+    "y": 4731,
+    "bottom": 4773,
+    "h": 42,
+    "w": 224,
+    "x": 16,
+    "fixed": "sticky:border-t border-border py-5 text-foreground/80"
+   },
+   {
+    "tag": "TD",
+    "cls": "border-t border-border px-3 py-5 text-center bg-cream/40",
+    "text": "Yes",
+    "y": 4731,
+    "bottom": 4773,
+    "h": 42,
+    "w": 64,
+    "x": 240,
+    "fixed": "sticky:border-t border-border px-3 py-5 text-center bg-cream/40"
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "logo.svg?v=1780036095&width=110",
+    "alt": "Silwer",
+    "y": 52,
+    "bottom": 79,
+    "h": 26,
+    "w": 110,
+    "x": 60,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "tag": "IMG",
+    "src": "w-ice_2_copy.jpg?v=1788785167&width=1200",
+    "alt": "Silwer Active Ink Blue Men's Shoes, pair shown at a three-quarter angle, deep blue mesh upper with black accents, on a mint green background",
+    "y": 237,
+    "bottom": 682,
+    "h": 446,
+    "w": 356,
+    "x": 17,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Inke_7.jpg?v=1787937960&width=1200",
+    "alt": "Silwer Active Ink Blue Men's Shoes, top-down view showing the black collar and laces on both shoes, on a green mat over a beige surface",
+    "y": 237,
+    "bottom": 682,
+    "h": 446,
+    "w": 356,
+    "x": 375,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Inke_13.jpg?v=1787937104&width=1200",
+    "alt": "Man's foot mid-stride wearing a Silwer Active Ink Blue Men's Shoe outdoors, with callouts for the cushioned comfort midsole, breathable upper, and supportive arch system",
+    "y": 237,
+    "bottom": 682,
+    "h": 446,
+    "w": 356,
+    "x": 733,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "inke_9_jpg.jpg?v=1789477031&width=1200",
+    "alt": "Silwer Active Ink Blue Men's Shoe, side profile showing the black laces and sole",
+    "y": 237,
+    "bottom": 682,
+    "h": 446,
+    "w": 356,
+    "x": 1091,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "hf_20260828_065738_a62c88cf-61a9-4fae-96ec-cc4adcaf09b0.png?v=1787937024&width=1",
+    "alt": "Silwer Active Ink Blue Men's Shoe, front-facing angle showing the black collar and laces",
+    "y": 237,
+    "bottom": 682,
+    "h": 446,
+    "w": 356,
+    "x": 1449,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "Inke_18_jpg.jpg?v=1788270273&width=1200",
+    "alt": "Feet wearing Silwer Active Ink Blue Men's Shoes on a wooden bench outdoors, with callouts for the large wide toe box and cushioned midsole",
+    "y": 237,
+    "bottom": 682,
+    "h": 446,
+    "w": 356,
+    "x": 1807,
+    "fixed": null
+   },
+   {
+    "tag": "IMG",
+    "src": "w-ice_3_copy.jpg?v=1788785167&width=1200",
+    "alt": "Silwer Active Ink Blue Men's Shoe tipped on its side, showing the black treaded outsole",
+    "y": 237,
+    "bottom": 682,
+    "h": 446,
+    "w": 356,
+    "x": 2165,
+    "fixed": null
+   }
+  ],
+  "fontHist": {
+   "9": 4,
+   "10": 7,
+   "11": 25,
+   "12": 16,
+   "14": 35,
+   "16": 22,
+   "18": 1,
+   "28": 1
+  },
+  "h1": [
+   {
+    "text": "SILWER ACTIVE — INK BLUE",
+    "tag": "H1",
+    "y": 196,
+    "bottom": 224,
+    "h": 28,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Chat with us on WhatsApp",
+    "y": 50,
+    "bottom": 82,
+    "h": 32,
+    "w": 32,
+    "x": 274,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "text": "Open cart",
+    "y": 50,
+    "bottom": 82,
+    "h": 32,
+    "w": 32,
+    "x": 346,
+    "fixed": "sticky:shopify-section"
+   },
+   {
+    "text": "HOME",
+    "y": 108,
+    "bottom": 124,
+    "h": 17,
+    "w": 38,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "ACTIVE",
+    "y": 108,
+    "bottom": 124,
+    "h": 17,
+    "w": 48,
+    "x": 76,
+    "fixed": null
+   },
+   {
+    "text": "Share this product",
+    "y": 148,
+    "bottom": 184,
+    "h": 36,
+    "w": 36,
+    "x": 338,
+    "fixed": null
+   },
+   {
+    "text": "View image 1 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "View image 2 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 90,
+    "fixed": null
+   },
+   {
+    "text": "View image 3 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 164,
+    "fixed": null
+   },
+   {
+    "text": "View image 4 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 238,
+    "fixed": null
+   },
+   {
+    "text": "View image 5 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 312,
+    "fixed": null
+   },
+   {
+    "text": "View image 6 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 386,
+    "fixed": null
+   },
+   {
+    "text": "View image 7 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 460,
+    "fixed": null
+   },
+   {
+    "text": "View image 8 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 534,
+    "fixed": null
+   },
+   {
+    "text": "View image 9 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 608,
+    "fixed": null
+   },
+   {
+    "text": "View image 10 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 682,
+    "fixed": null
+   },
+   {
+    "text": "View image 11 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 756,
+    "fixed": null
+   },
+   {
+    "text": "View image 12 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 830,
+    "fixed": null
+   },
+   {
+    "text": "View image 13 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 904,
+    "fixed": null
+   },
+   {
+    "text": "View image 14 of 14",
+    "y": 695,
+    "bottom": 759,
+    "h": 64,
+    "w": 64,
+    "x": 978,
+    "fixed": null
+   },
+   {
+    "text": "5.0 6 reviews",
+    "y": 840,
+    "bottom": 858,
+    "h": 18,
+    "w": 200,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "SIZE GUIDE",
+    "y": 1039,
+    "bottom": 1057,
+    "h": 18,
+    "w": 73,
+    "x": 339,
+    "fixed": "sticky:sticky top-[100px] pdp-info-col"
+   },
+   {
+    "text": "DESIGN",
+    "y": 1731,
+    "bottom": 1747,
+    "h": 16,
+    "w": 358,
+    "x": 16,
+    "fixed": "sticky:sticky top-[100px] pdp-info-col"
+   },
+   {
+    "text": "MATERIAL",
+    "y": 1788,
+    "bottom": 1804,
+    "h": 16,
+    "w": 358,
+    "x": 16,
+    "fixed": "sticky:sticky top-[100px] pdp-info-col"
+   },
+   {
+    "text": "SPECIFICATIONS",
+    "y": 1845,
+    "bottom": 1861,
+    "h": 16,
+    "w": 358,
+    "x": 16,
+    "fixed": "sticky:sticky top-[100px] pdp-info-col"
+   },
+   {
+    "text": "OTHER INFORMATION",
+    "y": 1902,
+    "bottom": 1918,
+    "h": 16,
+    "w": 358,
+    "x": 16,
+    "fixed": "sticky:sticky top-[100px] pdp-info-col"
+   },
+   {
+    "text": "ADD TO CART",
+    "y": 784,
+    "bottom": 832,
+    "h": 48,
+    "w": 184,
+    "x": 16,
+    "fixed": "fixed:fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hi"
+   },
+   {
+    "text": "BUY NOW",
+    "y": 784,
+    "bottom": 832,
+    "h": 48,
+    "w": 162,
+    "x": 212,
+    "fixed": "fixed:fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hi"
+   },
+   {
+    "text": "OUTSOLE TPR rubber",
+    "y": 2472,
+    "bottom": 2628,
+    "h": 156,
+    "w": 250,
+    "x": 20,
+    "fixed": null
+   },
+   {
+    "text": "MIDSOLE High-elastic EVA",
+    "y": 2472,
+    "bottom": 2628,
+    "h": 156,
+    "w": 250,
+    "x": 284,
+    "fixed": null
+   },
+   {
+    "text": "INSOLE Open-cell PU, Natural fabric lined",
+    "y": 2472,
+    "bottom": 2628,
+    "h": 156,
+    "w": 250,
+    "x": 548,
+    "fixed": null
+   },
+   {
+    "text": "UPPER Engineered jacquard mesh",
+    "y": 2472,
+    "bottom": 2628,
+    "h": 156,
+    "w": 250,
+    "x": 812,
+    "fixed": null
+   },
+   {
+    "text": "LACING Set once, step in",
+    "y": 2472,
+    "bottom": 2628,
+    "h": 156,
+    "w": 250,
+    "x": 1076,
+    "fixed": null
+   },
+   {
+    "text": "LINING Superior lycra",
+    "y": 2472,
+    "bottom": 2628,
+    "h": 156,
+    "w": 250,
+    "x": 1340,
+    "fixed": null
+   },
+   {
+    "text": "HEEL COUNTER Firm, shaped support",
+    "y": 2472,
+    "bottom": 2628,
+    "h": 156,
+    "w": 250,
+    "x": 1604,
+    "fixed": null
+   },
+   {
+    "text": "SHOP THE COLLECTION",
+    "y": 4905,
+    "bottom": 4949,
+    "h": 44,
+    "w": 224,
+    "x": 83,
+    "fixed": null
+   },
+   {
+    "text": "SHARE YOU EXPERIENCE!",
+    "y": 5254,
+    "bottom": 5302,
+    "h": 48,
+    "w": 210,
+    "x": 34,
+    "fixed": null
+   },
+   {
+    "text": "Filters",
+    "y": 5254,
+    "bottom": 5302,
+    "h": 48,
+    "w": 48,
+    "x": 252,
+    "fixed": null
+   },
+   {
+    "text": "More",
+    "y": 5600,
+    "bottom": 5621,
+    "h": 21,
+    "w": 40,
+    "x": 20,
+    "fixed": null
+   },
+   {
+    "text": "More",
+    "y": 5899,
+    "bottom": 5920,
+    "h": 21,
+    "w": 40,
+    "x": 20,
+    "fixed": null
+   },
+   {
+    "text": "More",
+    "y": 6468,
+    "bottom": 6489,
+    "h": 21,
+    "w": 40,
+    "x": 20,
+    "fixed": null
+   },
+   {
+    "text": "Go to previous page",
+    "y": 6728,
+    "bottom": 6756,
+    "h": 28,
+    "w": 32,
+    "x": 124,
+    "fixed": null
+   },
+   {
+    "text": "1",
+    "y": 6728,
+    "bottom": 6756,
+    "h": 29,
+    "w": 28,
+    "x": 163,
+    "fixed": null
+   },
+   {
+    "text": "2",
+    "y": 6728,
+    "bottom": 6756,
+    "h": 29,
+    "w": 28,
+    "x": 199,
+    "fixed": null
+   },
+   {
+    "text": "Go to next page",
+    "y": 6728,
+    "bottom": 6756,
+    "h": 28,
+    "w": 32,
+    "x": 235,
+    "fixed": null
+   },
+   {
+    "text": "VIEW ALL",
+    "y": 7020,
+    "bottom": 7055,
+    "h": 35,
+    "w": 56,
+    "x": 318,
+    "fixed": null
+   },
+   {
+    "text": "SILWER EASE — CASTLE GREY MEN'S WALKING ₹4,299",
+    "y": 7101,
+    "bottom": 7430,
+    "h": 329,
+    "w": 171,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "SILWER EASE — KOHL BLACK MEN'S WALKING ₹4,299",
+    "y": 7101,
+    "bottom": 7430,
+    "h": 329,
+    "w": 171,
+    "x": 203,
+    "fixed": null
+   },
+   {
+    "text": "SILWER ACTIVE — ICE BLUE MEN'S WALKING & JOGGING SHOES Selling price ₹5,499 MRP ₹5,999 8% ",
+    "y": 7446,
+    "bottom": 7805,
+    "h": 359,
+    "w": 171,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "SILWER ACTIVE — LIME WHITE MEN'S WALKING & JOGGING SHOES Selling price ₹5,499 MRP ₹5,999 8",
+    "y": 7446,
+    "bottom": 7805,
+    "h": 359,
+    "w": 171,
+    "x": 203,
+    "fixed": null
+   },
+   {
+    "text": "Subscribe",
+    "y": 8069,
+    "bottom": 8085,
+    "h": 16,
+    "w": 16,
+    "x": 358,
+    "fixed": null
+   },
+   {
+    "text": "Instagram",
+    "y": 8136,
+    "bottom": 8152,
+    "h": 16,
+    "w": 16,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Facebook",
+    "y": 8136,
+    "bottom": 8152,
+    "h": 16,
+    "w": 16,
+    "x": 52,
+    "fixed": null
+   },
+   {
+    "text": "LinkedIn",
+    "y": 8136,
+    "bottom": 8152,
+    "h": 16,
+    "w": 16,
+    "x": 88,
+    "fixed": null
+   },
+   {
+    "text": "Shop",
+    "y": 8201,
+    "bottom": 8249,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Everyday",
+    "y": 8252,
+    "bottom": 8270,
+    "h": 18,
+    "w": 59,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Active",
+    "y": 8284,
+    "bottom": 8302,
+    "h": 18,
+    "w": 41,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Ease",
+    "y": 8316,
+    "bottom": 8334,
+    "h": 18,
+    "w": 31,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Arrive",
+    "y": 8348,
+    "bottom": 8366,
+    "h": 18,
+    "w": 38,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Silwer",
+    "y": 8386,
+    "bottom": 8435,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Collections",
+    "y": 8438,
+    "bottom": 8456,
+    "h": 18,
+    "w": 73,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Body Science",
+    "y": 8470,
+    "bottom": 8488,
+    "h": 18,
+    "w": 88,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Our Story",
+    "y": 8502,
+    "bottom": 8520,
+    "h": 18,
+    "w": 62,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Blogs",
+    "y": 8534,
+    "bottom": 8552,
+    "h": 18,
+    "w": 34,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Help",
+    "y": 8436,
+    "bottom": 8484,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Return & Refund",
+    "y": 8487,
+    "bottom": 8505,
+    "h": 18,
+    "w": 106,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Warranty",
+    "y": 8519,
+    "bottom": 8537,
+    "h": 18,
+    "w": 60,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "FAQs",
+    "y": 8551,
+    "bottom": 8569,
+    "h": 18,
+    "w": 33,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Contact Us",
+    "y": 8583,
+    "bottom": 8601,
+    "h": 18,
+    "w": 73,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Social",
+    "y": 8485,
+    "bottom": 8534,
+    "h": 49,
+    "w": 358,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Facebook",
+    "y": 8537,
+    "bottom": 8555,
+    "h": 18,
+    "w": 63,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Instagram",
+    "y": 8569,
+    "bottom": 8587,
+    "h": 18,
+    "w": 64,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "LinkedIn",
+    "y": 8601,
+    "bottom": 8619,
+    "h": 18,
+    "w": 53,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Shipping",
+    "y": 8672,
+    "bottom": 8688,
+    "h": 16,
+    "w": 48,
+    "x": 16,
+    "fixed": null
+   },
+   {
+    "text": "Privacy",
+    "y": 8672,
+    "bottom": 8688,
+    "h": 16,
+    "w": 41,
+    "x": 88,
+    "fixed": null
+   },
+   {
+    "text": "Terms",
+    "y": 8672,
+    "bottom": 8688,
+    "h": 16,
+    "w": 34,
+    "x": 153,
+    "fixed": null
+   }
+  ],
+  "leaf": {
+   "price": [
+    {
+     "t": "Selling price ₹5,499 MRP ₹5,999 8% OFF 5.0 6 reviews INCLUSIVE OF ALL TAXES",
+     "tag": "DIV",
+     "y": 775,
+     "h": 85,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Selling price ₹5,499",
+     "tag": "SPAN",
+     "y": 775,
+     "h": 31,
+     "w": 92,
+     "fixed": null,
+     "fs": "28px"
+    },
+    {
+     "t": "₹5,499",
+     "tag": "SPAN",
+     "y": 771,
+     "h": 37,
+     "w": 92,
+     "fixed": null,
+     "fs": "28px"
+    },
+    {
+     "t": "₹5,999",
+     "tag": "S",
+     "y": 784,
+     "h": 20,
+     "w": 50,
+     "fixed": null,
+     "fs": "15px"
+    },
+    {
+     "t": "₹4,299",
+     "tag": "SPAN",
+     "y": 7406,
+     "h": 24,
+     "w": 171,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "₹4,299",
+     "tag": "SPAN",
+     "y": 7409,
+     "h": 18,
+     "w": 53,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "₹4,299",
+     "tag": "SPAN",
+     "y": 7409,
+     "h": 18,
+     "w": 53,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "₹4,299",
+     "tag": "SPAN",
+     "y": 7407,
+     "h": 21,
+     "w": 53,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "₹4,299",
+     "tag": "SPAN",
+     "y": 7406,
+     "h": 24,
+     "w": 171,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "₹4,299",
+     "tag": "SPAN",
+     "y": 7409,
+     "h": 18,
+     "w": 53,
+     "fixed": null,
+     "fs": "16px"
+    }
+   ],
+   "mrp": [
+    {
+     "t": "Selling price ₹5,499 MRP ₹5,999 8% OFF 5.0 6 reviews INCLUSIVE OF ALL TAXES",
+     "tag": "DIV",
+     "y": 775,
+     "h": 85,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "MRP ₹5,999",
+     "tag": "SPAN",
+     "y": 785,
+     "h": 18,
+     "w": 84,
+     "fixed": null,
+     "fs": "15px"
+    },
+    {
+     "t": "SILWER ACTIVE — ICE BLUE MEN'S WALKING & JOGGING SHOES Selling price ₹5,499 MRP ",
+     "tag": "A",
+     "y": 7446,
+     "h": 359,
+     "w": 171,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Selling price ₹5,499 MRP ₹5,999 8% OFF",
+     "tag": "SPAN",
+     "y": 7766,
+     "h": 39,
+     "w": 171,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "MRP ₹5,999",
+     "tag": "SPAN",
+     "y": 7771,
+     "h": 15,
+     "w": 72,
+     "fixed": null,
+     "fs": "12.8px"
+    },
+    {
+     "t": "SILWER ACTIVE — LIME WHITE MEN'S WALKING & JOGGING SHOES Selling price ₹5,499 MR",
+     "tag": "A",
+     "y": 7446,
+     "h": 359,
+     "w": 171,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Selling price ₹5,499 MRP ₹5,999 8% OFF",
+     "tag": "SPAN",
+     "y": 7766,
+     "h": 39,
+     "w": 171,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "MRP ₹5,999",
+     "tag": "SPAN",
+     "y": 7771,
+     "h": 15,
+     "w": 72,
+     "fixed": null,
+     "fs": "12.8px"
+    }
+   ],
+   "size": [
+    {
+     "t": "Select Size (UK / INDIA) SIZE GUIDE 6 7 8 9 10 11",
+     "tag": "FIELDSET",
+     "y": 1025,
+     "h": 105,
+     "w": 396,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "Select Size (UK / INDIA) SIZE GUIDE",
+     "tag": "DIV",
+     "y": 1038,
+     "h": 20,
+     "w": 396,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "Select Size (UK / INDIA)",
+     "tag": "SPAN",
+     "y": 1038,
+     "h": 20,
+     "w": 152,
+     "fixed": "sticky",
+     "fs": "14px"
+    },
+    {
+     "t": "6",
+     "tag": "LABEL",
+     "y": 1074,
+     "h": 44,
+     "w": 56,
+     "fixed": "sticky",
+     "fs": "14px"
+    },
+    {
+     "t": "11",
+     "tag": "LABEL",
+     "y": 1074,
+     "h": 44,
+     "w": 56,
+     "fixed": "sticky",
+     "fs": "14px"
+    }
+   ],
+   "guide": [
+    {
+     "t": "Select Size (UK / INDIA) SIZE GUIDE 6 7 8 9 10 11",
+     "tag": "FIELDSET",
+     "y": 1025,
+     "h": 105,
+     "w": 396,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "Select Size (UK / INDIA) SIZE GUIDE",
+     "tag": "DIV",
+     "y": 1038,
+     "h": 20,
+     "w": 396,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "SIZE GUIDE",
+     "tag": "BUTTON",
+     "y": 1039,
+     "h": 18,
+     "w": 73,
+     "fixed": "sticky",
+     "fs": "11px"
+    }
+   ],
+   "rating": [
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 836,
+     "h": 24,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 842,
+     "h": 14,
+     "w": 61,
+     "fixed": null,
+     "fs": "14px"
+    },
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 5201,
+     "h": 25,
+     "w": 245,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 5206,
+     "h": 16,
+     "w": 70,
+     "fixed": null,
+     "fs": "16px"
+    }
+   ],
+   "trust": [
+    {
+     "t": "COD* & UPI AVAILABLE",
+     "tag": "DIV",
+     "y": 1646,
+     "h": 49,
+     "w": 84,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "COD* & UPI AVAILABLE",
+     "tag": "SPAN",
+     "y": 1672,
+     "h": 23,
+     "w": 68,
+     "fixed": "sticky",
+     "fs": "9px"
+    },
+    {
+     "t": "*COD on eligible orders. ₹199 convenience charge applies.",
+     "tag": "P",
+     "y": 8712,
+     "h": 18,
+     "w": 358,
+     "fixed": null,
+     "fs": "12px"
+    }
+   ],
+   "color": [
+    {
+     "t": "Color: Ink Blue",
+     "tag": "FIELDSET",
+     "y": 888,
+     "h": 125,
+     "w": 358,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "Color: Ink Blue",
+     "tag": "DIV",
+     "y": 905,
+     "h": 20,
+     "w": 358,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "Color:",
+     "tag": "SPAN",
+     "y": 905,
+     "h": 20,
+     "w": 39,
+     "fixed": "sticky",
+     "fs": "14px"
+    }
+   ],
+   "crumb": [],
+   "buy": [
+    {
+     "t": "ADD TO CART BUY NOW",
+     "tag": "DIV",
+     "y": 771,
+     "h": 73,
+     "w": 390,
+     "fixed": "fixed",
+     "fs": "16px"
+    },
+    {
+     "t": "ADD TO CART",
+     "tag": "BUTTON",
+     "y": 784,
+     "h": 48,
+     "w": 184,
+     "fixed": "fixed",
+     "fs": "11px"
+    },
+    {
+     "t": "ADD TO CART",
+     "tag": "SPAN",
+     "y": 801,
+     "h": 15,
+     "w": 79,
+     "fixed": "fixed",
+     "fs": "11px"
+    },
+    {
+     "t": "BUY NOW",
+     "tag": "DIV",
+     "y": 784,
+     "h": 48,
+     "w": 162,
+     "fixed": "fixed",
+     "fs": "16px"
+    },
+    {
+     "t": "BUY NOW",
+     "tag": "DIV",
+     "y": 784,
+     "h": 48,
+     "w": 162,
+     "fixed": "fixed",
+     "fs": "16px"
+    },
+    {
+     "t": "BUY NOW",
+     "tag": "SHOPIFY-ACCELERATED-CHECKOUT",
+     "y": 784,
+     "h": 48,
+     "w": 162,
+     "fixed": "fixed",
+     "fs": "16px"
+    },
+    {
+     "t": "BUY NOW",
+     "tag": "SHOPIFY-BUY-IT-NOW-BUTTON",
+     "y": 784,
+     "h": 48,
+     "w": 162,
+     "fixed": "fixed",
+     "fs": "16px"
+    },
+    {
+     "t": "BUY NOW",
+     "tag": "BUTTON",
+     "y": 784,
+     "h": 48,
+     "w": 162,
+     "fixed": "fixed",
+     "fs": "11px"
+    }
+   ],
+   "ann": [
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 0,
+     "h": 35,
+     "w": 390,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 0,
+     "h": 35,
+     "w": 390,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Use code FIRST500 to get ₹500 off your order",
+     "tag": "DIV",
+     "y": 8,
+     "h": 17,
+     "w": 358,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "FIRST500",
+     "tag": "SPAN",
+     "y": 9,
+     "h": 14,
+     "w": 54,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "FIRST500",
+     "tag": "SPAN",
+     "y": 9,
+     "h": 14,
+     "w": 54,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "FREE DELIVERY",
+     "tag": "DIV",
+     "y": 1646,
+     "h": 49,
+     "w": 84,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "FREE DELIVERY",
+     "tag": "SPAN",
+     "y": 1672,
+     "h": 23,
+     "w": 68,
+     "fixed": "sticky",
+     "fs": "9px"
+    }
+   ],
+   "filter": [],
+   "quick": [],
+   "shop": [
+    {
+     "t": "SHOP THE COLLECTION",
+     "tag": "DIV",
+     "y": 4905,
+     "h": 44,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "SHOP THE COLLECTION",
+     "tag": "A",
+     "y": 4905,
+     "h": 44,
+     "w": 224,
+     "fixed": null,
+     "fs": "12px"
+    },
+    {
+     "t": "Shop Everyday Active Ease Arrive",
+     "tag": "DIV",
+     "y": 8200,
+     "h": 186,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "Shop",
+     "tag": "H4",
+     "y": 8201,
+     "h": 49,
+     "w": 358,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Shop",
+     "tag": "BUTTON",
+     "y": 8201,
+     "h": 49,
+     "w": 358,
+     "fixed": null,
+     "fs": "11px"
+    },
+    {
+     "t": "Shop",
+     "tag": "SPAN",
+     "y": 8217,
+     "h": 17,
+     "w": 34,
+     "fixed": null,
+     "fs": "11px"
+    }
+   ],
+   "women": [],
+   "search": [],
+   "account": [],
+   "whatsapp": [],
+   "review": [
+    {
+     "t": "Selling price ₹5,499 MRP ₹5,999 8% OFF 5.0 6 reviews INCLUSIVE OF ALL TAXES",
+     "tag": "DIV",
+     "y": 775,
+     "h": 85,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 836,
+     "h": 24,
+     "w": 358,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 842,
+     "h": 14,
+     "w": 61,
+     "fixed": null,
+     "fs": "14px"
+    },
+    {
+     "t": "5.0 6 reviews",
+     "tag": "DIV",
+     "y": 5201,
+     "h": 25,
+     "w": 245,
+     "fixed": null,
+     "fs": "16px"
+    },
+    {
+     "t": "6 reviews",
+     "tag": "SPAN",
+     "y": 5206,
+     "h": 16,
+     "w": 70,
+     "fixed": null,
+     "fs": "16px"
+    }
+   ],
+   "cod": [
+    {
+     "t": "COD* & UPI AVAILABLE",
+     "tag": "DIV",
+     "y": 1646,
+     "h": 49,
+     "w": 84,
+     "fixed": "sticky",
+     "fs": "16px"
+    },
+    {
+     "t": "COD* & UPI AVAILABLE",
+     "tag": "SPAN",
+     "y": 1672,
+     "h": 23,
+     "w": 68,
+     "fixed": "sticky",
+     "fs": "9px"
+    },
+    {
+     "t": "*COD on eligible orders. ₹199 convenience charge applies.",
+     "tag": "P",
+     "y": 8712,
+     "h": 18,
+     "w": 358,
+     "fixed": null,
+     "fs": "12px"
+    }
+   ],
+   "headerIcons": [
+    {
+     "label": null,
+     "href": null,
+     "y": 46,
+     "w": 40,
+     "h": 40
+    },
+    {
+     "label": "/",
+     "href": "/",
+     "y": 52,
+     "w": 110,
+     "h": 26
+    },
+    {
+     "label": "Chat with us on WhatsApp",
+     "href": "https://wa.me/918130346990",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "label": "/account",
+     "href": "/account",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "label": "Open cart",
+     "href": "/cart",
+     "y": 50,
+     "w": 32,
+     "h": 32
+    }
+   ]
+  },
+  "midFixed": [
+   {
+    "frac": 0,
+    "fx": [
+     {
+      "cls": "fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hi",
+      "top": 771,
+      "h": 73,
+      "text": "ADD TO CART BUY NOW"
+     }
+    ]
+   },
+   {
+    "frac": 0.15,
+    "fx": [
+     {
+      "cls": "fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hi",
+      "top": 771,
+      "h": 73,
+      "text": "ADD TO CART BUY NOW"
+     }
+    ]
+   },
+   {
+    "frac": 0.35,
+    "fx": [
+     {
+      "cls": "fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hi",
+      "top": 771,
+      "h": 73,
+      "text": "ADD TO CART BUY NOW"
+     }
+    ]
+   },
+   {
+    "frac": 0.7,
+    "fx": [
+     {
+      "cls": "fixed bottom-0 left-0 right-0 z-[100] floating-atc-bar lg:hi",
+      "top": 771,
+      "h": 73,
+      "text": "ADD TO CART BUY NOW"
+     }
+    ]
+   }
+  ]
+ }
+}

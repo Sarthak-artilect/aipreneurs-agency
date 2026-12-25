@@ -1,0 +1,643 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-15T13:11:50.149Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 0.93,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 0.93"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "services",
+      "desktop": 2354,
+      "phone": 2682,
+      "desktopVisual": 0.0952,
+      "phoneVisual": 0.0405
+    },
+    {
+      "section": "work",
+      "desktop": 1062,
+      "phone": 1173,
+      "desktopVisual": 0.2492,
+      "phoneVisual": 0.0713
+    },
+    {
+      "section": "process",
+      "desktop": 888,
+      "phone": 916,
+      "desktopVisual": 0.0425,
+      "phoneVisual": 0.1819
+    },
+    {
+      "section": "team",
+      "desktop": 254,
+      "phone": 266,
+      "desktopVisual": 0,
+      "phoneVisual": 0.3502
+    },
+    {
+      "section": "book",
+      "desktop": 225,
+      "phone": 132,
+      "desktopVisual": 0.0967,
+      "phoneVisual": 0.1175
+    },
+    {
+      "section": "faq",
+      "desktop": 217,
+      "phone": 205,
+      "desktopVisual": 0.0477,
+      "phoneVisual": 0
+    },
+    {
+      "section": "filmSec",
+      "desktop": 156,
+      "phone": 101,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "process__head",
+      "desktop": 141,
+      "phone": 208,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "top",
+      "desktop": 121,
+      "phone": 133,
+      "desktopVisual": 0.9132,
+      "phoneVisual": 0.963
+    },
+    {
+      "section": "today",
+      "desktop": 75,
+      "phone": 100,
+      "desktopVisual": 0.0202,
+      "phoneVisual": 0.0285
+    },
+    {
+      "section": "cases__head",
+      "desktop": 71,
+      "phone": 138,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "reel",
+      "desktop": 61,
+      "phone": 115,
+      "desktopVisual": 1,
+      "phoneVisual": 0.3343
+    },
+    {
+      "section": "page",
+      "desktop": 50,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "plate__top",
+      "desktop": 40,
+      "phone": 50,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hero",
+      "desktop": 23,
+      "phone": 23,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "sticky-cta",
+      "desktop": 8,
+      "phone": 13,
+      "desktopVisual": 0,
+      "phoneVisual": 0.1551
+    },
+    {
+      "section": "site-header",
+      "desktop": 7,
+      "phone": 11,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "site-footer",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0.0497,
+      "phoneVisual": 0.0669
+    },
+    {
+      "section": "hero-header",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "menu",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 1,
+      "phoneVisual": 1
+    },
+    {
+      "section": "footer",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0.2977
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.105,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "top": 0.105
+        },
+        "hits": {
+          "plate__top": 5,
+          "top": 29,
+          "hero": 2
+        }
+      },
+      {
+        "step": 1,
+        "y": 2042,
+        "visual": 0.9132,
+        "perSection": {
+          "menu": 1,
+          "top": 0.9132
+        },
+        "hits": {
+          "site-header": 3,
+          "page": 4,
+          "top": 90,
+          "filmSec": 58,
+          "hero": 21,
+          "hero-header": 1
+        }
+      },
+      {
+        "step": 2,
+        "y": 4083,
+        "visual": 0.1262,
+        "perSection": {
+          "menu": 0,
+          "top": 0.6875,
+          "today": 0.0202
+        },
+        "hits": {
+          "sticky-cta": 3,
+          "page": 5,
+          "top": 2,
+          "filmSec": 98,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 3,
+        "y": 6125,
+        "visual": 0,
+        "perSection": {
+          "menu": 0,
+          "today": 0
+        },
+        "hits": {
+          "today": 44,
+          "page": 4,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 4,
+        "y": 8166,
+        "visual": 0.0564,
+        "perSection": {
+          "menu": 0.1563,
+          "services": 0.0564
+        },
+        "hits": {
+          "today": 31,
+          "services": 349,
+          "page": 4,
+          "site-header": 2,
+          "sticky-cta": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 10208,
+        "visual": 0.071,
+        "perSection": {
+          "menu": 0.0365,
+          "services": 0.071
+        },
+        "hits": {
+          "services": 984,
+          "page": 4,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 6,
+        "y": 12249,
+        "visual": 0.0587,
+        "perSection": {
+          "menu": 0,
+          "services": 0.0952,
+          "process": 0
+        },
+        "hits": {
+          "services": 882,
+          "page": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 14291,
+        "visual": 0.0368,
+        "perSection": {
+          "menu": 0.0391,
+          "process": 0.0425,
+          "reel": 0
+        },
+        "hits": {
+          "process": 886,
+          "page": 4,
+          "site-header": 2,
+          "services": 134,
+          "process__head": 137,
+          "sticky-cta": 1,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 8,
+        "y": 16332,
+        "visual": 0.6872,
+        "perSection": {
+          "menu": 0,
+          "reel": 1,
+          "work": 0.2492
+        },
+        "hits": {
+          "process": 2,
+          "reel": 61,
+          "page": 4,
+          "sticky-cta": 2,
+          "process__head": 4,
+          "cases__head": 71,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 9,
+        "y": 18374,
+        "visual": 0.0099,
+        "perSection": {
+          "menu": 0,
+          "work": 0.0099
+        },
+        "hits": {
+          "work": 616,
+          "page": 4,
+          "services": 5
+        }
+      },
+      {
+        "step": 10,
+        "y": 20415,
+        "visual": 0.0002,
+        "perSection": {
+          "menu": 0,
+          "work": 0.0002
+        },
+        "hits": {
+          "work": 423,
+          "page": 4,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 11,
+        "y": 22457,
+        "visual": 0.0599,
+        "perSection": {
+          "menu": 0,
+          "faq": 0.0477,
+          "book": 0.0967,
+          "site-footer": 0.0387,
+          "footer": 0
+        },
+        "hits": {
+          "team": 239,
+          "book": 211,
+          "page": 5,
+          "faq": 205,
+          "work": 23,
+          "sticky-cta": 1,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 12,
+        "y": 24498,
+        "visual": 0.029,
+        "perSection": {
+          "menu": 0.1745,
+          "about": 0,
+          "site-footer": 0.0497,
+          "footer": 0
+        },
+        "hits": {
+          "book": 14,
+          "page": 4,
+          "team": 15,
+          "faq": 12,
+          "site-footer": 2
+        }
+      }
+    ],
+    "run": {
+      "n": 258,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 4,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0066,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "top": 0.0066
+        },
+        "hits": {
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 1,
+        "y": 1788,
+        "visual": 0.963,
+        "perSection": {
+          "menu": 1,
+          "top": 0.963
+        },
+        "hits": {
+          "site-header": 3,
+          "top": 131,
+          "hero": 23,
+          "filmSec": 1,
+          "hero-header": 1
+        }
+      },
+      {
+        "step": 2,
+        "y": 3577,
+        "visual": 0.323,
+        "perSection": {
+          "menu": 0.6234,
+          "top": 0.61,
+          "today": 0.0285,
+          "sticky-cta": 0.1121
+        },
+        "hits": {
+          "sticky-cta": 3,
+          "page": 1,
+          "top": 2,
+          "filmSec": 100
+        }
+      },
+      {
+        "step": 3,
+        "y": 5365,
+        "visual": 0,
+        "perSection": {
+          "menu": 0,
+          "today": 0,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "site-header": 2,
+          "today": 32,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 4,
+        "y": 7153,
+        "visual": 0.0006,
+        "perSection": {
+          "menu": 0,
+          "today": 0,
+          "services": 0.0008,
+          "sticky-cta": 0.0064
+        },
+        "hits": {
+          "site-header": 2,
+          "sticky-cta": 1,
+          "today": 68
+        }
+      },
+      {
+        "step": 5,
+        "y": 8942,
+        "visual": 0.0405,
+        "perSection": {
+          "menu": 0,
+          "services": 0.0405,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "site-header": 2,
+          "plate__top": 5,
+          "services": 1184
+        }
+      },
+      {
+        "step": 6,
+        "y": 10730,
+        "visual": 0.0299,
+        "perSection": {
+          "menu": 0.0673,
+          "services": 0.0308,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "services": 1474,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 7,
+        "y": 12518,
+        "visual": 0.2868,
+        "perSection": {
+          "menu": 0,
+          "process": 0.1819,
+          "reel": 0.3343
+        },
+        "hits": {
+          "services": 19,
+          "process": 916,
+          "site-header": 2,
+          "reel": 65,
+          "process__head": 203,
+          "sticky-cta": 3,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 8,
+        "y": 14307,
+        "visual": 0.0572,
+        "perSection": {
+          "menu": 0.367,
+          "reel": 0,
+          "work": 0.0713,
+          "sticky-cta": 0.1275
+        },
+        "hits": {
+          "work": 299,
+          "sticky-cta": 3,
+          "process__head": 5,
+          "cases__head": 138,
+          "reel": 50
+        }
+      },
+      {
+        "step": 9,
+        "y": 16095,
+        "visual": 0.0019,
+        "perSection": {
+          "menu": 0,
+          "work": 0.0019,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "work": 446,
+          "services": 5,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 10,
+        "y": 17883,
+        "visual": 0.2206,
+        "perSection": {
+          "menu": 0,
+          "work": 0,
+          "team": 0.3502,
+          "sticky-cta": 0.1551
+        },
+        "hits": {
+          "work": 415,
+          "team": 253,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 11,
+        "y": 19672,
+        "visual": 0.0537,
+        "perSection": {
+          "menu": 0,
+          "faq": 0,
+          "book": 0.1175,
+          "site-footer": 0.0669,
+          "footer": 0.2977
+        },
+        "hits": {
+          "book": 36,
+          "team": 13,
+          "faq": 199,
+          "work": 13,
+          "page": 1,
+          "sticky-cta": 3
+        }
+      },
+      {
+        "step": 12,
+        "y": 21460,
+        "visual": 0.009,
+        "perSection": {
+          "menu": 0.0313,
+          "about": 0,
+          "site-footer": 0.0112,
+          "footer": 0
+        },
+        "hits": {
+          "faq": 6,
+          "book": 96,
+          "site-footer": 2,
+          "plate__top": 15
+        }
+      }
+    ],
+    "run": {
+      "n": 247,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 9,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

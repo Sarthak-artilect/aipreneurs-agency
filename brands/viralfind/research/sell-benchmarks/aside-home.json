@@ -1,0 +1,318 @@
+{
+  "name": "aside-home",
+  "type": "landing",
+  "url": "https://aside.com/",
+  "mode": "url",
+  "category": "app-saas-landing",
+  "storeType": null,
+  "date": "2026-12-01T06:31:53.381Z",
+  "gates": {
+    "actionInFirstScreen": true,
+    "maxLengthScreens": 10,
+    "maxNoSellStretchScreens": 3,
+    "maxPinnedScreens": 1,
+    "headlineByMs": 1500
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.6 s (limit 1.5 s): \"The most intelligent AI assistant, but it’s a browser.\"",
+      "value": 631,
+      "limit": 1500
+    },
+    {
+      "id": "the action in the first screen",
+      "ok": true,
+      "text": "\"Send download link\" at 322 px",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "8.7 phone screens long (guide 10; a guide, not a gate)",
+      "value": 8.7,
+      "limit": 10,
+      "soft": true
+    },
+    {
+      "id": "longest stretch without the action",
+      "ok": false,
+      "text": "6.5 screens with no action button (screens 0.5 to 7; limit 3)",
+      "value": 6.5,
+      "limit": 3
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 1)",
+      "value": 0,
+      "limit": 1
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 8.7,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 631,
+      "ctaMs": 631,
+      "imageMs": null,
+      "headline": "The most intelligent AI assistant, but it’s a browser.",
+      "cta": "Download"
+    },
+    "firstProduct": null,
+    "firstBuy": {
+      "screens": 0.4,
+      "text": "Send download link"
+    },
+    "cards": {
+      "first1": 0,
+      "first3": 0,
+      "first5": 0,
+      "total": 0,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": null,
+      "fourth": null
+    },
+    "images": {
+      "judged": 0,
+      "onTime": 0,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 13,
+    "readyMs": 631,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 6.5,
+      "from": 0.5,
+      "to": 7,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 6.5,
+      "from": 0.5,
+      "to": 7,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": {
+        "text": "The most intelligent AI assistant, but it’s a browser.",
+        "top": 169
+      },
+      "price": null,
+      "buy": {
+        "text": "Send download link",
+        "top": 322,
+        "docY": 322,
+        "h": 42,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 845,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1267,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1689,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2111,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2533,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2955,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3377,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3799,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4221,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4643,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5065,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5487,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5909,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6331,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": true
+    },
+    {
+      "i": 16,
+      "scrollY": 6476,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

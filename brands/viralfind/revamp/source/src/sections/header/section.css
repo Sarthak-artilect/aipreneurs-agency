@@ -1,0 +1,34 @@
+/* The mount point is the sticky element: a sticky .hd inside a 76 px wrapper scrolls away with it (CRO review, 2026-12-01) */
+#header-root { position: sticky; top: 0; z-index: var(--z-nav); pointer-events: none; }
+.hd { padding: 10px var(--gutter) 0; pointer-events: none; }
+/* While the hero's own solid button is on screen, the header's goes quiet (one solid action in the first screen) */
+.hd--quiet .hd__btn { background: #fff; color: var(--ink); border-color: #d9e1ef; box-shadow: none; }
+.hd--quiet .hd__btn:hover { background: var(--paper); color: var(--ink); border-color: #c9d2e3; }
+.hd__in { pointer-events: auto; max-width: var(--max); margin: 0 auto; background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 32px rgb(16 27 54 / .06); transition: box-shadow var(--t-fast), background-color var(--t-fast); }
+.hd.is-scrolled .hd__in { background: rgb(255 255 255 / .97); box-shadow: 0 8px 32px rgb(16 27 54 / .12); }
+.hd__row { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 12px 0 18px; }
+/* From 900 px the row is three columns, so the links sit on the card's centre whatever the lockup and the button measure */
+.hd .logo { display: inline-flex; align-items: center; min-height: 44px; }
+.hd .logo img { height: 28px; width: auto; }
+.hd__nav { display: none; gap: 28px; justify-self: center; font-size: 14px; font-weight: 550; color: #3c485d; }
+.hd__nav a { padding: 6px 0; transition: color var(--t-fast); }
+.hd__nav a:hover { color: var(--ink); }
+.hd__act { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.hd__btn.btn--small { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.hd__menu { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #e0e5ed; background: #fff; }
+.hd__menu span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform var(--t-fast) var(--ease-out); }
+.hd__menu[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.hd__menu[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.hd__sheet { display: grid; gap: 2px; padding: 2px 18px 14px; }
+.hd__sheet[hidden] { display: none; }
+.hd__sheet a { padding: 12px 0; font-size: 17px; font-weight: 600; border-top: 1px solid var(--line); }
+@media (max-width: 359px) { .hd__btn.btn--small { padding: 0 14px; font-size: 13px; } }
+@media (min-width: 900px) {
+  .hd { padding-top: 12px; }
+  .hd__row { display: grid; grid-template-columns: 1fr auto 1fr; height: 72px; padding: 0 14px 0 22px; }
+  .hd__act { justify-self: end; }
+  .hd .logo img { height: 32px; }
+  .hd__nav { display: flex; }
+  .hd__menu, .hd__sheet { display: none; }
+  .hd__btn.btn--small { min-height: 44px; padding: 0 20px; }
+}

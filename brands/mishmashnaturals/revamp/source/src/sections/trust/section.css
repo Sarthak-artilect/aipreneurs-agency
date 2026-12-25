@@ -1,0 +1,3 @@
+/* Home 2 · Trust strip under the hero: the shared stickers (styles/components.css .trust) on the marigold band */
+.trust-sec { position: relative; z-index: 1; }
+.trust-sec .trust-wrap { padding-block: var(--s-5) var(--s-3); }

@@ -1,0 +1,156 @@
+/* Home 1 · Wide Open (DESIGN-DIRECTION §4.1). Frame-0 geometry: header 88 · top wall · channel · bottom wall.
+   Phones: channel clamp(120px, 19svh, 180px), section 100 svh. ≥ 768: channel clamp(200px, 31vh, 300px), 100 vh.
+   Layers, back to front: flow surface (stage) · air lines · pouch · FLOW · walls + lips · CTA · chip. */
+.wo {
+  position: relative;
+  margin-top: calc(-1 * var(--header-h)); /* the stage starts under the sticky header; the top wall pads for it */
+  height: var(--stage-h);
+  --ch: clamp(120px, 19svh, 180px);
+  --stage-h: 100svh;
+}
+@media (min-width: 768px) { .wo { --ch: clamp(200px, 31vh, 300px); --stage-h: 100vh; } }
+/* Tall desktop screens (1440 × 900 and up): a wider channel, so the bottom wall has no empty band under the policy line. */
+@media (min-width: 768px) and (min-height: 820px) { .wo { --ch: clamp(240px, 34vh, 320px); } }
+
+.wo__stage {
+  position: relative; height: var(--stage-h); overflow: hidden; isolation: isolate;
+  display: grid; grid-template-rows: auto var(--ch) 1fr;
+  background: var(--flow);
+}
+
+/* ---- Walls ---- */
+.wo__wall { position: relative; z-index: 3; background: var(--wall); will-change: transform; }
+.wo__in { width: 100%; max-width: 980px; margin: 0 auto; padding-inline: var(--gutter); text-align: center; }
+.wo__wall--top .wo__in { padding-top: calc(var(--header-h) + 16px); padding-bottom: 16px; }
+.wo__eyebrow { margin-bottom: 12px; }
+.wo__h1 { font-size: min(var(--fs-h1), 10.4vw); }
+.wo__sub { margin: 12px auto 0; max-width: 34ch; font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink-2); text-wrap: balance; }
+
+.wo__wall--bot .wo__in { display: grid; justify-items: center; padding-top: 16px; padding-bottom: var(--s-6); }
+.wo__proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-2); font: 600 var(--fs-sm)/1.4 var(--body); color: var(--ink); }
+.wo__proof > span + span::before { content: "·"; margin-right: var(--s-2); color: var(--tide); }
+@media (max-width: 767px) { .wo__proof { flex-direction: column; align-items: center; } .wo__proof > span + span::before { content: none; } }
+.wo__rev { font-weight: 500; }
+.wo__hold { width: 100%; margin-top: 12px; display: grid; justify-items: center; position: relative; z-index: 2; }
+.wo__cta { width: 100%; max-width: 420px; white-space: nowrap; transition-property: background-color, color; } /* GSAP owns its transform: no CSS transform transition */
+.wo__finder { margin-top: 0; }
+/* All four trust readouts under the button (CRO H2): a 2 × 2 grid on phones, one mono line from 768 px. */
+.wo__policy {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px var(--s-4);
+  width: 100%; max-width: 420px; margin: 4px 0 0; padding: 0; list-style: none;
+  font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink); text-align: left;
+}
+.wo__policy li { padding-left: 10px; border-left: 2px solid var(--tide); }
+.wo__policy li:last-child { white-space: nowrap; }
+/* Short phones: the policy line under the button only when it fits the first screen (it repeats in the trust strip). */
+@media (max-width: 767px) and (max-height: 759px) { .wo__policy { display: none; } }
+
+/* ---- Channel: the passage between the walls. The lips cover it until the opening parts them. ---- */
+.wo__channel { position: relative; z-index: 3; pointer-events: none; }
+.wo__lip { display: none; position: absolute; left: 0; right: 0; height: calc(50% - 3px); background: var(--wall); will-change: transform; }
+.wo__lip--t { top: 0; transform-origin: 50% 0; }
+.wo__lip--b { bottom: 0; transform-origin: 50% 100%; }
+/* The lips close the channel from first paint until the opening has played (also over the prerendered hero, before the
+   JS mounts), so the opening never shows a pouch that then disappears. Air lines and the mark wait
+   for the JS (the H1 is the first large paint). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .wo:not(.is-open) .wo__lip { display: block; }
+  html.js .wo:not(.is-live) .wo__line { visibility: hidden; }
+  /* Before the JS lays the mark out at its frame-0 size it sits at its end size behind the lips: keep it unpainted. */
+  html.js .wo:not(.is-live) .wo__mark { visibility: hidden; }
+}
+
+/* ---- The passage layers (laid out at their END frame; JS scales them into the channel for frame 0) ---- */
+.wo__air { position: absolute; inset: 0; grid-row: 2 / 3; grid-column: 1 / 2; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wo__line { fill: none; stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.wo__air.is-px .wo__line { vector-effect: none; } /* drawn in stage pixels (mount), so pathLength dashes stay exact */
+@media (min-width: 768px) { .wo__line { stroke-width: 2px; } }
+
+/* The mark: the WHOLE pouch (606 × 872 cut-out, native pixels: ≤ 440 px tall on desktop, ≤ 300 px on phones, so it is
+   sharp at 2× and 3×) and FLOW. --ph: pouch height · --pw: its width · --py: its centre line (% of the stage) · --fs:
+   FLOW's fixed size (only wdth moves) · --gap: the space FLOW opens for the pouch.
+   Archivo metrics (measured): at line-height .86 the cap top sits .064 em below the box top; cap height .70 em.
+   Phones: FLOW sits under the pouch with a 24 px gap; the group (pouch + 24 + cap) is centred at 45 % of the screen.
+   Desktop: FLOW stands behind the pouch, split around it ("FL[pouch]OW"), its cap centre on the pack's own FLOW line
+   (32.8 % down the pouch), so the printed FLOW and the big one read as one word. */
+.wo {
+  --ph: min(300px, 36svh); --pw: calc(var(--ph) * .695); --fs: min(22.5vw, 100px); --gap: 0px; --wx: 0px;
+  --py: calc(45% - (24px + var(--fs) * .70) / 2);
+  --wtop: calc(var(--py) + var(--ph) / 2 + 24px - var(--fs) * .064);
+}
+@media (min-width: 768px) {
+  .wo {
+    /* FL = 1.57 em and OW = 2.18 em at wdth 125 (measured): the row FL·pouch·OW is centred on the screen, so the pouch
+       sits --wx (half the difference) left of centre at the end frame (section.js moves it there from the centre). */
+    --ph: min(440px, 50vh); --gap: calc(var(--pw) + 48px);
+    --fs: min(250px, calc((100vw - var(--gap) - 128px) / 3.75), 30vh);
+    --wx: calc(var(--fs) * .305);
+    --py: 52%;
+    --wtop: calc(var(--py) - var(--ph) * .172 - var(--fs) * .414);
+  }
+}
+.wo__mark { position: absolute; inset: 0; z-index: 1; pointer-events: none; transform-origin: 50% var(--py); will-change: transform; }
+.wo__pouch {
+  position: absolute; z-index: 1; left: calc(50% - var(--wx)); top: var(--py);
+  width: var(--pw); height: var(--ph); margin-left: calc(var(--pw) / -2); margin-top: calc(var(--ph) / -2);
+  will-change: transform;
+}
+.wo__pouch img { display: block; width: 100%; height: 100%; }
+/* Owner decision 4: a strip on the pouch over the printed badge row and the PRO tail (section.js has the measures). A
+   layer over the photo, not a change to it: the nasal strip's silhouette (clip-path), FLOW-logo cyan like the pack's own
+   FLOW print, tilted like a strip pressed on. Shown from the first frame. Its type scales with the pouch (--pw). */
+.wo__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.wo__band {
+  position: absolute; left: 7.5%; width: 92%; top: 41.5%; height: 28%;
+  display: grid; place-items: center; padding: 0 10% 0 8%;
+  background: var(--flow-logo); clip-path: url(#wo-strip); transform: rotate(-6.5deg);
+}
+.wo__band-t {
+  font: 900 calc(var(--pw) * .1)/1 var(--display); font-variation-settings: "wdth" 100; color: var(--ink);
+  white-space: nowrap; letter-spacing: -.005em;
+}
+
+.wo__word {
+  position: absolute; z-index: 0; left: 0; right: 0; top: var(--wtop); margin: 0;
+  font-size: var(--fs); line-height: .86;
+  will-change: transform;
+}
+.wo__wi { display: grid; grid-template-columns: calc(50% - var(--wx) - var(--gap) / 2) var(--gap) minmax(0, 1fr); }
+.wo__fl { text-align: right; }
+.wo__ow { text-align: left; }
+/* Phones: FL · pouch · OW in the passage, like desktop; the mark lives in the passage's grid row. */
+@media (max-width: 767px) {
+  .wo { --stage-h: auto; --ph: calc(var(--ch) * .88); --fs: min(20.5vw, 82px); --gap: calc(var(--pw) + 12px); --wx: 0px; --py: 50%; --wtop: calc(var(--py) - var(--fs) * .414); }
+  .wo__mark { grid-row: 2 / 3; grid-column: 1 / 2; }
+  .wo__wall--bot .wo__in { padding-bottom: 32px; }
+}
+
+/* ---- Desktop wall layout ---- */
+@media (min-width: 768px) {
+  .wo__wall--top .wo__in { padding-top: calc(var(--header-h) + 32px); padding-bottom: 28px; }
+  .wo__eyebrow { margin-bottom: 14px; }
+  .wo__h1 { font-size: var(--fs-h1); white-space: nowrap; }
+  .wo__sub { margin-top: 14px; max-width: none; font-size: var(--fs-lg); }
+  .wo__wall--bot { display: grid; }
+  .wo__wall--bot .wo__in { padding-top: 24px; grid-template-columns: auto auto; justify-content: center; align-items: center; align-content: center; column-gap: var(--s-6); }
+  .wo__proof, .wo__policy { grid-column: 1 / -1; }
+  .wo__hold { width: auto; margin-top: 16px; justify-items: end; }
+  .wo__cta { width: auto; }
+  .wo__finder { margin-top: 16px; }
+  .wo__policy { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; max-width: 980px; margin-top: 16px; font-family: var(--mono); font-stretch: 87.5%; }
+  .wo__policy li { padding: 0; border: 0; }
+  .wo__policy li + li::before { content: "·"; margin: 0 .6em; color: var(--tide); }
+}
+
+/* ---- Reduced motion: no opening, no hold. The static half-open frame: walls, a passage, the whole pouch, FLOW. ---- */
+@media (prefers-reduced-motion: reduce) {
+  .wo { height: auto; --ch: 380px; --ph: 240px; --py: 50%; }
+  .wo__stage { position: relative; height: auto; grid-template-rows: auto var(--ch) auto; }
+  .wo__wall--top { grid-row: 1; }
+  .wo__wall--bot { grid-row: 3; }
+  .wo__channel, .wo__air, .wo__mark { grid-row: 2; grid-column: 1; }
+  .wo__air { position: relative; }
+  .wo__mark { position: relative; inset: auto; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) { .wo { --ch: 240px; --ph: 200px; --fs: min(18.5vw, 72px); --wtop: calc(var(--py) - var(--fs) * .414); } }
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) { .wo { --ch: 480px; --ph: 420px; --py: 50%; } }

@@ -1,0 +1,110 @@
+/* Product buy block (plan row buy-block, 1 screen). Phone first screen (390 x 844, first visit): header 0-48 · breadcrumb ·
+   gallery 260 · H1 · rating · price · dates + guests (52) · Reserve (52) · cancellation line · WhatsApp, all above the consent bar (780).
+   Shared product helpers (.pdp-sec, .pdp-h2) live here because every section stylesheet is in the entry CSS (first paint). */
+.pdp-sec { max-width: var(--max); margin-inline: auto; padding: var(--s-5) var(--gutter); }
+.pdp-h2 { font: 500 clamp(22px, 1.2vw + 18px, 32px)/1.15 var(--display); letter-spacing: 0; }
+.pdp-sub { font: 400 14px/20px var(--body); color: var(--black-2); }
+.pdp-link { display: inline-flex; align-items: center; min-height: 44px; font: 600 14px/1.2 var(--body); font-stretch: 94%; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.pdp-link:hover { text-decoration-color: var(--black); }
+
+.pdp-buy { display: block; }
+.pdp-crumbs { padding: 4px var(--gutter) 0; font: 400 14px/20px var(--body); color: var(--black-2); }
+.pdp-crumbs ol { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; white-space: nowrap; overflow: hidden; }
+.pdp-crumbs li + li::before { content: "›"; padding-inline: 6px; color: var(--gold-ink); }
+.pdp-crumbs a { display: inline-block; min-width: 44px; padding-block: 12px; margin-block: -12px; text-align: center; }
+.pdp-crumbs a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+.pdp-crumbs .ext { margin-left: 2px; }
+
+/* Gallery: native scroll-snap, dots (no thumbs), a static gold rod on its top edge. */
+.pdp-gal { position: relative; margin-top: 4px; height: 260px; background: var(--shade); }
+.pdp-gal::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--gold); z-index: 2; }
+/* Curtains Open, finished frame (static, no layout cost): round gold caps on the rod, two sheer strips with 7 pleat bands, and the area
+   word in the sky of tile 1. All absolute, aria-hidden; the photo itself is never transformed. */
+.pdp-gal::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; z-index: 3; pointer-events: none;
+  background: radial-gradient(circle at 3px 3px, var(--gold) 0 3px, transparent 3.5px) left top / 6px 6px no-repeat, radial-gradient(circle at 3px 3px, var(--gold) 0 3px, transparent 3.5px) right top / 6px 6px no-repeat; }
+.pdp-gal__i--first { position: relative; container-type: inline-size; }
+.pdp-gal__sheer { position: absolute; top: 0; bottom: 0; width: 20px; z-index: 1; pointer-events: none;
+  /* a bunched sheer panel: three soft pleat bands, fading out toward the picture */
+  background: repeating-linear-gradient(90deg, rgb(248 245 239 / .8) 0, rgb(248 245 239 / .4) 3.5px, rgb(248 245 239 / .8) 6.67px); }
+.pdp-gal__sheer--l { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
+.pdp-gal__sheer--r { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent); mask-image: linear-gradient(270deg, #000 55%, transparent); }
+.pdp-gal__word { position: absolute; left: 0; right: 0; top: 12%; z-index: 1; pointer-events: none; text-align: center;
+  font-size: calc(100cqw * var(--fit, .08) * .62); color: color-mix(in srgb, var(--linen) 85%, transparent); text-shadow: 0 1px 14px rgb(28 25 23 / .28); }
+.pdp-gal__word { transition: opacity 200ms linear; }
+html.vt-in .pdp-gal__word { opacity: 0; transition: none; } /* the area word waits for the card-to-page morph to end (the head script sets .vt-in), then fades in over 200 ms */
+@media (prefers-reduced-motion: reduce) { .pdp-gal__word { transition: none; } }
+.pdp-gal__track { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.pdp-gal__track::-webkit-scrollbar { display: none; }
+.pdp-gal__i { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
+.pdp-gal__i .ph, .pdp-gal__i picture, .pdp-gal__i img { width: 100%; height: 100%; }
+.pdp-gal__i img { object-fit: cover; }
+.pdp-gal__i--first img { object-position: 0 0; } /* a 4:3 photo loses its bottom, never its logo, and matches the card during the morph */
+.pdp-gal__dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.pdp-gal__dots span { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / .6); box-shadow: 0 0 0 1px rgb(28 25 23 / .25); }
+.pdp-gal__dots span.is-on { background: var(--paper); box-shadow: 0 0 0 1px var(--black); }
+.pdp-gal__all { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--sheer); color: var(--black); font: 600 14px/1 var(--body); font-stretch: 94%; box-shadow: 0 0 0 1px var(--line); backdrop-filter: blur(6px); }
+.pdp-gal__arrow { display: none; }
+
+/* Panel */
+.pdp-panel { padding: 12px var(--gutter) 8px; display: grid; gap: 0; }
+.pdp-h1 { font: 500 clamp(26px, 3vw + 14px, 52px)/1.1 var(--display); letter-spacing: 0; }
+.pdp-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 6px; font: 520 14px/20px var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; }
+.pdp-rate { display: inline-block; padding-block: 12px; margin-block: -12px; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.pdp-area { color: var(--black-2); }
+.pdp-fav { color: var(--gold-ink); }
+.pdp-price { margin-top: 10px; font: 660 20px/28px var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; }
+.pdp-note { margin-top: 2px; font: 400 14px/20px var(--body); color: var(--gold-ink); }
+.pdp-note[hidden] { display: none; }
+.pdp-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 10px; min-height: 52px; background: var(--paper); border: 1px solid var(--black); border-radius: 14px; overflow: hidden; }
+.pdp-dates { display: grid; align-content: center; gap: 0; min-width: 0; padding: 0 var(--s-3); text-align: left; border-right: 1px solid var(--line); min-height: 50px; }
+.pdp-pick__l { font: 560 14px/16px var(--body); font-stretch: 87%; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-ink); }
+.pdp-dates__v { font: 600 16px/20px var(--body); font-stretch: 94%; font-variant-numeric: tabular-nums; }
+.pdp-dates:hover { background: var(--linen); }
+.pdp-guests { border: 0; border-radius: 0; background: transparent; justify-self: stretch; padding-inline: 2px; }
+.pdp-guests .qty__n { min-width: 70px; font-size: 15px; white-space: nowrap; }
+.pdp-reserve { width: 100%; min-height: 52px; margin-top: 10px; font-size: 17px; }
+.pdp-policy { margin-top: 10px; font: 400 14px/20px var(--body); color: var(--black); }
+.pdp-policy strong { display: block; margin-top: 4px; font-weight: 600; font-stretch: 94%; }
+.pdp-wa { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; margin-top: 2px; font: 600 14px/1.2 var(--body); font-stretch: 94%; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+
+/* Full-screen photos (native <dialog>, pinch zoom on phones) */
+.pdp-photos { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--linen); color: var(--black); overflow: hidden; }
+.pdp-photos[open] { display: grid; grid-template-rows: 56px 1fr; }
+.pdp-photos::backdrop { background: var(--black); }
+.pdp-photos__bar { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s-2) 0 var(--gutter); border-bottom: 1px solid var(--line); }
+.pdp-photos__t { font: 600 16px/1 var(--body); font-stretch: 94%; }
+.pdp-photos__scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-x pan-y pinch-zoom; display: grid; gap: 8px; padding: 8px var(--s-2) 24px; align-content: start; justify-items: center; }
+.pdp-photos__f { margin: 0; width: min(100%, 1280px); overflow: hidden; border-radius: 8px; }
+.pdp-photos__f img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 320ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pdp-photos__f img { cursor: zoom-in; } .pdp-photos__f img.is-zoom { transform: scale(2); cursor: zoom-out; } }
+
+@media (min-width: 768px) {
+  .pdp-gal { height: clamp(300px, 52vw, 460px); }
+  .pdp-gal__arrow { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sheer); box-shadow: 0 0 0 1px var(--line); font-size: 18px; }
+  .pdp-gal__arrow--prev { left: 12px; } .pdp-gal__arrow--next { right: 12px; }
+  .pdp-gal__i { cursor: zoom-in; }
+}
+@media (min-width: 1024px) {
+  .pdp-buy { display: grid; grid-template-columns: minmax(0, 60fr) minmax(380px, 40fr); column-gap: clamp(24px, 3vw, 48px); align-items: start; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+  .pdp-crumbs { grid-column: 1 / -1; padding-inline: 0; }
+  /* photos 2-5 as a 2 x 2 grid of 8 px-gap tiles under tile 1; the column ends level with the folio. Arrows and dots have nothing to step through here. */
+  .pdp-gal { grid-column: 1; grid-row: 2 / span 2; position: relative; height: auto; background: none; }
+  .pdp-gal::before { inset: 0 10px auto 10px; }
+  .pdp-gal::after { background-position: 10px 0, calc(100% - 10px) 0; }
+  .pdp-gal__track { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible; scroll-snap-type: none; }
+  .pdp-gal__i { height: auto; aspect-ratio: 3 / 2; border-radius: var(--radius-window); overflow: hidden; background: var(--shade); }
+  .pdp-gal__i--first { grid-column: 1 / -1; }
+  .pdp-gal__i:nth-child(n+6) { display: none; }
+  .pdp-gal__dots, .pdp-gal__arrow { display: none; }
+  .pdp-panel { grid-column: 2; grid-row: 2; padding: 0 0 var(--s-5); }
+  .pdp-buy .pdp-terms { grid-column: 2; grid-row: 3; padding: 0 0 var(--s-6); background: none; align-self: start; }
+  .pdp-buy .pdp-folio { max-width: none; border-radius: var(--radius-card); }
+  .pdp-h1 { font-size: clamp(32px, 2.2vw + 14px, 46px); }
+}
+/* short phones (390 x 664): the gallery gives way so Reserve and the cancellation line clear the consent bar */
+@media (max-width: 767px) and (max-height: 700px) { .pdp-gal { height: 190px; } }
+/* very short phones (375 x 553): Reserve ends above the consent bar (C6) */
+@media (max-width: 767px) and (max-height: 600px) { .pdp-gal { height: 142px; } .pdp-h1 { font-size: 22px; } } /* short phones (375 x 553): Reserve stays clear of the consent bar */
+@media (prefers-reduced-motion: reduce) { .pdp-photos__f img { transition: none; } }
+
+.pdp-pay[data-off] { visibility: hidden; } /* the line's space stays (PM sign-off §3) */

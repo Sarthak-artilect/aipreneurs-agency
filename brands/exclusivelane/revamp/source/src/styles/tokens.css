@@ -1,0 +1,133 @@
+/* ExclusiveLane tokens: DESIGN-DIRECTION §2 "The Lane" (approved 2026-11-23). base.css and every section use only
+   these names. The starter names (--bg --ink --metal --haze --accent-line --focus --ink-soft) are kept and mapped.
+   Bright and warm, never a dark section; the logo's cyan is the lane line, the button fill and the bag count only
+   (2.4:1 on chuna: never text, never a line that carries meaning). */
+
+/* ---------- Fonts: self-hosted, subset with Google Fonts' text= API + fontTools (DESIGN-DIRECTION §4.12) ----------
+   Preloaded (vite.config.js): Anek Devanagari static 600 Latin (the H1, 15 KB) + Mukta 400 Latin (body, 10 KB).
+   Swap, not preloaded: Mukta 600 (prices, 10 KB), Courier Prime 400 (stall tags, 9 KB), the kinetic Anek file
+   (wght pinned to 750 with fontTools varLib.instancer, wdth 75–125 kept, 27 KB, signboards only). No Devanagari file:
+   the one Devanagari title the preview listed ("Choose लोकल", all-terracotta) now carries the store menu's own label
+   "Terracotta" (collection fix round 1), so the 1.4 KB subset it fetched before first paint on home is gone.
+   Every Latin file carries ₹ (U+20B9), so prices never fall back.
+   The "… Fallback" faces are Arial / Courier New scaled to the web fonts' metrics (size-adjust = average advance
+   ratio; ascent / descent from the font's own metrics ÷ size-adjust), so the H1's swap does not move the photo. */
+@font-face {
+  font-family: "Anek Devanagari"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/anek-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2032-2033, U+20B9, U+2122, U+2190-2193, U+2197, U+2212;
+}
+@font-face {
+  font-family: "Anek Kinetic"; font-style: normal; font-weight: 750; font-stretch: 75% 125%; font-display: swap;
+  src: url("/fonts/anek-wdth-750-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mukta"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/mukta-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mukta"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/mukta-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/courier-prime-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Anek Fallback"; font-weight: 400 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("Roboto Bold"), local("Arial");
+  size-adjust: 89.9%; ascent-override: 112.6%; descent-override: 77%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mukta Fallback"; font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 93.5%; ascent-override: 120.9%; descent-override: 56.9%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mukta Fallback"; font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("Roboto Bold");
+  size-adjust: 89.8%; ascent-override: 125.8%; descent-override: 59.2%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Courier Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Courier");
+  size-adjust: 99.9%; ascent-override: 78.2%; descent-override: 34.2%; line-gap-override: 0%;
+}
+
+:root {
+  /* ---------- Palette (§2: sampled from the brand's own files, or marked derived there) ---------- */
+  --chuna:        #fbf8f1; /* lime-wash white, page ground */
+  --jute:         #f2e9d8; /* soft surface: image wells, sheets, bands */
+  --kraft:        #ead6ae; /* stall tags */
+  --sheesham:     #2e1b0e; /* ink: 15.5:1 on chuna, 13.6:1 on jute, 11.5:1 on kraft */
+  --sheesham-mid: #674532; /* secondary text: 8.0:1 on chuna, 7.0:1 on jute */
+  --lane:         #00aeee; /* the logo's cyan: lane line, primary button fill (sheesham text on it 6.5:1), bag count */
+  --lane-deep:    #00719f; /* focus rings and text links: 5.1:1 on chuna */
+  --plaster:      #d9c9ae; /* hairlines, needs-input tags */
+  --white:        #ffffff;
+
+  /* Chapter tints (bright surfaces) and their inks (5.1–7.1:1 on their tint) */
+  --haldi: #f8e5b0;  --haldi-ink: #7a5300;
+  --mitti: #f4dbc4;  --mitti-ink: #8a4b17;
+  --neel:  #dce6f3;  --neel-ink:  #1b4f8f;
+  --patta: #dee9d2;  --patta-ink: #2f5220;
+
+  /* Starter surface names */
+  --bg: var(--chuna);
+  --ink: var(--sheesham);
+  --metal: var(--lane);
+  --haze: var(--jute);
+  --accent-line: var(--plaster);
+  --focus: var(--lane-deep);
+  --ink-soft: var(--sheesham-mid);
+  --line: var(--plaster);
+  --line-soft: color-mix(in oklab, var(--plaster) 55%, var(--chuna));
+  --glass: color-mix(in oklab, var(--chuna) 90%, transparent);
+  --scrim: color-mix(in oklab, var(--sheesham) 38%, transparent);
+
+  /* The lane line: the logo's dashed cyan marking (decoration only) */
+  --dash: 6px; --dash-gap: 6px;
+  --lane-dash-x: repeating-linear-gradient(to right, var(--lane) 0 var(--dash), transparent var(--dash) calc(var(--dash) + var(--dash-gap)));
+  --lane-dash-y: repeating-linear-gradient(to bottom, var(--lane) 0 var(--dash), transparent var(--dash) calc(var(--dash) + var(--dash-gap)));
+
+  /* ---------- Type ---------- */
+  --display: "Anek Devanagari", "Anek Fallback", system-ui, sans-serif;  /* H1/H2 and signboards only; H1 600, wdth 100 */
+  --kinetic: "Anek Kinetic", "Anek Devanagari", "Anek Fallback", system-ui, sans-serif; /* signboards: wght 750, wdth 75–125 */
+  --body: "Mukta", "Mukta Fallback", system-ui, sans-serif;                /* 17 px phones, 18 px desktop, lh 1.5; prices 600 */
+  --mono: "Courier Prime", "Courier Fallback", "Mukta", ui-monospace, monospace; /* stall tags, eyebrows, specs: ≥ 14 px; ₹ falls through to Mukta */
+
+  /* Type scale (owner rule: nothing under 14 px; body 16–17 px on phones) */
+  --fs-xs: 14px;
+  --fs-sm: 15px;
+  --fs-base: 17px;
+  --fs-lg: clamp(18px, 0.3vw + 17px, 21px);
+  --fs-price: clamp(18px, 0.3vw + 17px, 20px);
+  --fs-h4: clamp(19px, 0.4vw + 17.5px, 23px);
+  --fs-h3: clamp(22px, 0.8vw + 19px, 30px);
+  --fs-h2: clamp(30px, 2vw + 22px, 56px);
+  --fs-h1: clamp(38px, 2.6vw + 28px, 72px);
+  --fs-board: clamp(40px, 6vw + 16px, 112px); /* signboard words, set per board so the longest word at wdth 125 fills ≤ 92 % */
+  --lh-tight: 1.05; --lh-head: 1.12; --lh-body: 1.5;
+
+  /* ---------- Motion (§3) ---------- */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* ---------- Space and layout ---------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-y: clamp(64px, 9vw, 144px);
+  --max: 1440px;
+  --radius-card: 6px;   /* signboard corners, not pills */
+  --radius-pill: 999px; /* chips only */
+  --tap: 44px;          /* minimum tap target */
+  --btn-h: 48px;
+  --announce-h: 36px;   /* one line; its › button keeps a 44 px box that overhangs the bar by 4 px each way */
+  --header-h: 64px;     /* the 80 × 60 logo fits at its native size */
+  --bar-h: 72px;        /* sticky phone bar, before the safe area */
+  --z-nav: 50; --z-bar: 55; --z-sheet: 60; --z-toast: 70;
+}
+@media (min-width: 1024px) {
+  :root { --fs-base: 18px; --header-h: 76px; }
+}

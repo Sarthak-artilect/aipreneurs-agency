@@ -1,0 +1,57 @@
+/* Shop by need (§4.2). Petal panel like the live "Shop by Solution Area" band.
+   Phone: snap rail. Desktop: five flexible cards; hover/focus widens one (flex-grow), others narrow. */
+.need { padding-bottom: var(--section-y); background: var(--panel); transition: background-color var(--t-slow) var(--ease-inout); scroll-margin-top: 24px; }
+.need__head { align-items: end; }
+.need__line { max-width: 30ch; }
+.need .need__list {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 72vw; gap: var(--s-3);
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.need__list::-webkit-scrollbar { display: none; }
+.need__item { scroll-snap-align: start; min-width: 0; }
+.need__card {
+  position: relative; display: block; height: 100%; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: var(--radius-card); color: var(--cream);
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+}
+.need__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease-out); }
+.need__card::after {
+  content: ""; position: absolute; inset: 45% 0 0; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in oklab, var(--night) 78%, transparent), transparent);
+}
+.need__label { position: absolute; z-index: 1; left: var(--s-4); bottom: var(--s-4); display: grid; gap: 6px; }
+.need__name {
+  font-family: var(--display); font-variation-settings: var(--display-vs);
+  font-size: var(--fs-h3); font-weight: 400; line-height: 1;
+}
+.need__count { color: var(--cream); opacity: 0.92; }
+.need__arrow {
+  position: absolute; z-index: 1; right: var(--s-4); bottom: var(--s-4);
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--cream); color: var(--cocoa); font-size: 18px;
+  transition: transform var(--t-base) var(--ease-out);
+}
+.need__card:focus-visible { outline-offset: 4px; }
+
+.need__hint { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-4); }
+.need__dots { display: flex; gap: 6px; }
+.need__dot { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 25%, transparent); transition: width var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
+.need__dot.is-on { width: 18px; border-radius: 3px; background: var(--ink); }
+
+@media (min-width: 900px) {
+  .need__hint { display: none; }
+  .need .need__list {
+    display: flex; gap: var(--s-3); overflow: visible; padding: 0; margin: 0; height: clamp(440px, 46vw, 620px);
+  }
+  .need__item { flex: 1 1 0; transition: flex-grow var(--t-base) var(--ease-out); }
+  .need__card { aspect-ratio: auto; }
+  .need__list:hover .need__item, .need__list:focus-within .need__item { flex-grow: 0.8; }
+  .need__list .need__item:hover, .need__list .need__item.is-active { flex-grow: 2.2; }
+  .need__item:hover .need__img, .need__item.is-active .need__img { transform: scale(1.03); }
+  .need__item:hover .need__arrow, .need__item.is-active .need__arrow { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .need__item, .need__img, .need__arrow, .need__dot { transition: none !important; }
+}

@@ -1,0 +1,579 @@
+{
+  "page": "contact",
+  "url": "http://localhost:4327/contact/",
+  "date": "2026-11-20T21:36:08.163Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.01,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.01"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "direct",
+      "desktop": 969,
+      "phone": 964,
+      "desktopVisual": 0.0412,
+      "phoneVisual": 0.0738
+    },
+    {
+      "section": "three-to-send",
+      "desktop": 967,
+      "phone": 1092,
+      "desktopVisual": 0.0755,
+      "phoneVisual": 0.1064
+    },
+    {
+      "section": "page",
+      "desktop": 49,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "contact-hero",
+      "desktop": 30,
+      "phone": 295,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "site-header",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "site-footer",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0.0545,
+      "phoneVisual": 0.0644
+    },
+    {
+      "section": "menu",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0.2474,
+      "phoneVisual": 0.27
+    },
+    {
+      "section": "footer",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0.1068,
+      "phoneVisual": 0.6102
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "contact-hero": 0
+        },
+        "hits": {
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 1,
+        "y": 178,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "contact-hero": 0,
+          "three-to-send": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "contact-hero": 10,
+          "three-to-send": 40,
+          "site-header": 2,
+          "page": 5
+        }
+      },
+      {
+        "step": 2,
+        "y": 356,
+        "visual": 0.0302,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0.151,
+          "contact-hero": 0,
+          "three-to-send": 0.0755,
+          "site-footer": 0.0518,
+          "footer": 0.0729
+        },
+        "hits": {
+          "contact-hero": 4,
+          "three-to-send": 357,
+          "page": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 533,
+        "visual": 0.0318,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "contact-hero": 0,
+          "three-to-send": 0.053,
+          "site-footer": 0.0545,
+          "footer": 0.1068
+        },
+        "hits": {
+          "contact-hero": 4,
+          "three-to-send": 189,
+          "page": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 711,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "contact-hero": 0,
+          "three-to-send": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "contact-hero": 4,
+          "three-to-send": 41,
+          "page": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 889,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "three-to-send": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "contact-hero": 4,
+          "three-to-send": 38,
+          "page": 4,
+          "site-footer": 2
+        }
+      },
+      {
+        "step": 6,
+        "y": 1067,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "three-to-send": 0,
+          "direct": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "contact-hero": 4,
+          "three-to-send": 38,
+          "page": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 1244,
+        "visual": 0.0165,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0.2474,
+          "three-to-send": 0,
+          "direct": 0.0412,
+          "site-footer": 0.0283,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 38,
+          "page": 4,
+          "direct": 345
+        }
+      },
+      {
+        "step": 8,
+        "y": 1422,
+        "visual": 0.0135,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "three-to-send": 0,
+          "direct": 0.0226,
+          "site-footer": 0.0232,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 38,
+          "page": 4,
+          "direct": 385
+        }
+      },
+      {
+        "step": 9,
+        "y": 1600,
+        "visual": 0.009,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "three-to-send": 0,
+          "direct": 0.0113,
+          "site-footer": 0.0155,
+          "footer": 0.0573
+        },
+        "hits": {
+          "three-to-send": 38,
+          "page": 4,
+          "direct": 230
+        }
+      },
+      {
+        "step": 10,
+        "y": 1778,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "direct": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 38,
+          "page": 4,
+          "direct": 9
+        }
+      },
+      {
+        "step": 11,
+        "y": 1955,
+        "visual": 0.0092,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "direct": 0.0058,
+          "site-footer": 0.0158,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 38,
+          "page": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 2133,
+        "visual": 0.0278,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "direct": 0,
+          "site-footer": 0.0476,
+          "footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "three-to-send": 37
+        }
+      }
+    ],
+    "run": {
+      "n": 73,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "contact-hero": 0,
+          "three-to-send": 0
+        },
+        "hits": {
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 1,
+        "y": 154,
+        "visual": 0.0135,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0.028,
+          "contact-hero": 0,
+          "three-to-send": 0.0445,
+          "site-footer": 0.0168,
+          "footer": 0.1172
+        },
+        "hits": {
+          "three-to-send": 367,
+          "site-header": 2,
+          "page": 1,
+          "contact-hero": 68
+        }
+      },
+      {
+        "step": 2,
+        "y": 308,
+        "visual": 0.0517,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0.1947,
+          "contact-hero": 0,
+          "three-to-send": 0.1064,
+          "site-footer": 0.0644,
+          "footer": 0.6102
+        },
+        "hits": {
+          "three-to-send": 199,
+          "contact-hero": 57
+        }
+      },
+      {
+        "step": 3,
+        "y": 462,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "contact-hero": 0,
+          "three-to-send": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "contact-hero": 57,
+          "three-to-send": 52,
+          "site-footer": 2
+        }
+      },
+      {
+        "step": 4,
+        "y": 616,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "contact-hero": 0,
+          "three-to-send": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "contact-hero": 57,
+          "three-to-send": 52
+        }
+      },
+      {
+        "step": 5,
+        "y": 770,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "three-to-send": 0,
+          "direct": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "contact-hero": 56,
+          "three-to-send": 52
+        }
+      },
+      {
+        "step": 6,
+        "y": 924,
+        "visual": 0.0262,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0.2268,
+          "three-to-send": 0,
+          "direct": 0.0708,
+          "site-footer": 0.0326,
+          "footer": 0.3255
+        },
+        "hits": {
+          "direct": 341,
+          "three-to-send": 53
+        }
+      },
+      {
+        "step": 7,
+        "y": 1078,
+        "visual": 0.0408,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0.27,
+          "three-to-send": 0,
+          "direct": 0.0738,
+          "site-footer": 0.0508,
+          "footer": 0.3802
+        },
+        "hits": {
+          "direct": 623,
+          "three-to-send": 53
+        }
+      },
+      {
+        "step": 8,
+        "y": 1232,
+        "visual": 0.0001,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "three-to-send": 0,
+          "direct": 0.0001,
+          "site-footer": 0.0001,
+          "footer": 0.0016
+        },
+        "hits": {
+          "three-to-send": 53
+        }
+      },
+      {
+        "step": 9,
+        "y": 1386,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "three-to-send": 0,
+          "direct": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 52
+        }
+      },
+      {
+        "step": 10,
+        "y": 1540,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "direct": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 48
+        }
+      },
+      {
+        "step": 11,
+        "y": 1694,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "direct": 0,
+          "site-footer": 0,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 12,
+        "y": 1848,
+        "visual": 0.0072,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "direct": 0,
+          "site-footer": 0.009,
+          "footer": 0
+        },
+        "hits": {
+          "three-to-send": 37
+        }
+      }
+    ],
+    "run": {
+      "n": 77,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 9,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

@@ -1,0 +1,75 @@
+{
+  "source": "https://www.pureflowtape.com/",
+  "header": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Nasal Strips",
+      "href": "/products/pureflow-nasal-strips-classic"
+    },
+    {
+      "label": "Mouth Tape",
+      "href": "/products/pureflow-mouth-tape"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/policies/contact-information"
+    },
+    {
+      "label": "Is This Safe?",
+      "href": "/pages/faq"
+    },
+    {
+      "label": "Log in",
+      "href": "https://www.pureflowtape.com/customer_authentication/redirect?locale=en®ion_country=IN"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/pureflowtape/"
+    },
+    {
+      "label": "Cart",
+      "href": "/cart"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/pureflowtape/"
+    },
+    {
+      "label": "PureFlow",
+      "href": "/"
+    },
+    {
+      "label": "Powered by Shopify",
+      "href": "https://www.shopify.com?utm_campaign=poweredby&utm_medium=shopify&utm_source=onlinestore"
+    },
+    {
+      "label": "Privacy policy",
+      "href": "/policies/privacy-policy"
+    },
+    {
+      "label": "Refund policy",
+      "href": "/policies/refund-policy"
+    },
+    {
+      "label": "Terms of service",
+      "href": "/policies/terms-of-service"
+    },
+    {
+      "label": "Shipping policy",
+      "href": "/policies/shipping-policy"
+    },
+    {
+      "label": "Contact information",
+      "href": "/policies/contact-information"
+    },
+    {
+      "label": "PureFlow Breathing & Sleep Blog",
+      "href": "/blogs/news"
+    }
+  ]
+}

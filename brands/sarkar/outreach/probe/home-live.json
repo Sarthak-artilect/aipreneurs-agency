@@ -1,0 +1,346 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://www.sarkar.store/",
+  "mode": "live",
+  "category": "fragrance",
+  "storeType": "small-range",
+  "date": "2026-11-29T12:50:29.515Z",
+  "gates": {
+    "firstProductMaxScreens": 1.7,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 10,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.5 s (limit 1.5 s): \"Bold move. Calm finish.\"",
+      "value": 505,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Gambit (100ml) ₹ 2,999.00 ₹ 2,399.00\", ₹ 2,999.00) 1.1 screens down (limit 1.7)",
+      "value": 1.1,
+      "limit": 1.7
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": false,
+      "text": "2 products in the first 3 screens (need 4); 2 on the whole page, 2 with quick add",
+      "value": 2,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": false,
+      "text": "fewer than 4 products on the page (2)",
+      "value": null,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "8.4 phone screens long (guide 10; a guide, not a gate)",
+      "value": 8.4,
+      "limit": 10,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": false,
+      "text": "4.5 screens with no product, no buy button and no sticky buy bar (screens 3 to 7.5; limit 1.5)",
+      "value": 4.5,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "2 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 8.4,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 505,
+      "ctaMs": 505,
+      "imageMs": 708,
+      "headline": "Bold move. Calm finish.",
+      "cta": "Skip to content"
+    },
+    "firstProduct": {
+      "screens": 1.1,
+      "name": "Gambit (100ml) ₹ 2,999.00 ₹ 2,399.00",
+      "price": "₹ 2,999.00",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.1,
+      "text": "Buy Now"
+    },
+    "cards": {
+      "first1": 0,
+      "first3": 2,
+      "first5": 2,
+      "total": 2,
+      "withQuickAdd": 2
+    },
+    "choice": {
+      "second": 1.1,
+      "fourth": null
+    },
+    "images": {
+      "judged": 2,
+      "onTime": 2,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 40,
+    "readyMs": 505,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 4.5,
+      "from": 3,
+      "to": 7.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 4.5,
+      "from": 3,
+      "to": 7.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": {
+        "text": "",
+        "top": 49
+      },
+      "price": null,
+      "buy": {
+        "text": "Buy Now",
+        "top": 51,
+        "docY": 51,
+        "h": 24,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6274,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+/* Reviews · the live Judge.me widget's slot, on the blush surface. No stars typed by hand. */
+.revs { padding-top: 0; padding-bottom: 0; }
+.revs__card { display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-5); border-radius: var(--radius-card); background: var(--blush); }
+.revs__head { display: grid; gap: var(--s-2); }
+.revs__store { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: var(--fs-sm); color: var(--ink-soft); }
+.revs__n { font: 800 clamp(32px, 4vw, 48px)/1 var(--display); font-variation-settings: "wdth" 80; color: var(--ink); letter-spacing: -0.02em; }
+.revs__p { max-width: 56ch; font-size: var(--fs-base); }
+.revs__write { justify-self: start; }
+@media (min-width: 768px) {
+  .revs__card { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: var(--s-7); }
+  .revs__head { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-6); }
+  .revs__write { justify-self: end; }
+}

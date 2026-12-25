@@ -1,0 +1,91 @@
+/* Shared components (lib/components/*). The store card: ONE look for every grid, rail and search result.
+   Photo on its own sampled ground (--ground) so the photo edge vanishes; the corner badge box is clipped where the
+   photo has one (static clip-path; the ground behind is the same colour). Body on --bottle; 48 px "+" quick add. */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); } }
+@media (min-width: 1280px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); } }
+.cards--search { padding-top: var(--s-2); }
+
+.card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--bottle); border-radius: var(--radius-card); overflow: hidden; isolation: isolate;
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.card__media {
+  position: relative; display: block; aspect-ratio: 1125 / 1300; background: var(--ground, var(--haze));
+  overflow: hidden;
+}
+.card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease-out); }
+/* "AS SEEN ON TV" box (≈ x > 78 %, y < 18 %): cut away; the card's ground shows through in the same colour. */
+.card__media--badge .card__img:not(.card__img--alt) { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+.card__img--alt.card__img--badge { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); } /* the hover photo's own badge (grounds.json) */
+/* A product page outside this preview: a small "live store ↗" mark on the photo's top-left ground, before the tap. */
+.card:not(.card--bar):has(a[data-unbuilt].card__link) .card__media::after {
+  content: "live store \2197"; position: absolute; left: 8px; top: 8px; z-index: 1; padding: 3px 8px; border-radius: var(--radius-pill);
+  font: 500 14px/1.2 var(--body); color: var(--ink); background: color-mix(in oklab, var(--paper) 78%, transparent); pointer-events: none;
+}
+.card__img--alt { display: none; background: var(--ground2, transparent); }
+.card__media--none { background: var(--bottle-2); }
+.card__body { display: grid; gap: 4px; align-content: start; flex: 1; padding: var(--s-3) var(--s-3) calc(var(--s-3) + 4px); }
+.card__name { font: 650 var(--fs-sm)/1.3 var(--body); font-variation-settings: "opsz" 14; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-right: 2px; }
+@media (min-width: 768px) { .card__name { font-size: var(--fs-base); } }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; } /* whole card tappable */
+.card__link:focus-visible { outline: none; }
+.card:has(.card__link:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+.card__pack { font: 400 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); }
+.card__more { white-space: nowrap; }
+.card__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 2px; padding-right: 52px; }
+.card__price .t-mrp::before { content: "· "; }
+.card__unit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: var(--fs-sm); padding-right: 52px; }
+.card__rev { font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); padding-right: 52px; }
+.card__fn { position: relative; z-index: 2; display: inline-block; padding: 0 4px; color: var(--ink); font-weight: 700; }
+.card__note { font-size: var(--fs-sm); color: var(--ink-soft); }
+.card__cap { font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); } /* trial packs: 1 set per order (terms of service) */
+.card:has(.card__note, .card__cap) .card__body { padding-bottom: calc(var(--tap) + var(--s-3) + 4px); } /* the "+" sits under the note, never over it */
+.card__add {
+  position: absolute; z-index: 2; right: var(--s-2); bottom: var(--s-2);
+  display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--radius-pill);
+  background: var(--forest); color: var(--on-forest); font: 400 28px/1 var(--body);
+  box-shadow: 0 0 0 3px var(--bottle);
+  transition: transform 120ms var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+.card__add:hover { background: color-mix(in oklab, var(--forest) 86%, black); }
+.card__add:active { transform: scale(.94); }
+.card:active:not(:has(.card__add:active)) { transform: scale(.985); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card__img--alt { display: block; opacity: 0; object-position: 50% 50%; }
+  .card:hover .card__img--alt { opacity: 1; }
+  .card:hover .card__img:not(.card__img--alt) { transform: translateY(-6px); }
+  .card:hover { box-shadow: 0 0 0 2px var(--metal); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card__img, .card__add { transition: none !important; }
+  .card:hover .card__img:not(.card__img--alt) { transform: none; }
+}
+
+/* Bar variant (collection grid): the quick add is a labelled tonal bar across the card foot ("+ add · ₹199"), so the
+   body needs no room for the round "+" and the price lines run full width. */
+.card--bar .card__price, .card--bar .card__unit, .card--bar .card__rev { padding-right: 0; }
+.card--bar .card__body { padding-bottom: var(--s-2); }
+.card__add--bar {
+  position: relative; inset: auto; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 6px; width: auto; height: auto;
+  min-height: var(--tap); margin: 0 var(--s-2) var(--s-2); padding: 0 12px; border-radius: var(--radius-pill);
+  background: var(--paper); color: var(--forest); box-shadow: inset 0 0 0 2px var(--forest); font: 700 var(--fs-sm)/1.1 var(--body); white-space: nowrap;
+}
+.card__add--bar span { font: 400 22px/1 var(--body); }
+.card__add--bar:hover { background: color-mix(in oklab, var(--forest) 9%, var(--paper)); }
+.card--bar:has(.card__note, .card__cap) .card__body { padding-bottom: var(--s-2); }
+/* Bar cards name the differentiator: three lines, so "… for Activewear" / "… for Dark Clothes" is never cut. The
+   off-preview "↗" follows the name (link text), 4 px after it; the photo carries no pill. */
+.card--bar .card__name { -webkit-line-clamp: 3; }
+.card__ext { margin-left: 4px; font-weight: 500; opacity: .72; }
+.card__dose { font: 600 var(--fs-sm)/1.3 var(--body); color: var(--room-ink); }
+.card__contents { font: 500 var(--fs-sm)/1.35 var(--body); color: var(--ink); }
+/* Computed unit: the dose basis ("at 40 ml") from 768 px; phones keep "₹7.96/load*" on one line (the footnote names it) */
+.card__unit .t-mono { white-space: nowrap; }
+.card__basis { font-family: var(--body); font-size: var(--fs-xs); color: var(--ink-soft); }
+.card__ast { margin-left: 1px; color: var(--ink-soft); }
+@media (max-width: 767px) { .card__basis { display: none; } .card--bar .card__unit .t-mono { font-size: 14px; } }
+/* a pooled review count without a star says so inline */
+.card__fn--txt { padding: 0; font-weight: 500; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }

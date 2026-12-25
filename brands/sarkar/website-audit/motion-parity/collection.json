@@ -1,0 +1,433 @@
+{
+  "page": "collection",
+  "url": "http://localhost:4327/collections/shop-all/",
+  "date": "2026-11-26T17:33:33.379Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.5,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.5"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "make-a-move",
+      "desktop": 106,
+      "phone": 103,
+      "desktopVisual": 0.0333,
+      "phoneVisual": 0.0255
+    },
+    {
+      "section": "page",
+      "desktop": 49,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "the-moves",
+      "desktop": 25,
+      "phone": 10,
+      "desktopVisual": 0.3456,
+      "phoneVisual": 0.2136
+    },
+    {
+      "section": "the-full-board",
+      "desktop": 9,
+      "phone": 9,
+      "desktopVisual": 0.3285,
+      "phoneVisual": 0.2886
+    },
+    {
+      "section": "hdr",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0.1437,
+      "phoneVisual": 0.2548
+    },
+    {
+      "section": "shelf",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "the-four",
+      "desktop": 0,
+      "phone": 6,
+      "desktopVisual": 0.0251,
+      "phoneVisual": 0.1256
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "shop-all": 0,
+          "the-four": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 387,
+        "visual": 0.0247,
+        "perSection": {
+          "hdr": 0.1437,
+          "the-four": 0.0251
+        },
+        "hits": {
+          "hdr": 4,
+          "shelf": 2,
+          "page": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 773,
+        "visual": 0,
+        "perSection": {
+          "the-four": 0,
+          "returns": 0
+        },
+        "hits": {
+          "page": 5
+        }
+      },
+      {
+        "step": 3,
+        "y": 1160,
+        "visual": 0.1613,
+        "perSection": {
+          "the-four": 0,
+          "returns": 0,
+          "the-moves": 0.3456
+        },
+        "hits": {
+          "page": 4,
+          "the-moves": 25
+        }
+      },
+      {
+        "step": 4,
+        "y": 1547,
+        "visual": 0,
+        "perSection": {
+          "returns": 0,
+          "the-moves": 0,
+          "the-full-board": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 1933,
+        "visual": 0.1642,
+        "perSection": {
+          "the-moves": 0,
+          "the-full-board": 0.3285
+        },
+        "hits": {
+          "page": 4,
+          "the-full-board": 6
+        }
+      },
+      {
+        "step": 6,
+        "y": 2320,
+        "visual": 0.0712,
+        "perSection": {
+          "the-moves": 0,
+          "the-full-board": 0.0763
+        },
+        "hits": {
+          "page": 4,
+          "the-full-board": 3
+        }
+      },
+      {
+        "step": 7,
+        "y": 2707,
+        "visual": 0,
+        "perSection": {
+          "the-full-board": 0,
+          "make-a-move": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 3093,
+        "visual": 0,
+        "perSection": {
+          "the-full-board": 0,
+          "make-a-move": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 3480,
+        "visual": 0.0306,
+        "perSection": {
+          "the-full-board": 0,
+          "make-a-move": 0.0333
+        },
+        "hits": {
+          "page": 4,
+          "make-a-move": 64
+        }
+      },
+      {
+        "step": 10,
+        "y": 3867,
+        "visual": 0,
+        "perSection": {
+          "make-a-move": 0,
+          "about-collection": 0
+        },
+        "hits": {
+          "page": 4,
+          "make-a-move": 42
+        }
+      },
+      {
+        "step": 11,
+        "y": 4253,
+        "visual": 0,
+        "perSection": {
+          "make-a-move": 0,
+          "about-collection": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 4640,
+        "visual": 0,
+        "perSection": {
+          "about-collection": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 117,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0077,
+        "perSection": {
+          "hdr": 0,
+          "shop-all": 0,
+          "the-four": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 422,
+        "visual": 0.1256,
+        "perSection": {
+          "hdr": 0.2548,
+          "the-four": 0.1256
+        },
+        "hits": {
+          "hdr": 4,
+          "shelf": 2,
+          "the-four": 6
+        }
+      },
+      {
+        "step": 2,
+        "y": 844,
+        "visual": 0,
+        "perSection": {
+          "the-four": 0,
+          "returns": 0
+        },
+        "hits": {
+          "page": 1
+        }
+      },
+      {
+        "step": 3,
+        "y": 1266,
+        "visual": 0,
+        "perSection": {
+          "the-four": 0,
+          "returns": 0,
+          "the-moves": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 4,
+        "y": 1688,
+        "visual": 0.1509,
+        "perSection": {
+          "returns": 0,
+          "the-moves": 0.2136
+        },
+        "hits": {
+          "the-moves": 10
+        }
+      },
+      {
+        "step": 5,
+        "y": 2110,
+        "visual": 0.0904,
+        "perSection": {
+          "the-moves": 0,
+          "the-full-board": 0.1881
+        },
+        "hits": {
+          "the-full-board": 3
+        }
+      },
+      {
+        "step": 6,
+        "y": 2532,
+        "visual": 0,
+        "perSection": {
+          "the-full-board": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 7,
+        "y": 2953,
+        "visual": 0.2886,
+        "perSection": {
+          "the-full-board": 0.2886
+        },
+        "hits": {
+          "the-full-board": 6
+        }
+      },
+      {
+        "step": 8,
+        "y": 3375,
+        "visual": 0,
+        "perSection": {
+          "the-full-board": 0,
+          "make-a-move": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 9,
+        "y": 3797,
+        "visual": 0,
+        "perSection": {
+          "the-full-board": 0,
+          "make-a-move": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 10,
+        "y": 4219,
+        "visual": 0.0165,
+        "perSection": {
+          "make-a-move": 0.0255,
+          "about-collection": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "make-a-move": 63
+        }
+      },
+      {
+        "step": 11,
+        "y": 4641,
+        "visual": 0,
+        "perSection": {
+          "make-a-move": 0,
+          "about-collection": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "make-a-move": 40
+        }
+      },
+      {
+        "step": 12,
+        "y": 5063,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 127,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 6,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

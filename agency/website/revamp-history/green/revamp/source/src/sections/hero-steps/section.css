@@ -1,0 +1,153 @@
+/* Three Steps (§0, §4.2). Sticky stage in an svh runway (position: sticky, never pin). */
+.hero { position: relative; background: #000; }
+.hero__runway { position: relative; height: 300svh; }
+.hero__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+.hero__layers { position: absolute; inset: 0; will-change: transform; }
+.hero__layer { position: absolute; inset: 0; overflow: hidden; }
+/* Until JS takes over, only F1 shows; JS drives clip + visibility per stroke. */
+html.js .hero__layer--2, html.js .hero__layer--3, html.js .hero__layer--4 { clip-path: polygon(0 0, 0 0, 0 0); visibility: hidden; }
+
+.hero__media {
+  position: absolute; inset: 0; transform-origin: 60% 50%;
+  background: var(--lqip-desk) center / cover no-repeat;
+}
+.hero__media picture, .hero__img, .hero__loop { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__img, .hero__loop { object-fit: cover; object-position: 50% 50%; }
+.hero__layer--2 .hero__img:not(.is-ready), .hero__layer--3 .hero__img:not(.is-ready) { opacity: 0; }
+.hero__img.is-ready { opacity: 1; transition: opacity 300ms linear; }
+.hero__loop { opacity: 0; transition: opacity 1s linear; pointer-events: none; }
+.hero__loop.is-on { opacity: 1; }
+
+/* Legibility scrims under the title: dark on day and golden hour, ember-light on the sunset (black ink, §4.2 fix). */
+.hero__scrim { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(0 0 0 / .52), rgb(0 0 0 / .18) 34%, transparent 58%), linear-gradient(to bottom, rgb(0 0 0 / .28), transparent 22%); }
+.hero__scrim--light { background: linear-gradient(to top, rgb(233 247 238 / .88), rgb(183 226 199 / .4) 40%, transparent 58%); }
+
+/* The giant title, visible in full on first view (§0). Desktop: low left; the CTA sits low right. */
+.hero__title {
+  position: absolute; left: var(--gutter); bottom: clamp(32px, 6svh, 72px);
+  width: min(13.2em, calc(100% - 2 * var(--gutter) - 330px));
+  font-size: min(8.4vw, 15svh); line-height: .86; letter-spacing: -.035em;
+  color: #fff; text-wrap: balance; will-change: transform;
+}
+.hero__title--3 { color: #000; }
+
+.hero__blade { position: absolute; left: 0; top: 0; height: 100%; visibility: hidden; pointer-events: none; will-change: transform; z-index: 3; }
+.hero__blade--1, .hero__blade--3 { background: var(--band-2); }
+.hero__blade--2 { background: linear-gradient(to right, var(--band-2), var(--band-1) 45%, var(--band-0)); } /* the sunset frame */
+
+/* White frame: the free-audit line (§5 home row 3). */
+.hero__white { background: var(--paper); color: #000; display: flex; align-items: flex-end; z-index: 2; }
+.hero__white-inner { position: relative; padding: 0 var(--gutter) clamp(40px, 7svh, 72px); width: 100%; }
+.hero__white-eyebrow { font: 500 clamp(24px, 2.5vw, 44px)/1.1 var(--display); letter-spacing: -.015em; color: var(--ember-text); }
+.hero__white-line { font: 600 min(15.5vw, 34svh)/.92 var(--display); letter-spacing: -.04em; white-space: nowrap; margin-left: -.03em; }
+.hero__white-items { list-style: none; padding: 0; margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-2) clamp(20px, 3vw, 52px); font: 500 clamp(22px, 2.4vw, 42px)/1.1 var(--display); letter-spacing: -.015em; }
+.hero__white-items li { display: inline-flex; align-items: center; gap: .4em; }
+.hero__white-items li::before { content: ""; width: .42em; height: .84em; background: var(--metal); clip-path: polygon(13.6% 0, 58.5% 0, 100% 34.8%, 48.5% 100%, 0 100%, 63.5% 34.8%); }
+.hero__white-plan { margin-top: var(--s-4); font: 400 var(--fs-lg)/1.3 var(--body); max-width: calc(100% - 300px); }
+/* The mark itself, bleeding off the right edge: the white frame now has one thing that owns the screen. */
+.hero__white-mark { position: absolute; right: -9vw; top: 50%; translate: 0 -50%; height: 128svh; width: auto; color: var(--band-2); }
+
+/* Fixed UI over all layers: one kicker, one CTA. Ink follows the frame (data-ink set by the scrub). */
+.hero__ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; color: #fff; transition: color var(--t-fast) var(--ease-out); }
+.hero__ui > * { pointer-events: auto; }
+.hero__ui[data-ink="dark"], .hero__ui[data-ink="paper"] { color: #000; }
+.hero__kicker {
+  position: absolute; left: var(--gutter); top: calc(var(--header-h) + env(safe-area-inset-top) + var(--s-5));
+  display: grid; gap: var(--s-2); color: inherit;
+}
+.hero__chapter { visibility: hidden; opacity: 0; }
+.hero__kicker-text { font: 500 clamp(17px, 1.5vw, 26px)/1.2 var(--display); letter-spacing: -.01em; }
+.hero__ui[data-ink="dark"] .chapter-tag__mark, .hero__ui[data-ink="paper"] .chapter-tag__mark { color: inherit; }
+.hero__ui[data-ink="paper"] .chapter-tag__mark { color: var(--metal); }
+.hero__act {
+  position: absolute; right: var(--gutter); bottom: clamp(32px, 6svh, 72px);
+  display: grid; justify-items: end; gap: var(--s-4); max-width: 300px; text-align: right;
+}
+.hero__sub { font: 400 var(--fs-base)/1.45 var(--body); text-wrap: pretty; }
+.hero__cta { min-height: 52px; }
+/* The CTA stays ember on every frame: one ember CTA per view (the header drops its CTA on phones). */
+.hero__chip { display: none; }
+
+/* ---------- Phone (§4.2 phone row): 300svh runway (fix r3), title low, CTA under it, Scroll chip bottom centre ---------- */
+@media (max-width: 767px) {
+  .hero__runway { height: 280svh; }
+  .hero__media { background-image: var(--lqip); }
+  .hero__loop { object-position: 73% 50%; } /* matches the phone crop of F1 (towers centred) */
+  .hero__title {
+    width: auto; right: var(--gutter); bottom: 196px;
+    font-size: 15vw; line-height: .9; text-shadow: 0 2px 28px rgb(0 0 0 / .45);
+  }
+  .hero__act {
+    left: var(--gutter); right: var(--gutter); bottom: 76px; max-width: none;
+    justify-items: start; text-align: left; gap: var(--s-3);
+  }
+  .hero__sub { font-size: var(--fs-sm); max-width: 30ch; }
+  .hero__cta { width: 100%; }
+  .hero__white-inner { padding-bottom: 150px; }
+  .hero__white-line { font-size: 21vw; line-height: .9; white-space: normal; }
+  .hero__white-items { flex-direction: column; font-size: 26px; }
+  .hero__white-plan { max-width: none; }
+  .hero__white-mark { right: -62vw; top: 26%; height: 70svh; }
+  .hero__white-eyebrow { color: #000; }
+  .hero__chip {
+    position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); translate: -50% 0;
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+    font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: inherit;
+    transition: opacity var(--t-fast) var(--ease-out);
+  }
+  .hero__chip .chev { width: 10px; height: 10px; rotate: 90deg; animation: hero-chip 1.4s var(--ease-inout) infinite; }
+  .hero.is-scrolled .hero__chip { opacity: 0; }
+}
+@keyframes hero-chip { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@media (max-width: 360px) { .hero__title { font-size: 16vw; } }
+
+/* ---------- Reduced motion and no JS: F1 + title, then the white line stacked below. F2/F3 never load. ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__runway { height: auto; }
+  .hero__stage { position: relative; height: auto; overflow: visible; }
+  .hero__layers { position: relative; height: 100svh; overflow: hidden; }
+  .hero__layer--2, .hero__layer--3, .hero__blade, .hero__loop { display: none; }
+  html.js .hero__layer--4 { clip-path: none; visibility: visible; }
+  .hero__layer--4 { position: relative; min-height: 70svh; }
+  .hero__ui { position: absolute; inset: 0 0 auto; height: 100svh; }
+  .hero__chip .chev { animation: none; }
+}
+html:not(.js) .hero__runway { height: auto; }
+html:not(.js) .hero__stage { position: relative; height: auto; }
+html:not(.js) .hero__layers { position: relative; height: 100svh; }
+html:not(.js) .hero__layer--2, html:not(.js) .hero__layer--3 { display: none; }
+html:not(.js) .hero__layer--4 { position: relative; min-height: 70svh; }
+html:not(.js) .hero__ui { height: 100svh; inset: 0 0 auto; }
+/* White frame: the big line already says it; the small sub steps aside so the CTA stands alone. */
+.hero__sub { transition: opacity var(--t-fast) var(--ease-out); }
+.hero__ui[data-ink="paper"] .hero__sub { opacity: 0; }
+
+/* Responsive audit 2026-10-31. Phones: the title sits over bright towers, so the scrim does more work. */
+@media (max-width: 767px) {
+  .hero__scrim:not(.hero__scrim--light) { background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .5) 38%, transparent 66%), linear-gradient(to bottom, rgb(0 0 0 / .42), transparent 26%); }
+  .hero__kicker-text { font-size: 15px; }
+}
+/* Small phones: everything in the white frame must fit above the CTA. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero__white-inner { padding-bottom: 146px; }
+  .hero__white-line { font-size: 17vw; }
+  .hero__white-items { flex-direction: row; margin-top: var(--s-3); font-size: 16px; gap: 2px 12px; }
+  .hero__white-plan { margin-top: var(--s-2); font-size: var(--fs-sm); }
+  .hero__white-eyebrow { font-size: 20px; }
+}
+/* Phones held sideways and short laptops: the kicker steps aside so it never collides with the white frame. */
+@media (min-width: 768px) and (max-height: 560px) {
+  .hero__ui[data-ink="paper"] .hero__kicker { opacity: 0; }
+  .hero__sub { display: none; }
+  .hero__kicker-text { font-size: 14px; }
+  .hero__chapter { font-size: 22px; }
+  .hero__white-line { font-size: min(13vw, 30svh); }
+  .hero__white-items { margin-top: var(--s-2); font-size: 20px; }
+  .hero__white-plan { margin-top: var(--s-1); font-size: var(--fs-sm); }
+  .hero__white-eyebrow { font-size: 20px; }
+  .hero__white-inner { padding-bottom: var(--s-4); }
+}
+
+/* Tablets: the giant mark reaches the eyebrow, and ember text on ember vanishes. */
+@media (max-width: 1100px) { .hero__white-eyebrow { color: #000; } }

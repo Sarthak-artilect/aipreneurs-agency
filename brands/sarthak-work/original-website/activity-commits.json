@@ -1,0 +1,13 @@
+{
+  "measured": "2026-10-31 from local git log --since=2026-10-01 (commits, active days). ai-content has no git; rohitkhatri-ai has no sources.",
+  "note": "the-aipreneurs-revamp is real V2 work but is NOT in the aipreneurs-com sources list yet.",
+  "repos": {
+    "AiPreneurs-School/Bootcamp": {"project":"bootcamp","commits":48,"activeDays":3,"first":"2026-10-28"},
+    "the-aipreneurs-site": {"project":"aipreneurs-com","commits":28,"activeDays":2,"first":"2026-10-28"},
+    "the-aipreneurs-revamp": {"project":"aipreneurs-com (not listed)","commits":5,"activeDays":1,"first":"2026-10-31"},
+    "sarkar-revamp": {"project":"brand-revamps","commits":44,"activeDays":2,"first":"2026-10-26"},
+    "Underneat-revamp": {"project":"brand-revamps","commits":16,"activeDays":1,"first":"2026-10-26"},
+    "onlywhatsneeded-revamp": {"project":"brand-revamps","commits":24,"activeDays":1,"first":"2026-10-27"},
+    "KK-revamp": {"project":"brand-revamps","commits":14,"activeDays":3,"first":"2026-10-23"}
+  }
+}

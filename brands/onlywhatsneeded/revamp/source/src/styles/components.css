@@ -1,0 +1,228 @@
+/* V2 shared components (lib/components, lib/bag.js, lib/search.js): the stamp, the store card, the trust strip,
+   the sticky phone bars, the bag drawer, the search, the footer's needs list. Uses only tokens.css names.
+   Mobile first (390 px); every motion is transform / opacity, the same on phones and desktop. */
+
+/* ---------- Stamp: 96 x 40, -6deg, 2 px ink border, green fill, PASSED 20 px mono. Small: 64 x 28 / 14 px. ---------- */
+.stamp {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em;
+  width: var(--stamp-w); height: var(--stamp-h); padding: 0 6px;
+  font: 600 var(--stamp-fs)/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--label-ink); background: var(--pass); border: var(--rule-2);
+  transform: rotate(-6deg); transform-origin: 50% 50%; vertical-align: middle;
+  box-shadow: 0 0 1px 2px color-mix(in oklab, var(--label-ink) 18%, transparent);
+}
+.stamp--s { width: var(--stamp-s-w); height: var(--stamp-s-h); font-size: var(--stamp-s-fs); letter-spacing: 0.06em; padding: 0 4px; }
+.stamp__tick { font-size: 0.85em; }
+.stamp--s .stamp__tick { display: none; }
+/* Press (JS, motion allowed): armed stamps wait at scale 1.25 and 0 opacity, then press in 280 ms on the stamp ease. */
+html.motion-ok .stamp.is-armed { opacity: 0; transform: scale(1.25) rotate(-6deg); box-shadow: none; }
+html.motion-ok .stamp.is-armed.is-pressed {
+  opacity: 1; transform: scale(1) rotate(-6deg);
+  box-shadow: 0 0 1px 2px color-mix(in oklab, var(--label-ink) 18%, transparent);
+  transition: transform 280ms var(--ease-stamp), opacity 90ms linear, box-shadow 400ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) { .stamp, .stamp.is-armed { opacity: 1 !important; transform: rotate(-6deg) !important; transition: none !important; } }
+
+/* ---------- Store card: 4:5 pastel tile, pouch at 72 % of the tile height on one baseline ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: var(--rule); border-left: var(--rule); }
+.cards--3, .cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; border-right: var(--rule); border-bottom: var(--rule); background: var(--paper); }
+.card__tile { position: relative; aspect-ratio: var(--card-tile); overflow: hidden; background: var(--metal); border-bottom: var(--rule); }
+.card--paper .card__tile { background: var(--shaker-bg); }
+/* The shaker's own studio backdrop (scripts/shaker-card.mjs samples it): the tight crop of products/metal-shaker-1 sits
+   on it with soft side edges, so there is no box and no colour change to the brand's photo. */
+:root { --shaker-bg: rgb(238 231 230); }
+.card__img {
+  position: absolute; left: 50%; bottom: 9%; height: 72%; width: auto; max-width: 92%; translate: -50% 0;
+  object-fit: contain; object-position: 50% 100%;
+  transition: transform var(--t-base) var(--ease-out);
+}
+.card__img--shaker { height: 84%; bottom: 6%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+/* Bundles: the pouch and the shaker on the same baseline. The shaker is the brand's white-balanced crop (its backdrop
+   is pure white) in a ruled label box, until the client sends a cut-out PNG. */
+.card__img--left { left: 34%; height: 64%; max-width: 66%; }
+.card__plinth { position: absolute; left: 80%; bottom: 9%; height: 56%; translate: -50% 0; aspect-ratio: 9 / 20; background: var(--shaker-bg); box-shadow: inset 0 0 0 1px var(--label-ink); overflow: hidden; }
+.card__img--plinth { position: absolute; inset: 3% 4%; left: auto; bottom: auto; translate: none; width: 92%; height: 94%; max-width: none; object-position: 50% 100%; }
+/* 2 kg (1 kg x 2): the same pouch twice, the back one up-left. */
+.card__img--back { left: 40%; bottom: 14%; height: 66%; filter: brightness(0.94); }
+.card__img--back + .card__img { left: 58%; }
+.card__tag {
+  position: absolute; left: var(--s-2); top: var(--s-2); z-index: 2; padding: 5px 8px;
+  font-size: var(--fs-xs); font-weight: 600; line-height: 1; background: var(--paper); box-shadow: inset 0 0 0 1px var(--label-ink);
+}
+.card__stamp { position: absolute; right: var(--s-3); top: var(--s-3); z-index: 2; }
+.card__add {
+  position: absolute; right: 0; bottom: 0; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center;
+  background: var(--paper); color: var(--label-ink); box-shadow: inset 0 0 0 1px var(--label-ink);
+  font: 400 26px/1 var(--mono); transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.card__add:hover, .card__add:focus-visible { background: var(--label-ink); color: var(--paper); }
+.card__add:active { transform: translateY(1px); }
+.card__body { display: grid; gap: 4px; padding: var(--s-3) var(--s-3) var(--s-4); flex: 1; align-content: start; }
+.card__name { font: 800 var(--fs-card-name)/1.02 var(--display); font-stretch: 100%; letter-spacing: -0.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card__link:focus-visible { outline: none; }
+.card:has(.card__link:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+.card__var { font-size: var(--fs-xs); line-height: 1.35; color: var(--ink); }
+.card__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--s-3); margin-top: var(--s-2); }
+.card__price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.card__kg { font-size: var(--fs-xs); color: var(--ink); }
+.card__rating { font-size: var(--fs-xs); white-space: nowrap; }
+.card__note { font-size: var(--fs-xs); line-height: 1.3; padding: 3px 6px; margin-top: 2px; justify-self: start; border: var(--rule); } /* bundle savings, computed from listed prices */
+.card:active .card__img { transform: translateY(1px); } /* the image, never the tile: a transform on the tile would trap the z-index 3 "+" under the card link's hit area on press */
+@media (hover: hover) {
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; z-index: 4; background: var(--label-ink); transform: scaleX(0); transform-origin: left; transition: transform var(--t-base) var(--ease-out); }
+  .card:hover::before { transform: scaleX(1); }
+  .card:hover .card__img { transform: scale(1.03); }
+  .card:hover:active .card__img { transform: translateY(1px) scale(1.03); }
+  .card:hover .card__img--plinth { transform: none; }
+}
+@media (min-width: 768px) {
+  .cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card__body { padding: var(--s-4) var(--s-4) var(--s-5); }
+  .card__stamp { right: var(--s-4); top: var(--s-4); }
+}
+/* Phones: a long badge ("without lecithin") wraps beside the stamp instead of running under it; names
+   get a third line (bundle names never cut mid-word). */
+@media (max-width: 767px) { .card__tag { max-width: calc(100% - var(--stamp-s-w) - 28px); white-space: normal; line-height: 1.15; } .card__name { -webkit-line-clamp: 3; } }
+@media (prefers-reduced-motion: reduce) { .card__img, .card::before, .card__add { transition: none; } }
+
+/* Card links to pages outside the preview (data-unbuilt → a toast): a small mono note at the tile's bottom-left, on
+   hover / keyboard focus; always shown on touch screens, where there is no hover to announce it (CRO W2). */
+.card__pv { position: absolute; left: var(--s-2); bottom: var(--s-2); z-index: 2; padding: 3px 6px; font-size: 13px; line-height: 1.1; color: var(--ink-2); background: color-mix(in oklab, var(--paper) 82%, transparent); opacity: 0; transition: opacity var(--t-fast) linear; pointer-events: none; }
+.card:hover .card__pv, .card:focus-within .card__pv { opacity: 1; }
+/* touch: no always-on "Preview only" (clutter on every card); the toast + title explain unbuilt pages */
+
+/* ---------- Neutral pouch outline (lib/components/pouch-soon.js): a pack with no photo of its own ---------- */
+.soon { overflow: visible; }
+.soon__body { fill: color-mix(in oklab, var(--unflav) 70%, #fff); stroke: var(--label-ink); stroke-width: 1.25px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.soon__seal { fill: color-mix(in oklab, var(--unflav) 80%, var(--label-ink) 8%); stroke: var(--label-ink); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.soon__label { fill: var(--paper); stroke: var(--label-ink); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0.9; }
+.card__soon { position: absolute; left: 50%; bottom: 9%; height: 72%; aspect-ratio: 240 / 259; translate: -50% 0; display: grid; place-items: center; }
+.card__soon-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card__soon-l { position: relative; margin-top: 18%; max-width: 54%; padding: 0; font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; color: var(--label-ink); }
+/* The line sits inside the outline's paper label box (x 52-188 of 240 = 57 % wide), at every width. */
+@media (min-width: 1024px) { .card__soon-l { font-size: 13px; } }
+
+/* ---------- Trust strip: one ruled strip, four facts; a 2 x 2 ruled grid on phones, one row from 768 px ---------- */
+.trust {
+  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none;
+  border-block: var(--rule); background: var(--paper); font-family: var(--mono);
+}
+.trust__i { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; min-height: 56px; padding: 10px var(--s-4); }
+.trust__i:nth-child(even) { border-left: var(--rule); }
+.trust__i:nth-child(n + 3) { border-top: var(--rule); }
+.trust__k { font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.trust__i--tests .trust__k { font-size: 13px; }
+@media (min-width: 768px) {
+  .trust { display: flex; justify-content: space-between; }
+  .trust__i { flex: 1 1 0; flex-wrap: nowrap; justify-content: center; min-height: 64px; padding: 8px var(--s-4); text-align: center; border-top: 0 !important; }
+  .trust__i + .trust__i { border-left: var(--rule); }
+  .trust__i:first-child { justify-content: flex-start; flex-grow: 1.25; }
+  .trust__i:last-child { justify-content: flex-end; }
+  .trust__k { font-size: var(--fs-sm); }
+  .trust__i--tests .trust__k { font-size: var(--fs-base); white-space: nowrap; }
+}
+
+/* ---------- Sticky phone bars (home / collection slim bar; PDP split bar). Hidden until JS shows them. ---------- */
+.sbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-nav) - 1);
+  background: var(--paper); border-top: var(--rule); padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(0); transition: transform 300ms var(--ease-out);
+}
+html.js .sbar:not(.is-on) { transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s 300ms; }
+.sbar__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; min-height: var(--bar-h); padding: 8px var(--gutter); }
+.sbar--pdp .sbar__in { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.sbar .btn { min-height: 48px; padding: 0 var(--s-4); font-size: var(--fs-xs); white-space: nowrap; }
+.sbar__order, .sbar__add { overflow: hidden; text-overflow: ellipsis; }
+.sbar__add:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (min-width: 768px) { .sbar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sbar { transition: none; } }
+
+/* Desktop PDP: the sticky label strip under the header (thumb · title · price · stamp · Add to bag) */
+.pstrip {
+  position: fixed; left: 0; right: 0; top: 0; z-index: calc(var(--z-nav) - 1); display: none;
+  background: var(--paper); border-bottom: var(--rule);
+  transform: translateY(var(--strip-y, 0)); transition: transform var(--t-base) var(--ease-out);
+}
+html.js .pstrip:not(.is-on) { transform: translateY(-110%); visibility: hidden; transition: transform var(--t-base) var(--ease-out), visibility 0s var(--t-base); }
+.pstrip__in { display: flex; align-items: center; gap: var(--s-4); min-height: 64px; }
+.pstrip__thumb { width: 44px; height: 44px; flex: none; border: var(--rule); background: #fff; object-fit: cover; }
+.pstrip__t { display: grid; min-width: 0; line-height: 1.2; }
+.pstrip__n { font: 600 var(--fs-sm)/1.2 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pstrip__v { font-size: var(--fs-xs); font-family: var(--mono); }
+.pstrip__p { margin-left: auto; font-size: 22px; }
+.pstrip__stamp { margin: 0 var(--s-3); }
+.pstrip .btn { min-height: 48px; }
+.pstrip .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (min-width: 768px) { .pstrip { display: block; } }
+@media (prefers-reduced-motion: reduce) { .pstrip { transition: none; } }
+
+/* ---------- Bag drawer (lib/bag.js) and search (lib/search.js): the menu sheet's language ---------- */
+.bag, .srch { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.bag[hidden], .srch[hidden] { display: none; }
+.bag__scrim, .srch__scrim { position: absolute; inset: 0; background: rgb(17 17 17 / 0.4); opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.bag__panel {
+  position: absolute; inset: 0 0 0 auto; width: min(100%, 440px); display: flex; flex-direction: column;
+  background: var(--paper); color: var(--label-ink); border-left: var(--rule); outline: none;
+  transform: translateX(100%); transition: transform 300ms var(--ease-out);
+}
+.bag.is-open .bag__scrim, .srch.is-open .srch__scrim { opacity: 1; }
+.bag.is-open .bag__panel { transform: none; }
+.bag__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding: 0 var(--s-4) 0 var(--gutter); border-bottom: var(--rule); flex: none; }
+.bag__h { font-size: var(--fs-base); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.bag__n { padding: 2px 7px; background: var(--label-ink); color: var(--paper); font-size: var(--fs-xs); }
+.bag__list { margin: 0; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; }
+.bag__item { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: var(--rule); align-items: start; }
+.bag__thumb { display: block; width: 72px; aspect-ratio: 4 / 5; background: var(--metal); border: var(--rule); overflow: hidden; }
+.bag__thumb img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 90%; padding: 8% 6% 6%; }
+.bag__body { display: grid; gap: 4px; min-width: 0; }
+.bag__name { font: 600 var(--fs-sm)/1.3 var(--mono); }
+.bag__var { font-size: var(--fs-xs); }
+.bag__end { display: grid; gap: 6px; justify-items: end; text-align: right; }
+.bag__rm { font-size: var(--fs-xs); min-height: 32px; }
+.bag__empty { padding: var(--s-6) var(--gutter); font-size: var(--fs-sm); }
+.bag__empty[hidden] { display: none; }
+.bag__foot { flex: none; display: grid; gap: var(--s-3); padding: var(--s-4) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom)); border-top: var(--rule-2); background: var(--paper); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--fs-sm); font-weight: 600; }
+.bag__policy { font-size: var(--fs-xs); }
+.bag__checkout { min-height: 52px; }
+.bag__checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+.bag__note { font-size: var(--fs-xs); color: var(--ink); }
+.qty { display: inline-flex; align-items: center; margin-top: 4px; border: var(--rule); }
+.qty__b { width: 40px; height: 36px; display: grid; place-items: center; font: 400 18px/1 var(--mono); }
+.qty__b:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty__n { min-width: 32px; text-align: center; font-size: var(--fs-sm); font-weight: 600; border-inline: var(--rule); line-height: 36px; }
+.bag__item.is-new { animation: bag-new 600ms var(--ease-out) both; }
+@keyframes bag-new { from { background: var(--metal); } to { background: transparent; } }
+
+.srch__panel {
+  position: absolute; inset: 0 0 auto 0; max-height: 100%; display: flex; flex-direction: column;
+  background: var(--paper); border-bottom: var(--rule-2);
+  transform: translateY(-100%); transition: transform 280ms var(--ease-out);
+}
+.srch.is-open .srch__panel { transform: none; }
+.srch__bar { display: flex; align-items: center; gap: var(--s-3); height: var(--header-h); border-bottom: var(--rule); }
+.srch__icon { width: 22px; height: 22px; flex: none; }
+.srch__in { flex: 1 1 auto; min-width: 0; height: 44px; border: 0; background: transparent; font-size: 16px; }
+.srch__in::-webkit-search-cancel-button { -webkit-appearance: none; }
+.srch__in:focus-visible { outline: none; }
+.srch__bar:focus-within { box-shadow: inset 0 -2px 0 var(--label-ink); }
+.srch__status { padding-block: var(--s-3); font-size: var(--fs-xs); }
+.cards--search { overflow-y: auto; max-height: calc(100svh - 120px); border-top: 0; align-content: start; }
+.cards--search:empty { display: none; }
+@media (min-width: 768px) {
+  .cards--search { grid-template-columns: repeat(4, minmax(0, 1fr)); max-height: calc(100svh - 140px); }
+}
+@media (prefers-reduced-motion: reduce) { .bag__panel, .bag__scrim, .srch__panel, .srch__scrim { transition: none; } .bag__item.is-new { animation: none; } }
+
+/* ---------- Footer: the one list of what the brand still needs to confirm (owner decision 3, V2) ---------- */
+.ffoot__needs { margin-top: var(--s-5); border-top: var(--rule); padding-top: var(--s-4); font-family: var(--mono); }
+.ffoot__needs summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-sm); font-weight: 600; }
+.ffoot__needs summary::-webkit-details-marker { display: none; }
+.ffoot__needs summary::before { content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border: var(--rule); font-size: var(--fs-sm); }
+.ffoot__needs[open] summary::before { content: "−"; }
+.ffoot__needs summary .needs-input { font-size: var(--fs-xs); }
+.ffoot__needs ol { margin: var(--s-3) 0 0; padding: 0 0 0 1.6em; display: grid; gap: 6px; font-size: var(--fs-xs); line-height: 1.45; max-width: 64rem; }
+@media (min-width: 768px) { .ffoot__needs ol { grid-template-columns: 1fr 1fr; column-gap: var(--s-7); } }

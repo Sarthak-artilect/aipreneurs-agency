@@ -1,0 +1,15 @@
+/* Recently viewed + next step + help (§5 Product row 9). The next-step panel sits on the laundry ground. */
+.prc__in { display: grid; gap: var(--s-7); }
+.prc__rv[hidden] { display: none; }
+.prc__h { margin-bottom: var(--s-4); }
+.prc .prc__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 46%); gap: var(--s-3); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
+.prc__rail::-webkit-scrollbar { display: none; }
+.prc__rail > * { scroll-snap-align: start; }
+@media (min-width: 768px) { .prc .prc__rail { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; } }
+.prc__next { display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-6) var(--s-5); border-radius: var(--radius-card); background: var(--haze); color: var(--room-ink); }
+.prc__k { font: 600 var(--fs-sm)/1 var(--mono); }
+.prc__line { font: 400 var(--fs-h3)/1.1 var(--display); }
+.prc__ctas { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.prc__ctas .btn--ghost { border-color: var(--room-ink); color: var(--room-ink); }
+.prc__help { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
+.prc__share { font-size: var(--fs-sm); }

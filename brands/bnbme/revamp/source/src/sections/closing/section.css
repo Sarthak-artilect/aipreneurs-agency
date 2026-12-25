@@ -1,0 +1,9 @@
+/* Pick your dates (plan row `closing`, 0.32 screen; phone 272 px): the hero's search over a dusk strip of the Palm home, proof beside the button. */
+.close { max-width: var(--max); margin: 0 auto; padding: 24px 0 24px; }
+.close__h { padding-inline: var(--gutter); font: 600 30px/34px var(--display); }
+.close__strip { height: 80px; margin-top: 10px; background: var(--lqip, var(--shade)) center / cover; overflow: hidden; }
+.close__strip img { width: 100%; height: 100%; object-fit: cover; }
+.close .hsearch__row { gap: 10px; }
+.close .hsearch__go { flex: 1 1 52%; }
+.close__rate { flex: 1 1 40%; font: 520 14px/18px var(--body); font-stretch: 87%; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .close { padding-block: var(--s-8); } .close .hsearch { max-width: 720px; margin-inline: auto; } .close__h { text-align: center; } .close__strip { height: 160px; } }

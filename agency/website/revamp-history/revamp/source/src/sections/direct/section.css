@@ -1,0 +1,58 @@
+/* Direct (§5 contact row 4): four lines, tap to act. The fallback under the form, so smaller than the questions. */
+.direct { padding: var(--section-y) var(--gutter); background: var(--bg); }
+.direct__inner { max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-6); }
+.direct__title { color: var(--accent-line); font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .08em; }
+.direct__addr { font-style: normal; }
+.direct__list { display: grid; }
+.direct__row { position: relative; }
+.direct__link {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: center; gap: var(--s-5);
+  padding: clamp(18px, 2vw, 32px) 0; color: #fff;
+}
+.direct__label { color: var(--ink-dim); }
+.direct__value { display: block; overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
+.direct__text {
+  display: inline-block; transform-origin: 0 100%;
+  font: 600 clamp(28px, 3.2vw, 52px)/1 var(--display); letter-spacing: -0.025em; overflow-wrap: anywhere;
+  transition: color var(--t-fast) var(--ease-out);
+}
+.direct__text--num { font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+.direct__text { font-variant-numeric: tabular-nums; }
+.direct__acts { display: flex; gap: var(--s-3); align-items: center; }
+.direct__act {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-4);
+  border: 1px solid rgb(255 255 255 / .24); border-radius: var(--radius-pill); color: #fff;
+  font: 500 var(--fs-sm)/1 var(--body);
+  transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.direct__act .direct__arrow, .direct__icon { width: 18px; height: 18px; color: var(--metal); flex: none; }
+.direct__act:hover, .direct__act:focus-visible { border-color: var(--metal); color: var(--metal); }
+.direct__act:hover .direct__arrow { transform: translateX(4px); }
+.direct__act:active { transform: scale(.97); }
+.direct__arrow { width: clamp(22px, 2.2vw, 36px); height: auto; color: var(--metal); transition: transform var(--t-base) var(--ease-out); }
+.direct__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgb(255 255 255 / .2); transform-origin: 0 50%; }
+a.direct__link:hover .direct__text, a.direct__link:focus-visible .direct__text { color: var(--metal); }
+a.direct__link:hover .direct__text--num { font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+.direct__text { font-variant-numeric: tabular-nums; }
+.direct__acts { display: flex; gap: var(--s-3); align-items: center; }
+.direct__act {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-4);
+  border: 1px solid rgb(255 255 255 / .24); border-radius: var(--radius-pill); color: #fff;
+  font: 500 var(--fs-sm)/1 var(--body);
+  transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.direct__act .direct__arrow, .direct__icon { width: 18px; height: 18px; color: var(--metal); flex: none; }
+.direct__act:hover, .direct__act:focus-visible { border-color: var(--metal); color: var(--metal); }
+.direct__act:hover .direct__arrow { transform: translateX(4px); }
+.direct__act:active { transform: scale(.97); }
+.direct__arrow { transform: translateX(10px); }
+a.direct__link:active { transform: scale(.99); }
+a.direct__link:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 767px) {
+  .direct__link { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-4); padding: var(--s-5) 0; min-height: 64px; }
+  .direct__label { grid-column: 1 / -1; }
+  .direct__text { font-size: 6.4vw; }
+  .direct__acts { grid-column: 1 / -1; }
+  .direct__act { flex: 1 1 0; justify-content: center; }
+}

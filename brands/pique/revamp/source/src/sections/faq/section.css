@@ -1,0 +1,31 @@
+/* #10 FAQ (New Leaf): sticky title (desktop), accordion rows >= 56 px, one open at a time. */
+.fq__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.fq__list { border-top: 1px solid var(--line); }
+.fq__item { border-bottom: 1px solid var(--line); }
+.fq__q {
+  width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 2px;
+  font: 600 17px/1.35 var(--body); color: var(--ink); text-align: left;
+}
+.fq__q:focus-visible { box-shadow: var(--ring); border-radius: 8px; }
+@media (hover: hover) { .fq__q:hover { color: var(--fern); } }
+.fq__ic { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); transition: background-color var(--t-state) var(--ease), border-color var(--t-state) var(--ease); }
+.fq__ic::before, .fq__ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.8px; margin: -0.9px 0 0 -6px; border-radius: 2px; background: var(--ink); transition: transform var(--t-row) var(--ease); }
+.fq__ic::after { transform: rotate(90deg); }
+.fq__item.is-open .fq__ic { background: var(--mist); border-color: var(--ink-soft); }
+.fq__item.is-open .fq__ic::after { transform: rotate(0deg); }
+.fq__a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--t-row) var(--ease), visibility 0s linear var(--t-row); }
+.fq__item.is-open .fq__a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--t-row) var(--ease), visibility 0s; }
+.fq__ai { min-height: 0; overflow: hidden; }
+.fq__ai > :first-child { padding-top: 2px; }
+.fq__ai > :last-child { padding-bottom: 18px; }
+.fq__ai p { font-size: 16px; line-height: 1.5; color: var(--ink); }
+.fq__ai p + p { margin-top: 8px; }
+.fq__ai .needs-input { font-size: 14px; }
+@media (min-width: 768px) {
+  .fq__q { min-height: 68px; font-size: 19px; }
+}
+@media (min-width: 1024px) {
+  .fq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 64px; align-items: start; }
+  .fq__h { position: sticky; top: 112px; }
+  .fq__q { font-size: 20px; }
+}

@@ -1,0 +1,801 @@
+{
+ "home": {
+  "pageH": 10130,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://kasa.com/properties/mint-house-nashville-marathon-village-by-kasa",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Mint House Nashville Marathon Village by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-the-maverick-pittsburgh",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "The Maverick by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/stile-downtown-los-angeles-by-kasa",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "STILE Downtown Los Angeles"
+   },
+   {
+    "h": "https://kasa.com/properties/mint-house-menlo-park-by-kasa",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Mint House Menlo Park by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/mint-house-at-70-pine-by-kasa-new-york-city",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Mint House 70 Pine by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-little-italy-san-diego",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Little Italy San Diego"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Lantern Lower East Side"
+   },
+   {
+    "h": "https://kasa.com/properties/mint-house-washington-dc-downtown-by-kasa",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Mint House Washington DC Downtown by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-boston-at-fenway",
+    "top": 0,
+    "bottom": 844,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Boston at Fenway"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-el-paseo-miami-beach",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa El Paseo Miami Beach"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-la-flora-miami-beach",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa La Flora Miami Beach"
+   },
+   {
+    "h": "https://kasa.com/properties/city-center-hotel-by-kasa-long-beach",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "City Center Hotel by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-wellington-south-florida",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Wellington South Florida"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-at-cortland-hollywood-ft-lauderdale",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Hollywood Ft. Lauderdale"
+   },
+   {
+    "h": "https://kasa.com/properties/mint-house-tampa-downtown-by-kasa",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Mint House Tampa Downtown by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-wynwood-miami",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Wynwood Miami"
+   },
+   {
+    "h": "https://kasa.com/properties/mint-house-st-petersburg-downtown-by-kasa",
+    "top": 1116,
+    "bottom": 1396,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Mint House St. Petersburg by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/boardwalk-suites-and-residences-by-kasa-traverse-city",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Boardwalk Suites and Residences by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-union-station-denver",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Union Station Denver"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-freemorewest-charlotte",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa FreeMoreWest Charlotte"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-archive-reno-tahoe",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Archive Reno-Tahoe"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-magnificent-mile-chicago",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Magnificent Mile Chicago"
+   },
+   {
+    "h": "https://kasa.com/properties/the-frenchmen-new-orleans-by-kasa",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "The Frenchmen New Orleans by Kasa Living"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-capitol-hill-downtown-nashville",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Capitol Hill Downtown Nashville"
+   },
+   {
+    "h": "https://kasa.com/properties/the-eighteen-by-kasa-nashville",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "The Eighteen by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-at-artisan-music-row-nashville",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa at Artisan Music Row Nashville"
+   },
+   {
+    "h": "https://kasa.com/properties/studio-haus-east-6th-austin-by-kasa-hotel",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Studio Haus East 6th Austin by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-2nd-street-austin",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa 2nd Street Austin"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-capitol-hill-seattle",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Capitol Hill Seattle"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-jules-savannah",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Jules Savannah"
+   },
+   {
+    "h": "https://kasa.com/properties/the-bell-athens-by-kasa",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "The Bell Athens by Kasa Living"
+   },
+   {
+    "h": "https://kasa.com/properties/the-clyde-hotel-portland-by-kasa",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "The Clyde Hotel Portland by Kasa Living"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-altmayer-savannah",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Altmayer Savannah"
+   },
+   {
+    "h": "https://kasa.com/properties/the-skowhegan-by-kasa",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "The Skowhegan by Kasa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-la-monarca-san-francisco",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa La Monarca San Francisco"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-the-hotel-castro-san-francisco",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "The Hotel Castro San Francisco"
+   },
+   {
+    "h": "https://kasa.com/properties/the-dexter-elk-rapids-hotel-by-kasa",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Dexter Hotel"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-south-loop-chicago",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa South Loop Chicago"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lady-bird-lake-austin",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Lady Bird Lake Austin"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-downtown-des-moines",
+    "top": 1435,
+    "bottom": 1715,
+    "w": 280,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Downtown Des Moines"
+   }
+  ],
+  "firstCardTop": 0,
+  "controls": {
+   "dates": null,
+   "guests": null,
+   "bedrooms": null,
+   "price": null,
+   "area": null,
+   "map": null,
+   "sort": null,
+   "filter": null
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 1058,
+      "vtop": 1058,
+      "fixed": false,
+      "text": "Big night out"
+     },
+     {
+      "top": 1436,
+      "vtop": 1436,
+      "fixed": false,
+      "text": "Big night out"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 1851,
+      "vtop": 1851,
+      "fixed": false,
+      "text": "Check in and stay, simplified"
+     },
+     {
+      "top": 3165,
+      "vtop": 3165,
+      "fixed": false,
+      "text": "Best place to stay in lower Manhattan. The place was huge compared to "
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://kasa.com/"
+ },
+ "res": {
+  "pageH": 5881,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://kasa.com/properties/mint-house-at-70-pine-by-kasa-new-york-city",
+    "top": 490,
+    "bottom": 1007,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Mint House 70 Pine by Kasa images: Image 1 of 5 Apartment Mint House 70 Pine by Kasa Coworking space Pet friendly Luggage storage 9.5 Except"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les",
+    "top": 1031,
+    "bottom": 1547,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Kasa Lantern Lower East Side images: Image 1 of 5 Apartment Kasa Lantern Lower East Side Pet friendly Luggage storage Front desk (set hours)"
+   }
+  ],
+  "firstCardTop": 490,
+  "controls": {
+   "dates": null,
+   "guests": null,
+   "bedrooms": null,
+   "price": null,
+   "area": {
+    "top": 63,
+    "text": "New York City, NY"
+   },
+   "map": {
+    "top": 135,
+    "text": "Map"
+   },
+   "sort": null,
+   "filter": {
+    "top": 378,
+    "text": "Filters"
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 783,
+      "vtop": 783,
+      "fixed": false,
+      "text": "5037 reviews"
+     },
+     {
+      "top": 1323,
+      "vtop": 1323,
+      "fixed": false,
+      "text": "1449 reviews"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 838,
+      "vtop": 838,
+      "fixed": false,
+      "text": "Mint House 70 Pine by Kasa blends style and function in Manhattan’s Fi"
+     },
+     {
+      "top": 959,
+      "vtop": 959,
+      "fixed": false,
+      "text": "Add dates for prices"
+     },
+     {
+      "top": 1378,
+      "vtop": 1378,
+      "fixed": false,
+      "text": "Experience New York like never before at Kasa Lower East Side. Our pro"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://kasa.com/locations/new-york-city-ny"
+ },
+ "list": {
+  "pageH": 10928,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les/room-types/63505309f066f8627648cb6a",
+    "top": 1294,
+    "bottom": 1674,
+    "w": 300,
+    "priced": false,
+    "price": null,
+    "txt": "2 Bedroom Penthouse | King and Queen images: Image 1 of 13 2 Bedroom Penthouse | King and Queen 4 guests 1 king bed 1 queen bed Check availa"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les/room-types/63505309f066f8627648cb60",
+    "top": 1294,
+    "bottom": 1674,
+    "w": 300,
+    "priced": false,
+    "price": null,
+    "txt": "1 Bedroom Penthouse | King images: Image 1 of 8 1 Bedroom Penthouse | King 2 guests 1 king bed 1 bathroom Check availability"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les/room-types/63505309f066f8627648cb66",
+    "top": 1294,
+    "bottom": 1674,
+    "w": 300,
+    "priced": false,
+    "price": null,
+    "txt": "Queen Room images: Image 1 of 10 Queen Room 2 guests 1 queen bed 1 bathroom Check availability"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les/room-types/64a2f198b0352a47ee801cee",
+    "top": 1294,
+    "bottom": 1674,
+    "w": 300,
+    "priced": false,
+    "price": null,
+    "txt": "King Room with Spa Tub images: Image 1 of 7 King Room with Spa Tub 2 guests 1 king bed 1 bathroom Check availability"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les/room-types/63505309f066f8627648cb70",
+    "top": 1294,
+    "bottom": 1674,
+    "w": 300,
+    "priced": false,
+    "price": null,
+    "txt": "King Room images: Image 1 of 10 King Room 2 guests 1 king bed 1 bathroom Check availability"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les/room-types/67a50896647fe8722ae3e20d",
+    "top": 1294,
+    "bottom": 1674,
+    "w": 300,
+    "priced": false,
+    "price": null,
+    "txt": "2 x Queen Room images: Image 1 of 10 2 x Queen Room 4 guests 2 apartments 2 queen beds Check availability"
+   },
+   {
+    "h": "https://kasa.com/properties/kasa-lantern-les/reviews",
+    "top": 4101,
+    "bottom": 4637,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Reviews 9.3 Excellent • 1449 reviews Skip slider: Guest reviews Chris Frago • Aug 21, 2026 Google Business 10/10 Exceptional Amazing locatio"
+   }
+  ],
+  "f": {
+   "dates": {
+    "inflow": [
+     {
+      "top": 1245,
+      "vtop": 1245,
+      "fixed": false,
+      "text": "Dates"
+     },
+     {
+      "top": 2306,
+      "vtop": 2306,
+      "fixed": false,
+      "text": "Check-in time"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 593,
+      "vtop": 593,
+      "fixed": false,
+      "text": "See apartments"
+     },
+     {
+      "top": 1624,
+      "vtop": 1624,
+      "fixed": false,
+      "text": "Check availability"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 494,
+      "vtop": 494,
+      "fixed": false,
+      "text": "9.3 Excellent"
+     },
+     {
+      "top": 494,
+      "vtop": 494,
+      "fixed": false,
+      "text": "1449 reviews"
+     }
+    ],
+    "fixed": []
+   },
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "price": {
+    "inflow": [
+     {
+      "top": 3393,
+      "vtop": 3393,
+      "fixed": false,
+      "text": "Refundable hold of up to $250"
+     }
+    ],
+    "fixed": []
+   },
+   "night": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 494,
+      "vtop": 494,
+      "fixed": false,
+      "text": "1449 reviews"
+     },
+     {
+      "top": 4182,
+      "vtop": 4182,
+      "fixed": false,
+      "text": "1449 reviews"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 3279,
+      "vtop": 3279,
+      "fixed": false,
+      "text": "Entrance has 7 stairs to the guest elevator"
+     },
+     {
+      "top": 3331,
+      "vtop": 3331,
+      "fixed": false,
+      "text": "Elevator access to all guest floors"
+     },
+     {
+      "top": 3461,
+      "vtop": 3461,
+      "fixed": false,
+      "text": "reservations@kasa.com"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 706,
+      "vtop": 706,
+      "fixed": false,
+      "text": "Experience New York like never before at Kasa Lower East Side. Our pro"
+     },
+     {
+      "top": 2309,
+      "vtop": 2309,
+      "fixed": false,
+      "text": "Check-in time"
+     },
+     {
+      "top": 2416,
+      "vtop": 2416,
+      "fixed": false,
+      "text": "Request early check-in during your online check-in ahead of your arriv"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 1626,
+      "vtop": 1626,
+      "fixed": false,
+      "text": "Check availability"
+     },
+     {
+      "top": 1626,
+      "vtop": 1626,
+      "fixed": false,
+      "text": "Check availability"
+     },
+     {
+      "top": 1626,
+      "vtop": 1626,
+      "fixed": false,
+      "text": "Check availability"
+     }
+    ],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 3395,
+      "vtop": 3395,
+      "fixed": false,
+      "text": "Refundable hold of up to $250"
+     },
+     {
+      "top": 4324,
+      "vtop": 4324,
+      "fixed": false,
+      "text": "(Translated by Google) Very well located, with several subway lines le"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://kasa.com/properties/kasa-lantern-les"
+ }
+}

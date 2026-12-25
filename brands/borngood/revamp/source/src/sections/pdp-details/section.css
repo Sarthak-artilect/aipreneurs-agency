@@ -1,0 +1,34 @@
+/* Details + ingredients (§5 Product row 5): two claims side by side on the sky tint, native accordions on paper. */
+.pdt__in { display: grid; gap: var(--s-6); }
+.pdt__head { display: grid; gap: var(--s-3); max-width: 50rem; }
+.pdt__kicker { font: 600 var(--fs-sm)/1.3 var(--mono); color: var(--ink-soft); }
+.pdt__why { font: 400 var(--fs-lg)/1.55 var(--body); }
+.pdt__proof { display: grid; gap: var(--s-3); }
+.pdt__claim { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5); border-radius: var(--radius-card); background: color-mix(in oklab, var(--sky) 50%, var(--paper)); font: 400 var(--fs-base)/1.55 var(--body); }
+.pdt__ck { font: 650 var(--fs-sm)/1.2 var(--body); color: var(--navy); }
+.pdt__big { font: 400 clamp(32px, 3vw + 14px, 52px)/1 var(--display); color: var(--navy); }
+.pdt__cert { font-size: var(--fs-sm); }
+@media (min-width: 768px) { .pdt__proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pdt__cert { grid-column: 1 / -1; } }
+.pdt__acc { border-top: 1px solid var(--accent-line); }
+.pdt__d { border-bottom: 1px solid var(--accent-line); }
+.pdt__s { display: flex; align-items: center; gap: var(--s-3); min-height: 64px; cursor: pointer; list-style: none; font: 400 var(--fs-h4)/1.2 var(--display); }
+.pdt__s::-webkit-details-marker { display: none; }
+.pdt__s::after { content: "+"; margin-left: auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bottle); font: 500 20px/1 var(--body); }
+.pdt__d[open] > .pdt__s::after { content: "−"; }
+.pdt__n { font: 500 var(--fs-sm)/1 var(--mono); color: var(--ink-soft); }
+.pdt__b { display: grid; gap: var(--s-3); padding-bottom: var(--s-5); font: 400 var(--fs-base)/1.55 var(--body); max-width: 60rem; }
+.pdt__b ul { padding-left: 1.2em; }
+.pdt__tw { padding-bottom: var(--s-5); }
+.pdt__t { width: 100%; border-collapse: collapse; font: 400 var(--fs-sm)/1.45 var(--body); }
+.pdt__t th, .pdt__t td { padding: 10px 8px; text-align: left; vertical-align: top; border-top: 1px solid var(--accent-line); }
+.pdt__t thead th { font: 600 var(--fs-sm)/1.2 var(--mono); color: var(--ink-soft); border-top: 0; }
+.pdt__t tbody th { font-weight: 700; }
+/* phones: each ingredient becomes a small block (name, then derived from · purpose), no sideways scroll */
+@media (max-width: 767px) {
+  .pdt__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pdt__t tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--accent-line); }
+  .pdt__t th, .pdt__t td { display: block; padding: 0; border: 0; }
+  .pdt__t td:nth-of-type(1) { color: var(--ink-soft); }
+  .pdt__t td:nth-of-type(1)::before { content: "from "; }
+}
+@media (min-width: 1024px) { .pdt__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-8); } .pdt__head { grid-row: span 2; align-self: start; } }

@@ -1,0 +1,23 @@
+/* #9 Plans (New Leaf): three equal cards on the mist panel, one CTA under them. */
+.pl__head { max-width: 640px; }
+.pl__cards { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.pl__card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 16px 18px 18px; box-shadow: none; }
+.pl__n { font-size: 15px; color: var(--fern); }
+.pl__name { font: 650 22px/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.pl__price { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 14px; font: 500 15px/1.4 var(--body); color: var(--ink-soft); }
+.pl__price .needs-input { font-size: 14px; }
+.pl__cta { margin-top: 22px; }
+.pl__cta .btn { width: 100%; }
+/* Secondary (outline) at every width: #8's solid ask is less than a screen above it (phone and desktop), and the
+   sticky bar / header keeps the one solid ask on this screen (fix rounds 1–2). */
+.pl .pl__btn { background: var(--page); color: var(--ink); border: 1.5px solid var(--ink); }
+.pl .pl__btn .btn__leaf { display: none; }
+@media (hover: hover) { .pl .pl__btn:hover { background: var(--mist); border-color: var(--ink); } }
+@media (min-width: 768px) {
+  .pl__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .pl__card { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 28px; }
+  .pl__name { font-size: 26px; }
+  .pl__price { margin-top: 18px; }
+  .pl__cta { display: flex; justify-content: center; margin-top: 36px; }
+  .pl__cta .btn { width: auto; }
+}

@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "new-leaf",
+    "name": "A. New Leaf",
+    "idea": "The leaf grows up: crisp white and cool mint, pine ink, and one spearmint 'sprout' that marks every comment Pique has answered.",
+    "fit": "Keeps the only brand asset Pique owns (the green leaf, brand.json visual.logo) and its headline word 'growth' (brand.json headline), but moves green from acid lime (CreatorFlow, V1, V2) to a cool spearmint on white. Calm, trustworthy, reads like a tool you can connect your Instagram to.",
+    "colors": [
+      {
+        "name": "page",
+        "hex": "#FFFFFF",
+        "role": "Page background (bright, not paper)"
+      },
+      {
+        "name": "mist",
+        "hex": "#EDF6F0",
+        "role": "Section tint, comment window, toggle track"
+      },
+      {
+        "name": "ink",
+        "hex": "#0C2A20",
+        "role": "Pine ink: all text, primary button, toasts"
+      },
+      {
+        "name": "ink-soft",
+        "hex": "#4A6158",
+        "role": "Secondary copy, unmatched comments, input and chip borders"
+      },
+      {
+        "name": "line",
+        "hex": "#CFE0D6",
+        "role": "Hairlines and card borders (decorative only)"
+      },
+      {
+        "name": "sprout",
+        "hex": "#3BDE8E",
+        "role": "MATCH / DM SENT only: fill behind ink, never text on white"
+      },
+      {
+        "name": "fern",
+        "hex": "#05683F",
+        "role": "Links, step numerals, focus ring, logo leaf base"
+      },
+      {
+        "name": "needs",
+        "hex": "#8A5300",
+        "role": "[needs client input] text and dashed border (on #FFF4E0)"
+      }
+    ],
+    "fonts": {
+      "display": {
+        "family": "Funnel Display",
+        "weights": "500..800",
+        "use": "H1-H3, numerals",
+        "googleUrlFamilyParam": "Funnel+Display:wght@500..800",
+        "stack": "\"Funnel Display\", \"Funnel Display Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "latinKB": 17,
+        "preload": true
+      },
+      "body": {
+        "family": "Funnel Sans",
+        "weights": "400..600",
+        "use": "Body, UI, buttons",
+        "googleUrlFamilyParam": "Funnel+Sans:wght@400..600",
+        "stack": "\"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "latinKB": 16
+      },
+      "mono": {
+        "family": "Fragment Mono",
+        "weights": "400",
+        "use": "Keywords on chips, handles, SAMPLE tags, counters",
+        "googleUrlFamilyParam": "Fragment+Mono",
+        "stack": "\"Fragment Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "latinKB": 14
+      },
+      "budgetKB": 47
+    },
+    "typeScale": {
+      "desktop": {
+        "h1": {
+          "size": "76px",
+          "lh": "1.0",
+          "weight": 750,
+          "family": "display",
+          "tracking": "-0.03em"
+        },
+        "h2": {
+          "size": "52px",
+          "lh": "1.05",
+          "weight": 700,
+          "family": "display",
+          "tracking": "-0.025em"
+        },
+        "h3": {
+          "size": "26px",
+          "lh": "1.2",
+          "weight": 650,
+          "family": "display",
+          "tracking": "-0.01em"
+        },
+        "body": {
+          "size": "18px",
+          "lh": "1.55",
+          "weight": 400,
+          "family": "body"
+        },
+        "small": {
+          "size": "15px",
+          "lh": "1.45",
+          "weight": 500,
+          "family": "body"
+        }
+      },
+      "phone": {
+        "h1": {
+          "size": "40px",
+          "lh": "1.0",
+          "weight": 750,
+          "family": "display",
+          "tracking": "-0.03em"
+        },
+        "h2": {
+          "size": "34px",
+          "lh": "1.06",
+          "weight": 700,
+          "family": "display",
+          "tracking": "-0.02em"
+        },
+        "h3": {
+          "size": "22px",
+          "lh": "1.2",
+          "weight": 650,
+          "family": "display"
+        },
+        "body": {
+          "size": "16px",
+          "lh": "1.5",
+          "weight": 400,
+          "family": "body"
+        },
+        "small": {
+          "size": "14px",
+          "lh": "1.4",
+          "weight": 500,
+          "family": "body"
+        }
+      }
+    },
+    "radius": {
+      "sm": "8px",
+      "md": "14px",
+      "lg": "22px",
+      "pill": "999px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px",
+      "32px",
+      "48px",
+      "64px",
+      "96px",
+      "128px"
+    ],
+    "sectionY": "clamp(64px, 8vw, 128px)",
+    "shadow": {
+      "card": "0 1px 2px rgb(12 42 32 / 0.06), 0 12px 32px -16px rgb(12 42 32 / 0.22)",
+      "raised": "0 18px 48px -20px rgb(12 42 32 / 0.35)",
+      "toast": "0 10px 24px -10px rgb(12 42 32 / 0.45)"
+    },
+    "border": "1px solid #CFE0D6",
+    "accentMeaning": "Spearmint #3BDE8E = this comment matched and its DM was sent. It appears only as a fill behind pine ink (8.79:1) with a check and the words 'DM sent'; never on buttons, links or decoration.",
+    "components": {
+      "button": {
+        "bg": "#0C2A20",
+        "fg": "#FFFFFF",
+        "border": "1px solid #0C2A20",
+        "radius": "999px",
+        "height": "52px",
+        "padding": "0 28px",
+        "font": "600 17px/1 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "hoverBg": "#05683F",
+        "focus": "0 0 0 3px #FFFFFF, 0 0 0 5px #05683F",
+        "icon": "leaf glyph left of the label, 16px, #3BDE8E"
+      },
+      "link": {
+        "bg": "transparent",
+        "fg": "#05683F",
+        "border": "none",
+        "radius": "0",
+        "font": "600 16px/1.4 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "textDecoration": "underline 2px #3BDE8E",
+        "underlineOffset": "5px",
+        "minHeight": "44px"
+      },
+      "chipIdle": {
+        "bg": "#FFFFFF",
+        "fg": "#0C2A20",
+        "border": "1.5px solid #4A6158",
+        "radius": "999px",
+        "height": "44px",
+        "padding": "0 18px",
+        "font": "400 15px/1 \"Fragment Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.06em"
+      },
+      "chipActive": {
+        "bg": "#3BDE8E",
+        "fg": "#0C2A20",
+        "border": "1.5px solid #0C2A20",
+        "radius": "999px",
+        "height": "44px",
+        "padding": "0 18px",
+        "font": "400 15px/1 \"Fragment Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.06em",
+        "prefix": "✓ "
+      },
+      "commentIdle": {
+        "bg": "#FFFFFF",
+        "fg": "#4A6158",
+        "border": "1px solid #CFE0D6",
+        "radius": "14px",
+        "padding": "10px 14px",
+        "handleFont": "400 14px/1.3 \"Fragment Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "handleColor": "#0C2A20",
+        "textFont": "400 15px/1.4 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      },
+      "commentMatched": {
+        "bg": "#DDF8EA",
+        "fg": "#0C2A20",
+        "border": "1px solid #3BDE8E",
+        "radius": "14px",
+        "padding": "10px 14px",
+        "boxShadow": "inset 4px 0 0 #3BDE8E",
+        "status": {
+          "bg": "#3BDE8E",
+          "fg": "#0C2A20",
+          "radius": "999px",
+          "font": "600 14px/1 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "label": "✓ DM sent"
+        },
+        "keyword": {
+          "bg": "#3BDE8E",
+          "fg": "#0C2A20",
+          "radius": "4px",
+          "padding": "0 4px"
+        }
+      },
+      "toast": {
+        "bg": "#0C2A20",
+        "fg": "#FFFFFF",
+        "border": "1px solid #0C2A20",
+        "radius": "14px",
+        "padding": "10px 14px",
+        "font": "600 14px/1.3 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "shadow": "0 10px 24px -10px rgb(12 42 32 / 0.45)",
+        "dot": "#3BDE8E",
+        "label": "DM sent · @handle"
+      },
+      "toggle": {
+        "bg": "#EDF6F0",
+        "fg": "#4A6158",
+        "border": "1.5px solid #4A6158",
+        "radius": "999px",
+        "height": "48px",
+        "padding": "3px",
+        "thumbBg": "#0C2A20",
+        "thumbFg": "#FFFFFF",
+        "thumbRadius": "999px",
+        "font": "600 15px/1 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      },
+      "tabIdle": {
+        "bg": "transparent",
+        "fg": "#4A6158",
+        "border": "1px solid #CFE0D6",
+        "radius": "14px",
+        "height": "48px",
+        "font": "600 16px/1.2 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      },
+      "tabActive": {
+        "bg": "#FFFFFF",
+        "fg": "#0C2A20",
+        "border": "1.5px solid #0C2A20",
+        "radius": "14px",
+        "height": "48px",
+        "font": "600 16px/1.2 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "numeral": "#05683F"
+      },
+      "tabProgress": {
+        "bg": "#CFE0D6",
+        "fg": "#05683F",
+        "border": "none",
+        "radius": "999px",
+        "height": "3px",
+        "note": "progress fill is fern (functional), not sprout (sprout = sent)"
+      },
+      "card": {
+        "bg": "#FFFFFF",
+        "fg": "#0C2A20",
+        "border": "1px solid #CFE0D6",
+        "radius": "22px",
+        "padding": "24px",
+        "shadow": "0 1px 2px rgb(12 42 32 / 0.06), 0 12px 32px -16px rgb(12 42 32 / 0.22)"
+      },
+      "input": {
+        "bg": "#FFFFFF",
+        "fg": "#0C2A20",
+        "border": "1.5px solid #4A6158",
+        "radius": "14px",
+        "height": "52px",
+        "padding": "0 16px",
+        "font": "400 16px/1 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "placeholder": "#4A6158",
+        "focus": "0 0 0 3px #FFFFFF, 0 0 0 5px #05683F",
+        "error": "#8A5300"
+      },
+      "sheet": {
+        "bg": "#FFFFFF",
+        "fg": "#0C2A20",
+        "border": "1px solid #CFE0D6",
+        "radius": "22px 22px 0 0",
+        "padding": "20px 20px calc(20px + env(safe-area-inset-bottom))",
+        "scrim": "rgb(12 42 32 / 0.40)",
+        "handle": "#CFE0D6"
+      },
+      "stickyBar": {
+        "bg": "rgb(255 255 255 / 0.94)",
+        "fg": "#0C2A20",
+        "border": "1px solid #CFE0D6",
+        "radius": "0",
+        "padding": "10px 16px calc(10px + env(safe-area-inset-bottom))",
+        "button": "same as button, width 100%"
+      },
+      "sampleTag": {
+        "bg": "#EDF6F0",
+        "fg": "#4A6158",
+        "border": "1px dashed #4A6158",
+        "radius": "6px",
+        "padding": "3px 8px",
+        "font": "400 14px/1 \"Fragment Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.06em",
+        "label": "SAMPLE"
+      },
+      "gap": {
+        "bg": "#FFF4E0",
+        "fg": "#8A5300",
+        "border": "1.5px dashed #8A5300",
+        "radius": "8px",
+        "padding": "2px 8px",
+        "font": "500 15px/1.4 \"Funnel Sans\", \"Funnel Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "label": "[needs client input]"
+      }
+    },
+    "motion": "Grow, don't bounce: ease cubic-bezier(.22,1,.36,1); 180 ms (state) / 320 ms (rows, toasts) / 600 ms (section entries); a match = sprout bar scales in from the left edge (scaleX) then the 'DM sent' pill fades up, 40 ms stagger, whole wave ≤ 280 ms.",
+    "hero": "White page, left column (45 %): mono eyebrow, pine H1 in Funnel Display 750, subhead, field, mono chips, pine pill CTA. Right (55 %): a mist comment window with white comment rows. Tap GUIDE: each match grows a spearmint bar from its left edge and flips to '✓ DM sent'; pine toasts stack bottom-right.",
+    "logo": "Keep the green leaf. Fill it with a fern → sprout gradient (#05683F → #3BDE8E) instead of the brief's lime (#C6F36B → #9FE03A, 1.3:1 on white). Wordmark in pine ink. Owner sign-off: light (tone shift only, same shape and hue family).",
+    "risk": "'Green again': the owner may read it as a V2 cousin even with no lime anywhere. Mint + white is common in fintech/health, and green next to DMs can recall WhatsApp. Spearmint is only 1.75:1 on white, so it must always sit behind ink with a check and words.",
+    "recommended": false
+  },
+  {
+    "id": "ping",
+    "name": "B. Ping",
+    "idea": "Pique is the ping of interest: one hot-pink notification badge lands on every comment Pique answers, on a bright white page set in loud, wide type.",
+    "fit": "The name says it (to pique = a sharp prick of interest) and creators live inside Instagram's notification moments. The pink ping is the phone-native signal for 'someone was answered' (brand.json how_it_works[1] 'instantly'). No rival, no earlier Pique version and no generic AI look uses pink; the green leaf stays as its complement.",
+    "colors": [
+      {
+        "name": "page",
+        "hex": "#FFFFFF",
+        "role": "Page background"
+      },
+      {
+        "name": "blush",
+        "hex": "#FFEFF5",
+        "role": "Section tint, comment window, toggle track (cool pink, not cream)"
+      },
+      {
+        "name": "ink",
+        "hex": "#25091D",
+        "role": "Aubergine ink: all text, primary button, toasts"
+      },
+      {
+        "name": "ink-soft",
+        "hex": "#6A5162",
+        "role": "Secondary copy, unmatched comments, input and chip borders"
+      },
+      {
+        "name": "line",
+        "hex": "#F0D5E2",
+        "role": "Hairlines and card borders (decorative only)"
+      },
+      {
+        "name": "ping",
+        "hex": "#FF2E93",
+        "role": "MATCH / DM SENT only: badge dot (3.46:1 on white) and fill behind ink (5.34:1)"
+      },
+      {
+        "name": "berry",
+        "hex": "#B5125C",
+        "role": "Links, focus ring, button hover, SAMPLE tag text"
+      },
+      {
+        "name": "leaf",
+        "hex": "#4A9A1E",
+        "role": "Logo leaf only (the brief's leaf, darkened to 3.54:1 on white)"
+      }
+    ],
+    "fonts": {
+      "display": {
+        "family": "Anybody",
+        "weights": "500..900",
+        "axes": "wdth 75..150",
+        "use": "H1-H3 set wide (font-stretch 108-125 %), chips, numerals at 75 %",
+        "googleUrlFamilyParam": "Anybody:wdth,wght@75..150,500..900",
+        "stack": "\"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "latinKB": 55,
+        "preload": true
+      },
+      "body": {
+        "family": "Familjen Grotesk",
+        "weights": "400..700",
+        "use": "Body, UI, inputs",
+        "googleUrlFamilyParam": "Familjen+Grotesk:wght@400..700",
+        "stack": "\"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "latinKB": 18
+      },
+      "budgetKB": 73
+    },
+    "typeScale": {
+      "desktop": {
+        "h1": {
+          "size": "80px",
+          "lh": "0.96",
+          "weight": 850,
+          "family": "display",
+          "stretch": "125%",
+          "tracking": "-0.02em"
+        },
+        "h2": {
+          "size": "54px",
+          "lh": "1.0",
+          "weight": 800,
+          "family": "display",
+          "stretch": "115%",
+          "tracking": "-0.015em"
+        },
+        "h3": {
+          "size": "26px",
+          "lh": "1.15",
+          "weight": 700,
+          "family": "display",
+          "stretch": "100%"
+        },
+        "body": {
+          "size": "18px",
+          "lh": "1.55",
+          "weight": 400,
+          "family": "body"
+        },
+        "small": {
+          "size": "15px",
+          "lh": "1.45",
+          "weight": 500,
+          "family": "body"
+        }
+      },
+      "phone": {
+        "h1": {
+          "size": "40px",
+          "lh": "1.0",
+          "weight": 850,
+          "family": "display",
+          "stretch": "112%",
+          "tracking": "-0.02em"
+        },
+        "h2": {
+          "size": "32px",
+          "lh": "1.05",
+          "weight": 800,
+          "family": "display",
+          "stretch": "108%"
+        },
+        "h3": {
+          "size": "21px",
+          "lh": "1.2",
+          "weight": 700,
+          "family": "display",
+          "stretch": "100%"
+        },
+        "body": {
+          "size": "16px",
+          "lh": "1.5",
+          "weight": 400,
+          "family": "body"
+        },
+        "small": {
+          "size": "14px",
+          "lh": "1.4",
+          "weight": 500,
+          "family": "body"
+        }
+      }
+    },
+    "radius": {
+      "sm": "10px",
+      "md": "18px",
+      "lg": "28px",
+      "pill": "999px",
+      "bubble": "18px 18px 18px 6px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "12px",
+      "16px",
+      "24px",
+      "32px",
+      "48px",
+      "72px",
+      "112px"
+    ],
+    "sectionY": "clamp(72px, 9vw, 136px)",
+    "shadow": {
+      "card": "0 1px 2px rgb(37 9 29 / 0.06), 0 14px 34px -18px rgb(37 9 29 / 0.28)",
+      "raised": "0 20px 50px -22px rgb(37 9 29 / 0.38)",
+      "toast": "0 12px 26px -12px rgb(37 9 29 / 0.5)"
+    },
+    "border": "1.5px solid #F0D5E2",
+    "accentMeaning": "Hot pink #FF2E93 = this comment was answered: a ping badge pops on the comment bubble and its edge turns pink. Pink is never a button, link or decoration, so a pink dot on the page always means 'a DM went out'.",
+    "components": {
+      "button": {
+        "bg": "#25091D",
+        "fg": "#FFFFFF",
+        "border": "1.5px solid #25091D",
+        "radius": "999px",
+        "height": "54px",
+        "padding": "0 28px",
+        "font": "800 17px/1 \"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontStretch": "110%",
+        "hoverBg": "#B5125C",
+        "focus": "0 0 0 3px #FFFFFF, 0 0 0 5px #B5125C"
+      },
+      "link": {
+        "bg": "transparent",
+        "fg": "#B5125C",
+        "border": "none",
+        "radius": "0",
+        "font": "600 16px/1.4 \"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "textDecoration": "underline 2px #FF2E93",
+        "underlineOffset": "5px",
+        "minHeight": "44px"
+      },
+      "chipIdle": {
+        "bg": "#FFFFFF",
+        "fg": "#25091D",
+        "border": "1.5px solid #6A5162",
+        "radius": "999px",
+        "height": "44px",
+        "padding": "0 18px",
+        "font": "700 15px/1 \"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontStretch": "120%",
+        "textTransform": "uppercase"
+      },
+      "chipActive": {
+        "bg": "#FF2E93",
+        "fg": "#25091D",
+        "border": "1.5px solid #25091D",
+        "radius": "999px",
+        "height": "44px",
+        "padding": "0 18px",
+        "font": "700 15px/1 \"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontStretch": "120%",
+        "textTransform": "uppercase"
+      },
+      "commentIdle": {
+        "bg": "#FFFFFF",
+        "fg": "#6A5162",
+        "border": "1.5px solid #F0D5E2",
+        "radius": "18px 18px 18px 6px",
+        "padding": "10px 14px",
+        "handleFont": "600 14px/1.3 \"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "handleColor": "#25091D",
+        "textFont": "400 15px/1.4 \"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      },
+      "commentMatched": {
+        "bg": "#FFE0EE",
+        "fg": "#25091D",
+        "border": "1.5px solid #FF2E93",
+        "radius": "18px 18px 18px 6px",
+        "padding": "10px 14px",
+        "badge": {
+          "bg": "#FF2E93",
+          "fg": "#25091D",
+          "size": "22px",
+          "radius": "999px",
+          "position": "top -8px, right -8px",
+          "glyph": "✓"
+        },
+        "status": {
+          "fg": "#25091D",
+          "font": "600 14px/1 \"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "label": "DM sent"
+        },
+        "keyword": {
+          "bg": "#FF2E93",
+          "fg": "#25091D",
+          "radius": "6px",
+          "padding": "0 4px"
+        }
+      },
+      "toast": {
+        "bg": "#25091D",
+        "fg": "#FFFFFF",
+        "border": "1px solid #25091D",
+        "radius": "18px",
+        "padding": "10px 14px",
+        "font": "600 14px/1.3 \"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "shadow": "0 12px 26px -12px rgb(37 9 29 / 0.5)",
+        "dot": "#FF2E93",
+        "label": "DM sent · @handle"
+      },
+      "toggle": {
+        "bg": "#FFEFF5",
+        "fg": "#6A5162",
+        "border": "1.5px solid #6A5162",
+        "radius": "999px",
+        "height": "48px",
+        "padding": "3px",
+        "thumbBg": "#25091D",
+        "thumbFg": "#FFFFFF",
+        "thumbRadius": "999px",
+        "font": "700 15px/1 \"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontStretch": "110%"
+      },
+      "tabIdle": {
+        "bg": "#FFFFFF",
+        "fg": "#6A5162",
+        "border": "1.5px solid #F0D5E2",
+        "radius": "999px",
+        "height": "48px",
+        "font": "700 15px/1 \"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontStretch": "105%"
+      },
+      "tabActive": {
+        "bg": "#25091D",
+        "fg": "#FFFFFF",
+        "border": "1.5px solid #25091D",
+        "radius": "999px",
+        "height": "48px",
+        "font": "700 15px/1 \"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontStretch": "105%"
+      },
+      "tabProgress": {
+        "bg": "#F0D5E2",
+        "fg": "#B5125C",
+        "border": "none",
+        "radius": "999px",
+        "height": "3px",
+        "note": "progress fill is berry, not ping (ping = sent)"
+      },
+      "card": {
+        "bg": "#FFFFFF",
+        "fg": "#25091D",
+        "border": "1.5px solid #F0D5E2",
+        "radius": "28px",
+        "padding": "26px",
+        "shadow": "0 1px 2px rgb(37 9 29 / 0.06), 0 14px 34px -18px rgb(37 9 29 / 0.28)"
+      },
+      "input": {
+        "bg": "#FFFFFF",
+        "fg": "#25091D",
+        "border": "1.5px solid #6A5162",
+        "radius": "18px",
+        "height": "54px",
+        "padding": "0 18px",
+        "font": "400 16px/1 \"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "placeholder": "#6A5162",
+        "focus": "0 0 0 3px #FFFFFF, 0 0 0 5px #B5125C",
+        "error": "#7A4F00"
+      },
+      "sheet": {
+        "bg": "#FFFFFF",
+        "fg": "#25091D",
+        "border": "1.5px solid #F0D5E2",
+        "radius": "28px 28px 0 0",
+        "padding": "22px 20px calc(20px + env(safe-area-inset-bottom))",
+        "scrim": "rgb(37 9 29 / 0.42)",
+        "handle": "#F0D5E2"
+      },
+      "stickyBar": {
+        "bg": "rgb(255 255 255 / 0.94)",
+        "fg": "#25091D",
+        "border": "1.5px solid #F0D5E2",
+        "radius": "0",
+        "padding": "10px 16px calc(10px + env(safe-area-inset-bottom))",
+        "button": "same as button, width 100%"
+      },
+      "sampleTag": {
+        "bg": "#FFFFFF",
+        "fg": "#B5125C",
+        "border": "1.5px dashed #B5125C",
+        "radius": "999px",
+        "padding": "3px 10px",
+        "font": "700 14px/1 \"Anybody\", \"Anybody Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontStretch": "110%",
+        "textTransform": "uppercase",
+        "label": "SAMPLE"
+      },
+      "gap": {
+        "bg": "#FFF3D6",
+        "fg": "#7A4F00",
+        "border": "1.5px dashed #7A4F00",
+        "radius": "10px",
+        "padding": "2px 8px",
+        "font": "500 15px/1.4 \"Familjen Grotesk\", \"Familjen Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "label": "[needs client input]"
+      }
+    },
+    "motion": "Pop, then settle: badges scale .6 → 1 with a small overshoot cubic-bezier(.34,1.56,.64,1) in 260 ms; state 160 ms, rows and toasts 300 ms, sections 520 ms ease-out cubic-bezier(.16,1,.3,1); matches pop top-to-bottom 50 ms apart, wave ≤ 300 ms.",
+    "hero": "White page, left 45 %: aubergine H1 set wide (Anybody 850, 125 % width) that owns the screen, subhead, field, wide pill chips, aubergine CTA. Right 55 %: a blush comment window of speech bubbles. Tap GUIDE: each match pops a pink ping badge and its bubble edge turns pink; aubergine 'DM sent' notifications slide up.",
+    "logo": "Keep the green leaf, darkened from the brief's #9FE03A to #4A9A1E so it holds 3.54:1 on white; it becomes the only green on the page (pink/green complement). Wordmark in aubergine ink. Owner sign-off: light. Alternative (needs sign-off): leaf recoloured pink.",
+    "risk": "Pink can read consumer, beauty or 'Instagram look-alike' rather than a SaaS a creator trusts with her account. Wide display type is loud; it must stay in headings and chips only. Pink + green may look like a fruit brand if the leaf grows larger than logo size.",
+    "recommended": true
+  },
+  {
+    "id": "ledger",
+    "name": "C. Receipts",
+    "idea": "Every comment gets a receipt: a bright, precise ledger in indigo ink where each answered comment is stamped in marigold and the tally keeps count.",
+    "fit": "Owns the brand's sharpest difference: brand.json problem[3] 'little visibility into what content actually converts', why_it_wins[2] 'Tracks what engagement actually drives business results', the Campaign Analytics feature and the Campaign Snapshot mock. Neither rival leads with outcome tracking. Tall condensed numerals make the SAMPLE counters (1,248 · 1,103 · 312 · 189) the hero of the system.",
+    "colors": [
+      {
+        "name": "page",
+        "hex": "#FFFFFF",
+        "role": "Page background"
+      },
+      {
+        "name": "wash",
+        "hex": "#E9EFF9",
+        "role": "Cool section tint, ledger grid, toggle track"
+      },
+      {
+        "name": "ink",
+        "hex": "#111733",
+        "role": "Indigo ink: all text, primary button"
+      },
+      {
+        "name": "ink-soft",
+        "hex": "#4A5370",
+        "role": "Secondary copy, unmatched rows, input and chip borders"
+      },
+      {
+        "name": "line",
+        "hex": "#D8DFEA",
+        "role": "Ledger rules (dashed) and card borders (decorative only)"
+      },
+      {
+        "name": "signal",
+        "hex": "#FF8C00",
+        "role": "MATCH / DM SENT only: the stamp and row bar, fill behind ink (7.54:1)"
+      },
+      {
+        "name": "signal-tint",
+        "hex": "#FFEAD1",
+        "role": "Matched row background"
+      },
+      {
+        "name": "needs",
+        "hex": "#00666E",
+        "role": "[needs client input] text and dashed border (on #E2F4F4)"
+      }
+    ],
+    "fonts": {
+      "display": {
+        "family": "Sofia Sans Extra Condensed",
+        "weights": "600..900",
+        "use": "H1-H2, counters, step numerals",
+        "googleUrlFamilyParam": "Sofia+Sans+Extra+Condensed:wght@600..900",
+        "stack": "\"Sofia Sans Extra Condensed\", \"Sofia Condensed Fallback\", \"Arial Narrow\", ui-sans-serif, system-ui, sans-serif",
+        "latinKB": 39,
+        "preload": true
+      },
+      "body": {
+        "family": "Host Grotesk",
+        "weights": "400..700",
+        "use": "Body, H3, UI, buttons",
+        "googleUrlFamilyParam": "Host+Grotesk:wght@400..700",
+        "stack": "\"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "latinKB": 19
+      },
+      "mono": {
+        "family": "Azeret Mono",
+        "weights": "400..600",
+        "use": "Keywords, handles, stamps, SAMPLE tags, tallies",
+        "googleUrlFamilyParam": "Azeret+Mono:wght@400..600",
+        "stack": "\"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "latinKB": 25
+      },
+      "budgetKB": 83
+    },
+    "typeScale": {
+      "desktop": {
+        "h1": {
+          "size": "108px",
+          "lh": "0.92",
+          "weight": 800,
+          "family": "display",
+          "tracking": "-0.01em"
+        },
+        "h2": {
+          "size": "68px",
+          "lh": "0.95",
+          "weight": 800,
+          "family": "display"
+        },
+        "h3": {
+          "size": "24px",
+          "lh": "1.2",
+          "weight": 600,
+          "family": "body",
+          "tracking": "-0.01em"
+        },
+        "body": {
+          "size": "18px",
+          "lh": "1.55",
+          "weight": 400,
+          "family": "body"
+        },
+        "small": {
+          "size": "15px",
+          "lh": "1.45",
+          "weight": 500,
+          "family": "body"
+        }
+      },
+      "phone": {
+        "h1": {
+          "size": "46px",
+          "lh": "0.92",
+          "weight": 800,
+          "family": "display"
+        },
+        "h2": {
+          "size": "40px",
+          "lh": "0.95",
+          "weight": 800,
+          "family": "display"
+        },
+        "h3": {
+          "size": "20px",
+          "lh": "1.25",
+          "weight": 600,
+          "family": "body"
+        },
+        "body": {
+          "size": "16px",
+          "lh": "1.5",
+          "weight": 400,
+          "family": "body"
+        },
+        "small": {
+          "size": "14px",
+          "lh": "1.4",
+          "weight": 500,
+          "family": "body"
+        }
+      }
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "pill": "999px"
+    },
+    "spacing": [
+      "4px",
+      "8px",
+      "16px",
+      "24px",
+      "32px",
+      "48px",
+      "64px",
+      "96px",
+      "128px"
+    ],
+    "sectionY": "clamp(64px, 8vw, 120px)",
+    "shadow": {
+      "card": "0 1px 0 #D8DFEA, 0 18px 40px -24px rgb(17 23 51 / 0.30)",
+      "raised": "0 24px 56px -28px rgb(17 23 51 / 0.40)",
+      "toast": "0 14px 30px -16px rgb(17 23 51 / 0.45)"
+    },
+    "border": "1px solid #D8DFEA",
+    "accentMeaning": "Marigold #FF8C00 = this comment matched and its DM was sent: an ink 'DM SENT' stamp on a marigold label plus a 4 px marigold bar on the row, and the tally ticks up. Marigold is 2.33:1 on white, so it is never text and never the only signal.",
+    "components": {
+      "button": {
+        "bg": "#111733",
+        "fg": "#FFFFFF",
+        "border": "1px solid #111733",
+        "radius": "8px",
+        "height": "52px",
+        "padding": "0 24px",
+        "font": "600 17px/1 \"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "hoverBg": "#2A3366",
+        "focus": "0 0 0 3px #FFFFFF, 0 0 0 5px #111733"
+      },
+      "link": {
+        "bg": "transparent",
+        "fg": "#111733",
+        "border": "none",
+        "radius": "0",
+        "font": "600 16px/1.4 \"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "textDecoration": "underline 2px #FF8C00",
+        "underlineOffset": "5px",
+        "minHeight": "44px"
+      },
+      "chipIdle": {
+        "bg": "#FFFFFF",
+        "fg": "#111733",
+        "border": "1.5px solid #4A5370",
+        "radius": "6px",
+        "height": "44px",
+        "padding": "0 16px",
+        "font": "500 15px/1 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.04em"
+      },
+      "chipActive": {
+        "bg": "#FF8C00",
+        "fg": "#111733",
+        "border": "1.5px solid #111733",
+        "radius": "6px",
+        "height": "44px",
+        "padding": "0 16px",
+        "font": "600 15px/1 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.04em"
+      },
+      "commentIdle": {
+        "bg": "#FFFFFF",
+        "fg": "#4A5370",
+        "border": "none",
+        "borderBottom": "1px dashed #D8DFEA",
+        "radius": "0",
+        "padding": "10px 12px",
+        "handleFont": "500 14px/1.3 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "handleColor": "#111733",
+        "textFont": "400 15px/1.4 \"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      },
+      "commentMatched": {
+        "bg": "#FFEAD1",
+        "fg": "#111733",
+        "border": "none",
+        "borderBottom": "1px dashed #D8DFEA",
+        "radius": "0",
+        "padding": "10px 12px",
+        "boxShadow": "inset 4px 0 0 #FF8C00",
+        "stamp": {
+          "bg": "#FF8C00",
+          "fg": "#111733",
+          "radius": "4px",
+          "font": "600 14px/1 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+          "label": "✓ DM SENT",
+          "transform": "rotate(-2deg)"
+        },
+        "keyword": {
+          "bg": "#FF8C00",
+          "fg": "#111733",
+          "radius": "2px",
+          "padding": "0 3px"
+        }
+      },
+      "toast": {
+        "bg": "#FFFFFF",
+        "fg": "#111733",
+        "border": "1px solid #111733",
+        "radius": "4px",
+        "padding": "10px 14px",
+        "font": "500 14px/1.3 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "shadow": "0 14px 30px -16px rgb(17 23 51 / 0.45)",
+        "edge": "top edge perforated: radial-gradient(circle at 6px -2px, transparent 4px, #FFFFFF 4.5px) 0 0 / 12px 8px repeat-x",
+        "dot": "#FF8C00",
+        "label": "DM SENT · @handle"
+      },
+      "toggle": {
+        "bg": "#E9EFF9",
+        "fg": "#4A5370",
+        "border": "1.5px solid #4A5370",
+        "radius": "8px",
+        "height": "48px",
+        "padding": "3px",
+        "thumbBg": "#111733",
+        "thumbFg": "#FFFFFF",
+        "thumbRadius": "6px",
+        "font": "600 15px/1 \"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      },
+      "tabIdle": {
+        "bg": "transparent",
+        "fg": "#4A5370",
+        "border": "none",
+        "borderTop": "1px solid #D8DFEA",
+        "radius": "0",
+        "height": "48px",
+        "font": "600 16px/1.2 \"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "numeralFont": "500 14px/1 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "tabActive": {
+        "bg": "#FFFFFF",
+        "fg": "#111733",
+        "border": "none",
+        "borderTop": "3px solid #111733",
+        "radius": "0",
+        "height": "48px",
+        "font": "600 16px/1.2 \"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "numeralFont": "600 14px/1 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "tabProgress": {
+        "bg": "#D8DFEA",
+        "fg": "#111733",
+        "border": "none",
+        "radius": "0",
+        "height": "3px",
+        "note": "progress fill is ink, not marigold (marigold = sent)"
+      },
+      "card": {
+        "bg": "#FFFFFF",
+        "fg": "#111733",
+        "border": "1px solid #D8DFEA",
+        "radius": "12px",
+        "padding": "24px",
+        "shadow": "0 1px 0 #D8DFEA, 0 18px 40px -24px rgb(17 23 51 / 0.30)"
+      },
+      "input": {
+        "bg": "#FFFFFF",
+        "fg": "#111733",
+        "border": "1.5px solid #4A5370",
+        "radius": "8px",
+        "height": "52px",
+        "padding": "0 16px",
+        "font": "400 16px/1 \"Host Grotesk\", \"Host Grotesk Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "placeholder": "#4A5370",
+        "focus": "0 0 0 3px #FFFFFF, 0 0 0 5px #111733",
+        "error": "#00666E"
+      },
+      "sheet": {
+        "bg": "#FFFFFF",
+        "fg": "#111733",
+        "border": "1px solid #D8DFEA",
+        "radius": "12px 12px 0 0",
+        "padding": "20px 20px calc(20px + env(safe-area-inset-bottom))",
+        "scrim": "rgb(17 23 51 / 0.42)",
+        "handle": "#D8DFEA"
+      },
+      "stickyBar": {
+        "bg": "rgb(255 255 255 / 0.95)",
+        "fg": "#111733",
+        "border": "1px solid #D8DFEA",
+        "radius": "0",
+        "padding": "10px 16px calc(10px + env(safe-area-inset-bottom))",
+        "button": "same as button, width 100%"
+      },
+      "sampleTag": {
+        "bg": "#E9EFF9",
+        "fg": "#4A5370",
+        "border": "1px dashed #4A5370",
+        "radius": "4px",
+        "padding": "3px 8px",
+        "font": "500 14px/1 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.04em",
+        "label": "SAMPLE"
+      },
+      "gap": {
+        "bg": "#E2F4F4",
+        "fg": "#00666E",
+        "border": "1.5px dashed #00666E",
+        "radius": "4px",
+        "padding": "2px 8px",
+        "font": "500 14px/1.4 \"Azeret Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "label": "[needs client input]"
+      }
+    },
+    "motion": "Print, don't float: ease cubic-bezier(.2,.8,.2,1); 140 ms (state) / 260 ms (rows) / 480 ms (sections); matched rows print top-to-bottom 35 ms apart, each stamp lands scale 1.08 → 1 in 120 ms with no bounce; tallies tick with tabular mono digits.",
+    "hero": "White page with a faint wash ledger grid. Left 45 %: indigo H1 in tall condensed caps-height type, subhead, field, mono chips, indigo CTA. Right 55 %: a comment ledger (mono handles, dashed rules) under a running tally 'Replied 0 of 12'. Tap GUIDE: rows print marigold 'DM SENT' stamps top-to-bottom and the tally ticks; toasts arrive as perforated receipt slips.",
+    "logo": "Mono: leaf + wordmark in indigo ink #111733, so marigold stays the only colour signal. Owner sign-off: required (removes the green from the brand mark). Fallback: keep the leaf in A's fern #05683F at logo size only.",
+    "risk": "Drops the green, the least brand continuity of the three. Orange on white sits near HubSpot (ΔE 17.9) and can feel 'dashboard / B2B' rather than creator-warm. Condensed type can tip into sports or news if used outside headings and numerals. Heaviest font budget (83 KB).",
+    "recommended": false
+  }
+]

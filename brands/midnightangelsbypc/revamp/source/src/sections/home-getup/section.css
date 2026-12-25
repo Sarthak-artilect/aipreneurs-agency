@@ -1,0 +1,121 @@
+/* Home §1 The Get-Up. Phone: stage 88–440, H1 from ≈ 460, CTA inside 844 (CRO-SPEC §5). Desktop: copy left, stage right.
+   The stage is a fixed-size box: nothing inside it can change the height of the first screen. */
+.getup { position: relative; padding: var(--s-2) var(--gutter) var(--s-4); }
+.getup__in { display: grid; gap: var(--s-5); max-width: var(--max); margin-inline: auto; }
+
+/* ---- Stage ---- */
+.getup__stage {
+  position: relative; height: 320px; border-radius: var(--radius-card); overflow: hidden;
+  container-type: inline-size; /* word size follows the stage width; also isolates the multiply blend to the stage */
+  --r: 0%; --ox: 40%; --oy: 40%;
+  --wfs: min(72px, 19.5cqi); /* the word's font size (phone: SLAY at wdth 150 / wght 900 fits the 390 px stage; SLEEP at the same size) */
+  --wtop: calc(6% + 28px); /* the word's line box: 16 px inside the 12 px gingham ring */
+  --wbot: 64px; /* SLAY's line box sits this far above the stage bottom: clear of the price chip (10 + 44 + 10) */
+  --wd: 0; /* 0 = SLEEP at the top, 1 = SLAY at the bottom edge (scrubbed by the timeline) */
+  --iw: 72px; /* reduced motion: the flat-lay inset's width */
+  cursor: pointer;
+}
+.getup__sheet { /* the gingham card: its clip is the blend group and fills the box at the end; nothing shows outside it */
+  position: absolute; inset: 0; border-radius: var(--radius-card); clip-path: inset(6% round 18px);
+}
+.getup__bg { /* the sheet: cream with a gingham edge */
+  position: absolute; inset: 0; border-radius: var(--radius-card);
+  background:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--gingham) 14%, transparent) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--gingham) 14%, transparent) 0 10px, transparent 10px 20px),
+    #FFFDF9;
+}
+.getup__bg::before { /* the sheet the set lies on */
+  content: ""; position: absolute; inset: calc(6% + 12px); border-radius: 12px; background: #FFFDF9;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--gingham) 18%, transparent);
+}
+.getup__shadow { /* pre-blurred, only its opacity animates */
+  position: absolute; left: 22%; right: 22%; top: 14%; height: 62%;
+  background: radial-gradient(closest-side, rgb(31 20 32 / .16), transparent);
+  translate: 0 14px; transform: rotate(-6deg); opacity: 0;
+}
+.getup__flat {
+  position: absolute; left: 50%; top: 5%; width: auto; height: 76%; max-width: none; translate: -50% 0;
+  mix-blend-mode: multiply; transform: rotate(-6deg); transform-origin: 50% 55%;
+}
+.getup__worn {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3;
+  clip-path: circle(var(--r) at var(--ox) var(--oy));
+}
+.getup__worn:not([src]) { visibility: hidden; }
+.getup__word { /* one fixed line box along the top of the card: SLEEP and SLAY share it */
+  position: absolute; z-index: 4; left: calc(6% + 28px); right: 12px;
+  top: calc(var(--wtop) + var(--wd) * (100% - var(--wtop) - var(--wbot) - var(--wfs) * 1.02));
+  font-size: var(--wfs); color: var(--angel); pointer-events: none;
+  font-variation-settings: "wdth" 50, "wght" 200;
+}
+.getup__word .k-l, .getup__word .mw { display: inline-block; }
+.getup__play { position: absolute; inset: 0; z-index: 5; border-radius: var(--radius-card); }
+.getup__play:focus-visible { outline-offset: -4px; }
+.getup__sleep { display: none; }
+
+.getup__dots { position: absolute; z-index: 6; right: 4px; top: 50%; translate: 0 -50%; display: grid; }
+.getup__dot { display: grid; place-items: center; width: 44px; height: 44px; }
+.getup__dot span {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--haze); box-shadow: 0 0 0 1.5px var(--plum);
+  transition: background-color var(--t-fast) var(--ease-out), scale var(--t-fast) var(--ease-out);
+}
+.getup__dot[aria-pressed="true"] span { background: var(--angel-deep); box-shadow: 0 0 0 1.5px var(--haze); scale: 1.2; }
+
+.getup__chip {
+  position: absolute; z-index: 6; left: 10px; bottom: 10px; width: 304px; max-width: calc(100% - 64px);
+  display: flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
+  border-radius: var(--radius-pill); background: var(--haze); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--accent-line), 0 8px 18px -12px rgb(31 20 32 / .5);
+  font: 700 var(--fs-sm)/1.2 var(--body); font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform 120ms var(--ease-out);
+}
+.getup__chip:hover { background: var(--metal); color: var(--on-metal); }
+.getup__chip:active { transform: scale(.97); }
+.getup__chipname { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Copy ---- */
+.getup__copy { display: grid; gap: var(--s-2); align-content: start; }
+.getup__h { font-size: 29px; line-height: 34px; max-width: 22ch; }
+.getup__proof { font: 600 var(--fs-sm)/20px var(--body); letter-spacing: .04em; color: var(--ink); }
+.getup__ctas { display: grid; justify-items: start; gap: 0; margin-top: var(--s-2); }
+.getup__cta { width: 100%; }
+.getup__sec { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; font: 600 var(--fs-base)/1.2 var(--body); color: var(--ink); }
+
+/* ---- Reduced motion: the finished Slay frame, flat-lay as a 96 px "Sleep" inset ---- */
+.getup.is-still .getup__stage { cursor: default; }
+.getup.is-still .getup__worn { clip-path: none; }
+.getup.is-still .getup__sheet { clip-path: none; }
+.getup.is-still .getup__play { display: none; }
+.getup.is-still .getup__stage { --wd: 1; } /* SLAY at the bottom edge, clear of the face */
+.getup.is-still .getup__flat { /* the "Sleep" inset sits at the top; SLAY is at the bottom edge, so the two never touch */
+  z-index: 4; left: auto; right: 12px; bottom: auto; top: var(--wtop); height: auto; width: var(--iw); translate: none;
+  mix-blend-mode: normal; transform: none; border-radius: 12px; background: var(--haze); box-shadow: 0 0 0 3px var(--haze);
+}
+.getup.is-still .getup__sleep {
+  display: block; position: absolute; z-index: 5; right: 12px; top: calc(var(--wtop) + var(--iw) * 1.34 + 6px); width: var(--iw); text-align: center;
+  padding: 2px 0; border-radius: var(--radius-label); background: var(--haze); color: var(--ink); font-weight: 600;
+}
+.getup.is-still .getup__dots { top: var(--wtop); bottom: auto; right: auto; left: 4px; translate: none; }
+
+/* ---- Phones (fix round 1) ---- */
+@media (max-width: 767px) {
+  .getup__chip { padding-inline: 12px; max-width: calc(100% - 56px); }
+  .getup__dots { top: 8px; translate: none; }
+}
+
+/* ---- Desktop ---- */
+@media (min-width: 768px) {
+  .getup { padding-block: var(--s-5) var(--s-6); min-height: 0; display: grid; align-items: center; }
+  .getup__in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 5vw, 96px); width: 100%; }
+  .getup__copy { order: -1; gap: var(--s-4); }
+  .getup__stage { height: min(68svh, 640px); --wfs: clamp(96px, 9.75vw, 140px); --iw: 120px; --wbot: 82px; }
+  .getup__h { font-size: clamp(40px, 3.3vw, 56px); line-height: 1.04; max-width: 20ch; } /* 4 lines: the Get-Up leads */
+  .getup__proof { font-size: var(--fs-base); }
+  .getup__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+  .getup__cta { width: auto; }
+  .getup__word { right: calc(6% + 28px); }
+  .getup__flat { top: auto; bottom: 3%; height: 80%; }
+  .getup__chip { left: 18px; bottom: 18px; width: auto; max-width: calc(100% - 80px); font-size: var(--fs-base); min-height: 52px; }
+  .getup__dots { right: 10px; }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Private preview: every page carries noindex (meta and X-Robots-Tag). Crawling is allowed so the noindex can be read.

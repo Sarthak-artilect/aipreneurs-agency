@@ -1,0 +1,32 @@
+/* Shared by the home chapters and later pages: chapter heads, source notes, media frames (lib/chapter.js). */
+/* W3 r1: one H2 token on home (V2-PLAN §6): Archivo 800, 96 / 48 px, one width (80 %; the widen reveal enters at 62 %
+   and settles there). :where() keeps it below section classes and the widen motion states. */
+:where(body[data-page="home"]) h2.t-display { font-size: var(--fs-h2); font-weight: 800; font-stretch: 80%; line-height: 0.92; letter-spacing: -0.02em; --widen-to: 80%; }
+.chap { position: relative; padding-block: var(--section-y); scroll-margin-top: 48px; }
+.chap + .chap { border-top: var(--rule); }
+.chead { display: grid; gap: var(--s-3); margin-bottom: var(--s-4); }
+.chead__n { display: flex; gap: var(--s-3); align-items: baseline; }
+.chead__n .t-num { padding: 2px 6px; background: var(--label-ink); color: var(--paper); }
+.chead__h { font-size: var(--fs-h2); }
+.chead__sub { max-width: 34rem; font-size: var(--fs-lg); line-height: 1.4; }
+/* Source notes: footnote marks by default; the full inline note only with ?sources (html.show-sources). */
+.fn { font: 600 0.5em/0 var(--mono); vertical-align: super; margin-left: 0.12em; letter-spacing: 0; font-stretch: 100%; }
+.chead__h .fn, .tally__num + .fn { font-size: 13px; }
+/* The glyph stays as it is (owner: marks stay visible); padding cancelled by equal negative margins gives the link a
+   ~32 x 44 px hit box with no layout change (W2: line-height 0, so the box is exactly the 44 px of padding). */
+.fn a { display: inline-block; line-height: 0; padding: 22px 12px; margin: -22px -12px; color: inherit; text-decoration: none; }
+.fn a:hover { text-decoration: underline; }
+.fn a:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.src-note {
+  margin-top: var(--s-2); font: 400 13px/1.4 var(--mono); color: var(--ink); letter-spacing: 0.01em;
+  max-width: 44rem;
+}
+.src-note:not(.has-extra), .src-note__t { display: none; }
+html.show-sources .src-note { display: block; }
+html.show-sources .src-note__t { display: inline; }
+html.show-sources .src-note::before { content: "↳ "; }
+.media { position: relative; overflow: hidden; background: var(--lqip, none) center / cover no-repeat; }
+.media img { width: 100%; height: auto; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+.btn-row .btn { flex: 1 1 12rem; }
+@media (min-width: 768px) { .btn-row .btn { flex: 0 0 auto; } }

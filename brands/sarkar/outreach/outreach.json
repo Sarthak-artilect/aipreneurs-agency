@@ -1,0 +1,302 @@
+{
+  "_how": "Sarkar brief for the upright deck (engine tools called by path: ../Revamp-Engine/engine/tools/outreach.js, 29 Nov 2026). Spine: SPINE.md (the pitch writer's draft, then the lead's revision after re-measuring). Every figure was measured on 29 Nov: MEASURED.md. The preview shown is the build after the 26 Nov sell-path pass, on October prices, without the new launch.",
+  "status": "draft",
+  "brand": {
+    "name": "Sarkar",
+    "site": "https://www.sarkar.store",
+    "logo": "source/assets/web/brand/logo-1.webp",
+    "coverImages": [
+      "source/assets/web/products/throne-1.webp",
+      "source/assets/web/products/orion-1.webp"
+    ],
+    "panel": "#F2F0EC"
+  },
+  "to": {
+    "founder": "[needs: who receives this: Bhuvan Bam, or the team at iPlix]",
+    "firstName": "",
+    "source": "source/content/collections__perfume-gift-sets.md",
+    "email": "",
+    "channel": ""
+  },
+  "cover": {
+    "headline": ""
+  },
+  "hook": {
+    "line": "the line on your Orion page, “It smells like citrus, lavender and early wins”",
+    "say": "the line on your Orion page",
+    "source": "source/content/products__orion.md"
+  },
+  "concept": {
+    "name": "",
+    "line": "",
+    "say": ""
+  },
+  "deck": {
+    "hook": "",
+    "stake": "This is where a phone shopper stops looking.",
+    "wayOut": "",
+    "proof": "Sarkar's prices, reviews and delivery times sit out of sight.",
+    "ask": "",
+    "question": ""
+  },
+  "problems": [
+    {
+      "page": "home",
+      "label": "Home",
+      "title": "Throne, Orion, Noble, Regal: no price, only Explore.",
+      "proof": "4.5 screens with nothing to buy",
+      "measured": "For 4.5 screens of Home there is no price and no Add to cart.",
+      "means": "To see their price, a shopper has to leave the home page.",
+      "capture": {
+        "page": "home",
+        "scroll": 2560
+      },
+      "shot": "img/live-1.jpg",
+      "focus": 75,
+      "say": "your four parfums show no price",
+      "source": "outreach/probe/home-live.json",
+      "fix": {
+        "page": "home",
+        "line": "All four up front, priced, with Add to cart.",
+        "was": "No price, only Explore",
+        "gain": {
+          "label": "The four with a price on Home",
+          "was": "None",
+          "now": "All four"
+        },
+        "source": "outreach/probe/home.json"
+      }
+    },
+    {
+      "page": "product",
+      "label": "Orion",
+      "title": "Your reviews sit far below Orion's price.",
+      "proof": "They start almost 5 screens down",
+      "measured": "Orion's reviews first appear 4.8 screens down the page.",
+      "means": "A shopper decides at the price before seeing that others bought.",
+      "capture": {
+        "page": "product",
+        "wait": 4
+      },
+      "shot": "img/live-2.jpg",
+      "focus": 100,
+      "say": "your reviews sit far below the price",
+      "source": "outreach/MEASURED.md",
+      "fix": {
+        "page": "product",
+        "line": "The rating sits right beside Orion's price.",
+        "was": "Reviews far below the price",
+        "gain": {
+          "label": "Where the reviews start",
+          "was": "4.8 screens down",
+          "now": "Beside the price"
+        },
+        "source": "outreach/MEASURED.md",
+        "zoom": {
+          "y": 628,
+          "h": 172
+        }
+      },
+      "zoom": {
+        "y": 570,
+        "h": 108
+      }
+    },
+    {
+      "page": "product",
+      "label": "Orion",
+      "title": "Orion never says when it will arrive.",
+      "proof": "No dispatch or delivery time in view",
+      "measured": "No dispatch or delivery time shows anywhere on the Orion page.",
+      "means": "A shopper ready to buy must leave Orion to find out.",
+      "capture": {
+        "page": "product",
+        "scroll": 560
+      },
+      "shot": "img/live-3.jpg",
+      "focus": 55,
+      "say": "Orion never says when it arrives",
+      "source": "outreach/MEASURED.md",
+      "fix": {
+        "page": "product",
+        "capture": {
+          "page": "product",
+          "scroll": 900
+        },
+        "shot": "img/fix-3.jpg",
+        "line": "Orion now says when it ships and arrives.",
+        "was": "Arrival time not shown",
+        "gain": {
+          "label": "Dispatch and delivery time",
+          "was": "Not shown",
+          "now": "On the page"
+        },
+        "source": "outreach/MEASURED.md",
+        "zoom": {
+          "y": 195,
+          "h": 142
+        }
+      },
+      "zoom": {
+        "y": 425,
+        "h": 180
+      }
+    }
+  ],
+  "preview": {
+    "url": "https://sarkar-revamp-preview.vercel.app",
+    "needs": [
+      "your new launch",
+      "the gift offer terms",
+      "live prices and review counts"
+    ],
+    "also": [
+      {
+        "label": "Shop All",
+        "path": "/collections/shop-all/"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "home",
+      "label": "Home",
+      "at": 0
+    },
+    {
+      "page": "collection",
+      "label": "Shop All",
+      "at": 0
+    },
+    {
+      "page": "product",
+      "label": "Orion",
+      "at": 0
+    }
+  ],
+  "ask": {
+    "page": "product"
+  },
+  "audit": {
+    "headline": "On a phone, your home page makes a shopper work to buy.",
+    "intro": "Your bottles and your lines sell themselves: “It smells like citrus, lavender and early wins.” The work is in how soon a phone shopper can act on them. We looked at your home page and the Orion page as a shopper on a phone would, on 29 November 2026, during your Black Friday sale.",
+    "screens": [
+      {
+        "shot": "img/live-1.jpg",
+        "title": "Home, further down",
+        "note": "Throne, Orion, Noble and Regal as full-screen pictures. Each has an Explore button and no price."
+      },
+      {
+        "shot": "img/live-2.jpg",
+        "title": "Orion",
+        "note": "Name, price and Add to cart are on the first screen. The 1,193 reviews are almost five screens below."
+      },
+      {
+        "shot": "img/live-3.jpg",
+        "title": "Orion, below the button",
+        "note": "An offer and the photographs. No dispatch or delivery time."
+      }
+    ],
+    "problems": [
+      {
+        "problem": "Throne, Orion, Noble and Regal fill 4.5 screens of the home page with no price and no Add to cart",
+        "why": "To see their price, a shopper has to leave the home page.",
+        "fix": "All four are on the first screen with their prices and Add to cart; the longest stretch with nothing to buy is one screen."
+      },
+      {
+        "problem": "Only two products can be added to the cart from the home page",
+        "why": "The other four take an extra page each before a shopper can buy.",
+        "fix": "Sixteen products and sets can be added from the home page. Your new launch is not in the concept yet."
+      },
+      {
+        "problem": "Orion's 1,193 reviews first appear 4.8 screens down",
+        "why": "A shopper decides at the price before seeing that others bought.",
+        "fix": "The rating and review count sit beside the name and the price. The count in the concept is an older one."
+      },
+      {
+        "problem": "No dispatch or delivery time shows on the Orion page",
+        "why": "When it arrives is among the last questions before buying.",
+        "fix": "Dispatch time is in the bar at the top of every page; dispatch, delivery days and what happens to a damaged item are listed below the button."
+      },
+      {
+        "problem": "On 29 Nov the home page opened on a sale banner: the first parfum with a price was 1.1 screens down",
+        "why": "On a sale day a banner is a fair choice. Outside a sale, the first screen is where a shopper should meet a price.",
+        "fix": "The four parfums and their prices are the first screen."
+      }
+    ],
+    "measured": {
+      "columns": [
+        "Today → the preview"
+      ],
+      "rows": [
+        {
+          "measure": "The four signature parfums with a price on the home page",
+          "values": [
+            "None → All four"
+          ]
+        },
+        {
+          "measure": "Longest stretch of the home page with nothing to buy",
+          "values": [
+            "4.5 screens → 1 screen"
+          ]
+        },
+        {
+          "measure": "Products that can be added from the home page",
+          "values": [
+            "2 → 16"
+          ]
+        },
+        {
+          "measure": "Where Orion's reviews start",
+          "values": [
+            "4.8 screens down → Beside the price"
+          ]
+        },
+        {
+          "measure": "Dispatch time on the Orion page",
+          "values": [
+            "Not shown → First screen"
+          ]
+        }
+      ]
+    },
+    "method": "Measured on 29 Nov 2026 on a phone-size screen (390 × 844): sarkar.store, during its Black Friday sale, against the preview at sarkar-revamp-preview.vercel.app. Positions were read from the pages themselves. The preview is a concept: it shows October prices, does not include Gambit, Crest or The Alter Ego yet, and carries none of your apps or tracking tags.",
+    "source": "outreach/MEASURED.md"
+  },
+  "video": {
+    "situation": "I really liked your Orion line: citrus, lavender and early wins. On Home, your four parfums show no price. On Orion, the reviews sit far below the price. And it never says when it arrives.",
+    "newStore": "Here is the working preview. This is the new home page. All four parfums are on the first screen, each with its price. And this is Orion. The rating sits beside the price, and dispatch time is on the first screen."
+  },
+  "email": {
+    "finding": "On your home page, Throne, Orion, Noble and Regal show no price, only an Explore button.",
+    "observation": 1,
+    "question": ""
+  },
+  "links": {
+    "audit": "",
+    "deck": "[needs: deck link]",
+    "video": "[needs: video link]"
+  },
+  "film": [
+    {
+      "page": "home",
+      "seconds": 6
+    },
+    {
+      "page": "collection",
+      "seconds": 6
+    },
+    {
+      "page": "product",
+      "seconds": 6
+    }
+  ],
+  "log": {
+    "sent": "",
+    "channel": "",
+    "reply": "",
+    "meeting": ""
+  },
+  "measuredOn": "29 Nov 2026"
+}

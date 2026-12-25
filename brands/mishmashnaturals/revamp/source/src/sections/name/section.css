@@ -1,0 +1,62 @@
+/* Home 8 + 9 · 04 Their name (blue chapter) and Mishka */
+.nm { background: linear-gradient(180deg, var(--cream) 0, color-mix(in oklab, var(--peri) 40%, var(--cream)) 100%); }
+.nm__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.nm__left, .nm__stage, .nm__offers { min-width: 0; }
+.nm__left { display: grid; gap: var(--s-5); align-content: start; }
+.nm__cap-s { display: none; }
+@media (max-width: 767px) { .nm__cap-l { display: none; } .nm__cap-s { display: inline; } }
+.nm__stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 16px 18px; border-radius: var(--radius-stage); background: var(--stage); }
+.nm__pouch { width: min(420px, 100%); justify-self: center; margin: 8% 0 4px; }
+/* phones: the pouch beside the field, the note and the copy under both (one short panel) */
+@media (max-width: 767px) {
+  .nm__stage { grid-template-columns: 148px minmax(0, 1fr); grid-template-areas: "pouch label" "pouch input" "note note" "copy copy"; column-gap: 12px; align-items: end; padding: 14px 14px 16px; }
+  .nm__pouch { grid-area: pouch; width: 148px; margin: 22px 0 0; align-self: center; }
+  .nm__label { grid-area: label; }
+  .nm__in { grid-area: input; font-size: 18px; padding: 0 14px; }
+  .nm__note { grid-area: note; }
+  .nm__copy { grid-area: copy; }
+}
+.nm__label { font: 800 var(--fs-sm)/1.3 var(--body); }
+.nm__in {
+  width: 100%; min-height: 52px; padding: 0 18px; border-radius: var(--radius-pill); border: 2px solid var(--cocoa);
+  background: var(--cream); font: 800 20px/1 var(--body); color: var(--navy); letter-spacing: 0.02em;
+}
+.nm__in::placeholder { color: var(--cocoa-soft); font-weight: 600; opacity: 1; }
+.nm__in:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.nm__note { font: 600 var(--fs-xs)/1.45 var(--body); color: var(--cocoa); }
+.nm__copy { font: 500 var(--fs-base)/1.5 var(--body); }
+.nm__offers { display: grid; gap: 14px; align-content: start; }
+.nm__cards { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 10px; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.nm__cards::-webkit-scrollbar { display: none; }
+.nm__cards > .card { scroll-snap-align: start; }
+.nm__less { font: 600 var(--fs-sm)/1.45 var(--body); }
+.nm__wrap { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 10px 8px 8px; border-radius: 20px; background: var(--canvas); font: 600 var(--fs-sm)/1.35 var(--body); }
+.nm__wrap img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
+.nm__wrap .t-strike { margin-left: 4px; }
+.nm__for { font: 800 20px/1.3 var(--body); text-wrap: balance; align-self: center; }
+.nm__pf { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 14px; align-items: center; }
+.nm__photo { width: 100%; }
+.nm__photo img { width: 100%; border-radius: var(--radius-card); }
+.nm__photo figcaption { margin-top: 6px; text-align: center; font: 600 var(--fs-sm)/1.4 var(--body); color: var(--cocoa-soft); }
+.mishka { display: grid; gap: var(--s-4); margin-top: var(--s-6); padding: 20px 18px; border-radius: var(--radius-card); background: var(--cream); box-shadow: inset 0 0 0 2px var(--line); }
+.mishka__photo { display: grid; grid-template-columns: auto minmax(0, 1fr); place-items: center start; gap: 12px; padding: 12px; border-radius: 20px; background: var(--marigold-soft); text-align: center; }
+.mishka__ini { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--marigold); font: 400 34px/1 var(--display); }
+.mishka__h { font-size: var(--fs-h3); max-width: 18ch; }
+.mishka__story { margin-top: 12px; }
+.mishka__story p { font: 500 var(--fs-base)/1.55 var(--body); text-wrap: pretty; }
+.mishka__sig { margin-top: 10px; font: 800 var(--fs-base)/1.4 var(--body); color: var(--navy); }
+.mishka__fund { margin-top: 12px; font: 600 var(--fs-sm)/1.5 var(--body); color: var(--cocoa-soft); }
+@media (min-width: 768px) { .nm__cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; margin-inline: 0; padding-inline: 0; overflow: visible; } }
+@media (min-width: 1024px) {
+  .nm__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "stage offers" "stage pf"; gap: var(--s-5) var(--s-7); align-items: start; }
+  .nm__left { display: contents; }
+  .nm__stage { grid-area: stage; align-self: stretch; align-content: center; }
+  .nm__offers { grid-area: offers; }
+  .nm__pf { grid-area: pf; }
+  .nm__stage { padding: 32px; }
+  .nm__for { font-size: 24px; }
+  .nm__pf { grid-template-columns: minmax(0, 1fr) 220px; }
+  .mishka__photo { grid-template-columns: 1fr; place-items: center; min-height: 200px; text-align: center; }
+  .mishka__ini { width: 80px; height: 80px; }
+  .mishka { grid-template-columns: 280px minmax(0, 1fr); padding: 40px; gap: var(--s-7); align-items: center; }
+}

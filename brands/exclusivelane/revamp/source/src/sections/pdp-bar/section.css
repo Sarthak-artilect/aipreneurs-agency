@@ -1,0 +1,4 @@
+/* Product phone bar: the shared .sbar (base.css). Buy now keeps its words at 360 px. */
+.sbar .pbar__add { font-size: 17px; }
+.sbar .sbar__side.btn--ghost { padding-inline: var(--s-4); }
+@media (max-width: 379px) { .sbar .pbar__add { font-size: 16px; } .sbar .sbar__side.btn--ghost { padding-inline: var(--s-3); } }

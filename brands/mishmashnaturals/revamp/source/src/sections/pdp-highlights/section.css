@@ -1,0 +1,30 @@
+/* Product 3 · Highlights: four sticker tiles (2 × 2 on phones), the consultants line and the printed review */
+.phl { padding-block: var(--s-6) var(--s-5); }
+.phl__in { display: grid; gap: var(--s-5); }
+.phl__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.phl__t { display: grid; align-content: start; gap: 6px; padding: 14px 14px 16px; border-radius: 20px; background: var(--canvas); position: relative; }
+.phl__t::before { content: ""; position: absolute; inset: 4px; border: var(--stitch); border-radius: 17px; pointer-events: none; }
+.phl__ic { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cream); color: var(--rb-red); }
+.phl__t:nth-child(2) .phl__ic, .phl__bul li:nth-child(4n + 2) .phl__ic { color: var(--rb-yellow); }
+.phl__t:nth-child(3) .phl__ic, .phl__bul li:nth-child(4n + 3) .phl__ic { color: var(--rb-green); }
+.phl__t:nth-child(4) .phl__ic, .phl__bul li:nth-child(4n + 4) .phl__ic { color: var(--rb-blue); }
+.phl__th { font: 900 var(--fs-base)/1.2 var(--body); text-wrap: balance; }
+.phl__tp { font: 500 var(--fs-sm)/1.45 var(--body); color: var(--cocoa); text-wrap: pretty; }
+.phl__bul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.phl__bul li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--canvas); font: 700 var(--fs-base)/1.35 var(--body); }
+.phl__bul .phl__ic { background: var(--cream); }
+.phl__side { display: grid; gap: var(--s-4); align-content: start; }
+.phl__rev { font: 700 var(--fs-sm)/1.5 var(--body); }
+.phl__rev .link { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -12px; }
+.phl__q { margin: 0; padding: 18px 18px 16px; border-radius: var(--radius-card); background: var(--marigold-soft); }
+.phl__q blockquote p { font: 600 var(--fs-base)/1.55 var(--body); text-wrap: pretty; }
+.phl__q blockquote p::before { content: "“"; } .phl__q blockquote p::after { content: "”"; }
+.phl__q figcaption { margin-top: 10px; font: 600 var(--fs-sm)/1.4 var(--body); color: var(--cocoa-soft); }
+.phl__qn { font-weight: 900; color: var(--cocoa); }
+@media (min-width: 768px) { .phl__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .phl__in { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; gap: var(--s-6); }
+  .phl__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .phl__t { padding: 20px; }
+  .phl__bul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

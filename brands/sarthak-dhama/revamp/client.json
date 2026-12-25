@@ -1,0 +1,16 @@
+{
+  "slug": "sarthak-dhama",
+  "name": "Sarthak Dhama",
+  "mode": "new",
+  "liveOrigin": null,
+  "currency": "INR",
+  "locale": "en-IN",
+  "category": "service-lead-gen",
+  "research": "clients/sarthak-dhama/research/service-lead-gen-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/"
+    }
+  }
+}

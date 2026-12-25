@@ -1,0 +1,3 @@
+/* Product §6: highlights as woven labels (the trust-strip look from base.css, Slay accent on the hem). */
+.pdp-hl { padding-block: var(--s-2) var(--s-6); --chapter: var(--angel-deep); }
+@media (min-width: 1024px) { .pdp-hl { padding-block: 0 var(--s-8); } }

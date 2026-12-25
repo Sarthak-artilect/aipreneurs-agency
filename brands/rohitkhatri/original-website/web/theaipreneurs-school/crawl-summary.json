@@ -1,0 +1,47 @@
+{
+  "origin": "https://www.theaipreneurs.school",
+  "slug": "rohitkhatri",
+  "platform": "shopify",
+  "started": "2026-11-05T15:15:27.223Z",
+  "finished": "2026-11-05T15:16:02.092Z",
+  "requests": 65,
+  "pages": {
+    "discovered": 34,
+    "fetched": 33,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "page": 22,
+      "collection": 2,
+      "product": 1,
+      "blog": 2,
+      "other": 1,
+      "article": 4
+    }
+  },
+  "catalogue": {
+    "products": 1,
+    "collections": [
+      "Courses (1)",
+      "E-Books (0)"
+    ],
+    "price_range": [
+      1999,
+      1999
+    ],
+    "categories": []
+  },
+  "assets": {
+    "product_images": 1,
+    "brand_media": 10,
+    "failed": 0
+  },
+  "gaps": [
+    "Medium: No shipping policy page found.",
+    "High: 1 products state no material. Do not invent materials; ask the client.",
+    "Medium: 1 products state no dimensions or size.",
+    "Low: 1 product images have no alt text.",
+    "Low: No Product structured data seen on fetched pages.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

@@ -1,0 +1,44 @@
+/* Layer by layer + How to use (§4.6). The render on --lab; one SVG band per layer: dimmed bands sit under a --lab veil
+   at .65 (the drawing shows at .35); the lit band gets a 3 px flow seam on the edges it shares with the others. */
+.lyr { position: relative; z-index: 1; padding-block: var(--s-7); }
+.lyr__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-5); }
+.lyr__grid { display: grid; gap: var(--s-5); }
+.lyr__fig { margin: 0; display: grid; gap: var(--s-2); }
+.lyr__img { position: relative; aspect-ratio: 792 / 790; overflow: hidden; border-radius: var(--radius-card); background: var(--lab); }
+.lyr__img img { width: 100%; height: 100%; object-fit: cover; }
+.lyr__bands { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lyr__veil { fill: var(--lab); opacity: .65; transition: opacity var(--t-base) var(--ease-out); }
+.lyr__seam { fill: none; stroke: var(--flow); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: square; }
+.lyr__seams { opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.lyr__fig[data-lit="all"] .lyr__veil,
+.lyr__fig[data-lit="0"] [data-band="0"] .lyr__veil,
+.lyr__fig[data-lit="1"] [data-band="1"] .lyr__veil,
+.lyr__fig[data-lit="2"] [data-band="2"] .lyr__veil { opacity: 0; }
+.lyr__fig[data-lit="0"] [data-seam="0"],
+.lyr__fig[data-lit="1"] [data-seam="1"],
+.lyr__fig[data-lit="2"] [data-seam="2"] { opacity: 1; }
+.lyr__cap { font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-2); }
+.lyr__labels { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.lyr__label { display: grid; gap: 2px; padding: var(--s-2) 0 var(--s-3); border-bottom: 1px solid var(--line); }
+.lyr__btn { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; text-align: left; font: 700 var(--fs-lg)/1.25 var(--body); color: var(--ink); }
+.lyr__n { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wall); font-size: var(--fs-sm); transition: background-color var(--t-base) var(--ease-out); }
+.lyr__name { background: linear-gradient(var(--tide) 0 0) 0 100% / 0 2px no-repeat; transition: background-size var(--t-base) var(--ease-out); padding-bottom: 2px; }
+.lyr__label.is-on .lyr__name { background-size: 100% 2px; }
+.lyr__label.is-on .lyr__n, .lyr__btn[aria-pressed="true"] .lyr__n { background: var(--flow); }
+.lyr__line { padding-left: calc(36px + var(--s-3)); font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink-2); }
+.lyr__how { margin-top: var(--s-7); display: grid; gap: var(--s-4); }
+.lyr__steps { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.lyr__step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-4); background: var(--wall); border-top: 1px solid var(--tide); }
+.lyr__sn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--flow-logo); font-weight: 600; }
+.lyr__step p { font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink); align-self: center; }
+@media (min-width: 768px) {
+  /* The figure 46vw, at most 600 px, left-aligned with the H2; the labels take the rest. The dim alone marks the lit
+     band here (no seam crossing the render). */
+  .lyr__grid { grid-template-columns: minmax(0, min(46vw, 600px)) minmax(0, 1fr); column-gap: var(--s-8); align-items: start; }
+  .lyr__seams { display: none; }
+  .lyr__fig { position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  .lyr__img { width: 100%; max-width: min(600px, calc(72vh * 792 / 790)); }
+  .lyr__label { min-height: 28vh; align-content: center; border-bottom: 0; border-top: 1px solid var(--line); }
+  .lyr__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+}
+@media (prefers-reduced-motion: reduce) { .lyr__veil, .lyr__seams, .lyr__n, .lyr__name { transition: none; } }

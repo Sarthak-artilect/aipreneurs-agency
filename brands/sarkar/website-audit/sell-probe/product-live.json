@@ -1,0 +1,313 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://www.sarkar.store/products/orion",
+  "mode": "live",
+  "category": "fragrance",
+  "storeType": "small-range",
+  "date": "2026-11-26T13:55:13.524Z",
+  "gates": {
+    "buyInFirstScreen": true,
+    "priceInFirstScreen": true,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "headline and a button readable at 3.8 s (limit 1.5 s): \"ORION (100ML)\"",
+      "value": 3837,
+      "limit": 1500
+    },
+    {
+      "id": "price in the first screen",
+      "ok": true,
+      "text": "price ₹ 1,199 at 634 px",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "buy button in the first screen",
+      "ok": true,
+      "text": "\"Buy Now\" at 39 px",
+      "value": 0.1,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "8 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 8.4,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 3837,
+      "ctaMs": 852,
+      "imageMs": 3837,
+      "headline": "ORION (100ML)",
+      "cta": "Skip to content"
+    },
+    "firstProduct": {
+      "screens": 0.8,
+      "name": "ORION (100ML)",
+      "price": "₹ 1,199",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.1,
+      "text": "Buy Now"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 1,
+      "first5": 5,
+      "total": 8,
+      "withQuickAdd": 8
+    },
+    "choice": {
+      "second": 4.6,
+      "fourth": 5
+    },
+    "images": {
+      "judged": 8,
+      "onTime": 8,
+      "late": 0,
+      "never": 0,
+      "neverList": []
+    },
+    "sellingShare": 47,
+    "readyMs": 3837,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 2.5,
+      "from": 1.5,
+      "to": 4,
+      "bar": "ADD TO CART",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": true,
+    "pinnedScreens": 0,
+    "stickyBar": "ADD TO CART",
+    "firstScreen": {
+      "h1": {
+        "text": "ORION (100ML)",
+        "top": 519
+      },
+      "price": {
+        "text": "₹ 1,199",
+        "top": 634,
+        "h": 50
+      },
+      "buy": {
+        "text": "Buy Now",
+        "top": 39,
+        "docY": 39,
+        "h": 24,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 6,
+      "buys": 4,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 5,
+      "buys": 4,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6227,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO CART",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

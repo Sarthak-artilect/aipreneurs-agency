@@ -1,0 +1,25 @@
+{
+  "slug": "underneat",
+  "name": "Underneat",
+  "liveOrigin": "https://underneat.in",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "research/lingerie-shapewear-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/shapewear/index.html",
+      "route": "/collections/shapewear/",
+      "live": "/collections/shapewear"
+    },
+    "product": {
+      "html": "products/strapless-butt-lifting-bodysuit/index.html",
+      "route": "/products/strapless-butt-lifting-bodysuit/",
+      "live": "/products/strapless-butt-lifting-bodysuit"
+    }
+  }
+}

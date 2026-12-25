@@ -1,0 +1,486 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "https://sarkar-revamp-preview.vercel.app/",
+  "mode": "hosted",
+  "category": "fragrance",
+  "storeType": "small-range",
+  "date": "2026-11-29T12:51:11.982Z",
+  "gates": {
+    "firstProductMaxScreens": 1.7,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 10,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.3 s (limit 1.5 s): \"Power isn't inherited. It’s built.\"",
+      "value": 320,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"THRONE 100ml\", ₹2,399) 0.5 screens down (limit 1.7)",
+      "value": 0.5,
+      "limit": 1.7
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "5 products in the first 3 screens (need 4); 16 on the whole page, 16 with quick add",
+      "value": 5,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": true,
+      "text": "4th different product 0.8 screens down (limit 3); 2nd at 0.5",
+      "value": 0.8,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": false,
+      "text": "13.9 phone screens long (guide 10; a guide, not a gate)",
+      "value": 13.9,
+      "limit": 10,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "1 screens with no product, no buy button and no sticky buy bar (screens 4 to 5; limit 1.5)",
+      "value": 1,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "8 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "rail pictures ready before the swipe",
+      "ok": false,
+      "text": "3 of 3 cards waiting in a swipe rail have their picture hidden until they are swiped in (a guide, not a gate yet)",
+      "value": 3,
+      "limit": 0,
+      "soft": true
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 8 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 13.9,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 320,
+      "ctaMs": 320,
+      "imageMs": null,
+      "headline": "Power isn't inherited. It’s built.",
+      "cta": "Usually dispatched within 24–36 working hours of order confirmation (O"
+    },
+    "firstProduct": {
+      "screens": 0.5,
+      "name": "THRONE 100ml",
+      "price": "₹2,399",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.6,
+      "text": "ADD TO CART : THRONE (100ML)"
+    },
+    "cards": {
+      "first1": 4,
+      "first3": 5,
+      "first5": 11,
+      "total": 16,
+      "withQuickAdd": 16
+    },
+    "choice": {
+      "second": 0.5,
+      "fourth": 0.8
+    },
+    "images": {
+      "judged": 8,
+      "onTime": 8,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 3,
+      "railHidden": 3
+    },
+    "sellingShare": 52,
+    "readyMs": 320,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 1,
+      "from": 4,
+      "to": 5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 1,
+      "from": 4,
+      "to": 5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": {
+        "text": "Power isn't inherited. It’s built.",
+        "top": 137
+      },
+      "price": {
+        "text": "₹2,399",
+        "top": 443,
+        "h": 39
+      },
+      "buy": {
+        "text": "ADD TO CART : THRONE (100ML)",
+        "top": 488,
+        "docY": 488,
+        "h": 44,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 8018,
+      "cards": 1,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8440,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 8862,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 9284,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 23,
+      "scrollY": 9706,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 24,
+      "scrollY": 10128,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 25,
+      "scrollY": 10550,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 26,
+      "scrollY": 10909,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

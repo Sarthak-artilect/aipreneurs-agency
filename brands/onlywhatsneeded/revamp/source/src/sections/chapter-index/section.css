@@ -1,0 +1,36 @@
+/* Chapter index: zero-height sticky box; the bar overflows it, so it never takes layout space (no CLS). */
+.cindex { position: sticky; top: var(--cindex-top, 0px); height: 0; z-index: 40; transition: top var(--t-base) var(--ease-out); }
+.cindex__bar {
+  display: flex; align-items: stretch; height: 48px;
+  background: var(--bg); color: var(--ink); border-bottom: var(--rule);
+  transition: opacity var(--t-fast) linear, visibility 0s;
+}
+.cindex__count { display: none; }
+.cindex__list { display: grid; grid-template-columns: repeat(5, 1fr); flex: 1; margin: 0; padding: 0; }
+.cindex__cell {
+  position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  height: 100%; padding: 0 6px; border-left: var(--rule);
+  font: 400 13px/1.1 var(--mono); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden;
+}
+.cindex li:first-child .cindex__cell { border-left: 0; }
+.cindex__n { font-weight: 600; font-size: 13px; align-self: flex-start; padding: 0 4px; background: var(--tile, #fff); box-shadow: inset 0 0 0 1px var(--label-ink); }
+.cindex__u {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--label-ink);
+  transform-origin: left center; transform: scaleX(0);
+}
+.cindex__cell[aria-current] { background: color-mix(in oklab, var(--paper) 55%, transparent); }
+.cindex__cell[aria-current] .cindex__u { transform: scaleX(var(--p, 1)); }
+.cindex__cell:focus-visible { outline-offset: -3px; }
+
+/* While the Unfold runs the panels fly into these cells; the bar appears once they have docked. */
+html.unfold-on:not(.unfold-docked):not(.unfold-indexed) .cindex__bar,
+.cindex.is-past .cindex__bar,
+.cindex.is-gap .cindex__bar { opacity: 0; visibility: hidden; transition: opacity var(--t-fast) linear, visibility 0s var(--t-fast); }
+
+@media (min-width: 768px) {
+  .cindex__bar { height: 52px; }
+  .cindex__count { display: flex; align-items: center; padding: 0 var(--gutter); font-size: var(--fs-sm); border-right: var(--rule); }
+  .cindex__cell { flex-direction: row; align-items: center; gap: 10px; padding: 0 var(--s-4); font-size: 13px; }
+  .cindex__n { font-size: 13px; align-self: center; padding: 2px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .cindex, .cindex__bar { transition: none; } }

@@ -1,0 +1,190 @@
+{
+  "desktop": {
+    "pageHeight": 3569,
+    "screens": 4,
+    "scrollWidth": 1440,
+    "wordsVisible": 689,
+    "svgIcons": 132,
+    "charts": 1,
+    "foldWords": 130,
+    "secs": [
+      {
+        "tag": "HEADER",
+        "h": "HEADER",
+        "words": 33,
+        "px": 214
+      },
+      {
+        "tag": "SECTION",
+        "h": "summary",
+        "words": 23,
+        "px": 188
+      },
+      {
+        "tag": "SECTION",
+        "h": "What lands when",
+        "words": 52,
+        "px": 235
+      },
+      {
+        "tag": "SECTION",
+        "h": "All projects",
+        "words": 46,
+        "px": 288
+      },
+      {
+        "tag": "SECTION",
+        "h": "Project detail",
+        "words": 526,
+        "px": 2358
+      },
+      {
+        "tag": "FOOTER",
+        "h": "FOOTER",
+        "words": 9,
+        "px": 23
+      }
+    ]
+  },
+  "phone": {
+    "pageHeight": 2978,
+    "screens": 3.5,
+    "scrollWidth": 390,
+    "wordsVisible": 297,
+    "svgIcons": 132,
+    "charts": 1,
+    "foldWords": 70,
+    "secs": [
+      {
+        "tag": "HEADER",
+        "h": "HEADER",
+        "words": 33,
+        "px": 225
+      },
+      {
+        "tag": "SECTION",
+        "h": "summary",
+        "words": 23,
+        "px": 379
+      },
+      {
+        "tag": "SECTION",
+        "h": "What lands when",
+        "words": 52,
+        "px": 582
+      },
+      {
+        "tag": "SECTION",
+        "h": "All projects",
+        "words": 46,
+        "px": 462
+      },
+      {
+        "tag": "SECTION",
+        "h": "Project detail",
+        "words": 134,
+        "px": 1107
+      },
+      {
+        "tag": "FOOTER",
+        "h": "FOOTER",
+        "words": 9,
+        "px": 23
+      }
+    ]
+  },
+  "desktop-dark": {
+    "pageHeight": 3569,
+    "screens": 4,
+    "scrollWidth": 1440,
+    "wordsVisible": 689,
+    "svgIcons": 132,
+    "charts": 1,
+    "foldWords": 130,
+    "secs": [
+      {
+        "tag": "HEADER",
+        "h": "HEADER",
+        "words": 33,
+        "px": 214
+      },
+      {
+        "tag": "SECTION",
+        "h": "summary",
+        "words": 23,
+        "px": 188
+      },
+      {
+        "tag": "SECTION",
+        "h": "What lands when",
+        "words": 52,
+        "px": 235
+      },
+      {
+        "tag": "SECTION",
+        "h": "All projects",
+        "words": 46,
+        "px": 288
+      },
+      {
+        "tag": "SECTION",
+        "h": "Project detail",
+        "words": 526,
+        "px": 2358
+      },
+      {
+        "tag": "FOOTER",
+        "h": "FOOTER",
+        "words": 9,
+        "px": 23
+      }
+    ]
+  },
+  "phone-dark": {
+    "pageHeight": 2978,
+    "screens": 3.5,
+    "scrollWidth": 390,
+    "wordsVisible": 297,
+    "svgIcons": 132,
+    "charts": 1,
+    "foldWords": 70,
+    "secs": [
+      {
+        "tag": "HEADER",
+        "h": "HEADER",
+        "words": 33,
+        "px": 225
+      },
+      {
+        "tag": "SECTION",
+        "h": "summary",
+        "words": 23,
+        "px": 379
+      },
+      {
+        "tag": "SECTION",
+        "h": "What lands when",
+        "words": 52,
+        "px": 582
+      },
+      {
+        "tag": "SECTION",
+        "h": "All projects",
+        "words": 46,
+        "px": 462
+      },
+      {
+        "tag": "SECTION",
+        "h": "Project detail",
+        "words": 134,
+        "px": 1107
+      },
+      {
+        "tag": "FOOTER",
+        "h": "FOOTER",
+        "words": 9,
+        "px": 23
+      }
+    ]
+  }
+}

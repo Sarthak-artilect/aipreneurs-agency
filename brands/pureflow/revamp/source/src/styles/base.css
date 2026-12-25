@@ -1,0 +1,259 @@
+/* Base: reset, surfaces, focus, utilities shared by every section. Uses only the variables in tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+::selection { background: var(--flow); color: var(--ink); }
+
+/* Focus: always visible for keyboard users. 2 px ink ring, 2 px offset; on ink surfaces the ring is --flow-logo. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.on-ink :focus-visible, .btn--solid:focus-visible, .card__add:focus-visible { outline-color: var(--flow-logo); box-shadow: 0 0 0 2px var(--ink); }
+html { scroll-padding-top: calc(var(--header-h) + var(--s-4)); }
+body[data-page] { padding-bottom: 0; }
+@media (max-width: 767px) { body { padding-bottom: var(--sbar-h); } } /* the sticky bar never covers the last lines */
+.skip-link {
+  position: fixed; left: var(--s-4); top: var(--s-4); z-index: calc(var(--z-toast) + 1);
+  padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--bg);
+  font: 500 var(--fs-sm)/1 var(--body); border-radius: var(--radius-pill);
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Missing facts render visibly, never invented. */
+.needs-input {
+  display: inline-block;
+  font-family: var(--mono); font-size: max(14px, 0.78em); letter-spacing: 0; font-stretch: 87.5%;
+  padding: 0.1em 0.5em; border: 1px dashed currentColor; border-radius: 2px;
+  color: var(--accent-line); background: color-mix(in oklab, var(--accent-line) 8%, transparent);
+  white-space: normal;
+}
+
+/* Buttons (§2 "Surfaces and components"): primary = ink fill, paper text, 52 px, full pill, the price in mono inside
+   the label ("Add to bag · ₹749"). Secondary = a tide text link with an arrow, never a second filled button. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35em;
+  min-height: 52px; padding: 0 var(--s-6);
+  border-radius: var(--radius-pill);
+  font: 600 var(--fs-base)/1.1 var(--body); letter-spacing: 0; text-transform: none; text-align: center;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform 120ms var(--ease-out);
+}
+.btn .t-mono { font-weight: 500; font-size: 0.94em; }
+.btn--solid { background: var(--ink); color: var(--paper); }
+.btn--solid:hover { background: #000; }
+.btn--ghost { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+.btn--ghost:hover { background: var(--wall); }
+.btn:active { transform: scale(.98); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px;
+  color: var(--tide); font: 600 var(--fs-base)/1.2 var(--body);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+}
+.link-arrow::after { content: "→"; text-decoration: none; display: inline-block; transition: transform var(--t-fast) var(--ease-out); }
+.link-arrow:hover::after { transform: translateX(3px); }
+.on-flow .link-arrow { color: var(--ink); }
+.link-underline { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size var(--t-base) var(--ease-out); }
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+
+/* Surfaces */
+.on-flow { background: var(--flow); color: var(--ink); }
+.on-wall { background: var(--wall); color: var(--ink); }
+.on-mist { background: var(--mist); color: var(--ink); }
+.on-ink { background: var(--ink); color: var(--paper); }
+/* The seam: a 3 px flow line at the edge of every opening surface (bag, sheets, sticky bar). */
+.seam { position: absolute; inset: 0 0 auto 0; height: var(--seam); background: var(--flow); pointer-events: none; }
+.seam--bottom { inset: auto 0 0 0; }
+/* Policy line under every buy button (P10) and payment marks (text marks, no logo files in source/) */
+.policy-line { font: 400 var(--fs-sm)/1.45 var(--body); color: var(--ink-2); }
+.paymarks { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.paymark { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s-2); border: 1px solid var(--line-strong); border-radius: var(--radius-card); font: 500 var(--fs-xs)/1 var(--mono); font-stretch: 87.5%; background: var(--paper); color: var(--ink); }
+/* Keep together */
+.nw { white-space: nowrap; }
+/* Marked live-site links (S10) */
+.live-mark { display: inline-block; margin-left: 0.2em; font-size: max(14px, 0.85em); color: var(--tide); } /* 14 px floor (owner rule) */
+
+/* Light sweep (optional signature effect): a soft specular highlight that follows --mx/--my (set by lib/motion lightSweep). */
+.sweep { position: relative; overflow: hidden; isolation: isolate; }
+.sweep::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(38% 30% at var(--mx, 50%) var(--my, 30%),
+    color-mix(in oklab, white 42%, transparent), transparent 70%);
+  mix-blend-mode: soft-light; opacity: var(--sweep-o, 0);
+  transition: opacity var(--t-base) var(--ease-out);
+}
+.sweep:hover, .sweep.is-sweeping { --sweep-o: 1; }
+
+/* Reveal states: only hidden when JS + motion are available, so content never disappears. */
+html.motion-ok [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); }
+html.motion-ok [data-reveal].is-in { opacity: 1; transform: none; transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word > span { display: inline-block; will-change: transform; }
+
+/* Toast (used for "not in this preview" and UI-only bag) */
+.toast {
+  position: fixed; left: 50%; bottom: max(var(--s-5), env(safe-area-inset-bottom)); z-index: var(--z-toast);
+  translate: -50% 0; padding: var(--s-3) var(--s-5); border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font: 500 var(--fs-xs)/1.35 var(--body); letter-spacing: 0;
+  box-shadow: inset 0 -3px 0 var(--flow);
+  max-width: calc(100vw - 32px); text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
+
+/* Page stub (removed once a page's sections are built) */
+.page-stub { min-height: 70svh; display: grid; place-content: center; gap: var(--s-4); text-align: center; padding: 140px var(--gutter) var(--s-9); }
+
+/* ---- Page transitions: cross-document View Transitions (<= 400 ms) ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 260ms var(--ease-inout) both vt-out; }
+::view-transition-new(root) { animation: 380ms var(--ease-out) both vt-in; }
+::view-transition-group(site-nav) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition-duration: 200ms; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation: none !important; }
+}
+
+/* ================= Conversion shell (library/conversion/PAGE-ESSENTIALS.md "Every page") =================
+   Neutral, token-only defaults for the mock bag drawer, the quantity stepper, the trust strip and the sticky phone
+   bar. The builder restyles them in the brand's language during Foundation and keeps the class names. */
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); }
+html.dialog-open { overflow: hidden; }
+
+/* Trust strip: 4 verbatim facts near every ask, as mono readouts on wall white with a tide hairline (2 x 2 on phones,
+   one row from 768 px). Wrap it in the section's own container. */
+.trust { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none; background: var(--wall); border-top: 1px solid var(--tide); }
+.trust__i { display: flex; align-items: center; min-height: 56px; padding: var(--s-3); font: 500 var(--fs-sm)/1.35 var(--mono); font-stretch: 75%; color: var(--ink); text-wrap: balance; }
+.trust__i:nth-child(even) { border-left: 1px solid var(--line); }
+/* "UPI · VISA · MasterCard" never breaks ("· MasterCard" alone on a line read as a stray word). */
+.trust__i--pay > span { white-space: nowrap; letter-spacing: -.02em; }
+@media (max-width: 767px) { .trust__i { padding-inline: 10px; } }
+.trust__i:nth-child(n + 3) { border-top: 1px solid var(--line); }
+.trust--line { display: flex; flex-wrap: wrap; background: none; border-top: 0; gap: 0 var(--s-3); }
+.trust--line .trust__i { min-height: 0; padding: 0; border: 0 !important; }
+.trust--line .trust__i + .trust__i::before { content: "·"; margin-right: var(--s-3); color: var(--tide); }
+@media (min-width: 768px) {
+  .trust { display: flex; }
+  .trust__i { flex: 1 1 0; justify-content: center; text-align: center; border-top: 0 !important; }
+  .trust__i + .trust__i { border-left: 1px solid var(--line); }
+}
+
+/* Sticky phone bar (lib/sticky-bar.js): hidden until JS shows it, phones only. Paper surface with the flow seam on top;
+   the main button is 56 px tall and sits 16 px above the bottom edge: the exact slot of the hero's docked chip (§4.1). */
+.sbar {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-nav);
+  background: var(--paper); /* solid: no backdrop-filter on anything fixed while scrolling (§3) */
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform 300ms var(--ease-out), visibility 0s;
+}
+html.js .sbar:not(.is-on) { transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s 300ms; }
+.sbar__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: center; min-height: var(--sbar-h); padding: var(--s-2) var(--s-4) var(--s-4); }
+.sbar .btn { min-height: 56px; padding: 0 var(--s-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar .sbar__alt { padding: 0 var(--s-4); border-width: 1.5px; }
+@media (max-width: 399px) { .sbar .btn { padding-inline: var(--s-3); } } /* 390 and 360: room around the label inside the pill */
+@media (max-width: 374px) { .sbar .btn { font-size: 15px; } } /* 360 px: the full label fits */
+.sbar__meta { font: 500 var(--fs-xs)/1.2 var(--mono); font-stretch: 87.5%; color: var(--ink-2); }
+@media (min-width: 768px) { .sbar { display: none; } }
+
+/* Bag drawer (lib/bag.js) */
+.bag { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.bag[hidden] { display: none; }
+.bag__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 36%, transparent); opacity: 0; transition: opacity 220ms var(--ease-out); }
+/* Phones: a bottom sheet with the seam on top (scaleY .375 → 1 on an 8 px band). ≥ 768: a right drawer, seam on its leading edge. */
+.bag__panel {
+  position: absolute; inset: auto 0 0 0; max-height: min(88svh, 720px); display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); outline: none; border-radius: 12px 12px 0 0; overflow: hidden;
+  transform: translateY(100%); transition: transform 220ms var(--ease-out);
+}
+.bag__seam { height: 8px; transform: scaleY(.375); transform-origin: top; transition: transform 300ms var(--ease-lift); }
+.bag.is-open .bag__scrim { opacity: 1; transition-duration: 320ms; }
+.bag.is-open .bag__panel { transform: none; transition-duration: 320ms; }
+.bag.is-open .bag__seam { transform: scaleY(1); transition-delay: 120ms; }
+@media (min-width: 768px) {
+  .bag__panel { inset: 0 0 0 auto; width: min(440px, 100vw); max-height: none; border-radius: 0; transform: translateX(100%); }
+  .bag__seam { inset: 0 auto 0 0; width: 8px; height: auto; transform: scaleX(.375); transform-origin: left; }
+  .bag.is-open .bag__seam { transform: scaleX(1); }
+}
+.bag__top { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 64px; padding: var(--s-2) var(--s-3) 0 var(--gutter); border-bottom: 1px solid var(--line); }
+.bag__h { display: flex; align-items: center; gap: var(--s-2); font: 800 var(--fs-h4)/1 var(--display); }
+.bag__n { padding: 3px 9px; border-radius: var(--radius-pill); background: var(--ink); color: var(--flow-logo); font: 600 var(--fs-xs)/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.bag .bag__list { flex: 1 1 auto; margin: 0; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain; }
+.bag__item { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.bag__thumb { display: block; width: 72px; aspect-ratio: 1; background: var(--flow); overflow: hidden; border-radius: var(--radius-card); }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bag__body { display: grid; gap: var(--s-1); min-width: 0; }
+.bag__name { font: 700 var(--fs-sm)/1.3 var(--body); }
+.bag__var { font: 400 var(--fs-xs)/1.35 var(--mono); font-stretch: 87.5%; color: var(--ink-2); }
+.bag__var--sub { color: var(--tide); }
+.bag__end { display: grid; gap: var(--s-1); justify-items: end; text-align: right; }
+.bag__price { font: 600 var(--fs-sm)/1.3 var(--mono); font-stretch: 87.5%; font-variant-numeric: tabular-nums; }
+.bag__rm { min-height: 44px; padding: 0 var(--s-1); font-size: var(--fs-xs); color: var(--tide); text-decoration: underline; text-underline-offset: 0.2em; }
+.bag__empty { padding: var(--s-6) var(--gutter); font-size: var(--fs-sm); }
+.bag__empty[hidden] { display: none; }
+.bag__foot { flex: none; display: grid; gap: var(--s-2); padding: var(--s-4) var(--gutter) calc(var(--s-4) + env(safe-area-inset-bottom)); background: var(--wall); border-top: 1px solid var(--tide); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 700 var(--fs-base)/1.3 var(--body); }
+.bag__sub [data-bag-sub] { font: 600 var(--fs-lg)/1.2 var(--mono); font-stretch: 87.5%; font-variant-numeric: tabular-nums; }
+.bag__ship, .bag__policy, .bag__note, .bag__subs { font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-2); }
+.bag__policy { color: var(--ink); }
+.bag__subs[hidden] { display: none; }
+.bag__checkout { width: 100%; min-height: 52px; margin-top: var(--s-1); }
+.bag__checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+.qty { display: inline-flex; align-items: center; justify-self: start; margin-top: var(--s-1); border: 1.5px solid var(--ink); border-radius: var(--radius-pill); background: var(--paper); }
+.qty__b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); font: 500 20px/1 var(--body); color: var(--ink); }
+.qty__b:hover:not(:disabled) { background: var(--wall); }
+.qty__b:disabled { opacity: 0.3; cursor: not-allowed; }
+.qty__n { min-width: 28px; text-align: center; font: 600 var(--fs-base)/44px var(--mono); font-stretch: 87.5%; font-variant-numeric: tabular-nums; }
+.qty--lg .qty__b { width: 48px; height: 52px; }
+.qty--lg .qty__n { line-height: 52px; }
+@media (prefers-reduced-motion: reduce) { .bag__panel, .bag__scrim, .bag__seam, .sbar { transition: none !important; } }
+
+/* Links to pages outside the preview (data.js linkAttrs): marked before the tap, so the demo has no surprise dead ends. */
+a[data-unbuilt] { text-decoration: underline dashed 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); cursor: help; }
+a.btn[data-unbuilt], a.card__link[data-unbuilt], a[data-unbuilt]:has(.live-mark) { text-decoration: none; } /* the ↗ already marks them */
+
+/* A tap held until the app has started (src/entry-collection.js): the control dims at once, then the tap is replayed. */
+[aria-busy="true"] { cursor: progress; opacity: 0.6; }

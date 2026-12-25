@@ -1,0 +1,48 @@
+/* Header pill (logo only) + bottom dock (§5.1). Cream glass, never hidden over the plate or the film. */
+.pill {
+  position: fixed; left: 20px; top: 16px; z-index: var(--z-nav); display: flex; align-items: center; height: 44px; padding: 0 18px;
+  background: var(--cream); border-radius: var(--radius-pill); /* opaque: it sits over text on cream sections (fix round 1) */
+  box-shadow: 0 1px 3px rgba(42, 26, 19, .14);
+}
+.pill { transition: transform var(--t-base) var(--ease-out), opacity .5s linear, visibility 0s linear 0s; }
+/* v6.2: one logo on the first screen. While the hero plate's logo is on screen the pill stays out; html.logo-gone is set by the
+   hero (the press has lifted the logo off, or a still hero has scrolled past it) and the pill fades in. html.js comes from the
+   head script, so the first paint already has the pill out: nothing flickers. No JS: the pill sits below the first screen instead. */
+html.js:not(.logo-gone) .pill { opacity: 0; visibility: hidden; pointer-events: none; transition: transform var(--t-base) var(--ease-out), opacity .5s linear, visibility 0s linear .5s; }
+html:not(.js) .pill { position: absolute; top: calc(100svh + 16px); }
+@media (prefers-reduced-motion: reduce) { .pill, html.js:not(.logo-gone) .pill { transition: none; } }
+.pill.is-hidden { transform: translate3d(0, -140%, 0); }
+.pill img { height: 14px; width: auto; }
+.dock {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: var(--z-nav); translate: -50% 0;
+  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: var(--radius-pill);
+  background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgba(42, 26, 19, .14);
+  transition: transform var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease-out), visibility 0s linear 0s;
+}
+.dock.is-hidden { transform: translate3d(0, 140%, 0); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, var(--t-base); }
+@media (prefers-reduced-motion: reduce) { .dock, .dock.is-hidden { transition: none; } }
+.dock__menu { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px; font: 600 15px/1 var(--body); color: var(--umber); border-radius: var(--radius-pill); }
+.dock__menu:hover { background: rgba(42, 26, 19, .06); }
+.dock__burger { width: 14px; height: 10px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; position: relative; }
+.dock__burger::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; border-top: 2px solid currentColor; }
+.dock__cta { min-height: 44px; padding: 0 22px; }
+@media (max-width: 767px) {
+  .pill { left: 12px; top: 10px; height: 44px; padding: 0 16px; }
+  .pill img { height: 12px; }
+  .dock { bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
+
+.drawer { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.drawer[hidden] { display: none; }
+.drawer__scrim { position: absolute; inset: 0; width: 100%; background: rgb(42 26 19 / .28); opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.drawer__panel {
+  position: absolute; right: 0; top: 0; bottom: 0; width: min(460px, 100vw); padding: 24px 32px 32px; background: var(--cream); color: var(--umber);
+  display: flex; flex-direction: column; gap: 28px; overflow-y: auto; transform: translate3d(100%, 0, 0); transition: transform var(--t-base) var(--ease-out);
+}
+.drawer.is-open .drawer__scrim { opacity: 1; }
+.drawer.is-open .drawer__panel { transform: none; }
+.drawer__close { align-self: flex-end; min-height: 44px; padding: 0 8px; font: 500 15px/1 var(--body); }
+.drawer ul { display: grid; gap: 2px; }
+.drawer li a { display: block; padding: 6px 0; font: var(--w-head) 36px/1.1 var(--sans); letter-spacing: var(--track); }
+.drawer li a:hover { color: var(--terra); }
+.drawer .btn { align-self: flex-start; }

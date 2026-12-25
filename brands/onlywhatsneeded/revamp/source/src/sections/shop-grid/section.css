@@ -1,0 +1,50 @@
+/* Shop grid: 2 ruled columns on phones, 4 from 768 px. Cards are the V2 store card (styles/components.css .card). */
+.sgrid { padding-block: var(--s-3) var(--section-quiet); background: var(--paper); scroll-margin-top: 72px; }
+/* Phones: the label is for screen readers only (the pressed chip and the rail's status show the filter), so the first
+   card row starts right under the rail. */
+.sgrid__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 768px) {
+  .sgrid { padding-top: var(--s-5); }
+  .sgrid__head { position: static; width: auto; height: auto; overflow: visible; clip-path: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-3); }
+}
+.sgrid__h { font-size: var(--fs-sm); }
+.sgrid__grid > [hidden] { display: none; }
+/* After the first filter every card is final (no scroll reveal; the in-place reflow owns opacity / transform). */
+html.motion-ok .sgrid__grid.is-filtered [data-reveal] { opacity: 1; transform: none; transition: none; }
+
+/* The one editorial band: Yeast Protein in its blush world. Phones: full width, copy left, the pour photo right. */
+.gband {
+  grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 38%; min-width: 0;
+  border-right: var(--rule); border-bottom: var(--rule); background: var(--metal); overflow: hidden;
+}
+.gband__media { position: relative; grid-column: 2; grid-row: 1; overflow: hidden; border-left: var(--rule); min-height: 100%; }
+.gband__img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; object-position: 50% 40%; will-change: transform; }
+.gband__copy { grid-column: 1; grid-row: 1; display: grid; align-content: start; gap: var(--s-3); padding: var(--s-5) var(--s-4); min-width: 0; }
+.gband__tag { justify-self: start; padding: 5px 8px; font-size: 13px; font-weight: 600; line-height: 1; background: var(--paper); box-shadow: inset 0 0 0 1px var(--label-ink); }
+.gband__h { font-size: var(--fs-h3); line-height: 0.95; }
+.gband__lines { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); line-height: 1.4; }
+.gband__lines li { padding-top: 8px; border-top: var(--rule); }
+.gband__from { font-size: var(--fs-sm); font-weight: 600; }
+.gband__ctas { display: grid; gap: 8px; margin-top: var(--s-2); }
+.gband__ctas .btn { padding-inline: var(--s-3); font-size: 13px; }
+
+@media (min-width: 768px) {
+  /* Two columns wide after card 6, so row 2 is cards 5 + 6 + the band. */
+  .gband { grid-column: span 2; grid-template-columns: minmax(0, 1fr) 42%; }
+  .gband__copy { padding: var(--s-6) var(--s-5); gap: var(--s-4); align-content: center; }
+  .gband__lines { font-size: var(--fs-base); }
+}
+@media (min-width: 1200px) { .gband__ctas { grid-auto-flow: column; justify-content: start; } }
+
+/* Filtered sets: a pouch-world tile closes the last row, with a way back to all products. */
+.gfill { display: grid; align-content: space-between; justify-items: start; gap: var(--s-4); min-width: 0; min-height: 160px; padding: var(--s-5); border-right: var(--rule); border-bottom: var(--rule); background: var(--metal); }
+.gfill__btn { min-height: 44px; padding: 0 var(--s-4); font-size: var(--fs-xs); font-weight: 600; background: var(--paper); box-shadow: inset 0 0 0 1px var(--label-ink); }
+.gfill__btn:active { transform: translateY(1px); }
+.gfill__facts { display: grid; gap: var(--s-4); }
+.gfill__facts[hidden] { display: none; }
+.gfill__p { display: grid; gap: 6px; }
+.gfill__n { font-size: var(--fs-xs); padding-bottom: 6px; border-bottom: var(--rule); }
+.gfill__l { font-size: var(--fs-sm); line-height: 1.35; }
+.gfill__from { font-size: var(--fs-xs); font-weight: 600; }
+.gfill:not(:has(> .gfill__facts:not([hidden]))) { align-content: center; justify-items: center; }
+@media (prefers-reduced-motion: reduce) { .gband__img { will-change: auto; } }

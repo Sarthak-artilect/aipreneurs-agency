@@ -1,0 +1,16 @@
+{
+  "fps": 60,
+  "duration": 7.8,
+  "scan": {"start": 0.3, "end": 2.0},
+  "pins": [1.3, 1.45, 1.62],
+  "rise": {"starts": [1.7, 1.9, 2.1], "dur": 1.5},
+  "hold1": 4.0,
+  "glass": {"starts": [4.0, 4.25, 4.5], "dur": 1.9},
+  "real": {"start": 4.6, "end": 6.6},
+  "bloomOff": {"start": 4.3, "end": 5.0},
+  "pinsOut": {"start": 3.9, "end": 4.3},
+  "wireOut": {"start": 6.2, "end": 6.8},
+  "built": 6.9,
+  "cut": 7.3,
+  "dissolve": 0.5
+}

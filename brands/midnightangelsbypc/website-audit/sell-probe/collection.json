@@ -1,0 +1,363 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "https://midnightangelsbypc-revamp-preview.vercel.app/collections/all-sleepwear-women/",
+  "mode": "hosted",
+  "category": "apparel-fashion",
+  "storeType": "wide-catalogue",
+  "date": "2026-11-26T13:00:11.978Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 6,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.4 s (limit 1.5 s): \"For Her: All Sleepwear\"",
+      "value": 402,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Sardines\", ₹1,799) 0.8 screens down (limit 0.8)",
+      "value": 0.8,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "14 products in the first 3 screens (need 6); 32 on the whole page, 26 with quick add",
+      "value": 14,
+      "limit": 6
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "something to buy on every screen",
+      "value": 0,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "27 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 27 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 9.9,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 402,
+      "ctaMs": 402,
+      "imageMs": 402,
+      "headline": "For Her: All Sleepwear",
+      "cta": "All · 77"
+    },
+    "firstProduct": {
+      "screens": 0.8,
+      "name": "Sardines",
+      "price": "₹1,799",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.8,
+      "text": "+ Add to bag: choose a size, Sardines, ₹1,799"
+    },
+    "cards": {
+      "first1": 2,
+      "first3": 14,
+      "first5": 21,
+      "total": 32,
+      "withQuickAdd": 26
+    },
+    "choice": {
+      "second": 0.8,
+      "fourth": 1.2
+    },
+    "images": {
+      "judged": 27,
+      "onTime": 27,
+      "late": 0,
+      "never": 0,
+      "neverList": []
+    },
+    "sellingShare": 100,
+    "readyMs": 402,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": "Open bag",
+    "firstScreen": {
+      "h1": {
+        "text": "For Her: All Sleepwear",
+        "top": 124
+      },
+      "price": {
+        "text": "₹1,799",
+        "top": 761,
+        "h": 19
+      },
+      "buy": {
+        "text": "+ Add to bag: choose a size, Sardines, ₹1,799",
+        "top": 658,
+        "docY": 658,
+        "h": 44,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 3,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 3,
+      "buys": 3,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 6,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 6,
+      "buys": 4,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 3,
+      "buys": 3,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 18,
+      "scrollY": 7525,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://bnbmehomes.com/properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb",
+  "mode": "live",
+  "date": "2026-11-28T04:56:01.397Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Beachfront 1BR Apartment at Palm Jumeirah\" at 164 px"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "price AED 1,688 at 2847 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "no buy button found"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Reserve\""
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "9 tap targets under 44 px, e.g. \"Cookie preferences\" 115x18, \"Show more\" 76x20, \"AED\" 72x36"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9018,
+    "screens": 10.7,
+    "overflow": false,
+    "h1": {
+      "text": "Beachfront 1BR Apartment at Palm Jumeirah",
+      "y": 164,
+      "h": 59,
+      "w": 350
+    },
+    "price": {
+      "text": "AED 1,688",
+      "y": 2847,
+      "h": 32,
+      "w": 130
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "See all",
+      "y": 7116,
+      "h": 32,
+      "w": 83
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 9,
+      "worst": [
+        {
+          "text": "Cookie preferences",
+          "y": 8980,
+          "h": 18,
+          "w": 115
+        },
+        {
+          "text": "Show more",
+          "y": 1290,
+          "h": 20,
+          "w": 76
+        },
+        {
+          "text": "AED",
+          "y": 16,
+          "h": 36,
+          "w": 72
+        },
+        {
+          "text": "Essential only",
+          "y": 778,
+          "h": 38,
+          "w": 124
+        },
+        {
+          "text": "Accept all",
+          "y": 778,
+          "h": 38,
+          "w": 107
+        },
+        {
+          "text": "Open menu",
+          "y": 14,
+          "h": 40,
+          "w": 40
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors a"
+    ],
+    "overlay": null,
+    "sticky": {
+      "text": "Reserve",
+      "h": 66
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 5928,
+    "screens": 6.6,
+    "overflow": false,
+    "h1": {
+      "text": "Beachfront 1BR Apartment at Palm Jumeirah",
+      "y": 160,
+      "h": 42,
+      "w": 776
+    },
+    "price": {
+      "text": "AED 1,688",
+      "y": 931,
+      "h": 32,
+      "w": 130
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "See all",
+      "y": 4835,
+      "h": 32,
+      "w": 83
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 13,
+      "worst": [
+        {
+          "text": "Cookie preferences",
+          "y": 5858,
+          "h": 18,
+          "w": 115
+        },
+        {
+          "text": "Show more",
+          "y": 1433,
+          "h": 20,
+          "w": 76
+        },
+        {
+          "text": "Stays",
+          "y": 20,
+          "h": 32,
+          "w": 76
+        },
+        {
+          "text": "Show all 72 photos",
+          "y": 823,
+          "h": 35,
+          "w": 175
+        },
+        {
+          "text": "Search",
+          "y": 18,
+          "h": 36,
+          "w": 36
+        },
+        {
+          "text": "AED",
+          "y": 18,
+          "h": 36,
+          "w": 72
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors a"
+    ]
+  }
+}

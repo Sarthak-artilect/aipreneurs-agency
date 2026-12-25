@@ -1,0 +1,16 @@
+/* Founder band: the origin and the signed quote in the display face across 8 of 12 columns; a 96 px round photo slot
+   (placeholder, laundry ground) sits by the byline. */
+.fdr__in { display: grid; }
+.fdr__col { display: grid; gap: var(--s-4); }
+@media (min-width: 1024px) { .fdr__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); } .fdr__col { grid-column: 3 / span 8; } }
+.fdr__k { font: 600 var(--fs-sm)/1 var(--mono); color: var(--ink-soft); }
+.fdr__origin { font: 400 var(--fs-lg)/1.55 var(--body); max-width: 44em; }
+.fdr__fig { margin: var(--s-3) 0 0; display: grid; gap: var(--s-5); }
+.fdr__q { margin: 0; font: 400 clamp(24px, 2.4vw + 12px, 44px)/1.18 var(--display); letter-spacing: -0.01em; text-wrap: pretty; }
+.fdr__by { display: flex; align-items: center; gap: var(--s-4); }
+.fdr__ph { position: relative; flex: none; width: 96px; height: 96px; border-radius: 50%; background: var(--haze); overflow: hidden; box-shadow: inset 0 0 0 2px var(--metal); }
+.fdr__ph-wave { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: var(--metal); opacity: .55;
+  -webkit-mask: url('../../assets/wave.svg') 0 0 / 160px 12px repeat-x, linear-gradient(transparent 11px, #000 11px); mask: url('../../assets/wave.svg') 0 0 / 160px 12px repeat-x, linear-gradient(transparent 11px, #000 11px); }
+.fdr__by-t { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+.fdr__name { font: 650 var(--fs-base)/1.35 var(--body); }
+.fdr__src { font: 500 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); }

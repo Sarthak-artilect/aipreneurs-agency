@@ -1,0 +1,987 @@
+{
+  "_doc": "The price line each stay page showed on 2026-11-29, word for word. Prices move with dates: re-run after every crawl. Never write \"total\".",
+  "crawled": "2026-11-29",
+  "homes": {
+    "1-bedroom-apartment-al-barsha-south-dubai-d9ca3": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 822,
+      "nights": 3,
+      "from": "13 Dec",
+      "label": "AED 822 · 3 nights from 13 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-al-barsha-south-dubai-d9ca3.md"
+    },
+    "1-bedroom-apartment-al-olaya-riyadh-b2578": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 504,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 504 · 3 nights from 30 Nov",
+      "source": "source/content/properties__1-bedroom-apartment-al-olaya-riyadh-b2578.md"
+    },
+    "1-bedroom-apartment-bad-kissingen-c1fdf": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__1-bedroom-apartment-bad-kissingen-c1fdf.md"
+    },
+    "1-bedroom-apartment-bayrischzell-4e975": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__1-bedroom-apartment-bayrischzell-4e975.md"
+    },
+    "1-bedroom-apartment-business-bay-dubai-6929e": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2002,
+      "nights": 3,
+      "from": "2 Dec",
+      "label": "AED 2,002 · 3 nights from 2 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-business-bay-dubai-6929e.md"
+    },
+    "1-bedroom-apartment-business-bay-dubai-e7525": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 893,
+      "nights": 3,
+      "from": "10 Dec",
+      "label": "AED 893 · 3 nights from 10 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-business-bay-dubai-e7525.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-2167c": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-2167c.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-395b1": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 957,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 957 · 3 nights from 30 Nov",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-395b1.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-46d40": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-46d40.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-5f300": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1188,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 1,188 · 3 nights from 30 Nov",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-5f300.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-676f8": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1668,
+      "nights": 3,
+      "from": "20 Dec",
+      "label": "AED 1,668 · 3 nights from 20 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-676f8.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-ae473": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-ae473.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-c6331": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-c6331.md"
+    },
+    "1-bedroom-apartment-downtown-dubai-d0c1c": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-downtown-dubai-d0c1c.md"
+    },
+    "1-bedroom-apartment-dubai-2c1ec": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 867,
+      "nights": 3,
+      "from": "12 Dec",
+      "label": "AED 867 · 3 nights from 12 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-2c1ec.md"
+    },
+    "1-bedroom-apartment-dubai-7c767": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-7c767.md"
+    },
+    "1-bedroom-apartment-dubai-bbf2b": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-bbf2b.md"
+    },
+    "1-bedroom-apartment-dubai-creek-harbour-07aa6": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-creek-harbour-07aa6.md"
+    },
+    "1-bedroom-apartment-dubai-ea034": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-ea034.md"
+    },
+    "1-bedroom-apartment-dubai-fdc42": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1547,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 1,547 · 3 nights from 30 Nov",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-fdc42.md"
+    },
+    "1-bedroom-apartment-dubai-marina-8f022": {
+      "kind": "nightly",
+      "currency": "AED",
+      "amount": 495,
+      "nights": 1,
+      "from": null,
+      "label": "AED 495 a night",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-marina-8f022.md"
+    },
+    "1-bedroom-apartment-dubai-production-city-8bdf2": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 962,
+      "nights": 3,
+      "from": "20 Dec",
+      "label": "AED 962 · 3 nights from 20 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-production-city-8bdf2.md"
+    },
+    "1-bedroom-apartment-dubai-sport-city-81db2": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 876,
+      "nights": 3,
+      "from": "15 Dec",
+      "label": "AED 876 · 3 nights from 15 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-dubai-sport-city-81db2.md"
+    },
+    "1-bedroom-apartment-jlt-dubai-8a805": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1213,
+      "nights": 3,
+      "from": "6 Dec",
+      "label": "AED 1,213 · 3 nights from 6 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-jlt-dubai-8a805.md"
+    },
+    "1-bedroom-apartment-jumeirah-village-circle-dubai-85e57": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 4182,
+      "nights": 3,
+      "from": "23 Dec",
+      "label": "AED 4,182 · 3 nights from 23 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-jumeirah-village-circle-dubai-85e57.md"
+    },
+    "1-bedroom-apartment-munich-3b151": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__1-bedroom-apartment-munich-3b151.md"
+    },
+    "1-bedroom-apartment-munich-5046f": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__1-bedroom-apartment-munich-5046f.md"
+    },
+    "1-bedroom-apartment-munich-99bc2": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__1-bedroom-apartment-munich-99bc2.md"
+    },
+    "1-bedroom-apartment-munich-affc8": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__1-bedroom-apartment-munich-affc8.md"
+    },
+    "1-bedroom-apartment-palm-jumeirah-dubai-09e63": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1901,
+      "nights": 3,
+      "from": "14 Dec",
+      "label": "AED 1,901 · 3 nights from 14 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-palm-jumeirah-dubai-09e63.md"
+    },
+    "1-bedroom-apartment-palm-jumeirah-dubai-17219": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1537,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 1,537 · 3 nights from 30 Nov",
+      "source": "source/content/properties__1-bedroom-apartment-palm-jumeirah-dubai-17219.md"
+    },
+    "1-bedroom-apartment-palm-jumeirah-dubai-39ad2": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 5016,
+      "nights": 3,
+      "from": "19 Dec",
+      "label": "AED 5,016 · 3 nights from 19 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-palm-jumeirah-dubai-39ad2.md"
+    },
+    "1-bedroom-apartment-palm-jumeirah-dubai-8ccfa": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2538,
+      "nights": 3,
+      "from": "11 Jan",
+      "label": "AED 2,538 · 3 nights from 11 Jan",
+      "source": "source/content/properties__1-bedroom-apartment-palm-jumeirah-dubai-8ccfa.md"
+    },
+    "1-bedroom-apartment-palm-jumeirah-dubai-c6fbb": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1912,
+      "nights": 3,
+      "from": "13 Dec",
+      "label": "AED 1,912 · 3 nights from 13 Dec",
+      "source": "source/content/properties__1-bedroom-apartment-palm-jumeirah-dubai-c6fbb.md"
+    },
+    "1-bedroom-holiday-home-dubai-marina-089ca": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__1-bedroom-holiday-home-dubai-marina-089ca.md"
+    },
+    "2-bedroom-apartment-al-olaya-riyadh-10aa3": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__2-bedroom-apartment-al-olaya-riyadh-10aa3.md"
+    },
+    "2-bedroom-apartment-business-bay-dubai-0ea91": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2003,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 2,003 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-business-bay-dubai-0ea91.md"
+    },
+    "2-bedroom-apartment-business-bay-dubai-6b774": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2363,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 2,363 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-business-bay-dubai-6b774.md"
+    },
+    "2-bedroom-apartment-downtown-dubai-06e17": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1189,
+      "nights": 3,
+      "from": "2 Dec",
+      "label": "AED 1,189 · 3 nights from 2 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-downtown-dubai-06e17.md"
+    },
+    "2-bedroom-apartment-downtown-dubai-44c24": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 3595,
+      "nights": 3,
+      "from": "21 Dec",
+      "label": "AED 3,595 · 3 nights from 21 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-downtown-dubai-44c24.md"
+    },
+    "2-bedroom-apartment-downtown-dubai-8f32f": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2825,
+      "nights": 3,
+      "from": "9 Dec",
+      "label": "AED 2,825 · 3 nights from 9 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-downtown-dubai-8f32f.md"
+    },
+    "2-bedroom-apartment-downtown-dubai-9bceb": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1495,
+      "nights": 3,
+      "from": "3 Dec",
+      "label": "AED 1,495 · 3 nights from 3 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-downtown-dubai-9bceb.md"
+    },
+    "2-bedroom-apartment-downtown-dubai-9e899": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 13545,
+      "nights": 3,
+      "from": "30 Dec",
+      "label": "AED 13,545 · 3 nights from 30 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-downtown-dubai-9e899.md"
+    },
+    "2-bedroom-apartment-downtown-dubai-af97e": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__2-bedroom-apartment-downtown-dubai-af97e.md"
+    },
+    "2-bedroom-apartment-downtown-dubai-d7231": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1411,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 1,411 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-downtown-dubai-d7231.md"
+    },
+    "2-bedroom-apartment-dubai-0855a": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 3163,
+      "nights": 3,
+      "from": "3 Dec",
+      "label": "AED 3,163 · 3 nights from 3 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-dubai-0855a.md"
+    },
+    "2-bedroom-apartment-dubai-1c729": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__2-bedroom-apartment-dubai-1c729.md"
+    },
+    "2-bedroom-apartment-dubai-7122a": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__2-bedroom-apartment-dubai-7122a.md"
+    },
+    "2-bedroom-apartment-dubai-adde6": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2940,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 2,940 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-dubai-adde6.md"
+    },
+    "2-bedroom-apartment-dubai-bf7dc": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__2-bedroom-apartment-dubai-bf7dc.md"
+    },
+    "2-bedroom-apartment-dubai-marina-12cc4": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1759,
+      "nights": 3,
+      "from": "2 Dec",
+      "label": "AED 1,759 · 3 nights from 2 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-dubai-marina-12cc4.md"
+    },
+    "2-bedroom-apartment-dubai-maritime-city-120d9": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1434,
+      "nights": 3,
+      "from": "16 Dec",
+      "label": "AED 1,434 · 3 nights from 16 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-dubai-maritime-city-120d9.md"
+    },
+    "2-bedroom-apartment-jumeirah-lake-towers-dubai-d3253": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 965,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 965 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-jumeirah-lake-towers-dubai-d3253.md"
+    },
+    "2-bedroom-apartment-marina-dubai-236a1": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1542,
+      "nights": 3,
+      "from": "7 Dec",
+      "label": "AED 1,542 · 3 nights from 7 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-marina-dubai-236a1.md"
+    },
+    "2-bedroom-apartment-marina-dubai-6b2c8": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 5864,
+      "nights": 3,
+      "from": "23 Dec",
+      "label": "AED 5,864 · 3 nights from 23 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-marina-dubai-6b2c8.md"
+    },
+    "2-bedroom-apartment-moosburg-778ba": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__2-bedroom-apartment-moosburg-778ba.md"
+    },
+    "2-bedroom-apartment-moosburg-824bc": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__2-bedroom-apartment-moosburg-824bc.md"
+    },
+    "2-bedroom-apartment-moosburg-cad14": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__2-bedroom-apartment-moosburg-cad14.md"
+    },
+    "2-bedroom-apartment-munich-3228a": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__2-bedroom-apartment-munich-3228a.md"
+    },
+    "2-bedroom-apartment-munich-8ee85": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__2-bedroom-apartment-munich-8ee85.md"
+    },
+    "2-bedroom-apartment-munich-a2d4d": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__2-bedroom-apartment-munich-a2d4d.md"
+    },
+    "2-bedroom-apartment-palm-jumeirah-dubai-13ae6": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 3928,
+      "nights": 3,
+      "from": "21 Dec",
+      "label": "AED 3,928 · 3 nights from 21 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-palm-jumeirah-dubai-13ae6.md"
+    },
+    "2-bedroom-apartment-palm-jumeirah-dubai-180bc": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1397,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 1,397 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-palm-jumeirah-dubai-180bc.md"
+    },
+    "2-bedroom-apartment-palm-jumeirah-dubai-54403": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1705,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 1,705 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-palm-jumeirah-dubai-54403.md"
+    },
+    "2-bedroom-apartment-palm-jumeirah-dubai-e33a4": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2156,
+      "nights": 3,
+      "from": "15 Dec",
+      "label": "AED 2,156 · 3 nights from 15 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-palm-jumeirah-dubai-e33a4.md"
+    },
+    "2-bedroom-apartment-the-greens-dubai-0849f": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 3284,
+      "nights": 3,
+      "from": "19 Dec",
+      "label": "AED 3,284 · 3 nights from 19 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-the-greens-dubai-0849f.md"
+    },
+    "2-bedroom-apartment-the-greens-dubai-9b526": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1758,
+      "nights": 3,
+      "from": "8 Dec",
+      "label": "AED 1,758 · 3 nights from 8 Dec",
+      "source": "source/content/properties__2-bedroom-apartment-the-greens-dubai-9b526.md"
+    },
+    "2-bedroom-apartment-umm-suqeim-3-dubai-6e782": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1988,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 1,988 · 3 nights from 30 Nov",
+      "source": "source/content/properties__2-bedroom-apartment-umm-suqeim-3-dubai-6e782.md"
+    },
+    "3-bedroom-apartment-al-badia-hillside-dubai-cdc99": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__3-bedroom-apartment-al-badia-hillside-dubai-cdc99.md"
+    },
+    "3-bedroom-apartment-downtown-dubai-57dfc": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1797,
+      "nights": 3,
+      "from": "6 Dec",
+      "label": "AED 1,797 · 3 nights from 6 Dec",
+      "source": "source/content/properties__3-bedroom-apartment-downtown-dubai-57dfc.md"
+    },
+    "3-bedroom-apartment-downtown-dubai-7bb17": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2028,
+      "nights": 3,
+      "from": "6 Dec",
+      "label": "AED 2,028 · 3 nights from 6 Dec",
+      "source": "source/content/properties__3-bedroom-apartment-downtown-dubai-7bb17.md"
+    },
+    "3-bedroom-apartment-downtown-dubai-b6606": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__3-bedroom-apartment-downtown-dubai-b6606.md"
+    },
+    "3-bedroom-apartment-downtown-dubai-d95c1": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1924,
+      "nights": 3,
+      "from": "5 Dec",
+      "label": "AED 1,924 · 3 nights from 5 Dec",
+      "source": "source/content/properties__3-bedroom-apartment-downtown-dubai-d95c1.md"
+    },
+    "3-bedroom-apartment-downtown-dubai-f937f": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__3-bedroom-apartment-downtown-dubai-f937f.md"
+    },
+    "3-bedroom-apartment-jumeirah-beach-residence-dubai-87fc0": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1923,
+      "nights": 3,
+      "from": "15 Dec",
+      "label": "AED 1,923 · 3 nights from 15 Dec",
+      "source": "source/content/properties__3-bedroom-apartment-jumeirah-beach-residence-dubai-87fc0.md"
+    },
+    "3-bedroom-apartment-marina-dubai-1cf4b": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2514,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 2,514 · 3 nights from 30 Nov",
+      "source": "source/content/properties__3-bedroom-apartment-marina-dubai-1cf4b.md"
+    },
+    "3-bedroom-apartment-riyadh-0dde8": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 963,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 963 · 3 nights from 30 Nov",
+      "source": "source/content/properties__3-bedroom-apartment-riyadh-0dde8.md"
+    },
+    "4-bedroom-apartment-downtown-dubai-b999b": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 6678,
+      "nights": 3,
+      "from": "20 Dec",
+      "label": "AED 6,678 · 3 nights from 20 Dec",
+      "source": "source/content/properties__4-bedroom-apartment-downtown-dubai-b999b.md"
+    },
+    "4-bedroom-apartment-downtown-dubai-cf58b": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 4384,
+      "nights": 3,
+      "from": "11 Dec",
+      "label": "AED 4,384 · 3 nights from 11 Dec",
+      "source": "source/content/properties__4-bedroom-apartment-downtown-dubai-cf58b.md"
+    },
+    "holiday-home-a0c19": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Ask us for dates",
+      "source": "source/content/properties__holiday-home-a0c19.md"
+    },
+    "studio-bad-kissingen-bd74a": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-bad-kissingen-bd74a.md"
+    },
+    "studio-bad-kissingen-dfe09": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-bad-kissingen-dfe09.md"
+    },
+    "studio-bad-kissingen-fe5f1": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-bad-kissingen-fe5f1.md"
+    },
+    "studio-business-bay-dubai-c0ec2": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 1042,
+      "nights": 3,
+      "from": "18 Dec",
+      "label": "AED 1,042 · 3 nights from 18 Dec",
+      "source": "source/content/properties__studio-business-bay-dubai-c0ec2.md"
+    },
+    "studio-downtown-dubai-7c2b8": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 786,
+      "nights": 3,
+      "from": "1 Dec",
+      "label": "AED 786 · 3 nights from 1 Dec",
+      "source": "source/content/properties__studio-downtown-dubai-7c2b8.md"
+    },
+    "studio-dubai-c96c3": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 678,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 678 · 3 nights from 30 Nov",
+      "source": "source/content/properties__studio-dubai-c96c3.md"
+    },
+    "studio-jumeirah-village-circle-dubai-3a108": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 853,
+      "nights": 3,
+      "from": "14 Dec",
+      "label": "AED 853 · 3 nights from 14 Dec",
+      "source": "source/content/properties__studio-jumeirah-village-circle-dubai-3a108.md"
+    },
+    "studio-jumeirah-village-circle-dubai-79890": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2514,
+      "nights": 3,
+      "from": "23 Dec",
+      "label": "AED 2,514 · 3 nights from 23 Dec",
+      "source": "source/content/properties__studio-jumeirah-village-circle-dubai-79890.md"
+    },
+    "studio-jumeirah-village-circle-dubai-ea852": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 942,
+      "nights": 3,
+      "from": "21 Dec",
+      "label": "AED 942 · 3 nights from 21 Dec",
+      "source": "source/content/properties__studio-jumeirah-village-circle-dubai-ea852.md"
+    },
+    "studio-munich-1676b": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-1676b.md"
+    },
+    "studio-munich-216ed": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-216ed.md"
+    },
+    "studio-munich-22b88": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-22b88.md"
+    },
+    "studio-munich-29a50": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-29a50.md"
+    },
+    "studio-munich-2ade7": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-2ade7.md"
+    },
+    "studio-munich-30404": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-30404.md"
+    },
+    "studio-munich-3a0d6": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-3a0d6.md"
+    },
+    "studio-munich-4c94c": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-4c94c.md"
+    },
+    "studio-munich-68bc2": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-68bc2.md"
+    },
+    "studio-munich-6c0a1": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-6c0a1.md"
+    },
+    "studio-munich-71932": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-71932.md"
+    },
+    "studio-munich-83b38": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-83b38.md"
+    },
+    "studio-munich-a0fc2": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-a0fc2.md"
+    },
+    "studio-munich-ad039": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-ad039.md"
+    },
+    "studio-munich-e64f0": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-e64f0.md"
+    },
+    "studio-munich-f603b": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-f603b.md"
+    },
+    "studio-munich-fa4a4": {
+      "kind": "request",
+      "currency": null,
+      "amount": null,
+      "nights": null,
+      "from": null,
+      "label": "Price on request",
+      "source": "source/content/properties__studio-munich-fa4a4.md"
+    },
+    "studio-palm-jumeirah-dubai-4e3b8": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 7200,
+      "nights": 3,
+      "from": "22 Dec",
+      "label": "AED 7,200 · 3 nights from 22 Dec",
+      "source": "source/content/properties__studio-palm-jumeirah-dubai-4e3b8.md"
+    },
+    "studio-palm-jumeirah-dubai-c6ad9": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2368,
+      "nights": 3,
+      "from": "1 Dec",
+      "label": "AED 2,368 · 3 nights from 1 Dec",
+      "source": "source/content/properties__studio-palm-jumeirah-dubai-c6ad9.md"
+    },
+    "studio-palm-jumeirah-dubai-e8b42": {
+      "kind": "nights",
+      "currency": "AED",
+      "amount": 2146,
+      "nights": 3,
+      "from": "30 Nov",
+      "label": "AED 2,146 · 3 nights from 30 Nov",
+      "source": "source/content/properties__studio-palm-jumeirah-dubai-e8b42.md"
+    }
+  }
+}

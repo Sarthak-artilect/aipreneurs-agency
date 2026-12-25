@@ -1,0 +1,194 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://midnightangelsbypc.com/",
+  "mode": "live",
+  "date": "2026-11-15T15:12:30.165Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": false,
+      "text": "the <h1> at 55 px has no text (logo or image only)"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"VIEW ALL\" at 1536 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "1 tap targets under 44 px, e.g. \"VIEW ALL\" 114x41"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9759,
+    "screens": 11.6,
+    "overflow": false,
+    "h1": {
+      "text": "",
+      "y": 55,
+      "h": 46,
+      "w": 145
+    },
+    "price": {
+      "text": "Rs.1,800",
+      "y": 712,
+      "h": 18,
+      "w": 141
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "VIEW ALL",
+      "y": 1536,
+      "h": 41,
+      "w": 114
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 1,
+      "worst": [
+        {
+          "text": "VIEW ALL",
+          "y": 1536,
+          "h": 41,
+          "w": 114
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch",
+      "Failed to fetch"
+    ],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 15363,
+    "screens": 17.1,
+    "overflow": false,
+    "h1": {
+      "text": "",
+      "y": 84,
+      "h": 46,
+      "w": 138
+    },
+    "price": {
+      "text": "Rs.1,800",
+      "y": 1509,
+      "h": 24,
+      "w": 222
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "VIEW ALL",
+      "y": 2352,
+      "h": 43,
+      "w": 118
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 10,
+      "worst": [
+        {
+          "text": "GIFTING",
+          "y": 65,
+          "h": 42,
+          "w": 96
+        },
+        {
+          "text": "NEW DROPS",
+          "y": 65,
+          "h": 42,
+          "w": 125
+        },
+        {
+          "text": "MATCHING FAMILY SETS",
+          "y": 65,
+          "h": 42,
+          "w": 210
+        },
+        {
+          "text": "SHOP WOMEN",
+          "y": 65,
+          "h": 42,
+          "w": 140
+        },
+        {
+          "text": "SHOP MEN",
+          "y": 107,
+          "h": 42,
+          "w": 114
+        },
+        {
+          "text": "SHOP KIDS",
+          "y": 107,
+          "h": 42,
+          "w": 115
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "Failed to fetch",
+      "Failed to fetch"
+    ]
+  }
+}

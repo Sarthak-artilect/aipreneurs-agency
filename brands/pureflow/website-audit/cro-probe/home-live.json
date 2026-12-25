@@ -1,0 +1,197 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://www.pureflowtape.com/",
+  "mode": "live",
+  "date": "2026-11-15T13:02:57.642Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": false,
+      "text": "the <h1> at 51 px has no text (logo or image only)"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"Shop Now\" at 814 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "4 tap targets under 44 px, e.g. \"Close referral widget\" 20x20, \"Load slide 1 of 2\" 25x25, \"Load slide 2 of 2\" 25x25"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 8024,
+    "screens": 9.5,
+    "overflow": false,
+    "h1": {
+      "text": "",
+      "y": 51,
+      "h": 92,
+      "w": 159
+    },
+    "price": {
+      "text": "Rs.999",
+      "y": 1258,
+      "h": 50,
+      "w": 150
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "Shop Now",
+      "y": 814,
+      "h": 49,
+      "w": 144
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 4,
+      "worst": [
+        {
+          "text": "Close referral widget",
+          "y": 778,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "Load slide 1 of 2",
+          "y": 923,
+          "h": 25,
+          "w": 25
+        },
+        {
+          "text": "Load slide 2 of 2",
+          "y": 923,
+          "h": 25,
+          "w": 25
+        },
+        {
+          "text": "Earn ₹100",
+          "y": 788,
+          "h": 36,
+          "w": 76
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6580,
+    "screens": 7.3,
+    "overflow": false,
+    "h1": {
+      "text": "",
+      "y": 61,
+      "h": 96,
+      "w": 166
+    },
+    "price": {
+      "text": "Rs.999",
+      "y": 1708,
+      "h": 25,
+      "w": 244
+    },
+    "buyCta": {
+      "text": "Add to cart",
+      "tracked": false,
+      "y": 1769,
+      "h": 49,
+      "w": 244
+    },
+    "anyCta": {
+      "text": "Add to cart",
+      "y": 1769,
+      "h": 49,
+      "w": 244
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 2,
+    "smallTargets": {
+      "count": 4,
+      "worst": [
+        {
+          "text": "Close referral widget",
+          "y": 834,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "Load slide 1 of 2",
+          "y": 1266,
+          "h": 32,
+          "w": 32
+        },
+        {
+          "text": "Load slide 2 of 2",
+          "y": 1266,
+          "h": 32,
+          "w": 32
+        },
+        {
+          "text": "Earn ₹100",
+          "y": 844,
+          "h": 36,
+          "w": 76
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

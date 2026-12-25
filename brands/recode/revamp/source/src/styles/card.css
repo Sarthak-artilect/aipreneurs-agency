@@ -1,0 +1,139 @@
+/* The product card (lib/card.js) · Seven Swipes. Packshot on white, name-led title, price in the tabular voice,
+   ink quick add. Second photo fades in on hover (desktop); the whole card is one tap target. */
+.card { position: relative; display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.card__media {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--paper); /* white packshots on white: no LQIP blur behind the contain + padding photo */
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; transition: opacity var(--t-base) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+.card__img--alt { opacity: 0; }
+@media (hover: none) { .card__img--alt { display: none; } }
+@media (hover: hover) {
+  .card:hover .card__img--alt { opacity: 1; }
+  .card:hover .card__img:not(.card__img--alt) { opacity: 0; }
+  .card:hover .card__img { transform: scale(1.03); }
+}
+.card__body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card__name { font: 650 var(--fs-base)/1.3 var(--body); letter-spacing: 0; text-wrap: pretty; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-card); }
+.card__link:focus-visible { outline: none; }
+.card__link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 3px; }
+.card__line { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-sm); color: var(--ink-soft); }
+.card__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); flex: none; }
+.card__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 2px; }
+.card__rev { font-size: var(--fs-sm); color: var(--ink-soft); }
+.card__opt, .card__add { position: relative; z-index: 2; }
+.card__select {
+  width: 100%; min-height: 44px; padding: 0 var(--s-3); border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill);
+  background: var(--paper); font: 500 var(--fs-sm)/1 var(--body);
+}
+.card__add { margin-top: auto; width: 100%; min-height: 48px; padding: 0 var(--s-3); font-size: var(--fs-sm); white-space: nowrap; }
+.card__add:disabled { background: var(--blush); color: var(--ink-soft); cursor: not-allowed; }
+/* Tiles: a display-size shade name over the photo (Glitter & Pixel) */
+.card__big {
+  position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-3); z-index: 1; pointer-events: none;
+  font: 800 clamp(32px, 3.4vw, 52px)/0.9 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.03em; color: var(--ink);
+}
+/* Swatch row (collection cards): the colours sampled from the product's own swatch photo. The first dot is the mark:
+   on hover (desktop) or once in view (phone) it turns into a short swipe and the other dots step aside (transform). */
+.card__sw { display: flex; align-items: center; gap: 5px; height: 18px; overflow: hidden; }
+.card__mark { position: relative; flex: none; width: 12px; height: 12px; }
+.card__mark::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--dot); transition: transform 300ms var(--ease-out), background-color var(--t-base) var(--ease-inout); }
+.card__stroke { position: absolute; left: -1px; top: -3px; width: 40px; height: 18px; overflow: visible; pointer-events: none; }
+.card__stroke path { stroke: var(--dot); stroke-width: 7px; stroke-linecap: round; transition: stroke var(--t-base) var(--ease-inout); }
+.card__rest { display: flex; align-items: center; gap: 5px; transition: transform 500ms var(--ease-swipe); }
+.card__sd { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); flex: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent); }
+.card__more { font: 600 var(--fs-xs)/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-soft); padding-left: 2px; }
+.card.is-stroked .card__mark::before { transform: scale(0); }
+.card.is-stroked .card__rest { transform: translateX(32px); }
+.card__unit { flex-basis: 100%; font: 500 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .card__rest, .card__mark::before { transition: none; } }
+
+/* ---------- Shelf cards (rating: true → collection grid + recently viewed): fixed rows so Add aligns per row ----------
+   name (fixed lines) · dot row 24 px (shade radios, or the sampled swatch row) · pick line (selected shade or size)
+   · meta line (shade count, review count or the quiet [★ live] chip) · price · Add. */
+.card--shelf .card__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: calc(2 * 1.3em + 4px); padding-bottom: 4px; }
+/* Titles are plain ink; the underline is a hover / focus cue only (the unbuilt-link dashes stay off cards). */
+.card--shelf .card__link, .card--shelf .card__link[data-unbuilt] { display: inline; text-decoration: none; cursor: pointer; }
+.card--shelf:hover .card__link, .card--shelf .card__link:focus-visible { text-decoration: underline solid 1.5px; text-underline-offset: 0.2em; }
+.card--shelf .card__sw { height: 24px; }
+.card__sw--pick { position: relative; z-index: 2; overflow: visible; gap: 2px; }
+.card__sw--pick .card__mark { width: 34px; }
+.card__sw--pick .card__mark::before { width: 12px; }
+.card__dots { display: flex; align-items: center; min-width: 0; margin: 0; padding: 0; border: 0; }
+/* Visible picker dots: 4 on a phone, 6 / 8 / 10 as the card widens; the rest stay in the form (hidden) and a "+N"
+   says how many more the product page holds. The row never runs past the card edge. */
+.card__dmores { display: flex; align-items: center; flex: none; }
+.card__dmore { display: none; padding-left: 4px; font: 600 var(--fs-xs)/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.card__dotr:nth-of-type(n+5) { display: none; }
+.card__dmore--4 { display: inline; }
+@media (min-width: 768px) {
+  .card__dotr:nth-of-type(n+5) { display: grid; } .card__dotr:nth-of-type(n+7) { display: none; }
+  .card__dmore--4 { display: none; } .card__dmore--6 { display: inline; }
+}
+@media (min-width: 1280px) {
+  .card__dotr:nth-of-type(n+7) { display: grid; } .card__dotr:nth-of-type(n+9) { display: none; }
+  .card__dmore--6 { display: none; } .card__dmore--8 { display: inline; }
+}
+@media (min-width: 1400px) {
+  .card__dotr:nth-of-type(n+9) { display: grid; } .card__dotr:nth-of-type(n+11) { display: none; }
+  .card__dmore--8 { display: none; } .card__dmore--10 { display: inline; }
+}
+.card__dots::-webkit-scrollbar { display: none; }
+.card__dotr { position: relative; flex: none; display: grid; place-items: center; width: 24px; height: 24px; cursor: pointer; border-radius: 50%; }
+.card__dotr input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.card__dotv {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--dot);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent);
+  transition: box-shadow var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.card__dotv.is-ring { box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
+.card__dotr:hover .card__dotv { transform: scale(1.15); }
+.card__dotr input:checked + .card__dotv { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
+.card__dotr input:checked + .card__dotv.is-ring { background: var(--ink); }
+.card__dotr input:focus-visible + .card__dotv { outline: 2px solid var(--focus); outline-offset: 4px; }
+.card__dotr input:disabled + .card__dotv { opacity: 0.35; background: linear-gradient(135deg, transparent 45%, var(--ink-soft) 45% 55%, transparent 55%), var(--dot); }
+.card__dotr:has(input:disabled) { cursor: not-allowed; }
+.card__pick { min-height: 1.35em; font: 600 var(--fs-sm)/1.35 var(--body); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card__meta { display: block; height: 1.4em; font-size: var(--fs-xs); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Rating placeholder: a fact the live Judge.me widget fills; quiet grey text, no box. */
+.card__rchip { display: inline; font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); white-space: nowrap; }
+.card--shelf .card__add { white-space: normal; line-height: 1.15; min-height: 48px; text-wrap: balance; margin-top: 0; }
+/* Shelf media: a 4:5 tile with a faint fill (no border box); the packshot multiplies onto it, so the photo's white
+   reads as the tile. --fit (set per card) scales single-product shots so the product fills ~85 % of the height. */
+.card--shelf .card__media { aspect-ratio: 4 / 5; box-shadow: none; border-radius: 0; background: color-mix(in oklab, var(--pink) 3%, var(--paper)); }
+.card--shelf .card__img { padding: 4%; mix-blend-mode: multiply; transform: scale(var(--fit, 1)); }
+@media (hover: hover) { .card--shelf:hover .card__img { transform: scale(calc(var(--fit, 1) * 1.03)); } }
+.card--shelf .card__link::after { border-radius: 0; }
+/* Price + Add pin to the card's bottom, so they align across a row whatever the lines above hold. */
+.card--shelf .card__price { margin-top: auto; padding-top: 2px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+.card--shelf .card__unit { flex-basis: auto; margin-left: 6px; align-self: baseline; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767px) {
+  .card--shelf .card__add { white-space: nowrap; }
+  .card--shelf .card__add-v { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still read aloud */
+}
+
+/* ---------- Name-led home cards (stroke option): the title leads, a 40 px swipe in the product's own colour sits
+   under it (drawn in view, phone and desktop), then the size. Fix round 3 (R6). ---------- */
+.card--lead .card__name { font: 600 20px/1.15 var(--display); font-variation-settings: "wdth" 86; letter-spacing: -0.015em; }
+.card--lead .card__link, .card--lead .card__link[data-unbuilt] { text-decoration: none; }
+.card--lead:hover .card__link, .card--lead .card__link:focus-visible { text-decoration: underline solid 1.5px; text-underline-offset: 0.2em; }
+.card__swash { width: 40px; height: 12px; margin: 2px 0 0; }
+.card__swash svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.card__swash path { stroke: var(--swash); stroke-width: 6px; stroke-linecap: round; }
+.card--lead .card__line { font: 600 var(--fs-sm)/1.3 var(--mono); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+/* A small packshot on white (a clear bottle): crop in so the product fills ~80 % of the tile height. */
+.card__media--tight .card__img { padding: 0; transform: scale(1.3); }
+@media (hover: hover) { .card:hover .card__media--tight .card__img { transform: scale(1.34); } }
+
+/* ---------- Shelf titles "Line · what" (title option, collection C-7): the line leads in the display face, the
+   shade count or pack follows quieter. Same two-line box, so Add still aligns per row. ---------- */
+.card.card--titled .card__name { font: 800 18px/1.15 var(--display); font-variation-settings: "wdth" 84; letter-spacing: -0.015em; height: calc(1.15em + 1.2rem * 0.875 + 12px); }
+.card.card--titled .card__name { display: block; -webkit-line-clamp: unset; }
+.card--titled .card__nl { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card--titled .card__nv { display: block; margin-top: 4px; font: 500 var(--fs-sm)/1.2 var(--body); letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card--titled .card__nd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* read aloud, not shown */
+@media (min-width: 768px) { .card.card--titled .card__name { font-size: 21px; } }
+/* Phone: the per-unit price would truncate beside price + MRP on a 173 px card; it shows from tablet up. */
+@media (max-width: 767px) { .card--shelf .card__unit { display: none; } }

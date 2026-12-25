@@ -1,0 +1,204 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://silwer.in/collections/all",
+  "mode": "live",
+  "date": "2026-11-20T21:30:46.406Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Every mile deserves better feet.\" at 339 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"Shop\" at 6457 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "5 tap targets under 44 px, e.g. \"Subscribe\" 16x16, \"FILTERS\" 113x33, \"Previous testimonial\" 34x34"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 6974,
+    "screens": 8.3,
+    "overflow": false,
+    "h1": {
+      "text": "Every mile deserves better feet.",
+      "y": 339,
+      "h": 76,
+      "w": 297
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 1151,
+      "h": 24,
+      "w": 60
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "Shop",
+      "y": 6457,
+      "h": 49,
+      "w": 358
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 5,
+      "worst": [
+        {
+          "text": "Subscribe",
+          "y": 6325,
+          "h": 16,
+          "w": 16
+        },
+        {
+          "text": "FILTERS",
+          "y": 545,
+          "h": 33,
+          "w": 113
+        },
+        {
+          "text": "Previous testimonial",
+          "y": 4822,
+          "h": 34,
+          "w": 34
+        },
+        {
+          "text": "Next testimonial",
+          "y": 4822,
+          "h": 34,
+          "w": 34
+        },
+        {
+          "text": "mobile-hamburger p-2 -ml-2 text-foregrou",
+          "y": 46,
+          "h": 40,
+          "w": 40
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 4508,
+    "screens": 5,
+    "overflow": false,
+    "h1": {
+      "text": "Every mile deserves better feet.",
+      "y": 249,
+      "h": 126,
+      "w": 576
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 1316,
+      "h": 24,
+      "w": 60
+    },
+    "buyCta": null,
+    "anyCta": null,
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 8,
+      "worst": [
+        {
+          "text": "Subscribe",
+          "y": 4282,
+          "h": 16,
+          "w": 16
+        },
+        {
+          "text": "Shop",
+          "y": 4163,
+          "h": 17,
+          "w": 34
+        },
+        {
+          "text": "Silwer",
+          "y": 4163,
+          "h": 17,
+          "w": 43
+        },
+        {
+          "text": "Help",
+          "y": 4163,
+          "h": 17,
+          "w": 31
+        },
+        {
+          "text": "Social",
+          "y": 4163,
+          "h": 17,
+          "w": 43
+        },
+        {
+          "text": "FILTERS",
+          "y": 633,
+          "h": 32,
+          "w": 118
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

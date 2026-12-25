@@ -1,0 +1,237 @@
+{
+ "generated": "2026-12-25T16:06:20+0530",
+ "dry_run": false,
+ "brands": {
+  "kritika-khurana-jewels": {
+   "files": 167,
+   "bytes": 10565735,
+   "sources": [
+    {
+     "folder": "KK-revamp",
+     "client": "kritika-khurana-jewels"
+    },
+    {
+     "folder": "KK-revamp-outreach",
+     "client": null
+    }
+   ]
+  },
+  "sarkar": {
+   "files": 147,
+   "bytes": 2179546,
+   "sources": [
+    {
+     "folder": "sarkar-revamp",
+     "client": "sarkar"
+    }
+   ]
+  },
+  "onlywhatsneeded": {
+   "files": 188,
+   "bytes": 7121162,
+   "sources": [
+    {
+     "folder": "onlywhatsneeded-revamp",
+     "client": "onlywhatsneeded"
+    }
+   ]
+  },
+  "silwer": {
+   "files": 163,
+   "bytes": 1682741,
+   "sources": [
+    {
+     "folder": "silwer-revamp",
+     "client": "silwer"
+    }
+   ]
+  },
+  "borngood": {
+   "files": 129,
+   "bytes": 1256771,
+   "sources": [
+    {
+     "folder": "borngood-revamp",
+     "client": "borngood"
+    }
+   ]
+  },
+  "exclusivelane": {
+   "files": 144,
+   "bytes": 1419311,
+   "sources": [
+    {
+     "folder": "exclusivelane-revamp",
+     "client": "exclusivelane"
+    }
+   ]
+  },
+  "midnightangelsbypc": {
+   "files": 155,
+   "bytes": 1140811,
+   "sources": [
+    {
+     "folder": "midnightangelsbypc-revamp",
+     "client": "midnightangelsbypc"
+    }
+   ]
+  },
+  "mishmashnaturals": {
+   "files": 214,
+   "bytes": 1470015,
+   "sources": [
+    {
+     "folder": "mishmashnaturals-revamp",
+     "client": "mishmashnaturals"
+    }
+   ]
+  },
+  "pureflow": {
+   "files": 150,
+   "bytes": 1420780,
+   "sources": [
+    {
+     "folder": "pureflow-revamp",
+     "client": "pureflow"
+    }
+   ]
+  },
+  "recode": {
+   "files": 116,
+   "bytes": 894706,
+   "sources": [
+    {
+     "folder": "recode-revamp",
+     "client": "recode"
+    }
+   ]
+  },
+  "underneat": {
+   "files": 97,
+   "bytes": 580056,
+   "sources": [
+    {
+     "folder": "Underneat-revamp",
+     "client": "underneat"
+    },
+    {
+     "folder": "KK-revamp",
+     "client": "underneat"
+    }
+   ]
+  },
+  "bnbme": {
+   "files": 258,
+   "bytes": 1976244,
+   "sources": [
+    {
+     "folder": "bnbme-revamp",
+     "client": "bnbme"
+    }
+   ]
+  },
+  "artilect": {
+   "files": 157,
+   "bytes": 1260329,
+   "sources": [
+    {
+     "folder": "artilect-revamp",
+     "client": "artilect"
+    }
+   ]
+  },
+  "viralfind": {
+   "files": 278,
+   "bytes": 2807512,
+   "sources": [
+    {
+     "folder": "viralfind-revamp",
+     "client": "viralfind"
+    },
+    {
+     "folder": "viralfind-site",
+     "client": "viralfind"
+    }
+   ]
+  },
+  "pique": {
+   "files": 116,
+   "bytes": 1396964,
+   "sources": [
+    {
+     "folder": "pique-revamp",
+     "client": "pique"
+    }
+   ]
+  },
+  "rohitkhatri": {
+   "files": 122,
+   "bytes": 902955,
+   "sources": [
+    {
+     "folder": "rohitkhatri-revamp",
+     "client": "rohitkhatri"
+    }
+   ]
+  },
+  "sarthak-dhama": {
+   "files": 53,
+   "bytes": 515164,
+   "sources": [
+    {
+     "folder": "sarthak-dhama-site",
+     "client": "sarthak-dhama"
+    }
+   ]
+  },
+  "sarthak-work": {
+   "files": 116,
+   "bytes": 881049,
+   "sources": [
+    {
+     "folder": "sarthak-work-revamp",
+     "client": "sarthak-work"
+    },
+    {
+     "folder": "sarthak-work-site",
+     "client": null
+    }
+   ]
+  }
+ },
+ "extra": {
+  "agency/website/revamp-history": {
+   "files": 210,
+   "bytes": 4348001
+  },
+  "agency/website/revamp-history/green": {
+   "files": 121,
+   "bytes": 726212
+  },
+  "workflows/website-revamp/revamp-engine": {
+   "files": 187,
+   "bytes": 2241889
+  },
+  "workflows/website-development/development-engine": {
+   "files": 82,
+   "bytes": 711488
+  },
+  "collaboration/briefs/gpt-bridge": {
+   "files": 10,
+   "bytes": 71739
+  }
+ },
+ "skipped_by_reason": {
+  "image, video, audio or font binary": 17090,
+  "prospect's own site copy (content, products, collections)": 1242,
+  "over size limit (.json)": 27,
+  "other binary or unknown type": 34,
+  "env / lock / system file": 5,
+  "over size limit (.txt)": 3,
+  "pdf outside pitch/outreach": 2
+ },
+ "total": {
+  "files": 3380,
+  "bytes": 47571180
+ }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Hero test: plan → build → real</title>
+<style>
+@font-face { font-family: "Clash Display"; src: url("clash-display-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; color: #fff; font-family: "Schibsted Grotesk", system-ui, sans-serif; }
+.hero { position: relative; height: 320svh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.copy { position: absolute; left: clamp(16px, 4vw, 56px); right: clamp(16px, 4vw, 56px); bottom: clamp(24px, 6svh, 64px); display: grid; gap: 18px; max-width: 760px; }
+h1 { position: relative; margin: 0; font: 600 clamp(40px, 6.2vw, 96px)/.96 "Clash Display", sans-serif; letter-spacing: -.03em; text-wrap: balance; min-height: 2.1em; }
+h1 span { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .35s ease, transform .35s ease; transform: translateY(10px); }
+h1 span.on { opacity: 1; transform: none; }
+.sub { margin: 0; font-size: clamp(15px, 1.2vw, 19px); color: rgb(255 255 255 / .85); max-width: 34ch; }
+.row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #ff4a12; color: #000; font-weight: 600; text-decoration: none; }
+.chip { font: 500 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #b7e2c7; padding: 10px 14px; border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; background: rgb(0 0 0 / .35); cursor: pointer; }
+.hud { position: absolute; top: 14px; left: 14px; display: flex; gap: 10px; align-items: center; z-index: 3; }
+.step { font: 500 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .1em; color: #b7e2c7; opacity: .8; }
+.scroll { position: absolute; right: 20px; bottom: 20px; font: 500 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; color: rgb(255 255 255 / .6); }
+.after { padding: 14svh clamp(16px, 4vw, 56px); color: rgb(255 255 255 / .6); font-size: 15px; max-width: 60ch; }
+.after b { color: #fff; }
+@media (max-width: 767px) { .copy { bottom: 28px; } h1 { font-size: 11.5vw; min-height: 2.9em; } .btn { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="stage">
+    <video id="v" muted playsinline preload="auto"></video>
+    <div class="hud"><button class="chip" id="play" type="button">▶ Play as a film</button><span class="step" id="step">SCROLL 1 / 3 · PLAN</span></div>
+    <div class="copy">
+      <h1 id="h1"><span class="on">Find out where AI fits your brand.</span><span>See it working before you decide.</span><span>Stay three steps ahead.</span></h1>
+      <p class="sub">Free 30-minute call for your brand, ads or workflows.</p>
+      <div class="row"><a class="btn" href="#">Book a free audit</a></div>
+    </div>
+    <div class="scroll" id="hint">SCROLL ↓</div>
+  </div>
+</section>
+<section class="after">
+  <p><b>Test page, not the site.</b> Scroll drives the film: plan (scroll 1) → built (scroll 2) → the real towers (scroll 3). The desktop film is 1920 × 1080; phones get a 9:16 render of the same scene. Headings are the three the site uses today.</p>
+</section>
+<script>
+const v = document.getElementById('v'), spans = [...document.querySelectorAll('#h1 span')], step = document.getElementById('step'), hint = document.getElementById('hint');
+const phone = matchMedia('(max-width: 767px)').matches;
+v.src = phone ? 'hero-phone.mp4' : 'hero-desk.mp4';
+// scroll progress -> film time: three equal scrolls, each ending on a held frame
+const CUTS = [0, 4.0, 7.3, 10.0];
+const timeAt = (p) => { const i = Math.min(2, Math.floor(p * 3)); const k = p * 3 - i; return CUTS[i] + k * (CUTS[i + 1] - CUTS[i]); };
+const NAMES = ['PLAN', 'BUILT', 'REAL'];
+let playing = false, last = -1, raf = 0;
+const show = (t) => {
+  const i = t < 4.0 ? 0 : t < 7.3 ? 1 : 2;
+  spans.forEach((s, j) => s.classList.toggle('on', j === i));
+  step.textContent = `SCROLL ${i + 1} / 3 · ${NAMES[i]}`;
+};
+const onScroll = () => {
+  if (playing) return;
+  const hero = document.getElementById('hero');
+  const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight)));
+  const t = timeAt(p);
+  if (Math.abs(t - last) > 1 / 60 && v.readyState >= 1) { v.currentTime = Math.min(t, (v.duration || 10) - 0.02); last = t; }
+  show(t);
+  hint.style.opacity = p > 0.02 ? 0 : 1;
+};
+addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(onScroll); }, {passive: true});
+v.addEventListener('loadedmetadata', onScroll);
+document.getElementById('play').addEventListener('click', async () => {
+  playing = true; scrollTo({top: 0}); v.currentTime = 0; await v.play();
+  const tick = () => { show(v.currentTime); if (!v.paused && !v.ended) requestAnimationFrame(tick); else { playing = false; last = -1; onScroll(); } };
+  tick();
+});
+v.addEventListener('ended', () => { playing = false; });
+</script>
+</body>
+</html>

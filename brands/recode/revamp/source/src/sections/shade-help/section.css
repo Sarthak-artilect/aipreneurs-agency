@@ -1,0 +1,21 @@
+/* Shade help · Seven Swipes. A blush band inside the shelf grid: "Not sure where to start?" and a compact format chooser. */
+.shelf__help { grid-column: 1 / -1; min-width: 0; }
+.shelf__help[hidden] { display: none; }
+.help { background: var(--blush); padding: var(--s-4) var(--s-4) var(--s-3); border-radius: 14px; display: grid; gap: var(--s-3); }
+.help__head { display: grid; gap: 2px; }
+.help__lede { font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); max-width: 52ch; }
+.help__rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.help__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "f from show";
+  gap: 0 var(--s-3); align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line);
+}
+.help__row:last-child { border-bottom: 0; }
+.help__f { grid-area: f; font: 750 var(--fs-base)/1.2 var(--display); font-variation-settings: "wdth" 88; }
+.help__names { display: none; grid-area: names; font-size: var(--fs-sm); color: var(--ink-soft); line-height: 1.4; }
+.help__from { grid-area: from; font-size: var(--fs-sm); }
+.help__show { grid-area: show; min-height: 44px; min-width: 84px; padding: 0 var(--s-3); font-size: var(--fs-sm); }
+@media (min-width: 900px) {
+  .help { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); column-gap: var(--s-8); align-items: start; padding: var(--s-6); }
+  .help__row { grid-template-columns: 160px minmax(0, 1fr) 120px auto; grid-template-areas: "f names from show"; padding: var(--s-3) 0; }
+  .help__names { display: block; }
+}

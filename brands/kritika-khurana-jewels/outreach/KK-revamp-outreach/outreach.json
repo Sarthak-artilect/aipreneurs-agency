@@ -1,0 +1,317 @@
+{
+  "_how": "KK brief for the upright deck (engine/tools/outreach.js, 29 Nov 2026). Kept outside KK-revamp on purpose: that folder is never modified from the engine. Image and source paths resolve inside ../KK-revamp/clients/kritika-khurana-jewels/ or inside this folder. Spine: SPINE.md. Every figure was re-measured on 29 Nov: MEASURED.md.",
+  "status": "draft",
+  "brand": {
+    "name": "Kritika Khurana Jewels",
+    "site": "https://kritikakhuranajewels.in",
+    "_logo": "Path to the brand's own logo (svg, png or webp). Empty = no logo on the cover.",
+    "logo": "pitch/deck/img/kk-logo.webp",
+    "_coverImages": "One or two strong pictures of their own product or brand. One fills the cover's right panel; two sit tilted on it.",
+    "coverImages": [
+      "pitch/deck/img/eos-choker-1.jpg",
+      "pitch/deck/img/esttele-1.jpg"
+    ],
+    "_panel": "The ground colour behind the cover pictures: a light colour from the brand's own palette.",
+    "panel": "#F1EBE1"
+  },
+  "to": {
+    "founder": "Kritika Khurana",
+    "firstName": "Kritika",
+    "source": "source/content/social-links.md",
+    "email": "",
+    "channel": ""
+  },
+  "cover": {
+    "headline": ""
+  },
+  "hook": {
+    "line": "that your pieces and photography already look like a fashion label",
+    "say": "that your pieces already look like a fashion label",
+    "source": "audit/report/SUMMARY.md"
+  },
+  "concept": {
+    "name": "Two Skies",
+    "line": "Solaris is the sun and Luna is the moon: two collections as two skies, joined by one eclipse that flips the whole store.",
+    "say": "Solaris as the sun, Luna as the moon"
+  },
+  "deck": {
+    "hook": "",
+    "stake": "This is where a phone shopper gives up.",
+    "wayOut": "",
+    "proof": "On Home and Medusa, a shopper has to hunt to buy.",
+    "ask": "",
+    "question": ""
+  },
+  "problems": [
+    {
+      "page": "home",
+      "label": "Home",
+      "title": "Opens on a video, with no shop button.",
+      "proof": "No headline, no shop button on screen one",
+      "measured": "Screen one: a video, your logo and the menu. No shop button.",
+      "means": "A new visitor must open the menu or scroll to shop.",
+      "capture": {
+        "page": "home",
+        "wait": 3
+      },
+      "shot": "img/live-1.jpg",
+      "focus": 0,
+      "say": "home opens on a video, no shop button",
+      "source": "MEASURED.md",
+      "fix": {
+        "page": "home",
+        "line": "Your tagline as the headline, with two shop buttons.",
+        "was": "A video, no shop button",
+        "gain": {
+          "label": "Shop buttons on screen one",
+          "was": "None",
+          "now": "Two"
+        },
+        "source": "MEASURED.md"
+      }
+    },
+    {
+      "page": "product",
+      "label": "Medusa",
+      "title": "Can't find the Add to Cart button.",
+      "proof": "Almost 2 screens down, on three pages",
+      "measured": "On Medusa, Eris and Cleo, Add to cart is 1.8 to 1.9 screens down.",
+      "means": "A shopper who wants it must scroll past the description.",
+      "capture": {
+        "page": "product",
+        "wait": 4
+      },
+      "shot": "img/live-2.jpg",
+      "focus": 100,
+      "say": "Add to cart sits almost two screens down",
+      "source": "MEASURED.md",
+      "fix": {
+        "page": "product",
+        "line": "Price and Add to bag on screen one.",
+        "was": "Can't find Add to Cart",
+        "gain": {
+          "label": "The buy button",
+          "was": "1.8 screens down",
+          "now": "Screen one"
+        },
+        "source": "MEASURED.md"
+      }
+    },
+    {
+      "page": "product",
+      "label": "Medusa",
+      "title": "Free shipping and repairs never show at the button.",
+      "proof": "Repairs 3.3 screens down. Shipping: not shown",
+      "measured": "On all three, free repairs sit 3.3 to 3.4 screens down. Free shipping: not shown.",
+      "means": "A shopper decides at the button without your strongest reasons to buy.",
+      "capture": {
+        "page": "product",
+        "scroll": 1124
+      },
+      "shot": "img/live-3.jpg",
+      "focus": 45,
+      "say": "free repairs sit lower still",
+      "source": "MEASURED.md",
+      "fix": {
+        "page": "product",
+        "capture": {
+          "page": "product",
+          "scroll": 330
+        },
+        "shot": "img/fix-3.jpg",
+        "line": "Free shipping and free repairs, right at the button.",
+        "was": "Not shown at the button",
+        "gain": {
+          "label": "Free repairs",
+          "was": "3.3 screens down",
+          "now": "At the button"
+        },
+        "source": "MEASURED.md",
+        "zoom": {
+          "y": 383,
+          "h": 164
+        }
+      },
+      "zoom": {
+        "y": 434,
+        "h": 176
+      }
+    }
+  ],
+  "preview": {
+    "url": "https://kk-revamp-preview.vercel.app",
+    "needs": [
+      "the Luna story",
+      "delivery dates by pincode"
+    ],
+    "also": [
+      {
+        "label": "Luna",
+        "path": "/collections/luna/"
+      },
+      {
+        "label": "Solaris",
+        "path": "/collections/solaris/"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "home",
+      "label": "Home",
+      "at": 0
+    },
+    {
+      "page": "collection",
+      "label": "Luna",
+      "at": {
+        "desktop": ".cgrid",
+        "phone": 330
+      },
+      "also": [
+        {
+          "label": "Solaris",
+          "path": "/collections/solaris/"
+        }
+      ]
+    },
+    {
+      "page": "product",
+      "label": "Medusa",
+      "at": 0
+    }
+  ],
+  "ask": {
+    "page": "product"
+  },
+  "audit": {
+    "headline": "On a phone, the store hides the jewellery.",
+    "intro": "Your pieces and photography look like a fashion label. The product is not the problem. We looked at your home page, the Luna collection and the Medusa product page as a shopper on a phone would, on 29 November 2026.",
+    "screens": [
+      {
+        "shot": "img/live-1.jpg",
+        "title": "Home",
+        "note": "A video, three seconds after the tap. Your tagline is in the bar at the top; there is no headline and no shop button."
+      },
+      {
+        "shot": "img/live-2.jpg",
+        "title": "Medusa",
+        "note": "The first screen. The price is at the bottom edge and there is no Add to cart."
+      },
+      {
+        "shot": "img/live-3.jpg",
+        "title": "Medusa, at the button",
+        "note": "Add to cart, 1.8 screens down. Free shipping and free repairs are not beside it."
+      },
+      {
+        "shot": "audit/before/live-collection-phone.jpg",
+        "title": "Luna",
+        "note": "A grid with no title. The page never says “Luna”."
+      }
+    ],
+    "problems": [
+      {
+        "problem": "The home page opens on a video with no headline and no shop button",
+        "why": "A new visitor has to open the menu or scroll to start shopping.",
+        "fix": "Your tagline as a live headline, with Shop Solaris and Shop Luna on the first screen."
+      },
+      {
+        "problem": "Add to cart is 1.8 to 1.9 screens down on Medusa, Eris and Cleo, below the description",
+        "why": "A shopper who wants the piece has to scroll past the description to buy it.",
+        "fix": "Name, price and Add to bag on the first screen."
+      },
+      {
+        "problem": "Free repairs first appear 3.3 screens down on those three pages, and free shipping is not shown on them",
+        "why": "Your strongest reasons to buy are not there when a shopper decides.",
+        "fix": "Free shipping, dispatch time and free repairs listed right under the buy button, and in a strip at the top of every page."
+      },
+      {
+        "problem": "The home page weighs about 55 MB on a phone, most of it one video",
+        "why": "On mobile data that is slow and costly before a single piece shows.",
+        "fix": "The new home page weighs 1.1 MB."
+      },
+      {
+        "problem": "Luna is a grid with no title: the page never says “Luna”",
+        "why": "Your strongest creative idea, two collections as two skies, is invisible.",
+        "fix": "Luna and Solaris each open with their own name and count, and the home page is built around the two."
+      },
+      {
+        "problem": "No reviews, ratings or customer photos on the product page",
+        "why": "Nothing shows that other women bought and loved a piece.",
+        "fix": "A reviews block is built and stays empty until you have real reviews. Nothing is invented."
+      }
+    ],
+    "measured": {
+      "columns": [
+        "Today → the preview"
+      ],
+      "rows": [
+        {
+          "measure": "Shop buttons on the home page's first screen",
+          "values": [
+            "None → Two"
+          ]
+        },
+        {
+          "measure": "Add to cart on Medusa",
+          "values": [
+            "1.8 screens down → First screen"
+          ]
+        },
+        {
+          "measure": "Free repairs on Medusa",
+          "values": [
+            "3.3 screens down → At the button"
+          ]
+        },
+        {
+          "measure": "Home page weight on a phone",
+          "values": [
+            "55 MB → 1.1 MB"
+          ]
+        },
+        {
+          "measure": "Google speed score, home page",
+          "values": [
+            "52 to 72 → 89 to 93"
+          ]
+        }
+      ]
+    },
+    "method": "Measured on 29 Nov 2026 on a phone-size screen (390 × 844): kritikakhuranajewels.in against the preview at kk-revamp-preview.vercel.app. Positions were read from the pages themselves, on Medusa, Eris and Cleo; weight and speed score are from Lighthouse 12.8.2 on its phone profile, two runs each. The preview carries none of your apps or tracking tags; the real store adds those back. On 11 Nov a sign-up form opened within six seconds on every page; on 29 Nov it no longer appeared, so it is not listed.",
+    "source": "MEASURED.md"
+  },
+  "video": {
+    "situation": "Kritika, your pieces look like a fashion label. On a phone, home opens on a video with no shop button. On Medusa, Add to cart is almost two screens down. Free repairs sit lower still.",
+    "newStore": "Here is the working preview. Your home page now opens on your tagline. Shop Solaris and Shop Luna are on the first screen. And this is Medusa, with price and Add to bag on the first screen. Free shipping and free repairs sit right under the button."
+  },
+  "email": {
+    "finding": "On your Medusa page, a phone shopper has to scroll past the whole description to reach Add to cart.",
+    "observation": 1,
+    "question": ""
+  },
+  "links": {
+    "_audit": "Empty on purpose: the hosted page (https://kk-revamp-audit.vercel.app/) still shows the 11 Nov findings, two of which are no longer true. Put the link back after it is republished.",
+    "audit": "",
+    "deck": "[needs: deck link]",
+    "video": "[needs: video link]"
+  },
+  "film": [
+    {
+      "page": "home",
+      "seconds": 9
+    },
+    {
+      "page": "product",
+      "seconds": 9,
+      "to": 330
+    }
+  ],
+  "log": {
+    "sent": "",
+    "channel": "",
+    "reply": "",
+    "meeting": ""
+  },
+  "measuredOn": "29 Nov 2026"
+}

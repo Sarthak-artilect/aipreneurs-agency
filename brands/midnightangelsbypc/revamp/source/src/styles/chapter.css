@@ -1,0 +1,67 @@
+/* Home chapters (SLEEP · SLAY · MATCH) and the home product rail (lib/home-rail.js). Shared by the chapter sections. */
+.chapter { --kw-size: min(23vw, 180px); }
+.chapter__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+.chapter__n { color: var(--chapter); }
+.kword { font-size: var(--kw-size); color: var(--chapter); margin-block: -0.04em 0; }
+.kword--sleep { color: var(--gingham); font-size: calc(var(--kw-size) * 1.45); }
+.kword--slay { color: var(--angel); }
+.kword--match { color: var(--sea); }
+.chapter__h { max-width: 24ch; }
+.chapter__quote { margin: 0; padding: 0 0 0 var(--s-4); border-left: 2px dashed var(--chapter); max-width: 46ch; }
+.chapter__quote p { font: 500 var(--fs-lg)/1.45 var(--body); }
+.chapter__quote cite { display: block; margin-top: var(--s-1); font-style: normal; }
+@media (min-width: 768px) {
+  .chapter__head { grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: var(--s-7); }
+  .chapter__n, .kword { grid-column: 1; }
+  .chapter__h, .chapter__quote { grid-column: 2; }
+  .chapter__h { grid-row: 2; align-self: start; }
+  .chapter__quote { grid-row: 3; }
+  .kword { grid-row: 2 / span 2; }
+}
+
+/* ---- rail ---- */
+.hrail-wrap { position: relative; }
+.hrail.hrail { position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: var(--s-3);
+  margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--s-2); list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.hrail::-webkit-scrollbar { display: none; }
+.hrail > li { scroll-snap-align: start; }
+.hrail__lead, .hrail__end { display: grid; }
+.hrail__leadmedia { display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius-card); background: var(--haze) var(--lqip, none) center / cover no-repeat; }
+.hrail__leadmedia img { width: 100%; height: 100%; object-fit: cover; }
+.hrail__endlink {
+  display: grid; align-content: center; justify-items: start; gap: var(--s-2); aspect-ratio: 3 / 4; padding: var(--s-5);
+  border-radius: var(--radius-card); background: var(--haze); box-shadow: inset 0 0 0 1px var(--accent-line);
+  font: 700 var(--fs-lg)/1.3 var(--body); transition: background-color var(--t-fast) var(--ease-out), transform 120ms var(--ease-out);
+}
+.hrail__endlink:hover { background: var(--ink); color: var(--sheet); }
+.hrail__endlink:active { transform: scale(.97); }
+.hrail__endn { font: 800 64px/1 var(--display); font-variation-settings: "wdth" 120, "wght" 800; color: var(--chapter); letter-spacing: 0; }
+.hrail__endlink:hover .hrail__endn { color: inherit; }
+.rail-nav { display: none; }
+@media (min-width: 768px) {
+  .hrail.hrail { grid-auto-columns: calc((100% - 3 * var(--s-4)) / 4); gap: var(--s-4); margin: 0; padding: 0 0 var(--s-2); scroll-padding-inline: 0; }
+  .rail-nav { display: flex; gap: var(--s-2); position: absolute; right: 0; top: -64px; }
+  .rail-nav__btn {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-pill);
+    background: var(--haze); box-shadow: inset 0 0 0 1px var(--accent-line); font-size: 18px;
+    transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  }
+  .rail-nav__btn:hover:not(:disabled) { background: var(--ink); color: var(--sheet); }
+  .rail-nav__btn:disabled { opacity: .35; cursor: default; }
+}
+
+/* Home rhythm on desktop (fix round 3): 2 × 64 px at most between two sections (was 2 × 130 px of empty cream). */
+@media (min-width: 768px) {
+  [data-page="home"] .section { padding-block: clamp(40px, 4.5vw, 64px); }
+}
+/* Home rhythm on phones: the gap between two sections is capped at 64 px (32 + 32), so the page stays near 7.5 screens. */
+@media (max-width: 767px) {
+  [data-page="home"] .section { padding-block: 32px; }
+  .chapter__head { margin-bottom: var(--s-4); }
+  /* MATCH line box sized to its widest state at 390 px (wdth 110 / wght 800, never clipped): fits 390 − 32 px */
+  .kword--match { font-size: min(22vw, 96px); }
+}

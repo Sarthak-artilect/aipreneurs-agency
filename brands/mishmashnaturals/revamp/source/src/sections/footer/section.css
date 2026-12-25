@@ -1,0 +1,51 @@
+/* Footer (S5, S6, S10): marigold band under the four-stripe rainbow rule. Cocoa on marigold (10.7:1); links 17 px in
+   48 px rows; phones: Shop and Help are accordions. Tokens only. */
+.foot { position: relative; background: var(--marigold); color: var(--cocoa); padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom)); }
+.foot__rule { display: block; height: 12px; background: var(--rainbow-y); }
+.foot__in { display: grid; gap: var(--s-5); justify-items: stretch; padding-top: var(--s-7); padding-bottom: var(--s-5); }
+/* The logo's yellow letters are the marigold itself: on the band it sits on a cream sticker (never recoloured, §2 "Logo") */
+.foot__brand { justify-self: start; display: inline-block; padding: 10px 18px 8px; border-radius: 20px; background: var(--cream); outline: var(--stitch); outline-offset: -6px; }
+.foot__logo { width: 134px; height: auto; }
+.foot__h { font: 800 var(--fs-sm)/1.3 var(--body); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: var(--s-2); }
+.foot__care { display: grid; justify-items: start; gap: 2px; }
+.foot__contact { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); font: 800 var(--fs-base)/1.3 var(--body); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; overflow-wrap: anywhere; }
+.foot__contact svg { flex: none; }
+.foot__hours { font: 600 var(--fs-base)/1.4 var(--body); }
+
+.foot__col { border-top: 2px dashed color-mix(in oklab, var(--cocoa) 30%, transparent); }
+.foot__col:last-of-type { border-bottom: 2px dashed color-mix(in oklab, var(--cocoa) 30%, transparent); }
+.foot__sum { display: flex; align-items: center; justify-content: space-between; min-height: 52px; margin: 0; cursor: pointer; list-style: none; }
+.foot__sum::-webkit-details-marker { display: none; }
+.foot__chev { display: inline-grid; transition: transform var(--t-fast) var(--ease-out); }
+details[open] > summary .foot__chev { transform: rotate(180deg); }
+.foot__list { margin: 0 0 var(--s-3); padding: 0; list-style: none; }
+.foot__link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); font: 700 var(--fs-base)/1.3 var(--body); text-align: left; }
+.foot__link:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+.foot__n { font-weight: 700; color: var(--cocoa-soft); }
+.foot__pay .needs-input { color: var(--cocoa); background: color-mix(in oklab, var(--cream) 55%, transparent); }
+.foot__soc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.foot__soclink { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 16px; border-radius: var(--radius-pill); background: var(--cream); font: 800 var(--fs-sm)/1 var(--body); }
+.foot__soclink:hover { background: var(--marigold-soft); }
+
+.foot__base { display: grid; gap: var(--s-2); padding-top: var(--s-4); border-top: 2px solid color-mix(in oklab, var(--cocoa) 18%, transparent); }
+.foot__legal { font: 600 var(--fs-xs)/1.5 var(--body); }
+.foot__preview { margin-top: var(--s-3); padding: var(--s-4) var(--s-5); border-radius: var(--radius-card); background: var(--cream); outline: var(--stitch); outline-offset: -7px; font: 500 var(--fs-sm)/1.5 var(--body); }
+.foot__qs { margin-top: var(--s-2); }
+.foot__qsum { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: var(--tap); font: 800 var(--fs-base)/1.3 var(--body); color: var(--navy); cursor: pointer; list-style: none; }
+.foot__qsum::-webkit-details-marker { display: none; }
+.foot__qlist { margin: 0; padding: 0 0 var(--s-2) 1.4em; display: grid; gap: 8px; font: 500 var(--fs-sm)/1.5 var(--body); }
+
+.foot__side { display: grid; gap: var(--s-5); }
+@media (min-width: 768px) {
+  .foot__in { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); grid-template-areas: "brand brand brand brand" "care shop help side"; column-gap: var(--s-6); row-gap: var(--s-5); align-items: start; }
+  .foot__brand { grid-area: brand; }
+  .foot__care { grid-area: care; }
+  .foot__col:nth-of-type(1) { grid-area: shop; }
+  .foot__col:nth-of-type(2) { grid-area: help; }
+  .foot__side { grid-area: side; }
+  .foot__col, .foot__col:last-of-type { border: 0; }
+  .foot__sum { min-height: 44px; cursor: default; pointer-events: none; } /* stays a 44 px target for the a11y target-size audit */
+  .foot__col .foot__chev { display: none; }
+  .foot__base { grid-template-columns: 1fr auto; align-items: start; column-gap: var(--s-6); }
+  .foot__preview { grid-column: 1 / -1; }
+}

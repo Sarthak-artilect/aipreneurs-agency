@@ -1,0 +1,57 @@
+{
+  "name": "AIpreneur School bootcamp page",
+  "kind": "Website",
+  "status": "active",
+  "summary": "V1 is built. Final polish, then handover.",
+  "eta": "2026-10-31",
+  "etaNote": "V1 delivered",
+  "steps": [
+    {
+      "label": "Concept approved",
+      "state": "done"
+    },
+    {
+      "label": "Page built",
+      "state": "done"
+    },
+    {
+      "label": "On live theme, hidden",
+      "state": "done"
+    },
+    {
+      "label": "Typography + content fixes",
+      "state": "now"
+    },
+    {
+      "label": "Design sync",
+      "state": "now"
+    },
+    {
+      "label": "V1 delivered",
+      "state": "next"
+    }
+  ],
+  "lastDone": [
+    "V1 pushed to the live theme on 30 Oct. Not public yet."
+  ],
+  "pending": [
+    "Fix typography errors",
+    "Modify some content",
+    "Design sync (Sarthak)"
+  ],
+  "after": {
+    "title": "Then, to open enrolments",
+    "items": [
+      "₹4,999 checkout product",
+      "Cohort start date",
+      "Public page + subdomain"
+    ]
+  },
+  "sources": [
+    {
+      "repo": "AiPreneurs-School/Bootcamp"
+    }
+  ],
+  "health": "On track",
+  "waitingOn": "Sarthak"
+}

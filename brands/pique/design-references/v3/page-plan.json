@@ -1,0 +1,409 @@
+[
+  {
+    "n": 0,
+    "id": "nav",
+    "name": "Header",
+    "job": "Wayfinding + the CTA after the hero",
+    "desktop": "Slim sticky bar: logo, 5 anchors (How it works, Use cases, Who it's for, Plans, FAQ), \"Coming soon\", solid Join the waitlist. Compacts after 8 px; CTA never hides.",
+    "phone": "Logo + \"Coming soon\" dot + menu (44 px). No solid CTA while the hero CTA is on screen; anchors in a sheet; hides on scroll down.",
+    "interaction": "Anchor smooth scroll; menu sheet.",
+    "learnsFrom": "both",
+    "reuses": [
+      "header/section.js",
+      "hideOnScroll"
+    ],
+    "contentFields": [
+      "status",
+      "headings (brief)"
+    ],
+    "sampleItems": [],
+    "gaps": [
+      "logo file"
+    ]
+  },
+  {
+    "n": 1,
+    "id": "hero-demo",
+    "name": "Hero (operable demo)",
+    "job": "5-second test, feel the product in < 1 s, first ask",
+    "desktop": "Split ~45/55. Left: eyebrow, H1, subhead, keyword field, chips, CTA + \"Freemium entry\" line. Right: SAMPLE post card, comment wall (2–3 tracks), toast stack + \"Replied to n of n\". All inside 900 px.",
+    "phone": "All in the first 844 px: header 0–56 · eyebrow 72–92 · H1 100–220 · subhead 232–298 · post card 314–366 · 4-row comment window 366–506 (toasts land inside) · field 518–574 · chips 582–626 · Join the waitlist 642–698 · \"Freemium entry · See how it works\" 706–730.",
+    "interaction": "Type or tap GUIDE / LINK / FREE: matching comments light in a wave, each gets \"DM sent\", toasts stack, counter ticks. First change < 100 ms, payoff < 1 s. 3 s idle: autotypes GUIDE (no focus on phone). First touch hands control back. No match: \"No trigger: try GUIDE\". setKeyword() exported for recipe cards. Reduced motion: GUIDE payoff frame.",
+    "learnsFrom": "CreatorFlow",
+    "reuses": [
+      "hero-wall/section.js",
+      "autoType",
+      "markWave",
+      "toastStack",
+      "comment()",
+      "words/markWords",
+      "PERSONA + avatar()",
+      "DEMO.comments",
+      "SSR prerender"
+    ],
+    "contentFields": [
+      "status",
+      "category",
+      "headline",
+      "subhead",
+      "business_model[0]"
+    ],
+    "sampleItems": [
+      "Ananya / @ananya.explains + AI portrait",
+      "Reel caption \"Comment GUIDE and I'll DM you my free guide.\"",
+      "~40 comments + handles",
+      "DM sent toasts",
+      "Replied to n of n counter",
+      "example keywords GUIDE / LINK / FREE"
+    ],
+    "gaps": []
+  },
+  {
+    "n": 2,
+    "id": "surfaces",
+    "name": "Where it works",
+    "job": "Name the surfaces (post, Reel → DM) and give a safety path right under the hero",
+    "desktop": "Short band: heading left, Post and Reel cards right (comment row → DM bubble), gap line + safety link under.",
+    "phone": "Heading, 2 cards side by side (no rail), gap line, safety link. ~360 px.",
+    "interaction": "In view ≥ 50 %: each comment drops into its DM bubble (~600 ms); tap a card to replay. Reduced motion: DM shown.",
+    "learnsFrom": "CreatorFlow",
+    "reuses": [
+      "comment()",
+      "playInView"
+    ],
+    "contentFields": [
+      "how_it_works[0].body"
+    ],
+    "sampleItems": [
+      "2 comment rows",
+      "2 DM bubbles",
+      "handles"
+    ],
+    "gaps": [
+      "channels beyond Instagram posts and Reels (Stories, Live, WhatsApp)"
+    ]
+  },
+  {
+    "n": 3,
+    "id": "by-hand",
+    "name": "Before / after",
+    "job": "Show the pain and the fix on one comment list",
+    "desktop": "Heading left; one wide card right with the By hand / With Pique toggle on top.",
+    "phone": "Heading, full-width toggle (48 px), one card toggled in place (no rail).",
+    "interaction": "Tap toggle: statuses flip \"no reply yet\" → \"✓ DM sent\" in a top-down wave, < 1 s. Untouched 2.5 s at ≥ 60 % in view: flips once by itself. Reduced motion: With Pique shown.",
+    "learnsFrom": "CreatorFlow",
+    "reuses": [
+      "comment()",
+      "markWave",
+      "crossfade"
+    ],
+    "contentFields": [
+      "problem[1]",
+      "problem[2]",
+      "how_it_works[1].body"
+    ],
+    "sampleItems": [
+      "6 comments + handles",
+      "row statuses"
+    ],
+    "gaps": []
+  },
+  {
+    "n": 4,
+    "id": "recipes",
+    "name": "Use-case recipes",
+    "job": "Teach the mechanic as copyable recipes and feed the hero demo",
+    "desktop": "3 recipe cards in a row under the heading.",
+    "phone": "Swipe rail, next card peeking, 3 progress dots; same in-view play per card on snap.",
+    "interaction": "Tap card: comment → DM → result plays in place (< 1 s). \"Try KEYWORD in the demo ↑\": scroll to hero + setKeyword. Reduced motion: finished cards.",
+    "learnsFrom": "both",
+    "reuses": [
+      "toastStack (mini)",
+      "playInView",
+      "hero setKeyword()"
+    ],
+    "contentFields": [
+      "problem[0]",
+      "problem[1]",
+      "problem[2]",
+      "features[1]",
+      "features[2]",
+      "features[3]"
+    ],
+    "sampleItems": [
+      "GUIDE: guide DM + link card",
+      "FREE: email-ask DM + lead captured",
+      "LINK: link DM + link card",
+      "result chips"
+    ],
+    "gaps": []
+  },
+  {
+    "n": 5,
+    "id": "how-it-works",
+    "name": "Engage / Capture / Convert",
+    "job": "How it works + all 6 features in one changing mock",
+    "desktop": "Left: vertical tabs (number, title, body, its 2 features) with progress line + pause. Right: one mock.",
+    "phone": "3-segment tab row (48 px) + progress line + pause; active body + 2 features; mock below. Same timing.",
+    "interaction": "Auto-advances only while ≥ 50 % in view (~5 s/step), one cycle then rests on 03. Tap or pause keeps control. Mock crossfades (~420 ms). \"creator conversion platform\" in the solution line gets the marker on entry. Reduced motion: no auto-advance.",
+    "learnsFrom": "Inrō",
+    "reuses": [
+      "chapters stage content (big comment, DM + link card, lead row, Snapshot rows)",
+      "crossfade",
+      "problem-solution marker",
+      "new helper autoTabs()"
+    ],
+    "contentFields": [
+      "solution",
+      "how_it_works[0..2]",
+      "features[0..5]",
+      "ui_mock.rows[\"Leads Captured\"]",
+      "ui_mock.rows[\"Link Clicks\"]",
+      "ui_mock.cta",
+      "headings: How It Works"
+    ],
+    "sampleItems": [
+      "comment with lit keyword",
+      "trigger chip GUIDE → DM",
+      "DM + link card",
+      "email capture row",
+      "lead row",
+      "Leads Captured 312",
+      "Link Clicks 189",
+      "Create Flow (non-clickable)"
+    ],
+    "gaps": [
+      "owner to confirm feature-to-step grouping"
+    ]
+  },
+  {
+    "n": 6,
+    "id": "audience",
+    "name": "Audience tabs",
+    "job": "\"Is this for me?\" self-selection",
+    "desktop": "Tabs as a vertical list left; mini demo right.",
+    "phone": "Tabs in a horizontal snap rail (tapped tab centres); mini demo below.",
+    "interaction": "Tap tab: demo crossfades (420 ms) then matches light in a wave (< 1 s). First tab plays on entry. Reduced motion: tab 1 matched.",
+    "learnsFrom": "CreatorFlow",
+    "reuses": [
+      "audience/section.js",
+      "crossfade",
+      "markWave"
+    ],
+    "contentFields": [
+      "audience[0..3]",
+      "headings: Who It's For"
+    ],
+    "sampleItems": [
+      "Ananya (tab 1)",
+      "monogram role-only creators (tabs 2–4)",
+      "captions",
+      "6 comments per tab",
+      "keywords GUIDE / FREE / LINK / PRICE"
+    ],
+    "gaps": [
+      "owner: PRICE keyword or reuse LINK",
+      "owner: monogram personas"
+    ]
+  },
+  {
+    "n": 7,
+    "id": "safety",
+    "name": "Safety",
+    "job": "Answer the ban / account fear as the headline question",
+    "desktop": "Question as headline left; 3 question cards right.",
+    "phone": "Headline, 3 stacked cards (~110 px each). ~480 px.",
+    "interaction": "Quiet reveal only.",
+    "learnsFrom": "Inrō",
+    "reuses": [
+      "plans-faq accordion styles"
+    ],
+    "contentFields": [],
+    "sampleItems": [],
+    "gaps": [
+      "Meta / platform status",
+      "how Pique connects to Instagram",
+      "spam / rate limits",
+      "data handling",
+      "must be answered before launch"
+    ]
+  },
+  {
+    "n": 8,
+    "id": "why",
+    "name": "Why it wins",
+    "job": "Differentiation + founding-creator invitation (honest pre-launch proof substitute)",
+    "desktop": "4 lines left as a large list; founding card + CTA right.",
+    "phone": "Lines stacked, card below, CTA under the card.",
+    "interaction": "Each line draws a tick in view (320 ms, 90 ms stagger). Card is the same component the final form personalises.",
+    "learnsFrom": "neither",
+    "reuses": [
+      "features tick draw",
+      "waitlist founding card markup"
+    ],
+    "contentFields": [
+      "why_it_wins[0..3]",
+      "headings: Why It Wins"
+    ],
+    "sampleItems": [
+      "founding card labelled Preview card"
+    ],
+    "gaps": [
+      "founding-creator price amount",
+      "what founding creators get"
+    ]
+  },
+  {
+    "n": 9,
+    "id": "plans",
+    "name": "Plans",
+    "job": "Show the cost shape before the final ask",
+    "desktop": "3 equal cards (no featured plan), one CTA centred under.",
+    "phone": "3 compact stacked cards (no rail), CTA under. ~520 px.",
+    "interaction": "Quiet reveal. Later: 3-question plan recommender once prices exist.",
+    "learnsFrom": "CreatorFlow",
+    "reuses": [
+      "plans-faq cards"
+    ],
+    "contentFields": [
+      "business_model[0..2]",
+      "why_it_wins[3]",
+      "headings: Business Model"
+    ],
+    "sampleItems": [],
+    "gaps": [
+      "prices",
+      "currency",
+      "free-tier limits"
+    ]
+  },
+  {
+    "n": 10,
+    "id": "faq",
+    "name": "FAQ",
+    "job": "Remaining objections in search-style questions",
+    "desktop": "Sticky title left, 8 accordions right; FAQPage schema only for answered items.",
+    "phone": "Title, accordions (rows ≥ 56 px).",
+    "interaction": "Accordion (320 ms), one open at a time.",
+    "learnsFrom": "both",
+    "reuses": [
+      "plans-faq accordion + FAQ array"
+    ],
+    "contentFields": [
+      "business_model[0]",
+      "how_it_works[0].body",
+      "why_it_wins[0]",
+      "why_it_wins[1]",
+      "status"
+    ],
+    "sampleItems": [],
+    "gaps": [
+      "free-tier limits",
+      "setup time",
+      "where leads go",
+      "launch date",
+      "founding-creator perks",
+      "safety answers"
+    ]
+  },
+  {
+    "n": 11,
+    "id": "waitlist",
+    "name": "Final CTA (Snapshot + waitlist)",
+    "job": "Last ask: result, form, success",
+    "desktop": "Split: heading, tagline, check row, form left; Campaign Snapshot right.",
+    "phone": "Heading → tagline → form (thumb zone) → check row → Snapshot below (form before the mock).",
+    "interaction": "Snapshot counts up once in view (~900 ms). Submit: label crossfades to \"✓ You're on the list\", founding card rises with the visitor's name marked, one toast. Phone waits for the keyboard to close (≤ 300 ms). Reduced motion: final state at once.",
+    "learnsFrom": "both",
+    "reuses": [
+      "waitlist/section.js",
+      "chapters 03 Snapshot rows",
+      "formatNumber",
+      "crossfade",
+      "toastStack"
+    ],
+    "contentFields": [
+      "ui_mock.panel",
+      "ui_mock.rows",
+      "ui_mock.cta",
+      "tagline",
+      "business_model[0]",
+      "features[0]",
+      "status"
+    ],
+    "sampleItems": [
+      "Comments Triggered 1,248",
+      "DMs Sent 1,103",
+      "Leads Captured 312",
+      "Link Clicks 189",
+      "Create Flow (non-clickable)",
+      "founding card labelled Preview card"
+    ],
+    "gaps": [
+      "consent wording",
+      "founding-creator price amount",
+      "launch / waitlist mechanics"
+    ]
+  },
+  {
+    "n": 12,
+    "id": "footer",
+    "name": "Footer",
+    "job": "Close with honest gaps and legal",
+    "desktop": "One row + the \"Open questions for Pique\" block.",
+    "phone": "Stacked, ~300 px.",
+    "interaction": "None.",
+    "learnsFrom": "neither",
+    "reuses": [
+      "footer/section.js"
+    ],
+    "contentFields": [
+      "tagline",
+      "domain"
+    ],
+    "sampleItems": [],
+    "gaps": [
+      "company / founder",
+      "privacy + terms",
+      "contact path",
+      "logo file",
+      "all open questions listed in one block"
+    ]
+  },
+  {
+    "n": 13,
+    "id": "sticky-join",
+    "name": "Phone sticky bar (shell)",
+    "job": "Keep the CTA in the thumb zone after the hero",
+    "desktop": "n/a (sticky header CTA does this job).",
+    "phone": "Full-width Join the waitlist at the bottom safe area, ≥ 48 px. Shows after the hero CTA leaves; hidden over #11, while a sheet or menu is open, and while an input has focus.",
+    "interaction": "Slides in / out.",
+    "learnsFrom": "CreatorFlow",
+    "reuses": [
+      "V2 phone pill",
+      "engine starter lib/sticky-bar.js (port on request)"
+    ],
+    "contentFields": [],
+    "sampleItems": [],
+    "gaps": []
+  },
+  {
+    "n": 14,
+    "id": "join-sheet",
+    "name": "Waitlist sheet (shell)",
+    "job": "One tap from any CTA to the email field",
+    "desktop": "Centred dialog: email (focused), button, consent line, success state.",
+    "phone": "Bottom sheet above the keyboard; same content.",
+    "interaction": "Opens from every Join the waitlist button except the final submit; same success state as #11. No-JS fallback href=\"#waitlist\".",
+    "learnsFrom": "neither",
+    "reuses": [
+      "waitlist form component"
+    ],
+    "contentFields": [],
+    "sampleItems": [],
+    "gaps": [
+      "consent wording",
+      "owner decision: sheet vs scroll to #11"
+    ]
+  }
+]

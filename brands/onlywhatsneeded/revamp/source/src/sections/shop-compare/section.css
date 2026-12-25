@@ -1,0 +1,42 @@
+/* Compare: one ruled label table. Phones: the table scrolls sideways in its own box (first column sticky). */
+.cmp { padding-block: var(--section-loud) var(--section-quiet); background: var(--paper); border-top: var(--rule); }
+.cmp__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-5); }
+.cmp__h { font-size: var(--fs-h2); line-height: 0.92; }
+.cmp__h .line { display: block; }
+.cmp__hint { font-size: 13px; font-weight: 600; }
+.cmp__scroll { position: relative; /* contains the visually-hidden spans: an unpositioned scroller lets them escape its clip and widen the page */
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin;
+  margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: calc(var(--gutter) + 112px);
+}
+.cmp__scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.cmp__t { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; border-top: var(--rule); border-left: var(--rule); }
+.cmp__t th, .cmp__t td { vertical-align: top; text-align: left; padding: 0; border-right: var(--rule); border-bottom: var(--rule); background: var(--paper); }
+.cmp__t tbody th, .cmp__corner { position: sticky; left: 0; z-index: 1; width: 112px; min-width: 112px; }
+.cmp__t tbody th { font: 600 13px/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.cmp__t thead th, .cmp__t tbody td { width: 220px; min-width: 220px; scroll-snap-align: start; }
+.cmp__c { display: grid; gap: 6px; align-content: start; padding: 12px; min-height: 100%; }
+.cmp__t thead th { background: var(--metal); }
+.cmp__col { grid-template-columns: 44px minmax(0, 1fr); align-items: end; column-gap: 10px; padding-top: 16px; }
+.cmp__img { width: 44px; height: auto; }
+.cmp__name { font: 800 18px/1.05 var(--display); font-stretch: 100%; letter-spacing: -0.01em; }
+.cmp__big { font: 600 40px/1 var(--mono); letter-spacing: -0.03em; }
+.cmp__l { font-size: var(--fs-sm); line-height: 1.4; }
+.cmp__l--strong { font-weight: 600; }
+.cmp__mono { font-family: var(--mono); font-size: 13px; }
+.cmp__mono .t-price { font-size: var(--fs-price); }
+.cmp__r--tests .stamp { justify-self: start; margin: 4px 0 4px 2px; }
+.cmp__go { justify-self: start; min-height: 44px; padding-inline: var(--s-3); font-size: 13px; }
+
+@media (min-width: 1024px) {
+  .cmp__head { grid-template-columns: minmax(0, 1fr); }
+  .cmp__hint { display: none; }
+  .cmp__scroll { overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .cmp__t { width: 100%; table-layout: fixed; }
+  .cmp__t tbody th, .cmp__corner { position: static; width: 15%; min-width: 0; }
+  .cmp__t thead th, .cmp__t tbody td { width: auto; min-width: 0; }
+  .cmp__c { padding: 16px 18px; }
+  .cmp__col { grid-template-columns: 56px minmax(0, 1fr); }
+  .cmp__img { width: 56px; }
+  .cmp__name { font-size: 22px; }
+  .cmp__big { font-size: 56px; }
+}

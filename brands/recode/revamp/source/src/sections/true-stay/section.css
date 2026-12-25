@@ -1,0 +1,18 @@
+/* True Stay: one card, eight dots. Packshot on white left, choice right. */
+.ts__in { display: grid; gap: var(--s-5); }
+.ts__media {
+  aspect-ratio: 4 / 5; max-height: 72svh; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--paper) var(--lqip, none) center / cover no-repeat; box-shadow: inset 0 0 0 1px var(--line);
+}
+.ts__media img { width: 100%; height: 100%; object-fit: contain; padding: 6%; }
+.ts__body { display: grid; gap: var(--s-3); align-content: center; justify-items: start; }
+.ts__shade { display: flex; align-items: center; gap: var(--s-3); font: 800 clamp(32px, 4vw, 56px)/1 var(--display); font-variation-settings: "wdth" 82; letter-spacing: -0.03em; color: var(--dot); transition: color var(--t-base) var(--ease-inout); }
+.ts__dot { width: 22px; height: 22px; border-radius: 50%; background: var(--dot); transition: background-color var(--t-base) var(--ease-inout); flex: none; }
+.ts__dots { display: flex; flex-wrap: wrap; gap: 2px; margin-inline: -6px; }
+.ts__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-2); }
+.ts__ctas .link { display: inline-block; padding: 12px 0; line-height: 20px; font-weight: 600; }
+.ts .btn__dot { background: var(--dot); }
+@media (min-width: 768px) {
+  .ts__in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); align-items: center; }
+  .ts__media { max-height: 80vh; }
+}

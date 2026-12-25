@@ -1,0 +1,2737 @@
+[
+  {
+    "url": "https://onlywhatsneeded.in/",
+    "type": "home",
+    "title": "Only What's Needed - by Food Pharmer",
+    "meta_description": "Only What's Needed by Food Pharmer is India’s first clean and transparent food brand built with the people - where you vote, decide, and shape what gets made.",
+    "canonical": "https://onlywhatsneeded.in",
+    "og_title": "Only What's Needed - A Democratically Built Food Platform",
+    "og_image": null,
+    "h1": [],
+    "headings": [
+      {
+        "level": "h2",
+        "text": "Our Products"
+      },
+      {
+        "level": "h2",
+        "text": "Why Only What's Needed is different?"
+      },
+      {
+        "level": "h2",
+        "text": "How Plant Protein was built with you"
+      },
+      {
+        "level": "h2",
+        "text": "Others hide the process. We build trust by showing everything."
+      }
+    ],
+    "word_count": 146,
+    "image_count": 23,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "Organization"
+    ],
+    "ctas": [
+      "ADD"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "widgets",
+        "type": "MEDIA_BACKGROUND_WITH_CTA",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "PRODUCT_CARD_GRID",
+        "title": "Our Products"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Why Only What's Needed is different?"
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "How Plant Protein was built with you"
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Others hide the process. We build trust by showing everything."
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": "Ready to try the protein that has Only What's Needed?"
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      }
+    ],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:11.264Z",
+    "content_file": "content/home.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/pages/testing-proof",
+    "type": "page",
+    "title": "Testing Proof",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": "Only What's Needed",
+    "og_image": null,
+    "h1": [],
+    "headings": [
+      {
+        "level": "h2",
+        "text": "Our two promises to you"
+      },
+      {
+        "level": "h2",
+        "text": "Our testing standards"
+      },
+      {
+        "level": "h2",
+        "text": "Our 7 tests"
+      },
+      {
+        "level": "h2",
+        "text": "Where we test our products"
+      }
+    ],
+    "word_count": 251,
+    "image_count": 19,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "Organization"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Our two promises to you"
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": "Our testing standards"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "Our 7 tests"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_READ_MORE",
+        "title": "Where we test our products"
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      }
+    ],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:11.264Z",
+    "content_file": "content/pages__testing-proof.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/pages/manufacturing-details",
+    "type": "page",
+    "title": "Manufacturing Details",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": "Manufacturing Details",
+    "og_image": null,
+    "h1": [],
+    "headings": [
+      {
+        "level": "h2",
+        "text": "See Where It All Comes Together"
+      },
+      {
+        "level": "h2",
+        "text": "Our GMP-Approved Partner Facility Goes Above & Beyond Standard Regulations"
+      },
+      {
+        "level": "h2",
+        "text": "Certified to Meet the Highest Standards of Food Manufacturing"
+      },
+      {
+        "level": "h2",
+        "text": "We back our claims with raw, honest footage"
+      }
+    ],
+    "word_count": 372,
+    "image_count": 22,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "Organization"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": "See Where It All Comes Together"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Our GMP-Approved Partner Facility Goes Above & Beyond Standard Regulations"
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "Certified to Meet the Highest Standards of Food Manufacturing"
+      },
+      {
+        "zone": "widgets",
+        "type": "BRICK_SECTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": "We back our claims with raw, honest footage"
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      }
+    ],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:11.264Z",
+    "content_file": "content/pages__manufacturing-details.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/pages/our-story",
+    "type": "page",
+    "title": "Our Story",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": "Our Story",
+    "og_image": null,
+    "h1": [],
+    "headings": [
+      {
+        "level": "h2",
+        "text": "What you communicate shapes everything at OWN"
+      },
+      {
+        "level": "h2",
+        "text": "Our OWN Rules"
+      },
+      {
+        "level": "h2",
+        "text": "A new food revolution starts now"
+      },
+      {
+        "level": "h2",
+        "text": "Our impact"
+      },
+      {
+        "level": "h3",
+        "text": "Why We Started With Whey"
+      }
+    ],
+    "word_count": 702,
+    "image_count": 26,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "Organization"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_INFO_CARDS",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "What you communicate shapes everything at OWN"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "Our OWN Rules"
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": "A new food revolution starts now"
+      },
+      {
+        "zone": "widgets",
+        "type": "TEXT_CONTAINER",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "Our impact"
+      },
+      {
+        "zone": "widgets",
+        "type": "CALL_TO_ACTION",
+        "title": null
+      }
+    ],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:11.264Z",
+    "content_file": "content/pages__our-story.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/pages/faqs",
+    "type": "page",
+    "title": "Only What's Needed",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": "Only What's Needed",
+    "og_image": null,
+    "h1": [],
+    "headings": [
+      {
+        "level": "h2",
+        "text": "Got Questions?"
+      }
+    ],
+    "word_count": 233,
+    "image_count": 8,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "Organization",
+      "FAQPage"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": "Got Questions?"
+      }
+    ],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:11.264Z",
+    "content_file": "content/pages__faqs.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/product/whey-protein",
+    "type": "product",
+    "title": "Buy 24g Whey Protein Concentrate",
+    "meta_description": "Built with our community, Only What's Needed's clean and transparent 24g Whey Protein Concentrate is made with just 4 ingredients and every batch is tested across 7 rigorous tests",
+    "canonical": "https://onlywhatsneeded.in/product/whey-protein",
+    "og_title": "Buy 24g Whey Protein Concentrate",
+    "og_image": "https://i.mscwlns.co/media/misc/pdp_rcl/whey-protein/LOGO%20PNG_ffyyjb.png?tr=w-600",
+    "h1": [
+      "24g Whey Protein Concentrate | 500g | Cocoa"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "24g Whey Protein Concentrate | 500g | Cocoa"
+      },
+      {
+        "level": "h2",
+        "text": "The choices we made together"
+      },
+      {
+        "level": "h2",
+        "text": "7 Level Batch Testing"
+      },
+      {
+        "level": "h2",
+        "text": "Where we make our protein"
+      },
+      {
+        "level": "h2",
+        "text": "What's in it"
+      },
+      {
+        "level": "h2",
+        "text": "How we optimized Only What’s Needed"
+      },
+      {
+        "level": "h2",
+        "text": "Real Feedback"
+      },
+      {
+        "level": "h3",
+        "text": "View results for every test, for every batch"
+      }
+    ],
+    "word_count": 211,
+    "image_count": 53,
+    "images_missing_alt": 12,
+    "structured_data": [
+      "Organization",
+      "Product",
+      "BreadcrumbList",
+      "ProductGroup"
+    ],
+    "ctas": [
+      "View Test Results",
+      "Order Now"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/whey-protein",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/product/whey-protein-3",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "topLeftWidgets",
+        "type": "EXPANDED_MEDIA",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BUTTON",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SUMMARY",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SWITCHER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "TEST_RESULTS",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "The choices we made together"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "7 Level Batch Testing"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Where we make our protein"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_PILLS_SLIDER",
+        "title": "What's in it"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "How we optimized Only What’s Needed"
+      },
+      {
+        "zone": "widgets",
+        "type": "REELS_SLIDER",
+        "title": "Real Feedback"
+      },
+      {
+        "zone": "widgets",
+        "type": "RATINGS_AND_REVIEWS",
+        "title": "Customer Reviews"
+      },
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": "Questions? Ask Away. We've got the answers!"
+      }
+    ],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:10.768Z",
+    "content_file": "content/product__whey-protein.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/product/whey-protein-2",
+    "type": "product",
+    "title": "Buy 24g Whey Protein Concentrate",
+    "meta_description": "Built with our community, Only What's Needed's clean and transparent 24g Whey Protein Concentrate is made with just 4 ingredients and every batch is tested across 7 rigorous tests",
+    "canonical": "https://onlywhatsneeded.in/product/whey-protein-2",
+    "og_title": "Buy 24g Whey Protein Concentrate",
+    "og_image": "https://i.mscwlns.co/media/misc/pdp_rcl/whey-protein/LOGO%20PNG_ffyyjb.png?tr=w-600",
+    "h1": [
+      "24g Whey Protein Concentrate | 1Kg Pack | Cocoa"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "24g Whey Protein Concentrate | 1Kg Pack | Cocoa"
+      },
+      {
+        "level": "h2",
+        "text": "What real OWNers have to say"
+      },
+      {
+        "level": "h2",
+        "text": "The choices we made together"
+      },
+      {
+        "level": "h2",
+        "text": "7 Level Batch Testing"
+      },
+      {
+        "level": "h2",
+        "text": "Where we make our protein"
+      },
+      {
+        "level": "h2",
+        "text": "What's in it"
+      },
+      {
+        "level": "h2",
+        "text": "How we optimized Only What’s Needed"
+      },
+      {
+        "level": "h3",
+        "text": "View results for every test, for every batch"
+      }
+    ],
+    "word_count": 216,
+    "image_count": 58,
+    "images_missing_alt": 13,
+    "structured_data": [
+      "Organization",
+      "Product",
+      "BreadcrumbList",
+      "ProductGroup"
+    ],
+    "ctas": [
+      "View Test Results",
+      "Order Now"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/product/whey-protein",
+      "https://onlywhatsneeded.in/product/whey-protein-3",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "topLeftWidgets",
+        "type": "EXPANDED_MEDIA",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BUTTON",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SUMMARY",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SWITCHER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "INSTALLMENT_OPTIONS",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "What real OWNers have to say"
+      },
+      {
+        "zone": "widgets",
+        "type": "TEST_RESULTS",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "The choices we made together"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "7 Level Batch Testing"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Where we make our protein"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_PILLS_SLIDER",
+        "title": "What's in it"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "How we optimized Only What’s Needed"
+      },
+      {
+        "zone": "widgets",
+        "type": "REELS_SLIDER",
+        "title": "Real Feedback"
+      },
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": "Questions? Ask Away. We've got the answers!"
+      }
+    ],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:10.768Z",
+    "content_file": "content/product__whey-protein-2.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+    "type": "product",
+    "title": "Buy 24g Yeast Protein Powder Cocoa",
+    "meta_description": "Built with our community, Only What's Needed's clean and transparent 24g Yeast Protein Powder: Cocoa is made with just 3 ingredients and every batch is tested across 7 rigorous tests",
+    "canonical": "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+    "og_title": "Buy 24g Yeast Protein Powder Cocoa",
+    "og_image": "https://i.mscwlns.co/media/misc/pdp_rcl/whey-protein/LOGO%20PNG_ffyyjb.png?tr=w-600",
+    "h1": [
+      "24g Yeast Protein Powder | Cocoa | 1kg"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "24g Yeast Protein Powder | Cocoa | 1kg"
+      },
+      {
+        "level": "h2",
+        "text": "What's in one scoop"
+      },
+      {
+        "level": "h2",
+        "text": "How yeast protein is made"
+      },
+      {
+        "level": "h2",
+        "text": "A quick comparison"
+      },
+      {
+        "level": "h2",
+        "text": "Real reactions from first-time tasters"
+      },
+      {
+        "level": "h2",
+        "text": "Questions? Ask Away. We've got the answers!"
+      }
+    ],
+    "word_count": 835,
+    "image_count": 42,
+    "images_missing_alt": 26,
+    "structured_data": [
+      "Organization",
+      "Product",
+      "BreadcrumbList"
+    ],
+    "ctas": [
+      "View Test Results",
+      "Order Now"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "topLeftWidgets",
+        "type": "EXPANDED_MEDIA",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BUTTON",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "HIGHLIGHT_GRID",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SUMMARY",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "TEST_RESULTS",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "INGREDIENT_COMPOSITION",
+        "title": "What's in one scoop"
+      },
+      {
+        "zone": "widgets",
+        "type": "PROGRESSIVE_SCROLL_DISPLAY",
+        "title": "How yeast protein is made"
+      },
+      {
+        "zone": "widgets",
+        "type": "COMPARISON_TABLE",
+        "title": "A quick comparison"
+      },
+      {
+        "zone": "widgets",
+        "type": "REELS_SLIDER",
+        "title": "Real reactions from first-time tasters"
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": "Questions? Ask Away. We've got the answers!"
+      }
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/product__yeast-cocoa-1kg.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+    "type": "product",
+    "title": "Buy 24g Plant Protein Powder Cocoa",
+    "meta_description": "Built with our community, Only What's Needed's clean and transparent 24g Plant Protein Powder: Cocoa is made with just 4 ingredients and every batch is tested across 7 rigorous tests",
+    "canonical": "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+    "og_title": "Buy 24g Plant Protein Powder Cocoa",
+    "og_image": "https://i.mscwlns.co/media/misc/pdp_rcl/whey-protein/LOGO%20PNG_ffyyjb.png?tr=w-600",
+    "h1": [
+      "24g Plant Protein Powder | Cocoa | 1kg"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "24g Plant Protein Powder | Cocoa | 1kg"
+      },
+      {
+        "level": "h2",
+        "text": "Made with only what’s needed"
+      },
+      {
+        "level": "h2",
+        "text": "What you’ll experience with Plant Protein Cocoa"
+      },
+      {
+        "level": "h2",
+        "text": "The choices we made together"
+      },
+      {
+        "level": "h2",
+        "text": "A quick comparison"
+      },
+      {
+        "level": "h2",
+        "text": "Real reactions from first-time tasters"
+      },
+      {
+        "level": "h2",
+        "text": "7 third-party lab tests at Eurofins India for every batch"
+      }
+    ],
+    "word_count": 303,
+    "image_count": 54,
+    "images_missing_alt": 22,
+    "structured_data": [
+      "Organization",
+      "Product",
+      "BreadcrumbList",
+      "ProductGroup"
+    ],
+    "ctas": [
+      "View Test Results",
+      "Order Now"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/product/plant-cocoa-2kg",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "topLeftWidgets",
+        "type": "EXPANDED_MEDIA",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BUTTON",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SUMMARY",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SWITCHER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "TEST_RESULTS",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Made with only what’s needed"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "What you’ll experience with Plant Protein Cocoa"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "The choices we made together"
+      },
+      {
+        "zone": "widgets",
+        "type": "COMPARISON_TABLE",
+        "title": "A quick comparison"
+      },
+      {
+        "zone": "widgets",
+        "type": "REELS_SLIDER",
+        "title": "Real reactions from first-time tasters"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "7 third-party lab tests at Eurofins India for every batch"
+      },
+      {
+        "zone": "widgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": "Questions? Ask away. We’ve got the answers."
+      }
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/product__plant-cocoa-1kg.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+    "type": "product",
+    "title": "Buy 26g Whey Protein Powder Unflavoured",
+    "meta_description": "Built with our community, Only What's Needed's clean and transparent 24g Plant Protein Powder: Coffee is made with just 4 ingredients and every batch is tested across 8 rigorous tests",
+    "canonical": "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+    "og_title": "Buy 26g Whey Protein Powder Unflavoured",
+    "og_image": "https://i.mscwlns.co/media/misc/pdp_rcl/whey-protein/LOGO%20PNG_ffyyjb.png?tr=w-600",
+    "h1": [
+      "26g Whey Protein Concentrate | 1Kg Pack | Unflavoured"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "26g Whey Protein Concentrate | 1Kg Pack | Unflavoured"
+      },
+      {
+        "level": "h2",
+        "text": "Three Gaps. One Scoop."
+      },
+      {
+        "level": "h2",
+        "text": "Built to be mixed into food"
+      },
+      {
+        "level": "h2",
+        "text": "Made with only what’s needed"
+      },
+      {
+        "level": "h2",
+        "text": "How this product was built with you"
+      },
+      {
+        "level": "h2",
+        "text": "7 third-party lab tests for every batch"
+      },
+      {
+        "level": "h2",
+        "text": "Questions? Ask away. We’ve got the answers."
+      }
+    ],
+    "word_count": 869,
+    "image_count": 57,
+    "images_missing_alt": 12,
+    "structured_data": [
+      "Organization",
+      "Product",
+      "BreadcrumbList",
+      "ProductGroup"
+    ],
+    "ctas": [
+      "View Test Results",
+      "Add to Cart"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-2kg-mix",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg",
+      "https://onlywhatsneeded.in/product/whey-protein",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "topLeftWidgets",
+        "type": "EXPANDED_MEDIA",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BUTTON",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SUMMARY",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SWITCHER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "INSTALLMENT_OPTIONS",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "TEST_RESULTS",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Three Gaps. One Scoop."
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Built to be mixed into food"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Made with only what’s needed"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "How this product was built with you"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "7 third-party lab tests for every batch"
+      },
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": "Questions? Ask away. We’ve got the answers."
+      }
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/product__whey-unflavoured-1kg-mix.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/product/whey-isolate-500g",
+    "type": "product",
+    "title": "Buy 24g Whey Protein Isolate",
+    "meta_description": "Built with our community, Only What's Needed's clean and transparent 24g Whey Protein Isolate is made with just 4 ingredients and every batch is tested across 7 rigorous tests",
+    "canonical": "https://onlywhatsneeded.in/product/whey-isolate-500g",
+    "og_title": "Buy 24g Whey Protein Isolate",
+    "og_image": "https://i.mscwlns.co/media/misc/pdp_rcl/whey-protein/LOGO%20PNG_ffyyjb.png?tr=w-600",
+    "h1": [
+      "24g Whey Protein Isolate | 500g Pack | Cocoa"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "24g Whey Protein Isolate | 500g Pack | Cocoa"
+      },
+      {
+        "level": "h2",
+        "text": "Is Whey Protein Isolate Right For You?"
+      },
+      {
+        "level": "h2",
+        "text": "Made with Only What’s Needed"
+      },
+      {
+        "level": "h2",
+        "text": "7 Level Batch Testing"
+      },
+      {
+        "level": "h2",
+        "text": "Real Feedback"
+      },
+      {
+        "level": "h2",
+        "text": "Questions? Ask Away. We've got the answers!"
+      },
+      {
+        "level": "h3",
+        "text": "View results for every test, for every batch"
+      }
+    ],
+    "word_count": 450,
+    "image_count": 43,
+    "images_missing_alt": 14,
+    "structured_data": [
+      "Organization",
+      "Product",
+      "BreadcrumbList",
+      "ProductGroup"
+    ],
+    "ctas": [
+      "View Test Results",
+      "Order Now"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/product/whey-protein",
+      "https://onlywhatsneeded.in/product/whey-isolate-1kg",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "topLeftWidgets",
+        "type": "EXPANDED_MEDIA",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BUTTON",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SUMMARY",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "BANNER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SWITCHER",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "TEST_RESULTS",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Is Whey Protein Isolate Right For You?"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "Made with Only What’s Needed"
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_WITH_FOOTER_SLIDER",
+        "title": "7 Level Batch Testing"
+      },
+      {
+        "zone": "widgets",
+        "type": "REELS_SLIDER",
+        "title": "Real Feedback"
+      },
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": "Questions? Ask Away. We've got the answers!"
+      }
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/product__whey-isolate-500g.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/product/metal-shaker",
+    "type": "product",
+    "title": "OWN Metal Shaker",
+    "meta_description": "Built with our community, Only What's Needed's clean and transparent 24g Whey Protein Concentrate is made with just 4 ingredients and every batch is tested across 7 rigorous tests",
+    "canonical": "https://onlywhatsneeded.in/product/metal-shaker",
+    "og_title": "OWN Metal Shaker",
+    "og_image": "https://i.mscwlns.co/media/misc/pdp_rcl/metal-shaker/OWN%20-%20Metal%20shaker%20-%208.4%20%281%29_689w05.png?tr=w-800",
+    "h1": [
+      "Metal Shaker (White)"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Metal Shaker (White)"
+      },
+      {
+        "level": "h2",
+        "text": "The choices we made together"
+      }
+    ],
+    "word_count": 224,
+    "image_count": 15,
+    "images_missing_alt": 5,
+    "structured_data": [
+      "Organization",
+      "Product",
+      "BreadcrumbList"
+    ],
+    "ctas": [
+      "Order Now"
+    ],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/product/whey-protein",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [
+      {
+        "zone": "topLeftWidgets",
+        "type": "EXPANDED_MEDIA",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_SUMMARY",
+        "title": null
+      },
+      {
+        "zone": "topRightWidgets",
+        "type": "PRODUCT_CALL_TO_ACTION",
+        "title": null
+      },
+      {
+        "zone": "widgets",
+        "type": "MEDIA_SLIDER",
+        "title": "The choices we made together"
+      },
+      {
+        "zone": "widgets",
+        "type": "ACCORDION",
+        "title": null
+      }
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/product__metal-shaker.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/contactus",
+    "type": "other",
+    "title": "Talk to Only What's Needed Customer Care Service for Queries & Suggestions - Only What's Needed",
+    "meta_description": "Only What's needed has been built with you and is always open for any feedback. Reach out to us for any queries or issues you might be facing",
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [
+      "Contact Us"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Contact Us"
+      },
+      {
+        "level": "h2",
+        "text": "Reach out to us on Whatsapp"
+      },
+      {
+        "level": "h2",
+        "text": "support@onlywhatsneeded.in"
+      },
+      {
+        "level": "h2",
+        "text": "Food Pharmer Thinkerss Pvt.Ltd"
+      },
+      {
+        "level": "h2",
+        "text": "+919867805643"
+      },
+      {
+        "level": "h2",
+        "text": "Stay Connected Online"
+      }
+    ],
+    "word_count": 131,
+    "image_count": 12,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "ContactPage",
+      "BreadcrumbList"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:11.264Z",
+    "content_file": "content/contactus.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/refunds-policy",
+    "type": "other",
+    "title": "Our Easy Cancellation & Refund Policies - Only What's Needed",
+    "meta_description": "Get timely refunds & replacements of Only What's Needed products for ALL our Products, along with easy cancellation & return policy",
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [
+      "Cancellations and Refunds Policy"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Cancellations and Refunds Policy"
+      }
+    ],
+    "word_count": 465,
+    "image_count": 7,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "BreadcrumbList"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/my-profile/my-orders",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [],
+    "status": 200,
+    "lastmod": "2026-10-27T07:38:11.264Z",
+    "content_file": "content/refunds-policy.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/shop/all",
+    "type": "other",
+    "title": "One Stop Place for All Our Products - Only Whats Needed",
+    "meta_description": "Here's a list of all our products at Only Whats Needed. Happy Shopping!",
+    "canonical": "https://onlywhatsneeded.in/shop/all",
+    "og_title": "One Stop Place for All Our Products - Only Whats Needed",
+    "og_image": null,
+    "h1": [],
+    "headings": [],
+    "word_count": 128,
+    "image_count": 18,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "ctas": [
+      "ADD"
+    ],
+    "header_nav": [],
+    "footer_nav": [],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/shop/whey-protein",
+      "https://onlywhatsneeded.in/shop/yeast-protein",
+      "https://onlywhatsneeded.in/shop/plant-protein",
+      "https://onlywhatsneeded.in/shop/bundles",
+      "https://onlywhatsneeded.in/shop/merch",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg",
+      "https://onlywhatsneeded.in/product/whey-cocoa-shaker-combo",
+      "https://onlywhatsneeded.in/product/whey-cocoa-500g-shaker-combo",
+      "https://onlywhatsneeded.in/product/isolate-cocoa-shaker-combo"
+    ],
+    "sections": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/shop__all.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/engage/whey-tracker",
+    "type": "other",
+    "title": "Only What's Needed - Let's Build Together",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [],
+    "headings": [],
+    "word_count": 0,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [],
+    "internal_links": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/engage__whey-tracker.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/engage/myth-or-fact",
+    "type": "other",
+    "title": "Only What's Needed - Let's Build Together",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [],
+    "headings": [],
+    "word_count": 0,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [],
+    "internal_links": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/engage__myth-or-fact.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/engage/protein-shelf",
+    "type": "other",
+    "title": "Only What's Needed - Let's Build Together",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [],
+    "headings": [],
+    "word_count": 0,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [],
+    "internal_links": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/engage__protein-shelf.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/engage/wordsearch",
+    "type": "other",
+    "title": "Only What's Needed - Let's Build Together",
+    "meta_description": null,
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [],
+    "headings": [],
+    "word_count": 0,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [],
+    "internal_links": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/engage__wordsearch.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/referral",
+    "type": "other",
+    "title": null,
+    "meta_description": null,
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [],
+    "headings": [],
+    "word_count": 0,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [],
+    "internal_links": [],
+    "sections": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/referral.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/privacy-policy",
+    "type": "other",
+    "title": "Read the Privacy Policies - Only What's Needed",
+    "meta_description": "We care about you, so we swear privacy here at Only What's Needed. Know more about our Privacy Policy here.",
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [
+      "Privacy Policy"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Privacy Policy"
+      },
+      {
+        "level": "h2",
+        "text": "1. Introduction"
+      },
+      {
+        "level": "h2",
+        "text": "2. Definitions"
+      },
+      {
+        "level": "h2",
+        "text": "3. Information We Collect (Personal Data)"
+      },
+      {
+        "level": "h2",
+        "text": "4. How We Collect Your Information"
+      },
+      {
+        "level": "h2",
+        "text": "5. Purpose of Collecting and Using Your Personal Data"
+      },
+      {
+        "level": "h2",
+        "text": "6. Legal Basis for Processing (Consent)"
+      },
+      {
+        "level": "h2",
+        "text": "7. Data Sharing and Disclosure"
+      },
+      {
+        "level": "h2",
+        "text": "8. Cookies and Tracking Technologies"
+      },
+      {
+        "level": "h2",
+        "text": "9. Data Security"
+      },
+      {
+        "level": "h2",
+        "text": "10. Data Retention"
+      },
+      {
+        "level": "h2",
+        "text": "11. Your Rights as a Data Principal"
+      },
+      {
+        "level": "h2",
+        "text": "12. Grievance Redressal"
+      },
+      {
+        "level": "h2",
+        "text": "13. Cross-Border Data Transfer"
+      },
+      {
+        "level": "h2",
+        "text": "14. Children's Privacy"
+      },
+      {
+        "level": "h2",
+        "text": "15. Changes to This Privacy Policy"
+      },
+      {
+        "level": "h2",
+        "text": "16. Governing Law"
+      },
+      {
+        "level": "h2",
+        "text": "17. Contact Us"
+      }
+    ],
+    "word_count": 776,
+    "image_count": 7,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "BreadcrumbList"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/",
+      "https://onlywhatsneeded.in/terms-and-conditions"
+    ],
+    "sections": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/privacy-policy.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/blog/",
+    "type": "other",
+    "title": "Only What's Needed by FoodPharmer",
+    "meta_description": "This is a brand started by FoodPharmer. Our first product is Whey Protein. Let's build together.",
+    "canonical": "http://onlywhatsneeded.in/blog/",
+    "og_title": "Only Whats Needed",
+    "og_image": "https://b.mscwlns.co/blog/own/2025/09/ownlogo512-1.png",
+    "h1": [],
+    "headings": [
+      {
+        "level": "h2",
+        "text": "Latest"
+      },
+      {
+        "level": "h3",
+        "text": "ssrf-probe-b398d8"
+      },
+      {
+        "level": "h3",
+        "text": "September 2025 Recapped"
+      },
+      {
+        "level": "h3",
+        "text": "August 2025: The Second Chapter"
+      },
+      {
+        "level": "h3",
+        "text": "OWN Journal | July 2025"
+      }
+    ],
+    "word_count": 179,
+    "image_count": 3,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "WebSite"
+    ],
+    "ctas": [],
+    "header_nav": [
+      {
+        "label": "Home",
+        "href": "https://onlywhatsneeded.in/"
+      },
+      {
+        "label": "Order now - 24g Whey Protein",
+        "href": "https://onlywhatsneeded.in/product/whey-protein-2"
+      }
+    ],
+    "footer_nav": [],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/blog/ssrf-probe-b398d8/",
+      "https://onlywhatsneeded.in/blog/september-2025-recapped/",
+      "https://onlywhatsneeded.in/blog/august-2025-the-second-chapter/",
+      "https://onlywhatsneeded.in/blog/monthly-report-july/"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/blog.md"
+  },
+  {
+    "url": "https://onlywhatsneeded.in/terms-and-conditions",
+    "type": "other",
+    "title": "Terms & Conditions - Only What's Needed",
+    "meta_description": "We care about you, so we swear no fraud here at Only What's Needed. Know more about our Terms & Conditions here.",
+    "canonical": null,
+    "og_title": null,
+    "og_image": null,
+    "h1": [
+      "Terms & Conditions"
+    ],
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Terms & Conditions"
+      }
+    ],
+    "word_count": 7515,
+    "image_count": 7,
+    "images_missing_alt": 0,
+    "structured_data": [
+      "BreadcrumbList"
+    ],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [
+      {
+        "label": "Manufacturing",
+        "href": "/pages/manufacturing-details"
+      },
+      {
+        "label": "Our Story",
+        "href": "/pages/our-story"
+      },
+      {
+        "label": "Testing",
+        "href": "/pages/testing-proof"
+      },
+      {
+        "label": "FAQs",
+        "href": "/pages/faqs"
+      },
+      {
+        "label": "Returns & Refunds",
+        "href": "/refunds-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contactus"
+      },
+      {
+        "label": "Follow us on Instagram",
+        "href": "https://www.instagram.com/onlywhatsneeded/"
+      },
+      {
+        "label": "Blog",
+        "href": "https://onlywhatsneeded.in/blog/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-and-conditions"
+      }
+    ],
+    "internal_links": [
+      "https://onlywhatsneeded.in/",
+      "https://onlywhatsneeded.in/terms-and-conditions",
+      "https://onlywhatsneeded.in/product/yeast-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/plant-cocoa-1kg",
+      "https://onlywhatsneeded.in/product/whey-unflavoured-1kg-mix",
+      "https://onlywhatsneeded.in/product/whey-protein-2",
+      "https://onlywhatsneeded.in/product/whey-isolate-500g",
+      "https://onlywhatsneeded.in/product/metal-shaker",
+      "https://onlywhatsneeded.in/shop/all",
+      "https://onlywhatsneeded.in/engage/whey-tracker",
+      "https://onlywhatsneeded.in/engage/myth-or-fact",
+      "https://onlywhatsneeded.in/engage/protein-shelf",
+      "https://onlywhatsneeded.in/engage/wordsearch",
+      "https://onlywhatsneeded.in/referral",
+      "https://onlywhatsneeded.in/habit/honest-report",
+      "https://onlywhatsneeded.in/pages/manufacturing-details",
+      "https://onlywhatsneeded.in/pages/our-story",
+      "https://onlywhatsneeded.in/pages/testing-proof",
+      "https://onlywhatsneeded.in/pages/faqs",
+      "https://onlywhatsneeded.in/refunds-policy",
+      "https://onlywhatsneeded.in/privacy-policy",
+      "https://onlywhatsneeded.in/contactus",
+      "https://onlywhatsneeded.in/blog/"
+    ],
+    "sections": [],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/terms-and-conditions.md"
+  }
+]

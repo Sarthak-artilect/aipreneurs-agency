@@ -1,0 +1,18 @@
+{
+  "slug": "pique",
+  "name": "Pique",
+  "liveOrigin": "https://usepique.io",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/pique/research/v2-saas-interactive-references.md",
+  "research_v1": "clients/pique/research/saas-creator-tools-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    }
+  },
+  "pageType": "saas-landing",
+  "note": "Single sales/landing page for an unlaunched SaaS. Reference structure: manychat.com. Facts: source/brand.json (from brief/pique-brief.png)."
+}

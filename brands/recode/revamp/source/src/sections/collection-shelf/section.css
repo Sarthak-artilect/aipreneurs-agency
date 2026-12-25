@@ -1,0 +1,251 @@
+/* Collection shelf · Seven Swipes (DESIGN-DIRECTION §5 Collection rows 1–3, §4.4 Swipe ribbon).
+   Linked from the page HTML (not only from section.js), so the prerendered first frame is styled before any JS runs.
+   Phone first: header ≤ 130 px, sticky chips + ribbon, a one-line trust row, and the first two cards with price and
+   quick add inside 844 px. White stage; shade colour only on dots, strokes and the ribbon. */
+@import '../../styles/card.css';
+
+.shelf { position: relative; timeline-scope: --shelf; padding-bottom: var(--s-8); overflow-x: clip; }
+.shelf__chips { contain: inline-size; } /* a scroller must never widen the phone layout viewport */
+
+/* ---------- Header (C1): H1 + count + one line ---------- */
+.shelf__head { display: grid; gap: 6px; padding-top: var(--s-4); padding-bottom: var(--s-3); }
+.shelf__title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+.shelf__h {
+  font: 800 clamp(44px, 12vw, 104px)/0.9 var(--display); font-variation-settings: "wdth" 80;
+  letter-spacing: -0.035em; color: var(--ink);
+}
+.shelf__n { font: 600 var(--fs-sm)/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.shelf__n-big { color: var(--ink); font-size: var(--fs-base); }
+.shelf__lede { font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); max-width: 46ch; text-wrap: pretty; }
+@media (max-width: 767px) { .shelf__lede { display: none; } } /* phone: the 4:5 cards need the height (first screen) */
+@media (min-width: 768px) {
+  .shelf__head { grid-template-columns: 1fr minmax(260px, 30ch); align-items: end; column-gap: var(--s-7); padding-top: var(--s-6); padding-bottom: var(--s-4); }
+  .shelf__title { justify-content: flex-start; gap: var(--s-5); }
+  .shelf__lede { font-size: var(--fs-base); padding-bottom: 10px; }
+  .shelf__n { font-size: var(--fs-sm); }
+  .shelf__n-big { font-size: var(--fs-lg); }
+}
+
+/* ---------- Sticky chip bar (C2) + ribbon (moment 4) ---------- */
+.shelf__bar {
+  position: sticky; top: var(--hdr-row); z-index: calc(var(--z-nav) - 2);
+  background: var(--glass); border-bottom: 1px solid var(--line);
+  transition: top 300ms var(--ease-out);
+}
+html.nav-hidden .shelf__bar { top: 0; }
+.shelf__bar-in { padding-inline: 0; }
+.shelf__chips {
+  display: flex; align-items: center; gap: var(--s-2); overflow-x: auto; overscroll-behavior-x: contain;
+  padding: var(--s-2) var(--gutter) 4px; scrollbar-width: none; scroll-padding-inline: var(--gutter);
+}
+.shelf__chips::-webkit-scrollbar { display: none; }
+.shelf__grp { display: flex; align-items: center; gap: var(--s-2); flex: none; padding-left: var(--s-2); border-left: 1px solid var(--line); }
+.shelf__glabel { font: 600 var(--fs-xs)/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s-4);
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--paper);
+  font: 600 var(--fs-sm)/1 var(--body); white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.chip:hover:not(:disabled) { border-color: var(--ink); }
+.chip:active:not(:disabled) { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip:disabled { opacity: 0.38; cursor: not-allowed; border-style: dashed; }
+.chip__n { font: 600 var(--fs-xs)/1 var(--mono); font-variant-numeric: tabular-nums; opacity: 0.7; }
+.shelf__sort { flex: none; margin-left: auto; }
+.shelf__sort select {
+  min-height: 44px; padding: 0 36px 0 var(--s-4); border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f1719' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;
+  appearance: none; -webkit-appearance: none; font: 600 var(--fs-sm)/1 var(--body); cursor: pointer;
+}
+
+.shelf__ribbon { display: flex; align-items: flex-end; gap: var(--s-3); height: 50px; padding-bottom: 9px; } /* headroom for the crayon */
+.shelf__rib-wrap { position: relative; flex: 1 1 auto; min-width: 0; height: 18px; }
+.shelf__rib { display: block; width: 100%; height: 100%; overflow: visible; }
+.shelf__rib path { stroke-linecap: round; stroke-linejoin: round; stroke-width: 10px; }
+.shelf__rib-base { stroke: color-mix(in oklab, var(--blush) 70%, var(--ink) 6%); }
+.shelf__rib-ink { stroke-dasharray: 1; }
+/* The second, thicker pass: drawn over the ribbon when the grid ends (payoff); static under reduced motion. */
+.shelf__rib .shelf__rib-pay { stroke-width: 14px; }
+/* The tip: the Velvet Vibes crayon cut-out (crayons/sun-640.webp, 68 x 640), nib on the stroke end, tilted 30° like a
+   hand drawing it. Its box's top centre is the nib (transform-origin), so section.js only writes translate3d. */
+.shelf__tip {
+  --tilt: 120deg; /* body trails up-left, 30° above the ribbon line */
+  position: absolute; left: -3.5px; top: 0; z-index: 2; width: 7px; aspect-ratio: 68 / 640;
+  transform: rotate(var(--tilt)); transform-origin: 50% 0;
+  will-change: transform; pointer-events: none;
+}
+.shelf__tip img { display: block; width: 100%; height: 100%; }
+/* Count and payoff line share one grid cell, so swapping them never resizes the ribbon (no reflow, no CLS). */
+.shelf__count-n, .shelf__count-done { grid-area: 1 / 1; }
+.shelf__count-n { display: flex; align-items: baseline; gap: 4px; justify-self: end; }
+.shelf__count-done { visibility: hidden; font: 800 17px/1 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.01em; color: var(--ink); width: 5.6em; text-align: right; }
+.shelf__ribbon.is-done .shelf__count-n { visibility: hidden; }
+.shelf__ribbon.is-done .shelf__count-done { visibility: visible; animation: shelf-done 420ms var(--ease-out) both; }
+@keyframes shelf-done { from { opacity: 0; transform: translateY(6px); } }
+.shelf__count {
+  flex: none; display: grid; align-items: center;
+  font: 800 26px/1 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.shelf__count-sl { font-weight: 400; color: var(--ink-soft); }
+.shelf__count [data-total] { color: var(--ink-soft); }
+.shelf__count-u { align-self: center; margin-left: 6px; font: 600 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+@media (min-width: 768px) {
+  .shelf__chips { padding-top: var(--s-3); }
+  .shelf__ribbon { height: 60px; gap: var(--s-5); padding-bottom: 10px; }
+  .shelf__rib-wrap { height: 24px; }
+  .shelf__rib path { stroke-width: 14px; }
+  .shelf__rib .shelf__rib-pay { stroke-width: 20px; }
+  .shelf__count { font-size: 32px; }
+  .shelf__tip { left: -4.5px; width: 9px; }
+  .shelf__count-done { font-size: 22px; }
+}
+.shelf__grid { scroll-margin-top: var(--bar-b, 140px); }
+@media (prefers-reduced-motion: reduce) {
+  .shelf__bar, .shelf__rib-ink, .shelf__tip { transition: none; }
+  .shelf__ribbon.is-done .shelf__count-done { animation: none; }
+}
+
+/* ---------- Trust (C5): one quiet line under the filters ----------
+   Phone: the shipping cell is dropped (the black offer bar says it), the other three run as ONE 14 px line of short
+   forms ("COD: not all pin codes · 3–20 days · Returns: damaged/wrong items"), allowed to wrap rather than clip.
+   Tablet up: the full cells in a row. */
+.shelf__body { padding-top: var(--s-2); }
+.trust--shelf { display: block; margin-bottom: var(--s-3); padding: 5px 10px; border-radius: 8px; background: var(--blush); letter-spacing: -0.01em; }
+.trust--shelf .trust__i { display: inline; min-height: 0; padding: 0; font-size: var(--fs-sm); line-height: 1.35; border: 0 !important; }
+.trust--shelf .trust__i::before { display: none; }
+.trust--shelf [data-k="cod"] ~ .trust__i::before {
+  content: "·"; margin: 0 5px; display: inline; width: auto; height: auto; border-radius: 0; background: none; transform: none; color: var(--ink-soft);
+}
+.trust--shelf [data-k="ship"], .trust--shelf [data-k="time"], .trust--shelf .trust__l { display: none; } /* phone: COD + returns (delivery time is in the service band and the bag) */
+@media (min-width: 768px) {
+  .trust--shelf { display: flex; flex-wrap: nowrap; padding: 0; }
+  .trust--shelf [data-k="ship"] { display: flex; }
+  .trust--shelf .trust__l { display: inline; }
+  .trust--shelf .trust__s { display: none; }
+  .trust--shelf .trust__i { display: flex; align-items: center; flex: 1 1 auto; min-height: 48px; padding: 6px var(--s-4); line-height: 1.3; }
+  .trust--shelf .trust__i::before, .trust--shelf [data-k="cod"] ~ .trust__i::before { display: none; content: none; }
+  .trust--shelf .trust__i + .trust__i { border-left: 1px solid color-mix(in oklab, var(--ink) 8%, transparent) !important; }
+}
+
+/* ---------- Grid (C3): phone 2 columns, desktop 4 ---------- */
+.shelf__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: var(--s-6) var(--s-3); margin: 0; padding: 0; list-style: none; }
+/* Phone: the last card row clears the bottom tab bar + the sticky bar (≈ 68 px), so no Add is ever covered. */
+/* (The bottom clearance for the tab bar + sticky bar now sits under the end-of-grid payoff, below.) */
+
+/* ---------- End-of-grid payoff: the whole shelf in one full-width stroke ---------- */
+.shelf__end { display: grid; gap: var(--s-3); margin-top: var(--s-8); }
+.shelf__end-rib { display: block; width: 100%; height: 72px; overflow: visible; }
+.shelf__end-rib path { stroke-width: 26px; stroke-linecap: round; stroke-linejoin: round; }
+.shelf__end-t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+.shelf__end-n { display: inline-flex; gap: 4px; font: 800 clamp(40px, 11vw, 96px)/0.9 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.shelf__end-w { font: 800 clamp(24px, 6vw, 56px)/1 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.02em; color: var(--ink); }
+/* Phone: the page continues under the payoff, so the last Add row already scrolls clear of the tab bar + sticky bar. */
+@media (min-width: 768px) {
+  .shelf__end { margin-top: var(--s-9, 96px); }
+  .shelf__end-rib { height: 120px; }
+  .shelf__end-rib path { stroke-width: 40px; }
+}
+.shelf__item { display: flex; min-width: 0; }
+.shelf__item[hidden] { display: none; }
+.shelf__item > .card { flex: 1; }
+.shelf .card__body { gap: 5px; }
+.shelf .card:not(.card--titled) .card__name { font-size: var(--fs-sm); line-height: 1.3; }
+.shelf .card__line { font-size: var(--fs-xs); }
+.shelf .card__add { min-height: 48px; font-size: var(--fs-xs); padding: 0 var(--s-2); }
+@media (min-width: 768px) {
+  .shelf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); }
+  .shelf .card:not(.card--titled) .card__name { font-size: var(--fs-base); }
+  .shelf .card__add { min-height: 48px; font-size: var(--fs-sm); }
+}
+@media (min-width: 1100px) { .shelf__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- Feature tiles: one shade at poster scale (2 x 2 on desktop, full width on a phone) ---------- */
+.shelf__feat { grid-column: 1 / -1; min-width: 0; display: flex; }
+.shelf__feat[hidden] { display: none; }
+.feat {
+  position: relative; flex: 1; display: grid; overflow: hidden; isolation: isolate;
+  min-height: 600px; padding: var(--s-5) var(--s-4) var(--s-4);
+  background: color-mix(in oklab, var(--c) 7%, var(--paper));
+  grid-template-columns: minmax(0, 1fr); align-content: end;
+}
+/* The brand's zig-zag (photo 12's centreline) at poster scale, in the shade's colour, behind the product. */
+.feat__stroke { position: absolute; left: -6%; top: 16%; width: 112%; height: auto; z-index: -1; overflow: visible; }
+.feat__stroke path { stroke-width: 104px; }
+.feat__img { position: absolute; z-index: 0; pointer-events: none; left: 72%; top: 5%; width: auto; height: 50%; max-width: none;
+  transform: translateX(-50%) rotate(var(--rot, -20deg)); }
+.feat__copy { position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; }
+.feat__k { font: 600 var(--fs-xs)/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.feat__h { font: 800 clamp(56px, 15vw, 96px)/0.86 var(--display); font-variation-settings: "wdth" 75; letter-spacing: -0.035em; color: var(--ink); max-width: 7ch; text-wrap: balance; }
+.feat__link, .feat__link[data-unbuilt] { color: inherit; text-decoration: none; cursor: pointer; }
+.feat__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.feat__link:focus-visible { outline: none; }
+.feat__link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -4px; }
+.feat:hover .feat__link { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.feat__price { font-size: var(--fs-lg); }
+.feat__add { position: relative; z-index: 2; width: 100%; min-height: 52px; }
+@media (min-width: 768px) {
+  .shelf__feat { grid-column: span 2; grid-row: span 2; }
+  .shelf__feat--l { grid-column: 1 / span 2; }
+  .shelf__feat--r { grid-column: -3 / span 2; }
+  .feat { min-height: 0; padding: var(--s-7); }
+  .feat__stroke { top: 22%; }
+  .feat__img { left: 64%; top: 6%; height: 56%; }
+  .feat__h { font-size: clamp(64px, 6.4vw, 96px); }
+  .feat__add { width: auto; padding: 0 var(--s-6); }
+}
+@media (prefers-reduced-motion: reduce) { .feat__stroke path { transition: none !important; } }
+
+/* ---------- "The Week" band: a full-width editorial break inside the grid ---------- */
+.shelf__week { grid-column: 1 / -1; min-width: 0; }
+.shelf__week[hidden] { display: none; }
+.week {
+  position: relative; display: grid; gap: var(--s-4); padding: var(--s-5) var(--s-4);
+  border-radius: var(--radius-card); background: color-mix(in oklab, var(--c) 9%, var(--paper));
+  transition: background-color var(--t-base) var(--ease-inout);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy img" "days days" "buy buy";
+}
+.week__copy { grid-area: copy; display: grid; gap: 4px; align-content: start; }
+.week__k { font: 600 var(--fs-xs)/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.week__h { font: 800 clamp(44px, 12vw, 120px)/0.88 var(--display); font-variation-settings: "wdth" 78; letter-spacing: -0.035em; color: var(--ink); }
+.week__link { color: inherit; text-decoration: none; }
+.week__link:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.week__sub { font: 600 var(--fs-base)/1.3 var(--body); color: var(--ink); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+.week__days { grid-area: days; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; border: 0; }
+.week__day { position: relative; display: grid; gap: 6px; justify-items: center; min-height: 64px; padding: 8px 2px; border-radius: 10px; cursor: pointer; transition: background-color var(--t-fast) var(--ease-out); }
+.week__day input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.week__day:hover { background: color-mix(in oklab, var(--c) 12%, transparent); }
+.week__day:has(input:checked) { background: var(--paper); box-shadow: 0 0 0 2px var(--c); }
+.week__day:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.week__swipe { display: block; width: 100%; height: 22px; }
+.week__swipe .swipe { width: 100%; height: 100%; overflow: visible; }
+.week__swipe path { stroke-width: 9px; }
+.week__dl { display: grid; justify-items: center; font: 600 12px/1.15 var(--mono); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.week__dl span:first-child { font-size: 14px; }
+.week__crayon { grid-area: img; width: auto; height: 112px; align-self: center; transform: rotate(18deg); filter: drop-shadow(0 8px 14px color-mix(in oklab, var(--ink) 18%, transparent)); }
+.week__buy { display: contents; }
+.week__pick { grid-area: buy; display: none; }
+.week__add { grid-area: buy; width: 100%; min-height: 48px; }
+@media (min-width: 768px) {
+  .week { padding: var(--s-7) var(--s-7); column-gap: var(--s-7); row-gap: var(--s-5); align-items: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; grid-template-areas: "copy days img" "copy buy img"; }
+  .week__days { gap: var(--s-2); }
+  .week__day { min-height: 88px; padding: 12px 4px; }
+  .week__swipe { height: 30px; }
+  .week__swipe path { stroke-width: 14px; }
+  .week__dl { font-size: 14px; }
+  .week__buy { display: flex; align-items: center; gap: var(--s-4); grid-area: buy; }
+  .week__pick { display: block; font: 600 var(--fs-base)/1.2 var(--body); white-space: nowrap; }
+  .week__add { width: auto; padding: 0 var(--s-6); }
+  .week__crayon { height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) { .week, .week__day { transition: none; } }
+
+/* Sticky phone bar (lib/sticky-bar.js; base .sbar styles): the shelf's starting point, Velvet Vibes. One full-width
+   button, no side label. One bottom layer at a time: while the tab bar is showing (scrolling up) this bar steps away. */
+.shelf-sbar .sbar__in { grid-template-columns: minmax(0, 1fr); }
+.shelf-sbar .btn__dot { background: var(--sun); }
+html.sbar-on:not(.nav-hidden) .shelf-sbar { transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s 300ms; }
+@media (prefers-reduced-motion: reduce) { html.sbar-on:not(.nav-hidden) .shelf-sbar { transition: none; } }

@@ -1,0 +1,47 @@
+/* Buy the bottle once: ladder rows (bottle sheets with a label-wave underline that draws once) + bundle cards. */
+.once__head { display: grid; gap: var(--s-3); max-width: 46rem; margin-bottom: var(--s-7); }
+.once__kicker { font: 600 var(--fs-sm)/1 var(--mono); color: var(--ink-soft); }
+.once__lede { font: 400 var(--fs-lg)/1.5 var(--body); color: var(--ink-soft); }
+.once__grid { display: grid; gap: var(--s-7); }
+@media (min-width: 1024px) { .once__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; } }
+.once__sub { font: 400 var(--fs-h4)/1.2 var(--display); margin-bottom: var(--s-4); }
+.once__sub span { font: 500 var(--fs-sm)/1 var(--body); color: var(--ink-soft); }
+.lad { display: grid; gap: var(--s-2); margin: 0; padding: 0; }
+.lad__row {
+  position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3);
+  padding: var(--s-2) var(--s-3) 22px var(--s-2); background: var(--bottle); border-radius: var(--radius-card);
+}
+.lad__thumb { display: block; width: 72px; aspect-ratio: 1125 / 1300; border-radius: 14px; overflow: hidden; background: var(--ground); }
+.lad__thumb--none { background: color-mix(in oklab, var(--sky) 60%, var(--bottle)); }
+.lad__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.lad__img--badge { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+.lad__body { display: grid; gap: 2px; min-width: 0; }
+.lad__pack { font: 650 var(--fs-base)/1.2 var(--body); }
+.lad__price { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; font: 400 var(--fs-base)/1.3 var(--body); }
+.lad__price b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.lad__unit { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+.lad__row .lad__add { padding: 0 var(--s-4); font-size: 15px; white-space: nowrap; }
+/* the wave runs in the row's foot, under the Add pill (never through it) */
+.lad__wave { position: absolute; left: 88px; right: 20px; bottom: 5px; height: 8px; overflow: visible; pointer-events: none; }
+.lad__wave path { fill: none; stroke: var(--label-blue); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ok .lad__row .lad__wave path { stroke-dashoffset: 1; }
+  html.motion-ok .lad__row.is-in .lad__wave path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t-slow) var(--ease-wave) calc(var(--reveal-delay, 0ms) + 200ms); }
+}
+@media (max-width: 420px) {
+  .lad__row { grid-template-columns: 60px minmax(0, 1fr); }
+  .lad__thumb { width: 60px; grid-row: span 2; }
+  .lad__row .lad__add { grid-column: 2; justify-self: start; }
+  .lad__wave { left: 76px; }
+}
+.once__policy { margin-top: var(--s-3); }
+.once__save { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: var(--s-4); }
+.once__quote { margin: var(--s-4) 0 0; padding-left: var(--s-4); border-left: 3px solid var(--label-blue); font: 400 var(--fs-base)/1.5 var(--body); }
+.once__quote .once__src { margin-top: 4px; font-size: var(--fs-sm); color: var(--ink-soft); }
+.once .once__cards { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--s-3); margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; list-style: none; }
+.once__cards::-webkit-scrollbar { display: none; }
+.once__cards > .card { scroll-snap-align: start; }
+@media (min-width: 768px) { .once .once__cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; } }
+.once__offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: var(--s-5); padding: var(--s-4) var(--s-5); border-radius: var(--radius-card); background: color-mix(in oklab, var(--butter) 55%, var(--paper)); }
+.once__offer-t { font: 650 var(--fs-base)/1.35 var(--body); }
+.once__tag { font: italic 400 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); }

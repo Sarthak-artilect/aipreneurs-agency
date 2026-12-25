@@ -1,0 +1,175 @@
+{
+  "slug": "mishmashnaturals",
+  "name": "Mishmash Naturals",
+  "liveOrigin": "https://www.mishmashnaturals.com",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/mishmashnaturals/research/kids-beauty-care-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/shop-all/index.html",
+      "route": "/collections/shop-all/",
+      "live": "/collections/shop-all"
+    },
+    "product": {
+      "html": "products/natural-radiance-ritual-complete-kids-face-care-combo/index.html",
+      "route": "/products/natural-radiance-ritual-complete-kids-face-care-combo/",
+      "live": "/products/natural-radiance-ritual-complete-kids-face-care-combo"
+    },
+    "product-mishmash-playsafe-makeup-combo-copy": {
+      "html": "products/mishmash-playsafe-makeup-combo-copy/index.html",
+      "route": "/products/mishmash-playsafe-makeup-combo-copy/",
+      "live": "/products/mishmash-playsafe-makeup-combo-copy"
+    },
+    "product-mishmash-naturals-kids-magical-makeup-combo": {
+      "html": "products/mishmash-naturals-kids-magical-makeup-combo/index.html",
+      "route": "/products/mishmash-naturals-kids-magical-makeup-combo/",
+      "live": "/products/mishmash-naturals-kids-magical-makeup-combo"
+    },
+    "product-3-in-1-cuddle-care-combo": {
+      "html": "products/3-in-1-cuddle-care-combo/index.html",
+      "route": "/products/3-in-1-cuddle-care-combo/",
+      "live": "/products/3-in-1-cuddle-care-combo"
+    },
+    "product-sunshine-glow-makeup-combo": {
+      "html": "products/sunshine-glow-makeup-combo/index.html",
+      "route": "/products/sunshine-glow-makeup-combo/",
+      "live": "/products/sunshine-glow-makeup-combo"
+    },
+    "product-shin-sparkle-makeup-combo": {
+      "html": "products/shin-sparkle-makeup-combo/index.html",
+      "route": "/products/shin-sparkle-makeup-combo/",
+      "live": "/products/shin-sparkle-makeup-combo"
+    },
+    "product-golden-glow-natural-eye-shadow": {
+      "html": "products/golden-glow-natural-eye-shadow/index.html",
+      "route": "/products/golden-glow-natural-eye-shadow/",
+      "live": "/products/golden-glow-natural-eye-shadow"
+    },
+    "product-mishmash-2-in-1-body-lotion-for-kids": {
+      "html": "products/mishmash-2-in-1-body-lotion-for-kids/index.html",
+      "route": "/products/mishmash-2-in-1-body-lotion-for-kids/",
+      "live": "/products/mishmash-2-in-1-body-lotion-for-kids"
+    },
+    "product-personalized-pouch": {
+      "html": "products/personalized-pouch/index.html",
+      "route": "/products/personalized-pouch/",
+      "live": "/products/personalized-pouch"
+    },
+    "product-natural-blush-highlighter-kids": {
+      "html": "products/natural-blush-highlighter-kids/index.html",
+      "route": "/products/natural-blush-highlighter-kids/",
+      "live": "/products/natural-blush-highlighter-kids"
+    },
+    "product-mishmash-naturals-kids-face-wash": {
+      "html": "products/mishmash-naturals-kids-face-wash/index.html",
+      "route": "/products/mishmash-naturals-kids-face-wash/",
+      "live": "/products/mishmash-naturals-kids-face-wash"
+    },
+    "product-strawberry-lip-gloss": {
+      "html": "products/strawberry-lip-gloss/index.html",
+      "route": "/products/strawberry-lip-gloss/",
+      "live": "/products/strawberry-lip-gloss"
+    },
+    "product-coral-red-natural-lip-balm": {
+      "html": "products/coral-red-natural-lip-balm/index.html",
+      "route": "/products/coral-red-natural-lip-balm/",
+      "live": "/products/coral-red-natural-lip-balm"
+    },
+    "product-personalized-pouch-copy": {
+      "html": "products/personalized-pouch-copy/index.html",
+      "route": "/products/personalized-pouch-copy/",
+      "live": "/products/personalized-pouch-copy"
+    },
+    "product-mishmash-kids-shampoo-for-scalp-protection": {
+      "html": "products/mishmash-kids-shampoo-for-scalp-protection/index.html",
+      "route": "/products/mishmash-kids-shampoo-for-scalp-protection/",
+      "live": "/products/mishmash-kids-shampoo-for-scalp-protection"
+    },
+    "product-mishmash-body-wash-oil-based-shower-gel": {
+      "html": "products/mishmash-body-wash-oil-based-shower-gel/index.html",
+      "route": "/products/mishmash-body-wash-oil-based-shower-gel/",
+      "live": "/products/mishmash-body-wash-oil-based-shower-gel"
+    },
+    "product-mishmash-naturals-kids-hair-oil": {
+      "html": "products/mishmash-naturals-kids-hair-oil/index.html",
+      "route": "/products/mishmash-naturals-kids-hair-oil/",
+      "live": "/products/mishmash-naturals-kids-hair-oil"
+    },
+    "product-mishmash-after-shower-body-oil": {
+      "html": "products/mishmash-after-shower-body-oil/index.html",
+      "route": "/products/mishmash-after-shower-body-oil/",
+      "live": "/products/mishmash-after-shower-body-oil"
+    },
+    "product-blush-lipgloss-duo": {
+      "html": "products/blush-lipgloss-duo/index.html",
+      "route": "/products/blush-lipgloss-duo/",
+      "live": "/products/blush-lipgloss-duo"
+    },
+    "product-everyday-shine-duo": {
+      "html": "products/everyday-shine-duo/index.html",
+      "route": "/products/everyday-shine-duo/",
+      "live": "/products/everyday-shine-duo"
+    },
+    "product-sweet-coral-duo": {
+      "html": "products/sweet-coral-duo/index.html",
+      "route": "/products/sweet-coral-duo/",
+      "live": "/products/sweet-coral-duo"
+    },
+    "product-soft-glow-duo": {
+      "html": "products/soft-glow-duo/index.html",
+      "route": "/products/soft-glow-duo/",
+      "live": "/products/soft-glow-duo"
+    },
+    "product-sparkle-shine-duo": {
+      "html": "products/sparkle-shine-duo/index.html",
+      "route": "/products/sparkle-shine-duo/",
+      "live": "/products/sparkle-shine-duo"
+    },
+    "product-natural-beauty-trio": {
+      "html": "products/natural-beauty-trio/index.html",
+      "route": "/products/natural-beauty-trio/",
+      "live": "/products/natural-beauty-trio"
+    },
+    "product-sunshine-glow-makeup-with-pouch": {
+      "html": "products/sunshine-glow-makeup-with-pouch/index.html",
+      "route": "/products/sunshine-glow-makeup-with-pouch/",
+      "live": "/products/sunshine-glow-makeup-with-pouch"
+    },
+    "product-sparkle-beauty-trio": {
+      "html": "products/sparkle-beauty-trio/index.html",
+      "route": "/products/sparkle-beauty-trio/",
+      "live": "/products/sparkle-beauty-trio"
+    },
+    "product-rosy-glow-trio": {
+      "html": "products/rosy-glow-trio/index.html",
+      "route": "/products/rosy-glow-trio/",
+      "live": "/products/rosy-glow-trio"
+    },
+    "product-complete-beauty-kit": {
+      "html": "products/complete-beauty-kit/index.html",
+      "route": "/products/complete-beauty-kit/",
+      "live": "/products/complete-beauty-kit"
+    },
+    "product-mishmash-naturals-daily-use-rose-lip-balm": {
+      "html": "products/mishmash-naturals-daily-use-rose-lip-balm/index.html",
+      "route": "/products/mishmash-naturals-daily-use-rose-lip-balm/",
+      "live": "/products/mishmash-naturals-daily-use-rose-lip-balm"
+    },
+    "product-mishmash-naturals-daily-use-blueberry-lip-balm": {
+      "html": "products/mishmash-naturals-daily-use-blueberry-lip-balm/index.html",
+      "route": "/products/mishmash-naturals-daily-use-blueberry-lip-balm/",
+      "live": "/products/mishmash-naturals-daily-use-blueberry-lip-balm"
+    },
+    "product-mishmash-naturals-daily-use-sunscreen-spf-30": {
+      "html": "products/mishmash-naturals-daily-use-sunscreen-spf-30/index.html",
+      "route": "/products/mishmash-naturals-daily-use-sunscreen-spf-30/",
+      "live": "/products/mishmash-naturals-daily-use-sunscreen-spf-30"
+    }
+  }
+}

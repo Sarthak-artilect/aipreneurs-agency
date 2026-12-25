@@ -1,0 +1,164 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://onlywhatsneeded.in/shop/all",
+  "mode": "live",
+  "category": "default",
+  "storeType": null,
+  "date": "2026-12-04T09:23:17.238Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 6,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "no readable headline in the first 6 s",
+      "value": null,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Cocoa Edition 24g Whey Protein Concentrate | 1Kg Pack | Coco\", ₹3899) 0.3 screens down (limit 0.8)",
+      "value": 0.3,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": false,
+      "text": "4 products in the first 3 screens (need 6); 4 on the whole page, 4 with quick add",
+      "value": 4,
+      "limit": 6
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "something to buy on every screen",
+      "value": 0,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "4 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 4 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 1,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": null,
+      "ctaMs": 202,
+      "imageMs": 655,
+      "headline": null,
+      "cta": "Cocoa Edition 24g Whey Protein Concentrate | 1Kg Pack | Cocoa ₹ 3899 4"
+    },
+    "firstProduct": {
+      "screens": 0.3,
+      "name": "Cocoa Edition 24g Whey Protein Concentrate | 1Kg Pack | Coco",
+      "price": "₹3899",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.5,
+      "text": "ADD 3 options"
+    },
+    "cards": {
+      "first1": 4,
+      "first3": 4,
+      "first5": 4,
+      "total": 4,
+      "withQuickAdd": 4
+    },
+    "choice": {
+      "second": 0.3,
+      "fourth": 0.7
+    },
+    "images": {
+      "judged": 4,
+      "onTime": 4,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 100,
+    "readyMs": null,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": {
+        "text": "₹ 3899",
+        "top": 338,
+        "h": 19
+      },
+      "buy": {
+        "text": "ADD 3 options",
+        "top": 361,
+        "docY": 361,
+        "h": 40,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    }
+  ]
+}

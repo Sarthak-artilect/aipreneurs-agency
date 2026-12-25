@@ -1,0 +1,64 @@
+/* Tokens: "Wide Open" (design/DESIGN-DIRECTION.md §2). base.css and every section use these names.
+   The starter's names (--bg, --ink, --metal, --haze, --accent-line, --focus) are kept and mapped onto the palette.
+   Contrast (WCAG 2.1): ink on paper 18.6 · ink on flow 8.8 · ink on mist 16.9 · tide on paper 5.8.
+   Never: white on flow (2.1), flow as text on paper (2.1), ink-2 on flow (4.3). On cyan, all text is ink. */
+:root {
+  /* Wide Open palette (sampled; sources in DESIGN-DIRECTION §2) */
+  --paper: #FFFFFF;     /* page surface */
+  --wall: #F1EFF0;      /* the passage walls: backdrop of the Transparent pack (products/pureflow-nasal-strips-14) */
+  --flow: #15CBDD;      /* the passage: backdrop of the Black pack (products/pureflow-nasal-strips-10) */
+  --flow-logo: #5CE2E7; /* FLOW in the logo. Only on ink: focus halo on ink, bag count */
+  --mist: #E6F7F9;      /* pale flow tint: footer, trust strip, secondary surfaces */
+  --ink-0: #0B1418;     /* text, primary buttons (the pouch's charcoal, deepened) */
+  --ink-2: #3D4B51;     /* secondary text on paper, wall or mist only */
+  --tide: #00707D;      /* links, small cyan-family text, selected outlines on paper and mist */
+  --lab: #DCD8E3;       /* only behind the exploded render (products/pureflow-nasal-strips-19) */
+
+  /* Starter names, mapped (DESIGN-DIRECTION §2 "Map onto the starter") */
+  --bg: var(--paper);
+  --ink: var(--ink-0);
+  --metal: var(--flow);        /* the signature surface */
+  --haze: var(--mist);
+  --accent-line: var(--tide);
+  --focus: var(--ink-0);       /* 2 px ring, 2 px offset; on ink surfaces the ring is --flow-logo */
+  --ink-soft: var(--ink-2);
+  --line: color-mix(in oklab, var(--ink-0) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink-0) 28%, transparent);
+  --glass: color-mix(in oklab, var(--paper) 92%, transparent);
+  --seam: 3px;                 /* the flow line at the edge of every opening surface */
+
+  /* Type (self-hosted woff2 in public/fonts, styles/fonts.css). Martian Mono has no ₹: Figtree supplies it. */
+  --display: "Archivo", "Archivo Fallback", "Arial Narrow", sans-serif;
+  --body: "Figtree", "Figtree Fallback", system-ui, sans-serif;
+  --mono: "Martian Mono", "Figtree", "Mono Fallback", ui-monospace, monospace;
+
+  /* Motion: lift, not bounce (§3) */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-lift: cubic-bezier(.33, 0, .15, 1); /* the spring band: quick start, long settle, no overshoot */
+  --t-fast: 200ms; --t-base: 500ms; --t-slow: 900ms;
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(20px, 4vw, 56px);  /* 20 px on phones: the flow line at x = 12 never touches text */
+  --section-y: clamp(64px, 10vw, 144px);
+  --max: 1440px;
+  --radius-pill: 999px;
+  --radius-card: 4px;
+  --announce-h: 44px; /* phones and tablets: 44 px tap arrows (S1); 32 px from 1280 px (header/section.css) */
+  --bar-h: 56px;
+  --header-h: calc(var(--announce-h) + var(--bar-h)); /* 88: the frame-0 geometry in §4.1 counts from here */
+  --sbar-h: 72px;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+
+  /* Type scale (14 px floor everywhere: owner rule) */
+  --fs-xs: 14px;  /* the smallest size on the site */
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: clamp(17px, 0.6vw + 14px, 20px);
+  --fs-h4: clamp(20px, 1vw + 15px, 26px);
+  --fs-h3: clamp(24px, 1.8vw + 16px, 36px);
+  --fs-h2: clamp(32px, 3.2vw + 18px, 60px);
+  --fs-h1: clamp(40px, 3.8vw + 22px, 72px); /* 40 px over two lines at 390; 72 px one line on desktop (§4.1) */
+}
+@media (min-width: 1280px) { :root { --announce-h: 32px; } } /* desktop: all three messages inline, no arrows */

@@ -1,0 +1,9 @@
+/* Collection, page level: section rhythm (one gap token, as home) and the marked live-site links. */
+#app { --gap-y: clamp(64px, 7vw, 112px); }
+#app > .cbund { padding-block: calc(var(--gap-y) * .6); margin-block: 0 var(--gap-y); }
+#app > .cnext { margin-bottom: 0; }
+#app > .rview { padding-block: 0; margin-block: var(--gap-y) 0; padding-bottom: var(--gap-y); }
+#app > .cnext:last-child, #app > .rview[hidden] { margin: 0; }
+.cnext { padding-bottom: var(--gap-y); }
+/* A marked live-site link already ends in "↗": drop the second arrow of .link-arrow on this page. */
+#app .link-arrow[data-unbuilt]::after { content: none; }

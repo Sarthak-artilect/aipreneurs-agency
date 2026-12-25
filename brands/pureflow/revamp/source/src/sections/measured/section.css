@@ -1,0 +1,22 @@
+.msr { position: relative; z-index: 1; }
+.msr__card { display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-4); background: var(--mist); border-radius: var(--radius-card); }
+.msr__head { display: grid; gap: var(--s-2); max-width: 60ch; }
+.msr__lead { font: 400 var(--fs-sm)/1.5 var(--body); color: var(--ink-2); }
+.msr__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.msr__i { display: grid; align-content: start; gap: 2px; }
+.msr__x { font-size: var(--fs-sm); }
+.msr__v { font: 600 clamp(28px, 5vw, 64px)/1 var(--mono); font-stretch: 87.5%; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -0.02em; }
+.msr__l { font: 500 var(--fs-sm)/1.35 var(--body); color: var(--ink-2); }
+.msr__x { color: var(--ink); }
+.msr__limits { display: grid; gap: var(--s-2); padding: var(--s-2) var(--s-3); border-left: 3px solid var(--tide); background: var(--paper); font: 400 var(--fs-sm)/1.45 var(--body); color: var(--ink); }
+.msr__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+.msr__links .link-arrow { min-height: 44px; }
+@media (min-width: 768px) {
+  .msr__card { padding: var(--s-8); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-8); }
+  /* The limits sit beside the heading, above the readouts ("The results below…" stays true). */
+  .msr__head { grid-column: 1; grid-row: 1; }
+  .msr__limits { grid-column: 2; grid-row: 1; align-self: end; }
+  .msr__list { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .msr__links { grid-column: 1 / -1; grid-row: 3; }
+}
+.msr__x, .msr__x span { white-space: nowrap; }

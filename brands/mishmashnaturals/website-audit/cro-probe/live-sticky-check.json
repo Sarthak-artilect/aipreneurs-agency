@@ -1,0 +1,151 @@
+{
+  "home": {
+    "static": {
+      "cart": [
+        {
+          "tag": "style",
+          "id": "flexype-cart-scroll-lock-styles",
+          "cls": "",
+          "text": ".flexype-cart-dialog-open{overflow-y:clip!important;overscroll-behavior:none!important;}"
+        }
+      ],
+      "strip": [
+        {
+          "y": 0,
+          "h": 0,
+          "visible": false,
+          "cls": "scroll-item",
+          "text": " Child Safe Formulas "
+        }
+      ],
+      "ann": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "href": "/products/mishmash-naturals-kids-magical-makeup-with-pouch"
+        },
+        {
+          "text": "As Seen on Shark Tank India",
+          "href": "/products/mishmash-playsafe-makeup-combo-copy"
+        }
+      ],
+      "hero": [
+        "/collections/shop-all"
+      ],
+      "dots": 0,
+      "gallerySlides": 0,
+      "tel": []
+    }
+  },
+  "collection": {
+    "static": {
+      "cart": [
+        {
+          "tag": "style",
+          "id": "flexype-cart-scroll-lock-styles",
+          "cls": "",
+          "text": ".flexype-cart-dialog-open{overflow-y:clip!important;overscroll-behavior:none!important;}"
+        }
+      ],
+      "strip": [
+        {
+          "y": 0,
+          "h": 0,
+          "visible": false,
+          "cls": "scroll-item",
+          "text": " Child Safe Formulas "
+        }
+      ],
+      "ann": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "href": "/products/mishmash-naturals-kids-magical-makeup-with-pouch"
+        },
+        {
+          "text": "As Seen on Shark Tank India",
+          "href": "/products/mishmash-playsafe-makeup-combo-copy"
+        }
+      ],
+      "hero": [],
+      "dots": 0,
+      "gallerySlides": 0,
+      "tel": []
+    }
+  },
+  "product": {
+    "static": {
+      "cart": [
+        {
+          "tag": "style",
+          "id": "flexype-cart-scroll-lock-styles",
+          "cls": "",
+          "text": ".flexype-cart-dialog-open{overflow-y:clip!important;overscroll-behavior:none!important;}"
+        }
+      ],
+      "strip": [
+        {
+          "y": 0,
+          "h": 0,
+          "visible": false,
+          "cls": "scroll-item",
+          "text": " Child Safe Formulas "
+        }
+      ],
+      "ann": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "href": "/products/mishmash-naturals-kids-magical-makeup-with-pouch"
+        },
+        {
+          "text": "As Seen on Shark Tank India",
+          "href": "/products/mishmash-playsafe-makeup-combo-copy"
+        }
+      ],
+      "hero": [],
+      "dots": 25,
+      "gallerySlides": 50,
+      "tel": []
+    },
+    "scroll": [
+      {
+        "y": 300,
+        "barVisible": true,
+        "barTop": 783,
+        "barCls": "sticky-atc show",
+        "mainTop": 1099,
+        "mainOnScreen": false
+      },
+      {
+        "y": 700,
+        "barVisible": true,
+        "barTop": 783,
+        "barCls": "sticky-atc show",
+        "mainTop": 699,
+        "mainOnScreen": true
+      },
+      {
+        "y": 1000,
+        "barVisible": true,
+        "barTop": 783,
+        "barCls": "sticky-atc show",
+        "mainTop": 399,
+        "mainOnScreen": true
+      },
+      {
+        "y": 1300,
+        "barVisible": true,
+        "barTop": 783,
+        "barCls": "sticky-atc show",
+        "mainTop": 99,
+        "mainOnScreen": true
+      },
+      {
+        "y": 3000,
+        "barVisible": true,
+        "barTop": 783,
+        "barCls": "sticky-atc show",
+        "mainTop": -1601,
+        "mainOnScreen": false
+      }
+    ]
+  }
+}

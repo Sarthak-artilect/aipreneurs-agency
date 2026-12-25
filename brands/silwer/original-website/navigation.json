@@ -1,0 +1,99 @@
+{
+  "source": "https://silwer.in/",
+  "header": [
+    {
+      "label": "Collections",
+      "href": "/collections/all"
+    },
+    {
+      "label": "Body Science",
+      "href": "/pages/bodyscience"
+    },
+    {
+      "label": "Our Story",
+      "href": "/pages/our-story"
+    },
+    {
+      "label": "Blog",
+      "href": "/blogs/journal"
+    },
+    {
+      "label": "0",
+      "href": "/cart"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Everyday",
+      "href": "/collections/everyday"
+    },
+    {
+      "label": "Active",
+      "href": "/collections/active"
+    },
+    {
+      "label": "Ease",
+      "href": "/collections/ease"
+    },
+    {
+      "label": "Arrive",
+      "href": "/collections/arrive"
+    },
+    {
+      "label": "Collections",
+      "href": "/collections/all"
+    },
+    {
+      "label": "Body Science",
+      "href": "/pages/bodyscience"
+    },
+    {
+      "label": "Our Story",
+      "href": "/pages/our-story"
+    },
+    {
+      "label": "Blogs",
+      "href": "/blogs/journal"
+    },
+    {
+      "label": "Return & Refund",
+      "href": "/pages/return-refund-policy"
+    },
+    {
+      "label": "Warranty",
+      "href": "/pages/warranty-policy"
+    },
+    {
+      "label": "FAQs",
+      "href": "/pages/faq"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/profile.php?id=61591772410142"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/wearesilwer/"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/silwerin/"
+    },
+    {
+      "label": "Shipping",
+      "href": "/pages/shipping-policy"
+    },
+    {
+      "label": "Privacy",
+      "href": "/pages/privacy-policy"
+    },
+    {
+      "label": "Terms",
+      "href": "/pages/terms-conditions"
+    }
+  ]
+}

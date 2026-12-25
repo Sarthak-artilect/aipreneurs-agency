@@ -1,0 +1,218 @@
+/* Home hero "The One & Only" (DESIGN-DIRECTION §4.1). Linked from index.html <head> (not imported by section.js)
+   so the prerendered end state is styled at first paint.
+   States:
+   1. Static end state (no JS, reduced motion, low power, landscape phones, board-collapsed): H1 → four persona
+      squares → "The One & Only. - BHUVAN BAM" → The Four on a flat checker band. Nothing sticky.
+   2. Armed layout (html.board-armed, or board-fallback while already scrolling): a tall track with a sticky 100svh
+      stage whose finished layout is H1 + line + The Four. Track height is in CSS from first paint (no CLS).
+   3. Armed start state (html.board-armed only): line and tile text hidden until section.js plays them. The H1 is never hidden. */
+
+.hero-oo { --bar-h: 64px; --shell-h: calc(var(--service-h) + var(--header-h)); position: relative; isolation: isolate; }
+
+/* ---------- 1. Static end state ---------- */
+.oo-stage { padding: var(--s-4) var(--gutter) var(--s-6); max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-4); }
+.oo-skip { display: none; }
+.oo-head { display: grid; gap: var(--s-3); }
+.oo-eyebrow { color: var(--accent-line); display: flex; flex-wrap: wrap; gap: 0 .5em; }
+.oo-eyebrow span:first-child { color: var(--ink); }
+.oo-h1 {
+  font: 700 clamp(26px, 7.4vw, 34px)/1.06 var(--display); letter-spacing: -0.02em; max-width: 18ch; text-wrap: balance;
+}
+.oo-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; list-style: none; padding: 0; }
+.oo-strip__img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--piece-deep); }
+.oo-strip__img img { width: 100%; height: 100%; object-fit: cover; }
+.oo-strip figcaption { display: flex; align-items: baseline; gap: var(--s-3); padding: var(--s-2) 2px 0; }
+.oo-strip__name { font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.oo-line { display: grid; justify-items: center; gap: var(--s-2); text-align: center; }
+.oo-line__words { font: 300 clamp(26px, 5vw, 44px)/1 var(--display); letter-spacing: -0.02em; }
+.oo-line__words .word:last-child > span, .oo-line__last { font-weight: 800; }
+.oo-line__sig { font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--accent-line); }
+.oo-four {
+  position: relative; padding-block: 14px;
+  /* The board survives as a flat checker band behind the tiles. */
+  background: repeating-conic-gradient(var(--ebony) 0 25%, var(--ivory) 0 50%) 0 0 / 28px 28px;
+}
+.the-four { display: grid; grid-template-columns: repeat(2, 1fr); list-style: none; padding: 0; outline: none; }
+.oo-confirm { text-align: right; }
+
+/* Tiles (The Four) */
+.tile {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 6px; padding: var(--s-4) var(--s-3) var(--s-3); min-width: 0;
+}
+.hero-oo .tile { background: transparent; } /* the surface is .tile__bg, so the fold can fade it in */
+.tile__bg { position: absolute; inset: 0; z-index: -1; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.tile__link { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-height: 0; }
+.tile__piece { height: 150px; flex: none; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.tile__piece::after { opacity: var(--shadow-o, .6); }
+.tile .tile__img { height: 100%; width: auto; max-width: none; object-fit: contain; transform-origin: 50% 50%; }
+.tile__name { display: flex; align-items: baseline; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.tile__nm { font: 600 15px/1.1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.tile__ml { font: 400 10px/1 var(--mono); letter-spacing: .08em; color: var(--accent-line); }
+.tile__link:hover .tile__nm, .tile__link:focus-visible .tile__nm { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.tile__trip { display: none; font: 300 12px/1.3 var(--display); letter-spacing: .04em; color: var(--ink-soft); }
+.tile__rev { font-size: 10.5px; }
+.tile .price { justify-items: center; }
+.tile .price__row { justify-content: center; }
+.tile__atc { width: 100%; min-height: 44px; padding-inline: var(--s-2); font-size: 11px; letter-spacing: .1em; }
+
+@media (min-width: 768px) {
+  .oo-strip, .the-four { grid-template-columns: repeat(4, 1fr); }
+  .tile__piece { height: 220px; }
+}
+@media (min-width: 1024px) {
+  .oo-h1 { font-size: clamp(34px, 4.2vw, 64px); max-width: 22ch; }
+  .tile__trip { display: block; font: 400 12.5px/1.4 var(--mono); letter-spacing: .08em; color: var(--ink); }
+  .tile__nm { font-size: 22px; }
+  .tile__ml { font-size: 12px; }
+  .tile__rev { font-size: 12px; }
+  .tile .price__now { font-size: 18px; }
+  .tile .price__was { font-size: 13px; }
+  .tile__atc { min-height: 48px; font-size: 12px; font-weight: 600; max-width: 260px; }
+}
+
+/* ---------- 2. Play layers (a tap, inside .oo-four; the hero never changes size) ---------- */
+.hero-oo { --bar-h: 0px; }
+.oo-four { position: relative; }
+.the-four { position: relative; z-index: 3; }
+.oo-board, .oo-frame, .oo-words, .oo-skip { display: none; }
+.hero-oo.is-playing .oo-four { background: var(--bg); }
+.hero-oo.is-playing .the-four { pointer-events: none; }
+.oo-end { display: grid; justify-items: center; gap: var(--s-2); }
+.oo-cue {
+  position: absolute; z-index: 4; left: 50%; top: 7px; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; min-height: 44px; padding: 0 14px 0 0; white-space: nowrap;
+  font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ivory);
+  background: var(--ebony); box-shadow: 0 0 0 1px rgb(242 240 236 / .25);
+}
+.oo-cue::before { content: ""; position: absolute; inset: -2px -4px; } /* 44 px hit area */
+.oo-cue:focus-visible { outline: 2px solid var(--orion-lit); outline-offset: 3px; }
+.oo-cue__face { position: relative; flex: none; width: 32px; height: 40px; overflow: hidden; background: var(--piece-deep, #222); }
+.oo-cue__face img { position: absolute; left: -3px; top: -29px; width: 81px; height: 101px; max-width: none; }
+@media (hover: hover) { .oo-cue:hover { background: var(--ivory); color: var(--ebony); } }
+.oo-cue { visibility: hidden; }
+.hero-oo.is-ready .oo-cue { visibility: visible; }
+.hero-oo.is-playing .oo-cue { visibility: hidden; }
+.hero-oo.is-playing .oo-skip {
+  display: inline-flex; align-items: center; gap: 8px; position: absolute; z-index: 7; right: var(--s-2); top: calc(var(--play-h, 600px) + 2px);
+  min-height: 44px; padding: 0 10px; font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--ink);
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+}
+.oo-prog { display: none; }
+.hero-oo.is-playing .oo-prog { display: flex; gap: 6px; position: absolute; z-index: 7; left: var(--s-2); top: calc(var(--play-h, 600px) + 12px); }
+.hero-oo.is-playing:has(.oo-strip) .oo-prog { display: none; }
+.oo-prog i { width: 22px; height: 22px; border: 1px solid var(--piece); background: transparent; }
+.oo-prog i.is-now { outline: 2px solid var(--piece); outline-offset: 2px; }
+.oo-prog i.is-done { background: var(--piece); }
+.hero-oo.is-playing .oo-strip { position: absolute; z-index: 6; inset: 0; margin: 0; padding: 8px; align-content: start; background: var(--bg); }
+
+.hero-oo.is-playing .oo-board {
+  display: grid; place-content: center; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: var(--play-h, 100%);
+  --sq: min(40vw, calc((var(--play-h, 560px) - 40px) / 2));
+}
+.oo-board__grid { display: grid; grid-template-columns: repeat(2, var(--sq)); grid-auto-rows: var(--sq); position: relative; }
+.oo-sq { position: relative; background: var(--stone); }
+/* Edge labels a–h / 1–8 (decoration only, §6): files under the bottom row, ranks left of the first column. */
+.oo-sq[data-file]::after, .oo-sq[data-rank]::before { position: absolute; font: 400 11px/1 var(--mono); letter-spacing: .08em; color: var(--rule-ink); }
+.oo-sq[data-file]::after { content: attr(data-file); left: 0; right: 0; top: calc(100% + 8px); text-align: center; }
+.oo-sq[data-rank]::before { content: attr(data-rank); right: calc(100% + 10px); top: 50%; translate: 0 -50%; }
+.oo-sq[data-tone="dark"] { background: var(--ebony); }
+.oo-sq .board-label { position: absolute; left: 6px; bottom: 6px; z-index: 2; }
+.oo-sq[data-tone="dark"] .board-label { color: #A8A29D; }
+/* The lit square is a flat ring in the piece colour: empty squares stay flat (no gradients that read as loading). */
+.oo-sq__spot { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 0 3px var(--piece); }
+.oo-sq[data-tone="dark"] .oo-sq__spot { box-shadow: inset 0 0 0 3px var(--piece-lit); }
+.oo-slot { position: absolute; left: 50%; bottom: 11%; height: 76%; aspect-ratio: 288 / 736; translate: -50% 0; }
+.oo-shadow {
+  position: absolute; left: -30%; right: -30%; bottom: -5%; height: 9%; opacity: 0; transform: scaleX(.4);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .55), transparent 70%);
+}
+.oo-sq[data-tone="dark"] .oo-shadow { background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .9), transparent 70%); }
+
+.hero-oo.is-playing .oo-frame {
+  /* z 4: an open frame sits above the kings already standing (.the-four, z 3), never the other way round. */
+  display: flex; flex-direction: column; align-items: center; position: absolute; z-index: 4; left: 0; right: 0;
+  top: 0; height: var(--play-h, 100%); visibility: hidden;
+  background: var(--piece-deep); color: var(--piece-lit); --words-h: 158px;
+}
+.oo-photo {
+  position: relative; height: calc(100% - var(--words-h)); aspect-ratio: 4 / 5; max-width: calc(100% - 2 * var(--gutter));
+  margin-top: var(--s-3); overflow: hidden; flex: none;
+}
+.oo-photo__pic { position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.oo-photo.is-ready .oo-photo__pic { opacity: 1; }
+.oo-photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; opacity: 0; }
+.oo-photo__miss { position: absolute; inset: 0; display: grid; place-items: center; font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--piece-lit); }
+.oo-bbox { position: absolute; left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); pointer-events: none; }
+.oo-photo .confirm-tag { position: absolute; right: 6px; bottom: 6px; padding: 3px 5px; background: rgb(0 0 0 / .45); color: #E8E4DF; font-size: 9px; }
+/* Words layer (one per piece, outside the clipped frame). Phones: over the frame's letterbox under the photo. */
+.hero-oo.is-playing .oo-words {
+  display: grid; position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--play-h, 560px) - var(--words-h, 158px)); height: var(--words-h, 158px);
+  --words-h: 158px; align-content: center; justify-items: center; gap: 8px; text-align: center; padding-inline: var(--gutter); pointer-events: none;
+}
+@media (max-width: 1023px) { .oo-trip { font-size: clamp(18px, min(8.2vw, 5.2svh), 44px) !important; } }
+.oo-trip { display: grid; justify-items: center; font: 300 clamp(26px, 8.2vw, 44px)/1 var(--display); letter-spacing: -0.01em; text-transform: uppercase; }
+.oo-trip .w { display: block; overflow: hidden; padding-bottom: .06em; }
+.oo-trip .w > span { display: inline-block; font-weight: var(--wght, 300); color: var(--piece-lit); }
+.oo-occ { font: 400 11px/1.3 var(--mono); letter-spacing: .06em; color: color-mix(in oklab, var(--piece-lit) 82%, white); opacity: 0; }
+.oo-wname { display: none; }
+
+@media (min-width: 1024px) {
+  /* Split stage (§4.1 Desktop), one composed group inside the tile area:
+       [persona photo 4:5, S tall] — [words column, bottom-aligned with the board] — [2 × 2 board, S square]
+     The cut-out travels from the bottle box on the photo, across the (by then empty) words column, to its square.
+     Frame and board never overlap. --area-h is the tile area's height (section.js). */
+  .hero-oo { --gap-a: 48px; --gap-b: 64px; --mat: 24px; }
+  .oo-four { min-height: 460px; display: grid; }
+  .hero-oo.is-playing .oo-four {
+    --region-h: var(--area-h, 460px);
+    --S: max(200px, min(520px, calc(var(--region-h) - 30px - 2 * var(--mat)), calc((100vw - 2 * var(--gutter) - var(--gap-a) - var(--gap-b) - 360px) / 1.8)));
+    --mid: clamp(260px, calc(100vw - 2 * var(--gutter) - 1.8 * var(--S) - var(--gap-a) - var(--gap-b)), 460px);
+    --gw: calc(1.8 * var(--S) + var(--gap-a) + var(--gap-b) + var(--mid));
+    --gx: calc((100% - var(--gw)) / 2);
+    --gy: calc(16px + (var(--region-h) - var(--S) - 30px) / 2);
+  }
+  .hero-oo.is-playing .oo-board {
+    display: block; left: calc(var(--gx) + .8 * var(--S) + var(--gap-a) + var(--mid) + var(--gap-b)); right: auto;
+    top: var(--gy); height: auto; --sq: calc(var(--S) / 2);
+  }
+  /* Flat ivory / ebony squares, the board edged by one hairline; coordinates only. */
+  .oo-board__grid { outline: 1px solid color-mix(in oklab, var(--ink) 28%, transparent); }
+  .oo-sq[data-tone="light"] { background: var(--ivory); }
+  .oo-sq .board-label { left: 8px; bottom: 8px; font-size: 11px; }
+  .oo-sq[data-rank]::before { right: calc(100% + 14px); font-size: 12px; }
+  .oo-sq[data-file]::after { top: calc(100% + 10px); font-size: 12px; }
+  .hero-oo.is-playing .oo-frame {
+    z-index: 2; left: calc(var(--gx) - var(--mat)); right: auto; top: calc(var(--gy) - var(--mat));
+    width: calc(.8 * var(--S) + 2 * var(--mat)); height: calc(var(--S) + 2 * var(--mat)); padding: var(--mat);
+    box-sizing: border-box; --words-h: 0px;
+  }
+  .oo-photo { height: 100%; width: 100%; max-width: none; margin: 0; }
+  .hero-oo.is-playing .oo-words {
+    left: calc(var(--gx) + .8 * var(--S) + var(--gap-a)); right: auto; width: var(--mid);
+    top: var(--gy); height: var(--S);
+    justify-items: start; align-content: end; text-align: left; gap: 14px; padding: 0;
+  }
+  .oo-wname {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px;
+    font: 500 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--piece);
+  }
+  .oo-wname .board-label { font-size: 12px; color: var(--accent-line); }
+  .hero-oo.is-playing .oo-prog, .hero-oo.is-playing .oo-skip { top: calc(var(--area-h, 571px) - 46px); }
+  .oo-trip { justify-items: start; font-size: min(64px, calc(var(--mid) / 8.9)); line-height: .98; }
+  .oo-trip .w > span { color: var(--piece); }
+  .oo-occ { font-size: 13px; color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oo-rail__btn i, .oo-rail__btn i::after { transition: none; }
+}
+
+/* Review-count tag ("client to confirm") on its own line in the narrow tiles. */
+@media (max-width: 1023px) { .tile__rev .review-line__confirm { display: block; } }
+
+/* Fix round 1: tiles take their own piece colour for Add to Cart (stone tiles inherited the hero's metal). */
+.hero-oo .tile { --metal: var(--piece); --metal-ink: var(--ivory); }
+.hero-oo .tile[data-piece="throne"] .tile__atc, .hero-oo .tile[data-piece="throne"] .tile__atc:hover { background: var(--ebony); color: var(--ivory); }
+.hero-oo .tile[data-piece="throne"] .tile__atc:hover { box-shadow: inset 0 0 0 3px var(--ebony), inset 0 0 0 4px var(--ivory); }
+@media (max-width: 389px) { .oo-cue { font-size: 10px; letter-spacing: .04em; gap: 8px; padding-right: 10px; } }

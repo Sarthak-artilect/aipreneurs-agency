@@ -1,0 +1,3848 @@
+[
+ {
+  "slug": "ember-dsgn-hero",
+  "url": "https://motionsites.ai/?prompt=ember-dsgn-hero",
+  "title": "EMBER.dsgn",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": "Split screen: left grey panel with blurred, out-of-focus 3D molten rock behind \"EMBER\" text; right panel sharp 3D black rock with glowing orange molten glass, giant \"STUDIO\" wordmark.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop (Mux HLS)",
+   "split-screen",
+   "blur-to-sharp depth"
+  ],
+  "overlay_ui": [
+   "dotted small-caps nav",
+   "giant wordmark",
+   "about copy block"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://image.mux.com/iK2ACd5wEwi7ORN8i16kl59Cck01IREnB3hX6EnnqiUk/animated.webp?width=640&fps=15",
+   "poster": "https://image.mux.com/iK2ACd5wEwi7ORN8i16kl59Cck01IREnB3hX6EnnqiUk/thumbnail.webp?width=1200&time=2",
+   "local_poster": "posters/ember-dsgn-hero.jpg",
+   "video": null,
+   "hls": "https://stream.mux.com/iK2ACd5wEwi7ORN8i16kl59Cck01IREnB3hX6EnnqiUk.m3u8",
+   "bolt_url": null,
+   "google_ai_studio_url": "https://ai.studio/apps/9f8efc21-fa6e-4293-b467-39e2f39004c0"
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "agency",
+   "design studio",
+   "premium product",
+   "jewellery (molten metal/glass metaphor)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "aetheris-voyage-hero",
+  "url": "https://motionsites.ai/?prompt=aetheris-voyage-hero",
+  "title": "Aetheris Voyage",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-aetheris-voyage-preview-BGJn1z4t.gif",
+   "poster": "https://motionsites.ai/assets/hero-aetheris-voyage-poster-BOeMMDSw.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "package-fits-pricing",
+  "url": "https://motionsites.ai/?prompt=package-fits-pricing",
+  "title": "What Package Fits You",
+  "category": "Pricing",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-package-fits-pricing-preview-Bglk5DXD.gif",
+   "poster": "https://motionsites.ai/assets/hero-package-fits-pricing-poster-a5yPlgS5.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "digital-epoch-hero",
+  "url": "https://motionsites.ai/?prompt=digital-epoch-hero",
+  "title": "Digital Epoch",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-digital-epoch-preview-B85ezqXO.gif",
+   "poster": "https://motionsites.ai/assets/hero-digital-epoch-poster-Cnyom0By.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "digital-reality-hero",
+  "url": "https://motionsites.ai/?prompt=digital-reality-hero",
+  "title": "Digital Reality",
+  "category": "Social Media",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "static/animated social graphics"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-digital-reality-preview-BogjTXUi.gif",
+   "poster": "https://motionsites.ai/assets/hero-digital-reality-poster-CmM0f68V.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "social content"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "velorah-focus-hero",
+  "url": "https://motionsites.ai/?prompt=velorah-focus-hero",
+  "title": "Velorah Focus",
+  "category": "Social Media",
+  "type": "social-media",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "static/animated social graphics"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-velorah-focus-preview-Boo7l3W4.gif",
+   "poster": "https://motionsites.ai/assets/hero-velorah-focus-poster-DahOTE6J.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "wellness",
+   "beauty",
+   "lifestyle",
+   "sustainability"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "rivr-hero",
+  "url": "https://motionsites.ai/?prompt=rivr-hero",
+  "title": "RIVR",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-rivr-preview-DcS3pjx4.gif",
+   "poster": "https://motionsites.ai/assets/hero-rivr-poster-XRJOK5Jz.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "shamoni-hero",
+  "url": "https://motionsites.ai/?prompt=shamoni-hero",
+  "title": "Shamoni",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": "Playful fisheye shot of a ginger cat looking into a glass bowl ringed by daisies and wildflowers against blue sky; huge cream serif wordmark \"Shamoni\" at bottom left.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "giant-wordmark"
+  ],
+  "overlay_ui": [
+   "oversized serif wordmark"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-shamoni-preview-DfbPWZl9.gif",
+   "poster": "https://motionsites.ai/assets/hero-shamoni-poster-CgFgfjoV.png",
+   "local_poster": "posters/shamoni-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "pet",
+   "kids",
+   "playful D2C",
+   "food & drink"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "rivr-defi-landing",
+  "url": "https://motionsites.ai/?prompt=rivr-defi-landing",
+  "title": "RIVR DeFi",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/landing-rivr-defi-preview-BPVSgEtB.gif",
+   "poster": "https://motionsites.ai/assets/landing-rivr-defi-poster-DCTiByUf.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "zenith-realty-landing",
+  "url": "https://motionsites.ai/?prompt=zenith-realty-landing",
+  "title": "Zenith Realty",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": "Light real-estate landing: big sans headline, dark modern villa photo, property cards grid, exclusive collection block.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "css",
+   "scroll-reveal (likely)"
+  ],
+  "overlay_ui": [
+   "nav with dropdowns",
+   "headline + Book a call",
+   "listing cards with prices"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/landing-zenith-realty-preview-Y1uTjYYl.gif",
+   "poster": "https://motionsites.ai/assets/landing-zenith-realty-poster-Pwf4HO6U.png",
+   "local_poster": "posters/zenith-realty-landing.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "real estate",
+   "architecture",
+   "interiors"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "lumina-footer",
+  "url": "https://motionsites.ai/?prompt=lumina-footer",
+  "title": "Lumina",
+  "category": "Footer Section",
+  "type": "hero",
+  "visual_summary": "Surreal sky scene: woman in white dress on a hill facing a giant planet over a sea of clouds with a glowing orange ring; headline + email pill; glass footer panel with link columns.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "liquid-glass-ui"
+  ],
+  "overlay_ui": [
+   "sans headline",
+   "glass email pill",
+   "glass footer link columns"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/footer-lumina-preview-CYkr-ACN.gif",
+   "poster": "https://motionsites.ai/assets/footer-lumina-poster-B8XFMFMo.png",
+   "local_poster": "posters/lumina-footer.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "wellness",
+   "beauty",
+   "lifestyle",
+   "newsletter/media"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "haul-footer",
+  "url": "https://motionsites.ai/?prompt=haul-footer",
+  "title": "HAUL!",
+  "category": "Footer Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/footer-haul-poster-Do5X7frB.png",
+   "poster": "https://motionsites.ai/assets/footer-haul-poster-Do5X7frB.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "vize-footer",
+  "url": "https://motionsites.ai/?prompt=vize-footer",
+  "title": "Vize Footer",
+  "category": "Footer Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/footer-vize-poster-BRRRDP-A.png",
+   "poster": "https://motionsites.ai/assets/footer-vize-poster-BRRRDP-A.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "glow-features",
+  "url": "https://motionsites.ai/?prompt=glow-features",
+  "title": "Glow Features",
+  "category": "Features Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/features-glow-poster-CmUBaPAq.png",
+   "poster": "https://motionsites.ai/assets/features-glow-poster-CmUBaPAq.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "zenith-footer",
+  "url": "https://motionsites.ai/?prompt=zenith-footer",
+  "title": "Zenith Footer",
+  "category": "Footer Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/footer-zenith-preview-CYxIE6aF.gif",
+   "poster": "https://motionsites.ai/assets/footer-zenith-poster-CYI_iYMw.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "community-cta",
+  "url": "https://motionsites.ai/?prompt=community-cta",
+  "title": "Community CTA",
+  "category": "CTA Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/cta-community-preview-C90X-RHI.gif",
+   "poster": "https://motionsites.ai/assets/cta-community-poster-BKT8jLLq.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "kresna-footer",
+  "url": "https://motionsites.ai/?prompt=kresna-footer",
+  "title": "Kresna Footer",
+  "category": "Footer Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/footer-kresna-preview-BrIYYd2q.gif",
+   "poster": "https://motionsites.ai/assets/footer-kresna-poster-DZ1M1SnM.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "impressive-hero",
+  "url": "https://motionsites.ai/?prompt=impressive-hero",
+  "title": "Impressive Hero",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-impressive-preview-BCJtlSs2.gif",
+   "poster": "https://motionsites.ai/assets/hero-impressive-poster-BPadbNDX.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "agency",
+   "portfolio",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "slam-dunk-hero",
+  "url": "https://motionsites.ai/?prompt=slam-dunk-hero",
+  "title": "Slam Dunk",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-slam-dunk-preview-Cmg3K_S4.gif",
+   "poster": "https://motionsites.ai/assets/hero-slam-dunk-poster-Cd-dE4fD.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": "https://ai.studio/apps/8ee73ec4-4850-4bb7-95b1-c7d4dd3eef19"
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "nova-space-landing",
+  "url": "https://motionsites.ai/?prompt=nova-space-landing",
+  "title": "NOVA Space Systems",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nova-space-preview-ej0OOJ0M.gif",
+   "poster": "https://motionsites.ai/assets/hero-nova-space-poster-BNMHPfK2.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "akor-security-landing",
+  "url": "https://motionsites.ai/?prompt=akor-security-landing",
+  "title": "AKOR Security",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-akor-security-preview-hRrwsPNf.gif",
+   "poster": "https://motionsites.ai/assets/hero-akor-security-poster-Cw0Ko1yz.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "nexus-hero",
+  "url": "https://motionsites.ai/?prompt=nexus-hero",
+  "title": "Nexus IT Solutions",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nexus-preview-74RfhYpA.gif",
+   "poster": "https://motionsites.ai/assets/hero-nexus-poster-fNblRje9.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "bionova-hero",
+  "url": "https://motionsites.ai/?prompt=bionova-hero",
+  "title": "Bionova Biotech",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-bionova-preview-Sk76d0_D.gif",
+   "poster": "https://motionsites.ai/assets/hero-bionova-poster-CPaKbq55.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "orbit-engineers",
+  "url": "https://motionsites.ai/?prompt=orbit-engineers",
+  "title": "Orbit Engineers",
+  "category": "Agency",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-orbit-engineers-poster-BT1ffUzn.png",
+   "poster": "https://motionsites.ai/assets/hero-orbit-engineers-poster-BT1ffUzn.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "finlytic-hero",
+  "url": "https://motionsites.ai/?prompt=finlytic-hero",
+  "title": "Finlytic AI Agent",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-finlytic-preview-CV9g0FHP.gif",
+   "poster": "https://motionsites.ai/assets/hero-finlytic-poster-BKqseFhS.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "price-calculator",
+  "url": "https://motionsites.ai/?prompt=price-calculator",
+  "title": "Price Calculator",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "interactive UI (JS)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-price-calculator-preview-Dak8DDgY.gif",
+   "poster": "https://motionsites.ai/assets/hero-price-calculator-poster-DzoAr1AR.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "skyelite-hero",
+  "url": "https://motionsites.ai/?prompt=skyelite-hero",
+  "title": "SkyElite Private Jets",
+  "category": "Landing Page",
+  "type": "hero",
+  "visual_summary": "Light-grey sky with soft clouds, 3D-rendered silver jet with glowing orange engine. Centred two-tone sans headline \"Premium. Accessible.\", grey + dark pill CTAs.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "product-hero 3D render"
+  ],
+  "overlay_ui": [
+   "minimal nav",
+   "eyebrow label",
+   "two-tone sans headline",
+   "two pill CTAs"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
+   "poster": "https://motionsites.ai/assets/hero-skyelite-poster-GHD3VPq4.png",
+   "local_poster": "posters/skyelite-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "automotive",
+   "premium services"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "deck-investor",
+  "url": "https://motionsites.ai/?prompt=deck-investor",
+  "title": "Investor Deck",
+  "category": "Presentation",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "slide deck layout"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-deck-preview-CbidQJxW.gif",
+   "poster": "https://motionsites.ai/assets/hero-deck-poster-yx2SqADM.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "pitch decks (not a site section)"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "0",
+  "url": "https://motionsites.ai/?prompt=0",
+  "title": "Wealth Video Hero",
+  "category": "Fintech",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif",
+   "poster": "https://motionsites.ai/assets/hero-wealth-poster-D9mwBQ1R.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "1",
+  "url": "https://motionsites.ai/?prompt=1",
+  "title": "New Era Bold Hero",
+  "category": "Creative",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif",
+   "poster": "https://motionsites.ai/assets/hero-new-era-poster-BIdtLrty.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "creative",
+   "fashion editorial"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "2",
+  "url": "https://motionsites.ai/?prompt=2",
+  "title": "Taskora SaaS Hero",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-taskora-preview-BlRBv8IU.gif",
+   "poster": "https://motionsites.ai/assets/hero-taskora-poster-Cgi3qyR1.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "3",
+  "url": "https://motionsites.ai/?prompt=3",
+  "title": "ClearInvoice SaaS Hero",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-clearinvoice-preview-l3q8sam6.gif",
+   "poster": "https://motionsites.ai/assets/hero-clearinvoice-poster-D9rl57xj.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "4",
+  "url": "https://motionsites.ai/?prompt=4",
+  "title": "Datacore SaaS Hero",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-datacore-preview-DWeq7Ls3.gif",
+   "poster": null,
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "5",
+  "url": "https://motionsites.ai/?prompt=5",
+  "title": "Glassmorphism Agency Hero",
+  "category": "Agency",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-glassmorphism-agency-preview-CGqeRoqP.gif",
+   "poster": "https://motionsites.ai/assets/hero-glassmorphism-agency-poster-BEMcgqRb.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "agency",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "6",
+  "url": "https://motionsites.ai/?prompt=6",
+  "title": "Bold Portfolio Hero",
+  "category": "Portfolio",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-portfolio-bold-preview-9Yfbi-Wg.gif",
+   "poster": "https://motionsites.ai/assets/hero-portfolio-bold-poster-Dhes_J9u.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "portfolio",
+   "creative"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "7",
+  "url": "https://motionsites.ai/?prompt=7",
+  "title": "Synapse Dark Hero",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-synapse-preview-CP83ds5W.gif",
+   "poster": "https://motionsites.ai/assets/hero-synapse-poster-BWu_t7F6.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "8",
+  "url": "https://motionsites.ai/?prompt=8",
+  "title": "New Era Automotive Hero",
+  "category": "Automotive",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-new-era-auto-preview-W56vp0xD.gif",
+   "poster": "https://motionsites.ai/assets/hero-new-era-auto-poster-CSiQtduG.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "automotive"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "9",
+  "url": "https://motionsites.ai/?prompt=9",
+  "title": "Web3 EOS Hero",
+  "category": "Web3",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-web3-eos-poster-DF0_WdVS.png",
+   "poster": "https://motionsites.ai/assets/hero-web3-eos-poster-DF0_WdVS.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "web3",
+   "fintech"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "10",
+  "url": "https://motionsites.ai/?prompt=10",
+  "title": "AI Automation Hero",
+  "category": "AI / SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-synapse-ai-preview-BjBuH68i.gif",
+   "poster": "https://motionsites.ai/assets/hero-synapse-ai-poster-LxdBC470.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "ai"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "securify-hero",
+  "url": "https://motionsites.ai/?prompt=securify-hero",
+  "title": "Securify Data Security",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-securify-preview-DQSYrftH.gif",
+   "poster": "https://motionsites.ai/assets/hero-securify-poster-CrUPOWDv.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "11",
+  "url": "https://motionsites.ai/?prompt=11",
+  "title": "Weblex Dark Hero",
+  "category": "Landing Page",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-weblex-preview-BoIbrUHI.gif",
+   "poster": "https://motionsites.ai/assets/hero-weblex-poster-EhV1BiMD.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "12",
+  "url": "https://motionsites.ai/?prompt=12",
+  "title": "Targo Logistics Hero",
+  "category": "Automotive",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-targo-preview-BF9qQyMr.gif",
+   "poster": "https://motionsites.ai/assets/hero-targo-poster-B9vpoEb_.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "automotive"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "13",
+  "url": "https://motionsites.ai/?prompt=13",
+  "title": "Framelix 3D Studios",
+  "category": "Creative / 3D",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-framelix-preview-DsyIImVY.gif",
+   "poster": "https://motionsites.ai/assets/hero-framelix-poster-Da8_fUvr.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "creative",
+   "product"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "14",
+  "url": "https://motionsites.ai/?prompt=14",
+  "title": "Logoisum Video Agency Hero",
+  "category": "Agency",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-logoisum-preview-yhpSc7Yy.gif",
+   "poster": "https://motionsites.ai/assets/hero-logoisum-poster-B5ln5VHb.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "agency",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "15",
+  "url": "https://motionsites.ai/?prompt=15",
+  "title": "Dark Portfolio Hero",
+  "category": "Portfolio",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-portfolio-dark-preview-RZYzJHIL.gif",
+   "poster": "https://motionsites.ai/assets/hero-portfolio-dark-poster-CDlMFIzp.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "portfolio",
+   "creative"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "16",
+  "url": "https://motionsites.ai/?prompt=16",
+  "title": "HR SaaS Hero",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-hr-saas-preview-Cf365Y1O.gif",
+   "poster": "https://motionsites.ai/assets/hero-hr-saas-poster-Bj2hU3_c.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "18",
+  "url": "https://motionsites.ai/?prompt=18",
+  "title": "Loader Animation",
+  "category": "Animation",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-loader-animation-preview-C3_SX_Io.gif",
+   "poster": null,
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "any (loader)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "19",
+  "url": "https://motionsites.ai/?prompt=19",
+  "title": "Viktor Portfolio",
+  "category": "Portfolio",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-viktor-portfolio-preview-Bd2-Dg_u.gif",
+   "poster": "https://motionsites.ai/assets/hero-viktor-portfolio-poster-S-47espj.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "portfolio",
+   "creative"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "20",
+  "url": "https://motionsites.ai/?prompt=20",
+  "title": "Space Voyage",
+  "category": "Landing Page",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
+   "poster": "https://motionsites.ai/assets/hero-space-voyage-poster-Dti9x8oS.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "21",
+  "url": "https://motionsites.ai/?prompt=21",
+  "title": "Buzzentic Agency",
+  "category": "Agency",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-buzzentic-preview-CbopM29R.gif",
+   "poster": "https://motionsites.ai/assets/hero-buzzentic-poster-7nm68cTe.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "agency",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Legacy numeric id in the bundle; may not open via ?prompt= URL."
+ },
+ {
+  "slug": "apex-saas-hero",
+  "url": "https://motionsites.ai/?prompt=apex-saas-hero",
+  "title": "Apex SaaS",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-apex-saas-preview-CbnBKSPv.gif",
+   "poster": "https://motionsites.ai/assets/hero-apex-saas-poster-CZ6BkKIa.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "datacore-booking-hero",
+  "url": "https://motionsites.ai/?prompt=datacore-booking-hero",
+  "title": "Datacore Booking",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-datacore-booking-preview-B3t9SRK6.gif",
+   "poster": "https://motionsites.ai/assets/hero-datacore-booking-poster-C4umG3DT.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "halo-usd-landing",
+  "url": "https://motionsites.ai/?prompt=halo-usd-landing",
+  "title": "USD Halo",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/halo-usd-hero-CtMXOklk.gif",
+   "poster": null,
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "convix-software-hero",
+  "url": "https://motionsites.ai/?prompt=convix-software-hero",
+  "title": "Convix Software",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/convix-software-hero-B6-tdnN6.gif",
+   "poster": "https://motionsites.ai/assets/convix-software-hero-CKWsUESj.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "slate-hero",
+  "url": "https://motionsites.ai/?prompt=slate-hero",
+  "title": "Slate",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/slate-hero-BY-9TCfd.gif",
+   "poster": "https://motionsites.ai/assets/slate-hero-DVrU4R-f.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "codercrest-hero",
+  "url": "https://motionsites.ai/?prompt=codercrest-hero",
+  "title": "CoderCrest",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/codercrest-hero-CoycO52t.gif",
+   "poster": "https://motionsites.ai/assets/codercrest-hero-B-d2p-pC.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "digitwist-hero",
+  "url": "https://motionsites.ai/?prompt=digitwist-hero",
+  "title": "Digitwist AI Builder",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-digitwist-preview-s2pJetjQ.gif",
+   "poster": "https://motionsites.ai/assets/hero-digitwist-poster-DbmglO1A.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "codenest-hero",
+  "url": "https://motionsites.ai/?prompt=codenest-hero",
+  "title": "CodeNest Coding Platform",
+  "category": "Landing Page",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
+   "poster": "https://motionsites.ai/assets/hero-codenest-poster-Cq1PVGCy.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "grow-ai-hero",
+  "url": "https://motionsites.ai/?prompt=grow-ai-hero",
+  "title": "Grow AI Talent Platform",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-grow-ai-preview-BlQ8tAQ-.gif",
+   "poster": "https://motionsites.ai/assets/hero-grow-ai-poster-B-kSCKSN.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "pro-ai-deck",
+  "url": "https://motionsites.ai/?prompt=pro-ai-deck",
+  "title": "Pro AI Deck",
+  "category": "Presentation",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "slide deck layout"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-pro-ai-deck-preview-BBbLJNeM.gif",
+   "poster": "https://motionsites.ai/assets/hero-pro-ai-deck-poster-CF077Cec.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "pitch decks (not a site section)"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "velorah-hero",
+  "url": "https://motionsites.ai/?prompt=velorah-hero",
+  "title": "Velorah",
+  "category": "Agency",
+  "type": null,
+  "visual_summary": "Night-sky starfield over a flower meadow where people work on glowing laptops among book stacks. Same two-tone serif headline system as Aethera, glass \"Begin Journey\" pill.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "liquid-glass-ui"
+  ],
+  "overlay_ui": [
+   "top nav with glass pill CTA",
+   "two-tone serif headline",
+   "glass pill CTA"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-velorah-preview-CJNTtbpd.gif",
+   "poster": "https://motionsites.ai/assets/hero-velorah-poster-mLkXfzr9.png",
+   "local_poster": "posters/velorah-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "education",
+   "wellness",
+   "creator",
+   "tech"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "nexora-features",
+  "url": "https://motionsites.ai/?prompt=nexora-features",
+  "title": "Nexora Features",
+  "category": "Features Section",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nexora-features-preview-D26X0IiD.gif",
+   "poster": "https://motionsites.ai/assets/hero-nexora-features-poster-BoCFKbPB.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "veloce-finance-landing",
+  "url": "https://motionsites.ai/?prompt=veloce-finance-landing",
+  "title": "Veloce Finance",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-veloce-finance-preview-DQW35gIt.gif",
+   "poster": "https://motionsites.ai/assets/hero-veloce-finance-poster-Crck1KtV.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "planet-orbit-hero",
+  "url": "https://motionsites.ai/?prompt=planet-orbit-hero",
+  "title": "Planet Orbit",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif",
+   "poster": "https://motionsites.ai/assets/hero-planet-orbit-poster-CuWG70ga.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "neuralyn-hero",
+  "url": "https://motionsites.ai/?prompt=neuralyn-hero",
+  "title": "Neuralyn",
+  "category": "SaaS",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-neuralyn-preview-Br4FRDQA.gif",
+   "poster": "https://motionsites.ai/assets/hero-neuralyn-poster-BrDgI9_4.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "liquid-glass-agency",
+  "url": "https://motionsites.ai/?prompt=liquid-glass-agency",
+  "title": "Liquid Glass Agency",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-liquid-glass-agency-preview-Cr5Q9-lc.gif",
+   "poster": "https://motionsites.ai/assets/hero-liquid-glass-agency-poster-BvnVaqJh.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "guardnet-landing",
+  "url": "https://motionsites.ai/?prompt=guardnet-landing",
+  "title": "Guardnet",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-guardnet-preview-DAQqiNXC.gif",
+   "poster": "https://motionsites.ai/assets/hero-guardnet-poster-BgcbWciF.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "neovision-landing",
+  "url": "https://motionsites.ai/?prompt=neovision-landing",
+  "title": "NeoVision",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-neovision-preview-qwRNOas1.gif",
+   "poster": "https://motionsites.ai/assets/hero-neovision-poster-CIjls94N.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "orbis-nft-landing",
+  "url": "https://motionsites.ai/?prompt=orbis-nft-landing",
+  "title": "Orbis NFT",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-orbis-nft-preview-C3wvh77a.gif",
+   "poster": "https://motionsites.ai/assets/hero-orbis-nft-poster-Bfg-lWHl.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "bloom-ai-hero",
+  "url": "https://motionsites.ai/?prompt=bloom-ai-hero",
+  "title": "Bloom AI",
+  "category": "Hero Section",
+  "type": null,
+  "visual_summary": "Deep space with a glowing green planet; left tall glass panel with logo, headline \"Innovating the spirit of bloom AI\" (italic serif accent), chips, quote; right glass feature cards.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "liquid-glass-ui",
+   "bento cards"
+  ],
+  "overlay_ui": [
+   "tall glass panel",
+   "glass social pill",
+   "glass feature cards"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-bloom-ai-preview-g6RcYLTl.gif",
+   "poster": "https://motionsites.ai/assets/hero-bloom-ai-poster-Bol1Pj7x.png",
+   "local_poster": "posters/bloom-ai-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "ai",
+   "wellness (green palette)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "taskly-hero",
+  "url": "https://motionsites.ai/?prompt=taskly-hero",
+  "title": "Taskly",
+  "category": "Hero Section",
+  "type": null,
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-taskly-preview-Dq2MKaI0.gif",
+   "poster": "https://motionsites.ai/assets/hero-taskly-poster-B5eMEGQS.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "railroad-ai-hero",
+  "url": "https://motionsites.ai/?prompt=railroad-ai-hero",
+  "title": "Railroad.ai",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-railroad-ai-preview-CBjplU90.gif",
+   "poster": "https://motionsites.ai/assets/hero-railroad-ai-poster-lVI2bwI8.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "nexora-hero",
+  "url": "https://motionsites.ai/?prompt=nexora-hero",
+  "title": "Nexora Automation",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
+   "poster": "https://motionsites.ai/assets/hero-nexora-poster-CLY3ybj2.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "nickel-hero",
+  "url": "https://motionsites.ai/?prompt=nickel-hero",
+  "title": "Nickel Payments",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nickel-preview-CnRoBZt5.gif",
+   "poster": "https://motionsites.ai/assets/hero-nickel-poster-Co3f0jXk.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "clubx-hero",
+  "url": "https://motionsites.ai/?prompt=clubx-hero",
+  "title": "ClubX Investors",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-clubx-preview-CpKCe8yV.gif",
+   "poster": "https://motionsites.ai/assets/hero-clubx-poster-Dwv_zKz1.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "evr-ventures-hero",
+  "url": "https://motionsites.ai/?prompt=evr-ventures-hero",
+  "title": "EVR Ventures",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif",
+   "poster": "https://motionsites.ai/assets/hero-evr-ventures-poster-Bld4o1cl.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "mindloop-hero",
+  "url": "https://motionsites.ai/?prompt=mindloop-hero",
+  "title": "Mindloop",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-mindloop-preview-BR8xW6xW.gif",
+   "poster": "https://motionsites.ai/assets/hero-mindloop-poster-2_RhEWJd.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "mindloop-landing",
+  "url": "https://motionsites.ai/?prompt=mindloop-landing",
+  "title": "Mindloop Landing",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-mindloop-landing-preview-Bqnstohr.gif",
+   "poster": "https://motionsites.ai/assets/hero-mindloop-landing-poster-BbPiPxcA.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "terra-hero",
+  "url": "https://motionsites.ai/?prompt=terra-hero",
+  "title": "Terra Geo Map",
+  "category": "SaaS",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
+   "poster": "https://motionsites.ai/assets/hero-terra-poster-BN-oVgFr.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "wellness",
+   "beauty",
+   "lifestyle",
+   "sustainability"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "orbit-web3-hero",
+  "url": "https://motionsites.ai/?prompt=orbit-web3-hero",
+  "title": "Orbit Web3",
+  "category": "Web3",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
+   "poster": "https://motionsites.ai/assets/hero-orbit-web3-poster-CsiRb_pp.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "ai-designer-agency",
+  "url": "https://motionsites.ai/?prompt=ai-designer-agency",
+  "title": "AI Designer Agency",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-ai-designer-agency-preview-vrAje6Od.gif",
+   "poster": "https://motionsites.ai/assets/hero-ai-designer-agency-poster-CQqRSMUo.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "agency",
+   "portfolio",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "automation-machines-hero",
+  "url": "https://motionsites.ai/?prompt=automation-machines-hero",
+  "title": "Automation Machines",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-automation-machines-preview-DlTveRIN.gif",
+   "poster": "https://motionsites.ai/assets/hero-automation-machines-poster-CRJvUPpQ.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "automotive",
+   "logistics"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "power-ai-hero",
+  "url": "https://motionsites.ai/?prompt=power-ai-hero",
+  "title": "Power AI",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-power-ai-preview-BqpSbx41.gif",
+   "poster": "https://motionsites.ai/assets/hero-power-ai-poster-B5SetZ6G.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "luminex-hero",
+  "url": "https://motionsites.ai/?prompt=luminex-hero",
+  "title": "Luminex",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": "Black background with flowing blue and orange light ribbons (abstract silk/light streaks). Left-aligned big sans headline, white rectangular CTA, glass nav bar (\"Visura\").",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "abstract-light-ribbons"
+  ],
+  "overlay_ui": [
+   "glass nav bar",
+   "left-aligned sans headline",
+   "white CTA"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif",
+   "poster": "https://motionsites.ai/assets/hero-luminex-poster-9lhDX6Fl.png",
+   "local_poster": "posters/luminex-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "fintech"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "prisma-landing",
+  "url": "https://motionsites.ai/?prompt=prisma-landing",
+  "title": "Prisma Creative Studio",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": "Cinematic golden-hour diorama (person on laptop on a cliff above clouds) with huge grotesk wordmark \"Prisma*\"; dark long-scroll page with serif/sans mixed manifesto block and feature cards.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "giant-wordmark",
+   "long-scroll"
+  ],
+  "overlay_ui": [
+   "tiny centred pill nav",
+   "giant wordmark",
+   "small pill CTA"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-prisma-preview-D4QeI0Bn.gif",
+   "poster": "https://motionsites.ai/assets/hero-prisma-poster-CH2WrOnW.png",
+   "local_poster": "posters/prisma-landing.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "creative studio",
+   "film",
+   "agency",
+   "portfolio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "ecommerce-website-landing",
+  "url": "https://motionsites.ai/?prompt=ecommerce-website-landing",
+  "title": "E-commerce Website",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": "Light D2C/telehealth landing: hero with rating chip, headline, price, CTA, masonry of product/skin photos; product cards row; fitness model section.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "css",
+   "scroll-reveal (likely)"
+  ],
+  "overlay_ui": [
+   "rating chip",
+   "price + CTA",
+   "product cards with pill buttons"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-ecommerce-website-preview-D7j_TrNR.gif",
+   "poster": "https://motionsites.ai/assets/hero-ecommerce-website-poster-DUcLYbYg.png",
+   "local_poster": "posters/ecommerce-website-landing.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "beauty",
+   "skincare",
+   "wellness",
+   "health D2C"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "aethera-hero",
+  "url": "https://motionsites.ai/?prompt=aethera-hero",
+  "title": "Aethera Studio",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": "Light, airy: white top fading into an illustrated/3D-rendered valley (river, wildflowers, mountains, cottage). Big two-tone serif headline (black + grey words), small sans sub-copy, black pill CTA.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "top-fade-mask"
+  ],
+  "overlay_ui": [
+   "minimal top nav with black pill CTA",
+   "two-tone serif headline",
+   "centred pill CTA"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif",
+   "poster": "https://motionsites.ai/assets/hero-aethera-poster-DB6AdF0M.png",
+   "local_poster": "posters/aethera-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "wellness",
+   "beauty",
+   "lifestyle",
+   "travel",
+   "organic food"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "asme-hero",
+  "url": "https://motionsites.ai/?prompt=asme-hero",
+  "title": "Asme",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": "Dark cinematic AI-video loop: young woman in cream hoodie typing at a laptop, yellow lilies and books, two electric-blue particle rings orbiting her. Serif headline \"Built for the curious\", email pill, Manifesto button, round social icons.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "rAF-fade-seam",
+   "liquid-glass-ui"
+  ],
+  "overlay_ui": [
+   "pill nav (logo, links, Sign Up, glass Login)",
+   "Instrument Serif headline",
+   "glass email pill + white round submit",
+   "glass secondary button",
+   "glass circular social icons"
+  ],
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
+   "poster": "https://motionsites.ai/assets/hero-asme-poster-G7m9uLxL.png",
+   "local_poster": "posters/asme-hero.jpg",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4",
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "education",
+   "wellness",
+   "creator/newsletter"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen",
+  "notes": "Full teardown with verbatim prompt: PM-workspace/01_Projects/AiPreneurs-School/Website/theme-playground/motionsites-asme-hero-analysis.md"
+ },
+ {
+  "slug": "transform-data-hero",
+  "url": "https://motionsites.ai/?prompt=transform-data-hero",
+  "title": "Transform Data",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif",
+   "poster": "https://motionsites.ai/assets/hero-transform-data-poster-DfsHSPMo.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "wisa-space-hero",
+  "url": "https://motionsites.ai/?prompt=wisa-space-hero",
+  "title": "WISA Space",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-wisa-space-preview-CAIFtU8c.gif",
+   "poster": "https://motionsites.ai/assets/hero-wisa-space-poster-CWyENdkI.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": "https://aistudio.google.com/u/1/apps/857d4bc5-1fa0-482d-9bdd-64327801c864?showPreview=true&showAssistant=true"
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "3d-jack-portfolio-hero",
+  "url": "https://motionsites.ai/?prompt=3d-jack-portfolio-hero",
+  "title": "3D Portfolio",
+  "category": "Portfolio",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": null,
+   "poster": null,
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "agency",
+   "portfolio",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "dot-hero",
+  "url": "https://motionsites.ai/?prompt=dot-hero",
+  "title": "Dot",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/dot-hero-Csf49OgS.gif",
+   "poster": "https://motionsites.ai/assets/dot-hero-B-QWkNdy.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "duolingo-styleguide-hero",
+  "url": "https://motionsites.ai/?prompt=duolingo-styleguide-hero",
+  "title": "Duolingo Styleguide",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-duolingo-styleguide-preview-1HTxQ6Tj.gif",
+   "poster": "https://motionsites.ai/assets/hero-duolingo-styleguide-poster-CPG13g3T.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "portfolio-cosmic-hero",
+  "url": "https://motionsites.ai/?prompt=portfolio-cosmic-hero",
+  "title": "Portfolio Cosmic",
+  "category": "Portfolio",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-portfolio-cosmic-preview-BpvWJ3Nc.gif",
+   "poster": "https://motionsites.ai/assets/hero-portfolio-cosmic-poster-vGZ7GZt-.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "agency",
+   "portfolio",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "xportfolio-hero",
+  "url": "https://motionsites.ai/?prompt=xportfolio-hero",
+  "title": "xPortfolio Hero",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif",
+   "poster": "https://motionsites.ai/assets/hero-xportfolio-poster-B6q-pIN8.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "agency",
+   "portfolio",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "designpro-hero",
+  "url": "https://motionsites.ai/?prompt=designpro-hero",
+  "title": "DesignPro Academy",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif",
+   "poster": "https://motionsites.ai/assets/hero-designpro-poster-DwA5o1A7.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "prioritize-hero",
+  "url": "https://motionsites.ai/?prompt=prioritize-hero",
+  "title": "Prioritize",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-prioritize-preview-DlI3SYr4.png",
+   "poster": "https://motionsites.ai/assets/hero-prioritize-preview-DlI3SYr4.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "stellar-ai-hero",
+  "url": "https://motionsites.ai/?prompt=stellar-ai-hero",
+  "title": "Stellar AI",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif",
+   "poster": "https://motionsites.ai/assets/hero-stellar-ai-poster-BQJztWy-.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "stellar-ai-v2-hero",
+  "url": "https://motionsites.ai/?prompt=stellar-ai-v2-hero",
+  "title": "Sync AI",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
+   "poster": "https://motionsites.ai/assets/hero-stellar-ai-v2-poster-D2407pz-.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "keep-ahead-features",
+  "url": "https://motionsites.ai/?prompt=keep-ahead-features",
+  "title": "Keep Ahead Features",
+  "category": "Features Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/features-keep-ahead-poster-CriEHu8p.png",
+   "poster": "https://motionsites.ai/assets/features-keep-ahead-poster-CriEHu8p.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "benefits-features",
+  "url": "https://motionsites.ai/?prompt=benefits-features",
+  "title": "Benefits Features",
+  "category": "Features Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "section component (video bg or CSS; inferred)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/features-benefits-preview-DO4ULagO.gif",
+   "poster": "https://motionsites.ai/assets/features-benefits-poster-DhGuAFq1.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "any (supporting section)"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "vertex-ai-hero",
+  "url": "https://motionsites.ai/?prompt=vertex-ai-hero",
+  "title": "VertexAI Hero",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-vertex-ai-preview-Da80y3xa.gif",
+   "poster": "https://motionsites.ai/assets/hero-vertex-ai-poster-DEZfbTg3.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "vortex-studio-hero",
+  "url": "https://motionsites.ai/?prompt=vortex-studio-hero",
+  "title": "AI Designer Portfolio",
+  "category": "Landing Page",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-vortex-studio-preview-BQyvwopD.gif",
+   "poster": "https://motionsites.ai/assets/hero-vortex-studio-poster-lf3IYvUr.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": "https://bolt.new/~/sb1-oszmzx67",
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "agency",
+   "portfolio",
+   "creative studio"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "acreage-farming-hero",
+  "url": "https://motionsites.ai/?prompt=acreage-farming-hero",
+  "title": "Acreage Farming",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-acreage-farming-preview-DY4bc7ni.gif",
+   "poster": "https://motionsites.ai/assets/hero-acreage-farming-poster-DA8kFOg1.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": "https://bolt.new/~/github-pzt1ayyk",
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "real estate",
+   "agri/food",
+   "sustainability"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "design-rocket-email-hero",
+  "url": "https://motionsites.ai/?prompt=design-rocket-email-hero",
+  "title": "Email Marketing",
+  "category": "Email Marketing",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "email template"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-design-rocket-email-preview-DBed7Yfk.gif",
+   "poster": "https://motionsites.ai/assets/hero-design-rocket-email-poster-CansTVuy.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "email"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "nike-premium-landing",
+  "url": "https://motionsites.ai/?prompt=nike-premium-landing",
+  "title": "Nike Premium Landing",
+  "category": "Landing Page",
+  "type": "hero",
+  "visual_summary": "Inset black card over dark rock texture; floating white sneaker above orange-lit volcanic rocks; centred swoosh logo; mixed roman + italic serif tagline. Uses Nike branding (do not reuse brand marks).",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "product-float",
+   "framed-inset-card"
+  ],
+  "overlay_ui": [
+   "logo mark",
+   "burger button",
+   "mixed sans + italic serif tagline"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nike-premium-landing-preview-_VyIBlIe.gif",
+   "poster": "https://motionsites.ai/assets/hero-nike-premium-landing-poster-Bcg5HGjQ.png",
+   "local_poster": "posters/nike-premium-landing.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": "https://ai.studio/apps/fd83cfb8-5af8-45c0-84a0-1da4cd766b49"
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "footwear",
+   "fashion",
+   "sportswear",
+   "premium product D2C"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "nexacore-hero",
+  "url": "https://motionsites.ai/?prompt=nexacore-hero",
+  "title": "NexaCore",
+  "category": "Landing Page",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nexacore-preview-DtWEu8_f.gif",
+   "poster": "https://motionsites.ai/assets/hero-nexacore-poster-D8kt5SRH.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "urban-jungle-hero",
+  "url": "https://motionsites.ai/?prompt=urban-jungle-hero",
+  "title": "Urban Jungle",
+  "category": "Landing Page",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": null,
+   "poster": null,
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": "https://ai.studio/apps/0c3e8478-f715-41d4-a683-4f4b260184ed"
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "real estate",
+   "agri/food",
+   "sustainability"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "yacht-club-hero",
+  "url": "https://motionsites.ai/?prompt=yacht-club-hero",
+  "title": "Yacht Club",
+  "category": "Landing Page",
+  "type": "hero",
+  "visual_summary": "Low, motion-blurred POV across ocean waves toward a sailboat into the sun; huge condensed serif headline mixing roman and italic caps; small glass MENU and \"Join the club\" button.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop",
+   "speed-blur",
+   "mixed-italic-display"
+  ],
+  "overlay_ui": [
+   "glass MENU button",
+   "all-caps serif headline with italic words",
+   "small caps paragraph",
+   "boxed CTA bottom-right"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-yacht-club-preview-BXyoIjIf.gif",
+   "poster": "https://motionsites.ai/assets/hero-yacht-club-poster-_Oi_fq0F.png",
+   "local_poster": "posters/yacht-club-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": "https://ai.studio/apps/8d464b01-67e7-4ef9-918d-0875f4dfa452"
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "hospitality",
+   "sport",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "innovation-landing",
+  "url": "https://motionsites.ai/?prompt=innovation-landing",
+  "title": "Innovation",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-innovation-preview-BerBJHh1.gif",
+   "poster": "https://motionsites.ai/assets/hero-innovation-poster-B0t6ym_m.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "luxury travel",
+   "tech",
+   "premium lifestyle"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "focus-ai-landing",
+  "url": "https://motionsites.ai/?prompt=focus-ai-landing",
+  "title": "Focus AI",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-focus-ai-preview-Bnad3D1L.gif",
+   "poster": "https://motionsites.ai/assets/hero-focus-ai-poster-KA-Ezq1n.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "vex-ventures-hero",
+  "url": "https://motionsites.ai/?prompt=vex-ventures-hero",
+  "title": "VEX Ventures",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
+   "poster": "https://motionsites.ai/assets/hero-vex-ventures-poster-WLKoWe6y.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "vitara-hero",
+  "url": "https://motionsites.ai/?prompt=vitara-hero",
+  "title": "Vitara",
+  "category": "Landing Page",
+  "type": "hero",
+  "visual_summary": "Clean off-white health-tech hero, large light serif headline, dark chat/prompt card with chips, grainy particle band transitioning into a dark section below.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "particle-grain-transition",
+   "css"
+  ],
+  "overlay_ui": [
+   "nav with dark Sign up button",
+   "serif headline",
+   "AI chat input card with chips"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
+   "poster": "https://motionsites.ai/assets/hero-vitara-poster-CKA8M1gM.png",
+   "local_poster": "posters/vitara-hero.jpg",
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "health",
+   "wellness",
+   "clinic",
+   "saas"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "portal-hero",
+  "url": "https://motionsites.ai/?prompt=portal-hero",
+  "title": "Portal",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-portal-preview-DEscBr2T.gif",
+   "poster": "https://motionsites.ai/assets/hero-portal-poster-CNSIA4kq.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "flowmate-landing",
+  "url": "https://motionsites.ai/?prompt=flowmate-landing",
+  "title": "FlowMate",
+  "category": "Landing Page",
+  "type": "landing-page",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-flowmate-preview-BmYI3ZvH.gif",
+   "poster": "https://motionsites.ai/assets/hero-flowmate-poster-DDfS_CZz.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "nexar-hero",
+  "url": "https://motionsites.ai/?prompt=nexar-hero",
+  "title": "Nexar",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-nexar-preview-Dk7ThCat.gif",
+   "poster": "https://motionsites.ai/assets/hero-nexar-poster-CDz-DJNM.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "ecovolta-hero",
+  "url": "https://motionsites.ai/?prompt=ecovolta-hero",
+  "title": "EcoVolta",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-ecovolta-preview-BXrSPAWj.gif",
+   "poster": "https://motionsites.ai/assets/hero-ecovolta-poster-C62kq2ZR.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "wellness",
+   "beauty",
+   "lifestyle",
+   "sustainability"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "ecovolta-v2-hero",
+  "url": "https://motionsites.ai/?prompt=ecovolta-v2-hero",
+  "title": "EcoVolta V2",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-ecovolta-v2-preview-D8IVEFGK.gif",
+   "poster": "https://motionsites.ai/assets/hero-ecovolta-v2-poster-CuiiqzXg.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "wellness",
+   "beauty",
+   "lifestyle",
+   "sustainability"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "sentinel-ai-hero",
+  "url": "https://motionsites.ai/?prompt=sentinel-ai-hero",
+  "title": "Sentinel AI",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "free tier: shown via the site's Copy Prompt (rate-limited); not in public HTML/bundle, not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-sentinel-ai-preview-BXas7Q1_.gif",
+   "poster": "https://motionsites.ai/assets/hero-sentinel-ai-poster-B7n15kua.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": false,
+  "best_fit_brand_categories": [
+   "tech",
+   "saas",
+   "general"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "social-media-posts-hero",
+  "url": "https://motionsites.ai/?prompt=social-media-posts-hero",
+  "title": "Social Media Posts",
+  "category": "Social Media",
+  "type": "social-media",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "static/animated social graphics"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-social-media-posts-preview-0OltSGuj.gif",
+   "poster": "https://motionsites.ai/assets/hero-social-media-posts-poster-D1_i5IVF.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fashion",
+   "footwear",
+   "D2C"
+  ],
+  "mobile_weight": "light: CSS/JS only"
+ },
+ {
+  "slug": "crypto-wealth-hero",
+  "url": "https://motionsites.ai/?prompt=crypto-wealth-hero",
+  "title": "Crypto Wealth",
+  "category": "Hero Section",
+  "type": "hero",
+  "visual_summary": null,
+  "visual_summary_source": "not reviewed (only title/category known; open the preview GIF)",
+  "motion_technique": [
+   "ai-video-loop background (inferred from site format; not verified)"
+  ],
+  "overlay_ui": null,
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://motionsites.ai/assets/hero-crypto-wealth-preview-Cv79y7eb.gif",
+   "poster": "https://motionsites.ai/assets/hero-crypto-wealth-poster-DzHusafH.png",
+   "local_poster": null,
+   "video": null,
+   "hls": null,
+   "bolt_url": null,
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "fintech",
+   "web3",
+   "investment"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ },
+ {
+  "slug": "cinematic-landing-page",
+  "url": "https://motionsites.ai/?prompt=cinematic-landing-page",
+  "title": "Cinematic Landing Page",
+  "category": "Landing Page",
+  "type": null,
+  "visual_summary": "Editorial food photography (pastries, latte, juice) on grey table against royal-blue velvet curtain with rising steam; script \"for Professionals\" and giant condensed serif headline at bottom; round side buttons.",
+  "visual_summary_source": "poster reviewed 2026-10-26",
+  "motion_technique": [
+   "ai-video-loop (Mux HLS)",
+   "steam/subtle motion",
+   "giant bottom headline"
+  ],
+  "overlay_ui": [
+   "full nav with dropdowns",
+   "script accent text",
+   "oversized serif headline",
+   "floating round action buttons"
+  ],
+  "prompt": null,
+  "prompt_status": "gated: paid plan or prompt-pack credit required; not captured",
+  "assets": {
+   "preview_gif_or_webp": "https://image.mux.com/ehPIuMBxzv1o1npbn92tO6tndB01L3uFuFD01q6f5PfiY/animated.webp?width=640&fps=15",
+   "poster": "https://image.mux.com/ehPIuMBxzv1o1npbn92tO6tndB01L3uFuFD01q6f5PfiY/thumbnail.webp?width=1200&time=2",
+   "local_poster": "posters/cinematic-landing-page.jpg",
+   "video": null,
+   "hls": "https://stream.mux.com/ehPIuMBxzv1o1npbn92tO6tndB01L3uFuFD01q6f5PfiY.m3u8",
+   "bolt_url": "https://bolt.new/p/66696245",
+   "google_ai_studio_url": null
+  },
+  "gated": true,
+  "best_fit_brand_categories": [
+   "food & drink",
+   "bakery",
+   "hospitality",
+   "FMCG"
+  ],
+  "mobile_weight": "heavy: full-bleed video; cap at ~1.5 MB 720p H.264 on mobile, poster as LCP, pause off-screen"
+ }
+]

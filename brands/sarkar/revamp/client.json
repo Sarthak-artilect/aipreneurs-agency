@@ -1,0 +1,26 @@
+{
+  "slug": "sarkar",
+  "name": "Sarkar",
+  "liveOrigin": "https://www.sarkar.store",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/sarkar/research/fragrance-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/shop-all/index.html",
+      "route": "/collections/shop-all/",
+      "live": "/collections/shop-all"
+    },
+    "product": {
+      "html": "products/orion/index.html",
+      "route": "/products/orion/",
+      "live": "/products/orion"
+    }
+  },
+  "category": "fragrance"
+}

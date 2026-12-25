@@ -1,0 +1,448 @@
+{
+ "home": {
+  "pageH": 9399,
+  "H": 844,
+  "W": 390,
+  "cards": [],
+  "firstCardTop": null,
+  "controls": {
+   "dates": {
+    "top": 448,
+    "text": "Add dates"
+   },
+   "guests": {
+    "top": 515,
+    "text": "Add guests"
+   },
+   "bedrooms": null,
+   "price": null,
+   "area": {
+    "top": 381,
+    "text": "Where are you going?"
+   },
+   "map": null,
+   "sort": null,
+   "filter": null
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 6970,
+      "vtop": 6970,
+      "fixed": false,
+      "text": "In the rare event your host cancels, we’ll aim to find you a new Plum "
+     },
+     {
+      "top": 8858,
+      "vtop": 8858,
+      "fixed": false,
+      "text": "Cancellation Policies"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 462,
+      "vtop": 462,
+      "fixed": false,
+      "text": "Add dates"
+     },
+     {
+      "top": 6970,
+      "vtop": 6970,
+      "fixed": false,
+      "text": "In the rare event your host cancels, we’ll aim to find you a new Plum "
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 2016,
+      "vtop": 2016,
+      "fixed": false,
+      "text": "first month of FT Premium for just £1"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://www.plumguide.com/"
+ },
+ "res": {
+  "pageH": 16459,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://www.plumguide.com/homes/59519/aureolin",
+    "top": 304,
+    "bottom": 679,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Aureolin Business Bay, Dubai 2 guests 1 bedroom 1 bathroom"
+   },
+   {
+    "h": "https://www.plumguide.com/homes/67517/the-icon",
+    "top": 679,
+    "bottom": 1084,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "The Icon Nakhlat Jumeira, Dubai 10 guests 5 bedrooms 6 bathrooms Free cancellation"
+   },
+   {
+    "h": "https://www.plumguide.com/homes/67972/head-in-the-clouds",
+    "top": 1084,
+    "bottom": 1489,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Head in the Clouds Nakhlat Jumeira, Dubai 4 guests 2 bedrooms 2 bathrooms Free cancellation"
+   },
+   {
+    "h": "https://www.plumguide.com/homes/72336/peaches-cream-dream",
+    "top": 1489,
+    "bottom": 1894,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Peaches & Cream Dream Jumeirah 1, Dubai 10 guests 5 bedrooms 5 bathrooms Free cancellation"
+   },
+   {
+    "h": "https://www.plumguide.com/homes/59476/high-rise-living",
+    "top": 2704,
+    "bottom": 3079,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "High Rise Living Burj Residence Phase I & II, Burj Khalifa 2 guests 1 bedroom 1 bathroom"
+   },
+   {
+    "h": "https://www.plumguide.com/homes/59494/on-the-palm",
+    "top": 3079,
+    "bottom": 3454,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "On the Palm Nakhlat Jumeira, Dubai 12 guests 6 bedrooms 6 bathrooms"
+   },
+   {
+    "h": "https://www.plumguide.com/homes/59500/a-palm-leaf",
+    "top": 3454,
+    "bottom": 3829,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "A Palm Leaf Nakhlat Jumeira, Dubai 10 guests 5 bedrooms 6 bathrooms"
+   },
+   {
+    "h": "https://www.plumguide.com/homes/59506/barefoot-to-the-beach",
+    "top": 3829,
+    "bottom": 4204,
+    "w": 390,
+    "priced": false,
+    "price": null,
+    "txt": "Barefoot to the Beach Nakhlat Jumeira, Dubai 12 guests 6 bedrooms 6 bathrooms"
+   }
+  ],
+  "firstCardTop": 304,
+  "controls": {
+   "dates": {
+    "top": 72,
+    "text": "Dubai Add dates • Add guests"
+   },
+   "guests": {
+    "top": 72,
+    "text": "Dubai Add dates • Add guests"
+   },
+   "bedrooms": null,
+   "price": null,
+   "area": null,
+   "map": {
+    "top": 136,
+    "text": "Map view Filter&Sort"
+   },
+   "sort": {
+    "top": 136,
+    "text": "Map view Filter&Sort"
+   },
+   "filter": {
+    "top": 136,
+    "text": "Map view Filter&Sort"
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 1044,
+      "vtop": 1044,
+      "fixed": false,
+      "text": "Free cancellation"
+     },
+     {
+      "top": 1449,
+      "vtop": 1449,
+      "fixed": false,
+      "text": "Free cancellation"
+     },
+     {
+      "top": 1854,
+      "vtop": 1854,
+      "fixed": false,
+      "text": "Free cancellation"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [],
+    "fixed": [
+     {
+      "top": 86,
+      "vtop": 86,
+      "fixed": true,
+      "text": "Add dates"
+     }
+    ]
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://www.plumguide.com/search?location=Dubai"
+ },
+ "list": {
+  "pageH": 9049,
+  "H": 844,
+  "W": 390,
+  "cards": [],
+  "f": {
+   "dates": {
+    "inflow": [
+     {
+      "top": 6671,
+      "vtop": 6671,
+      "fixed": false,
+      "text": "Cancel at least before your check-in date for a ."
+     },
+     {
+      "top": 6743,
+      "vtop": 6743,
+      "fixed": false,
+      "text": "Not eligible for a refund once your check-in date is under away."
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 4213,
+      "vtop": 4213,
+      "fixed": false,
+      "text": "Enquire with the host"
+     },
+     {
+      "top": 4535,
+      "vtop": 4535,
+      "fixed": false,
+      "text": "Enquire with the host"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 783,
+      "vtop": 783,
+      "fixed": true,
+      "text": "Check availability"
+     }
+    ]
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 8480,
+      "vtop": 8480,
+      "fixed": false,
+      "text": "Reviews"
+     }
+    ],
+    "fixed": []
+   },
+   "cancel": {
+    "inflow": [
+     {
+      "top": 6623,
+      "vtop": 6623,
+      "fixed": false,
+      "text": "Cancellation policy"
+     },
+     {
+      "top": 6671,
+      "vtop": 6671,
+      "fixed": false,
+      "text": "Cancel at least before your check-in date for a ."
+     }
+    ],
+    "fixed": []
+   },
+   "price": {
+    "inflow": [],
+    "fixed": []
+   },
+   "night": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 6625,
+      "vtop": 6625,
+      "fixed": false,
+      "text": "Cancellation policy"
+     },
+     {
+      "top": 6672,
+      "vtop": 6672,
+      "fixed": false,
+      "text": "Cancel at least"
+     },
+     {
+      "top": 8452,
+      "vtop": 8452,
+      "fixed": false,
+      "text": "Cancellation Policies"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 582,
+      "vtop": 582,
+      "fixed": false,
+      "text": "Known for its luxury, it’s only fitting that you should spend your Dub"
+     },
+     {
+      "top": 2846,
+      "vtop": 2846,
+      "fixed": false,
+      "text": "You'll have your own private entrance here"
+     },
+     {
+      "top": 4342,
+      "vtop": 4342,
+      "fixed": false,
+      "text": "Your host can arrange grocery deliveries, housekeeping, chauffeur serv"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 5571,
+      "vtop": 5571,
+      "fixed": false,
+      "text": "Discover a nightspot with a top-floor panorama, where chill-out sounds"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 6672,
+      "vtop": 6672,
+      "fixed": false,
+      "text": "before your check-in date for a"
+     },
+     {
+      "top": 6744,
+      "vtop": 6744,
+      "fixed": false,
+      "text": "Not eligible for a refund once your check-in date is under"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 4214,
+      "vtop": 4214,
+      "fixed": false,
+      "text": "Enquire with the host"
+     },
+     {
+      "top": 4536,
+      "vtop": 4536,
+      "fixed": false,
+      "text": "Enquire with the host"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 784,
+      "vtop": 784,
+      "fixed": true,
+      "text": "Check availability"
+     }
+    ]
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://www.plumguide.com/homes/59494/on-the-palm"
+ }
+}

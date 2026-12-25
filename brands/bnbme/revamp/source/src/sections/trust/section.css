@@ -1,0 +1,5 @@
+/* Trust band under the favourites (plan row `trust`, 0.2 screen): the gold band, 2 x 2 on a phone (about 136 px), one row from 768 px. */
+.home-trust { margin-top: 12px; }
+.home-trust .trust__i { min-height: 64px; padding: 8px var(--gutter); }
+.home-trust .trust__i small { display: inline; font-size: 14px; font-weight: 400; }
+@media (min-width: 768px) { .home-trust .trust__i { min-height: 56px; } }

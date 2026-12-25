@@ -1,0 +1,117 @@
+/* Tokens: DESIGN-DIRECTION §2 "Happiness Inside" (approved 2026-11-21). base.css, components.css and every section use
+   only these names (the starter's names are kept and mapped below). Premium means bright: cream page, the pouch's
+   rainbow as the chapter system, marigold brand bands, cocoa capsules, the pedestal pastels as product grounds.
+   Fonts: self-hosted (public/fonts, §4 "Performance budget"), both preloaded by scripts/prerender-plugin.mjs.
+   Caprasimo has no ₹ (U+20B9): every price is set in Nunito (.num / .t-price, styles/type.css). */
+@font-face {
+  font-family: "Caprasimo"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/caprasimo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url("/fonts/nunito-var-latin-rupee.woff2") format("woff2");
+}
+/* Metric-matched fallbacks, so the swap moves nothing (CLS ≤ 0.1). Widths measured in Chrome on 2026-11-22 against
+   the two files above: Caprasimo / Georgia 1.129, Nunito 500 / Arial 1.012, Nunito 800 / Arial Bold 1.019. Vertical
+   metrics from the files (hhea): Caprasimo 1880 / −469 on 2048; Nunito 1011 / −353 on 1000; each ÷ size-adjust. */
+@font-face {
+  font-family: "Caprasimo Fallback"; src: local("Georgia"), local("Georgia-Regular"), local("Times New Roman");
+  size-adjust: 112.9%; ascent-override: 81.3%; descent-override: 20.3%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Nunito Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+  size-adjust: 101.5%; ascent-override: 99.6%; descent-override: 34.8%; line-gap-override: 0%;
+}
+
+:root {
+  /* Grounds (sample → file, §2) */
+  --cream: #FFF7E6;         /* logo-1.svg cream fill; live #fff7e5. Page ground */
+  --canvas: #F1E9D7;        /* pouch canvas (personalized-pouch-1). Cards, sheets, the bag drawer */
+  --marigold: #FFC64D;      /* logo-1.svg; live accent bg. Announcement bar, trust strip, closing band, footer */
+  --marigold-soft: #FFE6B2; /* live #ffe6b2. Chip fills, selected states */
+
+  /* Ink */
+  --cocoa: #331414;         /* logo outline. 15.8:1 on cream */
+  --cocoa-soft: #6B4A3A;    /* 7.4:1 on cream, 5.0:1 on marigold. Secondary text only */
+  --navy: #1F308E;          /* the pouch's name print and blue band. Links, rules */
+
+  /* Rainbow: the pouch print, outer → inner (the logo letters' four hues, same order) */
+  --rb-red: #E25028;        /* fills and type ≥ 24 px only */
+  --rb-yellow: #FAC91A;     /* fills only, never text */
+  --rb-green: #5E8C38;      /* fills and type ≥ 24 px only */
+  --rb-blue: #1F308E;       /* = --navy */
+  --red-ink: #B8321A;       /* small text (% off, errors): 5.6:1 on cream */
+  --green-ink: #3F6A22;     /* small text (ticks): 6.0:1 on cream */
+
+  /* Pedestal pastels: product grounds and chapter panels (sampled from the staged product shots) */
+  --pink: #F4C6E8;
+  --lilac: #E8CFEF;
+  --mint: #C5E9D7;
+  --peach: #F6D8BF;
+  --sky: #AEE5FE;
+  --peri: #C6CFFE;
+  --blush: #FFB3D5;
+  --stage: linear-gradient(180deg, var(--peri) 0%, var(--sky) 42%, var(--pink) 100%);
+
+  /* The four bands as one rule: the 2 px hairline (side by side) and the four-stripe rule (stacked) */
+  --rainbow-x: linear-gradient(90deg, var(--rb-red) 0 25%, var(--rb-yellow) 25% 50%, var(--rb-green) 50% 75%, var(--rb-blue) 75% 100%);
+  --rainbow-y: linear-gradient(180deg, var(--rb-red) 0 25%, var(--rb-yellow) 25% 50%, var(--rb-green) 50% 75%, var(--rb-blue) 75% 100%);
+
+  /* Starter surface names (kept: the shell and every section use them) */
+  --bg: var(--cream);
+  --ink: var(--cocoa);
+  --metal: var(--marigold);
+  --haze: var(--canvas);
+  --accent-line: var(--navy);
+  --focus: var(--navy);
+  --ink-soft: var(--cocoa-soft);
+  --line: color-mix(in oklab, var(--cocoa) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--cocoa) 28%, transparent);
+  --glass: color-mix(in oklab, var(--cream) 72%, transparent);
+  --chapter: var(--rb-red);
+
+  /* Type: two families, self-hosted */
+  --display: "Caprasimo", "Caprasimo Fallback", Georgia, serif;
+  --body: "Nunito", "Nunito Fallback", system-ui, sans-serif;
+  --mono: var(--body); /* no mono family: numbers use Nunito tabular-nums */
+
+  /* Type scale (phone → desktop). Nothing under 14 px */
+  --fs-xs: 14px;
+  --fs-sm: 15px;
+  --fs-base: clamp(17px, .25vw + 16px, 18px);
+  --fs-lg: clamp(19px, .6vw + 16px, 22px);
+  --fs-h4: clamp(22px, 1vw + 18px, 28px);
+  --fs-h3: clamp(26px, 2vw + 18px, 40px);
+  --fs-h2: clamp(32px, 3.4vw + 20px, 68px);
+  --fs-h1: clamp(38px, 5.6vw + 18px, 104px);
+  --fs-hero: clamp(28px, 7.9vw, 60px);
+  --fs-puff: clamp(64px, 11vw + 20px, 200px);
+  --lh-body: 1.55;
+
+  /* Shape: the pouch is soft and stitched; the logo letters are bubbles */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-stage: 32px;
+  --radius-sm: 14px;
+  --tap: 48px;
+  --stitch: 2px dashed color-mix(in oklab, var(--cocoa) 22%, transparent);
+
+  /* Motion (§3) */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);      /* expo.out */
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);   /* power2.inOut */
+  --ease-land: cubic-bezier(.22, 1.2, .36, 1);  /* back.out(0.6): one soft landing, never looped */
+  --ease-in: cubic-bezier(.32, 0, .67, 0);      /* power2.in */
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(64px, 9vw, 96px);
+  --max: 1360px;
+  --bar-h: 48px;   /* announcement bar: the map says 36 px; 48 px keeps its one button a full tap target (owner rule "tap targets ≥ 48 px", cro-probe item 16). The hero stage (flex) absorbs the 12 px */
+  --hdr-h: 56px;   /* header row; the 2 px rainbow hairline sits under it */
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+}
+[data-chapter="colour"] { --chapter: var(--rb-yellow); }
+[data-chapter="safe"]   { --chapter: var(--rb-green); }
+[data-chapter="name"]   { --chapter: var(--rb-blue); }

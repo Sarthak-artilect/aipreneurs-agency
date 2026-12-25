@@ -1,0 +1,217 @@
+# What the crawl could not establish — https://www.sarkar.store
+
+Everything here must be supplied by the client or left as a visible placeholder. Never fill it with invented facts.
+
+- **High · Brand story** — No About / Our Story page found. Founder story must come from the client or Instagram, not be written from scratch.
+- **High · Product copy** — 65 of 81 products have little or no description.
+  <details><summary>65 refs</summary>
+
+  - https://www.sarkar.store/products/pack-of-3-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-3-noble-orion-orion
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-regal-1
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-orion
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-regal
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-noble
+  - https://www.sarkar.store/products/pack-of-3-noble-orion-regal
+  - https://www.sarkar.store/products/pack-of-2-throne-throne
+  - https://www.sarkar.store/products/pack-of-2-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-throne-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-noble
+  - https://www.sarkar.store/products/pack-of-3-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-3-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-3regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-3-noble-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-noble-orion-throne
+  - https://www.sarkar.store/products/pack-of-3-noble-regal-throne
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-throne
+  - https://www.sarkar.store/products/pack-of-3-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-3-regal-orion-orion
+  - https://www.sarkar.store/products/pack-of-3-regal-regal-orion
+  - https://www.sarkar.store/products/pack-of-2-orion-orion
+  - https://www.sarkar.store/products/pack-of-2-nobel-nobel
+  - https://www.sarkar.store/products/pack-of-2-regal-throne
+  </details>
+- **High · Product facts** — 80 products state no material. Do not invent materials; ask the client.
+  <details><summary>80 refs</summary>
+
+  - https://www.sarkar.store/products/golden-glow-gift-set
+  - https://www.sarkar.store/products/pataka-red-gift-set
+  - https://www.sarkar.store/products/the-upper-head-throne-noble-2-100ml
+  - https://www.sarkar.store/products/the-king-gambit-throne-regal-2-100ml
+  - https://www.sarkar.store/products/the-endgame-noble-regal-2-100ml
+  - https://www.sarkar.store/products/the-clean-slate-orion-noble-2-100ml
+  - https://www.sarkar.store/products/the-absolute-shift-throne-orion-2-100ml
+  - https://www.sarkar.store/products/the-legacy-set-4-20ml
+  - https://www.sarkar.store/products/7-ml-tester-nobel
+  - https://www.sarkar.store/products/pack-of-3-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-3-noble-orion-orion
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-regal-1
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-orion
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-regal
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-noble
+  - https://www.sarkar.store/products/pack-of-3-noble-orion-regal
+  - https://www.sarkar.store/products/pack-of-2-throne-throne
+  - https://www.sarkar.store/products/pack-of-2-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-throne-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-noble
+  - https://www.sarkar.store/products/pack-of-3-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-3-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-3regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-3-noble-throne-throne
+  </details>
+- **Medium · Product facts** — 81 products state no dimensions or size.
+  <details><summary>81 refs</summary>
+
+  - https://www.sarkar.store/products/golden-glow-gift-set
+  - https://www.sarkar.store/products/pataka-red-gift-set
+  - https://www.sarkar.store/products/the-upper-head-throne-noble-2-100ml
+  - https://www.sarkar.store/products/the-king-gambit-throne-regal-2-100ml
+  - https://www.sarkar.store/products/the-endgame-noble-regal-2-100ml
+  - https://www.sarkar.store/products/the-clean-slate-orion-noble-2-100ml
+  - https://www.sarkar.store/products/the-absolute-shift-throne-orion-2-100ml
+  - https://www.sarkar.store/products/the-legacy-set-4-20ml
+  - https://www.sarkar.store/products/7-ml-tester-nobel
+  - https://www.sarkar.store/products/pack-of-3-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-3-noble-orion-orion
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-regal-1
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-orion
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-regal
+  - https://www.sarkar.store/products/pack-of-3-noble-noble-noble
+  - https://www.sarkar.store/products/pack-of-3-noble-orion-regal
+  - https://www.sarkar.store/products/pack-of-2-throne-throne
+  - https://www.sarkar.store/products/pack-of-2-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-throne-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-throne-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-orion-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-throne
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-throne
+  - https://www.sarkar.store/products/pack-of-4-orion-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-regal-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-orion-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-regal-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-orion-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-regal-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-orion
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-regal
+  - https://www.sarkar.store/products/pack-of-4-noble-noble-noble-noble
+  - https://www.sarkar.store/products/pack-of-3-throne-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-orion-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-orion-orion-throne
+  - https://www.sarkar.store/products/pack-of-3-regal-throne-throne
+  - https://www.sarkar.store/products/pack-of-3-regal-orion-throne
+  - https://www.sarkar.store/products/pack-of-3regal-regal-throne
+  - https://www.sarkar.store/products/pack-of-3-noble-throne-throne
+  </details>
+- **Low · Accessibility** — 196 product images have no alt text.
+- **Info · Not collected** — Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client.
+
+## Hand notes (stage 1 review, 2026-10-26)
+
+- **Correction: the brand story exists.** `/pages/know-sarkar` ("THE IDENTITY", signed "- BHUVAN BAM") is the About page. Use it verbatim. The "no About page" gap above is a false positive (the page isn't titled "About").
+- **₹0 items: 4 × "7 ml" testers** (`7-ml-tester-nobel|regal|orion|throne`). Exclude them from price ranges, counts and curation. Whether they're free samples or a loyalty perk is `[needs client input]`.
+- **65 of 81 products are "pack-of-N" combinations** of the same four parfums, and they reuse the same group shots. The real catalogue is **4 parfums (100 ml)**, **5 named duos (2 × 100 ml)**, **1 Legacy Set (4 × 20 ml)** and **2 gift sets**. Curate from `shop-all` (12), not the combinations.
+- **Product facts live in product page HTML, not `products.json`** (`body_html` is empty). The notes, the "25% oil concentration" claim and the stated wear time ("up to 10" hours Throne/Regal, "up to 8" Noble/Orion; wording to be quoted verbatim from the page) are in `content/products__<handle>.md`.
+- **Ratings are on the product pages** (star distributions with real 1-star shares: Regal 27 %, Throne 14 %, Noble 14 %, Orion 12 %). Quote only verbatim. Never show an average the page doesn't state, and never hide the distribution in favour of a cherry-picked one.
+- **Bottle-colour mapping (from photos):** Throne = black king, Regal = amber, Noble = burgundy, Orion = blue. All bottles are chess pieces. Duo names are chess terms (The King's Move, The Endgame, The Upper Hand, The Absolute Shift, The Clean Slate). Check the colour mapping against the product photos before use.
+- **Typos on live site:** `7-ml-tester-nobel` handle; Noble heart note "Confiner" (probably "Conifer"). Keep it as the source says and flag it to the client; don't silently correct it.
+- **No material, bottle size or ingredient (INCI) info.** Volume is given only in titles (100 ml / 20 ml / 7 ml).
+- Collections `perfume-for-men`, `perfumes-for-women` and `perfume-for-unisex` likely hold the same 7 items under three labels (the brand says it's unisex). `buy-now-performance` is empty.
+
+## Verified extras (outside the text crawl; these facts DO exist)
+
+- **Orion rating "4.0 · 967 reviews · Verified"**: printed by the live review widget on `/products/orion`, captured in `clients/sarkar/audit/before/product-desktop.png` (auditor, 2026-10-26). 967 matches the page's own distribution in `content/products__orion.md` (535 + 176 + 89 + 52 + 115). It is the only average the site states.
+- **Review totals for Throne (622), Regal (466) and Noble (595)** are not printed in the crawl; the preview shows them as the sums of each page's own star distribution (`content/products__<piece>.md`), with no average. Client to confirm the Judge.me totals.
+- **Copy for client sign-off (interface copy, not brand claims):** piece-finder "Four pieces · four kinds of day", "Pick the line that sounds like your week.", "Tap a line. Your piece steps forward.", "You play".

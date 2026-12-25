@@ -1,0 +1,484 @@
+{
+  "name": "vandana-home",
+  "type": "landing",
+  "url": "https://vandanar.design/",
+  "mode": "url",
+  "category": "service-lead-gen",
+  "storeType": null,
+  "date": "2026-11-29T13:02:37.129Z",
+  "gates": {
+    "actionInFirstScreen": true,
+    "maxLengthScreens": 11,
+    "maxNoSellStretchScreens": 3,
+    "maxPinnedScreens": 1,
+    "headlineByMs": 1500
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "no readable headline in the first 6 s",
+      "value": null,
+      "limit": 1500
+    },
+    {
+      "id": "the action in the first screen",
+      "ok": false,
+      "text": "no button matching \"book a call|book a|schedule|let's talk|whatsapp|contact|hire|get in touch|work with\" found",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "8.8 phone screens long (guide 11; a guide, not a gate)",
+      "value": 8.8,
+      "limit": 11,
+      "soft": true
+    },
+    {
+      "id": "longest stretch without the action",
+      "ok": false,
+      "text": "7.8 screens with no action button (screens 0 to 7.8; limit 3)",
+      "value": 7.8,
+      "limit": 3
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0.8 screens of scroll where the screen does not move on (limit 1)",
+      "value": 0.8,
+      "limit": 1
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 8.8,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": null,
+      "ctaMs": 4777,
+      "imageMs": null,
+      "headline": null,
+      "cta": "VANDANA V A N D A N A RAJESH R A J E S H"
+    },
+    "firstProduct": null,
+    "firstBuy": null,
+    "cards": {
+      "first1": 0,
+      "first3": 0,
+      "first5": 0,
+      "total": 0,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": null,
+      "fourth": null
+    },
+    "images": {
+      "judged": 0,
+      "onTime": 0,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 0,
+    "readyMs": null,
+    "pinnedBeforeProductsScreens": 0.8,
+    "longestNoSell": {
+      "screens": 7.8,
+      "from": 0,
+      "to": 7.8,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 7.8,
+      "from": 0,
+      "to": 7.8,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0.8,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 211,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 422,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 633,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 5,
+      "scrollY": 1055,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 6,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 7,
+      "scrollY": 1477,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 1899,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 2321,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 2743,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 3165,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 3587,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 4009,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 4431,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 23,
+      "scrollY": 4853,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 24,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 25,
+      "scrollY": 5275,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 26,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 27,
+      "scrollY": 5697,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 28,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 29,
+      "scrollY": 6119,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 30,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 31,
+      "scrollY": 6541,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 32,
+      "scrollY": 6614,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+/* Compression legend (§5 row 7). Three rows Low · Mid · High, meters from components.css. Tokens only. */
+.clegend { border-top: 1px solid var(--line); }
+.clegend .section-head { margin-bottom: var(--s-6); }
+.clegend__list { display: grid; gap: var(--s-4); }
+.clegend__row {
+  display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); border-radius: var(--radius-card);
+  background: var(--haze); border: 1px solid var(--line);
+}
+.clegend__level { font-family: var(--display); font-variation-settings: var(--display-vs); font-size: var(--fs-h3); line-height: 1; }
+.clegend__line { font-size: var(--fs-lg); line-height: 1.45; text-wrap: pretty; }
+.clegend__best { color: var(--ink); }
+.clegend__go { justify-self: start; min-height: var(--tap); font: 500 var(--fs-sm)/1.3 var(--body); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.clegend__go:hover { color: var(--accent-text); }
+.clegend__none { color: var(--ink-soft); min-height: var(--tap); display: flex; align-items: center; }
+.clegend__gap { margin-top: var(--s-5); }
+@media (min-width: 900px) {
+  .clegend__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  .clegend__row { padding: var(--s-6); grid-template-rows: auto auto 1fr auto auto; }
+}

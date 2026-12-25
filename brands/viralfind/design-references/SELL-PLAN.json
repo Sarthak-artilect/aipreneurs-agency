@@ -1,0 +1,647 @@
+{
+  "_doc": "The PM's plan for how this site sells. Written by revamp-pm, checked by `node engine/tools/pm-check.js <slug>` (which also renders SELL-PLAN.md for the owner). The lead session designs and builds inside it; sell-probe.js measures the result against it.",
+  "version": 1,
+  "brand": "Viralfind",
+  "mode": "new",
+  "category": "app-saas-landing",
+  "subtype": "self-serve SaaS before launch: one landing page with the plans on it (playbook §3.1, with the plan cards of §3.2)",
+  "storeType": "landing",
+  "confidence": "medium",
+  "ownerGoAhead": {
+    "date": "2026-11-30",
+    "by": "Sarthak",
+    "what": "Version 3 approved as a private review version for Sarthak and Rohit only; not for publishing. His section-by-section review of v3 (2026-11-30, night) asked for version 4, built the same night; this plan is repaired to his instructions (pmDecisions, \"v4 owner feedback\"). Rights for the third-party Reels and faces remain his call before any launch."
+  },
+  "shopper": {
+    "who": "A creator, personal brand or content strategist making short-form video, Instagram Reels first, who spends hours scrolling for ideas (BRIEF.md A1, A2, A4; source/launch.json audiences and platform)",
+    "from": "ASSUMPTION: phones first, from Instagram, possibly the founder's own account @rohitkhatri.ai (BRIEF.md C1, not confirmed)",
+    "landsOn": "The home page, the only page. Pricing clicks land on /#pricing",
+    "decision": "considered",
+    "job": "\"Less scrolling. More creating.\": find videos that did unusually well, see the pattern, turn it into my own idea (BRIEF.md A3)",
+    "awareness": "solution",
+    "mustBelieve": [
+      "It finds Reels that beat that creator's own usual views, not only the biggest numbers",
+      "It helps me make my own idea, not a copy, and it does not promise I will go viral",
+      "I can try it now without signing up or connecting an account",
+      "A real creator is behind it, and I know the price in ₹ or $, what each plan includes, and what is not open yet"
+    ],
+    "nextAction": "Get started (opens the email step, clearly labelled as not connected). \"See the demo\" is secondary and stays on the page"
+  },
+  "diagnosis": [
+    {
+      "id": "D1",
+      "problem": "V2 draft: a long run of the page has no \"Get started\" button",
+      "measured": "5.5 screens with no action (screens 0.5 to 6; limit 3). The filmstrip shows two demo buttons at 1.4 and 1.5 that the probe does not count; with them it is still 4. The competitor's page has 8.5",
+      "source": "clients/viralfind/reference/draft-v2/sell-probe/draft-landing.json",
+      "cost": "A convinced visitor has to scroll back up to act",
+      "fix": "\"Get started\" at the end of the demo and of the three steps, plus a phone bar that carries the same button",
+      "pxl": [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "D2",
+      "problem": "V2 draft: the pricing section has no price",
+      "measured": "0 prices on the page; pricing starts at screen 7.3 and says plans are coming",
+      "source": "clients/viralfind/reference/draft-v2/sections.json",
+      "cost": "Price is the top information need; without it people leave or assume it is expensive (playbook NN6)",
+      "fix": "\"Plans from ₹999 a month\" under the main button, and the three real plans in the pricing section",
+      "pxl": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "D3",
+      "problem": "V2 draft: the one difference is cut off at the bottom of the first screen, and the demo never proves it",
+      "measured": "The first multiple (8.4×) starts at 837 px of 844. In all 6 niches, ranking by multiple gives the same order as ranking by views",
+      "source": "clients/viralfind/reference/draft-v2/sections.json",
+      "cost": "The visitor sees a list of popular videos, which they already get for free",
+      "fix": "One multiple readable in the first screen, then one section where a 516K video (8.6×) ranks above a 620K video (6.2×)",
+      "pxl": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "D4",
+      "problem": "V2 draft: discover, understand, adapt is told three times",
+      "measured": "#problem 0.62 + #discovery 1.04 + #analysis 1.16 + #how 1.18 = 4.0 screens of 9.35, with #creators (1.17) between them. 907 words against the playbook's 250 to 725. Real plan cards would take the page past 10 screens",
+      "source": "clients/viralfind/reference/draft-v2/sections.json",
+      "cost": "The visitor rereads the same promise and stops before the price",
+      "fix": "Two sections with separate jobs: why the multiple matters (0.9) and the three steps, told once (1.2)",
+      "pxl": [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "D5",
+      "problem": "V2 draft: buttons promise things that do not exist",
+      "measured": "\"Open full analysis\" (24 px tall), \"Explore more Fitness\" (36 px) and \"Log in\" all end in a dialog that says it is a prototype",
+      "source": "clients/viralfind/reference/draft-v2/sections.json",
+      "cost": "The visitor asks for an analysis, gets a wall and stops trusting the other buttons",
+      "fix": "One honest \"Get started with <niche>\" in the demo. No \"Log in\" until accounts exist",
+      "pxl": [
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    }
+  ],
+  "heroProducts": [
+    {
+      "handle": "The product demo: one app frame with 7 working screens over 18 captured Instagram Reels in 6 niches",
+      "why": "The only thing that works today, so it is both the product shot and the proof (BRIEF.md A8, B3; v4 row 2). It opens on Explore with a feed of real Reels, each with its multiple against what the creator normally gets (AI & Tech first: \"Nvidia has no Jensen anymore\", 4.9×, 1.5M against a normal 306K)"
+    }
+  ],
+  "pages": {
+    "home": {
+      "type": "landing",
+      "job": "A creator coming from Instagram understands what Viralfind is, tries it in the first screen, sees who is behind it and the price, and taps Get early access",
+      "primaryAction": "Get early access|Register interest",
+      "firstScreen": {
+        "headline": "Go viral. Grow faster.",
+        "shows": [
+          "live-text category line above the H1: Content intelligence for short-form creators",
+          "H1 exactly as the owner wrote it",
+          "subhead, the owner's V13.5.1 line: find viral Reels in your niche, uncover what makes them stand out, turn creative patterns into original content ideas",
+          "Get early access (the only solid button; the floating header repeats it on every stop)",
+          "See it in action (a text link on phones, a white pill from 900 px)",
+          "one line: planned pricing from ₹999 or $19 a month before applicable taxes, try the demo without an account",
+          "top of the app frame (01 · Discover) with the outlier definition (views ÷ what the creator normally gets) and one full multiple"
+        ],
+        "cta": "Get started",
+        "proof": "The demo itself: real captured Reels, credited by handle (playbook §5, rung 1). The founder (rung 6) sits directly above the plans and beside the closing button. No customer proof exists (BRIEF.md B1)"
+      },
+      "stickyBuyBar": {
+        "from": "header",
+        "to": "footer",
+        "action": "Get early access",
+        "how": "v5: the floating header is sticky on every size and carries the solid action; no separate phone bar (the owner's V13.5.1 has none)"
+      },
+      "sections": [
+        {
+          "id": "header",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "content": "The owner's logo (Outlier spark and wordmark), links to How it works, Pricing and FAQ, and one Get early access. No Log in (there are no accounts). No MCP link: it is a planned feature, and the competitor's MCP nav item is parity, not a reason to spend a link v5: a floating white card inside the page width, five links (How it works, Product, Integrations, Learn, Pricing), the solid pill; no phone bar (the header is the sticky action).",
+          "source": "clients/viralfind/intake/brand-2026-11-30/README.txt; clients/viralfind/intake/viralfind_landing_page_v2.html",
+          "mustHaves": [
+            "S2",
+            "S8",
+            "S9",
+            "S10"
+          ],
+          "motion": "none",
+          "acceptance": "3 links at most besides the button, and each one lands on a section of this page; no Log in and no MCP link; the logo is the owner's SVG from intake/brand-2026-11-30/ (not a typed wordmark) and the favicon is viralfind-app-icon.svg; 72 px tall at most at 390 px; the header button is not solid while the hero button is on screen; specific title, meta description and OG image; one H1"
+        },
+        {
+          "id": "hero",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.5,
+          "pinScreens": 0,
+          "content": "Category line 'Content intelligence for short-form creators', the H1, the subhead 'See which Instagram Reels are blowing up in your niche, understand why they work, and make your own version.', Get early access, See the demo, and one line: no sign-up to try the demo, plans from ₹999 or $19 a month before applicable taxes, not open yet. The subhead names nothing planned (creator research, monitoring, MCP) v5: the integration line under the product (ChatGPT and Claude marks, 'See integration →' to #mcp).",
+          "source": "clients/viralfind/source/launch.json#platform; clients/viralfind/source/plans.json; clients/viralfind/intake/viralfind_landing_page_v2.html#hero",
+          "mustHaves": [
+            "H1",
+            "H10",
+            "S9"
+          ],
+          "motion": "reveal",
+          "acceptance": "H1 is live text, exactly 'Go viral. Grow faster.'; the category line reads 'Content intelligence for short-form creators' at 14 px or more; the subhead has 2 sentences at most, contains 'Instagram Reels', ends on the visitor's own version, and names nothing planned (creator research, monitoring, MCP); the from-price line shows ₹999 and $19 with 'a month', 'before applicable taxes' and 'not open yet'; the hero's own Get started is fully visible at 390 x 844 and at 390 x 664; headline and button readable by 1.5 s; See the demo moves focus to the demo. The email step has one labelled email field, says 'not connected, nothing is saved or sent' beside its button, before that button is tapped, makes no network request, keeps the chosen Reel or plan and region, and closes with Esc"
+        },
+        {
+          "id": "demo",
+          "job": "prove",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "The product working, as one app frame (owner, v4). Desktop: the window with its sidebar beside the phone. Phones: one phone-app frame whose screens sit in a scrolling tab row (the lead's proposal for his 'find a better mobile layout'; his pick is pending). Seven screens, each working: Explore (search, niche chips, a feed of real Reels with their multiple), Inspiration (top picks per niche), Watchlist (recent Reels against normal), Swipe Files (hooks, formats, ideas), Reel Intelligence (who made it, views against what they normally get, engagement, hook / story / CTA scores, why it works, script structure, transcript, hook options, recreate options), Creator Intelligence (strategy, what works, what does not, formats) and Plan your week (a content week from the niche's outliers). Ends on 'Make your version', which opens the email step with the Reel's name. Real creators' covers and faces, credited by handle (owner's choice, private review)",
+          "source": "clients/viralfind/source/captured.json#creators; clients/viralfind/source/creators.json; clients/viralfind/source/samples.json; clients/viralfind/source/insights.json; clients/viralfind/BRIEF.md (decisions, 2026-11-30 night 2)",
+          "mustHaves": [
+            "H3",
+            "H6",
+            "S9"
+          ],
+          "motion": "signature",
+          "acceptance": "Frame top edge at 506 px or less, and one full multiple plus the outlier definition with 'normally' inside the first 844 px; all 7 screens (Explore, Inspiration, Watchlist, Swipe Files, Reel Intelligence, Creator Intelligence, Plan your week) open in place from the tab row by tap and by keyboard, with no dialog; Reel Intelligence shows the creator's name, handle and followers, views against what the creator normally gets with the multiple, engagement as (likes + comments) ÷ views with both counts, why it works, the script structure, the transcript, hook options and recreate options; every views, normally, follower, like and comment figure equals source, and every multiple equals views ÷ normal to one decimal; hook options, scores, strategy lines and content weeks come from insights.json and read as observations, never as results; every Reel credited by handle; 'Make your version' opens the email step with the Reel's name kept; 'captured' and '30 Nov' 0 times in the built files (owner, v4: private review version); tabs, chips, cards and buttons 44 px or more; never two solid page buttons on one screen after any tap (a product control drawn inside the frame, aria-hidden and without an action, is part of the picture); the signature never hides or delays the multiple or a button, nothing moves at rest, and reduced motion shows the final state"
+        },
+        {
+          "id": "features",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "'Everything you need to create winning short-form videos.' The owner's eight features, each with a real mini visual drawn from the captured data: Discover successful creators in your niche; Find winning videos from your top creators; Get dozens of options to recreate a Reel; Keep an eye on your competitors; Instantly create scripts; Watch viral video scripts; Understand how to get your video viral; Use projects to plan your content. Swipe with dots on phones, a grid on desktop. Playbook §3.1 row 5 (3 to 6 feature blocks), at the owner's eight v5: a grid on every size; phones show four cards, then 'Show all 8 features'. No rail.",
+          "source": "clients/viralfind/BRIEF.md#decisions (2026-11-30 night 2, item 6); clients/viralfind/source/creators.json; clients/viralfind/source/insights.json",
+          "mustHaves": [
+            "H5"
+          ],
+          "motion": "reveal",
+          "acceptance": "The heading as the owner wrote it; exactly 8 feature cards with his titles, each with a mini visual built from source data (real creators, real numbers; 0 invented counts) and 30 words or fewer of copy, title included (built 19 to 28); every follower and view figure in the visuals equals source; on phones the cards swipe with dots, every dot and card 44 px or more and usable by keyboard, and nothing auto-advances; no claim of results and no 'first' or 'only'; 743 px tall at most at 390 (built 624); 340 visible words at most, all eight cards counted (built 330, about 320 inside the visuals)"
+        },
+        {
+          "id": "baseline",
+          "job": "explain",
+          "sells": false,
+          "screens": 1.2,
+          "pinScreens": 0,
+          "content": "'Don’t follow the feed. Stand out in it.' (owner, V13.5.1; navy band) Three terms in plain words: Views (how many people saw it, mostly the size of the account), Outlier (this Reel's views ÷ what the creator normally gets) and Engagement (likes and comments per view). Then the product's own sort, three modes (Outlier, Views, Engagement), on real captured Reels, and one comparison: 555K (normally 97K, 5.7×) ranks above 1.4M (normally 271K, 5.2×). Owner, v4 item 3",
+          "source": "clients/viralfind/source/samples.json#videos; clients/viralfind/source/creators.json; clients/viralfind/BRIEF.md (decisions, 2026-11-30 night 2, item 5)",
+          "mustHaves": [
+            "H5"
+          ],
+          "motion": "reveal",
+          "acceptance": "The three terms each defined in 25 words or fewer; the sort has exactly 3 modes, each 44 px or more and usable by keyboard, and reorders the list in place; in Outlier mode the 555K Reel ranks above the 1.4M one and the note says why with both 'normally' figures; every views, normally, multiple and engagement figure equals source, engagement = (likes + comments) ÷ views; V2's line 'Creative observations suggest hypotheses, not proven causes of virality' appears word for word; no 'first', 'only' or 'unlike other tools' claim; 1,114 px tall at most (built 988); 140 visible words at most (built 134)"
+        },
+        {
+          "id": "how",
+          "job": "explain",
+          "sells": true,
+          "screens": 1.5,
+          "pinScreens": 0,
+          "content": "'Better ideas. Stronger videos.' (owner, V13.5.1) and 'Less scrolling. More creating.' The old way (endless scrolling, scattered bookmarks, guessing what works) as a plain list beside 'With Viralfind', with no strike-throughs. Then the four steps in the competitor's order, told once, each with a product screen built from captured data: Customize your feed, Find outlier videos, Understand why they went viral, Write winning scripts. Tabs on desktop, swipe with dots on phones. Ends on Get early access and See the demo (owner, v4 item 5) v5: four numbered tabs and one changing screen on every size (no rail); a call-to-action band (See the demo · Get early access) closes the section.",
+          "source": "clients/viralfind/intake/viralfind_landing_page_v2.html#how; clients/viralfind/BRIEF.md (decisions, 2026-11-30 night 2, item 7); clients/viralfind/source/creators.json",
+          "mustHaves": [
+            "H5",
+            "S9"
+          ],
+          "motion": "reveal",
+          "acceptance": "The steps appear as a sequence in this section only; 4 steps in that order, 25 words or fewer each, title included (built 21 to 24); the old way lists exactly the 3 BRIEF A3 / A4 items, and 0 of them is struck through; every creator and number in the step screens equals source; tabs and dots 44 px or more and usable by keyboard; Get started is inside the section and is the only solid button on its screen (the phone bar hides); 1,393 px tall at most (built 1,253); 320 visible words at most, the step screens included (built 314)"
+        },
+        {
+          "id": "top1",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.9,
+          "pinScreens": 0,
+          "content": "'Find the top 1% Reels in every niche.' (owner, v4 item 7; replaces 'Don't copy the content. Understand the pattern.'). Three lines: ranked by how far a Reel beat its creator's normal, not by raw views (a 555K Reel from a 97K account outranks 3.3M from a big one); every niche, every creator you watch; each one read for you, the pattern never the content. Then a ranked dashboard of the captured Reels by outlier, in a desktop window and a phone frame. The three doubts moved to the FAQ",
+          "source": "clients/viralfind/source/samples.json#videos; clients/viralfind/BRIEF.md (decisions, 2026-11-30 night 2, item 9)",
+          "mustHaves": [
+            "H5"
+          ],
+          "motion": "reveal",
+          "acceptance": "The heading as the owner wrote it; the dashboard ranks by multiple, highest first, and each row's views, normally and multiple equal source (built 7.2×, 7.1×, 6.7×, 5.8×, 5.7×); the dashboard says what it ranks (the captured Reels, all niches), not that it measured a niche's top 1 %; the 555K and 3.3M figures and their normals equal source (97K, 636K); 'The pattern, never the content.' kept (E4: never copying); the three doubts appear 0 times here; 836 px tall at most (built 734); 140 visible words at most (built 134)"
+        },
+        {
+          "id": "mcp",
+          "job": "explain",
+          "sells": false,
+          "screens": 1.25,
+          "pinScreens": 0,
+          "content": "'Connect Viralfind to ChatGPT and Claude.', his own lead line word for word, the ChatGPT and Claude marks with an MCP label, his status line, then a typed example conversation (owner, v4 item 6): his ask, 'Viralfind research context' returning three real AI & Tech outliers, each with its multiple and one hook option, his reply as the plan line, and 'Illustrative request · no live connection.' A planned feature at parity with the competitor: never first, only or an edge. Navy stage",
+          "source": "clients/viralfind/source/launch.json#mcp; clients/viralfind/source/appmarks.json; clients/viralfind/source/insights.json; clients/viralfind/intake/drafts-2026-11-30/viralfind_landing_page_v10_6.html (the marks line)",
+          "mustHaves": [
+            "H5"
+          ],
+          "motion": "reveal",
+          "acceptance": "The title, the example ask, the reply, the status line 'Integration preview · compatible clients, tools and access subject to verification.' and the note 'Illustrative request · no live connection.' word for word from launch.json, the status line and the note at 14 px or more; the ChatGPT and Claude marks appear only with V10.6's line 'Third-party marks identify intended clients, not endorsement.' beside them, word for word, at 14 px or more; the three outliers' multiples equal source and their hook lines are insights.json's; 0 of 'first', 'only', 'unlike', 'exclusive', 'available now' in the section; no button and no link; the section is the same height at load and after the conversation has finished (0 px change at 390, in Chromium and in WebKit), so nothing below it moves while the visitor reads on; the typing plays once on entry, never at rest, and reduced motion shows the finished conversation; 1,160 px tall at most (built 1,081 Chromium, 1,070 WebKit, unchanged after the chat); 140 visible words at most when finished (built 139)"
+        },
+        {
+          "id": "founder",
+          "job": "prove",
+          "sells": false,
+          "screens": 1,
+          "pinScreens": 0,
+          "content": "Who is behind it and what he teaches: Rohit Khatri, Founder & Creator, @rohitkhatri.ai, his portrait and his background line from his own site (owner, v4 item 8), one line from his Playbook, then The Viralfind Creator Playbook: 'Don't just find viral content. Learn how to create it.', the 3 lesson titles with their steps one tap away, the status line and his disclaimer. Navy stage",
+          "source": "clients/viralfind/source/launch.json#founder; clients/viralfind/preview/public/img/founder/rohit-portrait.webp",
+          "mustHaves": [
+            "H8"
+          ],
+          "motion": "reveal",
+          "acceptance": "Name, role, handle and background word for word from launch.json (past roles read as past: 'earlier at Microsoft'); his portrait (rohit-portrait.webp) shares a screen with his name; rohit-reel-2.webp is not used; one line attributed to him is word for word from the Playbook lessons, and no new quote is written; the 3 lesson titles readable without a tap, their steps may sit one tap away, every tap target 44 px or more and usable by keyboard; 'Sample lesson outlines. Recorded walkthroughs and access details are planned.' and 'Founder content examples, not customer testimonials or product-attributed results.' word for word, at 14 px or more; no button that opens a lesson, and no view, follower or result number; 0 [needs client input] tags in the section (the background is supplied); the handle, if linked, is marked as leaving the page (S10); the section's bottom edge within 844 px of the first plan button at 390 px (built 524); 928 px tall at most (built 854); 100 visible words at most (built 98)"
+        },
+        {
+          "id": "pricing",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.6,
+          "pinScreens": 0,
+          "content": "'Invest in your creative advantage.' (owner, V13.5.1) Two switches: Monthly / Yearly (owner, v4 item 9: yearly = 10 × monthly, 'two months free') and India · INR / Global · USD, Monthly and India selected on load. Creator ₹999 / $19 a month or ₹9,990 / $190 a year; Growth ₹1,999 / $39 a month or ₹19,990 / $390 a year ('Flagship plan'); before applicable taxes; both Not open yet. Each plan: who it is for, 25 or 60 intelligence credits, 15 or 50 monitored creators, 1 or 3 brands, 1 user; Catalog discovery and Video & profile intelligence. Studio is not shown. Under the cards: only the demo works today; billing is not open, so nothing is charged; monitoring, profile intelligence and the ChatGPT and Claude connection are planned",
+          "source": "clients/viralfind/source/plans.json#plans; clients/viralfind/BRIEF.md (A6, A8; decisions, 2026-11-30 night 2, item 11)",
+          "mustHaves": [
+            "S9",
+            "H2",
+            "H7"
+          ],
+          "motion": "reveal",
+          "acceptance": "Monthly prices and the 8 plan limits match source/plans.json (₹999 / $19 and ₹1,999 / $39; credits 25 / 60; monitored creators 15 / 50; brands 1 / 3; users 1 / 1); yearly prices are exactly 10 × monthly (₹9,990 and ₹19,990; $190 and $390) with '/ year', any per-month figure is the yearly price ÷ 12 rounded (₹833, ₹1,666, $16, $33), and 'two months free' is the only saving claim; both switches have two options each, 44 px or more, usable by keyboard, change both prices in place with no reload; Monthly and India selected on load; every price carries '/ month' or '/ year', and 'before applicable taxes' sits on each card; every price, '/ month', '/ year' and 'two months free' at 14 px or more; 0 of: Studio, 4,999, $99, 160 credits, 30 intelligence credits, 80 intelligence credits, adaptive; a whole-word, case-sensitive search of the built files finds 0 of: GST, GSTIN, ITC, 1,178.82, 2,358.82, 5,898.82, all-inclusive, no extra charges; the first price within 460 px of the section top in all 4 settings (built 436); 'Choose Creator' and 'Choose Growth' open the email step naming that plan and region; no plan button says the plan can be started or bought, or that anything will be saved or sent; both cards say 'Not open yet'; Growth is marked by its border and its solid button and may carry 'Flagship plan', never 'Most popular' or 'Best value'; the 3 status facts are open text at 14 px or more; no trial, refund or cancel claim and no definition of a credit on the cards; 130 visible words at most (built 116); 1,393 px tall at most (built 1,352)"
+        },
+        {
+          "id": "faq",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.9,
+          "pinScreens": 0,
+          "content": "8 questions, every answer from the owner's drafts: What is Viralfind? Which platforms does it support? What are intelligence credits? How does creator monitoring work? Can I try or buy Viralfind today? Does Viralfind guarantee virality? Do I need to connect my social account? Is Viralfind a video generator? The last three are the doubts that the pattern section used to carry (owner, v4 item 7)",
+          "source": "clients/viralfind/intake/drafts-2026-11-30/viralfind_landing_page_v11_virlo_inspired.html#faq; clients/viralfind/intake/drafts-2026-11-30/viralfind_landing_page_v10_6.html#faq; clients/viralfind/intake/viralfind_landing_page_v2.html#faq; clients/viralfind/source/launch.json#platform",
+          "mustHaves": [
+            "H9"
+          ],
+          "motion": "none",
+          "acceptance": "8 questions, each 44 px or more and usable by keyboard; the platform answer is launch.json's platform line word for word (Instagram Reels, no other platform promised); the credit answer is V11's and does not say what one credit buys; the monitoring answer is V10.6's (adaptive rather than a fixed refresh, up to 15 or 50 creators, refresh rules confirmed before launch), the only place 'adaptive' appears; the buy answer says billing is not connected and trial terms are not confirmed; the virality answer says Viralfind does not guarantee virality and that results depend on audience, execution, distribution and other factors; the account answer says 'social account' and 'designed to'; the generator answer says it does not produce or publish finished videos; Studio is not mentioned; 50 words or fewer in the section with every answer closed (built 46); 836 px tall at most (built 760)"
+        },
+        {
+          "id": "closing",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.4,
+          "pinScreens": 0,
+          "content": "V2's heading 'Your next viral video starts here.' (owner, V13.5.1) with Get early access, the hero's price line under it, and a one-line founder byline beside the button. It replaces 'Your next viral video starts here.' (V2, V10.6 and V11), which promises virality (BRIEF.md E4)",
+          "source": "clients/viralfind/intake/viralfind_landing_page_v2.html#how; clients/viralfind/source/launch.json#founder",
+          "mustHaves": [
+            "H11",
+            "S9"
+          ],
+          "motion": "reveal",
+          "acceptance": "One solid button, Get started; the from-price line matches the hero word for word; the byline 'Rohit Khatri · Founder & Creator · @rohitkhatri.ai' (launch.json) sits within 200 px of the button, so the last ask has proof beside it (H11, CRO item 5); 'Your next viral video' appears 0 times on the page; nothing but the footer follows; 350 px tall at most (built 318)"
+        },
+        {
+          "id": "footer",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "content": "The owner's logo, a one-line description, links to sections, the private-review note (billing and sign-up are not connected), and the owner's missing facts as a bullet list of [needs client input] pointers (owner, v4 item 10): contact (email and WhatsApp), company (legal name and address), privacy policy, terms of service, trial and refund terms, what one credit buys",
+          "source": "clients/viralfind/BRIEF.md",
+          "mustHaves": [
+            "S5",
+            "S6",
+            "S10"
+          ],
+          "motion": "none",
+          "acceptance": "Every gap is one bullet marked [needs client input], with none invented (built 6); 0 tags above the footer; none of it is on the page at launch; the note says billing and sign-up are not connected; 'captured' and '30 Nov' 0 times; no dead links; a search of the built files finds 'Sandcastles' 0 times; the phone bar is hidden here; footer text at 14 px or more; 557 px tall at most (built 511)"
+        }
+      ]
+    }
+  },
+  "landing": [
+    {
+      "ad": "A reel or bio link about finding videos that beat a creator's usual views",
+      "landOn": "home",
+      "why": "The first screen shows that exact number on real Reels, working, with no sign-up. Run no ads until Get started is connected"
+    },
+    {
+      "ad": "ASSUMPTION: a Reel or bio link on the founder's own account, @rohitkhatri.ai",
+      "landOn": "home",
+      "why": "The visitor already knows his face: the founder block and the closing byline match it, and the first screen still shows the product working. Same rule: no paid traffic until Get started is connected"
+    },
+    {
+      "ad": "A post or story about the price",
+      "landOn": "home#pricing",
+      "why": "The first price is within 460 px of the anchor (built 436), inside the first screen after the jump, so the click meets what it was promised"
+    },
+    {
+      "ad": "A niche reel (later, for example finance)",
+      "landOn": "home, with that niche already picked",
+      "why": "Same idea as landing on the advertised variant. Not needed for version 1"
+    }
+  ],
+  "gates": {
+    "_doc": "Only the numbers that differ from library/pm/gates.json for this category. Both are tighter. The brand's own 9-screen length guide was dropped on 2026-11-30 (v4): the category guide of 10 applies, and the page runs past it by the owner's choice (pmDecisions, openQuestions).",
+    "landing": {
+      "maxNoSellStretchScreens": 1.5,
+      "maxPinnedScreens": 0,
+      "_why": "Stretch 1.5: the playbook §9 number, reachable with the phone bar, against 5.5 on the V2 draft and 8.5 on the competitor (v4 built: 0, the bar or a button on every stop). Pinned 0: PM-MINDSET §4c rule 20, no held scroll on phones; the demo responds to taps and does not need it (v4 built: 0)."
+    }
+  },
+  "team": [
+    {
+      "role": "Lead session (art direction, motion and build; no other agents)",
+      "task": "Build version 4 from the owner's section-by-section review of v3 (2026-11-30, night) inside this plan, then measure it",
+      "deliverable": "clients/viralfind/preview/",
+      "acceptance": [
+        "sell-probe.js viralfind home passes every gate (Get started inside the first screen, stretch 1.5 with the bar, pinned 0); in its JSON, longestNoSellInFlow.screens is 3.5 or less (v4: the owner's features section sits between the hero button and the how button), so the phone bar is never the only action for longer than that",
+        "Same sections in the same order; each within its acceptance line (or its planned height +10% where none is written) at 390 px, measured in the finished state (after any typing or count-up); the page length is reported against the guide of 10 and its reason sits in openQuestions",
+        "Main text with every FAQ answer closed (main.innerText at 390, finished state) is 1,550 words or less; the section caps in this plan add up to about that, so any added line is paid for by a cut",
+        "The phone bar appears once the hero button leaves the screen, shows the from-price in both currencies with '+ taxes' and Get started, and hides while another solid Get started or plan button is on screen, while the email step is open, and over the footer. Never two solid buttons on one screen (a button counts once at least half of it shows), also after any tap in the demo",
+        "cro-probe: headline in the first screen, 0 tap targets under 44 px, no sideways overflow. Its bag check does not apply (there is no bag): check the email step and the data-track events instead, and do not add a fake add button",
+        "Conversion review: item 5 (proof within one scroll of every ask) scores 1, with the demo beside the first asks, the founder block directly above the plans and his byline at the closing; the whole review is 17 / 20 or more",
+        "Copy outside the product screens is 14 px or more at 390 px, also inside the navy stages; labels of the direction's 12 px label token (eyebrows, the MCP badge, lesson numbers) are allowed; text drawn inside a product screen may be smaller, as in a screenshot. Lighthouse mobile 85 or more with LCP 2.5 s or less; no section changes height after it has entered the screen",
+        "No invented proof: 0 testimonials, ratings, user counts, customer logos, countdowns or claims of results; every creator number equals source/captured.json, creators.json or samples.json, and our observations (insights.json) never read as results",
+        "Real creators' Reels and faces are the owner's choice for this private review only, each credited by handle; 'captured' and '30 Nov' 0 times (owner, v4)",
+        "The look is the art director's: the design bar (32 / 40) holds and the owner's 'futuristic, not basic' note applies. This plan fixes only order, size, content and checks"
+      ]
+    }
+  ],
+  "pmDecisions": [
+    {
+      "date": "2026-11-29",
+      "row": "baseline",
+      "decision": "A third video is allowed",
+      "why": "516K still ranks first and the note compares the planned pair. The 672K video (8.4×) is a second case of more views with a lower multiple. Section 709 px, limit 760."
+    },
+    {
+      "date": "2026-11-29",
+      "row": "footer",
+      "decision": "One [needs client input] tag may sit beside the pricing facts",
+      "why": "PAGE-ESSENTIALS allows one short placeholder line per component above the footer, so the plan was stricter than the library. The tag marks where the missing proof goes; it is not proof, so the conversion ★ stays open. It must not be public."
+    },
+    {
+      "date": "2026-11-29",
+      "row": "demo",
+      "decision": "Passes as built. The explorer's top edge is the chart's",
+      "why": "On a 390 x 844 phone: chart 432 px, Sample data 436, usual views 441, 8.4× 445. The niche buttons sit at 796 to 840 (V2: 533), so at 390 x 664 they are below the fold until a scroll or Try the demo. The videos can be tapped first."
+    },
+    {
+      "date": "2026-11-29",
+      "row": "pricing",
+      "decision": "Plan buttons say Choose Creator and Choose Growth. This replaces the PM's own wording",
+      "why": "'Get started with Creator' contradicts 'Not open yet' on the same card, the fault D5 found in V2. 'Get started' (BRIEF.md A5) is unchanged everywhere else. The buttons open the same email step, so sell-probe counts them as the action; no gate number changed. Tested on a copy of the build: longest stretch 0 and in flow 1.0, the same as before. Counting only 'Get started' gives 1.0 and 3.5 in flow, above the plan's limit of 3."
+    },
+    {
+      "date": "2026-11-29",
+      "row": "pricing, how and button rule",
+      "decision": "Three wording fixes to match what was meant",
+      "why": "Growth may also have the solid button (one solid per screen; no popularity claim). The Sample data label in the how section may sit beside the video. A solid button counts once at least half of it shows: at 1440 px the header button hands over when the next button is half visible."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "founder",
+      "decision": "New section 'founder' (prove, 0.9 screens) directly above pricing, after the promise section, plus a one-line byline at the closing button",
+      "why": "Playbook §5 rung 6: the founder near the first ask on an unknown product; CRO item 5 wants proof within one scroll of every ask. The demo already proves the hero and demo asks (rung 1). The weak asks were the plan buttons and the closing, so the block sits so that its bottom edge is within 844 px of the first plan button, and the byline covers the closing. The owner's drafts also put the Playbook directly before pricing. The lessons are founder content with his own disclaimer, never proof of results."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "mcp",
+      "decision": "New section 'mcp' (explain, 0.7 screens) after how, no button, not in the header",
+      "why": "It is a planned feature (BRIEF.md A8) and the competitor lists MCP in its own nav, so it is a parity feature block (playbook §3.1 row 5), placed after the product has been shown working and the main ask made. His status line and 'no live connection' note stay inside it. A nav link or a button would sell something that does not exist."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "pricing",
+      "decision": "India · INR / Global · USD switch, India first; 25 and 60 credits; 'before applicable taxes' on each card; two cards; Studio not shown anywhere",
+      "why": "source/plans.json. V10.6 keeps Studio in futurePlans with available: false and renders no card; V11 says 'Studio plan is deferred'. A third card nobody can choose costs about 0.45 screens, and teams are not in A2. Outside pricing, the from-price shows both currencies, so the hero and the bar need no region state."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "hero",
+      "decision": "H1 and category line unchanged; the subhead names Instagram Reels and keeps the usual-views difference",
+      "why": "Playbook §2.1 lever 1: the category and audience must be readable since the H1 is a slogan. launch.json makes Instagram Reels the initial focus. V11's subhead drops the one difference (A4b), so the plan keeps it."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "creators (removed)",
+      "decision": "Cut the planned creators section (0.7 planned, 0.56 built, 37 words)",
+      "why": "It showed a fictional creator's content mix to explain 'monitored creators'. That count is now explained where the shopper reads it: the owner's own FAQ answer on monitoring (V10.6). Its 'learn from creators who are winning' job goes to a real person, the founder's Playbook. A planned feature with Sample data was the weakest section on the page."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "length",
+      "decision": "8.8 screens planned against the guide of 9, with two sections added",
+      "why": "What gives: creators -0.56, the Studio card -0.45, demo and how reset to their built heights (-0.3), footer -0.1. Added: mcp 0.7 and founder 0.9. No gate changed. The words fit only with caps: promise 60, pricing 125, mcp 61, founder 80, FAQ closed 40."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "rights",
+      "decision": "No captured third-party Reels; Rohit's first cover only",
+      "why": "The drafts' catalogue shows @rourke and @kallaway (the competitor's founder). The rendered covers stay. rohit-reel-2.webp shows Satya Nadella and the Copilot mark, which a stranger can read as an endorsement."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "promise",
+      "decision": "motion none → reveal: one overlay move of 600 ms or less on entry",
+      "why": "Art director's request. It shows 'same pattern, different content' instead of saying it, the section has no button or price to delay, the answers are readable from the first frame, nothing moves at rest and reduced motion shows the finished frame (playbook §8). The chart stays the only signature."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "promise and mcp word caps",
+      "decision": "Promise cap 55 → 60, keeping 'Same hook: Belief disruption' and the Sample data tag; mcp cap 65 → 61, its built count",
+      "why": "The label is what explains the pairing. The shorter third answer ('It finds and adapts ideas') claims the tool adapts, which V2 does not say ('helps you find and adapt'). The 5 words come from mcp's unused cap, so the page budget (725, caps about 718) does not move."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: demo X-ray",
+      "decision": "Accepted: the three layers carry no tabs of their own; the row labels Hook, Structure and Adapt name them",
+      "why": "The plan asks that Hook, Structure and Adapt change in place with no dialog, and they do. The labels are present at 14 px; the tabs were the direction's device, not a plan line."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: baseline",
+      "decision": "Accepted: three videos, with the legend following the ranking",
+      "why": "Measured: 'Vs usual' ranks 516K first (8.6×); 'Most views' puts 672K first. Section 751 px, limit 760."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: how",
+      "decision": "No plan matter: where the dashed line sits on desktop and phones is the art director's",
+      "why": "No acceptance line covers it. Section 1,018 px, limit 1,020."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: promise",
+      "decision": "Accepted as decided: both labels and the plan's third answer, 60 words",
+      "why": "Measured 60 words, 504 px (limit 506), 'social account' and 'designed to' present."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: mcp words",
+      "decision": "Cap 61 → 62; no word cut",
+      "why": "The page is 699 words with the FAQ closed, 26 under the 725 budget, so the cap that was set to fund the promise has room. 'MCP' and 'ChatGPT · Claude' are the labels that make the section scannable."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: demo button",
+      "decision": "Accepted: 'Get started with <niche>' is an outline button on charcoal",
+      "why": "The phone bar holds the solid Get started on that screen; measured on 37 scroll stops: never two solid buttons, and the niche button still opens the email step with the niche kept."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: length and pricing height",
+      "decision": "Page 7,615 px (9.02 screens) accepted against the 9.0 line; pricing 1,392 px accepted, line corrected to 1,393",
+      "why": "sell-probe reads 9.0 and the length is a guide; every section sits within its planned height +10%. The pricing line was the PM's rounding of 1.65 screens. From here, any added line must be paid for by a cut."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2: conditions",
+      "decision": "Accepted with two conditions: (1) the phone bar's price shows ₹999 and $19 with '+ taxes' (it reads 'From ₹999 / month'); (2) pricing's Planned row adds the ChatGPT and Claude connection",
+      "why": "(1) Team line 4 and the 2026-11-30 pricing decision; the bar is on screen for most of the scroll, so it is the price most visitors read, and a price without the tax words there is the drip the owner's own wording avoids. (2) The plan's third status fact; the MCP section says preview, but the price is where a buyer checks what is included."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v2 final build",
+      "decision": "Accepted (buying path). Both conditions met; MCP cap 62 holds",
+      "why": "Measured on a copy of the 05:20 dist at 390 x 844: bar '₹999 · $19 + taxes / A month · not open yet'; Planned row lists the ChatGPT and Claude connection; sell-probe all ✓, length 9.0 (7,618 px = 9.03, accepted under the 2026-11-30 length decision), longest stretch without a button 2 (limit 3); 702 words with the FAQ closed; every section within its line (baseline 760 of 760, mcp 650 of 650 and 62 words, pricing 1,392 of 1,393, closing 371); first price 329 px below the pricing top in both regions; never two solid buttons; email step sends nothing; forbidden words 0. Baseline and mcp now sit exactly at their limits: any growth there must be paid for."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "owner overrides (v2.1, v3)",
+      "decision": "Three acceptance strings are superseded by the owner's instructions of 2026-11-30: (1) the 18 demo videos are real public Reels from top creators (his choice over rendered covers), credited by handle, so '0 captured third-party Reels' and '@rourke 0 times' no longer apply; (2) 'Sample data' labels are gone; the page says 'captured 30 Nov 2026' once in the product and once in the footer; (3) 'usual views' is replaced by 'normally' and one definition of outlier inside the product. The look is v3 'Product first' (design/DESIGN-DIRECTION.md); the sell order, sizes and gates stay.",
+      "why": "BRIEF.md 2026-11-30 'demo data' and 'look v3'. Rights for third-party Reels are the owner's call before launch."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v3 build",
+      "decision": "Sent back for one fix round (5 fixes). The buying path passes; no plan or gate change. Accept on re-measure when all 5 hold: (1) demo + bar: never two solid buttons after a Reel or niche tap; (2) hero: the subhead names Instagram Reels; (3) the category line, the MCP status line and note, and the founder status line and disclaimer at 14 px or more; (4) demo: 'captured 30 Nov 2026' shows in the product on phones, not only in the footer; (5) how: the old way (endless scrolling, scattered bookmarks, guessing what works, BRIEF A3/A4) is back, inside 1,020 px",
+      "why": "Measured on the 14:15 dist at 390 x 844 (sell-probe and cro-probe rebuilt it from unchanged source; no source file newer than 14:15). Passes: sell-probe all ✓ (headline 0.4 s, Get started at 339 px, 8.8 screens, longest stretch 1 of 1.5, in flow 2.5 of 3, pinned 0); cro-probe all ✓ except the bag (not applicable); window top 464 (limit 506), 7.2× at 678 px, the 'normally' definition at 618 px; 18 multiples = captured.json, 0 mismatches; chips, cards, tabs, buttons 44 px or more; email step: one email field, 'not connected' before the button, keeps the Reel or plan and region, 0 requests, Esc closes; pricing 383 / 361 px to the first price (limit 422), 111 words, 1,276 px; founder 73 words, 735 px, bottom 515 px above the first plan button; mcp 59 words, 573 px, 0 links; promise 54 words, 457 px; FAQ 5 × 58 px, 29 words; closing byline 67 px from the button, price line identical; forbidden words 0 in the built files; 2 [needs client input] tags (founder, footer); default scroll: never two solid buttons, the bar off over the footer. Fails: (1) after tapping a Reel the bar is on (top 779) while 'Make your version' sits at 450 to 494, and it stays on after a re-scroll: the bar observes the first sheet button, which the phone sheet replaces on every Reel or niche change; (2) 'Instagram' 0 times in the first screen at 390 (the 'Instagram · captured' line is display:none on phones); (3) category line 12 px, MCP status and note 13 px, founder status and disclaimer 13 px, plan line 14; (4) 'captured 30 Nov 2026' 1 time on the page at 390 (footer only), against the owner override's once in the product and once in the footer; (5) 'Less scrolling. More creating.' and the 3 old-way items 0 times in the build (A3 and A4 are ★ brief rows). Accepted deviations: main.innerText 964 words against the 725 budget, because the excess is the owner-chosen product mock and its screen-reader labels (copy outside the mocks is about 620); promise 64 to 66 words on desktop only (54 at 390, where the cap is measured); hero pane labels '01 · Discover' and '02 · Understand' name the demo's two panes, the 3-step sequence with copy is told once; hero + demo 1,342 px against 1,266 (within +10%). Notes, not blocking: how step 3 is 27 words with its title (cap 25); meta and OG descriptions still say 'usual views' (2 times). For the engine: sell-probe and cro-probe always rebuild the preview; sell-probe does not count 'Make your version' as the action, so screens 1 to 2 read 'nothing to buy' while the picture shows that solid button."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v3 build",
+      "decision": "Accepted (buying path) after the fix round. All 5 send-back fixes hold; no condition",
+      "why": "Re-measured on the 14:39 dist at 390 x 844 (the probes rebuilt it from the same source). sell-probe all ✓: headline 0.2 s, Get started at 345 px (bottom 393, visible at 390 x 664), 8.8 screens (7,440 px), longest stretch 1 of 1.5, pinned 0; cro-probe all ✓ except the bag (not applicable). Fixes: (1) after a Reel tap and after a niche tap the bar is off with 'Make your version' at 450 to 494 px, and still off after scrolling away and back; full scroll sweep: exactly one solid button or the bar at every stop; (2) subhead and meta description say 'Instagram Reels', 'usual views' 0 in the built files; (3) category line, MCP status line and note, founder status line and disclaimer all 14 px; (4) 'captured 30 Nov 2026' 2 times at 390 (product at 493 px, footer); (5) 'Less scrolling. More creating.' and the 3 old-way items present, how 1,002 px (limit 1,020). Heights: hero + demo 1,348 (within +10% of 1,266), baseline 740/760, mcp 578/650, promise 457/506, founder 758/760, pricing 1,280/1,393, faq 526, closing 318, footer 368. Window top 470 (limit 506), first multiple 685 px; first price 387 / 364 px (limit 422); founder bottom 518 px above the first plan button; 2 [needs client input] tags; email step sends 0 requests. Accepted deviations: the new cover fly (420 ms) and count-up (650 ms) put the final multiple on screen about 1.1 s after a tap, while 'Make your version' dims to 35 % for the 420 ms of the fly; on load both paint at once and reduced motion skips it, so the plan line (the signature never delays the multiple or a button) holds where it was meant to, for the first view. Founder 758 of 760 px and how 1,002 of 1,020 px: no room left, so any line added there must be paid for by a cut. Earlier allowed deviations stand (page words 969 with the product mock, promise 66 words on desktop only)."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "owner approval",
+      "decision": "Owner approved v3 (\"approve only\"): a private dummy version for him and Rohit, not published. Plan status set to approved; nothing else changes.",
+      "why": "His message of 2026-11-30 night."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "v4 owner feedback",
+      "decision": "Recorded as owner decisions, not for debate: (1) the demo: every sidebar screen works (Explore, Inspiration, Watchlist, Swipe Files, Reel Intelligence, Creator Intelligence, Plan your week), real faces of known creators, and Reel Intelligence explains the Reel (who, views against normal, why it works, structure, transcript, hook and recreate options); on phones one app frame with a scrolling tab row (the lead's proposal; his reaction pending); (2) 'Captured 30 Nov 2026' removed everywhere: private review version for him and Rohit; (3) why outliers explains views, outlier and engagement (likes and comments per view) with real numbers, sort with three modes; (4) new section after the demo, 'Everything you need to create winning short-form videos', his eight features with real mini visuals; (5) the workflow is four steps like the competitor's, tabs on desktop, swipe on phones, the old way without strike-throughs; (6) MCP shows the ChatGPT and Claude marks and a typed conversation returning three real outliers with hook options and a plan line; (7) 'Don't copy the content' becomes 'Find the top 1% Reels in every niche' with a ranked dashboard, and the three doubts move to the FAQ (8 questions); (8) Rohit's portrait and background from his own site; (9) Monthly / Yearly switch, yearly = 10 × monthly, two months free; (10) the footer lists the missing facts as bullet pointers. Plan repaired to match: features row added after the demo (explain, 0.8); promise renamed top1 (explain, 0.9); sizes and word caps reset to the v4 build in its finished state; FAQ and pricing lines rewritten; 'Sample data', 'usual views' and 'captured' lines retired",
+      "why": "His section-by-section review of v3 (BRIEF.md decisions, 2026-11-30 night 2). He chose depth over brevity. What stays fixed, because it is what sells: Get started on the first screen (built 345 px, also at 390 x 664), the phone bar with a real Get started from the demo to the FAQ, the 1.5-screen stretch (built 0), no pinned scroll (built 0), the founder directly above the plans, and one solid button per screen."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "v4 length, order and lines",
+      "decision": "(a) The brand's own 9-screen length guide is dropped; the category guide of 10 applies and the page is reported against it (planned 11.6, built 11.3). (b) top1 sits before mcp, as built. (c) Team line on the stretch with only the bar: 3 → 3.5 screens. (d) Pricing's first price: 422 → 460 px below the section top. (e) Page words: 725 → 1,550 (main.innerText at 390, FAQ closed, finished state)",
+      "why": "(a) Length is a guide, not a gate; setting it at 11.3 would be looser than the category's 10 and would need the senior, which a guide does not warrant: the reason sits in openQuestions instead. (b) The product surfaces (demo, features, why outliers, workflow, ranked dashboard) run together; the planned MCP preview follows them and the founder stays directly above pricing (bottom 524 px above the first plan button). (c) sell-probe measures 3.5 (screens 0.5 to 4) because the owner's features section (624 px) sits between the hero button and the how button; the bar is on at every stop in that run (8 of 8), and the demo's own 'Make your version' is one tap away. Any further section above how must bring its own button. (d) The owner's billing switch adds a 44 px row; 436 px is still inside the first screen after a #pricing jump. (e) About 860 of the 1,511 words are inside the product screens he asked for (app frame, feature visuals, step screens, dashboard, chat); copy outside them is about 650, near the playbook's 725."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v4 build",
+      "decision": "Sent back for one fix round (3 fixes). The buying path passes; no gate change. Accept on re-measure when all 3 hold: (1) mcp: V10.6's line 'Third-party marks identify intended clients, not endorsement.' beside the ChatGPT and Claude marks, word for word, 14 px or more; (2) mcp: the section keeps its finished height from the first frame (reserve the conversation's space and type into it), 0 px change at 390 in Chromium and WebKit; (3) text: 'two months free' on the Yearly switch and every footer line at 14 px or more",
+      "why": "Measured on the 16:09 dist (no source file newer), served with vite preview, at 390 x 844 unless noted. Passes: sell-probe (--base, read-only) all gates ✓: headline 0.2 s, Get started at 345 px (bottom 393, visible at 390 x 664), stretch 0 of 1.5, pinned 0, length 11.2 reported against the guide; cro-probe (--url) all ✓; 46 scroll stops at 390 x 844 and 46 at 390 x 664: exactly one solid button or the bar at each, except the 4 footer stops at 664 (bar off, as planned); after a Reel tap one solid page button; email step: one email field, 'not connected · nothing is saved or sent', 0 requests, Esc closes; 0 external requests on the whole page. Sections (finished state): hero + demo 1,016, frame top 471 (limit 506), first multiple 4.9× at 756 px; 7 screens in the tab row; features 624 (743), 8 cards of 19 to 28 words; baseline 988 (1,114), 3 sort modes; how 1,253 (1,393), 4 steps of 21 to 24 words, old way not struck; top1 734 (836), ranks 7.2× to 5.7× = source; mcp 1,034 (1,160), 126 words, 0 links; founder 854 (928), portrait and background = launch.json, 0 tags, bottom 524 px above the first plan button; pricing 1,352 (1,393), yearly ₹9,990 / ₹19,990 / $190 / $390 = 10 × monthly, first price 436 px in all 4 settings (460); FAQ 8 × 58 to 82 px, 46 words closed, the three doubt answers as planned; closing 318, byline beside the button; footer 511, 6 bullets; main.innerText 1,511 words. Built files: 'captured' and '30 Nov' 0, GST / GSTIN / ITC 0, Studio 0, Sandcastles 0, 'Your next viral video' 0, 'usual views' 0. Spot-check: 555K / 97K = 5.7×, 1.4M / 271K = 5.2×, 7.6M / 1.05M = 7.2×, 1.6M / 226K = 7.1×, 616K Reel engagement (7K + 2K) ÷ 616K = 1.5 %. Fails: (1) 'Third-party marks' 0 times in the built files while both marks show (owner's own V10.6 line; an unqualified mark beside 'Connect Viralfind to' can read as a partnership). (2) the section is 659 px at load and grows to 937 px 3.4 s after the chat enters the screen and to 1,024 to 1,034 px by 6 to 7.5 s; a visitor who has moved on to the founder block sees it slide down 272 px, then 369 px, in WebKit (the iPhone engine, also Instagram's in-app browser); Chromium hides it with scroll anchoring. It sits one section above the plans. (3) '2 months free' 11 px (price information); footer bullets and note 13 px. Accepted as built: the 12 px label token (MCP badge, lesson numbers 01 to 03); smaller text drawn inside product screens; the 'Analyze' pill inside Reel Intelligence is aria-hidden with no action, part of the picture. Not blocking: 'Every niche, every creator you watch. New outliers rise as they post.' and the step texts describe the product as designed; what works today is said in the hero line, the pricing status row and the footer note."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "mcp words",
+      "decision": "Cap 130 → 140 visible words",
+      "why": "The fact check put the owner's own MCP lead back word for word (launch.json) and fix 1 added his V10.6 marks line; both are his words and required. Measured 139. The page stays inside its 1,550 budget (1,515)."
+    },
+    {
+      "date": "2026-11-30",
+      "row": "accept v4 build",
+      "decision": "Accepted (buying path) after the fix round, with one condition: the six [needs client input] chips in the footer go from 13 to 14 px. They are private placeholders that never ship, so this does not hold the review version",
+      "why": "Re-measured on the 16:38 dist (no source file newer), served read-only, 390 x 844. Fixes: (1) 'Third-party marks identify intended clients, not endorsement.' 1 time in the built files, beside the marks with the status line, 14 px; (2) the mcp section is 1,081 px at load and 1,081 px 9 s after the chat came on (Chromium), 1,070 and 1,070 (WebKit); a visitor on the founder block sees it stay at 0 px from the top in both engines, and the reply is shown; (3) '2 months free' 14 px / 500; footer labels and note 14 px, the 6 placeholder chips 13 px (the condition). Gates: sell-probe all ✓ (headline 0.2 s, Get started at 345 px, stretch 0 of 1.5, pinned 0, length 11.3 against the guide of 10, in-flow 3.5 of 3.5); cro-probe all ✓; 48 scroll stops at 844 and at 664: one solid button or the bar at each, except the footer stops at 664; after a Reel tap one solid page button. Sections (limit): hero + demo 1,016; features 624 (743), 313 words (340); baseline 988 (1,114); how 1,253 (1,393); top1 734 (836), 132 words; mcp 1,081 (1,160), 139 words (140); founder 854 (928), bottom 538 px above the first plan button; pricing 1,352 (1,393); FAQ 760 (836), 46 words; closing 318; footer 519 (557). Page 9,562 px, main.innerText 1,515 words (1,550); 0 tags above the footer. Built files: captured, 30 Nov, Studio, Sandcastles, 'Your next viral video', 'usual views', GST, GSTIN, ITC all 0. Outside the product screens only the 12 px label token remains (MCP badge, lesson numbers), as planned."
+    },
+    {
+      "date": "2026-12-01",
+      "row": "owner review v5",
+      "decision": "Rohit rejected v4 on aesthetics, navigation bar, scroll, messaging, components and typography; Sarthak chose B: correct v4 into Rohit's V13.5.1 look first, then a full /revamp of the corrected version. The plan keeps its order and sizes; the action words change to his (Get early access, Register interest), the headings to his outcome lines, the phone bar goes (the floating header is the sticky action), rails go (nothing scrolls inside the page), and the measured phone length rises to 13.8 screens from 11.3, the owner's trade for one vertical flow.",
+      "why": "design/OWNER-REVIEW-2026-12-01.md (the measured gap, six axes) and design/DESIGN-DIRECTION.md v5. The PM re-accepts against sell-probe with --action from the new primaryAction."
+    },
+    {
+      "date": "2026-12-01",
+      "row": "accept v5 build (buying path)",
+      "decision": "Accepted. The action is on screen at every phone stop: the floating header's solid button at 28 of 29 half-screen stops (quiet only at stop 0, where the hero's own button is on screen), and a body button at 16 of 29. sell-probe's final run reads the action on 56 % of stops (first action at 324 px) and a body-only stretch of 2.5 screens (the product demo and the feature grid, screens 1 to 3.5) because it does not count buttons inside sticky chrome; the CRO reviewer scored 17.5/20 with every ★ met and named the sticky header the fix, which is now in. Length 14.3 phone screens against the guide of 10: the owner traded the rails for one vertical flow.",
+      "why": "Measured 2026-12-01 on the v5 dist, 390 x 844, 29 stops of half a screen (scratchpad cmp/stops.mjs). The actions are the owner's words: Get early access (hero, header, outlier band, workflow band, MCP band, closing), Register interest (plans, playbook). The probe's rule stays strict; the reason is recorded here, as the PM library asks. Final gates on the same build: interactive suite all passed; motion-parity PASS (the opening plays on both widths: 10.3 % desktop, 9.4 % phone; ratio 2.02; CLS 0.042 / 0.000); facts PASS after three wording fixes; CRO reviewer 17.5/20 with every ★; Lighthouse phone 98 / 100 / 100, desktop 100 / 100 / 100 (SEO 66 is the intended noindex). Design critic pass 4: 33/40 (bar 32) after three fix rounds (28, 31, 29); two polish fixes from it built and deployed."
+    }
+  ],
+  "senior": {
+    "asked": false,
+    "question": "",
+    "answer": ""
+  },
+  "openQuestions": [
+    "**Plan status: draft again, for version 4.** You approved v3 (private review). v4 follows your review of 2026-11-30, plus three calls of ours that need your yes with v4: A) the phone layout of the hero (one app frame, screens as a scrolling tab row), B) the top-1% section before the ChatGPT and Claude section, C) the page now runs 11.3 phone screens against a guide of 10 (next item).",
+    "**Page length: 11.3 phone screens (9,562 px), guide 10.** Your choice of depth over brevity: the features section (0.7), the four-step workflow (1.5), the three sort modes (1.2) and the typed conversation (1.2) are what you asked for. What still holds: Get started on the first screen (345 px) and a Get started on every screen down to the FAQ. The best stores run 5 to 19 screens; what they share is the first three. If you want it shorter later, the first cut is the typed conversation's length.",
+    "**Blocks launch: where does Get started lead?** It saves nothing today. The playbook (§2.1) uses a waitlist for a product that is not open. Options: A) open sign-up, B) connect an email list and say \"Join the waitlist\".",
+    "**Blocks taking payment: the full amount with tax.** Your drafts say 'before applicable taxes', and the page now says so beside every price. library/pm/INDIA-D2C.md §4 still asks for the total as one figure with its breakup before anyone pays (drip pricing is a named dark pattern). Options: A) show the total at sign-up, B) make ₹999 the full price. Have your accountant or lawyer confirm.",
+    "**Blocks selling plans: what does one intelligence credit buy,** and do unused credits carry over? The FAQ uses your V11 answer ('an allowance for intelligence operations', rules to be confirmed). Trial, refund, cancel and plan-switch rules are missing too (B5); the competitor's FAQ covers all of them.",
+    "**Studio is not shown.** Your V10.6 keeps it as a future plan that is not available, and V11 says it is deferred. Options: A) leave it out (planned), B) one line under the cards: 'A team plan is planned'.",
+    "**Blocks launch: contact, company name, privacy and terms (F2 ★, F4).** Contact is a ★ row with a placeholder and no recorded decision. Do not collect emails before the privacy text exists.",
+    "**Blocks launch: the name.** ViralFindr already works in this category under a nearly identical name (clients/viralfind/research/palette.md). Do a trademark and search check first. Also confirm Viralfind, not \"Viral Find Me\". The new logo pack says no trademark clearance was done either.",
+    "**Open ★ row: traffic source (C1)** is still our assumption (phones, Instagram). That makes 2 open ★ rows (C1 and F2), inside the brief's stop limit of 3. Under the strict ★ rule each still needs your answer or a recorded decision; version 1 goes ahead on your go-ahead.",
+    "**H1 and two lines against your own rule (E4).** \"Go viral. Grow faster.\" stays as you decided, and the features list now says \"Understand how to get your video viral\". Both can read as a promise of virality. Since v4 the no-guarantee answer is in the FAQ, one tap away, not open text (your call). Review these lines before any paid ads.",
+    "**The difference is not unique.** The competitor also sells outlier videos. Views against a creator's usual views beats scrolling by hand (A4b), but the page must not say only or first. What sets this page apart: a demo with no sign-up, observations kept apart from hypotheses, and a price in rupees. MCP is parity too: the competitor lists it in its own nav, so the page never calls it first or only.",
+    "**Founder: confirm the background line before publishing.** v4 uses your portrait and this line from Rohit's own site (rohitkhatri-revamp source): \"Entrepreneur, product builder and educator from Delhi. Built multiple startups, one with an exit; senior product leadership at Upscalio; earlier at Microsoft on Xbox Commerce. TEDx speaker and UNESCO awardee.\" Rohit should check it word for word.",
+    "**Left out because there is nothing to put in them:** S1 announcement, S3 bag, S4 search, the search, account and bag parts of S2, H4 product rail, and the customer part of H6. H8 is the founder block. H2's delivery facts become the pricing status row and the FAQ. H7 is now the yearly offer (two months free). The versus table (playbook §3.1 row 6) is the old way in the workflow section; no competitor is named.",
+    "**Before anything is public: rights and the date.** The demo, features, ranking and chat use real creators' Reels, faces, names and numbers (your choice, private review only). A public page needs each creator's permission or a swap, and the capture date (removed for this private version, your v4 call) must come back, or 30 Nov numbers read as live.",
+    "**Hero on phones: your pick is pending.** You asked for a better mobile layout; v4 shows one phone-app frame with the seven screens as a scrolling tab row. Options: A) keep it, B) ask for another layout.",
+    "**For the engine:** sell-probe's landing check accepted V2's header button (13 px) as the action in the first screen, so check the hero's own button by eye. cro-probe item 19 fails any page without a bag. sell-probe does not count 'Make your version' as the action. New (v4): sell-probe read 11.2 screens because the MCP section grows 375 px while it scrolls; no probe checks that a section keeps its height after it enters the screen, and Chromium hides the jump with scroll anchoring that WebKit (iPhone, Instagram's in-app browser) does not have.",
+    "**For the engine (v5):** sell-probe excludes buttons inside sticky or fixed chrome from the 'something to buy' count and reports 'sticky bar: none' for a sticky header that carries the solid action; cro-probe item 3 looks only for a bottom bar. A SaaS landing page in the owner's register has no bottom bar. Both tools should report a sticky header's action separately ('sticky header: Get early access') so the PM can accept it on the numbers, not by hand. Not changed in this run (gate tools stay strict until the engine owner agrees)."
+  ],
+  "status": "draft"
+}

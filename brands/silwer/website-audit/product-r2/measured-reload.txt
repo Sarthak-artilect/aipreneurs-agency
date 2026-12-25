@@ -1,0 +1,55 @@
+silwer-active-ink-blue 390x844 drop 0.3: ✓ y 2593/2593 · lit drop/drop · now drop/drop · "2Heel-to-toe drop 5 mm" / "2Heel-to-toe drop 5 mm"
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+silwer-active-ink-blue 390x844 collar 0.5: ✓ y 2716/2716 · lit collar/collar · now collar/collar · "4Collar height 60 mm" / "4Collar height 60 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+silwer-active-ink-blue 390x844 heel 0.7: ✓ y 2840/2840 · lit heel/heel · now heel/heel · "6Heel spring 12 mm" / "6Heel spring 12 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+silwer-active-ink-blue 360x640 drop 0.3: ✓ y 2592/2592 · lit drop/drop · now drop/drop · "2Heel-to-toe drop 5 mm" / "2Heel-to-toe drop 5 mm"
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+silwer-active-ink-blue 360x640 collar 0.5: ✓ y 2715/2715 · lit collar/collar · now collar/collar · "4Collar height 60 mm" / "4Collar height 60 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+silwer-active-ink-blue 360x640 heel 0.7: ✓ y 2838/2838 · lit heel/heel · now heel/heel · "6Heel spring 12 mm" / "6Heel spring 12 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+silwer-active-ink-blue 1440x900 drop 0.3: ✓ y 3033/3033 · lit drop/drop · now drop/drop · "2Heel-to-toe drop 5 mm" / "2Heel-to-toe drop 5 mm"
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+silwer-active-ink-blue 1440x900 collar 0.5: ✓ y 3227/3227 · lit collar/collar · now collar/collar · "4Collar height 60 mm" / "4Collar height 60 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+silwer-active-ink-blue 1440x900 heel 0.7: ✓ y 3420/3420 · lit heel/heel · now heel/heel · "6Heel spring 12 mm" / "6Heel spring 12 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+silwer-ease-kohl-black 390x844 drop 0.3: ✓ y 2759/2759 · lit drop/drop · now drop/drop · "2Drop 4 mm" / "2Drop 4 mm"
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+silwer-ease-kohl-black 390x844 collar 0.5: ✓ y 2883/2883 · lit collar/collar · now collar/collar · "4Collar height 60 mm" / "4Collar height 60 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+silwer-ease-kohl-black 390x844 heel 0.7: ✓ y 3006/3006 · lit heel/heel · now heel/heel · "6Heel spring 10 mm" / "6Heel spring 10 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+silwer-ease-kohl-black 360x640 drop 0.3: ✓ y 2707/2707 · lit drop/drop · now drop/drop · "2Drop 4 mm" / "2Drop 4 mm"
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+silwer-ease-kohl-black 360x640 collar 0.5: ✓ y 2830/2830 · lit collar/collar · now collar/collar · "4Collar height 60 mm" / "4Collar height 60 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+silwer-ease-kohl-black 360x640 heel 0.7: ✓ y 2953/2953 · lit heel/heel · now heel/heel · "6Heel spring 10 mm" / "6Heel spring 10 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+silwer-ease-kohl-black 1440x900 drop 0.3: ✓ y 3033/3033 · lit drop/drop · now drop/drop · "2Drop 4 mm" / "2Drop 4 mm"
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+    stack:1.00 drop:0.00 collar:0.00 toe:0.00 heel:0.00 contact:0.00
+silwer-ease-kohl-black 1440x900 collar 0.5: ✓ y 3227/3227 · lit collar/collar · now collar/collar · "4Collar height 60 mm" / "4Collar height 60 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:0.00 heel:0.00 contact:1.00
+silwer-ease-kohl-black 1440x900 heel 0.7: ✓ y 3420/3420 · lit heel/heel · now heel/heel · "6Heel spring 10 mm" / "6Heel spring 10 mm"
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+    stack:1.00 drop:1.00 collar:1.00 toe:1.00 heel:1.00 contact:1.00
+all reloads match

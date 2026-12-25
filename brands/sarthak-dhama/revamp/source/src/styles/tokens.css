@@ -1,0 +1,43 @@
+/* Tokens. The builder replaces the values with design/DESIGN-DIRECTION.md §2 during Foundation.
+   base.css and every section use only these names, so keep them (add more as the concept needs). */
+:root {
+  /* Surfaces */
+  --bg: #ffffff;
+  --ink: #111111;
+  --metal: #555555;        /* the brand's signature accent (gold, chrome, a colour...) */
+  --haze: #f2f2f2;         /* soft secondary surface */
+  --accent-line: #555555;  /* lines, needs-input tags */
+  --focus: #1a56db;
+  --ink-soft: color-mix(in oklab, var(--ink) 66%, var(--bg));
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+  --glass: color-mix(in oklab, var(--bg) 62%, transparent);
+
+  /* Type */
+  --display: Georgia, serif;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(72px, 12vw, 176px);
+  --max: 1440px;
+  --radius-pill: 999px;
+  --radius-card: 2px;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+
+  /* Type scale */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: clamp(18px, 1.1vw + 13px, 21px);
+  --fs-h4: clamp(22px, 1.4vw + 16px, 30px);
+  --fs-h3: clamp(28px, 2.4vw + 18px, 44px);
+  --fs-h2: clamp(40px, 4.6vw + 22px, 88px);
+  --fs-h1: clamp(52px, 8vw + 20px, 152px);
+}

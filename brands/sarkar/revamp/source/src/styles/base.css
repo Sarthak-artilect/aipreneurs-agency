@@ -1,0 +1,236 @@
+/* Base: reset, surfaces, focus, utilities shared by every section. Uses only the variables in tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+::selection { background: var(--metal); color: var(--bg); }
+
+/* Focus: always visible for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.skip-link {
+  position: fixed; left: var(--s-4); top: var(--s-4); z-index: calc(var(--z-toast) + 1);
+  padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--bg);
+  font: 500 var(--fs-sm)/1 var(--body); border-radius: var(--radius-pill);
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* The header group renders client-side: hold its height before JS so prerendered content never shifts (CLS). */
+#header-root:empty { display: block; height: calc(var(--service-h) + var(--header-h)); }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Missing facts render visibly, never invented. */
+/* One annotation style for every client-input gap: the "client to confirm" mono tag (no box, never error-like). */
+.needs-input {
+  display: inline-block;
+  font: 400 10px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent-line); white-space: normal;
+}
+/* Client-input gap shown in a live layout (buy boxes): a quiet dashed chip, never the raw "needs client input" string.
+   The pitch-note marker inside it opens the drawer with the detail. */
+.gap-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; padding: 8px 12px; border: 1px dashed var(--line);
+  font: 400 12px/1.35 var(--body); color: var(--ink-soft); }
+.gap-chip b { font-weight: 500; color: var(--ink); }
+.gap-chip .pnote { font-size: 13px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-6);
+  border-radius: var(--radius-pill);
+  font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+  transition: background-color var(--t-fast) linear, color var(--t-fast) linear, border-color var(--t-fast) linear, outline-color var(--t-fast) linear;
+}
+.btn--solid { background: var(--ink); color: var(--bg); }
+.btn--solid:hover { background: var(--metal); color: var(--metal-ink); }
+.btn--piece { background: var(--metal); color: var(--metal-ink); }
+.btn--piece:hover { background: var(--ink); color: var(--bg); }
+.btn--block { width: 100%; }
+.btn--ghost { border: 1px solid var(--line); }
+.btn--ghost:hover { border-color: var(--ink); }
+.link-underline { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size var(--t-base) var(--ease-out); }
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+
+/* Light sweep (optional signature effect): a soft specular highlight that follows --mx/--my (set by lib/motion lightSweep). */
+.sweep { position: relative; overflow: hidden; isolation: isolate; }
+.sweep::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(38% 30% at var(--mx, 50%) var(--my, 30%),
+    color-mix(in oklab, white 42%, transparent), transparent 70%);
+  mix-blend-mode: soft-light; opacity: var(--sweep-o, 0);
+  transition: opacity var(--t-base) var(--ease-out);
+}
+.sweep:hover, .sweep.is-sweeping { --sweep-o: 1; }
+
+/* Reveal states: only hidden when JS + motion are available, so content never disappears. */
+html.motion-ok [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); }
+html.motion-ok [data-reveal].is-in { opacity: 1; transform: none; transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word > span { display: inline-block; will-change: transform; }
+
+/* Toast (used for "not in this preview" and UI-only bag) */
+.toast {
+  position: fixed; left: 50%; bottom: max(var(--s-5), env(safe-area-inset-bottom)); z-index: var(--z-toast);
+  translate: -50% 0; padding: var(--s-3) var(--s-5); border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--bg); font: 500 var(--fs-xs)/1.3 var(--mono); letter-spacing: 0.04em;
+  max-width: calc(100vw - 32px); text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
+
+/* Page stub (removed once a page's sections are built) */
+.page-stub { min-height: 70svh; display: grid; place-content: center; gap: var(--s-4); text-align: center; padding: 140px var(--gutter) var(--s-9); }
+
+/* ---- Page transitions: cross-document View Transitions (<= 400 ms) ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 260ms var(--ease-inout) both vt-out; }
+::view-transition-new(root) { animation: 380ms var(--ease-out) both vt-in; }
+::view-transition-group(site-nav) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
+/* The Piece Travels (§4.6): only the clicked card image carries view-transition-name: carry (lib/motion carryOnNavigate). */
+::view-transition-group(carry) { animation-duration: 360ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(carry), ::view-transition-new(carry) { animation-duration: 360ms; mix-blend-mode: normal; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition-duration: 200ms; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation: none !important; }
+  @view-transition { navigation: none; }
+}
+
+/* =====================================================================================================
+   SARKAR shared parts (DESIGN-DIRECTION §2): squares, accent thread, price block, board labels, piece images.
+   ===================================================================================================== */
+[data-square] { background: var(--bg); color: var(--ink); }
+/* Accent follows the piece: everything coloured by --metal eases between pieces in --t-fast. */
+html { transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out); }
+:focus-visible { transition: outline-color var(--t-fast) linear; }
+
+/* Price block (live mirror): sale price in mono ink; compare-at struck in mono; "Incl. of all taxes" under it.
+   Markup from lib/data.js priceBlock(). No "% off", no badges. */
+.price { display: grid; gap: 2px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.price__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); }
+.price__now { font-size: var(--fs-price); font-weight: 500; letter-spacing: 0.02em; color: var(--ink); }
+.price__was { font-size: var(--fs-xs); color: var(--accent-line); text-decoration: line-through; text-decoration-thickness: 1px; }
+.price__tax { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-line); }
+.price--lg .price__now { font-size: clamp(18px, 1vw + 12px, 22px); }
+.price--lg .price__was { font-size: var(--fs-sm); }
+
+/* Review line (§6 rule): "4.0 · 1,186 reviews" (Orion) or the count only. */
+.review-line { font: 400 var(--fs-xs)/1.4 var(--mono); letter-spacing: 0.04em; color: var(--ink-soft); }
+
+/* Board edge labels a–h / 1–8 (decoration only) */
+.board-label { font: 400 10px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent-line); text-transform: lowercase; user-select: none; }
+/* Flat board checker (CSS only): 2 x 2 tiles of light/dark per --cell. */
+.checker {
+  --cell: 25%;
+  background: repeating-conic-gradient(var(--checker-a, var(--ebony)) 0 25%, var(--checker-b, var(--ivory)) 0 50%) 0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2);
+}
+.hairlines { background-image: linear-gradient(var(--line) 0 0), linear-gradient(var(--line) 0 0); }
+
+/* A piece (alpha cut-out) standing on a square, with a CSS contact shadow. */
+.piece { position: relative; display: grid; place-items: end center; }
+.piece img { width: 100%; height: auto; object-fit: contain; }
+.piece::after {
+  content: ""; position: absolute; left: 22%; right: 22%; bottom: -2%; height: 8%; z-index: -1;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .32), transparent 70%);
+  transform: scaleX(var(--shadow-x, 1)); opacity: var(--shadow-o, .6);
+}
+[data-square="dark"] .piece::after, [data-square="deep"] .piece::after { background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .7), transparent 70%); }
+/* Fallback until a cut-out exists: the white-seamless pack shot, multiplied over a light square only. */
+.piece--multiply img { mix-blend-mode: multiply; }
+
+/* Persona photos: crop and frame only (never filtered). Marked "client to confirm" in the caption/tag. */
+.persona-img { filter: none !important; }
+.confirm-tag { font: 400 10px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-line); }
+
+/* Media frame with LQIP behind it while the photo loads */
+.media { position: relative; overflow: hidden; background: var(--lqip, none) center / cover no-repeat, var(--haze); }
+.media > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Square-cut tap targets */
+.tap { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Pitch notes: numbered marker in the text + drawer (lib/ui.js initPitchNotes). Client-input gaps stay visible but
+   out of the reading flow. */
+.pnote { font: 400 14px/0 var(--body); vertical-align: super; margin-left: .15em; letter-spacing: 0; }
+.pnote__a { color: var(--metal); text-decoration: none; display: inline-block; min-width: 1em; }
+.pnote__a:hover { color: var(--ink); }
+.pnote__a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pnotes__chip { /* a 40 × 40 square button, bottom-left, with the note count as a badge (sitewide) */
+  position: fixed; left: 12px; bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); z-index: var(--z-sheet);
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  background: var(--ebony); color: var(--ivory); box-shadow: 0 0 0 1px rgb(242 240 236 / .25), 0 6px 18px -6px rgb(0 0 0 / .45);
+  opacity: .9; transition: opacity var(--t-fast) linear, transform var(--t-fast) var(--ease-out);
+}
+.pnotes__ico { display: block; }
+.pnotes__chip .pnotes__ct { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+  background: var(--ivory); color: var(--ebony); box-shadow: 0 0 0 1px var(--ebony); font: 500 10px/1 var(--mono); letter-spacing: 0; }
+.pnotes__chip:hover, .pnotes__chip:focus-visible { opacity: 1; transform: translateY(-2px); }
+.pnotes__chip:focus-visible { outline: 2px solid var(--orion-lit); outline-offset: 3px; }
+/* Phones: it stays out of the first screen (hero controls, buy box) and steps aside with the header while reading
+   down; scrolling up brings it back, and the in-text ① markers always open the drawer. Never on a card's Add to Cart. */
+@media (max-width: 599px) {
+  html.pn-top .pnotes__chip:not(:focus-visible), html:has(.hdr.is-hidden) .pnotes__chip:not(:focus-visible) { transform: translateY(calc(100% + 40px)); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s, transform .22s, visibility 0s .22s; }
+}
+@media (prefers-reduced-motion: reduce) { .pnotes__chip:hover, .pnotes__chip:focus-visible { transform: none; } .pnotes__chip { transition: opacity var(--t-fast) linear; } }
+.pnotes__dlg {
+  margin: auto auto 0 0; width: min(420px, 100vw); max-width: 100vw; max-height: min(80svh, 640px); padding: var(--s-5);
+  border: 0; background: var(--ivory); color: var(--ebony); box-shadow: 0 0 0 1px var(--line), 0 30px 80px -20px rgb(0 0 0 / .5);
+  overflow: auto; overscroll-behavior: contain;
+}
+.pnotes__dlg::backdrop { background: rgb(14 13 12 / .45); }
+.pnotes__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.pnotes__title { font: 600 20px/1.1 var(--display); }
+.pnotes__x { min-height: 44px; padding: 0 4px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
+.pnotes__x:focus-visible { outline: 2px solid var(--orion); outline-offset: 2px; }
+.pnotes__lead { margin: 4px 0 var(--s-4); font: 400 12px/1.5 var(--body); color: var(--rule-ink); }
+.pnotes__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.pnotes__item { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); scroll-margin: 12px; }
+.pnotes__item.is-hit { background: linear-gradient(90deg, rgb(0 0 0 / .05), transparent); }
+.pnotes__n { font: 400 16px/1.2 var(--body); color: var(--rule-ink); }
+.pnotes__t { font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.pnotes__p { font: 400 13px/1.5 var(--body); }
+@media print { .pnotes { display: none; } }

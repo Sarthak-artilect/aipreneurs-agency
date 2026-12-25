@@ -1,0 +1,38 @@
+{
+  "_how": "The agency block of every pitch. Edit once, here. A value that starts with [needs prints as a visible gap and keeps every kit at NOT READY. Paths listed in _confirm are printed as reminders until you remove them from the list.",
+  "_confirm": ["website", "people.0.role", "people.0.credential", "video.intro"],
+  "name": "The AiPreneurs",
+  "line": "We make brands stand out differently.",
+  "services": "Shopify development, conversion-focused UI/UX, ecommerce branding and performance optimization for growing D2C brands.",
+  "city": "Gurugram, India",
+  "website": "https://the-aipreneurs-green.vercel.app",
+  "email": "tech@theaipreneurs.com",
+  "phone": "+91 96677 52043",
+  "_people": "Who the founder talks to: printed on the last slide and at the foot of the audit page. Sarthak asked to be left off (2026-11-23); the email sender below is separate. link = the person's public profile: wherever the deck or the audit page prints their name, the name is a clickable link to it.",
+  "people": [
+    { "name": "Rohit Khatri", "role": "Founder, The AiPreneurs", "credential": "Previously Xbox Commerce at Microsoft", "link": "https://www.instagram.com/rohitkhatri.ai/" }
+  ],
+  "lead": "Rohit Khatri",
+  "speaker": "Rohit Khatri",
+  "_voice": "How the speaker's voice is made, the same for every brand. From the Rohit Khatri AI content project (tone-of-voice.md and the reel handoffs). The voice ID is not stored in any project file.",
+  "voice": {
+    "tool": "ElevenLabs",
+    "name": "Rohit PVC",
+    "settings": "Eleven Multilingual v2 · stability 40 · similarity 75 · style 30 · speaker boost on",
+    "language": "English, no Hinglish",
+    "avatar": "His HeyGen photo avatar at the podcast desk, driven by the voice track",
+    "rules": "A senior peer talking to one founder. Sentences of 15 words at most. No contractions. Numbers written as words. No hype words, no 'So' or 'Honestly' openers, one honest limit is welcome."
+  },
+  "_video": "The opening and the ending of every pitch video: the same words for every brand, so they are recorded or generated once and reused. No brand name and no name of the founder we are writing to. The opening builds trust first: who Rohit is and what he has done (Sarthak's wording, 2026-11-23: founder, Microsoft, two startups; he removed 'with one successful exit' on 2026-11-24). Rohit confirms these words before anything is recorded: his own files say 'three-time founder' in one place and 'multiple startups' in another. The middle of the video is the brand's own (outreach.json, video.situation and video.newStore). Budgets: intro 51 words (19 s), outro 27 words (10 s).",
+  "video": {
+    "intro": "Hi, I am Rohit Khatri, founder of The AiPreneurs. We help brands grow in this AI era. I have worked at Microsoft and with multiple brands. I have built two startups. We came across your brand and rebuilt part of your store. Let me show you.",
+    "outro": "The preview is live, and the link is below. I would love to walk you through it. If it feels right, we can build it together."
+  },
+  "sender": { "name": "Sarthak Dhama", "title": "Operations" },
+  "cta": "Let's explore what we can build together.",
+  "_next": "The steps after 'Open the working preview on your phone', which the last slide writes itself with the link.",
+  "next": [
+    "A free 30-minute call: we walk you through the thinking.",
+    "Then you decide."
+  ]
+}

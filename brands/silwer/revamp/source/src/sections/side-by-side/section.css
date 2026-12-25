@@ -1,0 +1,134 @@
+/* Collection 5 · Side by Side. Phones: a sticky band (40svh, ≤ 40 % of the screen) with the two stacks in two columns,
+   the rows scrolling under it in the same columns. Desktop: a sticky stage on the left, heading + rows + buttons right.
+   Sticky only with motion (.is-live); reduced motion is a static compare with both stacks at E. Every part stays at
+   full opacity at every frame (the photos keep their own colours); the lit part is marked by movement and a callout. */
+.sbs {
+  --band: min(40svh, 360px);
+  --tile-h: calc(var(--band) - 44px);
+  padding: var(--s-7) 0 var(--s-7);
+}
+.sbs__head { margin-bottom: var(--s-4); }
+.sbs__h { margin-top: var(--s-2); font-size: clamp(30px, 8vw, 44px); max-width: 13ch; }
+
+/* Phones: the band sticks only through the rows (.sbs__run), so it lets go before the buttons and never covers them.
+   Desktop: .sbs__run is display: contents (the stage, the rows and the buttons sit in the body's grid areas). */
+.sbs__run { position: relative; }
+/* The stage: two columns, each a name-and-price row over its series tile */
+.sbs__stage { position: relative; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2); height: var(--band); padding-bottom: var(--s-2); background: var(--cream); }
+.sbs.is-live .sbs__stage { position: sticky; top: var(--header-h); transition: top 300ms var(--ease-out); }
+html.is-hdr-off .sbs.is-live .sbs__stage { top: 0; }
+/* Phones: a 16 px cream fade under the band's bottom edge, so a row sliding under it fades out instead of leaving a
+   sliced half-line (static: no motion, no pointer events) */
+@media (max-width: 1023px) {
+  .sbs.is-live .sbs__stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: linear-gradient(var(--cream), color-mix(in oklab, var(--cream) 0%, transparent)); pointer-events: none; }
+}
+.sbs__col { display: grid; grid-template-rows: 28px minmax(0, 1fr); gap: 4px; min-width: 0; margin: 0; }
+.sbs__name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); padding: 0 var(--s-1); font: 700 17px/28px var(--body); }
+.sbs__series { font-family: var(--display); font-stretch: 112%; letter-spacing: -0.01em; }
+.sbs__name .num { font-weight: 700; }
+.sbs__tile { position: relative; display: grid; place-items: center; height: var(--tile-h); overflow: hidden; border-radius: 16px; background: var(--world); container-type: inline-size; }
+.sbs__shift { display: grid; justify-items: center; width: 100%; }
+.sbs.is-near .sbs__shift { will-change: transform; }
+/* Both shoes at one width: Ease's box is .951 of Active's (its upper fills 90 % of its frame, Active's 85 %).
+   Static (reduced motion): the box fits the tile's height at E (Ease E is 1.51 × Active's width tall).
+   Live: sized for the full spread, so the lit upper (scale 1.12, plus a 20 source px allowance) still clears the tile's
+   top with its centre at 14 % of the height: w = (.14 H − 3 px) × 700 / 249; the closed view is scaled up by the script. */
+.sbs__tile .stack { width: min(84cqw, calc((var(--tile-h) - 24px) / 1.51)); }
+.sbs__tile .stack[data-stack="ease"] { width: calc(min(84cqw, calc((var(--tile-h) - 24px) / 1.51)) * .951); }
+.sbs.is-live .sbs__tile .stack { width: min(70cqw, calc((var(--tile-h) * .14 - 3px) * 2.811)); }
+.sbs.is-live .sbs__tile .stack[data-stack="ease"] { width: calc(min(70cqw, calc((var(--tile-h) * .14 - 3px) * 2.811)) * .951); }
+
+/* Lights: movement only (never opacity, never a filter: the photos keep their colours). The lit part grows to 1.12 in
+   both stacks while the others settle to .94 (GSAP scale, composed with the scrub's y). No CSS translate on the parts:
+   GSAP writes `translate: none` on what it transforms. Weight lifts the whole stack box (CSS, GSAP never touches it). */
+.sbs.is-live .stack { transition: translate 400ms var(--ease-out); }
+.sbs.is-near .stack__part { will-change: transform; }
+.sbs[data-sbs-state="weight"] .stack { translate: 0 -8px; }
+
+/* The callouts (two slots per tile, used in turn so a row change cross-fades): a 1.5 px slate tick from the tile's
+   edge on the region's side to a 6 px dot (cream ring) on the region, and a cream capsule at the tick's outer end
+   (17 px; 22 px on desktop). Placed by the script (transforms only: the tick's length is a scaleX of a 100 px line).
+   The old callout fades out at once; the new one fades in once its part has landed (never read on the move). */
+.sbs__co { position: absolute; inset: 0; z-index: 2; display: none; pointer-events: none; opacity: 0; transition: opacity 180ms var(--ease-out); }
+.sbs.is-live .sbs__co { display: block; }
+.sbs__co.is-on { opacity: 1; transition: opacity 260ms var(--ease-out) 260ms; }
+.sbs__cap {
+  position: absolute; top: 0; left: 0;
+  padding: 5px 10px; border-radius: var(--radius-pill);
+  background: var(--cream); color: var(--char); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--char) 16%, transparent);
+  font: 700 17px/1.1 var(--body); white-space: nowrap;
+}
+.sbs__cap.num { font-family: var(--mono); font-stretch: 100%; font-variant-numeric: tabular-nums; }
+/* Weight: "310 g" over "UK 8" (the size the brand weighed), so the capsule stays narrow beside the stack */
+.sbs__cap .sbs__sub { display: block; margin-top: 1px; font: 700 14px/1.1 var(--mono); font-stretch: 100%; color: var(--ink-soft); }
+.sbs__cap:has(.sbs__sub) { border-radius: 14px; text-align: center; }
+.sbs__lead { position: absolute; top: 0; left: 0; width: 100px; height: 1.5px; margin-top: -.75px; background: var(--slate); transform-origin: 0 50%; }
+.sbs__dot { position: absolute; top: 0; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid var(--cream); border-radius: 50%; background: var(--slate); }
+.sbs__co.no-pill .sbs__cap, .sbs__co.no-lead .sbs__lead, .sbs__co.no-lead .sbs__dot { display: none; }
+.sbs.is-near .sbs__cap, .sbs.is-near .sbs__lead, .sbs.is-near .sbs__dot { will-change: transform; }
+
+/* Rows: label 15 px above, the two values in the band's two columns (17 px) */
+.sbs__table { margin-top: var(--s-2); }
+.sbs__thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sbs__row {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px var(--s-2);
+  padding: var(--s-3) 10px var(--s-4); border-radius: var(--radius-sm);
+  transition: background-color 400ms var(--ease-out);
+}
+.sbs__row::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 1px; background: var(--line); }
+.sbs__row::before { content: ""; position: absolute; left: 0; top: var(--s-3); bottom: var(--s-3); width: 4px; border-radius: 2px; background: var(--lime); transform: scaleY(0); transition: transform 400ms var(--ease-out); }
+.sbs.is-live .sbs__row.is-lit { background: var(--stone); }
+.sbs.is-live .sbs__row.is-lit::after { opacity: 0; }
+.sbs.is-live .sbs__row.is-lit::before { transform: none; }
+.sbs__l { grid-column: 1 / -1; font: 700 var(--fs-sm)/1.3 var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.sbs__v { min-width: 0; font: 400 var(--fs-base)/1.35 var(--body); }
+.sbs__v.num { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.sbs__note { display: block; margin-top: 2px; font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); }
+.sbs.no-tr .stack, .sbs.no-tr .sbs__co, .sbs.no-tr .sbs__row, .sbs.no-tr .sbs__row::before { transition: none !important; }
+
+/* The last row: the two priced buttons, in the same two columns, with the promise line */
+.sbs__buy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2); padding-top: var(--s-4); }
+.sbs__btn { flex-direction: column; gap: 2px; min-height: 60px; padding: 6px 8px; border-radius: 18px; font-size: 16px; line-height: 1.15; }
+/* The promise line opens "Our promises" (pickup for serviceable pin codes, COD terms): a quiet text button, 48 px tall */
+.sbs__promise { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-height: var(--tap); margin-top: calc(-1 * var(--s-1)); font: 400 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); text-align: center; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.25em; }
+.sbs__promise:hover { color: var(--char); }
+.sbs__chev { display: inline-flex; color: var(--slate); }
+.sbs__chev svg { width: 16px; height: 16px; }
+
+@media (min-width: 1024px) {
+  /* The stage takes the larger half of the screen (tiles ≈ 337 × 680 at 1440 × 900): the open/close is a large-area move */
+  .sbs { --tile-h: min(calc(100vh - 210px), 680px); padding: var(--s-9) 0; }
+  .sbs__run { display: contents; }
+  .sbs__body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto auto auto max(0px, calc(38vh - 150px)); grid-template-areas: "stage head" "stage table" "stage buy" "stage ."; column-gap: var(--s-8); align-items: start; }
+  .sbs__head { grid-area: head; margin-bottom: var(--s-6); }
+  .sbs__h { font-size: clamp(40px, 4vw, 64px); max-width: 12ch; }
+  /* The stage is as tall as its content and sticks centred in the screen (never under the header: ≥ 96 px). A sticky
+     grid item is held only inside its grid area, so the grid has a fourth, empty row under the buttons: the stage
+     stays in place until the end of "Made for" reaches the light line and the stacks have finished closing. */
+  .sbs__body { padding-bottom: var(--s-6); }
+  .sbs__stage { grid-area: stage; height: auto; align-content: start; column-gap: var(--s-4); padding: 0; background: none; }
+  .sbs.is-live .sbs__stage, html.is-hdr-off .sbs.is-live .sbs__stage { top: max(96px, calc(50vh - var(--tile-h) / 2 - 30px)); }
+  .sbs__col { grid-template-rows: auto auto; gap: var(--s-3); }
+  .sbs__name { padding: 0 var(--s-2); font-size: 22px; line-height: 1.2; }
+  .sbs__series { font-size: 30px; }
+  .sbs__tile { border-radius: var(--radius-card); }
+  .sbs__cap { padding: 6px 14px; font-size: 22px; }
+  .sbs__cap .sbs__sub { font-size: 16px; }
+  .sbs__cap:has(.sbs__sub) { border-radius: 16px; }
+  .sbs__table { grid-area: table; margin: 0; }
+  .sbs__thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  .sbs__row { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: var(--s-4); min-height: 76px; padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5); }
+  .sbs__l { grid-column: auto; }
+  .sbs__v { font-size: var(--fs-lg); }
+  .sbs__v.num { font-size: 24px; }
+  .sbs__row--h { min-height: 0; padding-block: var(--s-2); border-radius: 0; }
+  .sbs__row--h::after { left: 0; right: 0; height: 1.5px; background: var(--char); }
+  .sbs__row::after { left: var(--s-5); right: var(--s-4); }
+  .sbs__row--h .sbs__v { display: inline-flex; align-items: center; gap: var(--s-2); font: 700 var(--fs-sm)/1.3 var(--body); letter-spacing: .04em; text-transform: uppercase; }
+  .sbs__row--h .sbs__v::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--world); }
+  .sbs__buy { grid-area: buy; grid-template-columns: auto auto; justify-content: start; gap: var(--s-3); padding: var(--s-6) 0 0 var(--s-5); }
+  .sbs__btn { flex-direction: row; gap: .45em; min-height: 52px; padding: 0 var(--s-6); border-radius: var(--radius-pill); font-size: var(--fs-base); }
+  .sbs__btn .visually-hidden { position: static !important; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
+  .sbs__promise { justify-content: flex-start; margin-top: 0; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .sbs__stage { position: relative !important; } }

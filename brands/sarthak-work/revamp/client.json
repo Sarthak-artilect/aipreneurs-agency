@@ -1,0 +1,17 @@
+{
+  "slug": "sarthak-work",
+  "name": "Sarthak.Work",
+  "liveOrigin": null,
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/sarthak-work/research/client-dashboards-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": null
+    }
+  },
+  "baseline": "Sarthak-artilect/sarthak-work-site (static per-viewer generator, live at a private token URL; never crawled)",
+  "primaryAction": null
+}

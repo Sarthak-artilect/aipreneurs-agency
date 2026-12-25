@@ -1,0 +1,120 @@
+/* Buy the bottle once (§4.4). A square stage on the sky ground: the litre gauge at the left, the pack photo standing at
+   the right (each photo's own flat ground = the stage ground, so photo edges vanish), the 2L pouch tilting in above the
+   gauge with a two-stroke label-blue stream. Default CSS = the reduced-motion end frame (pouch upright, gauge at 2 L). */
+.po__head { display: grid; gap: var(--s-3); max-width: 46rem; margin-bottom: var(--s-6); }
+.po__kicker { font: 600 var(--fs-sm)/1 var(--mono); color: var(--ink-soft); }
+.po__lede { font: 400 var(--fs-lg)/1.5 var(--body); }
+.po__by { display: block; margin-top: 4px; font-size: var(--fs-sm); color: var(--ink-soft); }
+.po__grid { display: grid; gap: var(--s-6); }
+.po__side { display: grid; gap: var(--s-3); align-content: start; }
+
+.po__stage { position: relative; width: 100%; aspect-ratio: 1; cursor: pointer; /* phones: a tap replays the scene */ overflow: hidden; border-radius: var(--radius-card); background: var(--sky); }
+.po__ph { position: absolute; right: 2%; bottom: 3%; height: 86%; width: auto; max-width: none; }
+.po__ph--badge { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+.po__ph--alt { opacity: 0; }
+.po:not(.is-scene) .po__ph--alt { display: none; } /* end frame: only the bottle and the pouch */
+.po__ph--wide { height: 74%; bottom: 6%; right: 0; }
+.po__pour { position: absolute; left: 14%; top: 1%; height: 44%; aspect-ratio: 1125 / 1300; transform-origin: 50% 50%; }
+.po__ph--pouch { position: static; height: 100%; width: 100%; clip-path: inset(7% 13% 3% 13%); }
+.po__stream { opacity: 0; position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* the liquid: a tapered body in --metal, no outline (≈ 12 px wide at the spout, ≈ 5 px at the gauge on a 358 px stage) */
+.po__stream-body { fill: var(--metal); stroke: none; }
+/* its draw: a mask stroke wider than the body along the centre line (stroke widths in viewBox units, so pathLength="1"
+   dashes draw the whole path) */
+.po__stream-m { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: butt; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+/* the highlight: a lighter line down the stream's left side, drawn a beat behind it */
+.po__stream-hi { fill: none; stroke: color-mix(in oklab, var(--metal) 35%, #fff); stroke-width: 0.6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+
+.po__gauge { position: absolute; z-index: 2; left: 7%; bottom: 7%; width: 9%; height: 52%; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--paper) 55%, transparent); box-shadow: inset 0 0 0 2px var(--navy); }
+/* the static clip: the moving fill never shows outside the gauge's rounded ends */
+.po__clip { position: absolute; inset: 2px; overflow: hidden; border-radius: var(--radius-pill); }
+.po__fill { position: absolute; inset: 0; overflow: hidden;
+  /* the fill's moving top edge is a wave crest: a repeating crest mask over its first 8 px, solid below */
+  -webkit-mask: var(--crest) 0 0 / 16px 8px repeat-x, linear-gradient(#000, #000) 0 7px / 100% 100% no-repeat;
+          mask: var(--crest) 0 0 / 16px 8px repeat-x, linear-gradient(#000, #000) 0 7px / 100% 100% no-repeat;
+  --crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 C 4 0, 8 0, 8 4 S 12 8, 16 4 V8 H0Z'/%3E%3C/svg%3E"); }
+.po__fill-in { position: absolute; inset: 0; background: var(--label-blue); }
+/* end frame without the scene (reduced motion, no JS): the gauge at 2 L (--lvl, set by a reduced-motion chip tap).
+   The scene drives both transforms itself. */
+.po:not(.is-scene) .po__fill { transform: translateY(calc((1 - var(--lvl, 2) / 5) * 100%)); }
+.po:not(.is-scene) .po__fill-in { transform: translateY(calc((var(--lvl, 2) / 5 - 1) * 100%)); }
+/* the still frames a reduced-motion chip shows (data-still on the section): one pack photo, no movement */
+.po[data-still="0"]:not(.is-scene) .po__pour,
+.po[data-still="2"]:not(.is-scene) :is(.po__ph--bottle, .po__pour),
+.po[data-still="3"]:not(.is-scene) :is(.po__ph--bottle, .po__pour),
+.po[data-still="4"]:not(.is-scene) :is(.po__ph--bottle, .po__pour) { display: none; }
+.po[data-still="2"]:not(.is-scene) .po__k2,
+.po[data-still="3"]:not(.is-scene) .po__k3,
+.po[data-still="4"]:not(.is-scene) .po__k4 { display: block; opacity: 1; }
+/* the end-frame pouch stands upright clear of the gauge's "5 L" tick (the scene moves it itself) */
+.po:not(.is-scene) .po__pour { left: 15%; top: 1%; height: 33%; }
+.po__tick { position: absolute; left: calc(100% + 6px); bottom: calc(var(--n) * 20% - 10px); font: 600 14px/20px var(--mono); color: var(--navy); white-space: nowrap; }
+
+.po__read { display: grid; gap: 2px; }
+.po__read .po__big { font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.1; color: var(--ink); }
+.po__small { font-size: var(--fs-sm); }
+.po__once { font: 400 var(--fs-h4)/1.2 var(--display); color: var(--navy); }
+/* phone pack stepper: five 48 px chips under the readout, the active one in the room's label colour */
+.po__chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.po__chip { min-height: 48px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--paper); color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--bottle-2); font: 650 15px/1 var(--mono); white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.po__chip:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.po__chip[aria-pressed="true"] { background: var(--metal); color: var(--ink-deep); box-shadow: inset 0 0 0 2px var(--navy); }
+
+.po__fk { font: 600 var(--fs-sm)/1.2 var(--mono); color: var(--ink-soft); margin-bottom: 4px; } /* the fragrance: its own kicker line */
+.po__sub { font: 400 var(--fs-h4)/1.2 var(--display); margin-bottom: var(--s-3); }
+.po__rows { display: grid; gap: var(--s-2); margin: 0; }
+.po__row {
+  position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 4px var(--s-3); align-items: center;
+  padding: var(--s-2) var(--s-3) 20px var(--s-2); border-radius: var(--radius-card); background: var(--bottle);
+  transition: background-color var(--t-base) var(--ease-out);
+}
+.po__row.is-on { background: color-mix(in oklab, var(--sky) 55%, var(--paper)); }
+.po__thumb { grid-row: span 2; display: block; width: 60px; aspect-ratio: 1125 / 1300; border-radius: 12px; overflow: hidden; background: var(--ground); }
+.po__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.po__body { display: grid; gap: 2px; min-width: 0; }
+.po__k { font: 700 var(--fs-base)/1.2 var(--body); }
+.po__p { font: 400 var(--fs-base)/1.3 var(--body); }
+.po__p b { font-weight: 700; }
+.po__u, .po__save { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+.po__pl, .po__ld { font-size: var(--fs-sm); }
+.po__add { grid-column: 2; justify-self: start; min-height: 44px; padding: 0 var(--s-4); font-size: 15px; white-space: nowrap; }
+.po__wave { position: absolute; left: 76px; right: 20px; bottom: 6px; height: 8px; overflow: visible; pointer-events: none; }
+.po__wave path { fill: none; stroke: var(--label-blue); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--t-base) var(--ease-wave); }
+.po__row.is-on .po__wave path { stroke-dashoffset: 0; }
+/* inactive rows show no trace of the wave (no round-cap dot, no ghost arc) */
+.po__wave { opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.po__row.is-on .po__wave { opacity: 1; }
+.po__quote { margin: var(--s-5) 0 0; padding-left: var(--s-4); border-left: 3px solid var(--label-blue); font: 400 var(--fs-base)/1.5 var(--body); }
+.po__src { margin-top: 4px; font-size: var(--fs-sm); color: var(--ink-soft); }
+.po__note { display: grid; gap: var(--s-3); margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-soft); }
+.po__offer { display: block; padding: var(--s-3) var(--s-4); border-radius: var(--radius-sm); background: color-mix(in oklab, var(--butter) 55%, var(--paper)); color: var(--ink); font-weight: 650; }
+.po__tag { font-weight: 400; font-style: italic; color: var(--ink-soft); }
+
+@media (min-width: 768px) {
+  .po__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; }
+  .po__side { position: sticky; top: calc(var(--hdr-h) + 24px); }
+  .po__stage { width: min(100%, calc(100vh - var(--hdr-h) - 230px)); cursor: default; }
+  .po__chips { display: none; } /* desktop: the rows drive the scene */
+  /* rows: open lines on paper with a 1 px top rule; only the active row is a sky card. ₹/L set large in mono. */
+  .po__rows { gap: 0; }
+  .po__row { grid-template-columns: 96px minmax(0, 1fr) auto; min-height: 52vh; padding: var(--s-4) var(--s-5) var(--s-6) var(--s-4); align-content: center;
+    background: transparent; border: 0; border-color: transparent; border-radius: var(--radius-card); box-shadow: none; transition: background-color var(--t-base) var(--ease-out); }
+  /* the rule between inactive rows: a straight 1 px line inset from the rounded corners (no ghost arc) */
+  .po__row::before { content: ""; position: absolute; top: 0; left: var(--s-4); right: var(--s-4); height: 1px; background: var(--line); }
+  .po__row:first-child::before, .po__row.is-on::before, .po__row.is-on + .po__row::before { content: none; }
+  .po__row.is-on { background: var(--sky); }
+  .po__u { gap: 2px 6px; }
+  .po__u .po__pl { flex-basis: 100%; font-size: clamp(40px, 4vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+  .po__pl-u { font-size: 0.5em; letter-spacing: 0; }
+  .po__ld { font-size: var(--fs-sm); }
+  .po__dot { display: none; } /* the ₹/L sits on its own line above */
+  .po__row:last-child { min-height: 64vh; }
+  .po__thumb { width: 96px; grid-row: auto; }
+  .po__add { grid-column: 3; align-self: center; }
+  .po__k { font-size: var(--fs-lg); }
+  .po__wave { left: 124px; right: 24px; bottom: 18px; }
+  .po__stream-hi { stroke-width: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) { .po__row, .po__wave, .po__wave path { transition: none; } }

@@ -1,0 +1,24 @@
+/* 05 BEYOND · Un-inking. One centred line, wide margins; the host above it (phone) / beside it (desktop). */
+.beyond__stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; padding: calc(var(--header-h) + var(--s-4)) var(--gutter) 96px; text-align: center; }
+.beyond__grid { position: absolute; inset: 0; z-index: -1; --grid-line: color-mix(in oklab, var(--pencil) 34%, transparent); }
+.beyond__stage { isolation: isolate; }
+.beyond__kicker span { color: var(--ink); }
+.beyond__host { min-height: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.beyond__host .rk { height: 100%; width: auto; max-height: 46svh; aspect-ratio: 360 / 500; }
+.beyond__line { font: 800 var(--fs-h2)/0.95 var(--display); letter-spacing: -0.03em; width: fit-content; margin-inline: auto; }
+.beyond__draft { margin-top: var(--s-3); color: color-mix(in oklab, var(--pencil) 62%, var(--ink)); }
+.beyond__draft .hand { font-size: clamp(26px, 6vw, 36px); line-height: 1; }
+.beyond__confirm { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.beyond__sub { margin-top: var(--s-3); max-width: 44ch; margin-inline: auto; }
+.beyond__sub .needs-input { font-size: 12px; }
+.beyond .rk .p { opacity: 0; }
+@media (min-width: 1024px) {
+  .beyond__stage { padding-bottom: var(--s-8); }
+  .beyond__host .rk { max-height: 52svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beyond__grid { display: none; }
+  .beyond .rk { --rk-fill: 0; --ink-o: .2; }
+  .beyond .rk .p { opacity: 1; }
+  .beyond .rk .lid { --lid: 1; }
+}

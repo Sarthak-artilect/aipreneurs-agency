@@ -1,0 +1,10 @@
+.tstrip { position: relative; z-index: 1; padding-top: var(--s-5); }
+/* Three facts: stacked on phones (the 2 × 2 grid would leave a hole), one row from 768 px. */
+.tstrip__list { grid-template-columns: 1fr; }
+.tstrip__list .trust__i { border-left: 0; }
+.tstrip__list .trust__i + .trust__i { border-top: 1px solid var(--line); }
+.tstrip__wa { display: inline-flex; align-items: center; min-height: 44px; color: var(--tide); text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 768px) {
+  .tstrip__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tstrip__list .trust__i + .trust__i { border-top: 0; border-left: 1px solid var(--line); }
+}

@@ -1,0 +1,72 @@
+/* ART FORMS lane: a giant tappable index. Default (no JS, reduced motion): every row at rest width (wdth 100) and full
+   ink, every thumbnail shown, the desktop panel on Warli. With motion (.is-live): rows rest condensed and soft, and the
+   row at mid-screen widens to full ink with its piece. Row heights are fixed, so nothing shifts when a word widens. */
+.af__body { display: grid; gap: var(--s-6); }
+.af__index { margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in oklab, var(--mitti-ink) 30%, transparent); }
+.af__row { border-bottom: 1px solid color-mix(in oklab, var(--mitti-ink) 30%, transparent); }
+.af__a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); min-height: 96px; padding: var(--s-2) 0; }
+.af__words { display: grid; gap: 2px; min-width: 0; }
+.af__name { display: flex; align-items: baseline; gap: .28em; white-space: nowrap; color: var(--ink); }
+.af__word {
+  /* Phone size: measured so the longest word ("Hand-Etched") at wdth 125 fits beside the 72 px thumbnail at 360 and 390. */
+  font: 750 clamp(28px, 8.4vw, 36px)/1.05 var(--kinetic); font-variation-settings: "wdth" 100; letter-spacing: -.005em;
+  transition: font-variation-settings var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+}
+/* "Art" (Warli Art, Madhubani Art …): read out everywhere, shown from 768 px where the line has room for it. */
+.af__suffix { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.af__meta { font: 400 var(--fs-xs)/1.35 var(--mono); letter-spacing: .01em; color: var(--ink); min-height: 2.7em; display: block; }
+.af__thumb { display: block; width: 72px; height: 72px; border-radius: var(--radius-card); overflow: hidden; background: var(--jute); transition: transform var(--t-base) var(--ease-out); transform-origin: 100% 50%; }
+.af__thumb img { width: 100%; height: 100%; object-fit: cover; }
+html.save-data .af__word { font-family: var(--display); font-weight: 600; font-variation-settings: normal; }
+.af__a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* With motion: rest condensed and soft; the near row wide, full ink, its thumbnail a step forward. */
+.af__index.is-live .af__word { font-variation-settings: "wdth" 75; color: var(--ink-soft); }
+.af__index.is-live .af__row.is-near .af__word { font-variation-settings: "wdth" 125; color: var(--ink); }
+.af__index.is-live .af__row.is-near .af__thumb { transform: scale(1.15); }
+
+/* Desktop panel (hidden on phones: the rows carry their own thumbnails). */
+.af__panel { display: none; }
+
+/* Materials row and the closing line */
+.af__mats { display: grid; gap: var(--s-3); margin-top: var(--s-7); }
+.af__matrow { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.af__mat { font-size: var(--fs-base); min-height: 48px; }
+.af__mat .chip__n { font: 400 var(--fs-xs)/1 var(--mono); }
+.af__close { display: grid; gap: var(--s-3); margin: var(--s-7) 0 0; max-width: 30em; }
+.af__close p { font: 600 var(--fs-h3)/1.25 var(--display); color: var(--mitti-ink); text-wrap: pretty; }
+
+/* Phones: the name takes the whole row at full size (≈ 38–41 px, so "Hand-Carved" at wdth 125 still fits), and the
+   origin or count shares the second row with a 64 px thumbnail. */
+@media (max-width: 767px) {
+  .af__a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "meta thumb"; gap: 4px var(--s-3); min-height: 112px; }
+  .af__words { display: contents; }
+  .af__name { grid-area: name; }
+  .af__word { font-size: clamp(36px, 10.4vw, 41px); }
+  .af__meta { grid-area: meta; align-self: center; }
+  .af__thumb { grid-area: thumb; width: 64px; height: 64px; }
+}
+@media (min-width: 768px) {
+  .af__suffix { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .af__a { min-height: 112px; }
+  .af__word { font-size: clamp(44px, 6.4vw, 96px); }
+  .af__meta { min-height: 0; }
+}
+@media (min-width: 1024px) {
+  .af__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; }
+  .af__thumb { display: none; }
+  .af__a { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: var(--s-3) 0 var(--s-4); }
+  .af__panel { display: block; position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  .af__stage { position: relative; aspect-ratio: 1; }
+  .af__piece { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(.96); transition: opacity var(--t-base) var(--ease-inout), transform var(--t-base) var(--ease-inout); }
+  .af__piece.is-on { opacity: 1; transform: none; }
+  /* With motion: until a row is near, the piece waits a step back (full colour: photos are never graded), then comes
+     forward; when the rows leave the band it holds the last piece. */
+  .af__panel.is-live:not(.is-awake) .af__piece.is-on { transform: scale(.96); }
+  .af__piece img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); background: var(--jute); }
+  .af__cap { position: absolute; left: var(--s-3); bottom: var(--s-3); right: var(--s-3); display: grid; gap: 4px; justify-items: start; }
+  .af__cap-tag { padding: 4px 8px; background: var(--kraft); border-radius: 2px; font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .03em; text-transform: uppercase; }
+  .af__cap-name { padding: 4px 8px; background: var(--chuna); border-radius: 2px; font: 400 var(--fs-xs)/1.3 var(--body); }
+  .af__close { margin-top: var(--s-8); }
+}
+@media (prefers-reduced-motion: reduce) { .af__word, .af__thumb, .af__piece { transition: none; } }

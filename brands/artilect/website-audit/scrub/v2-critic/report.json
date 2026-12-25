@@ -1,0 +1,894 @@
+{
+ "d1920": {
+  "h": 15789,
+  "vid": {
+   "w": 2560,
+   "h": 1440,
+   "dur": 24.1
+  },
+  "h1": {
+   "fs": "64px",
+   "fw": "200",
+   "ff": "Inter, \"Inter Fallback\", ui-sans-serif, ",
+   "ls": "-1.92px",
+   "lh": "67.2px"
+  },
+  "h2": [
+   [
+    "Interior Design",
+    "64px",
+    "400"
+   ],
+   [
+    "Project Management",
+    "64px",
+    "400"
+   ],
+   [
+    "Sustainability",
+    "64px",
+    "400"
+   ],
+   [
+    "How we deliver",
+    "64px",
+    "400"
+   ],
+   [
+    "Recent projects",
+    "64px",
+    "400"
+   ],
+   [
+    "Trusted by",
+    "64px",
+    "400"
+   ],
+   [
+    "Work with the studio",
+    "64px",
+    "400"
+   ]
+  ],
+  "secs": [
+   [
+    "hero",
+    1080
+   ],
+   [
+    "relative flex h-[100svh] min-h",
+    1080
+   ],
+   [
+    "statement",
+    397
+   ],
+   [
+    "interior-design",
+    2467
+   ],
+   [
+    "project-management",
+    2467
+   ],
+   [
+    "sustainability",
+    2467
+   ],
+   [
+    "approach",
+    1176
+   ],
+   [
+    "projects",
+    2795
+   ],
+   [
+    "trust",
+    1485
+   ],
+   [
+    "contact",
+    412
+   ]
+  ],
+  "errs": [],
+  "imgs": [
+   {
+    "alt": "Key, Saadiyat Island — a lon",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-lead.jpg&w=1920&q=75",
+    "nw": 1920,
+    "nh": 1080,
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 1080,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Aggreko, Jebel Ali — recepti",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 960,
+    "y": 0,
+    "w": 880,
+    "h": 1100,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1.38
+   },
+   {
+    "alt": "Joe & The Juice, Pittsburgh ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-lead.jpg&w=1920&q=75",
+    "nw": 1604,
+    "nh": 902,
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 1080,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1.2
+   },
+   {
+    "alt": "Joe & The Juice, Streetervil",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 80,
+    "y": 0,
+    "w": 880,
+    "h": 1100,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1.38
+   },
+   {
+    "alt": "Kimbo Café, Al Zahia Mall — ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-lead.jpg&w=1920&q=75",
+    "nw": 1700,
+    "nh": 956,
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 1080,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1.13
+   },
+   {
+    "alt": "SALT, Seven Malls Abha — sun",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 960,
+    "y": 0,
+    "w": 880,
+    "h": 1100,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1.38
+   },
+   {
+    "alt": "Joe & The Juice, Al Hamra Ma",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-lead.jpg&w=1920&q=75",
+    "nw": 1280,
+    "nh": 720,
+    "x": 80,
+    "y": 45,
+    "w": 1760,
+    "h": 990,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1.38
+   },
+   {
+    "alt": "Joe & The Juice, Manchester ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-manchester.jpg&w=640&q=75",
+    "nw": 628,
+    "nh": 785,
+    "x": 80,
+    "y": 0,
+    "w": 868,
+    "h": 1085,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1.38
+   },
+   {
+    "alt": "Joe & The Juice, Riyadh Park",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-riyadh.jpg&w=640&q=75",
+    "nw": 628,
+    "nh": 785,
+    "x": 972,
+    "y": 0,
+    "w": 868,
+    "h": 1085,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1.38
+   }
+  ]
+ },
+ "d1440": {
+  "h": 13425,
+  "vid": {
+   "w": 2560,
+   "h": 1440,
+   "dur": 24.1
+  },
+  "h1": {
+   "fs": "63.36px",
+   "fw": "200",
+   "ff": "Inter, \"Inter Fallback\", ui-sans-serif, ",
+   "ls": "-1.9008px",
+   "lh": "66.528px"
+  },
+  "h2": [
+   [
+    "Interior Design",
+    "64px",
+    "400"
+   ],
+   [
+    "Project Management",
+    "64px",
+    "400"
+   ],
+   [
+    "Sustainability",
+    "64px",
+    "400"
+   ],
+   [
+    "How we deliver",
+    "64px",
+    "400"
+   ],
+   [
+    "Recent projects",
+    "64px",
+    "400"
+   ],
+   [
+    "Trusted by",
+    "64px",
+    "400"
+   ],
+   [
+    "Work with the studio",
+    "64px",
+    "400"
+   ]
+  ],
+  "secs": [
+   [
+    "hero",
+    900
+   ],
+   [
+    "relative flex h-[100svh] min-h",
+    900
+   ],
+   [
+    "statement",
+    397
+   ],
+   [
+    "interior-design",
+    1897
+   ],
+   [
+    "project-management",
+    1897
+   ],
+   [
+    "sustainability",
+    1897
+   ],
+   [
+    "approach",
+    1176
+   ],
+   [
+    "projects",
+    2225
+   ],
+   [
+    "trust",
+    1581
+   ],
+   [
+    "contact",
+    412
+   ]
+  ],
+  "errs": [],
+  "imgs": [
+   {
+    "alt": "Key, Saadiyat Island — a lon",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-lead.jpg&w=1920&q=75",
+    "nw": 1440,
+    "nh": 810,
+    "x": 0,
+    "y": 45,
+    "w": 1441,
+    "h": 810,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Aggreko, Jebel Ali — recepti",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 720,
+    "y": 50,
+    "w": 640,
+    "h": 800,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Pittsburgh ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-lead.jpg&w=1920&q=75",
+    "nw": 1203,
+    "nh": 676,
+    "x": 0,
+    "y": 45,
+    "w": 1441,
+    "h": 810,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1.2
+   },
+   {
+    "alt": "Joe & The Juice, Streetervil",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 80,
+    "y": 50,
+    "w": 640,
+    "h": 800,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Kimbo Café, Al Zahia Mall — ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-lead.jpg&w=1920&q=75",
+    "nw": 1275,
+    "nh": 717,
+    "x": 0,
+    "y": 45,
+    "w": 1441,
+    "h": 810,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1.13
+   },
+   {
+    "alt": "SALT, Seven Malls Abha — sun",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 720,
+    "y": 50,
+    "w": 640,
+    "h": 800,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Al Hamra Ma",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-lead.jpg&w=1920&q=75",
+    "nw": 1280,
+    "nh": 720,
+    "x": 80,
+    "y": 90,
+    "w": 1280,
+    "h": 720,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Manchester ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-manchester.jpg&w=640&q=75",
+    "nw": 628,
+    "nh": 785,
+    "x": 80,
+    "y": 58,
+    "w": 628,
+    "h": 785,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Riyadh Park",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-riyadh.jpg&w=640&q=75",
+    "nw": 628,
+    "nh": 785,
+    "x": 732,
+    "y": 58,
+    "w": 628,
+    "h": 785,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   }
+  ]
+ },
+ "t820": {
+  "h": 11499,
+  "vid": {
+   "w": 2560,
+   "h": 1440,
+   "dur": 24.1
+  },
+  "h1": {
+   "fs": "36.08px",
+   "fw": "200",
+   "ff": "Inter, \"Inter Fallback\", ui-sans-serif, ",
+   "ls": "-1.0824px",
+   "lh": "37.884px"
+  },
+  "h2": [
+   [
+    "Interior Design",
+    "44px",
+    "400"
+   ],
+   [
+    "Project Management",
+    "44px",
+    "400"
+   ],
+   [
+    "Sustainability",
+    "44px",
+    "400"
+   ],
+   [
+    "How we deliver",
+    "44px",
+    "400"
+   ],
+   [
+    "Recent projects",
+    "44px",
+    "400"
+   ],
+   [
+    "Trusted by",
+    "44px",
+    "400"
+   ],
+   [
+    "Work with the studio",
+    "44px",
+    "400"
+   ]
+  ],
+  "secs": [
+   [
+    "hero",
+    1100
+   ],
+   [
+    "relative flex h-[100svh] min-h",
+    1100
+   ],
+   [
+    "statement",
+    332
+   ],
+   [
+    "interior-design",
+    1181
+   ],
+   [
+    "project-management",
+    1181
+   ],
+   [
+    "sustainability",
+    1181
+   ],
+   [
+    "approach",
+    1292
+   ],
+   [
+    "projects",
+    1545
+   ],
+   [
+    "trust",
+    1944
+   ],
+   [
+    "contact",
+    608
+   ]
+  ],
+  "errs": [],
+  "imgs": [
+   {
+    "alt": "Key, Saadiyat Island — a lon",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-lead.jpg&w=828&q=75",
+    "nw": 820,
+    "nh": 461,
+    "x": -4,
+    "y": 317,
+    "w": 829,
+    "h": 466,
+    "pos": "50% 50%",
+    "reqW": "828",
+    "q": "75",
+    "upscale": 1.01
+   },
+   {
+    "alt": "Aggreko, Jebel Ali — recepti",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 410,
+    "y": 324,
+    "w": 362,
+    "h": 453,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 0.57
+   },
+   {
+    "alt": "Joe & The Juice, Pittsburgh ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-lead.jpg&w=828&q=75",
+    "nw": 820,
+    "nh": 461,
+    "x": -4,
+    "y": 316,
+    "w": 829,
+    "h": 466,
+    "pos": "50% 50%",
+    "reqW": "828",
+    "q": "75",
+    "upscale": 1.01
+   },
+   {
+    "alt": "Joe & The Juice, Streetervil",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 48,
+    "y": 324,
+    "w": 362,
+    "h": 453,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 0.57
+   },
+   {
+    "alt": "Kimbo Café, Al Zahia Mall — ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-lead.jpg&w=828&q=75",
+    "nw": 820,
+    "nh": 461,
+    "x": -4,
+    "y": 316,
+    "w": 829,
+    "h": 466,
+    "pos": "50% 50%",
+    "reqW": "828",
+    "q": "75",
+    "upscale": 1.01
+   },
+   {
+    "alt": "SALT, Seven Malls Abha — sun",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-second.jpg&w=640&q=75",
+    "nw": 640,
+    "nh": 800,
+    "x": 410,
+    "y": 324,
+    "w": 362,
+    "h": 453,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 0.57
+   },
+   {
+    "alt": "Joe & The Juice, Al Hamra Ma",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-lead.jpg&w=1920&q=75",
+    "nw": 1280,
+    "nh": 720,
+    "x": 48,
+    "y": 347,
+    "w": 724,
+    "h": 407,
+    "pos": "50% 50%",
+    "reqW": "1920",
+    "q": "75",
+    "upscale": 0.57
+   },
+   {
+    "alt": "Joe & The Juice, Manchester ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-manchester.jpg&w=640&q=75",
+    "nw": 628,
+    "nh": 785,
+    "x": 48,
+    "y": 331,
+    "w": 350,
+    "h": 438,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 0.56
+   },
+   {
+    "alt": "Joe & The Juice, Riyadh Park",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-riyadh.jpg&w=640&q=75",
+    "nw": 628,
+    "nh": 785,
+    "x": 422,
+    "y": 331,
+    "w": 350,
+    "h": 438,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 0.56
+   }
+  ]
+ },
+ "m390": {
+  "h": 12702,
+  "vid": {
+   "w": 2560,
+   "h": 1440,
+   "dur": 24.1
+  },
+  "h1": {
+   "fs": "28px",
+   "fw": "200",
+   "ff": "Inter, \"Inter Fallback\", ui-sans-serif, ",
+   "ls": "-0.84px",
+   "lh": "29.4px"
+  },
+  "h2": [
+   [
+    "Interior Design",
+    "44px",
+    "400"
+   ],
+   [
+    "Project Management",
+    "44px",
+    "400"
+   ],
+   [
+    "Sustainability",
+    "44px",
+    "400"
+   ],
+   [
+    "How we deliver",
+    "44px",
+    "400"
+   ],
+   [
+    "Recent projects",
+    "44px",
+    "400"
+   ],
+   [
+    "Trusted by",
+    "44px",
+    "400"
+   ],
+   [
+    "Work with the studio",
+    "44px",
+    "400"
+   ]
+  ],
+  "secs": [
+   [
+    "hero",
+    844
+   ],
+   [
+    "relative flex h-[100svh] min-h",
+    844
+   ],
+   [
+    "statement",
+    385
+   ],
+   [
+    "interior-design",
+    1305
+   ],
+   [
+    "project-management",
+    1382
+   ],
+   [
+    "sustainability",
+    1348
+   ],
+   [
+    "approach",
+    1396
+   ],
+   [
+    "projects",
+    1932
+   ],
+   [
+    "trust",
+    2186
+   ],
+   [
+    "contact",
+    600
+   ]
+  ],
+  "errs": [],
+  "imgs": [
+   {
+    "alt": "Key, Saadiyat Island — a lon",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-lead.jpg&w=828&q=75",
+    "nw": 390,
+    "nh": 219,
+    "x": -1,
+    "y": 176,
+    "w": 392,
+    "h": 491,
+    "pos": "100% 50%",
+    "reqW": "828",
+    "q": "75",
+    "upscale": 1.01
+   },
+   {
+    "alt": "Aggreko, Jebel Ali — recepti",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Finterior-second.jpg&w=640&q=75",
+    "nw": 280,
+    "nh": 350,
+    "x": 85,
+    "y": 246,
+    "w": 281,
+    "h": 351,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Pittsburgh ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-lead.jpg&w=828&q=75",
+    "nw": 390,
+    "nh": 219,
+    "x": -1,
+    "y": 177,
+    "w": 392,
+    "h": 491,
+    "pos": "50% 50%",
+    "reqW": "828",
+    "q": "75",
+    "upscale": 1.01
+   },
+   {
+    "alt": "Joe & The Juice, Streetervil",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fpm-second.jpg&w=640&q=75",
+    "nw": 280,
+    "nh": 350,
+    "x": 24,
+    "y": 246,
+    "w": 281,
+    "h": 351,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Kimbo Café, Al Zahia Mall — ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-lead.jpg&w=828&q=75",
+    "nw": 390,
+    "nh": 219,
+    "x": -1,
+    "y": 177,
+    "w": 392,
+    "h": 491,
+    "pos": "86% 50%",
+    "reqW": "828",
+    "q": "75",
+    "upscale": 1.01
+   },
+   {
+    "alt": "SALT, Seven Malls Abha — sun",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fsus-second.jpg&w=640&q=75",
+    "nw": 280,
+    "nh": 350,
+    "x": 85,
+    "y": 246,
+    "w": 281,
+    "h": 351,
+    "pos": "50% 50%",
+    "reqW": "640",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Al Hamra Ma",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-lead.jpg&w=750&q=75",
+    "nw": 343,
+    "nh": 193,
+    "x": 24,
+    "y": 208,
+    "w": 342,
+    "h": 428,
+    "pos": "62% 50%",
+    "reqW": "750",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Manchester ",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-manchester.jpg&w=750&q=75",
+    "nw": 343,
+    "nh": 429,
+    "x": 24,
+    "y": 208,
+    "w": 342,
+    "h": 428,
+    "pos": "50% 50%",
+    "reqW": "750",
+    "q": "75",
+    "upscale": 1
+   },
+   {
+    "alt": "Joe & The Juice, Riyadh Park",
+    "cur": "/_next/image?url=%2Fmedia%2Fhome%2Fv2%2Fwork-riyadh.jpg&w=750&q=75",
+    "nw": 343,
+    "nh": 429,
+    "x": 24,
+    "y": 208,
+    "w": 342,
+    "h": 428,
+    "pos": "50% 50%",
+    "reqW": "750",
+    "q": "75",
+    "upscale": 1
+   }
+  ]
+ }
+}

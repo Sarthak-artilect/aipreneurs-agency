@@ -1,0 +1,44 @@
+/* Footer: always evening (night surface, cream ink, coral accent). Tokens only. */
+.site-footer { padding-block: var(--s-9) max(var(--s-6), env(safe-area-inset-bottom)); }
+.sfoot__top {
+  display: grid; gap: var(--s-6); padding-bottom: var(--s-8); border-bottom: 1px solid var(--line);
+}
+.sfoot__logo { justify-self: start; }
+.sfoot__logo img { width: 150px; height: auto; }
+.sfoot__promise { margin: 0; max-width: 22ch; }
+.sfoot__promise p::before { content: "“"; }
+.sfoot__promise p::after { content: "”"; }
+.sfoot__help { display: grid; gap: var(--s-3); align-content: start; }
+.sfoot__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+.sfoot__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-5); padding-block: var(--s-8); }
+.sfoot__h { font: 500 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--s-3); }
+.sfoot__col ul { padding: 0; display: grid; }
+.sfoot__col li a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-sm); }
+.sfoot__contact { grid-column: 1 / -1; }
+.sfoot__contact li { font-size: var(--fs-sm); }
+.sfoot__contact address { font-style: normal; padding-top: var(--s-2); max-width: 34ch; color: var(--ink-soft); }
+.sfoot__k { display: inline-block; min-width: 76px; font: 400 var(--fs-xs)/1 var(--mono); color: var(--ink-soft); }
+.sfoot__social { display: flex !important; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+.sfoot__social .chip { font-size: var(--fs-xs); }
+.sfoot__social .chip:hover { background: var(--ink); color: var(--bg); }
+
+.sfoot__base {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
+  padding-top: var(--s-5); border-top: 1px solid var(--line);
+  font-size: var(--fs-xs); color: var(--ink-soft);
+}
+.sfoot__base p:first-child { max-width: 60ch; }
+
+@media (min-width: 768px) {
+  .sfoot__top { grid-template-columns: 1fr 1.4fr; align-items: start; column-gap: var(--s-8); }
+  .sfoot__logo, .sfoot__help { grid-column: 1; }
+  /* ch is measured on the quote's own (large) font size, so the cap sits on the <p>, not the blockquote. */
+  .sfoot__promise { grid-column: 2 / -1; grid-row: 1 / span 2; max-width: none; }
+  .sfoot__promise .t-quote { font-size: clamp(36px, 3.2vw, 52px); line-height: 1.12; max-width: 22ch; text-wrap: balance; }
+  .sfoot__grid { grid-template-columns: repeat(3, 1fr); }
+  .sfoot__contact { grid-column: auto; }
+}
+@media (min-width: 1100px) {
+  .sfoot__grid { grid-template-columns: 1fr 1fr 0.8fr 1.3fr; }
+}

@@ -1,0 +1,15 @@
+/* Project films (§5.9): Cream, four 4:5 walkthrough cards, one playing */
+.films { position: relative; z-index: 3; background: var(--bg); color: var(--ink); overflow: clip; padding-block: 24px 72px; border-top: 1px solid var(--line); }
+.films__head { display: grid; gap: 14px; padding-block: 56px 28px; }
+.films__lead { font: 400 var(--fs-lg)/1.5 var(--body); color: var(--ink-soft); max-width: 46ch; }
+.films .frame { width: 260px; }
+.films .frame__img { aspect-ratio: 4 / 5; }
+.frame__chip { left: 10px; bottom: 10px; }
+.films__ctrl { display: none; }
+@media (min-width: 768px) {
+  .films { padding-block: 40px 120px; }
+  .films__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; padding-block: 96px 48px; }
+  .films__lead { justify-self: end; text-align: right; }
+  .films .frame { width: min(28vw, 420px); }
+  .films__ctrl { display: flex; justify-content: flex-end; margin-top: 28px; }
+}

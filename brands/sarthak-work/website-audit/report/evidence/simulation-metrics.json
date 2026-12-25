@@ -1,0 +1,331 @@
+{
+ "phoneY": {
+  "whenSection": 680,
+  "board": 1291,
+  "detail": 1781,
+  "brandLane": 1015,
+  "firstMilestoneNow": 2118,
+  "h1h": 148,
+  "h1fs": "26px",
+  "tapRowH": 73
+ },
+ "phoneAllOpen": {
+  "h": 5803,
+  "screens": 6.9,
+  "words": 689,
+  "sw": 390,
+  "cards": [
+   {
+    "id": "bootcamp",
+    "h": 670,
+    "w": 83
+   },
+   {
+    "id": "aipreneurs-com",
+    "h": 1231,
+    "w": 163
+   },
+   {
+    "id": "brand-revamps",
+    "h": 944,
+    "w": 163
+   },
+   {
+    "id": "rohitkhatri-ai",
+    "h": 469,
+    "w": 47
+   },
+   {
+    "id": "ai-content",
+    "h": 510,
+    "w": 68
+   }
+  ]
+ },
+ "anatomy": [
+  {
+   "h": "HEADER",
+   "words": 33,
+   "px": 214,
+   "marks": 0,
+   "diagPx": 0
+  },
+  {
+   "h": "summary",
+   "words": 23,
+   "px": 188,
+   "marks": 6,
+   "diagPx": 12
+  },
+  {
+   "h": "What lands when",
+   "words": 52,
+   "px": 235,
+   "marks": 0,
+   "diagPx": 0
+  },
+  {
+   "h": "All projects",
+   "words": 46,
+   "px": 288,
+   "marks": 30,
+   "diagPx": 80
+  },
+  {
+   "h": "Project detail",
+   "words": 526,
+   "px": 2358,
+   "marks": 99,
+   "diagPx": 474
+  },
+  {
+   "h": "FOOTER",
+   "words": 9,
+   "px": 23,
+   "marks": 0,
+   "diagPx": 0
+  }
+ ],
+ "cards": [
+  {
+   "id": "bootcamp",
+   "total": 83,
+   "px": 346,
+   "head": 20,
+   "steps": 25,
+   "split": 38,
+   "matrix": 0,
+   "tiles": 0,
+   "blocks": 0,
+   "tags": 0
+  },
+  {
+   "id": "aipreneurs-com",
+   "total": 163,
+   "px": 631,
+   "head": 26,
+   "steps": 26,
+   "split": 27,
+   "matrix": 0,
+   "tiles": 70,
+   "blocks": 84,
+   "tags": 0
+  },
+  {
+   "id": "brand-revamps",
+   "total": 163,
+   "px": 628,
+   "head": 31,
+   "steps": 32,
+   "split": 39,
+   "matrix": 58,
+   "tiles": 0,
+   "blocks": 61,
+   "tags": 0
+  },
+  {
+   "id": "rohitkhatri-ai",
+   "total": 47,
+   "px": 301,
+   "head": 19,
+   "steps": 14,
+   "split": 14,
+   "matrix": 0,
+   "tiles": 0,
+   "blocks": 0,
+   "tags": 0
+  },
+  {
+   "id": "ai-content",
+   "total": 68,
+   "px": 344,
+   "head": 31,
+   "steps": 15,
+   "split": 16,
+   "matrix": 0,
+   "tiles": 0,
+   "blocks": 0,
+   "tags": 6
+  }
+ ],
+ "past-eta-3nov-phone": {
+  "h1": "Bootcamp page lands today. AIpreneurs V2 and brand outreach land tomorrow. rohitkhatri.ai and the AI content upgrade take next week.",
+  "tile": "Past ETA",
+  "lanes": [
+   "Past ETA | Sat 31 Oct",
+   "Past ETA | Sun 1 Nov",
+   "This week | Week of 2 Nov"
+  ],
+  "rows": [
+   "Sat 31 Oct",
+   "Sun 1 Nov",
+   "Sun 1 Nov",
+   "Week of 2 Nov",
+   "Week of 2 Nov"
+  ],
+  "cards": [
+   "Past ETA",
+   "Past ETA",
+   "Past ETA",
+   "This week",
+   "This week"
+  ]
+ },
+ "past-eta-3nov-desktop": {
+  "h1": "Bootcamp page lands today. AIpreneurs V2 and brand outreach land tomorrow. rohitkhatri.ai and the AI content upgrade take next week.",
+  "tile": "Past ETA",
+  "lanes": [
+   "Past ETA | Sat 31 Oct",
+   "Past ETA | Sun 1 Nov",
+   "This week | Week of 2 Nov"
+  ],
+  "rows": [
+   "Sat 31 Oct",
+   "Sun 1 Nov",
+   "Sun 1 Nov",
+   "Week of 2 Nov",
+   "Week of 2 Nov"
+  ],
+  "cards": [
+   "Past ETA",
+   "Past ETA",
+   "Past ETA",
+   "This week",
+   "This week"
+  ]
+ },
+ "past-eta-10nov-phone": {
+  "h1": "Bootcamp page lands today. AIpreneurs V2 and brand outreach land tomorrow. rohitkhatri.ai and the AI content upgrade take next week.",
+  "tile": "Past ETA",
+  "lanes": [
+   "Past ETA | Sat 31 Oct",
+   "Past ETA | Sun 1 Nov",
+   "Past ETA | Week of 2 Nov"
+  ],
+  "rows": [
+   "Sat 31 Oct",
+   "Sun 1 Nov",
+   "Sun 1 Nov",
+   "Week of 2 Nov",
+   "Week of 2 Nov"
+  ],
+  "cards": [
+   "Past ETA",
+   "Past ETA",
+   "Past ETA",
+   "Past ETA",
+   "Past ETA"
+  ]
+ },
+ "past-eta-10nov-desktop": {
+  "h1": "Bootcamp page lands today. AIpreneurs V2 and brand outreach land tomorrow. rohitkhatri.ai and the AI content upgrade take next week.",
+  "tile": "Past ETA",
+  "lanes": [
+   "Past ETA | Sat 31 Oct",
+   "Past ETA | Sun 1 Nov",
+   "Past ETA | Week of 2 Nov"
+  ],
+  "rows": [
+   "Sat 31 Oct",
+   "Sun 1 Nov",
+   "Sun 1 Nov",
+   "Week of 2 Nov",
+   "Week of 2 Nov"
+  ],
+  "cards": [
+   "Past ETA",
+   "Past ETA",
+   "Past ETA",
+   "Past ETA",
+   "Past ETA"
+  ]
+ },
+ "one-phone": {
+  "h": 1368,
+  "screens": 1.6,
+  "words": 116,
+  "sw": 390,
+  "lanes": 1,
+  "tile": "Today",
+  "meter": "3of 6 done",
+  "boardY": 883,
+  "detailY": 1059
+ },
+ "one-desktop": {
+  "h": 1345,
+  "screens": 1.5,
+  "words": 178,
+  "sw": 1440,
+  "lanes": 1,
+  "tile": "Today",
+  "meter": "3of 6 done",
+  "boardY": 712,
+  "detailY": 841
+ },
+ "eight-phone": {
+  "h": 4684,
+  "screens": 5.5,
+  "words": 496,
+  "sw": 390,
+  "lanes": 7,
+  "tile": "Today",
+  "meter": "17of 50 done",
+  "boardY": 1866,
+  "detailY": 2648
+ },
+ "eight-desktop": {
+  "h": 6065,
+  "screens": 6.7,
+  "words": 1253,
+  "sw": 1440,
+  "lanes": 7,
+  "tile": "Today",
+  "meter": "17of 50 done",
+  "boardY": 1060,
+  "detailY": 1579
+ },
+ "alldone-phone": {
+  "h": 2439,
+  "screens": 2.9,
+  "words": 248,
+  "sw": 390,
+  "lanes": 0,
+  "tile": "—",
+  "meter": "27of 27 done",
+  "boardY": 751,
+  "detailY": 1241
+ },
+ "alldone-desktop": {
+  "h": 3377,
+  "screens": 3.8,
+  "words": 622,
+  "sw": 1440,
+  "lanes": 0,
+  "tile": "—",
+  "meter": "27of 27 done",
+  "boardY": 580,
+  "detailY": 904
+ },
+ "weekonly-phone": {
+  "h": 1742,
+  "screens": 2.1,
+  "words": 162,
+  "sw": 390,
+  "lanes": 1,
+  "tile": "—",
+  "meter": "3of 8 done",
+  "boardY": 943,
+  "detailY": 1192
+ },
+ "weekonly-desktop": {
+  "h": 1769,
+  "screens": 2,
+  "words": 225,
+  "sw": 1440,
+  "lanes": 1,
+  "tile": "—",
+  "meter": "3of 8 done",
+  "boardY": 772,
+  "detailY": 950
+ }
+}

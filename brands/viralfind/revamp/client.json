@@ -1,0 +1,16 @@
+{
+  "slug": "viralfind",
+  "name": "Viralfind",
+  "mode": "new",
+  "liveOrigin": null,
+  "currency": "INR",
+  "locale": "en-IN",
+  "category": "app-saas-landing",
+  "research": null,
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/"
+    }
+  }
+}

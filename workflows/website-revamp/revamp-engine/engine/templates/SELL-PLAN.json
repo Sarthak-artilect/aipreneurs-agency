@@ -1,0 +1,147 @@
+{
+  "_doc": "The PM's plan for how this site sells. Written by revamp-pm, checked by `node engine/tools/pm-check.js <slug>` (which also renders SELL-PLAN.md for the owner). The art director designs inside it, the builder builds it, sell-probe.js measures the result against it. Replace every TODO; the check fails while one is left.",
+  "version": 1,
+  "brand": "{{NAME}}",
+  "mode": "revamp",
+  "category": "TODO playbook id: a file name in library/pm/categories/ without .md",
+  "subtype": "TODO the sub-section of the playbook that applies, or empty",
+  "storeType": "TODO single-hero | small-range | mid-catalogue | wide-catalogue | landing",
+  "confidence": "TODO high | medium | low",
+  "shopper": {
+    "who": "TODO who lands, in one line, with the source file that shows it",
+    "from": "TODO where the traffic comes from (evidence: social links, ad library, UTM in links, the brief)",
+    "landsOn": "TODO which page a paid click lands on today, and which it should",
+    "decision": "TODO impulse | considered | fit-anxious | replenish | gift | lead",
+    "job": "TODO the job the product is hired for, in the shopper's words",
+    "awareness": "TODO unaware | problem | solution | product | most",
+    "mustBelieve": [
+      "TODO",
+      "TODO"
+    ],
+    "nextAction": "TODO the single action the site exists for"
+  },
+  "diagnosis": [
+    {
+      "id": "D1",
+      "problem": "TODO what stops a sale today, in plain words",
+      "measured": "TODO the number",
+      "source": "clients/<slug>/audit/sell-probe/home-live.json",
+      "cost": "TODO what a shopper does because of it",
+      "fix": "TODO the change, in one line",
+      "pxl": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "_pxl": "The 11 answers of the Revamp PXL in library/pm/PM-MINDSET.md §5, in order. Maximum per answer: 1,2,2,1,1,1,1,1,1,3,3. 12 or more: do now. 8 to 11: next round. 7 or less: park."
+    }
+  ],
+  "heroProducts": [
+    {
+      "handle": "TODO",
+      "why": "TODO most reviews, best photos, in stock, the product the ads show"
+    }
+  ],
+  "pages": {
+    "home": {
+      "type": "home",
+      "job": "TODO what this page must make the visitor do",
+      "primaryAction": "TODO button wording",
+      "firstScreen": {
+        "headline": "TODO",
+        "shows": [
+          "TODO product",
+          "price",
+          "cta",
+          "proof"
+        ],
+        "cta": "TODO",
+        "proof": "TODO one real proof line with its source"
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "job": "sell",
+          "sells": true,
+          "screens": 1,
+          "pinScreens": 0,
+          "content": "TODO",
+          "source": "clients/<slug>/source/products.json",
+          "mustHaves": [
+            "H1"
+          ],
+          "motion": "signature",
+          "acceptance": "TODO a check a tool or a reviewer can pass or fail"
+        }
+      ],
+      "_stickyBuyBar": "Optional on any page: \"stickyBuyBar\": { \"from\": \"<section id>\", \"to\": \"<section id> | end\", \"action\": \"<buy wording, e.g. Add to bag · ₹1,799>\" }. Sections it covers count against the stretch with nothing to buy, as sell-probe counts a sticky bar with a real buy action. A bar that only navigates (Shop, Explore) is not declared here."
+    },
+    "collection": {
+      "type": "collection",
+      "job": "TODO",
+      "primaryAction": "TODO",
+      "firstScreen": {
+        "headline": "TODO",
+        "shows": [
+          "first-card"
+        ],
+        "cta": "TODO",
+        "proof": ""
+      },
+      "sections": []
+    },
+    "product": {
+      "type": "product",
+      "job": "TODO",
+      "primaryAction": "TODO",
+      "firstScreen": {
+        "headline": "TODO",
+        "shows": [
+          "name",
+          "price",
+          "choice",
+          "buy",
+          "policy"
+        ],
+        "cta": "TODO",
+        "proof": "TODO"
+      },
+      "sections": []
+    }
+  },
+  "landing": [
+    {
+      "ad": "TODO what the ad shows or promises",
+      "landOn": "product",
+      "why": "TODO"
+    }
+  ],
+  "gates": {
+    "_doc": "Only the numbers that differ from library/pm/gates.json for this category. A tighter number needs a reason. A looser number needs the senior's answer recorded below."
+  },
+  "team": [
+    {
+      "role": "revamp-auditor",
+      "task": "TODO",
+      "deliverable": "TODO file path",
+      "acceptance": [
+        "TODO"
+      ]
+    }
+  ],
+  "senior": {
+    "asked": false,
+    "question": "",
+    "answer": ""
+  },
+  "openQuestions": [],
+  "status": "draft"
+}

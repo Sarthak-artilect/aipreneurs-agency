@@ -1,0 +1,383 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://shop.recodestudios.com/collections/best-lipsticks",
+  "mode": "live",
+  "category": "beauty-cosmetics",
+  "storeType": "wide-catalogue",
+  "date": "2026-11-26T13:57:31.552Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 6,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 1.0 s (limit 1.5 s): \"Shop Across Our Exclusive Collection\"",
+      "value": 1041,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": false,
+      "text": "first product with a price (\"Sold Out\", Rs. 449.00) 1.3 screens down (limit 0.8)",
+      "value": 1.3,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "6 products in the first 3 screens (need 6); 26 on the whole page, 26 with quick add",
+      "value": 6,
+      "limit": 6
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "0.5 screens with no product, no buy button and no sticky buy bar (screens 0 to 0.5; limit 1)",
+      "value": 0.5,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": false,
+      "text": "4.2 screens of scroll where the screen does not move on (limit 0)",
+      "value": 4.2,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "26 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 26 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 10.2,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 1041,
+      "ctaMs": 823,
+      "imageMs": 1587,
+      "headline": "Shop Across Our Exclusive Collection",
+      "cta": "DOWNLOAD NOW"
+    },
+    "firstProduct": {
+      "screens": 1.3,
+      "name": "Sold Out",
+      "price": "Rs. 449.00",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 1.6,
+      "text": "Quick Add"
+    },
+    "cards": {
+      "first1": 0,
+      "first3": 6,
+      "first5": 12,
+      "total": 26,
+      "withQuickAdd": 26
+    },
+    "choice": {
+      "second": 1.3,
+      "fourth": 1.9
+    },
+    "images": {
+      "judged": 26,
+      "onTime": 26,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 94,
+    "readyMs": 1041,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0.5,
+      "from": 0,
+      "to": 0.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0.5,
+      "from": 0,
+      "to": 0.5,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 4.2,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": {
+        "text": "₹1,599",
+        "top": 784,
+        "h": 15
+      },
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": [
+      "Cannot read properties of undefined (reading 'type')",
+      "Cannot read properties of undefined (reading 'ROOT')",
+      "Request failed with status code 404",
+      "Cannot use import statement outside a module",
+      "Cannot use import statement outside a module",
+      "Identifier 'execEventEmbed' has already been declared",
+      "Identifier 'buzzTabs' has already been declared"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 4,
+      "buys": 3,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 2,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 3,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 4,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 2,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": true,
+      "pinnedNext": true
+    },
+    {
+      "i": 19,
+      "scrollY": 7805,
+      "cards": 2,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": true
+    }
+  ]
+}

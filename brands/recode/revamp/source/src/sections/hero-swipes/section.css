@@ -1,0 +1,181 @@
+/* Hero · Seven Swipes (DESIGN-DIRECTION §4.1). Loaded from index.html as a <link> (not from section.js) so the
+   prerendered first frame is styled before any JS runs: no flash, no layout shift.
+   Modes: always the finished frame (all seven swipes drawn, the picker under them); html.hero-play (set in <head> when
+   motion is allowed) only hides Monday to Saturday until section.js draws them in turn (timed, once, no pin). */
+.hero {
+  --k: 46px;                 /* stack offset in viewBox units (phone motion: JS sets it to 10 px on screen) */
+  --sw: 64px;                /* stroke width in viewBox units (phone motion: JS caps it at 14 px on screen) */
+  position: relative;
+  margin-top: calc(-1 * var(--hdr-h)); /* the stage sits under the fixed header; its padding keeps the copy clear */
+  transition: --shade var(--t-fast) var(--ease-out);
+}
+@media (min-width: 768px) {
+  .hero { --k: 26px; }
+}
+
+.hero__stage {
+  position: relative; display: flex; flex-direction: column; gap: var(--s-4);
+  min-height: 100svh; overflow: clip;
+  padding: calc(var(--hdr-h) + 14px) var(--gutter) calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom));
+  background: var(--paper);
+}
+
+/* ---------- Copy: fixed, never moves ---------- */
+.hero__copy { flex: none; display: grid; gap: 10px; }
+.hero__h {
+  font: 800 clamp(31px, 8.4vw, 40px)/0.98 var(--display); font-variation-settings: "wdth" 86;
+  letter-spacing: -0.03em; color: var(--ink); max-width: 15ch; text-wrap: balance;
+}
+.hero__sub { font: 600 var(--fs-base)/1.35 var(--body); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.hero__sub .price--lg { font-size: 20px; }
+.hero__cred { font: 500 var(--fs-sm)/1.35 var(--body); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero__cred-x { display: none; }
+.hero__ctas { display: grid; grid-template-columns: auto 1fr; gap: 8px var(--s-3); align-items: center; margin-top: 4px; }
+.hero__cta { grid-column: 1 / -1; }
+.hero .hero__cta2 { min-height: 48px; padding: 0 var(--s-5); }
+
+/* ---------- Art: count, day name, ribbon ---------- */
+.hero__art { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero__count { display: flex; align-items: center; gap: var(--s-2); color: var(--ink); }
+.hero__count-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--shade); }
+.hero__day {
+  height: 0.92em; margin: 2px 0 6px; overflow: hidden; contain: layout paint;
+  font: 800 15vw/0.92 var(--display); letter-spacing: -0.035em; text-transform: uppercase;
+  font-variation-settings: "wdth" 100; color: var(--shade); white-space: nowrap;
+}
+.hero__day span { display: inline-block; }
+
+.hero__ribbon {
+  position: relative; flex: none;
+  width: min(86%, max(170px, calc((100svh - 560px) * 1.513)));
+  aspect-ratio: 1180 / 780;
+}
+.hero__stroke { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 40%; }
+.hero__stroke path {
+  fill: none; stroke: var(--c); stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  transform: translateY(calc(var(--i) * var(--k)));
+}
+
+/* The crayon: the real cut-out, angled like a hand holding it; its tip rides the stroke head (JS). Static frame:
+   resting at the end of Sunday's swipe. */
+.hero__crayon {
+  position: absolute; left: 96.6%; top: 5.1%; z-index: 2; width: 16px; aspect-ratio: 68 / 640;
+  transform: translateX(-50%) rotate(-35deg); transform-origin: 50% 0; will-change: transform; pointer-events: none;
+}
+.hero__crayon img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.hero__crayon img.is-on { opacity: 1; }
+
+/* ---------- Picker (payoff): seven dots + "Add [day] · ₹299" ---------- */
+.hero__pick { display: grid; justify-items: start; gap: var(--s-3); margin-top: var(--s-4); }
+.hero__dots { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0; }
+/* Each picker button: swatch bar slot (where its stroke lands) · the dot · the day. */
+.hero .hero__dot {
+  --size: 36px; --bar-w: 40px; --bar-slot: 22px;
+  width: 48px; height: calc(var(--bar-slot) + var(--size) + 26px); align-content: start; border-radius: 12px;
+}
+.hero .hero__dot::before { margin-top: var(--bar-slot); }
+.hero .hero__dot::after { top: calc(var(--bar-slot) - 5px); }
+.hero__bar {
+  position: absolute; top: 3px; left: 50%; width: var(--bar-w); height: 14px; translate: -50% 0;
+  border-radius: 7px; background: var(--dot); opacity: 0;
+}
+.hero__dot-l { position: absolute; bottom: 2px; font: 600 14px/1 var(--mono); letter-spacing: 0.06em; color: var(--ink-soft); }
+.hero__dot[aria-checked="true"] .hero__dot-l { color: var(--ink); }
+.hero__add { min-width: 240px; justify-self: center; }
+.hero__lbl { display: none; }
+.hero__add .btn__dot { box-shadow: 0 0 0 2px var(--ink); }
+
+/* Timed play (html.hero-play, set in <head> when motion is allowed): Monday to Saturday start undrawn and are drawn in
+   turn by section.js; Sunday is the LCP and stays drawn until its redraw starts. Nothing here hides the picker. */
+html.hero-play .hero__stroke:not([data-i="0"]) path { stroke-dashoffset: 1; opacity: 0; }
+/* During the opening the picker's ring waits for SUN, and each dot's bar (hidden at rest) flashes above it as its stroke lands. */
+.hero__pick { position: relative; z-index: 3; }
+.hero__pick.is-opening .hero__dot::after { opacity: 0; }
+.hero__pick.is-opening .hero__bar { display: block; top: -4px; height: 8px; border-radius: 4px; opacity: 0; }
+.hero__policy { text-wrap: pretty; grid-column: 1 / -1; font: 500 var(--fs-sm)/1.35 var(--body); color: var(--ink-soft); margin: 0; }
+/* Reduced motion / no JS (§4.1 finished frame): the seven strokes stacked 14 px apart in screen pixels (no x offset),
+   each 12 px wide (non-scaling stroke), so the stack reads as one ribbon about 200–240 px tall. Each label sits at
+   the left end of its own stroke ("09 · SUN" beside Sunday), the picker under the stack, nothing at opacity 0. */
+html:not(.hero-motion) .hero { --pitch: 14px; }
+html:not(.hero-motion) .hero__day { display: none; }
+html:not(.hero-motion) .hero__count { display: none; }
+html:not(.hero-motion) .hero__stroke { transform: translateY(calc(var(--i) * var(--pitch))); }
+html:not(.hero-motion) .hero__stroke path { transform: none; stroke-width: 12px; vector-effect: non-scaling-stroke; }
+html:not(.hero-motion) .hero__ribbon { width: min(calc(100% - 78px), 250px); margin: 0 0 0 78px; }
+html:not(.hero-motion) .hero__lbl {
+  display: block; position: absolute; right: calc(100% + 10px); top: calc(470 / 780 * 100% + var(--i) * var(--pitch));
+  translate: 0 -50%; font: 600 14px/1 var(--mono); letter-spacing: 0.04em; color: var(--ink); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+html:not(.hero-motion) .hero__pick {
+  position: absolute; top: calc(502 / 780 * 100% + 6 * var(--pitch) + 20px); left: -78px;
+  width: min(calc(100vw - 2 * var(--gutter)), 520px); margin: 0; justify-items: center;
+}
+html:not(.hero-motion) .hero .hero__dot { --bar-slot: 4px; }
+html:not(.hero-motion) .hero__bar { display: none; }
+html:not(.hero-motion) .hero__art { padding-bottom: 170px; }
+@media (max-width: 767px) {
+  /* Static frame: the Add button ends above the fixed tab bar on a 390 × 844 screen. */
+  html:not(.hero-motion) .hero__stage { padding-bottom: 8px; }
+  html:not(.hero-motion) .hero__ribbon { width: min(calc(100% - 78px - 84px), 214px); } /* crayon body stays on screen */
+  html:not(.hero-motion) .hero__pick { top: calc(502 / 780 * 100% + 6 * var(--pitch) + 8px); }
+  html:not(.hero-motion) .hero__pick { gap: var(--s-2); }
+}
+
+/* ---------- Phone (< 768 px, 390 × 844): copy = H1, price line, main CTA, then one 44 px row (Shop all lips); the stage below gets ≥ 45svh, the day name is big, the whole crayon fits inside the screen. ---------- */
+@media (max-width: 767px) {
+  .hero__stage { gap: var(--s-2); padding-top: calc(var(--hdr-h) + 10px); padding-bottom: calc(var(--tabbar-h) + 8px + env(safe-area-inset-bottom)); }
+  .hero__copy { gap: 8px; }
+  .hero__h { line-height: 0.94; }
+  .hero__shades { display: none; }           /* the price line stays one line; "15 shades" is on the moods block */
+  .hero__ctas { gap: 8px var(--s-3); margin-top: 2px; }
+  .hero .hero__cta2 { min-height: 44px; padding: 0 var(--s-4); font-size: var(--fs-sm); }
+  .hero__stage { min-height: 0; }
+  /* The day name rides in the empty cell right of "Shop all lips" (the big art copy stays hidden on phones) */
+  html:not(.hero-motion) .hero .hero__day--ph { display: block; grid-column: 2; grid-row: 2; justify-self: end; margin: 0; font-size: clamp(32px, 10vw, 44px); line-height: 0.92; height: 0.92em; }
+  .hero__art { justify-content: center; }
+  .hero__day { font-size: clamp(56px, 18vw, 80px); margin: 0 0 4px; }
+  /* The ribbon leaves room right of the stroke end for the crayon's whole body (≈ 16 × 150 px at up to −42°). */
+  /* Payoff: 42 px dots in 50 px columns (7 × 50 = 350 px), bars 44 px wide. */
+  .hero .hero__dot { --size: 42px; --bar-w: 44px; width: min(50px, calc((100vw - 2 * var(--gutter)) / 7)); }
+}
+
+/* ---------- Desktop: copy left, the week right ---------- */
+@media (min-width: 768px) {
+  .hero__stage {
+    display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); align-items: center; gap: 0 clamp(24px, 3vw, 56px);
+    padding: calc(var(--hdr-h) + 24px) max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) 40px;
+  }
+  .hero__stage { min-height: min(100svh, 860px); }
+  .hero__copy { gap: var(--s-4); }
+  .hero__h { font-size: clamp(38px, 4.3vw, 76px); max-width: 13ch; }
+  .hero__cred { white-space: normal; }
+  .hero__cred-x { display: inline; }
+  .hero__sub { font-size: var(--fs-lg); }
+  .hero__sub .price--lg { font-size: clamp(22px, 1.4vw + 12px, 30px); }
+  .hero__ctas { grid-template-columns: auto auto; justify-content: start; gap: var(--s-3); }
+  .hero__cta { grid-column: auto; }
+  .hero__art { justify-content: center; align-self: center; }
+  .hero .hero__day--ph { display: none; }
+  html:not(.hero-motion) .hero .hero__day--ph { display: none; }
+  .hero__day { font-size: clamp(64px, 7.4vw, 124px); margin: var(--s-2) 0 var(--s-3); }
+  .hero__ribbon { width: min(72%, calc((90vh - 300px) * 1.513)); }
+  /* The crayon cut-out at about 28 % of the stage's width in length (sun-1200.webp at 2x). */
+  .hero__crayon { width: clamp(30px, 2.4vw, 42px); }
+  /* Payoff: 44 px dots under 120 px stroke-colour bars, woven in two rows so neighbours stay readable. */
+  .hero .hero__dot { --size: 44px; --bar-w: 120px; --bar-slot: 40px; width: clamp(56px, 4.2vw, 64px); }
+  .hero .hero__dot:nth-child(even) .hero__bar { top: 19px; }
+  html:not(.hero-motion) .hero__day { display: block; }
+  html:not(.hero-motion) .hero__count { display: flex; }
+  html:not(.hero-motion) .hero__ribbon { width: min(calc(82% - 78px), 380px); }
+  html:not(.hero-motion) .hero__art { padding-bottom: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero, .hero__crayon img { transition: none; }
+}
+
+/* The home sticky phone bar (built in section.js, styles in base.css .sbar): label is the shade, button adds it */
+.hero-sbar .sbar__label { min-height: 44px; color: var(--ink); }
+.hero-sbar .btn__dot { background: var(--shade); transition: background-color var(--t-base) var(--ease-inout); }

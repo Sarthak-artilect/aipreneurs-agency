@@ -1,0 +1,32 @@
+/* pdp-details: native accordions on an ebony square. Desktop: heading column (sticky) + accordions. */
+.pdd { padding-block: clamp(56px, 8vw, 128px); }
+.pdd__grid { display: grid; gap: var(--s-6); }
+.pdd__head { display: grid; gap: 14px; align-content: start; }
+.pdd__head .t-h2 { margin: 0; }
+.pdd__lead { max-width: 40ch; }
+.pdd__list-wrap { border-top: 1px solid var(--line); }
+.pdd__item { border-bottom: 1px solid var(--line); }
+.pdd__sum { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 60px; cursor: pointer;
+  list-style: none; font: 500 clamp(14px, .5vw + 12px, 17px)/1.2 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.pdd__sum::-webkit-details-marker { display: none; }
+.pdd__sum:hover { color: var(--metal); }
+.pdd__ic { position: relative; width: 14px; height: 14px; flex: none; }
+.pdd__ic::before, .pdd__ic::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor;
+  transition: transform var(--t-fast) var(--ease-out); }
+.pdd__ic::after { transform: rotate(90deg); }
+.pdd__item[open] .pdd__ic::after { transform: rotate(0deg); }
+.pdd__body { display: grid; gap: 12px; padding: 0 0 26px; max-width: 68ch; font: 400 15px/1.65 var(--body); color: var(--ink-soft); }
+.pdd__body p { margin: 0; }
+.pdd__faq { display: grid; gap: 18px; margin: 0; }
+.pdd__faq dt { font: 500 15px/1.4 var(--body); color: var(--ink); }
+.pdd__faq dd { margin: 4px 0 0; }
+.pdd__sub { color: var(--ink); font-weight: 500; }
+.pdd__list { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.pdd__legal { display: grid; gap: 8px; font: 400 12px/1.6 var(--mono); letter-spacing: .01em; }
+.pdd__a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; min-height: 44px; align-items: center; }
+
+@media (min-width: 1024px) {
+  .pdd__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 112px); }
+  .pdd__head { position: sticky; top: calc(var(--header-h) + 32px); }
+}
+@media (prefers-reduced-motion: reduce) { .pdd__ic::before, .pdd__ic::after { transition: none; } }

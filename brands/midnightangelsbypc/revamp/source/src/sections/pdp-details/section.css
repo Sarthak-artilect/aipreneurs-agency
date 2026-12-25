@@ -1,0 +1,18 @@
+/* Product §7: open details (spec list on a white sheet) + the inline size chart. */
+.pdp-det { padding-block: var(--s-7); }
+.pdp-det__grid { display: grid; gap: var(--s-6); }
+.pdp-det__copy { display: grid; gap: var(--s-3); }
+.pdp-det__copy .t-eyebrow { color: var(--angel-deep); }
+.pdp-det__intro { max-width: 60ch; color: var(--ink); }
+.spec { margin: var(--s-2) 0 0; display: grid; border-radius: var(--radius-card); background: var(--haze); box-shadow: inset 0 0 0 1px var(--accent-line); padding: var(--s-2) var(--s-4); }
+.spec__r { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: var(--s-3); padding: 10px 0; background: linear-gradient(var(--accent-line) 0 0) bottom / 100% 1px no-repeat; }
+.spec__r:last-child { background: none; }
+.spec dt { font: 600 var(--fs-sm)/1.5 var(--body); color: var(--ink-soft); }
+.spec dd { margin: 0; font: 500 var(--fs-base)/1.45 var(--body); color: var(--ink); }
+.pdp-det__note { color: var(--ink-soft); }
+.pdp-det__chart { display: grid; gap: var(--s-3); align-content: start; }
+.pdp-det__cnote { color: var(--ink); }
+.pdp-det__made { color: var(--ink-soft); }
+@media (min-width: 1024px) {
+  .pdp-det__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--s-8); align-items: start; }
+}

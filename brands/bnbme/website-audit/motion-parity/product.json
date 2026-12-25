@@ -1,0 +1,484 @@
+{
+  "page": "product",
+  "url": "http://localhost:4327/properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb/",
+  "date": "2026-11-29T23:04:16.471Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.91,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.91"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "more-palm",
+      "desktop": 18,
+      "phone": 10,
+      "desktopVisual": 0.0579,
+      "phoneVisual": 0.1914
+    },
+    {
+      "section": "more-dubai",
+      "desktop": 18,
+      "phone": 10,
+      "desktopVisual": 0.0298,
+      "phoneVisual": 0.1349
+    },
+    {
+      "section": "reserve-bar",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.9688,
+      "phoneVisual": 0.9896
+    },
+    {
+      "section": "reviews",
+      "desktop": 5,
+      "phone": 5,
+      "desktopVisual": 0.0133,
+      "phoneVisual": 0.0323
+    },
+    {
+      "section": "site-header",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "details",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.0052,
+      "phoneVisual": 0.0061
+    },
+    {
+      "section": "things-to-know",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "highlights",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0.041
+    }
+  ],
+  "unseenMotion": [],
+  "opening": {
+    "desktop": {
+      "all": 0,
+      "perSection": {
+        "buy-block": 0,
+        "reserve-bar": 0
+      }
+    },
+    "phone": {
+      "all": 0,
+      "perSection": {
+        "buy-block": 0,
+        "reserve-bar": 0
+      }
+    }
+  },
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "buy-block": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 321,
+        "visual": 0,
+        "perSection": {
+          "buy-block": 0,
+          "highlights": 0,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "site-header": 4,
+          "page": 1
+        }
+      },
+      {
+        "step": 2,
+        "y": 641,
+        "visual": 0.004,
+        "perSection": {
+          "buy-block": 0,
+          "highlights": 0,
+          "reviews": 0.0133,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "reserve-bar": 3,
+          "reviews": 5
+        }
+      },
+      {
+        "step": 3,
+        "y": 962,
+        "visual": 0.0155,
+        "perSection": {
+          "buy-block": 0,
+          "highlights": 0,
+          "reviews": 0,
+          "more-palm": 0.0579,
+          "reserve-bar": 0.0771
+        },
+        "hits": {
+          "more-palm": 14
+        }
+      },
+      {
+        "step": 4,
+        "y": 1282,
+        "visual": 0.0168,
+        "perSection": {
+          "reviews": 0,
+          "more-palm": 0.0266,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "more-palm": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 1603,
+        "visual": 0.0019,
+        "perSection": {
+          "more-palm": 0,
+          "details": 0.0052,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "details": 3
+        }
+      },
+      {
+        "step": 6,
+        "y": 1923,
+        "visual": 0,
+        "perSection": {
+          "more-palm": 0,
+          "details": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 7,
+        "y": 2244,
+        "visual": 0,
+        "perSection": {
+          "details": 0,
+          "things-to-know": 0,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "things-to-know": 2
+        }
+      },
+      {
+        "step": 8,
+        "y": 2564,
+        "visual": 0,
+        "perSection": {
+          "details": 0,
+          "things-to-know": 0,
+          "host-help": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 9,
+        "y": 2885,
+        "visual": 0,
+        "perSection": {
+          "details": 0,
+          "things-to-know": 0,
+          "host-help": 0,
+          "more-dubai": 0,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "more-dubai": 14
+        }
+      },
+      {
+        "step": 10,
+        "y": 3205,
+        "visual": 0.0174,
+        "perSection": {
+          "things-to-know": 0,
+          "host-help": 0,
+          "more-dubai": 0.0298,
+          "reserve-bar": 0.0104
+        },
+        "hits": {
+          "more-dubai": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 3526,
+        "visual": 0.0646,
+        "perSection": {
+          "host-help": 0,
+          "more-dubai": 0,
+          "reserve-bar": 0.9688
+        },
+        "hits": {
+          "reserve-bar": 3
+        }
+      },
+      {
+        "step": 12,
+        "y": 3846,
+        "visual": 0,
+        "perSection": {
+          "more-dubai": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 88,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "buy-block": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 344,
+        "visual": 0,
+        "perSection": {
+          "buy-block": 0,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "site-header": 4,
+          "page": 1
+        }
+      },
+      {
+        "step": 2,
+        "y": 687,
+        "visual": 0.0132,
+        "perSection": {
+          "buy-block": 0,
+          "highlights": 0.041,
+          "reserve-bar": 0.1618
+        },
+        "hits": {
+          "reserve-bar": 3
+        }
+      },
+      {
+        "step": 3,
+        "y": 1031,
+        "visual": 0.0134,
+        "perSection": {
+          "buy-block": 0,
+          "highlights": 0,
+          "reviews": 0.0323,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "reviews": 5
+        }
+      },
+      {
+        "step": 4,
+        "y": 1375,
+        "visual": 0,
+        "perSection": {
+          "highlights": 0,
+          "reviews": 0,
+          "more-palm": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 5,
+        "y": 1718,
+        "visual": 0.0874,
+        "perSection": {
+          "reviews": 0,
+          "more-palm": 0.1914,
+          "reserve-bar": 0.0233
+        },
+        "hits": {
+          "more-palm": 10
+        }
+      },
+      {
+        "step": 6,
+        "y": 2062,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "more-palm": 0,
+          "details": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 7,
+        "y": 2406,
+        "visual": 0.0043,
+        "perSection": {
+          "more-palm": 0,
+          "details": 0.0061,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "details": 3
+        }
+      },
+      {
+        "step": 8,
+        "y": 2749,
+        "visual": 0,
+        "perSection": {
+          "details": 0,
+          "things-to-know": 0,
+          "reserve-bar": 0
+        },
+        "hits": {
+          "things-to-know": 2
+        }
+      },
+      {
+        "step": 9,
+        "y": 3093,
+        "visual": 0,
+        "perSection": {
+          "details": 0,
+          "things-to-know": 0,
+          "host-help": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 10,
+        "y": 3437,
+        "visual": 0.0402,
+        "perSection": {
+          "details": 0,
+          "things-to-know": 0,
+          "host-help": 0,
+          "more-dubai": 0.1349,
+          "reserve-bar": 0.0251
+        },
+        "hits": {
+          "more-dubai": 10
+        }
+      },
+      {
+        "step": 11,
+        "y": 3780,
+        "visual": 0.0714,
+        "perSection": {
+          "things-to-know": 0,
+          "host-help": 0,
+          "more-dubai": 0,
+          "reserve-bar": 0.9896
+        },
+        "hits": {
+          "reserve-bar": 3
+        }
+      },
+      {
+        "step": 12,
+        "y": 4124,
+        "visual": 0,
+        "perSection": {
+          "more-dubai": 0,
+          "reserve-bar": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 107,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 2,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

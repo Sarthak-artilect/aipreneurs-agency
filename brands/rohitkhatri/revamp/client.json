@@ -1,0 +1,25 @@
+{
+  "slug": "rohitkhatri",
+  "name": "Rohit Khatri",
+  "liveOrigin": "https://rohitkhatri.ai",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/rohitkhatri/research/personal-world-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/worlds/index.html",
+      "route": "/collections/worlds/",
+      "live": "/collections/worlds"
+    },
+    "product": {
+      "html": "products/open-workshop/index.html",
+      "route": "/products/open-workshop/",
+      "live": "/products/open-workshop"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.promise { border-block: 1px solid var(--line); padding-block: var(--s-8); }
+.promise__list { display: grid; gap: 0; }
+.promise__item { display: grid; gap: var(--s-2); padding-block: var(--s-5); border-top: 1px solid var(--line); }
+.promise__item:first-child { border-top: 0; padding-top: 0; }
+.promise__idx { font-size: var(--fs-mono-xs); color: var(--metal-text); letter-spacing: .14em; }
+.promise__title { font: 400 var(--fs-h4)/1.1 var(--display); }
+.promise__body { color: var(--ink-soft); max-width: 40ch; }
+.promise__link { justify-self: start; font-size: var(--fs-xs); letter-spacing: .06em; min-height: 44px; padding-right: var(--s-2); display: inline-flex; align-items: center; }
+@media (min-width: 900px) {
+  .promise__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .promise__item { padding: 0 var(--s-5); border-top: 0; border-left: 1px solid var(--line); align-content: start; }
+  .promise__item:first-child { border-left: 0; padding-left: 0; }
+}

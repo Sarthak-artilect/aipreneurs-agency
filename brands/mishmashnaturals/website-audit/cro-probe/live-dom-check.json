@@ -1,0 +1,2466 @@
+{
+  "home": {
+    "390": {
+      "viewportMeta": "body",
+      "viewportContent": "width=device-width,initial-scale=1",
+      "descMeta": "body",
+      "headChildren": 272,
+      "firstBodyMetas": [
+        "<meta charset=\"utf-8\">",
+        "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<meta name=\"view-transition\" content=\"same-origin\">",
+        "<meta name=\"theme-color\" content=\"\">"
+      ],
+      "hidden193": [],
+      "reviewsBadge": [],
+      "motherSays": [
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -1617,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -1261,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -905,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -549,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -193,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": 163,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": 519,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": 875,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "testimonialsBlock": [
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -1617,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -1261,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -905,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -549,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": -193,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": 163,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": 519,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 4488,
+          "x": 875,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "filters": [],
+      "sort": [],
+      "search": [
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 445,
+          "x": -79,
+          "w": 54,
+          "h": 48
+        }
+      ],
+      "headerBtns": [
+        {
+          "label": "Open menu",
+          "y": 74,
+          "x": 16,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "",
+          "y": 68,
+          "x": 148,
+          "w": 94,
+          "h": 35
+        },
+        {
+          "label": "Open cart",
+          "y": 74,
+          "x": 350,
+          "w": 24,
+          "h": 24
+        }
+      ],
+      "whatsapp": [],
+      "pincode": [],
+      "payment": [],
+      "paymentIcons": 0,
+      "breadcrumbVisible": [],
+      "returnsNearBuy": [],
+      "shippingLines": [],
+      "giftLines": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "visible": true,
+          "y": 5,
+          "x": 16,
+          "w": 358,
+          "h": 48,
+          "tag": "a",
+          "cls": "hz-announcement-link"
+        }
+      ],
+      "noDyes": [],
+      "betaTemp": [],
+      "personalization": [],
+      "emailCapture": [
+        {
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "form": "https://www.mishmashnaturals.com/account/login"
+        }
+      ],
+      "reviewImgsBroken": 0,
+      "reviewImgsTotal": 0,
+      "product": null,
+      "crumbs": null,
+      "faqCount": null,
+      "faqFirst": null,
+      "org": {
+        "name": "MISHMASH NATURALS ",
+        "sameAs": [
+          "https://www.instagram.com/mishmash_naturals/",
+          "https://www.facebook.com/p/Mishmash-Naturals-61558591453769/",
+          "https://www.youtube.com/@Mishmash_Naturals"
+        ],
+        "logo": true
+      },
+      "fontSizes": {
+        "10": 2,
+        "12": 54,
+        "14": 49,
+        "16": 93,
+        "17": 1,
+        "20": 5,
+        "24": 6,
+        "28": 5,
+        "32": 6
+      },
+      "countText": [],
+      "paginationText": [],
+      "collectionDesc": [],
+      "stickyHeaderOnScroll": null,
+      "bodyLen": 7639,
+      "headerDown": {
+        "top": -2342,
+        "bottom": -2286
+      },
+      "headerUp": {
+        "top": -2042,
+        "bottom": -1986
+      }
+    },
+    "1440": {
+      "viewportMeta": "body",
+      "viewportContent": "width=device-width,initial-scale=1",
+      "descMeta": "body",
+      "headChildren": 270,
+      "firstBodyMetas": [
+        "<meta charset=\"utf-8\">",
+        "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<meta name=\"view-transition\" content=\"same-origin\">",
+        "<meta name=\"theme-color\" content=\"\">"
+      ],
+      "hidden193": [],
+      "reviewsBadge": [],
+      "motherSays": [
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -2517,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -1953,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -1389,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -825,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -261,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": 303,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": 867,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": 1431,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "testimonialsBlock": [
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -2517,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -1953,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -1389,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -825,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": -261,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": 303,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha’s mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": 867,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5405,
+          "x": 1431,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "filters": [],
+      "sort": [],
+      "search": [
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 68,
+          "x": 1188,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 445,
+          "x": -79,
+          "w": 54,
+          "h": 48
+        }
+      ],
+      "headerBtns": [
+        {
+          "label": "",
+          "y": 56,
+          "x": 120,
+          "w": 129,
+          "h": 48
+        },
+        {
+          "label": "Home",
+          "y": 67,
+          "x": 297,
+          "w": 45,
+          "h": 26
+        },
+        {
+          "label": "Shop All",
+          "y": 67,
+          "x": 366,
+          "w": 66,
+          "h": 26
+        },
+        {
+          "label": "Makeup",
+          "y": 67,
+          "x": 456,
+          "w": 65,
+          "h": 26
+        },
+        {
+          "label": "Personal Care",
+          "y": 67,
+          "x": 545,
+          "w": 111,
+          "h": 26
+        },
+        {
+          "label": "Bestseller Combo",
+          "y": 67,
+          "x": 680,
+          "w": 142,
+          "h": 26
+        },
+        {
+          "label": "Blog",
+          "y": 67,
+          "x": 846,
+          "w": 37,
+          "h": 26
+        },
+        {
+          "label": "About Us",
+          "y": 67,
+          "x": 907,
+          "w": 75,
+          "h": 26
+        },
+        {
+          "label": "Search",
+          "y": 68,
+          "x": 1188,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "Open cart",
+          "y": 68,
+          "x": 1244,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "Account",
+          "y": 68,
+          "x": 1300,
+          "w": 20,
+          "h": 24
+        }
+      ],
+      "whatsapp": [],
+      "pincode": [],
+      "payment": [],
+      "paymentIcons": 0,
+      "breadcrumbVisible": [],
+      "returnsNearBuy": [],
+      "shippingLines": [],
+      "giftLines": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "visible": false,
+          "y": 8,
+          "x": 494,
+          "w": 451,
+          "h": 24,
+          "tag": "a",
+          "cls": "hz-announcement-link"
+        }
+      ],
+      "noDyes": [],
+      "betaTemp": [],
+      "personalization": [],
+      "emailCapture": [
+        {
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "form": "https://www.mishmashnaturals.com/account/login"
+        }
+      ],
+      "reviewImgsBroken": 0,
+      "reviewImgsTotal": 0,
+      "product": null,
+      "crumbs": null,
+      "faqCount": null,
+      "faqFirst": null,
+      "org": {
+        "name": "MISHMASH NATURALS ",
+        "sameAs": [
+          "https://www.instagram.com/mishmash_naturals/",
+          "https://www.facebook.com/p/Mishmash-Naturals-61558591453769/",
+          "https://www.youtube.com/@Mishmash_Naturals"
+        ],
+        "logo": true
+      },
+      "fontSizes": {
+        "12": 18,
+        "14": 19,
+        "15": 2,
+        "16": 72,
+        "18": 25,
+        "20": 60,
+        "21": 5,
+        "22": 3,
+        "23": 3,
+        "24": 8,
+        "40": 1,
+        "48": 2,
+        "56": 1,
+        "68": 4,
+        "72": 1,
+        "96": 4
+      },
+      "countText": [],
+      "paginationText": [],
+      "collectionDesc": [],
+      "stickyHeaderOnScroll": null,
+      "bodyLen": 7705,
+      "headerDown": {
+        "top": -2360,
+        "bottom": -2280
+      },
+      "headerUp": {
+        "top": -2060,
+        "bottom": -1980
+      }
+    }
+  },
+  "collection": {
+    "390": {
+      "viewportMeta": "body",
+      "viewportContent": "width=device-width,initial-scale=1",
+      "descMeta": "body",
+      "headChildren": 273,
+      "firstBodyMetas": [
+        "<meta charset=\"utf-8\">",
+        "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<meta name=\"view-transition\" content=\"same-origin\">",
+        "<meta name=\"theme-color\" content=\"\">"
+      ],
+      "hidden193": [],
+      "reviewsBadge": [],
+      "motherSays": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -1672,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -1316,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -960,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -604,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -248,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": 108,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": 464,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": 820,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "testimonialsBlock": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -1672,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -1316,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -960,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -604,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": -248,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": 108,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": 464,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5154,
+          "x": 820,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "filters": [
+        {
+          "text": "Filters",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "sort": [],
+      "search": [
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 445,
+          "x": -79,
+          "w": 54,
+          "h": 48
+        }
+      ],
+      "headerBtns": [
+        {
+          "label": "Open menu",
+          "y": 74,
+          "x": 16,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "",
+          "y": 68,
+          "x": 148,
+          "w": 94,
+          "h": 35
+        },
+        {
+          "label": "Open cart",
+          "y": 74,
+          "x": 350,
+          "w": 24,
+          "h": 24
+        }
+      ],
+      "whatsapp": [],
+      "pincode": [],
+      "payment": [],
+      "paymentIcons": 0,
+      "breadcrumbVisible": [],
+      "returnsNearBuy": [],
+      "shippingLines": [],
+      "giftLines": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "visible": true,
+          "y": 5,
+          "x": 16,
+          "w": 358,
+          "h": 48,
+          "tag": "a",
+          "cls": "hz-announcement-link"
+        }
+      ],
+      "noDyes": [],
+      "betaTemp": [],
+      "personalization": [
+        {
+          "text": "Personalize your product",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "h2",
+          "cls": ""
+        },
+        {
+          "text": "Enter the name you'd like us to personalize your product with.",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "p",
+          "cls": ""
+        }
+      ],
+      "emailCapture": [
+        {
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "form": "https://www.mishmashnaturals.com/account/login"
+        }
+      ],
+      "reviewImgsBroken": 0,
+      "reviewImgsTotal": 0,
+      "product": null,
+      "crumbs": null,
+      "faqCount": null,
+      "faqFirst": null,
+      "org": {
+        "name": "MISHMASH NATURALS ",
+        "sameAs": [
+          "https://www.instagram.com/mishmash_naturals/",
+          "https://www.facebook.com/p/Mishmash-Naturals-61558591453769/",
+          "https://www.youtube.com/@Mishmash_Naturals"
+        ],
+        "logo": true
+      },
+      "fontSizes": {
+        "11": 3,
+        "12": 77,
+        "14": 55,
+        "16": 96,
+        "24": 5,
+        "28": 3
+      },
+      "countText": [
+        {
+          "text": "42 products",
+          "visible": true,
+          "y": 349,
+          "x": 16,
+          "w": 99,
+          "h": 26,
+          "tag": "span",
+          "cls": "products-count"
+        }
+      ],
+      "paginationText": [
+        {
+          "text": "2",
+          "visible": true,
+          "y": 4961,
+          "x": 171,
+          "w": 48,
+          "h": 48,
+          "tag": "a",
+          "cls": ""
+        }
+      ],
+      "collectionDesc": [],
+      "stickyHeaderOnScroll": null,
+      "bodyLen": 6453,
+      "headerDown": {
+        "top": -2342,
+        "bottom": -2286
+      },
+      "headerUp": {
+        "top": -2042,
+        "bottom": -1986
+      }
+    },
+    "1440": {
+      "viewportMeta": "body",
+      "viewportContent": "width=device-width,initial-scale=1",
+      "descMeta": "body",
+      "headChildren": 273,
+      "firstBodyMetas": [
+        "<meta charset=\"utf-8\">",
+        "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<meta name=\"view-transition\" content=\"same-origin\">",
+        "<meta name=\"theme-color\" content=\"\">"
+      ],
+      "hidden193": [],
+      "reviewsBadge": [],
+      "motherSays": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -2606,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -2042,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -1478,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -914,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -350,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": 214,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": 778,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": 1342,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "testimonialsBlock": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -2606,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -2042,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -1478,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -914,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": -350,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": 214,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": 778,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 5833,
+          "x": 1342,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "filters": [
+        {
+          "text": "Filters",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "sort": [],
+      "search": [
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 68,
+          "x": 1188,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 445,
+          "x": -79,
+          "w": 54,
+          "h": 48
+        }
+      ],
+      "headerBtns": [
+        {
+          "label": "",
+          "y": 56,
+          "x": 120,
+          "w": 129,
+          "h": 48
+        },
+        {
+          "label": "Home",
+          "y": 67,
+          "x": 297,
+          "w": 45,
+          "h": 26
+        },
+        {
+          "label": "Shop All",
+          "y": 67,
+          "x": 366,
+          "w": 66,
+          "h": 26
+        },
+        {
+          "label": "Makeup",
+          "y": 67,
+          "x": 456,
+          "w": 65,
+          "h": 26
+        },
+        {
+          "label": "Personal Care",
+          "y": 67,
+          "x": 545,
+          "w": 111,
+          "h": 26
+        },
+        {
+          "label": "Bestseller Combo",
+          "y": 67,
+          "x": 680,
+          "w": 142,
+          "h": 26
+        },
+        {
+          "label": "Blog",
+          "y": 67,
+          "x": 846,
+          "w": 37,
+          "h": 26
+        },
+        {
+          "label": "About Us",
+          "y": 67,
+          "x": 907,
+          "w": 75,
+          "h": 26
+        },
+        {
+          "label": "Search",
+          "y": 68,
+          "x": 1188,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "Open cart",
+          "y": 68,
+          "x": 1244,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "Account",
+          "y": 68,
+          "x": 1300,
+          "w": 20,
+          "h": 24
+        }
+      ],
+      "whatsapp": [],
+      "pincode": [],
+      "payment": [],
+      "paymentIcons": 0,
+      "breadcrumbVisible": [],
+      "returnsNearBuy": [],
+      "shippingLines": [],
+      "giftLines": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "visible": false,
+          "y": 8,
+          "x": 494,
+          "w": 451,
+          "h": 24,
+          "tag": "a",
+          "cls": "hz-announcement-link"
+        }
+      ],
+      "noDyes": [],
+      "betaTemp": [],
+      "personalization": [
+        {
+          "text": "Personalize your product",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "h2",
+          "cls": ""
+        },
+        {
+          "text": "Enter the name you'd like us to personalize your product with.",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "p",
+          "cls": ""
+        }
+      ],
+      "emailCapture": [
+        {
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "form": "https://www.mishmashnaturals.com/account/login"
+        }
+      ],
+      "reviewImgsBroken": 0,
+      "reviewImgsTotal": 0,
+      "product": null,
+      "crumbs": null,
+      "faqCount": null,
+      "faqFirst": null,
+      "org": {
+        "name": "MISHMASH NATURALS ",
+        "sameAs": [
+          "https://www.instagram.com/mishmash_naturals/",
+          "https://www.facebook.com/p/Mishmash-Naturals-61558591453769/",
+          "https://www.youtube.com/@Mishmash_Naturals"
+        ],
+        "logo": true
+      },
+      "fontSizes": {
+        "12": 18,
+        "14": 30,
+        "16": 95,
+        "18": 25,
+        "20": 69,
+        "24": 6,
+        "68": 2,
+        "72": 1
+      },
+      "countText": [
+        {
+          "text": "42 products",
+          "visible": true,
+          "y": 607,
+          "x": 120,
+          "w": 123,
+          "h": 32,
+          "tag": "span",
+          "cls": "products-count"
+        }
+      ],
+      "paginationText": [
+        {
+          "text": "2",
+          "visible": true,
+          "y": 5487,
+          "x": 696,
+          "w": 48,
+          "h": 48,
+          "tag": "a",
+          "cls": ""
+        }
+      ],
+      "collectionDesc": [],
+      "stickyHeaderOnScroll": null,
+      "bodyLen": 6519,
+      "headerDown": {
+        "top": -2360,
+        "bottom": -2280
+      },
+      "headerUp": {
+        "top": -2060,
+        "bottom": -1980
+      }
+    }
+  },
+  "product": {
+    "390": {
+      "viewportMeta": "body",
+      "viewportContent": "width=device-width,initial-scale=1",
+      "descMeta": "body",
+      "headChildren": 277,
+      "firstBodyMetas": [
+        "<meta charset=\"utf-8\">",
+        "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<meta name=\"view-transition\" content=\"same-origin\">",
+        "<meta name=\"theme-color\" content=\"\">"
+      ],
+      "hidden193": [
+        {
+          "text": "193 reviews",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "span",
+          "cls": "jdgm-prev-badge__text"
+        }
+      ],
+      "reviewsBadge": [
+        {
+          "text": "193 reviews",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "span",
+          "cls": "jdgm-prev-badge__text"
+        },
+        {
+          "text": "4.9 ( 310 Reviews)",
+          "visible": true,
+          "y": 612,
+          "x": 106,
+          "w": 226,
+          "h": 29,
+          "tag": "a",
+          "cls": "AirReviews-Widget AirReviews-Widget--Stars"
+        }
+      ],
+      "motherSays": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -1659,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -1303,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -947,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -591,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -235,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": 121,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": 477,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": 833,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "testimonialsBlock": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -1659,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -1303,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -947,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -591,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": -235,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": 121,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": 477,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 9264,
+          "x": 833,
+          "w": 202,
+          "h": 24,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "filters": [],
+      "sort": [],
+      "search": [
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 445,
+          "x": -79,
+          "w": 54,
+          "h": 48
+        }
+      ],
+      "headerBtns": [
+        {
+          "label": "Open menu",
+          "y": 74,
+          "x": 16,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "",
+          "y": 68,
+          "x": 148,
+          "w": 94,
+          "h": 35
+        },
+        {
+          "label": "Open cart",
+          "y": 74,
+          "x": 350,
+          "w": 24,
+          "h": 24
+        }
+      ],
+      "whatsapp": [],
+      "pincode": [],
+      "payment": [],
+      "paymentIcons": 0,
+      "breadcrumbVisible": [],
+      "returnsNearBuy": [
+        {
+          "text": "Birthdays, return favors, or fun weekend play with mom!",
+          "visible": true,
+          "y": 3360,
+          "x": 29,
+          "w": 332,
+          "h": 45,
+          "tag": "p",
+          "cls": ""
+        },
+        {
+          "text": "Return Policy:",
+          "visible": true,
+          "y": 3382,
+          "x": 29,
+          "w": 106,
+          "h": 19,
+          "tag": "strong",
+          "cls": ""
+        },
+        {
+          "text": "Non-returnable unless damaged on delivery",
+          "visible": true,
+          "y": 3381,
+          "x": 29,
+          "w": 332,
+          "h": 45,
+          "tag": "p",
+          "cls": ""
+        }
+      ],
+      "shippingLines": [
+        {
+          "text": "Enjoy Free Shipping on your order",
+          "visible": true,
+          "y": 1473,
+          "x": 111,
+          "w": 203,
+          "h": 26,
+          "tag": "p",
+          "cls": "delivery-text"
+        }
+      ],
+      "giftLines": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "visible": true,
+          "y": 5,
+          "x": 16,
+          "w": 358,
+          "h": 48,
+          "tag": "a",
+          "cls": "hz-announcement-link"
+        },
+        {
+          "text": "Free Gift worth ₹699 on purchase above ₹1499",
+          "visible": true,
+          "y": 850,
+          "x": 51,
+          "w": 285,
+          "h": 19,
+          "tag": "p",
+          "cls": "product-subtitle"
+        }
+      ],
+      "noDyes": [
+        {
+          "text": "No Dyes & Fragrances",
+          "visible": true,
+          "y": 1750,
+          "x": 16,
+          "w": 182,
+          "h": 28,
+          "tag": "span",
+          "cls": "badge-item"
+        },
+        {
+          "text": "✅ No artificial fragrance",
+          "visible": true,
+          "y": 2942,
+          "x": 29,
+          "w": 332,
+          "h": 23,
+          "tag": "p",
+          "cls": ""
+        },
+        {
+          "text": "Nice fragrance and soft texture.",
+          "visible": true,
+          "y": 4725,
+          "x": 28,
+          "w": 334,
+          "h": 15,
+          "tag": "div",
+          "cls": "Avada-ReviewContent__LimitLength Avada-ReviewConte"
+        }
+      ],
+      "betaTemp": [
+        {
+          "text": "Are Mishmash Naturals products truly Ayurvedic? Beauty-Temp",
+          "visible": true,
+          "y": 8517,
+          "x": 33,
+          "w": 300,
+          "h": 40,
+          "tag": "h3",
+          "cls": "accordion-title"
+        }
+      ],
+      "personalization": [
+        {
+          "text": "Please enter name for personalization",
+          "visible": false,
+          "y": 11825,
+          "x": 0,
+          "w": 226,
+          "h": 35,
+          "tag": "div",
+          "cls": "sticky-atc-modal"
+        }
+      ],
+      "emailCapture": [
+        {
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "form": "https://www.mishmashnaturals.com/account/login"
+        }
+      ],
+      "reviewImgsBroken": 0,
+      "reviewImgsTotal": 10,
+      "product": {
+        "descStart": "Your browser does not support the video tag. Natural Radiance Makeup Combo Made for kids (3–12 yrs) with Ayurvedic, edible-safe ingredients.",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.mishmashnaturals.com/products/natural-radiance-ritual-complete-kids-face-care-combo",
+          "priceCurrency": "INR",
+          "price": 1998,
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "INR"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "IN"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 7,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "MISHMASH NATURALS "
+          }
+        },
+        "sku": "MMN_BL_LGS_LGV_LBCR_ESG",
+        "brand": {
+          "@type": "Brand",
+          "name": "MISHMASH NATURALS "
+        },
+        "gtin": null,
+        "images": 5,
+        "reviewCount": 310,
+        "review": 0
+      },
+      "crumbs": [
+        "Home",
+        "Beauty",
+        "Natural Radiance Makeup Combo"
+      ],
+      "faqCount": 5,
+      "faqFirst": "Are Mishmash Naturals products truly  Ayurvedic? Beauty-Temp",
+      "org": {
+        "name": "MISHMASH NATURALS ",
+        "sameAs": [
+          "https://www.instagram.com/mishmash_naturals/",
+          "https://www.facebook.com/p/Mishmash-Naturals-61558591453769/",
+          "https://www.youtube.com/@Mishmash_Naturals"
+        ],
+        "logo": true
+      },
+      "fontSizes": {
+        "12": 96,
+        "13": 6,
+        "14": 68,
+        "15": 39,
+        "16": 79,
+        "18": 6,
+        "19": 2,
+        "22": 1,
+        "24": 7,
+        "28": 4,
+        "42": 1
+      },
+      "countText": [
+        {
+          "text": "1 Kit (5 Products): 2x Lip Gloss - 12 ml, Blush - 2 g, Eyeshadow - 2 g, Lip Balm - 3 g",
+          "visible": true,
+          "y": 2970,
+          "x": 29,
+          "w": 332,
+          "h": 68,
+          "tag": "p",
+          "cls": ""
+        }
+      ],
+      "paginationText": [
+        {
+          "text": "2",
+          "visible": true,
+          "y": 4097,
+          "x": 210,
+          "w": 12,
+          "h": 19,
+          "tag": "div",
+          "cls": "AirReviews-Blocks-Stars__Rating"
+        }
+      ],
+      "collectionDesc": [],
+      "stickyHeaderOnScroll": null,
+      "bodyLen": 10320,
+      "headerDown": {
+        "top": -2342,
+        "bottom": -2286
+      },
+      "headerUp": {
+        "top": -2042,
+        "bottom": -1986
+      }
+    },
+    "1440": {
+      "viewportMeta": "body",
+      "viewportContent": "width=device-width,initial-scale=1",
+      "descMeta": "body",
+      "headChildren": 275,
+      "firstBodyMetas": [
+        "<meta charset=\"utf-8\">",
+        "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<meta name=\"view-transition\" content=\"same-origin\">",
+        "<meta name=\"theme-color\" content=\"\">"
+      ],
+      "hidden193": [
+        {
+          "text": "193 reviews",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "span",
+          "cls": "jdgm-prev-badge__text"
+        }
+      ],
+      "reviewsBadge": [
+        {
+          "text": "193 reviews",
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "tag": "span",
+          "cls": "jdgm-prev-badge__text"
+        },
+        {
+          "text": "4.9 ( 310 Reviews)",
+          "visible": true,
+          "y": 465,
+          "x": 762,
+          "w": 255,
+          "h": 48,
+          "tag": "a",
+          "cls": "AirReviews-Widget AirReviews-Widget--Stars"
+        }
+      ],
+      "motherSays": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -2555,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -1991,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -1427,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -863,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -299,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": 265,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": 829,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": 1393,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "testimonialsBlock": [
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -2555,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -1991,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -1427,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -863,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": -299,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Saksham's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": 265,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Naisha's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": 829,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        },
+        {
+          "text": "Yamee's mother says –",
+          "visible": true,
+          "y": 6608,
+          "x": 1393,
+          "w": 280,
+          "h": 28,
+          "tag": "p",
+          "cls": "card-heading"
+        }
+      ],
+      "filters": [],
+      "sort": [],
+      "search": [
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 68,
+          "x": 1188,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "text": "Search",
+          "visible": true,
+          "y": 445,
+          "x": -79,
+          "w": 54,
+          "h": 48
+        }
+      ],
+      "headerBtns": [
+        {
+          "label": "",
+          "y": 56,
+          "x": 120,
+          "w": 129,
+          "h": 48
+        },
+        {
+          "label": "Home",
+          "y": 67,
+          "x": 297,
+          "w": 45,
+          "h": 26
+        },
+        {
+          "label": "Shop All",
+          "y": 67,
+          "x": 366,
+          "w": 66,
+          "h": 26
+        },
+        {
+          "label": "Makeup",
+          "y": 67,
+          "x": 456,
+          "w": 65,
+          "h": 26
+        },
+        {
+          "label": "Personal Care",
+          "y": 67,
+          "x": 545,
+          "w": 111,
+          "h": 26
+        },
+        {
+          "label": "Bestseller Combo",
+          "y": 67,
+          "x": 680,
+          "w": 142,
+          "h": 26
+        },
+        {
+          "label": "Blog",
+          "y": 67,
+          "x": 846,
+          "w": 37,
+          "h": 26
+        },
+        {
+          "label": "About Us",
+          "y": 67,
+          "x": 907,
+          "w": 75,
+          "h": 26
+        },
+        {
+          "label": "Search",
+          "y": 68,
+          "x": 1188,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "Open cart",
+          "y": 68,
+          "x": 1244,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "label": "Account",
+          "y": 68,
+          "x": 1300,
+          "w": 20,
+          "h": 24
+        }
+      ],
+      "whatsapp": [],
+      "pincode": [],
+      "payment": [],
+      "paymentIcons": 0,
+      "breadcrumbVisible": [],
+      "returnsNearBuy": [
+        {
+          "text": "Birthdays, return favors, or fun weekend play with mom!",
+          "visible": true,
+          "y": 3136,
+          "x": 639,
+          "w": 664,
+          "h": 22,
+          "tag": "p",
+          "cls": ""
+        },
+        {
+          "text": "Return Policy:",
+          "visible": true,
+          "y": 3152,
+          "x": 639,
+          "w": 99,
+          "h": 18,
+          "tag": "strong",
+          "cls": ""
+        },
+        {
+          "text": "Non-returnable unless damaged on delivery",
+          "visible": true,
+          "y": 3150,
+          "x": 639,
+          "w": 664,
+          "h": 22,
+          "tag": "p",
+          "cls": ""
+        }
+      ],
+      "shippingLines": [
+        {
+          "text": "Enjoy Free Shipping on your order",
+          "visible": true,
+          "y": 1399,
+          "x": 843,
+          "w": 306,
+          "h": 26,
+          "tag": "p",
+          "cls": "delivery-text"
+        }
+      ],
+      "giftLines": [
+        {
+          "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+          "visible": true,
+          "y": 8,
+          "x": 494,
+          "w": 451,
+          "h": 24,
+          "tag": "a",
+          "cls": "hz-announcement-link"
+        },
+        {
+          "text": "Free Gift worth ₹699 on purchase above ₹1499",
+          "visible": true,
+          "y": 790,
+          "x": 657,
+          "w": 427,
+          "h": 29,
+          "tag": "p",
+          "cls": "product-subtitle"
+        }
+      ],
+      "noDyes": [
+        {
+          "text": "No Dyes & Fragrances",
+          "visible": true,
+          "y": 1629,
+          "x": 1067,
+          "w": 182,
+          "h": 28,
+          "tag": "span",
+          "cls": "badge-item"
+        },
+        {
+          "text": "✅ No artificial fragrance",
+          "visible": true,
+          "y": 2794,
+          "x": 639,
+          "w": 664,
+          "h": 22,
+          "tag": "p",
+          "cls": ""
+        },
+        {
+          "text": "Nice fragrance and soft texture.",
+          "visible": true,
+          "y": 4631,
+          "x": 148,
+          "w": 262,
+          "h": 15,
+          "tag": "div",
+          "cls": "Avada-ReviewContent__LimitLength Avada-ReviewConte"
+        }
+      ],
+      "betaTemp": [
+        {
+          "text": "Are Mishmash Naturals products truly Ayurvedic? Beauty-Temp",
+          "visible": true,
+          "y": 5780,
+          "x": 153,
+          "w": 636,
+          "h": 22,
+          "tag": "h3",
+          "cls": "accordion-title"
+        }
+      ],
+      "personalization": [
+        {
+          "text": "Please enter name for personalization",
+          "visible": false,
+          "y": 9572,
+          "x": 0,
+          "w": 226,
+          "h": 35,
+          "tag": "div",
+          "cls": "sticky-atc-modal"
+        }
+      ],
+      "emailCapture": [
+        {
+          "visible": false,
+          "y": 0,
+          "x": 0,
+          "w": 0,
+          "h": 0,
+          "form": "https://www.mishmashnaturals.com/account/login"
+        }
+      ],
+      "reviewImgsBroken": 0,
+      "reviewImgsTotal": 10,
+      "product": {
+        "descStart": "Your browser does not support the video tag. Natural Radiance Makeup Combo Made for kids (3–12 yrs) with Ayurvedic, edible-safe ingredients.",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.mishmashnaturals.com/products/natural-radiance-ritual-complete-kids-face-care-combo",
+          "priceCurrency": "INR",
+          "price": 1998,
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "INR"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "IN"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 3,
+                "maxValue": 7,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          },
+          "seller": {
+            "@type": "Organization",
+            "name": "MISHMASH NATURALS "
+          }
+        },
+        "sku": "MMN_BL_LGS_LGV_LBCR_ESG",
+        "brand": {
+          "@type": "Brand",
+          "name": "MISHMASH NATURALS "
+        },
+        "gtin": null,
+        "images": 5,
+        "reviewCount": 310,
+        "review": 0
+      },
+      "crumbs": [
+        "Home",
+        "Beauty",
+        "Natural Radiance Makeup Combo"
+      ],
+      "faqCount": 5,
+      "faqFirst": "Are Mishmash Naturals products truly  Ayurvedic? Beauty-Temp",
+      "org": {
+        "name": "MISHMASH NATURALS ",
+        "sameAs": [
+          "https://www.instagram.com/mishmash_naturals/",
+          "https://www.facebook.com/p/Mishmash-Naturals-61558591453769/",
+          "https://www.youtube.com/@Mishmash_Naturals"
+        ],
+        "logo": true
+      },
+      "fontSizes": {
+        "12": 47,
+        "13": 5,
+        "14": 70,
+        "15": 2,
+        "16": 96,
+        "18": 31,
+        "20": 56,
+        "24": 5,
+        "32": 1,
+        "40": 3,
+        "48": 1,
+        "56": 1,
+        "68": 3,
+        "80": 1
+      },
+      "countText": [
+        {
+          "text": "1 Kit (5 Products): 2x Lip Gloss - 12 ml, Blush - 2 g, Eyeshadow - 2 g, Lip Balm - 3 g",
+          "visible": true,
+          "y": 2874,
+          "x": 639,
+          "w": 664,
+          "h": 22,
+          "tag": "p",
+          "cls": ""
+        }
+      ],
+      "paginationText": [
+        {
+          "text": "2",
+          "visible": true,
+          "y": 4073,
+          "x": 536,
+          "w": 12,
+          "h": 19,
+          "tag": "div",
+          "cls": "AirReviews-Blocks-Stars__Rating"
+        }
+      ],
+      "collectionDesc": [],
+      "stickyHeaderOnScroll": null,
+      "bodyLen": 10465,
+      "headerDown": {
+        "top": -2360,
+        "bottom": -2280
+      },
+      "headerUp": {
+        "top": -2060,
+        "bottom": -1980
+      }
+    }
+  }
+}

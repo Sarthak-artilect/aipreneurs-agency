@@ -1,0 +1,23 @@
+/* Home, page level. §4.3 The flow line: 3 px of --flow in the left gutter (x = 12 on phones, 24 from 768 px), filled
+   downward by scroll from the hero's end to the closing CTA. Sections sit above it (z-index 1), so it passes under
+   full-bleed rails and joins every cyan band's edge. Reduced motion: drawn in full. */
+#app { position: relative; }
+.flowline { position: absolute; left: 12px; width: 3px; z-index: 0; pointer-events: none; }
+.flowline__fill { display: block; width: 100%; height: 100%; background: var(--flow); transform-origin: 50% 0; will-change: transform; }
+@media (min-width: 768px) { .flowline { left: 24px; } }
+
+/* A marked live-site link already ends in "↗": drop the second arrow of .link-arrow on this page. */
+#app .link-arrow[data-unbuilt]::after { content: none; }
+
+/* Section rhythm: one gap token between sections, ≈ 72 px at 390 and 120 px at 1440. Plain sections use margins (they
+   collapse, so two neighbours give one gap, not two); coloured surfaces keep padding inside them. */
+#app { --gap-y: clamp(72px, 8.33vw, 120px); }
+#app > .section, #app > .chap, #app > .close, #app > .cap { padding-block: 0; margin-block: var(--gap-y); }
+#app > .section.on-wall, #app > .cap { padding-block: calc(var(--gap-y) * .6); }
+#app > .close { margin-bottom: 0; padding-bottom: var(--gap-y); }
+
+/* Phone bar: the product page's look (meta on the left, one solid add). */
+.sbar--pdp .sbar__in { grid-template-columns: minmax(0, 1fr) auto; }
+.sbar--pdp .sbar__meta { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-sm); color: var(--ink); }
+.sbar--pdp .sbar__meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar--pdp .sbar__meta span + span { color: var(--ink-2); }

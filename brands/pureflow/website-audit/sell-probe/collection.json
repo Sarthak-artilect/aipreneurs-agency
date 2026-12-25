@@ -1,0 +1,343 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4337/collections/frontpage/",
+  "mode": "preview",
+  "category": "wellness-single-hero",
+  "storeType": "single-hero",
+  "date": "2026-11-26T14:54:57.256Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 2,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.1 s (limit 1.5 s): \"BREATHE SLEEP RECOVER\"",
+      "value": 84,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"PUREFLOW PRO NASAL STRIPS\", ₹749) 0.6 screens down (limit 0.8)",
+      "value": 0.6,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "6 products in the first 3 screens (need 2); 13 on the whole page, 12 with quick add",
+      "value": 6,
+      "limit": 2
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "0.5 screens with no product, no buy button and no sticky buy bar (screens 6.5 to 7; limit 1)",
+      "value": 0.5,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "13 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 13 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 9,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 84,
+      "ctaMs": 84,
+      "imageMs": 84,
+      "headline": "BREATHE SLEEP RECOVER",
+      "cta": "Nasal Strips 3"
+    },
+    "firstProduct": {
+      "screens": 0.6,
+      "name": "PUREFLOW PRO NASAL STRIPS",
+      "price": "₹749",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.8,
+      "text": "+ Add"
+    },
+    "cards": {
+      "first1": 2,
+      "first3": 6,
+      "first5": 11,
+      "total": 13,
+      "withQuickAdd": 12
+    },
+    "choice": {
+      "second": 0.6,
+      "fourth": 1.9
+    },
+    "images": {
+      "judged": 13,
+      "onTime": 13,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 93,
+    "readyMs": 84,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0.5,
+      "from": 6.5,
+      "to": 7,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 0.5,
+      "from": 6.5,
+      "to": 7,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": "Pro strips · from ₹749",
+    "firstScreen": {
+      "h1": {
+        "text": "BREATHE SLEEP RECOVER",
+        "top": 147
+      },
+      "price": {
+        "text": "₹749",
+        "top": 577,
+        "h": 20
+      },
+      "buy": {
+        "text": "+ Add",
+        "top": 624,
+        "docY": 624,
+        "h": 44,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 3,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 3,
+      "buys": 3,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 2,
+      "buys": 3,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 5,
+      "buys": 3,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 3,
+      "buys": 2,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Pro strips · from ₹749",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 2,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 1,
+      "buys": 1,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 16,
+      "scrollY": 6729,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

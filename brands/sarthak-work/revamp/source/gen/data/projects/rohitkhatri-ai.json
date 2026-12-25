@@ -1,0 +1,34 @@
+{
+  "name": "rohitkhatri.ai website",
+  "kind": "Website",
+  "status": "queued",
+  "summary": "Requested by Rohit. Nothing built yet. Start and close next week.",
+  "eta": "week:2026-11-02",
+  "etaNote": "Start and close",
+  "steps": [
+    {
+      "label": "Requested by Rohit",
+      "state": "done"
+    },
+    {
+      "label": "Pick up",
+      "state": "next"
+    },
+    {
+      "label": "Build",
+      "state": "next"
+    },
+    {
+      "label": "Close",
+      "state": "next"
+    }
+  ],
+  "lastDone": [
+    "Requested by Rohit"
+  ],
+  "pending": [
+    "Pick up next week",
+    "Close the same week"
+  ],
+  "sources": []
+}

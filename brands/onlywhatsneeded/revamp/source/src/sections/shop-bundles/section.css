@@ -1,0 +1,54 @@
+/* Bundles: ruled receipts. Phones: stacked, tile left + receipt right; desktop: three columns. */
+.bunds { padding-block: var(--section-quiet) var(--section-loud); background: var(--paper); }
+.bunds__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-5); }
+.bunds__h { font-size: var(--fs-h2); line-height: 0.92; }
+.bunds__h .line { display: block; }
+.bunds__sub { font-size: var(--fs-sm); max-width: 46ch; }
+.bunds__swipe { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; }
+@media (min-width: 768px) { .bunds__swipe { display: none; } }
+/* Phones: a snap rail of receipts (84 % wide, the next one peeking); each receipt rises as it snaps in. */
+.bunds__grid {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 0; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter);
+  list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.bunds__grid::-webkit-scrollbar { display: none; }
+.bund { display: grid; grid-template-rows: auto 1fr; border: var(--rule); margin-left: -1px; min-width: 0; scroll-snap-align: start; }
+.bund__tile { position: relative; background: var(--metal); border-bottom: var(--rule); aspect-ratio: 16 / 10; overflow: hidden; }
+.bund__pouch { position: absolute; left: 40%; bottom: 9%; height: 74%; width: auto; max-width: 70%; translate: -50% 0; object-fit: contain; object-position: 50% 100%; }
+.bund__plinth { position: absolute; left: 80%; bottom: 9%; height: 56%; aspect-ratio: 9 / 20; translate: -50% 0; background: var(--metal); box-shadow: inset 0 0 0 1px var(--label-ink); overflow: hidden; }
+/* W3 r1: the shaker sits in a pastel tile of its pack world, not a grey rectangle: its studio backdrop (near-white) is
+   multiplied into the tile colour until the client's cut-out PNG arrives (footer needs list). */
+.bund__plinth img { mix-blend-mode: multiply; filter: brightness(1.07) contrast(1.04); }
+.bund__plinth img { position: absolute; inset: 3% 4%; width: 92%; height: 94%; object-fit: contain; object-position: 50% 100%; }
+.bund__body { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-4); min-width: 0; }
+.bund__name { font: 800 var(--fs-card-name)/1.02 var(--display); font-stretch: 100%; letter-spacing: -0.015em; }
+.bund__plus { display: block; margin-top: 4px; font: 400 13px/1.35 var(--mono); letter-spacing: 0; }
+.bund__sum { margin: 0; display: grid; font-size: 13px; }
+.bund__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: 6px 0; border-bottom: 1px dashed color-mix(in oklab, var(--label-ink) 35%, transparent); }
+.bund__row dt { min-width: 0; }
+.bund__row dd { margin: 0; white-space: nowrap; }
+.bund__row--sep dt { font-weight: 600; }
+.bund__row--tot { border-bottom: var(--rule-2); font-weight: 600; }
+.bund__row--tot dd { font-size: 22px; }
+.bund__strike { position: relative; display: inline-block; }
+.bund__strike::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: var(--label-ink); transform-origin: left; }
+.bund__save { justify-self: start; }
+.bund__save span { display: inline-block; padding: 6px 10px; font-size: 14px; font-weight: 600; background: var(--paper); border: var(--rule-2); transform: rotate(-3deg); }
+.bund__add { justify-self: stretch; padding-inline: var(--s-3); font-size: 13px; }
+/* In-view beat (the li's own reveal adds .is-in): the strike draws, then the saving tag presses. */
+html.motion-ok .bund .bund__strike::after { transform: scaleX(0); }
+html.motion-ok .bund.is-in .bund__strike::after { transform: scaleX(1); transition: transform var(--t-base) var(--ease-inout) calc(var(--reveal-delay, 0ms) + 450ms); }
+html.motion-ok .bund .bund__save span { opacity: 0; transform: scale(1.3) rotate(-3deg); }
+html.motion-ok .bund.is-in .bund__save span { opacity: 1; transform: scale(1) rotate(-3deg); transition: transform 280ms var(--ease-stamp) calc(var(--reveal-delay, 0ms) + 950ms), opacity 90ms linear calc(var(--reveal-delay, 0ms) + 950ms); }
+@media (min-width: 768px) {
+  .bunds__head { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: end; column-gap: var(--s-7); }
+  .bunds__head .t-eyebrow { grid-column: 1 / -1; }
+  .bunds__grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; border-top: var(--rule); border-left: var(--rule); }
+  .bund { border: 0; border-right: var(--rule); border-bottom: var(--rule); margin: 0; }
+  .bund__tile { aspect-ratio: 4 / 3; }
+  .bund__body { padding: var(--s-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bund .bund__strike::after { transform: none !important; transition: none !important; }
+  .bund .bund__save span { opacity: 1 !important; transform: rotate(-3deg) !important; transition: none !important; }
+}

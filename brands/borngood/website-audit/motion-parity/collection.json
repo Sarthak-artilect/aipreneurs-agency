@@ -1,0 +1,460 @@
+{
+  "page": "collection",
+  "url": "http://localhost:4328/collections/clothing-care-laundry-products/",
+  "date": "2026-11-15T20:20:59.944Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.92,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.92"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.002, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "wsort",
+      "desktop": 261,
+      "phone": 265,
+      "desktopVisual": 0.2738,
+      "phoneVisual": 0.3064
+    },
+    {
+      "section": "cn",
+      "desktop": 146,
+      "phone": 148,
+      "desktopVisual": 0.3672,
+      "phoneVisual": 0.5148
+    },
+    {
+      "section": "page",
+      "desktop": 48,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "compare",
+      "desktop": 15,
+      "phone": 15,
+      "desktopVisual": 0.0605,
+      "phoneVisual": 0.1569
+    },
+    {
+      "section": "cb",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.084,
+      "phoneVisual": 0.2278
+    },
+    {
+      "section": "hdr",
+      "desktop": 5,
+      "phone": 5,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "cmp__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "cb__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "cn__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "ftr",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "ch": 0,
+          "wsort": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 463,
+        "visual": 0.0623,
+        "perSection": {
+          "wsort": 0.0623
+        },
+        "hits": {
+          "wsort": 243,
+          "page": 4,
+          "hdr": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 927,
+        "visual": 0.2738,
+        "perSection": {
+          "wsort": 0.2738
+        },
+        "hits": {
+          "page": 4,
+          "wsort": 15
+        }
+      },
+      {
+        "step": 3,
+        "y": 1390,
+        "visual": 0,
+        "perSection": {
+          "wsort": 0,
+          "compare": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 1853,
+        "visual": 0.0363,
+        "perSection": {
+          "wsort": 0,
+          "compare": 0.0605
+        },
+        "hits": {
+          "page": 4,
+          "cmp__head": 3,
+          "compare": 3
+        }
+      },
+      {
+        "step": 5,
+        "y": 2317,
+        "visual": 0.0007,
+        "perSection": {
+          "compare": 0.0007
+        },
+        "hits": {
+          "page": 4,
+          "compare": 9
+        }
+      },
+      {
+        "step": 6,
+        "y": 2780,
+        "visual": 0.0184,
+        "perSection": {
+          "compare": 0.0245,
+          "cb": 0
+        },
+        "hits": {
+          "page": 4,
+          "compare": 3
+        }
+      },
+      {
+        "step": 7,
+        "y": 3243,
+        "visual": 0.0644,
+        "perSection": {
+          "compare": 0,
+          "cb": 0.084
+        },
+        "hits": {
+          "page": 4,
+          "cb__head": 3,
+          "cb": 6
+        }
+      },
+      {
+        "step": 8,
+        "y": 3707,
+        "visual": 0.0078,
+        "perSection": {
+          "cb": 0,
+          "cn": 0.0276
+        },
+        "hits": {
+          "page": 4,
+          "cn__head": 3
+        }
+      },
+      {
+        "step": 9,
+        "y": 4170,
+        "visual": 0.2938,
+        "perSection": {
+          "cb": 0,
+          "cn": 0.3672
+        },
+        "hits": {
+          "page": 4,
+          "cn": 146,
+          "wsort": 2,
+          "hdr": 1,
+          "ftr": 1
+        }
+      },
+      {
+        "step": 10,
+        "y": 4633,
+        "visual": 0,
+        "perSection": {
+          "cn": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4,
+          "wsort": 1
+        }
+      },
+      {
+        "step": 11,
+        "y": 5097,
+        "visual": 0,
+        "perSection": {
+          "cn": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 5560,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 136,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0.0017732517655821333
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "ch": 0,
+          "wsort": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 670,
+        "visual": 0.0829,
+        "perSection": {
+          "wsort": 0.0829
+        },
+        "hits": {
+          "hdr": 4,
+          "wsort": 241
+        }
+      },
+      {
+        "step": 2,
+        "y": 1339,
+        "visual": 0.0465,
+        "perSection": {
+          "wsort": 0.0465
+        },
+        "hits": {
+          "wsort": 6
+        }
+      },
+      {
+        "step": 3,
+        "y": 2009,
+        "visual": 0.2658,
+        "perSection": {
+          "wsort": 0.2658
+        },
+        "hits": {
+          "wsort": 6
+        }
+      },
+      {
+        "step": 4,
+        "y": 2679,
+        "visual": 0.274,
+        "perSection": {
+          "wsort": 0.3064,
+          "compare": 0
+        },
+        "hits": {
+          "wsort": 6
+        }
+      },
+      {
+        "step": 5,
+        "y": 3348,
+        "visual": 0.1418,
+        "perSection": {
+          "wsort": 0,
+          "compare": 0.1569
+        },
+        "hits": {
+          "cmp__head": 3,
+          "compare": 6
+        }
+      },
+      {
+        "step": 6,
+        "y": 4018,
+        "visual": 0.0765,
+        "perSection": {
+          "compare": 0.0765
+        },
+        "hits": {
+          "compare": 6
+        }
+      },
+      {
+        "step": 7,
+        "y": 4688,
+        "visual": 0.0522,
+        "perSection": {
+          "compare": 0.0535
+        },
+        "hits": {
+          "compare": 3
+        }
+      },
+      {
+        "step": 8,
+        "y": 5357,
+        "visual": 0.1873,
+        "perSection": {
+          "compare": 0,
+          "cb": 0.2278
+        },
+        "hits": {
+          "cb__head": 3,
+          "cb": 6
+        }
+      },
+      {
+        "step": 9,
+        "y": 6027,
+        "visual": 0.2896,
+        "perSection": {
+          "cb": 0,
+          "cn": 0.5148
+        },
+        "hits": {
+          "cn__head": 3,
+          "cn": 132,
+          "wsort": 3,
+          "ftr": 1,
+          "hdr": 1
+        }
+      },
+      {
+        "step": 10,
+        "y": 6697,
+        "visual": 0.0353,
+        "perSection": {
+          "cn": 0.0543,
+          "ftr": 0
+        },
+        "hits": {
+          "cn": 16,
+          "wsort": 3
+        }
+      },
+      {
+        "step": 11,
+        "y": 7366,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 12,
+        "y": 8036,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 199,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0.00005659956629153399
+    }
+  },
+  "reducedMotionHidden": []
+}

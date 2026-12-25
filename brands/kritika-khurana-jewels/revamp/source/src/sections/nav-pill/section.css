@@ -1,0 +1,98 @@
+/* Floating nav pill: glass over content, compacts on scroll, sheet menu below 1024 px. */
+.nav { position: fixed; inset: 0 0 auto; z-index: var(--z-nav); pointer-events: none; padding: max(10px, env(safe-area-inset-top)) 12px 0; }
+.nav__pill {
+  pointer-events: auto;
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: var(--s-4);
+  max-width: 1180px; margin-inline: auto;
+  min-height: 56px; padding: 6px 6px 6px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 10px 40px -18px color-mix(in oklab, var(--ink) 40%, transparent);
+  transition: max-width var(--t-slow) var(--ease-out), min-height var(--t-base) var(--ease-out), padding var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out);
+}
+.nav.is-compact .nav__pill { max-width: 940px; min-height: 48px; }
+
+.nav__logo { position: relative; display: grid; flex: none; height: 44px; width: 124px; align-items: center; }
+.nav__logo img { grid-area: 1 / 1; height: 28px; width: auto; filter: var(--logo-filter); transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); }
+.nav__logo-mark { opacity: 0; transform: scale(.85); height: 28px !important; }
+.nav.is-compact .nav__logo-full { opacity: 0; transform: scale(.92); }
+.nav.is-compact .nav__logo-mark { opacity: 1; transform: none; }
+
+.nav__links { display: none; }
+.nav__actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+
+/* Sky toggle: a miniature eclipse */
+.sky-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 8px; border-radius: var(--radius-pill); transition: background-color var(--t-fast) var(--ease-out); }
+.sky-toggle:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.sky-toggle__disc { position: relative; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; }
+.sky-toggle__sun { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #f6d58c, var(--sol-gold) 55%, var(--sol-ember)); }
+.sky-toggle__moon {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: var(--luna-bg); box-shadow: inset 0 0 0 1px var(--luna-silver);
+  transform: translateX(-105%); transition: transform var(--t-slow) var(--ease-inout);
+}
+[data-sky="luna"] .sky-toggle__moon { transform: translateX(0); }
+[data-sky="luna"] .sky-toggle__sun { box-shadow: 0 0 6px 1px var(--luna-silver); }
+.sky-toggle__label { font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; }
+
+.nav__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.nav__icon:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.nav__account { display: none; }
+.sheet__extra { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.nav__bag { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.nav__bag:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.nav__bag-count { position: absolute; top: 6px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 10px; line-height: 16px; text-align: center; }
+
+.nav__menu { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--bg); }
+.nav__menu-lines, .nav__menu-lines::before { display: block; width: 16px; height: 1px; background: currentColor; transition: transform var(--t-base) var(--ease-out); }
+.nav__menu-lines { position: relative; transform: translateY(-3px); }
+.nav__menu-lines::before { content: ""; position: absolute; top: 6px; }
+.nav.is-open .nav__menu-lines { transform: rotate(45deg); }
+.nav.is-open .nav__menu-lines::before { transform: translateY(-6px) rotate(-90deg); }
+
+/* Sheet menu (phones/tablets) */
+.sheet {
+  pointer-events: auto;
+  position: fixed; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; gap: var(--s-5);
+  padding: calc(96px + env(safe-area-inset-top)) var(--gutter) max(var(--s-7), env(safe-area-inset-bottom));
+  background: var(--bg); overflow-y: auto;
+  animation: sheet-in var(--t-base) var(--ease-out) both;
+}
+.sheet[hidden] { display: none; }
+.sheet__list { display: grid; gap: 2px; }
+.sheet__link {
+  display: flex; align-items: baseline; gap: 10px; padding: 6px 0;
+  font-family: var(--display); font-size: clamp(40px, 11vw, 64px); line-height: 1; letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 72;
+}
+.sheet__link .count { font-size: 14px; vertical-align: baseline; }
+.sheet__link[aria-current="page"] { font-style: italic; color: var(--metal-text); }
+.sheet__contact { margin-top: auto; color: var(--ink-soft); font-family: var(--mono); font-size: var(--fs-xs); line-height: 2; }
+@keyframes sheet-in { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+
+/* Phones: icon-only sky toggle so search + bag + menu fit at 360 px; account lives in the menu sheet. */
+@media (max-width: 559px) { .sky-toggle__label { display: none; } .sky-toggle { padding-inline: 11px; } .nav__actions { gap: 0; } .nav__pill { gap: var(--s-2); } }
+@media (max-width: 429px) { .nav__logo { width: 104px; } .nav__logo img { height: 24px; } .nav__logo-mark { height: 24px !important; } .nav__pill { padding-left: 16px; } }
+/* Account icon from 380 px up (360 px phones reach it in the menu sheet). */
+@media (min-width: 380px) { .nav__account { display: grid; } }
+
+@media (min-width: 1024px) {
+  .nav { padding-top: 16px; }
+  .nav__pill { padding-left: 26px; gap: var(--s-6); }
+  .nav__logo { width: 132px; }
+  .nav__logo-full { height: 30px !important; }
+  .nav__links { display: flex; gap: 2px; margin-inline: auto; }
+  .nav__link {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--radius-pill);
+    font-size: 13px; letter-spacing: .04em; color: var(--ink-soft);
+    transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+  }
+  .nav__link:hover, .nav__link[aria-current="page"] { color: var(--ink); background: color-mix(in oklab, var(--ink) 6%, transparent); }
+  .nav__actions { margin-left: 0; }
+  .nav__menu, .sheet { display: none !important; }
+}

@@ -1,0 +1,291 @@
+{
+  "source": "https://www.borngood.in/",
+  "header": [
+    {
+      "label": "All Products",
+      "href": "/collections/all-products"
+    },
+    {
+      "label": "Trial Pack (Set of 4)",
+      "href": "/products/born-good-trial-pack"
+    },
+    {
+      "label": "Clothing Care",
+      "href": "/collections/clothing-care-laundry-products"
+    },
+    {
+      "label": "Detergent Tablet new",
+      "href": "/products/plant-based-laundry-detergent-tablets"
+    },
+    {
+      "label": "Concentrated Detergent",
+      "href": "/products/plant-based-concentrated-liquid-laundry-detergent"
+    },
+    {
+      "label": "Instant Wrinkle Remover",
+      "href": "/products/eco-friendly-fabric-wrinkle-remover-liquid"
+    },
+    {
+      "label": "Fragrance Detergents",
+      "href": "/products/fragrance-detergents"
+    },
+    {
+      "label": "Anti Microbial Detergent",
+      "href": "/products/anti-microbial-detergent"
+    },
+    {
+      "label": "Colour Protect Detergent",
+      "href": "/products/colour-protect-detergent"
+    },
+    {
+      "label": "Fabric Conditioner",
+      "href": "/products/fabric-conditioner-born-good"
+    },
+    {
+      "label": "Stain Remover",
+      "href": "/products/eco-friendly-stain-remover-for-all-clothes"
+    },
+    {
+      "label": "fabric whitener tablet",
+      "href": "/products/plant-based-fabric-whitener-tablets"
+    },
+    {
+      "label": "Household Cleaners",
+      "href": "/collections/household-cleaning-products"
+    },
+    {
+      "label": "Floor Cleaner",
+      "href": "/products/disinfecting-floor-cleaner-born-good"
+    },
+    {
+      "label": "Toilet Bowl Cleaner",
+      "href": "/products/toilet-bowl-cleaner-born-good"
+    },
+    {
+      "label": "kitchen cleaner",
+      "href": "/products/born-good-all-in-one-kitchen-cleaner"
+    },
+    {
+      "label": "Glass & multi-purpose cleaner",
+      "href": "/products/eco-friendly-glass-multi-purpose-cleaner-concentrate-liquid"
+    },
+    {
+      "label": "Air Freshener Spray",
+      "href": "/products/air-freshener-500ml-ready-to-use-indian-summer"
+    },
+    {
+      "label": "Copper Cleaner",
+      "href": "/products/copper-brass-and-bronze-cleaner"
+    },
+    {
+      "label": "Gadget Cleaner & Disinfectant",
+      "href": "/products/plant-based-gadget-cleaner-and-disinfectantnatural-laptop-mobile-gadget-screen-cleaner-spray"
+    },
+    {
+      "label": "Air Freshener (Closets & Cars)",
+      "href": "/products/born-good-air-freshener"
+    },
+    {
+      "label": "Tap & Shower Cleaner",
+      "href": "/products/born-good-tap-shower-cleaner-500ml"
+    },
+    {
+      "label": "Kitchen care",
+      "href": "/collections/kitchen-care"
+    },
+    {
+      "label": "Dishwash Gel",
+      "href": "/products/dishwash-gel-born-good"
+    },
+    {
+      "label": "Hand Wash",
+      "href": "/collections/hand-wash"
+    },
+    {
+      "label": "foaming hand wash",
+      "href": "/collections/hand-wash"
+    },
+    {
+      "label": "liquid hand wash",
+      "href": "/products/plant-based-gentle-hand-wash"
+    },
+    {
+      "label": "Insect Repellents",
+      "href": "/collections/insect-repellents"
+    },
+    {
+      "label": "lizard repellent spray",
+      "href": "/products/plant-based-lizard-repellent-spray"
+    },
+    {
+      "label": "ant repellent spray",
+      "href": "/products/plant-based-ant-repellent-spray"
+    },
+    {
+      "label": "cockroach repellent spray",
+      "href": "/products/plant-based-cockroach-repellent-spray"
+    },
+    {
+      "label": "Concentrate Cleaners",
+      "href": "/collections/concentrate-cleaners"
+    },
+    {
+      "label": "Concentrated Glass & Surface Cleaner",
+      "href": "/products/eco-friendly-glass-multi-purpose-cleaner-concentrate-liquid"
+    },
+    {
+      "label": "Concentrated Tap & Shower Cleaner",
+      "href": "/products/concentrated-tap-shower-bathroom-cleaner-liquid"
+    },
+    {
+      "label": "Concentrated Floor Cleaner",
+      "href": "/products/plant-based-concentrated-disinfectant-floor-cleaner-liquid"
+    },
+    {
+      "label": "Concentrated Toilet Bowl Cleaner",
+      "href": "/products/toilet-bowl-cleaner-concentrate"
+    },
+    {
+      "label": "Concentrated Dishwash Gel",
+      "href": "/products/dishwash-gel-concentrate"
+    },
+    {
+      "label": "Sample Sized Delights",
+      "href": "/collections/eco-friendly-home-cleaners-trial-packs"
+    },
+    {
+      "label": "Eco-friendly Packs",
+      "href": "/collections/ecofriendly-cleaning-products-pack"
+    },
+    {
+      "label": "Value Combo Packs",
+      "href": "/collections/value-combo-packs"
+    },
+    {
+      "label": "About Us",
+      "href": "/pages/about"
+    },
+    {
+      "label": "Beyond the Bottle",
+      "href": "/pages/caring"
+    },
+    {
+      "label": "FAQs",
+      "href": "/pages/faqs"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "The Good Blog",
+      "href": "/blogs/the-good-blog"
+    },
+    {
+      "label": "Log in",
+      "href": "/account/login"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/borngoodofficial/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/borngoodindia"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCRmNX32Qxa8ArxcsWsaKlwA"
+    },
+    {
+      "label": "Detergent Tablet",
+      "href": "/products/plant-based-laundry-detergent-tablets"
+    },
+    {
+      "label": "Cart",
+      "href": "/cart"
+    },
+    {
+      "label": "all products",
+      "href": "/collections/all-products"
+    },
+    {
+      "label": "clothing care",
+      "href": "/collections/clothing-care-laundry-products"
+    },
+    {
+      "label": "household cleaners",
+      "href": "/collections/household-cleaning-products"
+    },
+    {
+      "label": "kitchen care",
+      "href": "/collections/kitchen-care"
+    },
+    {
+      "label": "eco-friendly packs",
+      "href": "/collections/ecofriendly-cleaning-products-pack"
+    },
+    {
+      "label": "insect repellent",
+      "href": "/collections/insect-repellents"
+    },
+    {
+      "label": "concentrate cleaners",
+      "href": "/collections/concentrate-cleaners"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/borngoodofficial/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/borngoodindia"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCRmNX32Qxa8ArxcsWsaKlwA"
+    },
+    {
+      "label": "About Us",
+      "href": "/pages/about"
+    },
+    {
+      "label": "We Are Eco-friendly",
+      "href": "/blogs/the-good-blog/eco-friendly-home-cleaning-products"
+    },
+    {
+      "label": "We Care",
+      "href": "/pages/caring"
+    },
+    {
+      "label": "The Good Blog",
+      "href": "/blogs/the-good-blog"
+    },
+    {
+      "label": "FAQs",
+      "href": "/pages/faqs"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "Shipping Policy",
+      "href": "/policies/shipping-policy"
+    },
+    {
+      "label": "Refund Policy",
+      "href": "/policies/refund-policy"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/policies/terms-of-service"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/policies/privacy-policy"
+    }
+  ]
+}

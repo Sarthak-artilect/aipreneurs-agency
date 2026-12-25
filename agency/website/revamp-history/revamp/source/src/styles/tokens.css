@@ -1,0 +1,93 @@
+/* Tokens: "Three Steps Ahead" (design/DESIGN-DIRECTION.md §2.2, Ember picked at the owner gate §0).
+   base.css and every section use only these names. Starter names kept; brand names added below them. */
+
+/* Self-hosted kit fonts (public/fonts). Clash Semibold + Schibsted latin are preloaded in each page's <head>.
+   Mono is NOT loaded (§4.16 budget: two families max); --mono falls back to the system mono. */
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display-semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (starter names) */
+  --bg: #000000;           /* kit black */
+  --ink: #ffffff;          /* kit white */
+  --metal: #ff4a12;        /* Ember saturated: the agency's own colour, an event colour (< 10 % of a viewport) */
+  --haze: #101010;         /* card plates on black */
+  --accent-line: #b7e2c7;  /* kit mint: labels, hairlines, chevron meter */
+  --focus: #b7e2c7;
+  --ink-soft: #8a8a84;     /* = --ink-dim, 6.0:1 on black */
+  --line: rgb(255 255 255 / .16);
+  --glass: rgb(0 0 0 / .42);
+
+  /* Brand additions */
+  --brand: #007049;        /* kit green: logo on white, focus on white */
+  --paper: #ffffff;
+  --ink-dim: #8a8a84;      /* 6.0:1 on black */
+  --ink-paper-dim: #5c5a55;/* 6.9:1 on white */
+  --ember-text: #c42a06;   /* ember as text on white (5.7:1); never #FF4A12 on white */
+  --on-metal: #000000;     /* button text on ember: black 6.2:1 (white fails) */
+  --logo: var(--ink);      /* logo colour follows the scheme */
+  --band-0: #fff3e8; --band-1: #ff9a4d; --band-2: #ff4a12; --band-3: #e01a0f; --band-4: #6e0416;
+
+  /* Type */
+  --display: "Clash Display", "Arial Black", sans-serif;
+  --body: "Schibsted Grotesk", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+
+  /* Chevron geometry from the mark's first polygon (§3): apex at 34.8 % of height,
+     top point .204 H behind the apex, bottom point .254 H behind it. lib/chevron.js uses the same numbers. */
+  --chev-apex: 34.8%;
+  --chev-top: .204;
+  --chev-bottom: .254;
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(72px, 12vw, 176px);
+  --max: 1600px;
+  --header-h: 72px;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70; --z-cursor: 80; --z-pre: 90;
+
+  /* Type scale: 10-14vw hero rule (audit W-3), nothing under 14 px */
+  --fs-xs: 14px;
+  --fs-sm: 15px;
+  --fs-base: 17px;
+  --fs-lg: clamp(18px, 1vw + 13px, 22px);
+  --fs-h4: clamp(22px, 1.3vw + 16px, 30px);
+  --fs-h3: clamp(28px, 2.6vw + 16px, 52px);
+  --fs-h2: clamp(44px, 7.5vw, 136px);
+  --fs-h1: clamp(56px, 11vw, 200px);
+  --fs-hero: clamp(96px, 17vw, 300px);
+  --fs-beat: clamp(30px, 4.2vw, 72px);
+}
+@media (max-width: 767px) {
+  :root {
+    --header-h: 60px;
+    --fs-hero: 27vw;           /* §4.2: no floor on phones, "ahead." is 3.31 em = 89vw */
+    --fs-beat: 8vw;
+  }
+}
+
+/* Schemes (§2.2): night is the default; paper on the white moment, the founder section and the header over them. */
+[data-scheme="night"] {
+  --bg: #000000; --ink: #ffffff; --ink-soft: var(--ink-dim);
+  --line: rgb(255 255 255 / .16); --glass: rgb(0 0 0 / .42);
+  --focus: #b7e2c7; --logo: #ffffff; color-scheme: dark;
+}
+[data-scheme="paper"] {
+  --bg: #ffffff; --ink: #000000; --ink-soft: var(--ink-paper-dim);
+  --line: rgb(0 0 0 / .14); --glass: rgb(255 255 255 / .55);
+  --focus: var(--brand); --logo: var(--brand); color-scheme: light;
+}

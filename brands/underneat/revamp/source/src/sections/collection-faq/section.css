@@ -1,0 +1,5 @@
+/* Collection FAQ (§5 row 9). Accordion styles live in styles/components.css (.acc). Tokens only. */
+.cfaq { border-top: 1px solid var(--line); }
+.cfaq__inner { display: grid; gap: var(--s-6); }
+.cfaq__head { display: grid; gap: var(--s-3); }
+@media (min-width: 1024px) { .cfaq__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s-8); align-items: start; } }

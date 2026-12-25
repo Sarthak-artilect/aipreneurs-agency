@@ -1,0 +1,6 @@
+/* Pairs with: four store cards (styles/components.css .card) on the haze band; 2 columns on phones, 4 from 768 px. */
+.ppairs { background: var(--haze); }
+.ppairs .phead__h { font-size: var(--fs-h3); }
+.ppairs .phead__sub { font-size: var(--fs-sm); }
+.ppairs__grid { background: var(--paper); }
+.ppairs .card__var { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* phones: the variant line stays 2 lines under the 2-line name */

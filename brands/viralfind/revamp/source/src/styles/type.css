@@ -1,0 +1,52 @@
+/* Type scale (design/DESIGN-DIRECTION.md §2.2): Inter only. H1 46 / 108, H2 36 / 60 outcome pairs (second half cobalt),
+   H3 20 / 25, lead 17 / 20, eyebrow 12 px everywhere, nothing under 12 px, numbers tabular. */
+html { scroll-padding-top: 100px; scroll-behavior: smooth; }
+.h1, .h2, .h3 { font-family: var(--display); text-wrap: balance; }
+.h1 { font-size: var(--fs-h1); font-weight: 730; letter-spacing: -.055em; line-height: .98; }
+.h2 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -.055em; line-height: 1.04; }
+.h2--quiet { font-size: clamp(32px, 3.1vw, 46px); }
+.h3 { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -.02em; line-height: 1.17; }
+.h1 b, .h2 b { color: var(--brand); font-weight: inherit; }                     /* the outcome pair's second half */
+[data-ground="navy"] .h2 b, [data-ground="navy"] .h1 b { color: var(--brand-lit); }
+.lead { font-size: var(--fs-lg); line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; max-width: 36em; }
+.body-s { font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-soft); }
+.tnum, .x, .num { font-variant-numeric: tabular-nums; }
+/* Eyebrow / kicker: 12 px upper case, 700, +.09em; one size on every page */
+.eyebrow { display: block; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--brand); text-wrap: balance; }
+[data-ground="navy"] .eyebrow { color: var(--brand-lit); }
+/* Small labels: Inter, upper case, never body copy */
+.mono { font: 600 12px/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.mono .who { text-transform: none; letter-spacing: 0; }
+/* The page's one shape: a box in the lean of the logo, behind upright text. Only outlier signals wear it: multiples, Flagship, chapter numbers. */
+.lean { position: relative; isolation: isolate; display: inline-flex; align-items: center; padding: 0 9px; min-height: 26px; font-weight: 700; color: var(--brand); white-space: nowrap; }
+.lean::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 6px; background: var(--tint); transform: skewX(var(--lean)); }
+.lean--solid { color: #fff; }
+.lean--solid::before { background: var(--brand); }
+[data-ground="navy"] .lean { color: #fff; }
+[data-ground="navy"] .lean::before { background: rgb(142 171 255 / .22); }
+/* Chapter eyebrow: "02 · Be the outlier" */
+.chapter { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); }
+.chapter .lean { min-height: 24px; padding: 0 8px; font-size: 12px; letter-spacing: .06em; }
+/* The multiple, as the product shows it: a badge in the lean (rank never changes its size) */
+.x { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 0 9px; font-style: normal; font-weight: 700; font-size: 13px; letter-spacing: -.01em; color: var(--brand); white-space: nowrap; }
+.x::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 6px; background: var(--tint); transform: skewX(var(--lean)); transition: background-color var(--t-fast) var(--ease-out); }
+.x--lit { color: #fff; }
+.x--lit::before { background: var(--brand); box-shadow: var(--shadow-lift); }
+.needs-input { font-size: 14px; border-radius: 6px; font-family: var(--body); letter-spacing: 0; border-style: solid; }
+
+/* Stand-out type (design §4.3): the outcome half rests 0.12em low and steps into line once as its section arrives, while a
+   0.6em leaning band of light crosses it in 700 ms. Transform and colour only. Without background-clip the plain colour stays.
+   Reduced motion paints the finished frame. */
+@property --sweep { syntax: "<number>"; inherits: true; initial-value: 130; }
+.h2[data-lit-type] b { --b0: var(--brand); --b1: #5b7ef0; --sweep: -30; display: inline-block; transform: translateY(.12em); transition: transform .5s var(--ease-out), --sweep .7s var(--ease-inout); }
+[data-ground="navy"] .h2[data-lit-type] b { --b0: var(--brand-lit); --b1: #fff; }
+.h2[data-lit-type].is-lit b { transform: none; --sweep: 130; }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .h2[data-lit-type] b {
+    background-image: linear-gradient(105deg, var(--b0) calc(var(--sweep) * 1% - .3em), var(--b1) calc(var(--sweep) * 1%), var(--b0) calc(var(--sweep) * 1% + .3em));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h2[data-lit-type] b { transform: none; --sweep: 130; transition: none; }
+}

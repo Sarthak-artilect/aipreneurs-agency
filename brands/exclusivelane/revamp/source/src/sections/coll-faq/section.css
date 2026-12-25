@@ -1,0 +1,7 @@
+/* Spice box FAQ: the collection's own three questions. Accordion styles: styles/components.css .acc. */
+.cfq.section { padding-top: min(var(--section-y), var(--s-9)); } /* ≤ 96 px after the compare band */
+.cfq__in { display: grid; gap: var(--s-6); }
+.cfq__head { display: grid; gap: var(--s-3); align-content: start; }
+.cfq__help { color: var(--ink-soft); }
+.cfq__help a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); }
+@media (min-width: 1024px) { .cfq__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); } }

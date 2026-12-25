@@ -1,0 +1,173 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/collections/shop-all/",
+  "mode": "preview",
+  "date": "2026-11-26T17:27:28.191Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Shop all①\" at 123 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"ADD TO CART : THRONE (100ML)\" at 881 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "no [data-add] button on this page"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "0 tracked elements, 0 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "1 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 5907,
+    "screens": 7,
+    "overflow": false,
+    "h1": {
+      "text": "Shop all①",
+      "y": 123,
+      "h": 34,
+      "w": 171
+    },
+    "price": {
+      "text": "₹2,399",
+      "y": 831,
+      "h": 39,
+      "w": 154
+    },
+    "buyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "tracked": false,
+      "y": 881,
+      "h": 44,
+      "w": 154
+    },
+    "anyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "y": 881,
+      "h": 44,
+      "w": 154
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 1
+    },
+    "unbuiltLinks": 42,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null,
+    "bag": {
+      "tried": false
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 5540,
+    "screens": 6.2,
+    "overflow": false,
+    "h1": {
+      "text": "Shop all①",
+      "y": 145,
+      "h": 96,
+      "w": 481
+    },
+    "price": {
+      "text": "₹2,399",
+      "y": 1061,
+      "h": 44,
+      "w": 295
+    },
+    "buyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "tracked": false,
+      "y": 1115,
+      "h": 48,
+      "w": 295
+    },
+    "anyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "y": 1115,
+      "h": 48,
+      "w": 295
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.2,
+    "smallTargets": {
+      "count": 1,
+      "worst": [
+        {
+          "text": "6",
+          "y": 844,
+          "h": 40,
+          "w": 40
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 1
+    },
+    "unbuiltLinks": 42,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

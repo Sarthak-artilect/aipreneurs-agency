@@ -1,0 +1,22 @@
+.su { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: #fff; color: var(--ink); box-shadow: 0 -20px 60px rgb(16 21 29 / .25); }
+.su::backdrop { background: rgb(16 27 54 / .55); backdrop-filter: blur(2px); }
+.su__body { padding: 18px var(--gutter) calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+.su .chrome { padding-inline: var(--gutter); padding-right: 56px; }
+.su h2 { outline: none; font-size: 22px; }
+.su__pick { font-size: 14px; color: var(--ink-soft); }
+.su form { display: grid; gap: 12px; }
+.su .field { display: grid; gap: 6px; }
+.su label { font-size: 13px; font-weight: 600; }
+.su input { min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.su input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.su .field__error { min-height: 1.3em; font-size: 13px; color: #b42318; }
+.su input[aria-invalid="true"] { border-color: #b42318; }
+.su__note { font-size: 13px; color: var(--ink-soft); }
+.su__done { display: grid; gap: 12px; }
+.su__done[hidden] { display: none; }
+.su__close { position: absolute; right: 8px; top: 1px; width: 40px; height: 40px; border-radius: 10px; font-size: 24px; color: var(--ink-soft); }
+@media (min-width: 760px) {
+  .su { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(480px, calc(100% - 32px)); border-radius: 20px; }
+  .su__body { padding: 20px 24px 24px; }
+  .su .chrome { padding-inline: 16px; padding-right: 56px; }
+}

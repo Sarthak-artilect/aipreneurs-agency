@@ -1,0 +1,25 @@
+{
+  "slug": "onlywhatsneeded",
+  "name": "Only What's Needed",
+  "liveOrigin": "https://onlywhatsneeded.in",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/onlywhatsneeded/research/protein-clean-label-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/shop-all/index.html",
+      "route": "/collections/shop-all/",
+      "live": "/shop/all"
+    },
+    "product": {
+      "html": "products/whey-protein-2/index.html",
+      "route": "/products/whey-protein-2/",
+      "live": "/product/whey-protein-2"
+    }
+  }
+}

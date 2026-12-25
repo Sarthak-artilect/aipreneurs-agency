@@ -1,0 +1,222 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "http://localhost:4327/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058/",
+  "mode": "preview",
+  "date": "2026-11-24T09:50:45.074Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Spice Box With Spoon In Sheesham Wood\" at 470 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹999 at 564 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Add to bag · ₹999\" at 605 px = 0.7 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag · ₹999\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "38 tracked elements, 20 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "3 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9241,
+    "screens": 10.9,
+    "overflow": false,
+    "h1": {
+      "text": "Spice Box With Spoon In Sheesham Wood",
+      "y": 470,
+      "h": 62,
+      "w": 350
+    },
+    "price": {
+      "text": "₹999",
+      "y": 564,
+      "h": 31,
+      "w": 55
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹999",
+      "tracked": true,
+      "y": 605,
+      "h": 52,
+      "w": 220
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹999",
+      "y": 605,
+      "h": 52,
+      "w": 220
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 180,
+    "tracked": {
+      "count": 38,
+      "events": [
+        "announcement_whatsapp",
+        "header_search_open",
+        "header_whatsapp",
+        "menu_whatsapp",
+        "pdp_gallery_zoom",
+        "pdp_maker_open",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_whatsapp",
+        "pdp_share",
+        "pdp_reviews_add_to_bag",
+        "pdp_review_write",
+        "pdp_faq_add_to_bag",
+        "pdp_shelf_all",
+        "pdp_pairs_add",
+        "pdp_bar_add_to_bag",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_call"
+      ]
+    },
+    "addButtons": 12,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag · ₹999",
+      "h": 73
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 7561,
+    "screens": 8.4,
+    "overflow": false,
+    "h1": {
+      "text": "Spice Box With Spoon In Sheesham Wood",
+      "y": 154,
+      "h": 81,
+      "w": 560
+    },
+    "price": {
+      "text": "₹999",
+      "y": 281,
+      "h": 36,
+      "w": 64
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹999",
+      "tracked": true,
+      "y": 333,
+      "h": 52,
+      "w": 430
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹999",
+      "y": 333,
+      "h": 52,
+      "w": 430
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.4,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 180,
+    "tracked": {
+      "count": 38,
+      "events": [
+        "announcement_whatsapp",
+        "header_search_open",
+        "header_whatsapp",
+        "menu_whatsapp",
+        "pdp_gallery_zoom",
+        "pdp_maker_open",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_whatsapp",
+        "pdp_share",
+        "pdp_reviews_add_to_bag",
+        "pdp_review_write",
+        "pdp_faq_add_to_bag",
+        "pdp_shelf_all",
+        "pdp_pairs_add",
+        "pdp_bar_add_to_bag",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_call"
+      ]
+    },
+    "addButtons": 12,
+    "errors": []
+  }
+}

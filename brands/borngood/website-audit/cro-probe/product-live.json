@@ -1,0 +1,234 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://www.borngood.in/products/fragrance-detergents",
+  "mode": "live",
+  "date": "2026-11-15T13:18:54.528Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"fragrance liquid laundry detergent\" at 680 px"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "price ₹ 319 at -182 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "buy button \"ADD TO CART\" at 1204 px = 1.4 screens down"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "15 tap targets under 44 px, e.g. \"Previous\" 15x15, \"Next\" 15x15, \"Plant-Based Fabric Conditioner\" 192x17"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 5451,
+    "screens": 6.5,
+    "overflow": false,
+    "h1": {
+      "text": "fragrance liquid laundry detergent",
+      "y": 680,
+      "h": 60,
+      "w": 359
+    },
+    "price": {
+      "text": "₹ 319",
+      "y": -182,
+      "h": 55,
+      "w": 295
+    },
+    "buyCta": {
+      "text": "ADD TO CART",
+      "tracked": false,
+      "y": 1204,
+      "h": 47,
+      "w": 225
+    },
+    "anyCta": {
+      "text": "ADD TO CART",
+      "y": 1204,
+      "h": 47,
+      "w": 225
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.4,
+    "smallTargets": {
+      "count": 15,
+      "worst": [
+        {
+          "text": "Previous",
+          "y": 168,
+          "h": 15,
+          "w": 15
+        },
+        {
+          "text": "Next",
+          "y": 168,
+          "h": 15,
+          "w": 15
+        },
+        {
+          "text": "Plant-Based Fabric Conditioner",
+          "y": 3211,
+          "h": 17,
+          "w": 192
+        },
+        {
+          "text": "Go to previous page",
+          "y": 3274,
+          "h": 28,
+          "w": 32
+        },
+        {
+          "text": "1",
+          "y": 3274,
+          "h": 28,
+          "w": 28
+        },
+        {
+          "text": "2",
+          "y": 3274,
+          "h": 28,
+          "w": 28
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "m.processData is not a function"
+    ],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 10671,
+    "screens": 11.9,
+    "overflow": false,
+    "h1": {
+      "text": "fragrance liquid laundry detergent",
+      "y": 225,
+      "h": 110,
+      "w": 388
+    },
+    "price": {
+      "text": "₹ 319",
+      "y": -170,
+      "h": 31,
+      "w": 581
+    },
+    "buyCta": {
+      "text": "ADD TO CART",
+      "tracked": false,
+      "y": 901,
+      "h": 47,
+      "w": 215
+    },
+    "anyCta": {
+      "text": "ADD TO CART",
+      "y": 901,
+      "h": 47,
+      "w": 215
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1,
+    "smallTargets": {
+      "count": 17,
+      "worst": [
+        {
+          "text": "Plant-Based Fabric Conditioner",
+          "y": 8365,
+          "h": 17,
+          "w": 192
+        },
+        {
+          "text": "Previous",
+          "y": 143,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "Next",
+          "y": 143,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "Go to previous page",
+          "y": 8428,
+          "h": 28,
+          "w": 32
+        },
+        {
+          "text": "1",
+          "y": 8428,
+          "h": 28,
+          "w": 28
+        },
+        {
+          "text": "2",
+          "y": 8428,
+          "h": 28,
+          "w": 28
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

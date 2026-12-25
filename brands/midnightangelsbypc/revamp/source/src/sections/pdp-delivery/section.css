@@ -1,0 +1,24 @@
+/* Shared below-the-fold band (fix round 1; used by pdp-delivery, pdp-reviews, pdp-faq): one 12-column grid on desktop,
+   the eyebrow + H2 in columns 1–4, the content in 5–12, so every H2 shares one left edge and the content one right edge.
+   Phones: stacked. */
+.pdp-band { display: grid; gap: var(--s-4); }
+.pdp-band__head { display: grid; gap: var(--s-2); align-content: start; }
+.pdp-band__head .t-eyebrow { color: var(--angel-deep); }
+.pdp-band__body { display: grid; gap: var(--s-4); min-width: 0; }
+@media (min-width: 1024px) {
+  .pdp-band { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; }
+  .pdp-band__head { grid-column: 1 / span 4; }
+  .pdp-band__body { grid-column: 5 / -1; }
+}
+
+/* Product §8: delivery and returns accordion (the FAQ row look from home-faq/section.css). */
+.pdp-dlv { padding-block: var(--s-6); }
+.pdp-dlv__sum { color: var(--ink); }
+/* Delivery facts: a 2-column table, sentence case, 14 px source line in --plum-2. */
+.facts { display: grid; margin: 0; border-radius: 14px; background: var(--haze); box-shadow: inset 0 0 0 1px var(--accent-line); padding: 2px var(--s-4); }
+.facts__r { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-3); padding: 10px 0; background: linear-gradient(var(--accent-line) 0 0) bottom / 100% 1px no-repeat; }
+.facts__r:last-child { background: none; }
+.facts dt { font: 600 var(--fs-sm)/1.45 var(--body); color: var(--plum-2); }
+.facts dd { margin: 0; font: 600 var(--fs-base)/1.45 var(--body); color: var(--ink); }
+.facts__src { font-size: var(--fs-sm); line-height: 1.45; color: var(--plum-2); }
+.facts__src a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; }

@@ -1,0 +1,1086 @@
+{
+  "page": "home",
+  "url": "http://127.0.0.1:4380/",
+  "date": "2026-11-26T17:30:52.879Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.08,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.08"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "hero",
+      "desktop": 1820,
+      "phone": 1553,
+      "desktopVisual": 0.8534,
+      "phoneVisual": 0.8098
+    },
+    {
+      "section": "contact",
+      "desktop": 834,
+      "phone": 831,
+      "desktopVisual": 0.1911,
+      "phoneVisual": 0.144
+    },
+    {
+      "section": "sustainability",
+      "desktop": 420,
+      "phone": 408,
+      "desktopVisual": 0.3387,
+      "phoneVisual": 0.2941
+    },
+    {
+      "section": "design-pm",
+      "desktop": 271,
+      "phone": 154,
+      "desktopVisual": 0.05,
+      "phoneVisual": 0.093
+    },
+    {
+      "section": "page",
+      "desktop": 146,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "interior-design",
+      "desktop": 80,
+      "phone": 85,
+      "desktopVisual": 0.0559,
+      "phoneVisual": 0.1539
+    },
+    {
+      "section": "philosophy",
+      "desktop": 56,
+      "phone": 77,
+      "desktopVisual": 0.0239,
+      "phoneVisual": 0.07
+    },
+    {
+      "section": "work",
+      "desktop": 52,
+      "phone": 272,
+      "desktopVisual": 0.0287,
+      "phoneVisual": 0.0614
+    },
+    {
+      "section": "trust",
+      "desktop": 33,
+      "phone": 33,
+      "desktopVisual": 0.1675,
+      "phoneVisual": 0.1319
+    },
+    {
+      "section": "deliver",
+      "desktop": 21,
+      "phone": 21,
+      "desktopVisual": 0.0562,
+      "phoneVisual": 0.1174
+    },
+    {
+      "section": "films",
+      "desktop": 11,
+      "phone": 11,
+      "desktopVisual": 0.0974,
+      "phoneVisual": 0.188
+    },
+    {
+      "section": "site-header",
+      "desktop": 8,
+      "phone": 8,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "footer",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0061
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.5297,
+        "perSection": {
+          "hero": 0.5297
+        },
+        "hits": {
+          "hero": 283,
+          "page": 1
+        }
+      },
+      {
+        "step": 1,
+        "y": 443,
+        "visual": 0.5934,
+        "perSection": {
+          "hero": 0.5934
+        },
+        "hits": {
+          "site-header": 3,
+          "page": 4,
+          "hero": 753
+        }
+      },
+      {
+        "step": 2,
+        "y": 886,
+        "visual": 0.4116,
+        "perSection": {
+          "hero": 0.4116
+        },
+        "hits": {
+          "page": 5,
+          "hero": 438,
+          "site-header": 1
+        }
+      },
+      {
+        "step": 3,
+        "y": 1330,
+        "visual": 0.7965,
+        "perSection": {
+          "hero": 0.8534,
+          "philosophy": 0
+        },
+        "hits": {
+          "page": 4,
+          "hero": 323
+        }
+      },
+      {
+        "step": 4,
+        "y": 1773,
+        "visual": 0.3384,
+        "perSection": {
+          "hero": 0.7808,
+          "philosophy": 0.0161
+        },
+        "hits": {
+          "philosophy": 34,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 2216,
+        "visual": 0.0403,
+        "perSection": {
+          "philosophy": 0.0239,
+          "interior-design": 0.0559
+        },
+        "hits": {
+          "philosophy": 22,
+          "interior-design": 40,
+          "page": 4,
+          "hero": 2
+        }
+      },
+      {
+        "step": 6,
+        "y": 2659,
+        "visual": 0,
+        "perSection": {
+          "interior-design": 0
+        },
+        "hits": {
+          "page": 4,
+          "interior-design": 9
+        }
+      },
+      {
+        "step": 7,
+        "y": 3102,
+        "visual": 0,
+        "perSection": {
+          "interior-design": 0,
+          "design-pm": 0
+        },
+        "hits": {
+          "page": 4,
+          "interior-design": 31,
+          "hero": 1
+        }
+      },
+      {
+        "step": 8,
+        "y": 3546,
+        "visual": 0.0292,
+        "perSection": {
+          "interior-design": 0,
+          "design-pm": 0.05
+        },
+        "hits": {
+          "design-pm": 43,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 9,
+        "y": 3989,
+        "visual": 0.0208,
+        "perSection": {
+          "design-pm": 0.0208
+        },
+        "hits": {
+          "page": 4,
+          "design-pm": 131
+        }
+      },
+      {
+        "step": 10,
+        "y": 4432,
+        "visual": 0,
+        "perSection": {
+          "design-pm": 0,
+          "sustainability": 0
+        },
+        "hits": {
+          "page": 4,
+          "design-pm": 97,
+          "hero": 1
+        }
+      },
+      {
+        "step": 11,
+        "y": 4875,
+        "visual": 0.0653,
+        "perSection": {
+          "design-pm": 0,
+          "sustainability": 0.0799
+        },
+        "hits": {
+          "sustainability": 49,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 12,
+        "y": 5318,
+        "visual": 0.284,
+        "perSection": {
+          "sustainability": 0.284
+        },
+        "hits": {
+          "page": 4,
+          "sustainability": 3
+        }
+      },
+      {
+        "step": 13,
+        "y": 5762,
+        "visual": 0.3387,
+        "perSection": {
+          "sustainability": 0.3387
+        },
+        "hits": {
+          "page": 4,
+          "sustainability": 76,
+          "hero": 1
+        }
+      },
+      {
+        "step": 14,
+        "y": 6205,
+        "visual": 0.3274,
+        "perSection": {
+          "sustainability": 0.3274
+        },
+        "hits": {
+          "page": 4,
+          "sustainability": 178
+        }
+      },
+      {
+        "step": 15,
+        "y": 6648,
+        "visual": 0.3276,
+        "perSection": {
+          "sustainability": 0.3276
+        },
+        "hits": {
+          "page": 4,
+          "sustainability": 113,
+          "hero": 1
+        }
+      },
+      {
+        "step": 16,
+        "y": 7091,
+        "visual": 0.0175,
+        "perSection": {
+          "sustainability": 0,
+          "deliver": 0.0554
+        },
+        "hits": {
+          "page": 4,
+          "deliver": 6,
+          "hero": 1
+        }
+      },
+      {
+        "step": 17,
+        "y": 7534,
+        "visual": 0.045,
+        "perSection": {
+          "sustainability": 0,
+          "deliver": 0.0562
+        },
+        "hits": {
+          "page": 4,
+          "deliver": 12
+        }
+      },
+      {
+        "step": 18,
+        "y": 7978,
+        "visual": 0.0236,
+        "perSection": {
+          "deliver": 0.0315,
+          "work": 0
+        },
+        "hits": {
+          "page": 4,
+          "deliver": 3,
+          "hero": 1
+        }
+      },
+      {
+        "step": 19,
+        "y": 8421,
+        "visual": 0.0215,
+        "perSection": {
+          "deliver": 0,
+          "work": 0.0287
+        },
+        "hits": {
+          "page": 4,
+          "work": 6,
+          "hero": 1
+        }
+      },
+      {
+        "step": 20,
+        "y": 8864,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 8,
+          "page": 4
+        }
+      },
+      {
+        "step": 21,
+        "y": 9307,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 2,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 22,
+        "y": 9750,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 10,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 23,
+        "y": 10193,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 2,
+          "page": 4
+        }
+      },
+      {
+        "step": 24,
+        "y": 10637,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 10,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 25,
+        "y": 11080,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 2,
+          "page": 4
+        }
+      },
+      {
+        "step": 26,
+        "y": 11523,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 10,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 27,
+        "y": 11966,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 2,
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 28,
+        "y": 12409,
+        "visual": 0.0148,
+        "perSection": {
+          "work": 0,
+          "films": 0.0385
+        },
+        "hits": {
+          "page": 4,
+          "films": 6
+        }
+      },
+      {
+        "step": 29,
+        "y": 12853,
+        "visual": 0.072,
+        "perSection": {
+          "work": 0,
+          "films": 0.0831
+        },
+        "hits": {
+          "page": 4,
+          "sustainability": 1,
+          "films": 3,
+          "hero": 1
+        }
+      },
+      {
+        "step": 30,
+        "y": 13296,
+        "visual": 0.0747,
+        "perSection": {
+          "films": 0.0974,
+          "trust": 0
+        },
+        "hits": {
+          "page": 4,
+          "hero": 1
+        }
+      },
+      {
+        "step": 31,
+        "y": 13739,
+        "visual": 0.0484,
+        "perSection": {
+          "films": 0.008,
+          "trust": 0.063
+        },
+        "hits": {
+          "page": 4,
+          "trust": 15,
+          "films": 2
+        }
+      },
+      {
+        "step": 32,
+        "y": 14182,
+        "visual": 0.0707,
+        "perSection": {
+          "trust": 0.0707
+        },
+        "hits": {
+          "page": 4,
+          "trust": 6,
+          "hero": 1
+        }
+      },
+      {
+        "step": 33,
+        "y": 14625,
+        "visual": 0.1675,
+        "perSection": {
+          "trust": 0.1675
+        },
+        "hits": {
+          "page": 4,
+          "trust": 12,
+          "hero": 1
+        }
+      },
+      {
+        "step": 34,
+        "y": 15069,
+        "visual": 0.0828,
+        "perSection": {
+          "trust": 0,
+          "contact": 0.1911
+        },
+        "hits": {
+          "page": 4,
+          "contact": 754
+        }
+      },
+      {
+        "step": 35,
+        "y": 15512,
+        "visual": 0.0144,
+        "perSection": {
+          "trust": 0,
+          "contact": 0.0166,
+          "footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "contact": 80,
+          "hero": 1
+        }
+      },
+      {
+        "step": 36,
+        "y": 15955,
+        "visual": 0,
+        "perSection": {
+          "contact": 0,
+          "footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "site-header": 4,
+          "hero": 1
+        }
+      }
+    ],
+    "run": {
+      "n": 258,
+      "long": 0,
+      "p95": 16.700000000004366,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0.0004604751398533951
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.3649,
+        "perSection": {
+          "hero": 0.3649
+        },
+        "hits": {
+          "hero": 258,
+          "page": 1
+        }
+      },
+      {
+        "step": 1,
+        "y": 402,
+        "visual": 0.691,
+        "perSection": {
+          "hero": 0.691
+        },
+        "hits": {
+          "site-header": 3,
+          "hero": 600
+        }
+      },
+      {
+        "step": 2,
+        "y": 803,
+        "visual": 0.4744,
+        "perSection": {
+          "hero": 0.4744
+        },
+        "hits": {
+          "hero": 371,
+          "page": 1,
+          "site-header": 1
+        }
+      },
+      {
+        "step": 3,
+        "y": 1205,
+        "visual": 0.7124,
+        "perSection": {
+          "hero": 0.8098,
+          "philosophy": 0.0004
+        },
+        "hits": {
+          "hero": 323
+        }
+      },
+      {
+        "step": 4,
+        "y": 1606,
+        "visual": 0.3458,
+        "perSection": {
+          "hero": 0.7612,
+          "philosophy": 0.07
+        },
+        "hits": {
+          "philosophy": 66
+        }
+      },
+      {
+        "step": 5,
+        "y": 2008,
+        "visual": 0.071,
+        "perSection": {
+          "philosophy": 0,
+          "interior-design": 0.1539
+        },
+        "hits": {
+          "philosophy": 11,
+          "interior-design": 40,
+          "hero": 1
+        }
+      },
+      {
+        "step": 6,
+        "y": 2409,
+        "visual": 0.0175,
+        "perSection": {
+          "philosophy": 0,
+          "interior-design": 0.0187
+        },
+        "hits": {
+          "interior-design": 3
+        }
+      },
+      {
+        "step": 7,
+        "y": 2811,
+        "visual": 0.0644,
+        "perSection": {
+          "interior-design": 0.0691,
+          "design-pm": 0
+        },
+        "hits": {
+          "interior-design": 42
+        }
+      },
+      {
+        "step": 8,
+        "y": 3212,
+        "visual": 0.051,
+        "perSection": {
+          "interior-design": 0,
+          "design-pm": 0.093
+        },
+        "hits": {
+          "design-pm": 44
+        }
+      },
+      {
+        "step": 9,
+        "y": 3614,
+        "visual": 0.0467,
+        "perSection": {
+          "design-pm": 0.0467
+        },
+        "hits": {
+          "design-pm": 49
+        }
+      },
+      {
+        "step": 10,
+        "y": 4015,
+        "visual": 0.0261,
+        "perSection": {
+          "design-pm": 0.0357,
+          "sustainability": 0
+        },
+        "hits": {
+          "design-pm": 61
+        }
+      },
+      {
+        "step": 11,
+        "y": 4417,
+        "visual": 0.2206,
+        "perSection": {
+          "design-pm": 0,
+          "sustainability": 0.2941
+        },
+        "hits": {
+          "sustainability": 47
+        }
+      },
+      {
+        "step": 12,
+        "y": 4818,
+        "visual": 0.2089,
+        "perSection": {
+          "sustainability": 0.2089
+        },
+        "hits": {}
+      },
+      {
+        "step": 13,
+        "y": 5220,
+        "visual": 0.2691,
+        "perSection": {
+          "sustainability": 0.2691
+        },
+        "hits": {
+          "sustainability": 71
+        }
+      },
+      {
+        "step": 14,
+        "y": 5621,
+        "visual": 0.2524,
+        "perSection": {
+          "sustainability": 0.2524
+        },
+        "hits": {
+          "sustainability": 173
+        }
+      },
+      {
+        "step": 15,
+        "y": 6023,
+        "visual": 0.261,
+        "perSection": {
+          "sustainability": 0.261
+        },
+        "hits": {
+          "sustainability": 110
+        }
+      },
+      {
+        "step": 16,
+        "y": 6424,
+        "visual": 0.0633,
+        "perSection": {
+          "sustainability": 0.0727,
+          "deliver": 0
+        },
+        "hits": {
+          "sustainability": 6
+        }
+      },
+      {
+        "step": 17,
+        "y": 6826,
+        "visual": 0.0717,
+        "perSection": {
+          "sustainability": 0,
+          "deliver": 0.1174
+        },
+        "hits": {
+          "deliver": 12
+        }
+      },
+      {
+        "step": 18,
+        "y": 7228,
+        "visual": 0.0411,
+        "perSection": {
+          "deliver": 0.0411
+        },
+        "hits": {
+          "deliver": 6
+        }
+      },
+      {
+        "step": 19,
+        "y": 7629,
+        "visual": 0.0207,
+        "perSection": {
+          "deliver": 0.0258,
+          "work": 0
+        },
+        "hits": {
+          "deliver": 3
+        }
+      },
+      {
+        "step": 20,
+        "y": 8031,
+        "visual": 0.0416,
+        "perSection": {
+          "deliver": 0,
+          "work": 0.0614
+        },
+        "hits": {
+          "work": 6
+        }
+      },
+      {
+        "step": 21,
+        "y": 8432,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 25
+        }
+      },
+      {
+        "step": 22,
+        "y": 8834,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 22
+        }
+      },
+      {
+        "step": 23,
+        "y": 9235,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 52
+        }
+      },
+      {
+        "step": 24,
+        "y": 9637,
+        "visual": 0.0004,
+        "perSection": {
+          "work": 0.0004
+        },
+        "hits": {
+          "work": 51
+        }
+      },
+      {
+        "step": 25,
+        "y": 10038,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 38
+        }
+      },
+      {
+        "step": 26,
+        "y": 10440,
+        "visual": 0,
+        "perSection": {
+          "work": 0
+        },
+        "hits": {
+          "work": 53
+        }
+      },
+      {
+        "step": 27,
+        "y": 10841,
+        "visual": 0,
+        "perSection": {
+          "work": 0,
+          "films": 0
+        },
+        "hits": {
+          "work": 25
+        }
+      },
+      {
+        "step": 28,
+        "y": 11243,
+        "visual": 0.113,
+        "perSection": {
+          "work": 0,
+          "films": 0.188
+        },
+        "hits": {
+          "sustainability": 1,
+          "films": 9
+        }
+      },
+      {
+        "step": 29,
+        "y": 11644,
+        "visual": 0.1475,
+        "perSection": {
+          "films": 0.1876,
+          "trust": 0.0382
+        },
+        "hits": {
+          "trust": 3
+        }
+      },
+      {
+        "step": 30,
+        "y": 12046,
+        "visual": 0.124,
+        "perSection": {
+          "films": 0.1767,
+          "trust": 0.1058
+        },
+        "hits": {
+          "films": 2,
+          "trust": 9
+        }
+      },
+      {
+        "step": 31,
+        "y": 12447,
+        "visual": 0.1319,
+        "perSection": {
+          "trust": 0.1319
+        },
+        "hits": {
+          "trust": 6
+        }
+      },
+      {
+        "step": 32,
+        "y": 12849,
+        "visual": 0.1294,
+        "perSection": {
+          "trust": 0.1294
+        },
+        "hits": {
+          "trust": 6
+        }
+      },
+      {
+        "step": 33,
+        "y": 13250,
+        "visual": 0.0558,
+        "perSection": {
+          "trust": 0.0558
+        },
+        "hits": {
+          "trust": 6
+        }
+      },
+      {
+        "step": 34,
+        "y": 13652,
+        "visual": 0.0082,
+        "perSection": {
+          "trust": 0.0135,
+          "contact": 0
+        },
+        "hits": {
+          "trust": 3
+        }
+      },
+      {
+        "step": 35,
+        "y": 14053,
+        "visual": 0.0982,
+        "perSection": {
+          "trust": 0,
+          "contact": 0.144,
+          "footer": 0.0061
+        },
+        "hits": {
+          "contact": 755,
+          "site-header": 4
+        }
+      },
+      {
+        "step": 36,
+        "y": 14455,
+        "visual": 0.0252,
+        "perSection": {
+          "contact": 0.0782,
+          "footer": 0
+        },
+        "hits": {
+          "contact": 76
+        }
+      }
+    ],
+    "run": {
+      "n": 227,
+      "long": 0,
+      "p95": 16.700000000004366,
+      "longTasks": 2,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

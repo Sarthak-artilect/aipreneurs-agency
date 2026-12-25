@@ -1,0 +1,201 @@
+/* ===================================
+   WEBSITE FONT DEFINITIONS
+   The file keeps its old name because ~110 templates link it.
+
+   One font since 2026-10-15: General Sans for all text. Headings, body,
+   nav, buttons, forms, tables and the CREATORFLOW wordmark. Vytas:
+   "all only one font i want to use GeneralSans". This replaced Clash
+   Display headings + Geist body (2026-10-13).
+
+   General Sans: the stock Fontshare variable woff2 files, 38KB upright
+   and 41KB italic, weights 200 to 700 (ITF Free Font License,
+   /font/GeneralSans-LICENSE.txt). The license counts subsetting, metric
+   edits and format conversion as a derivative work, so do not split the
+   files by unicode-range or rewrite them. The italic file only
+   downloads on pages that show italic text.
+
+   How every rule gets the font: about 900 font-family declarations, the
+   inline critical CSS and the frozen /pricing and /login templates name
+   'Geist'. 'Geist' and 'Clash Grotesk' are declared below as aliases of
+   the General Sans files, so switching the font means changing this
+   file and the preload hrefs, not 900 declarations.
+
+   Russian: General Sans has no Cyrillic letters. Each family adds the
+   Geist Cyrillic subset (SIL OFL 1.1, /font/Geist-LICENSE.txt) for
+   Cyrillic code points only, so Russian text renders in Geist and no
+   other locale downloads it. It is declared after the General Sans
+   faces on purpose: for a character two faces cover, the browser tries
+   the last declared face first.
+
+   Headings and the wordmark use 'General Sans Headline': the same file
+   at size-adjust 96%, so heading line breaks match the old fonts.
+
+   font-weight is declared 200 700. The CSS asks for 800/900 in ~200
+   places and those render at 700.
+   =================================== */
+
+@font-face {
+    font-family: 'General Sans';
+    src: url('/font/GeneralSans-Variable.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-Variable.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'General Sans';
+    src: url('/font/GeneralSans-VariableItalic.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-VariableItalic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'General Sans';
+    src: url('/font/Geist-Variable-cyrillic.woff2') format('woff2-variations'),
+         url('/font/Geist-Variable-cyrillic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Alias: 'Geist' renders General Sans. */
+@font-face {
+    font-family: 'Geist';
+    src: url('/font/GeneralSans-Variable.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-Variable.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist';
+    src: url('/font/GeneralSans-VariableItalic.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-VariableItalic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist';
+    src: url('/font/Geist-Variable-cyrillic.woff2') format('woff2-variations'),
+         url('/font/Geist-Variable-cyrillic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Alias: 'Clash Grotesk' (the font before 2026-09-28) renders General
+   Sans, for any rule or cached stylesheet that still names it. */
+@font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/font/GeneralSans-Variable.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-Variable.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/font/GeneralSans-VariableItalic.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-VariableItalic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Clash Grotesk';
+    src: url('/font/Geist-Variable-cyrillic.woff2') format('woff2-variations'),
+         url('/font/Geist-Variable-cyrillic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* 'General Sans Headline' is the same General Sans file drawn at 96%.
+   Headings were tuned for Clash Display at 94%, and General Sans sets
+   3.4% wider at weight 600, so 81 of 1,612 sampled h1s gained a line.
+   A same-page test of 10,570 headings picked 96%: 5 h1s gain a line
+   (15 at 97%). Body text needs no adjust: General Sans is 1% narrower
+   than Geist. Set 2026-10-15.
+   Trap: `ch` is the width of the digit 0, and General Sans has a narrow
+   0. The same text measures 13% more ch than in the old fonts, so every
+   `max-width: Nch` on the site was multiplied by 1.13 the same day. Do
+   that again on the next font switch; size-adjust cannot fix it. */
+@font-face {
+    font-family: 'General Sans Headline';
+    size-adjust: 96%;
+    src: url('/font/GeneralSans-Variable.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-Variable.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'General Sans Headline';
+    size-adjust: 96%;
+    src: url('/font/GeneralSans-VariableItalic.woff2') format('woff2-variations'),
+         url('/font/GeneralSans-VariableItalic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Russian headings keep Geist Cyrillic at full size, as before. */
+@font-face {
+    font-family: 'General Sans Headline';
+    src: url('/font/Geist-Variable-cyrillic.woff2') format('woff2-variations'),
+         url('/font/Geist-Variable-cyrillic.woff2') format('woff2');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Headings name General Sans directly, so no heading can keep an older
+   font through a page stylesheet. :not(#_) lifts the rule to ID
+   specificity, because many stylesheets set heading fonts with
+   !important through class selectors. The second selector covers text
+   wrappers inside a heading that carry their own font-family. <i> is
+   left out because icon fonts use it. */
+:is(h1, h2, h3, h4, h5, h6):not(#_),
+:is(h1, h2, h3, h4, h5, h6):not(#_) :is(span, em, strong, b, a, mark, u, small) {
+    font-family: 'General Sans Headline', 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* The CreatorFlow wordmark: the header logo text and the large
+   CREATORFLOW line at the bottom of the footer. Both are all capitals
+   (Vytas, 2026-10-13). The header template spells it CreatorFlow, so
+   uppercase is applied here; copy and alt text keep the normal
+   spelling. The small footer logo is the same wordmark
+   on English (.footer-logo-text) and an image on the 12 locales. */
+.nav-brand-text:not(#_),
+.nav-brand-text:not(#_) *,
+.footer-logo-text:not(#_),
+.footer-brand-statement-text:not(#_) {
+    font-family: 'General Sans Headline', 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    text-transform: uppercase !important;
+}
+
+/* Heading weights, set 2026-10-13: h1 is Semibold (600), h2 to h6 are
+   Medium (500). Before that h1 was 700 and h2 to h6 were 600 (a few h3
+   at 700). Same :not(#_) specificity lift as above.
+   /pricing and /login are excluded: they are frozen surfaces, and only
+   their font family was approved to change. */
+body:not(:has(.pricing-card-section)) h1:not(#_):not(.login-split__title) {
+    font-weight: 600 !important;
+}
+
+body:not(:has(.pricing-card-section)):not(:has(.login-split__title)) :is(h2, h3, h4, h5, h6):not(#_) {
+    font-weight: 500 !important;
+}

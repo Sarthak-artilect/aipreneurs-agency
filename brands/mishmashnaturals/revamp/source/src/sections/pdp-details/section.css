@@ -1,0 +1,29 @@
+/* Product 6 · Details: accordions, 48 px rows, 17 px text */
+.pdt { padding-top: var(--s-5); }
+.pdt__in { display: grid; gap: var(--s-4); }
+.pdt__left { display: grid; gap: var(--s-5); align-content: start; }
+.pdt__buy { display: none; }
+.pdt__list { display: grid; gap: 8px; }
+.pdt__i { border-radius: 20px; background: var(--canvas); }
+.pdt__q { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 6px 18px; cursor: pointer; list-style: none; font: 800 var(--fs-base)/1.3 var(--body); }
+.pdt__q::-webkit-details-marker { display: none; }
+.pdt__chev { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--cream); transition: transform var(--t-fast) var(--ease-out); }
+.pdt__i[open] .pdt__chev { transform: rotate(180deg); }
+.pdt__a { display: grid; gap: 8px; padding: 0 18px 18px; font: 500 var(--fs-base)/1.55 var(--body); text-wrap: pretty; }
+.pdt__a strong { font-weight: 800; }
+.pdt__dl { display: grid; gap: 10px; margin: 0; }
+.pdt__dl div { display: grid; gap: 2px; }
+.pdt__dl dt { font: 900 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.04em; text-transform: uppercase; }
+.pdt__dl dd { margin: 0; }
+@media (min-width: 1024px) {
+  .pdt__buy { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px; border-radius: var(--radius-card); background: var(--marigold-soft); }
+  .pdt__thumb { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; }
+  .pdt__bt { display: grid; gap: 2px; min-width: 0; }
+  .pdt__bn { font-size: 19px; }
+  .pdt__bm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font: 700 var(--fs-sm)/1.4 var(--body); }
+  .pdt__add, .pdt__policy { grid-column: 1 / -1; }
+  .pdt__add { width: 100%; }
+  .pdt__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-7); align-items: start; }
+  .pdt__dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .pdt__chev { transition: none; } }

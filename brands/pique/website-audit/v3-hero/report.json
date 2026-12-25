@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-15T15:14:38.127Z",
+  "url": "http://localhost:4391/",
+  "desktop": {
+    "overflow": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "gridColumns": "506.656px 304px 405.344px",
+      "gridWidth": 1440,
+      "offenders": []
+    },
+    "cycle": {
+      "guide": "matched at 4484 ms after navigation start",
+      "link": "matched at 13367 ms after navigation start",
+      "free": "matched at 21696 ms after navigation start"
+    },
+    "clsAfterFirstPayoff": 0.0002,
+    "cls": 0.0002,
+    "domNodesHero": 337,
+    "nomatch": {
+      "plainRow": true,
+      "screen": "reel",
+      "helper": "No trigger: try GUIDE, LINK or FREE"
+    },
+    "sheetFocus": "js-email",
+    "sheetSuccess": "You’re on the list",
+    "dataLayer": [
+      "demo_keyword:guide:auto",
+      "demo_keyword:link:auto",
+      "demo_keyword:free:auto",
+      "demo_nomatch",
+      "cta_waitlist_hero",
+      "waitlist_submit_sheet"
+    ],
+    "errors": [],
+    "reducedMotion": {
+      "field": "GUIDE",
+      "screen": "dm",
+      "autotyping": false,
+      "chip": "guide"
+    },
+    "tap": {
+      "firstChangeMs": 66,
+      "bubbleShownMs": 865,
+      "bubbleFullMs": 998
+    }
+  },
+  "phone": {
+    "ymap": {
+      "header": [
+        0,
+        56
+      ],
+      "eyebrow": [
+        68,
+        88
+      ],
+      "h1": [
+        96,
+        216
+      ],
+      "sub": [
+        226,
+        298
+      ],
+      "phoneCrop": [
+        310,
+        542
+      ],
+      "label": [
+        552,
+        572
+      ],
+      "chips": [
+        576,
+        624
+      ],
+      "field": [
+        576,
+        624
+      ],
+      "cta": [
+        636,
+        688
+      ],
+      "more": [
+        698,
+        742
+      ],
+      "strip": [
+        744,
+        799
+      ]
+    },
+    "overflow": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "gridColumns": "358px",
+      "gridWidth": 390,
+      "offenders": []
+    },
+    "cycle": {
+      "guide": "matched at 4425 ms after navigation start",
+      "link": "matched at 13278 ms after navigation start",
+      "free": "matched at 21593 ms after navigation start"
+    },
+    "clsAfterFirstPayoff": 0,
+    "cls": 0,
+    "domNodesHero": 325,
+    "nomatch": {
+      "plainRow": true,
+      "screen": "reel",
+      "helper": "No trigger: try GUIDE, LINK or FREE"
+    },
+    "sheetFocus": "js-email",
+    "sheetSuccess": "You’re on the list",
+    "dataLayer": [
+      "demo_keyword:guide:auto",
+      "demo_keyword:link:auto",
+      "demo_keyword:free:auto",
+      "demo_nomatch",
+      "cta_waitlist_hero",
+      "waitlist_submit_sheet"
+    ],
+    "errors": [],
+    "reducedMotion": {
+      "field": "GUIDE",
+      "screen": "dm",
+      "autotyping": false,
+      "chip": "guide"
+    },
+    "tap": {
+      "firstChangeMs": 82,
+      "bubbleShownMs": 749,
+      "bubbleFullMs": 881
+    },
+    "tapCpu4x": {
+      "firstChangeMs": 69,
+      "bubbleShownMs": 761,
+      "bubbleFullMs": 895
+    }
+  },
+  "weight": {
+    "heroSectionOnly": {
+      "minKB": 18,
+      "gzKB": 6.8
+    },
+    "heroSectionWithItsLibs_noGsap": {
+      "minKB": 33.4,
+      "gzKB": 13.3
+    },
+    "newHelpers_noGsap": {
+      "minKB": 5.4,
+      "gzKB": 2.6
+    },
+    "newHelpersNetOfMotionPreamble_gzKB": 2.3,
+    "gsapPlusScrollTrigger": {
+      "minKB": 111.6,
+      "gzKB": 44
+    },
+    "wholePageJs_dist": {
+      "minKB": 153.3,
+      "gzKB": 59.5
+    },
+    "pageJsBeyondGsap_gzKB": 15.5
+  }
+}

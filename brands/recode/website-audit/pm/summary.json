@@ -1,0 +1,25 @@
+{
+  "verdict": "Partly: collection and product sell from screen one, but home holds 3 screens of scroll and shows 1 product card in 3 screens before it sells.",
+  "sells": "partly",
+  "liveBetterOn": ["home product pictures all painted", "collection has no long no-product gaps", "ratings and reviews shown", "product buy button not flagged covered"],
+  "previewBetterOn": ["price and buy on home screen 1", "no pop-up or chat over products", "collection cards: 9 in 3 screens", "clear promise headline"],
+  "topFixes": [
+    { "fix": "Cut the 3-screen held week strip on home to a 1-screen row of swatches, then the bestseller grid", "pxl": 14 },
+    { "fix": "Shorten home from 14.8 to about 10 screens and bring the 4th product from 7.2 to under 3", "pxl": 12 },
+    { "fix": "Show the real star count under the product title and reviews by 1.5 screens", "pxl": 12 },
+    { "fix": "Open reel and ad links on the product page with the shade chosen", "pxl": 10 },
+    { "fix": "Replace the 2.5-screen gap on the collection with a short shade helper; load the first picture early", "pxl": 10 }
+  ],
+  "homeOrder": [
+    "Offer bar, header, shelf chips · 0.15",
+    "Hero with Velvet Vibes · ₹299 and button · 0.7",
+    "Week of shades as a swatch row (signature) · 0.5",
+    "Bestseller grid, 6 cards · 1.5",
+    "Trust strip · 0.2",
+    "Shop by category · 1.0",
+    "Moods, Velvet Vibes 01 to 08 · 1.0",
+    "Combos and free-shipping saving · 0.8",
+    "Reviews, press and brand story · 0.9",
+    "FAQ, WhatsApp, closing button · 0.6"
+  ]
+}

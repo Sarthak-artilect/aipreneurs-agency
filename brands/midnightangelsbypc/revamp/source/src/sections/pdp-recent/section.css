@@ -1,0 +1,4 @@
+/* Product §12: recently viewed (the collection's .colrecent look). */
+.pdp-recent[hidden] { display: none; }
+.pdp-recent { padding-block: 0 var(--s-6); }
+.pdp-recent .colrecent__h { margin-bottom: var(--s-4); }

@@ -1,0 +1,2 @@
+/* Product FAQ (§5 Product row 7): the home FAQ's look (.hfaq classes in sections/home-faq). */
+.pfq .hfaq__head a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }

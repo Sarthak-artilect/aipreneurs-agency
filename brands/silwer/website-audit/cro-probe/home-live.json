@@ -1,0 +1,205 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://silwer.in/",
+  "mode": "live",
+  "date": "2026-11-20T21:30:27.752Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"For the Seasoned. Mentors Parents Guardians Anchors Gen X Boomers\" at 171 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"SHOP MEN\" at 632 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "11 tap targets under 44 px, e.g. \"Subscribe\" 16x16, \"previous post\" 30x30, \"next post\" 30x30"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 12236,
+    "screens": 14.5,
+    "overflow": false,
+    "h1": {
+      "text": "For the Seasoned. Mentors Parents Guardians Anchors Gen X Boomers",
+      "y": 171,
+      "h": 100,
+      "w": 270
+    },
+    "price": null,
+    "buyCta": null,
+    "anyCta": {
+      "text": "SHOP MEN",
+      "y": 632,
+      "h": 45,
+      "w": 130
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 11,
+      "worst": [
+        {
+          "text": "Subscribe",
+          "y": 11587,
+          "h": 16,
+          "w": 16
+        },
+        {
+          "text": "previous post",
+          "y": 9780,
+          "h": 30,
+          "w": 30
+        },
+        {
+          "text": "next post",
+          "y": 9780,
+          "h": 30,
+          "w": 30
+        },
+        {
+          "text": "Previous testimonial",
+          "y": 9352,
+          "h": 34,
+          "w": 34
+        },
+        {
+          "text": "Next testimonial",
+          "y": 9352,
+          "h": 34,
+          "w": 34
+        },
+        {
+          "text": "Previous post",
+          "y": 10802,
+          "h": 34,
+          "w": 34
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 12135,
+    "screens": 13.5,
+    "overflow": false,
+    "h1": {
+      "text": "For the Seasoned. Mentors Parents Guardians Anchors Gen X Boomers",
+      "y": 294,
+      "h": 174,
+      "w": 420
+    },
+    "price": null,
+    "buyCta": null,
+    "anyCta": {
+      "text": "SHOP MEN",
+      "y": 596,
+      "h": 48,
+      "w": 204
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 12,
+      "worst": [
+        {
+          "text": "Subscribe",
+          "y": 11909,
+          "h": 16,
+          "w": 16
+        },
+        {
+          "text": "Shop",
+          "y": 11790,
+          "h": 17,
+          "w": 34
+        },
+        {
+          "text": "Silwer",
+          "y": 11790,
+          "h": 17,
+          "w": 43
+        },
+        {
+          "text": "Help",
+          "y": 11790,
+          "h": 17,
+          "w": 31
+        },
+        {
+          "text": "Social",
+          "y": 11790,
+          "h": 17,
+          "w": 43
+        },
+        {
+          "text": "previous post",
+          "y": 9935,
+          "h": 30,
+          "w": 30
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,12 @@
+/* Philosophy (§5.3): Inter ExtraLight on Cream, two phrases in teal (v6.2: no Inter italic, so emphasis is colour), attribution and the studio's sub line */
+.philosophy { position: relative; z-index: 3; background: var(--bg); color: var(--ink); }
+.philosophy__in { padding-block: 88px 64px; display: grid; gap: 32px; }
+.philosophy__fig { display: grid; gap: 22px; }
+.philosophy__text { max-width: 1180px; text-wrap: pretty; }
+.philosophy__text em { font-style: normal; color: var(--teal-deep); }
+.philosophy__by { font-weight: 400; }
+.philosophy__sub { max-width: 640px; font: 400 var(--fs-lg)/1.55 var(--body); color: var(--ink-soft); }
+@media (min-width: 768px) {
+  .philosophy__in { padding-block: 120px 40px; gap: 48px; } /* ~120 px to the next block with the service's own top padding */
+  .philosophy__sub { margin-left: auto; margin-right: clamp(0px, 8vw, 160px); }
+}

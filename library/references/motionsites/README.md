@@ -30,7 +30,7 @@ Source: https://motionsites.ai/ · captured 2026-10-26 · for the Revamp Engine 
 Prompt text = full build spec: video URL, crop offset, rAF fade-loop rules, liquid-glass CSS, Tailwind layout, fonts, copy
 ```
 The Asme teardown shows what a prompt contains (verbatim copy, captured earlier by Sarthak):
-`/Users/sarthakdhama/Desktop/PM-workspace/01_Projects/AiPreneurs-School/Website/theme-playground/motionsites-asme-hero-analysis.md`
+`<home>/Desktop/PM-workspace/01_Projects/AiPreneurs-School/Website/theme-playground/motionsites-asme-hero-analysis.md`
 
 ### How this catalog was built (and its limits)
 | Source | Used? | Notes |

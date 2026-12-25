@@ -1,0 +1,111 @@
+/* "Into the Lane" scene STRUCTURE (lib/lane.js; DESIGN-DIRECTION §4.1). The hero section's own CSS styles the copy,
+   the photo's stall tag and the grid labels; this file is the geometry contract the engine measures.
+   Static by default (no JS, reduced motion): frame 0 then "Pick a lane" in normal flow; street, boards, haze hidden.
+   The scene (html.js + motion allowed) is set in CSS at first paint, so the runway height never shifts layout (CLS).
+   3D rules: one perspective root (.lane-stage); nothing that flattens 3D (opacity < 1, filter, mask, clip-path,
+   overflow other than clip, blend modes) on .lane-floor or .lane-track: fades go on leaves only. */
+.lane-runway { position: relative; }
+.lane-ground, .lane-haze { display: none; }
+.lane-cross__label { opacity: 1; }
+.lane-cross { padding-inline: var(--gutter); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .lane-runway { --travel: 140svh; height: calc(100svh + var(--travel)); }
+  html.js .lane-stage {
+    position: sticky; top: 0; height: 100svh; overflow: clip;
+    perspective: 760px; perspective-origin: 50% 10%;
+    display: grid; grid-template-rows: auto minmax(220px, 1fr);
+  }
+  html.js .lane-copy { position: relative; z-index: 3; }
+  html.js .lane-floor { position: relative; z-index: 1; transform-style: preserve-3d; transform-origin: 50% 100%; }
+  html.js .lane-track { position: absolute; inset: 0; transform-style: preserve-3d; }
+  html.js .lane-hero { position: absolute; inset: 0; transform-origin: 0 100%; }
+  html.js .lane-hero :is(picture, img) { width: 100%; height: 100%; }
+  html.js .lane-hero img { object-fit: cover; }
+  /* The end frame waits far up the street (clipped by the stage) until the engine places it. */
+  html.js .lane-cross { position: absolute; left: 0; right: 0; bottom: 100000px; padding-inline: var(--gutter); pointer-events: none; }
+  html.js .lane-cross.is-live { pointer-events: auto; }
+  html.js .lane-on .lane-cross__label { opacity: var(--lbl, 0); }
+  /* End-grid tiles fit above the sticky bar on every phone (≈ 664 px tall included): 3 rows of 2. */
+  html.js .lane-cross__tile img, html.js .lane-cross__tile .lane-cross__img { aspect-ratio: 1; width: 100%; height: auto; max-height: calc((100svh - 230px) / 3); object-fit: cover; }
+
+  html.js .lane-ground {
+    display: block; position: absolute; left: 0; right: 0; bottom: 0; opacity: 0;
+    background: var(--jute);
+  }
+  /* The logo's dashed cyan line as the road marking, up the middle of the street. */
+  html.js .lane-ground::before {
+    content: ""; position: absolute; left: calc(50% - 2px); width: 4px; top: 0; bottom: 0;
+    background: repeating-linear-gradient(to bottom, var(--lane) 0 18px, transparent 18px 36px);
+  }
+  /* A stall: its photo, and a 6 px kraft sill along its far edge, painted in the ground's own layer (a shadow of the
+     stall, not a new element). No mono labels: after perspective they were 5–8 px noise. */
+  .lane-stall { position: absolute; background: color-mix(in oklab, var(--jute) 70%, var(--kraft)) center / cover no-repeat; box-shadow: 0 -6px 0 var(--kraft); }
+  .lane-board {
+    position: absolute; left: 8px; right: 8px; height: 84px; transform-origin: 50% 100%; opacity: 0;
+    display: grid; place-items: center; contain: layout paint; border-radius: var(--radius-card);
+    font-size: 50px; line-height: 1; letter-spacing: .02em;
+  }
+  .lane-board { pointer-events: none; } /* jump links (lib/lane.js) only while shown: .boards-on */
+  .boards-on > .lane-board { pointer-events: auto; }
+  .lane-board--haldi { background: var(--haldi); color: var(--haldi-ink); }
+  .lane-board--neel { background: var(--neel); color: var(--neel-ink); }
+  .lane-board--mitti { background: var(--mitti); color: var(--mitti-ink); }
+  .lane-board--patta { background: var(--patta); color: var(--patta-ink); }
+  /* Phone haze: a thin band at the horizon, so most of the street is seen (and moves) through the walk. */
+  html.js .lane-haze {
+    display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+    background: linear-gradient(to bottom, var(--chuna) 0 4%, color-mix(in oklab, var(--chuna) 0%, transparent) 18%);
+  }
+
+  @media (min-width: 768px) {
+    /* The lane's width (floor, perspective, the copy's --photo-left) grows with big screens up to 1400 px, so a
+       1920 screen is a street, not a 1100 px strip in cream. The hero photo is capped at 825 px square: its largest
+       file is 1100 px (the store's master is 1100 too), so a 2× screen never draws it above 1.33×. */
+    html.js .lane-runway { --travel: 200svh; --lane-w: min(92vw, clamp(1100px, 72vw, 1400px)); --hero-cap: 825px; --cross-w: max(var(--lane-w), min(100vw - 2 * var(--gutter), 1760px)); }
+    /* Frame 0 geometry, shared by the photo (below) and the hero's copy and L line (sections/hero-lane/section.css).
+       The runway is pulled up under the announcement + header (--hdr-h, their two 1 px rules included), so the 100svh
+       stage is the first screen from scroll 0 and the photo's foot sits 32 px above the screen's foot.
+       --photo-r: the photo hangs 8 % past the floor's right edge, but never closer than the gutter to the screen edge.
+       --photo-left: never left of where the copy needs it (round 1: the copy is min(560 px, its column) wide, 40 px
+       clear of the photo), so on narrow screens the photo gives way, not the copy. */
+    html.js .hero-lane {
+      --hdr-h: calc(var(--announce-h) + var(--header-h) + 2px);
+      --copy-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+      --photo-r: max(calc(-0.08 * var(--lane-w)), calc((var(--lane-w) - 100vw) / 2 + var(--gutter)));
+      --photo-x2: calc(50vw + var(--lane-w) / 2 - var(--photo-r));
+      --photo-left0: max(calc(var(--photo-x2) - min(0.64 * var(--lane-w), var(--hero-cap))), min(calc(var(--copy-left) + 600px), calc(50vw + 0.58 * var(--lane-w) - min(0.64 * var(--lane-w), var(--hero-cap)))));
+      --photo-w: calc(var(--photo-x2) - var(--photo-left0));
+      --photo-left: var(--photo-left0);
+      --photo-h: min(calc(100svh - 120px - var(--hdr-h)), var(--hero-cap));
+      --photo-top: calc(100svh - 32px - var(--photo-h));
+      margin-top: calc(-1 * var(--hdr-h));
+    }
+    html.js .lane-stage { perspective: var(--lane-w); perspective-origin: 50% 20%; grid-template-rows: 1fr; grid-template-columns: 1fr; }
+    html.js .lane-copy { grid-area: 1 / 1; align-self: center; width: min(42%, 560px); margin-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+    html.js .lane-floor { grid-area: 1 / 1; width: var(--lane-w); justify-self: center; }
+    html.js .lane-haze { background: linear-gradient(to bottom, var(--chuna) 0 19%, color-mix(in oklab, var(--chuna) 0%, transparent) 42%); }
+    /* The stall: the right 7 columns, from under the header to 32 px above the stage foot, ≤ 825 px square. */
+    html.js .lane-hero { inset: auto var(--photo-r) 32px auto; width: var(--photo-w); height: var(--photo-h); }
+    /* The crossroads opens wider than the street: the end grid spans the page width (≤ 1760 px), so the end frame has
+       no blank cream either side on big screens. It is placed by lib/lane.js like the rest of the track. */
+    html.js .lane-cross { left: calc((var(--lane-w) - var(--cross-w)) / 2); right: calc((var(--lane-w) - var(--cross-w)) / 2); }
+    html.js .lane-cross__tile img, html.js .lane-cross__tile .lane-cross__img { max-height: calc((100svh - 260px) / 2); }
+    .lane-board { left: 40px; right: 40px; height: clamp(138px, 9.66vw, 184px); font-size: clamp(84px, 5.8vw, 112px); }
+  }
+  /* 768–1023: the photo is square (the whole box, never a tall crop of its right compartments), as wide as the copy
+     leaves and as tall as the screen allows. Portrait tablets: the end grid is 2 × 3, like the phone. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    html.js .hero-lane {
+      --photo-w: min(calc(var(--photo-x2) - var(--photo-left0)), calc(100svh - 120px - var(--hdr-h)));
+      --photo-left: calc(var(--photo-x2) - var(--photo-w));
+      --photo-h: var(--photo-w);
+    }
+    html.js .hero-lane .lane-hero { aspect-ratio: 1; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+    html.js .lane-cross__tile img, html.js .lane-cross__tile .lane-cross__img { max-height: calc((100svh - 260px) / 3); }
+    /* A tall screen: the phone's thin horizon haze, so the far street is seen (and moves) instead of a cream sky. */
+    html.js .lane-haze { background: linear-gradient(to bottom, var(--chuna) 0 4%, color-mix(in oklab, var(--chuna) 0%, transparent) 18%); }
+  }
+}

@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "state": "validated",
+ "brief_id": "brief-revamp-efficiency-4a1-20261208",
+ "project_id": "revamp-engine",
+ "references": "ctx-20261208T093203Z-8bed5b",
+ "received": "2026-12-08T15:40:59+05:30",
+ "sha256": "a3c3bc1ce7990360c62720249681323555e267acb80a0c8bf0000bfd34344424",
+ "findings": [
+  {
+   "level": "warn",
+   "code": "RESUBMISSION",
+   "text": "same body as rejected brief revamp-efficiency-4a1-20261208; treated as a corrected resubmission"
+  }
+ ],
+ "recommendations": [
+  {
+   "recommendation": "- Mandatory operating rules.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "- Active implementation guidance.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "- Historical incidents.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "- Resolved issues.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "- Superseded recommendations.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "- Open engine work.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  }
+ ],
+ "tasks": [],
+ "note": "validation is not execution approval; the owner approves each item before anything is implemented"
+}

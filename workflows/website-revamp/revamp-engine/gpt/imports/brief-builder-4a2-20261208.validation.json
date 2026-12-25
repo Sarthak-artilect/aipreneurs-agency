@@ -1,0 +1,119 @@
+{
+ "ok": true,
+ "state": "validated",
+ "brief_id": "brief-builder-4a2-20261208",
+ "project_id": "revamp-engine",
+ "references": "cons-20261208T111244Z-942552",
+ "received": "2026-12-08T17:03:34+05:30",
+ "sha256": "31b49593ee77b5d6269837915fdc01a39ec89319d1acbaec22052f9a9abcd5f0",
+ "findings": [
+  {
+   "level": "info",
+   "code": "CONSULT_REF",
+   "text": "brief answers consultation cons-20261208T111244Z-942552 (not the full context ctx-20261208T104335Z-ac7f46)"
+  }
+ ],
+ "recommendations": [
+  {
+   "recommendation": "1. Accept P1. Generate a deterministic page execution package from approved sources. Include the page objective, section composition, visual direction, typography, signature motion, mobile behavior, c",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "2. Accept P2. Generate shared objective evidence once per unchanged page revision. Fingerprint relevant source files, assets, package inputs, dependencies, build configuration, probe versions and view",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "3. Defer P3. Do not introduce selective reviewer skipping or partial holistic design scoring in this batch. Preserve full mandatory reviewer assessment after modifications until controlled evidence de",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "4. Accept P4. Generate section-specific correction briefs from consolidated findings. Keep one focused builder by default, with awareness of shared-file and cross-page dependencies. Do not introduce u",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "5. Accept P5. Run build and deterministic mandatory checks before spawning expensive reviewers. Return failures to the builder within the existing correction budget. A deterministic failure must not c",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "6. Accept P6. Allow PM acceptance to reuse valid final evidence. The PM remains responsible for independent acceptance judgment. Re-measure when relevant source, configuration or evidence changes.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "7. Preserve semantic fact-checking. Deterministic text comparisons may identify discrepancies but must never constitute proof of factual correctness.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "8. Preserve the balanced model profile. Do not downgrade agents, change global effort settings or migrate existing brand instances.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "9. Ensure future brand instances inherit compatible validated improvements without copying engine handoffs, GPT exports or unrelated session history. Preserve required runtime and cloud assets.",
+   "verdict": "accept",
+   "why": "pending owner approval"
+  },
+  {
+   "recommendation": "10. Use isolated fixtures and a stubbed workflow harness for verification. Measure actual consumption during the next owner-authorized real task instead of generating an artificial brand build.",
+   "verdict": "requires owner decision",
+   "why": "touches a recorded decision"
+  }
+ ],
+ "tasks": [
+  {
+   "task": "1. Verify current engine state, relevant uncommitted changes, source fingerprints and Phase 4A.1 results. Create targeted backups.",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  },
+  {
+   "task": "2. Implement the proposed page-package.js using existing authoritative source formats and deterministic coverage validation.",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  },
+  {
+   "task": "3. Implement the proposed evidence.js or equivalent shared evidence mechanism. Reuse existing build, screenshot and probe scripts rather than duplicating their ",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  },
+  {
+   "task": "4. Update revamp-loop.js and relevant builder, critic, fact-checker, CRO reviewer and PM definitions to consume scoped packages and valid shared evidence.",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  },
+  {
+   "task": "5. Implement focused correction briefs and the deterministic quality floor while preserving existing correction limits and all mandatory independent reviews.",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  },
+  {
+   "task": "6. Update future-instance inheritance through new-brand.js where necessary. Preserve runtime assets and existing instance compatibility.",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  },
+  {
+   "task": "7. Test successful execution, stale evidence, missing requirements, failed probes, exhausted correction limits, reviewer independence, shared-file changes, lega",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  },
+  {
+   "task": "8. Update the normal handoff and approved GPT context. Record completed changes, deferred changes, limitations and rollback procedures.",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "new_files": []
+  }
+ ],
+ "note": "validation is not execution approval; the owner approves each item before anything is implemented"
+}

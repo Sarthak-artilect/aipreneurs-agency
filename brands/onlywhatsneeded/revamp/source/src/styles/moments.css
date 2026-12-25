@@ -1,0 +1,63 @@
+/* Shared styles for the signature moments (lib/moments.js, DESIGN-DIRECTION §4). Section CSS does layout;
+   this file holds the parts several sections share. Hidden start states exist only under html.motion-ok. */
+
+/* ---- Split-flap readout (flapReel / flapCount) ---- */
+.flap { display: inline-flex; font-variant-numeric: tabular-nums; }
+.flap__col { display: inline-block; height: 1lh; overflow: hidden; vertical-align: top; }
+.flap__reel { display: flex; flex-direction: column; will-change: transform; }
+.flap__reel > span, .flap__sep { display: block; height: 1lh; text-align: center; }
+.flap__col { width: 1ch; }
+.flap__sep { display: inline-block; }
+
+/* ---- Kinetic width: "larger than the minimum" (§4.3). Headlines enter condensed and widen to their final width.
+   Mark up: <h2 class="t-display" data-reveal="widen"><span class="line">…</span></h2>; lines are nowrap at final width. */
+[data-reveal="widen"] .line { display: block; white-space: nowrap; }
+html.motion-ok [data-reveal="widen"] { opacity: 1; transform: none; font-stretch: 62%; }
+html.motion-ok [data-reveal="widen"].is-in {
+  font-stretch: var(--widen-to, 100%);
+  transition: font-stretch var(--t-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ---- Strike-out (§4.4): a 2 px ink rule draws through each row. Decorative, so not <del>. ---- */
+.strike { position: relative; display: block; width: fit-content; max-width: 100%; }
+.strike::after {
+  content: ""; position: absolute; left: -0.08em; right: -0.08em; top: 52%; height: 2px; background: var(--label-ink);
+  transform-origin: left center; transform: scaleX(1);
+}
+html.motion-ok [data-reveal].strike { opacity: 1; transform: none; }
+html.motion-ok [data-reveal].strike::after { transform: scaleX(0); }
+html.motion-ok [data-reveal].strike.is-in::after {
+  transform: scaleX(1); transition: transform var(--t-base) var(--ease-out); transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ---- Stamps (Seven Stamps §4.7). The stamp itself is the V2 component (styles/components.css .stamp, -6deg at
+   rest); an armed row holds it at scale 1.35 and 0 opacity, then presses it in 280 ms on the stamp ease. ---- */
+[data-stamps].is-armed [data-stamp] { opacity: 0; transform: scale(1.35) rotate(-6deg); box-shadow: none; }
+[data-stamps].is-armed .is-pressed [data-stamp] {
+  opacity: 1; transform: scale(1) rotate(-6deg);
+  box-shadow: 0 0 1px 2px color-mix(in oklab, var(--label-ink) 18%, transparent);
+  transition: transform 280ms var(--ease-stamp), opacity 120ms linear, box-shadow 400ms var(--ease-out);
+}
+[data-reading-line] { position: absolute; left: 0; right: 0; height: 0; border-top: var(--rule); pointer-events: none; opacity: 0; }
+[data-stamps].is-armed [data-reading-line] { opacity: 1; }
+[data-stamps].is-sticky-line [data-reading-line] { position: sticky; top: 62svh; }
+
+/* ---- The Unfold (§4.1): shared layer rules. Raster ③ is only shown once JS runs the moment. ---- */
+[data-unfold-raster] { visibility: hidden; }
+[data-unfold].is-live [data-unfold-raster] { visibility: visible; }
+[data-unfold-raster]::after {
+  content: ""; position: absolute; inset: 8% 10%; z-index: -1; border-radius: 4%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent); filter: blur(24px);
+  opacity: var(--lift, 0); pointer-events: none;
+}
+/* No will-change on the scaled layers: a promoted layer is rastered at scale 1 and goes soft when pushed in. */
+[data-unfold].is-active [data-unfold-flood] { will-change: clip-path; }
+html:not(.motion-ok) [data-unfold-flood] { display: none; }
+[data-unfold-rule] { transform-origin: left center; }
+
+/* ---- Colour Code (§4.6): swatches visible unless the dock is running ---- */
+.is-docked [data-dock-pouch] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flap__reel { will-change: auto; }
+}

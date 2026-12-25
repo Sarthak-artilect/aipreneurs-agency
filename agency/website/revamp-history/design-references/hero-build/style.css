@@ -1,0 +1,12 @@
+/* Pins and labels of the plan phase (DOM over the canvas; the capture screenshots the page, so they are in the film). */
+#pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.pin { position: absolute; width: 0; height: 0; --ember: #ff4a12; --cream: #fff3e8; opacity: 0; }
+.pin__dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--ember);
+  box-shadow: 0 0 12px 2px rgb(255 74 18 / .55); transform: scale(0); }
+.pin__ring { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ember); opacity: 0; }
+.pin__lead { position: absolute; left: -0.5px; top: 6px; width: 1px; height: 0; background: var(--ember); opacity: .75; transform-origin: 50% 0; }
+.pin__label { position: absolute; left: 10px; white-space: nowrap; font: 600 21px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--cream); opacity: 0; transform: translateY(-50%); }
+.pin__label b { color: var(--ember); font-weight: 600; margin-right: .7em; }
+.pin__label i { font-style: normal; display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
+.pin__label--left { left: auto; right: 10px; }

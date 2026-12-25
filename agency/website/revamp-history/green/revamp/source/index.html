@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-IN" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<!-- Concept preview: stays noindex until launch (IMPLEMENTATION.md §4). -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="view-transition" content="same-origin">
+<meta name="theme-color" content="#000000">
+<!-- Title, description, canonical, Open Graph and JSON-LD: written here at build time from lib/seo.js. -->
+<!--ssr:head-->
+<link rel="icon" href="./img/logo-mark-green.svg" type="image/svg+xml">
+<!-- Fonts: self-hosted kit faces (DESIGN-DIRECTION §2.2, §4.16). Mono is the system mono (two-family budget). -->
+<link rel="preload" href="./fonts/clash-display-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Preloader skip (§4.1): seen in the last 30 days, a hash link, reduced motion, Save-Data, or ?nopre. Before first paint. -->
+<script>(function(d){d.classList.add('js');try{var s=+localStorage.getItem('ap_seen')||0,c=navigator.connection;if(/[?&]nopre\b/.test(location.search)||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)||Date.now()-s<2592e6)d.classList.add('no-pre');}catch(e){}})(document.documentElement);</script>
+<noscript><style>.pre{display:none}</style></noscript>
+</head>
+<body data-page="home">
+<!--ssr:preloader-->
+<a class="skip-link" href="#app">Skip to content</a>
+<div id="header-root"><!--ssr:header--></div>
+<main id="app" tabindex="-1"><!--ssr:app--></main>
+<div id="footer-root"><!--ssr:footer--></div>
+<script type="module" src="/src/entry-home.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* #8 Why it wins (New Leaf): a large list with fern ticks + the founding card and a mid-page CTA. */
+.wy__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.wy__list { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.wy__i { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: start; font: 650 22px/1.25 var(--display); letter-spacing: -.015em; color: var(--ink); text-wrap: pretty; }
+.wy__tick { width: 32px; height: 32px; margin-top: -1px; border-radius: 50%; display: grid; place-content: center; color: var(--fern); background: var(--mist); }
+.wy__tick .tick { width: 20px; height: 20px; }
+.tick__path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wy.is-armed .tick__path { stroke-dashoffset: 1; }
+.wy__side { display: grid; gap: 16px; align-content: start; }
+.wy__cta { width: 100%; }
+@media (min-width: 768px) {
+  .wy__i { font-size: 26px; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; }
+  .wy__tick { width: 40px; height: 40px; margin-top: -4px; }
+  .wy__side { max-width: 440px; }
+  .wy__cta { width: auto; justify-self: start; }
+}
+@media (min-width: 1024px) {
+  .wy__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 72px; align-items: center; }
+  .wy__list { gap: 24px; }
+  .wy__i { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.18; }
+  .wy__side { max-width: none; }
+}

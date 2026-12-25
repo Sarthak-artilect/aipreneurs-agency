@@ -1,0 +1,6 @@
+/* Details: native accordions in the FAQ's style (faq/section.css .faq__i, .faq__q, .faq__a). */
+.pdt { position: relative; z-index: 1; padding-block: var(--s-7); }
+.pdt__in { display: grid; gap: var(--s-5); }
+.pdt__list { border-top: 1px solid var(--tide); }
+.pdt__ol { display: grid; gap: var(--s-2); margin: 0; padding-left: 1.3em; }
+@media (min-width: 900px) { .pdt__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); align-items: start; } }

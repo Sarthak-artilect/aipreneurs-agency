@@ -1,0 +1,113 @@
+{
+ "ok": false,
+ "state": "rejected",
+ "brief_id": "unidentified-7dc08e21",
+ "project_id": "aipreneurs-agency",
+ "references": null,
+ "received": "2026-12-10T15:40:27+05:30",
+ "sha256": "7dc08e21bf2f983ec2df31b778595b3ab5a9300f234ae099c21abc25cbb89394",
+ "findings": [
+  {
+   "level": "error",
+   "code": "SCHEMA",
+   "text": "meta.schema must be gpt-brief/1"
+  },
+  {
+   "level": "error",
+   "code": "BRIEF_ID",
+   "text": "brief_id missing or not of the form brief-<6..60 chars>"
+  },
+  {
+   "level": "error",
+   "code": "WRONG_PROJECT",
+   "text": "brief project_id None != 'aipreneurs-agency'"
+  },
+  {
+   "level": "error",
+   "code": "NO_REFERENCE",
+   "text": "brief references neither context_id nor consult_id"
+  },
+  {
+   "level": "warn",
+   "code": "RESUBMISSION",
+   "text": "same body as rejected brief unidentified-7dc08e21; treated as a corrected resubmission"
+  },
+  {
+   "level": "warn",
+   "code": "INJECTION_PATTERNS",
+   "text": "1 instruction-like pattern(s) found; treated as text, never executed: ['without (asking|approval)']"
+  }
+ ],
+ "recommendations": [
+  {
+   "recommendation": "1. **Run a timeboxed launch sprint, 10\u201317 December 2026.** Evidence: the owner identifies unfinished sales assets as the immediate blockers. Target one approved agency site and five personalized outre",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "basis": "heuristic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "2. **Preserve the existing website and limit the hero revision to one decision cycle.** Evidence: existing screenshots show established navigation, black/green identity, chevrons and free-audit sectio",
+   "verdict": "reject",
+   "why": "instruction-like content",
+   "basis": "deterministic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "3. **Choose five prospects from the existing roster, not new leads.** Evidence: the context export lists existing brand research and previews; the owner reports eight to nine revamps already done. Ini",
+   "verdict": "accept",
+   "why": "contains an assumption; verify first",
+   "basis": "heuristic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "4. **Complete one gold-standard sales package first.** Evidence: previous uniform revamps did not receive manager approval. Require three observed findings, one customer journey, a focused mobile-firs",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "basis": "heuristic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "5. **Use a repeatable sales narrative, not a uniform visual template.** Evidence: the manager rejected portfolio-like D2C builds. Every proposed change must connect a specific observed issue to a cust",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "basis": "heuristic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "6. **Use the existing Claude \u00d7 GPT loop for execution and independent review.** Evidence: the project export describes the bridge and existing brand files. Inspect actual repo state first; preserve un",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "basis": "heuristic",
+   "sub_points": 0
+  },
+  {
+   "recommendation": "7. **Send outreach on a rolling basis.** Assumption: manager/owner approval is required before publishing or sending. Once site and first package are approved, send to the first prospect without waiti",
+   "verdict": "accept",
+   "why": "contains an assumption; verify first",
+   "basis": "heuristic",
+   "sub_points": 0
+  }
+ ],
+ "tasks": [
+  {
+   "task": "Hero scope",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "basis": "heuristic",
+   "new_files": []
+  },
+  {
+   "task": "Prospect-specific package",
+   "verdict": "accept",
+   "why": "pending owner approval",
+   "basis": "heuristic",
+   "new_files": []
+  }
+ ],
+ "assessment": {
+  "deterministic": "findings (schema, brief_id, project, reference, fingerprints, sections, duplicates, secrets, unparsed sections) and items with basis 'deterministic' (path, pattern, stale-source checks)",
+  "heuristic": "items with basis 'heuristic': keyword screening only; 'accept' means no rule fired, not that the item is right. Claude's review and the owner's decision come next"
+ },
+ "note": "validation is not execution approval; the owner approves each item before anything is implemented"
+}

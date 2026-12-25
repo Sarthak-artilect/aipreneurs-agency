@@ -1,0 +1,219 @@
+/* Collection grid (§5 rows 4–6): outfit chips, filters (sidebar >= 1024 px, bottom sheet below), grid. Tokens only. */
+.cgrid-sec {
+  padding-block: var(--s-5) var(--section-y-end);
+  /* Nine to Nine: a 9 PM outfit sets data-scheme="evening" on this section; the surface crossfades over --t-base. */
+  background-color: var(--bg); color: var(--ink);
+  transition: background-color var(--t-base) var(--ease-inout), color var(--t-base) var(--ease-inout);
+}
+.cgrid-sec :is(.chip, .apill, .cgrid__filter-btn, .cgrid__sort select, .pcard__name, .pcard__row, .t-count, .outfits__line, .outfits__h) {
+  transition: background-color var(--t-base) var(--ease-inout), color var(--t-base) var(--ease-inout), border-color var(--t-base) var(--ease-inout);
+}
+
+/* ---------- Shop by outfit (§4.5) ---------- */
+.outfits { display: grid; gap: var(--s-3); margin-bottom: var(--s-5); }
+.outfits__head { display: grid; gap: var(--s-2); }
+.outfits__h { font-family: var(--display); font-variation-settings: var(--display-vs); font-weight: 400; font-size: clamp(26px, 1vw + 20px, 36px); line-height: 1.1; letter-spacing: -0.01em; }
+.outfits__chips {
+  display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding: 4px var(--gutter); margin-inline: calc(var(--gutter) * -1); scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+}
+.outfits__chips::-webkit-scrollbar { display: none; }
+.outfit-chip { flex: none; scroll-snap-align: start; min-height: 48px; padding-inline: var(--s-5); font-size: var(--fs-base); white-space: nowrap; }
+.outfit-chip .t-count { opacity: 0.8; }
+.outfit-chip__time { font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.04em; margin-right: 2px; }
+.outfit-chip__time[data-time="pm"]::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%;
+  background: var(--metal); vertical-align: 0.15em;
+}
+.outfit-chip[aria-pressed="true"] .outfit-chip__time[data-time="pm"]::before { background: currentColor; }
+.outfits__line {
+  font-family: var(--display); font-variation-settings: var(--display-vs); font-style: italic;
+  font-size: var(--fs-base); line-height: 1.45; max-width: 70ch; color: var(--ink); min-height: 2.9em; text-wrap: pretty;
+}
+.outfits__line::before { content: "“"; }
+.outfits__line::after { content: "”"; }
+
+@media (max-width: 767.98px) {
+  .cgrid-sec { padding-top: var(--s-3); }
+  .outfits { gap: var(--s-2); margin-bottom: var(--s-4); }
+  .outfits__head { gap: 2px; }
+  .outfits__h { font-size: 22px; }
+  .outfit-chip { min-height: 44px; padding-inline: var(--s-4); }
+  .outfits__line { font-size: var(--fs-sm); min-height: 0; }
+  .cgrid__bar { row-gap: var(--s-2); margin-bottom: var(--s-4); }
+}
+
+/* ---------- Layout ---------- */
+.cgrid__layout { display: block; }
+.cgrid__main { min-width: 0; }
+.cgrid__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-5); }
+.cgrid__count { color: var(--ink); }
+.cgrid__sort select {
+  appearance: none; min-height: var(--tap); padding: 0 36px 0 var(--s-4); border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: 500 var(--fs-sm)/1 var(--body); cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 19px) 52%, calc(100% - 14px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.cgrid__sort select:hover { border-color: var(--ink); }
+/* Static Filter pill next to Sort (phones/tablets); the floating button takes over deep in the grid. */
+.cgrid__filter-btn {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: 0 var(--s-4);
+  border-radius: var(--radius-pill); border: 1px solid var(--line-strong); color: var(--ink); font: 500 var(--fs-sm)/1 var(--body);
+}
+.cgrid__filter-btn:hover { border-color: var(--ink); }
+.cgrid__count { flex-basis: 100%; }
+.cgrid__active { display: flex; flex-wrap: wrap; gap: var(--s-2); flex-basis: 100%; }
+.cgrid__active:empty { display: none; }
+.apill {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-3); border-radius: var(--radius-pill);
+  background: var(--haze); border: 1px solid var(--line); font: 500 var(--fs-xs)/1 var(--body); letter-spacing: 0.02em; position: relative; gap: 6px;
+}
+.apill::after { content: ""; position: absolute; inset: -4px 0; } /* 44 px tap target */
+.apill:hover { border-color: var(--ink); }
+.apill--clear { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Grid ---------- */
+.cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-3); position: relative; }
+.cgrid__item { min-width: 0; }
+.cgrid__item[hidden] { display: none; }
+/* Two-up on phones (< 560 px): a fixed card body so paired cards' rows line up.
+   Row 1 name · row 2 price | rating · row 3 size range | Size guide · row 4 swatches · row 5 compression (only when
+   tagged; it is the last row, so nothing is reserved and untagged cards leave no gap). A 169 px card can't hold
+   swatches + range + guide on one row (up to 4 swatches + "XS–5XL" + "Size guide" ≈ 190 px), so the guide sits
+   with the range it refers to and the swatches take their own row. */
+.cgrid .pcard__name { font-size: var(--fs-sm); }
+.cgrid .pcard__choose { display: none; } /* two-up on phones: keep the photo clear; Size guide stays in the card */
+@media (max-width: 559.98px) {
+  .cgrid .pcard__body { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-2); row-gap: var(--s-2); align-items: center; }
+  .cgrid .pcard__name, .cgrid .pcard__row { grid-column: 1 / -1; }
+  .cgrid .pcard__name { min-height: 2.6em; } /* two lines reserved so paired cards' rows line up */
+  .cgrid .pcard__row { flex-wrap: nowrap; gap: var(--s-2); }
+  .cgrid .pcard__meta, .cgrid .pcard__sizes { display: contents; }
+  .cgrid .pcard__range { grid-column: 1; grid-row: 3; justify-self: start; }
+  .cgrid .pcard__guide {
+    grid-column: 2; grid-row: 3; justify-self: end; display: inline-flex; align-items: center;
+    min-height: var(--tap); padding: 0 0 0 8px; margin-block: -12px;
+  }
+  .cgrid .swatches { grid-column: 1 / -1; grid-row: 4; flex-wrap: nowrap; min-height: 16px; }
+  .cgrid .cmeter--sm { grid-column: 1 / -1; grid-row: 5; grid-template-columns: auto; row-gap: 6px; align-content: start; }
+  .cgrid .pcard__nocm { display: none; }
+}
+.cgrid__empty { display: grid; justify-items: start; gap: var(--s-4); padding: var(--s-7) 0; }
+.cgrid__empty[hidden] { display: none; }
+@media (min-width: 560px) {
+  .cgrid .pcard__name { font-size: var(--fs-base); }
+  .cgrid .pcard__choose { display: inline-flex; align-items: center; justify-content: center; }
+  .cgrid .pcard__row, .cgrid .pcard__meta { flex-wrap: wrap; row-gap: var(--s-1); }
+  .cgrid .cmeter--sm { grid-template-columns: auto auto; }
+}
+@media (min-width: 768px) { .cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-4); } }
+
+/* ---------- Filters: shared ---------- */
+.cfilters__form { display: grid; }
+.cfilters__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.cfilters__title { font: 500 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.cfilters__close {
+  width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--line-strong);
+  font-size: 22px; line-height: 1; display: grid; place-items: center;
+}
+.cfilters__body { display: grid; }
+.fgroup { border: 0; padding: var(--s-4) 0; margin: 0; min-width: 0; border-top: 1px solid var(--line); }
+.fgroup__h { padding: 0; margin-bottom: var(--s-3); font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink); float: left; width: 100%; }
+.fgroup__opts { clear: both; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+/* Folded groups (Size, Colour, Price, Fabric). */
+.fgroup--fold { padding-block: 0; }
+.fgroup__set { border: 0; padding: 0 0 var(--s-4); margin: 0; min-width: 0; }
+.fgroup__sum {
+  list-style: none; display: flex; align-items: center; gap: var(--s-1); min-height: var(--tap); cursor: pointer;
+  font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink);
+}
+.fgroup__sum::-webkit-details-marker { display: none; }
+.fgroup__sum::after { content: "+"; margin-left: auto; font: 400 18px/1 var(--body); }
+.fgroup--fold[open] > .fgroup__sum::after { content: "–"; }
+.fgroup__sum:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fgroup__sel { color: var(--ink-soft); }
+.fchip { position: relative; }
+.fchip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.fchip > span {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font: 500 var(--fs-sm)/1 var(--body);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.fchip:hover > span { border-color: var(--ink); }
+.fchip input:checked + span { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+.fchip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+.fchip__n { opacity: 0.75; }
+.fchip__sw { width: 14px; height: 14px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent); }
+.fchip input:checked + span .fchip__sw { box-shadow: 0 0 0 1.5px var(--btn-ink); }
+.fchip__meter { display: inline-grid; grid-template-columns: repeat(3, 8px); gap: 2px; }
+.fchip__meter i { height: 4px; border-radius: 2px; background: color-mix(in oklab, currentColor 22%, transparent); }
+.fchip__meter i:nth-child(1), .fchip__meter[data-level="mid"] i:nth-child(2) { background: var(--metal); }
+.fprice { display: grid; gap: var(--s-2); width: 100%; }
+.fprice__label { font-size: var(--fs-sm); }
+.fprice__range { width: 100%; accent-color: var(--cocoa); min-height: var(--tap); cursor: pointer; }
+.fprice__ends { display: flex; justify-content: space-between; color: var(--ink-soft); }
+.cfilters__foot { display: flex; gap: var(--s-3); align-items: center; }
+.cfilters__show { flex: 1; }
+
+/* ---------- Filters: phone + tablet = bottom sheet ---------- */
+@media (max-width: 1023.98px) {
+  .cfilters {
+    width: 100%; max-width: 100%; max-height: 88svh; height: auto; margin: auto 0 0; padding: 0; border: 0;
+    border-radius: 20px 20px 0 0; background: var(--bg); color: var(--ink); overflow: hidden;
+  }
+  .cfilters::backdrop { background: color-mix(in oklab, var(--night) 55%, transparent); }
+  .cfilters[open] { display: flex; flex-direction: column; animation: cf-up var(--t-fast) var(--ease-out); }
+  .cfilters__form { grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88svh; }
+  .cfilters__head { padding: var(--s-4) var(--gutter) var(--s-3); }
+  .cfilters__body { overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) var(--s-4); }
+  .cfilters__foot { padding: var(--s-3) var(--gutter) max(var(--s-4), env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); }
+  .cfilters__foot .btn { min-height: 48px; }
+  @keyframes cf-up { from { transform: translateY(32px); opacity: 0; } }
+
+  /* Thumb-reachable Filter button, shown while the grid is on screen. */
+  .cgrid__fab {
+    position: fixed; z-index: calc(var(--z-nav) - 1); left: 50%; bottom: max(var(--s-5), env(safe-area-inset-bottom));
+    translate: -50% 0; min-height: 52px; padding-inline: var(--s-6); font-size: var(--fs-sm);
+    box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--night) 50%, transparent);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+  }
+  .cgrid__fab.is-on { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+/* ---------- Filters: desktop = sticky sidebar (the <dialog> is shown in flow, never modal) ---------- */
+@media (min-width: 1024px) {
+  .cgrid__layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--s-7); align-items: start; }
+  .cfilters {
+    display: block; position: sticky; top: calc(var(--header-h) + var(--s-4)); inset-inline: auto; z-index: 1;
+    width: auto; max-width: none; height: auto; max-height: calc(100svh - var(--header-h) - var(--s-6)); margin: 0; padding: 0 var(--s-2) 0 0;
+    border: 0; background: transparent; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  }
+  .cfilters__head { padding-bottom: var(--s-3); min-height: 44px; }
+  .cfilters__close, .cfilters__show { display: none; }
+  .cfilters__foot { padding-block: var(--s-4); border-top: 1px solid var(--line); }
+  .fchip > span { min-height: 38px; padding-inline: var(--s-3); font-size: var(--fs-xs); }
+  .fchip::after { content: ""; position: absolute; inset: -3px 0; } /* 44 px pointer target */
+  .fgroup { padding-block: var(--s-3); }
+  .fgroup--fold { padding-block: 0; }
+  .fgroup__h { margin-bottom: var(--s-2); }
+  .fgroup__set { padding-bottom: var(--s-3); }
+  .fgroup__sum { min-height: 40px; position: relative; }
+  .fgroup__sum::before { content: ""; position: absolute; inset: -2px 0; } /* 44 px pointer target */
+  .cgrid__fab, .cgrid__filter-btn { display: none; }
+  .cgrid__count { flex-basis: auto; }
+  .cgrid__bar { min-height: 44px; }
+  .cgrid__active { flex-basis: auto; order: 1; }
+  .cgrid__count { order: 0; }
+  .cgrid__sort { order: 2; margin-left: auto; }
+  .outfits { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--s-7); margin-bottom: var(--s-6); }
+  .outfits__chips { grid-column: 1 / -1; overflow: visible; flex-wrap: wrap; padding: 0; margin: 0; }
+  .outfits__line { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cgrid-sec, .cgrid-sec :is(.chip, .apill, .cgrid__filter-btn, .cgrid__sort select, .pcard__name, .pcard__row, .t-count, .outfits__line, .outfits__h) { transition: none; }
+  .cfilters[open] { animation: none; }
+  .cgrid__fab, .fchip > span { transition: none; }
+}

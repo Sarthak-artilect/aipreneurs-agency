@@ -1,0 +1,4395 @@
+{
+ "source": "motion.dev/examples",
+ "fetched": "2026-10-26",
+ "note": "Example pages are public; source code for Motion+ examples is paywalled (one-time payment). motion_plus_only=true means the code is gated. Only titles, descriptions and API lists are recorded here.",
+ "counts": {
+  "sitemap_examples_total": 512,
+  "by_platform_sitemap": {
+   "react": 235,
+   "vue": 163,
+   "js": 108,
+   "svelte": 6
+  },
+  "catalogued_js": 108,
+  "catalogued_react_relevant": 105,
+  "plus_only": 140
+ },
+ "bundle_sizes": {
+  "method": "esbuild 0.x --bundle --minify, gzip -9, motion@14.6.0 / gsap@3.15.0 / lenis@1.3.27, measured 2026-10-26",
+  "motion: animate (hybrid)": "70.0 KB min / 26.4 KB gz",
+  "motion: animate+scroll+inView+stagger": "78.2 / 29.8 KB gz",
+  "motion/mini animate (WAAPI only)": "9.6 / 3.8 KB gz",
+  "motion/mini animate + scroll + inView": "19.2 / 7.7 KB gz",
+  "motion: scroll only": "9.9 / 4.4 KB gz",
+  "motion: inView only": "1.2 / 0.7 KB gz",
+  "motion: animateView (View Transitions)": "18.7 / 7.3 KB gz",
+  "motion: animateLayout": "110.7 / 37.8 KB gz",
+  "motion: hover+press+drag": "125.0 / 42.4 KB gz",
+  "gsap core": "71.7 / 28.3 KB gz",
+  "gsap + ScrollTrigger": "116.7 / 46.2 KB gz",
+  "gsap + ScrollTrigger + SplitText": "124.2 / 49.3 KB gz",
+  "gsap + ScrollTrigger + Flip": "142.1 / 55.3 KB gz",
+  "lenis": "18.9 / 5.5 KB gz"
+ },
+ "examples": [
+  {
+   "title": "Apple Watch Home Screen",
+   "url": "https://motion.dev/examples/js-apple-watch-home-screen",
+   "platform": "vanilla-js",
+   "section": "Experimental",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "A recreation of the Apple Watch home screen's iconic app grid with fluid drag interactions and dynamic scaling using Motion's drag() function.",
+   "built_with": [
+    "drag",
+    "mapValue",
+    "motionValue",
+    "styleEffect",
+    "transformValue"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/react/particle-orb.png"
+  },
+  {
+   "title": "Card stack",
+   "url": "https://motion.dev/examples/js-card-stack",
+   "platform": "vanilla-js",
+   "section": "Lists",
+   "themes": [
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An example of creating a swipeable card stack with photos, using Motion's drag() function.",
+   "built_with": [
+    "animate",
+    "drag",
+    "mapValue",
+    "mix",
+    "motionValue",
+    "press",
+    "styleEffect",
+    "wrap"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/reorder-grid/v-223b30f1f488/poster.webp"
+  },
+  {
+   "title": "Drag",
+   "url": "https://motion.dev/examples/js-drag",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "An example of making an element draggable with Motion's drag() function.",
+   "built_with": [
+    "drag"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag-constraints.png"
+  },
+  {
+   "title": "Drag: Constraints",
+   "url": "https://motion.dev/examples/js-drag-constraints",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "An example of making an element draggable with Motion's drag() function. You can set drag constraints by passing another element.",
+   "built_with": [
+    "drag"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Drag: Lock direction",
+   "url": "https://motion.dev/examples/js-drag-lock-direction",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "An example of locking the drag direction of an element to the first axis it moves along, with the directionLock option of Motion's drag() function.",
+   "built_with": [
+    "animate",
+    "drag"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Drag with spring follow",
+   "url": "https://motion.dev/examples/js-multifollow-pointer-with-spring",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "spring",
+    "cursor-pointer",
+    "gesture-drag"
+   ],
+   "description": "An example of making multiple elements follow the pointer on drag, using Motion's drag() and springValue() functions.",
+   "built_with": [
+    "drag",
+    "motionValue",
+    "springValue",
+    "styleEffect"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Sheet Modal",
+   "url": "https://motion.dev/examples/js-sheet-modal",
+   "platform": "vanilla-js",
+   "section": "Overlays",
+   "themes": [
+    "spring",
+    "cursor-pointer",
+    "gesture-drag",
+    "commerce-ui"
+   ],
+   "description": "A draggable bottom sheet with spring physics and swipe-to-dismiss, built with Motion's drag() function.",
+   "built_with": [
+    "animate",
+    "drag",
+    "hover",
+    "motionValue",
+    "press",
+    "styleEffect",
+    "transform",
+    "transformValue"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/sheet-modal/v-f0c03d61431b/poster.webp"
+  },
+  {
+   "title": "Value transform & path drawing",
+   "url": "https://motion.dev/examples/js-use-transform",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "An example of linking SVG path length to a drag gesture, with Motion's drag(), mapValue() and svgEffect() functions.",
+   "built_with": [
+    "drag",
+    "mapValue",
+    "motionValue",
+    "styleEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "C",
+   "published": "2026-10-19",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Typewriter: Change Content",
+   "url": "https://motion.dev/examples/js-typewriter-change-content",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "An example of a typewriter animation using the typewriter function from Motion UI for vanilla JavaScript. In this demo, when the content changes, the typewriter uses a natural typing animation to animate to the latest value.",
+   "built_with": [
+    "wrap",
+    "typewriter"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-16",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-explode.png"
+  },
+  {
+   "title": "Typewriter: Exploding Countdown",
+   "url": "https://motion.dev/examples/js-typewriter-explode",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "An example of a typewriter animation using the typewriter function from Motion UI for vanilla JavaScript. In this demo, the typewriter uses a natural typing animation to type each number, and then explodes the text using splitText.",
+   "built_with": [
+    "animate",
+    "mix",
+    "splitText",
+    "typewriter"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-16",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Typewriter: Natural Typing",
+   "url": "https://motion.dev/examples/js-typewriter-natural-typing",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "An example of a typewriter animation using the typewriter function from Motion UI for vanilla JavaScript. In this demo, the typewriter uses a natural typing animation that's based on the currently-typed word length, position in word, uncommon character combinations and punctuation.",
+   "built_with": [
+    "wrap",
+    "typewriter"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-16",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Stagger from edges",
+   "url": "https://motion.dev/examples/js-stagger-from-edges",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of staggering animations inwards from both edges with stagger() in Motion.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-10-14",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Grid stagger",
+   "url": "https://motion.dev/examples/js-stagger-grid",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of staggering animations across a grid, outwards from the centre or a clicked cell, with stagger() in Motion.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-10-14",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Stagger in random order",
+   "url": "https://motion.dev/examples/js-stagger-random",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of staggering animations in a random order with stagger() in Motion.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-10-14",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Lenis smooth scroll",
+   "url": "https://motion.dev/examples/js-lenis-smooth-scroll",
+   "platform": "vanilla-js",
+   "section": "Lenis",
+   "themes": [
+    "scroll-linked",
+    "loading"
+   ],
+   "description": "Smooth scroll with Lenis, driven by Motion's frame loop, with a scroll-linked progress bar and parallax made with scroll().",
+   "built_with": [
+    "animate",
+    "scroll",
+    "frame"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2026-10-09",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/lenis-smooth-scroll/v-f15ffe4cd090/poster.webp"
+  },
+  {
+   "title": "Three.js: Ocarina of Time watercolour",
+   "url": "https://motion.dev/examples/js-threejs-ocarina-watercolour",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered",
+    "spring",
+    "cursor-pointer",
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "A three-layer Hyrule diorama with a spring-driven brush reveal, pointer parallax and click-to-focus painterly depth, using Motion and Three.js.",
+   "built_with": [
+    "animate",
+    "frame",
+    "hover",
+    "press",
+    "motionValue",
+    "springValue",
+    "transformValue",
+    "threeEffect"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-09-24",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/vgpu-majora-watercolour/v-1e4ae74139b0/poster.webp"
+  },
+  {
+   "title": "vgpu: Majora’s Mask watercolour",
+   "url": "https://motion.dev/examples/js-vgpu-majora-watercolour",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered",
+    "spring",
+    "cursor-pointer",
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "A three-layer Clock Town diorama with a spring-driven brush reveal, pointer parallax and click-to-focus painterly depth, using Motion and vgpu WebGPU.",
+   "built_with": [
+    "animate",
+    "frame",
+    "hover",
+    "press",
+    "motionValue",
+    "springValue",
+    "transformValue",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-09-24",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: Fractal topography",
+   "url": "https://motion.dev/examples/js-three-shader-topography",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "3d-webgl"
+   ],
+   "description": "Two spheres in a field of rising fractal contours. Motion for Three.js animates the shader topology, with blue and red ink, dithering and taupe halftone columns.",
+   "built_with": [
+    "animate",
+    "frame",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-07",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: TSL particle morph",
+   "url": "https://motion.dev/examples/js-three-tsl",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "An example of morphing image-coloured Three.js particles between a photograph and a globe with a TSL uniform() node and threeEffect in Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "motionValue",
+    "press",
+    "transformValue",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: Materials",
+   "url": "https://motion.dev/examples/js-three-materials",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "3d-webgl"
+   ],
+   "description": "An example of animating Three.js material colour, opacity, roughness and metalness with animate() and threeEffect in Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: Motion values",
+   "url": "https://motion.dev/examples/js-three-motion-values",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "spring",
+    "3d-webgl"
+   ],
+   "description": "An example of binding three Motion values to a Three.js torus knot mesh and ShaderMaterial uniform with threeEffect.",
+   "built_with": [
+    "frame",
+    "springValue",
+    "transformValue",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: OrbitControls",
+   "url": "https://motion.dev/examples/js-three-orbit",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "An example of a Motion-animated OrbitControls camera moving around a fixed reflective logo in a procedural sky environment with Three.js.",
+   "built_with": [
+    "animate",
+    "frame",
+    "motionValue",
+    "press"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: Scroll-driven logo",
+   "url": "https://motion.dev/examples/js-three-scroll",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "scroll-linked",
+    "3d-webgl"
+   ],
+   "description": "An example of a scroll-driven Three.js animation where the Motion logo wireframe draws in and fills with a reflective material, using scroll(), motion values and threeEffect in Motion.",
+   "built_with": [
+    "frame",
+    "motionValue",
+    "scroll",
+    "transformValue",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: Sequences and stagger",
+   "url": "https://motion.dev/examples/js-three-sequence",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "3d-webgl"
+   ],
+   "description": "An example of sequencing Three.js meshes alongside DOM elements and staggering an array of meshes with animate() and threeEffect in Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "stagger",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Three.js: Shader lens",
+   "url": "https://motion.dev/examples/js-three-uniforms",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "cursor-pointer",
+    "3d-webgl"
+   ],
+   "description": "An example of creating a pointer-driven refraction lens by animating Three.js ShaderMaterial uniforms and Vector2 axes with threeEffect in Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Cameras, lights and controls",
+   "url": "https://motion.dev/examples/js-vgpu-camera",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "An example of animating a vgpu camera, directional light, material and orbit controls with animate() and vgpuEffect in Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "press",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Colours",
+   "url": "https://motion.dev/examples/js-vgpu-colours",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "3d-webgl"
+   ],
+   "description": "An example of a full-screen vgpu colour swatch cycling continuously through CSS colour strings with Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "motionValue",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Effect bindings",
+   "url": "https://motion.dev/examples/js-vgpu-effect",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "Particles from a random Japan photograph swirl as a 3D globe, reconstruct the full-resolution image at rest and return to the globe while pressed.",
+   "built_with": [
+    "animate",
+    "frame",
+    "motionValue",
+    "press",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Motion values",
+   "url": "https://motion.dev/examples/js-vgpu-motion-values",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "3d-webgl"
+   ],
+   "description": "An example of binding motion values to a vgpu scene node and shader uniform with vgpuEffect in Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "motionValue",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Orbit",
+   "url": "https://motion.dev/examples/js-vgpu-orbit",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "An example of a Motion-animated orbit camera moving around a fixed reflective logo in a procedurally generated 360 degree environment map with vgpu.",
+   "built_with": [
+    "animate",
+    "frame",
+    "motionValue",
+    "press"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Scene nodes",
+   "url": "https://motion.dev/examples/js-vgpu-scene",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "spring",
+    "cursor-pointer",
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "An example of nested vgpu scene nodes forming a kinetic sculpture, with inherited rotation, pointer tilt and press-driven spring transforms animated by Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "hover",
+    "motionValue",
+    "press",
+    "springValue",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Sequences and stagger",
+   "url": "https://motion.dev/examples/js-vgpu-sequence",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "3d-webgl"
+   ],
+   "description": "An example of sequencing vgpu scene nodes alongside DOM elements and staggering an array of nodes with animate() and vgpuEffect in Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "stagger",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Shared uniforms",
+   "url": "https://motion.dev/examples/js-vgpu-uniforms",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "layout",
+    "spring",
+    "cursor-pointer",
+    "gesture-drag",
+    "3d-webgl"
+   ],
+   "description": "An instanced rainbow particle cylinder with shared uniforms for pointer-controlled speed, tilt, and press-to-tighten spread.",
+   "built_with": [
+    "animate",
+    "frame",
+    "motionValue",
+    "press",
+    "springValue",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "vgpu: Vectors",
+   "url": "https://motion.dev/examples/js-vgpu-vectors",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "spring",
+    "cursor-pointer",
+    "3d-webgl"
+   ],
+   "description": "A pointer-driven WebGPU refraction lens built with spring-animated vec2 uniforms and vgpuEffect in Motion.",
+   "built_with": [
+    "frame",
+    "motionValue",
+    "springValue",
+    "transformValue",
+    "vgpuEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-09-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Now playing",
+   "url": "https://motion.dev/examples/js-now-playing",
+   "platform": "vanilla-js",
+   "section": "Layout animations",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "spring"
+   ],
+   "description": "An example of expanding a mini music player into a full player with shared element view transitions using animateView in Motion.",
+   "built_with": [
+    "animateView",
+    "spring"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-07-01",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/create-button/v-a42aa9660c72/poster.webp"
+  },
+  {
+   "title": "Curtains: Blinds",
+   "url": "https://motion.dev/examples/js-curtains-blinds",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the blinds curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "blinds"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-clip-wipe/v-3a7e6403d2c5/poster.webp"
+  },
+  {
+   "title": "Curtains: Clip wipe",
+   "url": "https://motion.dev/examples/js-curtains-clip-wipe",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the clipWipe curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "clipWipe"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Doors",
+   "url": "https://motion.dev/examples/js-curtains-doors",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the doors curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "doors"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Fade",
+   "url": "https://motion.dev/examples/js-curtains-fade",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the fade curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "fade"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Iris",
+   "url": "https://motion.dev/examples/js-curtains-iris",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the iris curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "iris"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Iris from click",
+   "url": "https://motion.dev/examples/js-curtains-iris-click",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions",
+    "cursor-pointer"
+   ],
+   "description": "An example of growing a curtains iris page transition from the pointer position using Motion+.",
+   "built_with": [
+    "curtains",
+    "iris"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Mixed effects",
+   "url": "https://motion.dev/examples/js-curtains-mixed",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "scroll-triggered",
+    "view-transitions"
+   ],
+   "description": "An example of mixing a different cover and reveal effect in a curtains page transition using Motion+.",
+   "built_with": [
+    "curtains",
+    "fade",
+    "wipe",
+    "clipWipe",
+    "iris",
+    "doors",
+    "pixels",
+    "blinds",
+    "shutter",
+    "staggerWipe"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Pixels",
+   "url": "https://motion.dev/examples/js-curtains-pixels",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the pixels curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "pixels"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Scope",
+   "url": "https://motion.dev/examples/js-curtains-scope",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of scoping a curtains page transition to a single element using Motion+.",
+   "built_with": [
+    "curtains",
+    "wipe"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Showcase",
+   "url": "https://motion.dev/examples/js-curtains-showcase",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions",
+    "text"
+   ],
+   "description": "An example of cycling through the curtains page-transition effects using Motion+.",
+   "built_with": [
+    "curtains",
+    "blinds",
+    "iris",
+    "wipe",
+    "clipWipe",
+    "pixels",
+    "doors",
+    "shutter",
+    "staggerWipe",
+    "splitText",
+    "scrambleText",
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Shutter",
+   "url": "https://motion.dev/examples/js-curtains-shutter",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the shutter curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "shutter"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Stagger wipe",
+   "url": "https://motion.dev/examples/js-curtains-stagger-wipe",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the staggerWipe curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "staggerWipe"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Curtains: Wipe",
+   "url": "https://motion.dev/examples/js-curtains-wipe",
+   "platform": "vanilla-js",
+   "section": "Page transitions",
+   "themes": [
+    "view-transitions"
+   ],
+   "description": "An example of running a page transition with the wipe curtains effect using Motion+.",
+   "built_with": [
+    "curtains",
+    "wipe"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-06-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/curtains-blinds/v-b4a6c7e84c07/poster.webp"
+  },
+  {
+   "title": "Add to basket",
+   "url": "https://motion.dev/examples/js-add-to-basket",
+   "platform": "vanilla-js",
+   "section": "Interactions",
+   "themes": [
+    "spring",
+    "cursor-pointer",
+    "gesture-drag",
+    "commerce-ui"
+   ],
+   "description": "An example of flying a product into the basket along a curved path with arc() and a spring impact, in Motion.",
+   "built_with": [
+    "animate",
+    "hover",
+    "motionValue",
+    "press"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-06-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/add-to-basket/v-c72b35c77f6c/poster.webp"
+  },
+  {
+   "title": "Scramble text",
+   "url": "https://motion.dev/examples/js-scramble-text",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "Text that scrambles through random characters when transitioning between words using the scrambleText function from Motion+.",
+   "built_with": [
+    "scrambleText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-01-30",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Scramble text: Hover",
+   "url": "https://motion.dev/examples/js-scramble-text-hover",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "Text that scrambles through random characters on hover using the scrambleText function from Motion+.",
+   "built_with": [
+    "hover",
+    "scrambleText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-01-30",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Scramble text: Stagger from center",
+   "url": "https://motion.dev/examples/js-scramble-text-stagger-center",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "Text that scrambles from the center outward using scrambleText with stagger delay from Motion+.",
+   "built_with": [
+    "stagger",
+    "scrambleText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-01-30",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Reorder items",
+   "url": "https://motion.dev/examples/js-reorder-items",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "layout"
+   ],
+   "description": "An example of animating list reordering using Motion's animateLayout. Items smoothly animate to their new positions when shuffled.",
+   "built_with": [
+    "animateLayout"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2026-01-28",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Shared layout animation",
+   "url": "https://motion.dev/examples/js-shared-layout-animation",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "layout"
+   ],
+   "description": "An example of a shared layout animation, where an element animates between positions using Motion's animateLayout with data-layout-id.",
+   "built_with": [
+    "animate",
+    "animateLayout"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2026-01-28",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Material Design: Ripple",
+   "url": "https://motion.dev/examples/js-material-design-ripple",
+   "platform": "vanilla-js",
+   "section": "Buttons",
+   "themes": [
+    "cursor-pointer",
+    "gesture-drag"
+   ],
+   "description": "An example of creating a press ripple with Motion, inspired by Google Material Design.",
+   "built_with": [
+    "animate",
+    "hover"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-08-16",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/confetti/v-18ff6ce2bce5/poster.webp"
+  },
+  {
+   "title": "Scroll highlight",
+   "url": "https://motion.dev/examples/js-scroll-highlight",
+   "platform": "vanilla-js",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered"
+   ],
+   "description": "An example of creating a scroll-triggered skill showcase with dynamic highlighting in Motion.",
+   "built_with": [
+    "inView"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-07-14",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Loading: Infinite path drawing",
+   "url": "https://motion.dev/examples/js-loading-infinite-path-drawing",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "loading"
+   ],
+   "description": "An example of creating an infinite path drawing loading animation with Motion. This example uses svgEffect to animate the path. svgEffect is the next-generation Motion SVG renderer that makes it easy to create these infinitely looping drawing animations. In a future version of Motion it'll be possible to just use the animate function below without the svgEffect setup.",
+   "built_with": [
+    "animate",
+    "motionValue"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "C",
+   "published": "2025-05-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Family-style dialog",
+   "url": "https://motion.dev/examples/js-family-dialog",
+   "platform": "vanilla-js",
+   "section": "Dialog",
+   "themes": [
+    "view-transitions",
+    "spring",
+    "cursor-pointer",
+    "gesture-drag",
+    "commerce-ui"
+   ],
+   "description": "Family-style dialog using Motion. It uses the HTML dialog and Motion's animateView function for View Transitions.",
+   "built_with": [
+    "animate",
+    "hover",
+    "press",
+    "spring",
+    "animateView"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-04-14",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/modal/v-f1fc27d6fbab/poster.webp"
+  },
+  {
+   "title": "Hold to confirm",
+   "url": "https://motion.dev/examples/js-hold-to-confirm",
+   "platform": "vanilla-js",
+   "section": "Buttons",
+   "themes": [
+    "gesture-drag",
+    "loading"
+   ],
+   "description": "A Motion example showing long-press interaction. The button's events update a progress motion value that drives multiple animations of other motion values.",
+   "built_with": [
+    "animate",
+    "motionValue",
+    "mapValue",
+    "styleEffect",
+    "press"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-03-12",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/confetti/v-18ff6ce2bce5/poster.webp"
+  },
+  {
+   "title": "Multi state badge",
+   "url": "https://motion.dev/examples/js-multi-state-badge",
+   "platform": "vanilla-js",
+   "section": "Buttons",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "A badge that can be in multiple states, such as processing, success, or error.",
+   "built_with": [
+    "animate",
+    "motionValue",
+    "transform",
+    "press"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-03-12",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/confetti/v-18ff6ce2bce5/poster.webp"
+  },
+  {
+   "title": "Notifications stack",
+   "url": "https://motion.dev/examples/js-notifications-stack",
+   "platform": "vanilla-js",
+   "section": "Interactions",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "A iOS inspired notifications stack using Motion's variants.",
+   "built_with": [
+    "animate",
+    "press"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-12",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/add-to-basket/v-8f93cb3ecd5d/poster.webp"
+  },
+  {
+   "title": "Characters remaining",
+   "url": "https://motion.dev/examples/js-characters-remaining",
+   "platform": "vanilla-js",
+   "section": "Forms",
+   "themes": [
+    "spring"
+   ],
+   "description": "An example of creating a character counter with spring animations in Motion",
+   "built_with": [
+    "animate",
+    "transform"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-03-11",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-ios-exposure-slider/v-8d5bce13387a/poster.webp"
+  },
+  {
+   "title": "Loading: Circle spinner",
+   "url": "https://motion.dev/examples/js-loading-circle-spinner",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "loading"
+   ],
+   "description": "An example of creating a circle spinner loading animation with Motion.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Fill text",
+   "url": "https://motion.dev/examples/js-loading-fill-text",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "text",
+    "loading"
+   ],
+   "description": "An example of creating a text fill loading animation with Motion.",
+   "built_with": [
+    "animate",
+    "transform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Loading: Jumping dots",
+   "url": "https://motion.dev/examples/js-loading-jumping-dots",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "loading"
+   ],
+   "description": "An example of creating a jumping dots loading animation with Motion.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Loading overlay",
+   "url": "https://motion.dev/examples/js-loading-line-reveal",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "scroll-triggered",
+    "loading"
+   ],
+   "description": "An example of creating a line reveal loading animation with clipPath in Motion",
+   "built_with": [
+    "animate",
+    "transform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Loading progress bar",
+   "url": "https://motion.dev/examples/js-loading-progress-bar",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "loading"
+   ],
+   "description": "An example of creating a progress bar loading animation with Motion.",
+   "built_with": [
+    "animate",
+    "transform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Loading ripple",
+   "url": "https://motion.dev/examples/js-loading-ripple",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "loading"
+   ],
+   "description": "An example of creating a ripple loading animation with Motion.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Loading: Pulse dots",
+   "url": "https://motion.dev/examples/js-loading-three-dots-pulse",
+   "platform": "vanilla-js",
+   "section": "Loading",
+   "themes": [
+    "3d-webgl",
+    "loading"
+   ],
+   "description": "An example of creating a pulsing dots loading animation with Motion.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Physical stagger",
+   "url": "https://motion.dev/examples/js-staggered-grid",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of animating elements with a delay staggered by physical distance.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-03",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "iOS App Store",
+   "url": "https://motion.dev/examples/js-app-store",
+   "platform": "vanilla-js",
+   "section": "Layout animations",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "commerce-ui"
+   ],
+   "description": "An example of creating a card layout inspired by the iOS App Store with Modal functionality using View Transitions in Motion.",
+   "built_with": [
+    "animateView"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/create-button/v-a42aa9660c72/poster.webp"
+  },
+  {
+   "title": "iOS App Store: Layout animation",
+   "url": "https://motion.dev/examples/js-app-store-layout",
+   "platform": "vanilla-js",
+   "section": "Layout animations",
+   "themes": [
+    "layout",
+    "commerce-ui"
+   ],
+   "description": "An example of creating a card layout inspired by the iOS App Store with Modal functionality using Motion's animateLayout for shared element animations.",
+   "built_with": [
+    "animate",
+    "animateLayout"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/create-button/v-a42aa9660c72/poster.webp"
+  },
+  {
+   "title": "Conic gradient pointer",
+   "url": "https://motion.dev/examples/js-conic-gradient-pointer",
+   "platform": "vanilla-js",
+   "section": "Experimental",
+   "themes": [
+    "spring",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a dynamic conic gradient that follows the pointer position.",
+   "built_with": [
+    "frame",
+    "motionValue"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "C",
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/react/particle-orb.png"
+  },
+  {
+   "title": "Image reveal slider",
+   "url": "https://motion.dev/examples/js-image-reveal-slider",
+   "platform": "vanilla-js",
+   "section": "Interactions",
+   "themes": [
+    "scroll-triggered",
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An image reveal slider that uses Motion's drag() function to create a before/after image comparison with a sliding reveal effect. It includes keyboard accessibility and smooth animations.",
+   "built_with": [
+    "animate",
+    "drag",
+    "mapValue",
+    "motionValue",
+    "styleEffect"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/add-to-basket/v-8f93cb3ecd5d/poster.webp"
+  },
+  {
+   "title": "iOS slider",
+   "url": "https://motion.dev/examples/js-ios-slider",
+   "platform": "vanilla-js",
+   "section": "Forms",
+   "themes": [
+    "scroll-linked",
+    "spring",
+    "gallery-carousel"
+   ],
+   "description": "An example of recreating the iOS slider using Motion for JavaScript. This example creates a brightness slider with iOS-like overscroll and springy animations.",
+   "built_with": [
+    "animate",
+    "mix",
+    "motionValue",
+    "mapValue",
+    "transformValue",
+    "styleEffect"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-ios-exposure-slider/v-8d5bce13387a/poster.webp"
+  },
+  {
+   "title": "Notifications list",
+   "url": "https://motion.dev/examples/js-notifications-list",
+   "platform": "vanilla-js",
+   "section": "Interactions",
+   "themes": [
+    "layout",
+    "gesture-drag"
+   ],
+   "description": "An example of animating a list of animations as they're added and removed, using Motion for JavaScript's animation capabilities. It implements manual FLIP animations so that notifications animate into their new layouts.",
+   "built_with": [
+    "animate",
+    "press"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/add-to-basket/v-8f93cb3ecd5d/poster.webp"
+  },
+  {
+   "title": "Tab select",
+   "url": "https://motion.dev/examples/js-tab-select",
+   "platform": "vanilla-js",
+   "section": "Navigation",
+   "themes": [
+    "layout",
+    "gesture-drag",
+    "commerce-ui"
+   ],
+   "description": "An example of a tab select component using Motion's animateLayout for shared layout animations. The selected indicator smoothly moves between tabs.",
+   "built_with": [
+    "animateLayout",
+    "press"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/command-palette/v-63fd67e87de2/poster.webp"
+  },
+  {
+   "title": "Tilt card",
+   "url": "https://motion.dev/examples/js-tilt-card",
+   "platform": "vanilla-js",
+   "section": "Interactions",
+   "themes": [
+    "spring",
+    "cursor-pointer"
+   ],
+   "description": "A card that tilts based on pointer position using Motion's spring animations.",
+   "built_with": [
+    "animate",
+    "frame"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/add-to-basket/v-8f93cb3ecd5d/poster.webp"
+  },
+  {
+   "title": "Typewriter",
+   "url": "https://motion.dev/examples/js-typewriter",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "An example of a typewriter animation using the typewriter function from Motion UI for vanilla JavaScript.",
+   "built_with": [
+    "typewriter"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-02-27",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Split Text",
+   "url": "https://motion.dev/examples/js-split-text",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "Demonstrate how to use the splitText function from Motion+ to create staggered text animations.",
+   "built_with": [
+    "animate",
+    "stagger",
+    "splitText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-02-26",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Split Text: Scatter",
+   "url": "https://motion.dev/examples/js-split-text-scatter",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "Demonstrate how to use the splitText function from Motion+ to create scatter text animations.",
+   "built_with": [
+    "animate",
+    "hover",
+    "splitText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-02-26",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Split Text: Wavy",
+   "url": "https://motion.dev/examples/js-split-text-wavy",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "Demonstrate how to use the splitText function from Motion+ to create wavy text animations.",
+   "built_with": [
+    "animate",
+    "stagger",
+    "hover",
+    "splitText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-02-26",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Color interpolation",
+   "url": "https://motion.dev/examples/js-color-interpolation",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "A comparison of color interpolation between Motion and the browser's native interpolation. Motion uses linear RGB color space, which avoids the dimming effect suffered by browser interpolation.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "C",
+   "published": "2025-02-21",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Gestures",
+   "url": "https://motion.dev/examples/js-gestures",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "cursor-pointer",
+    "gesture-drag"
+   ],
+   "description": "An example of using Motion's press and hover functions to animate elements as a user presses and hovers over them.",
+   "built_with": [
+    "animate",
+    "press",
+    "hover"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-02-20",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Accordion",
+   "url": "https://motion.dev/examples/js-accordion",
+   "platform": "vanilla-js",
+   "section": "Dialog",
+   "themes": [
+    "layout",
+    "gesture-drag",
+    "commerce-ui"
+   ],
+   "description": "An example of an accordion component using Motion. Animate accordion content using height: auto and accessible markup. Uses focus events and shared layout animations for keyboard accessibility.",
+   "built_with": [
+    "animate",
+    "press"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2025-02-18",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/modal/v-f1fc27d6fbab/poster.webp"
+  },
+  {
+   "title": "Bounce easing",
+   "url": "https://motion.dev/examples/js-bounce-easing",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "spring"
+   ],
+   "description": "A toggle switch that demonstrates custom easing functions with both bounce and spring animations.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-02-18",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Modal dialog",
+   "url": "https://motion.dev/examples/js-modal",
+   "platform": "vanilla-js",
+   "section": "Dialog",
+   "themes": [
+    "cursor-pointer",
+    "gesture-drag",
+    "commerce-ui"
+   ],
+   "description": "An example of a modal dialog using Motion and the HTML <dialog /> element. This example demonstrates smooth animations for opening and closing the modal, with a backdrop overlay and click-outside-to-close functionality.",
+   "built_with": [
+    "animate",
+    "hover",
+    "press"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-02-18",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/modal/v-f1fc27d6fbab/poster.webp"
+  },
+  {
+   "title": "Reveal text effect",
+   "url": "https://motion.dev/examples/js-text-reveal",
+   "platform": "vanilla-js",
+   "section": "Text",
+   "themes": [
+    "scroll-triggered",
+    "layout",
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "An example of revealing text on hover using flexbox and Motion's layout animations.",
+   "built_with": [
+    "animate",
+    "hover"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-02-18",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Spring: Follow Cursor",
+   "url": "https://motion.dev/examples/js-spring-follow-cursor",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "spring",
+    "cursor-pointer"
+   ],
+   "description": "An example of a spring animation that follows the cursor.",
+   "built_with": [
+    "animate",
+    "frame",
+    "springValue",
+    "styleEffect"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-02-10",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Press",
+   "url": "https://motion.dev/examples/js-press",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "gesture-drag"
+   ],
+   "description": "An example of using Motion's press function to animate elements as a user presses them. press() automatically filters out right clicks and secondary touch points. Every element with a press gesture is keyboard accessible by default.",
+   "built_with": [
+    "animate",
+    "press"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-02-04",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Hover",
+   "url": "https://motion.dev/examples/js-hover",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "cursor-pointer"
+   ],
+   "description": "An example of using Motion's hover function to animate elements as a user hovers over them. hover() automatically filters out polyfilled hover events from touch screens, which can normally lead to broken visual states.",
+   "built_with": [
+    "animate",
+    "hover"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-20",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Lightbox",
+   "url": "https://motion.dev/examples/js-lightbox",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "spring",
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An example and tutorial for a lightbox shared element transition, using Motion's view function.",
+   "built_with": [
+    "press",
+    "animateView",
+    "spring"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-01-07",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Page wipe",
+   "url": "https://motion.dev/examples/js-page-wipe",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "spring",
+    "gesture-drag"
+   ],
+   "description": "An example of combining a full page wipe with a shared element transition using Motion's view function. The view function is built on the browser's native View Transition API.",
+   "built_with": [
+    "press",
+    "animateView",
+    "spring"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2025-01-07",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Layout animation",
+   "url": "https://motion.dev/examples/js-layout-animation",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "layout",
+    "gesture-drag"
+   ],
+   "description": "An example of animating a simple layout change using Motion's animateLayout function.",
+   "built_with": [
+    "animateLayout",
+    "press"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2025-01-06",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Shared view animation",
+   "url": "https://motion.dev/examples/js-shared-view-animation",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "spring",
+    "gesture-drag"
+   ],
+   "description": "Animate shared elements between states using View Transitions API via Motion's view() function.",
+   "built_with": [
+    "press",
+    "animateView",
+    "spring"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2025-01-06",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "View animation",
+   "url": "https://motion.dev/examples/js-view-animation",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "spring",
+    "gesture-drag"
+   ],
+   "description": "An example of animating a layout change using the View Transitions API via Motion's simple view function.",
+   "built_with": [
+    "press",
+    "animateView",
+    "spring"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2025-01-06",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "HTML content",
+   "url": "https://motion.dev/examples/js-html-content",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "text"
+   ],
+   "description": "An example using Motion to animate HTML content via the Element.innerText property.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Basic animation",
+   "url": "https://motion.dev/examples/js-options",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of using easing and duration options to customise a scale animation in Motion.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Parallax",
+   "url": "https://motion.dev/examples/js-parallax",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "An example of creating a parallax effect using Motion's scroll function.",
+   "built_with": [
+    "animate",
+    "scroll"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Rotate",
+   "url": "https://motion.dev/examples/js-rotate",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of a rotation animation in Motion.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Scroll fade in/out",
+   "url": "https://motion.dev/examples/js-scroll-fade",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "An example of fading content in and out as you scroll using Motion's scroll function.",
+   "built_with": [
+    "animate",
+    "scroll"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Scroll pinning",
+   "url": "https://motion.dev/examples/js-scroll-pinning",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "An example of pinning content on scroll and animating content horizontally using position: sticky and Motion's scroll function.",
+   "built_with": [
+    "animate",
+    "scroll"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Scroll-triggered animation",
+   "url": "https://motion.dev/examples/js-scroll-triggered",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered"
+   ],
+   "description": "An example of using Motion's inView function to trigger animations when elements enter the viewport.",
+   "built_with": [
+    "animate",
+    "inView"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Spring",
+   "url": "https://motion.dev/examples/js-spring",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "spring"
+   ],
+   "description": "An example of a spring animation in Motion.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Stagger",
+   "url": "https://motion.dev/examples/js-stagger",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of staggering animations in Motion using its stagger() function.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "SVG loading spinner",
+   "url": "https://motion.dev/examples/js-svg-loading-spinner",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [
+    "loading"
+   ],
+   "description": "An example of using Motion to animate an SVG loading spinner.",
+   "built_with": [
+    "animate",
+    "stagger"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "SVG path morphing",
+   "url": "https://motion.dev/examples/js-svg-path-morphing",
+   "platform": "vanilla-js",
+   "section": "Basics",
+   "themes": [],
+   "description": "An example of using Motion and Flubber to animate an SVG between different shapes.",
+   "built_with": [
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "C",
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Three.js: Three.js",
+   "url": "https://motion.dev/examples/js-three",
+   "platform": "vanilla-js",
+   "section": "3D",
+   "themes": [
+    "3d-webgl"
+   ],
+   "description": "An example of a rotating cube using Three.js and Motion.",
+   "built_with": [
+    "animate",
+    "frame",
+    "threeEffect"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2025-01-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/threejs-ocarina-watercolour/v-67e28cd89c87/poster.webp"
+  },
+  {
+   "title": "Lenis smooth scroll",
+   "url": "https://motion.dev/examples/react-lenis-smooth-scroll",
+   "platform": "react",
+   "section": "Lenis",
+   "themes": [
+    "scroll-linked",
+    "loading"
+   ],
+   "description": "Smooth scroll with Lenis, driven by Motion's frame loop, with a scroll-linked progress bar and parallax made with useScroll and useTransform.",
+   "built_with": [
+    "frame",
+    "motion",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2026-10-09",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/lenis-smooth-scroll/v-2d3b12b34da2/poster.webp"
+  },
+  {
+   "title": "Gallery: Showcase",
+   "url": "https://motion.dev/examples/react-gallery-showcase",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of switching one gallery between every arrangement, exiting and entering it with presence presets, and opening a detail view, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "barrel",
+    "contract",
+    "coverflow",
+    "expand",
+    "fade",
+    "Gallery",
+    "galleryDetail",
+    "grid",
+    "helix",
+    "list",
+    "ring",
+    "ripple",
+    "scatter",
+    "slideAlong",
+    "sphere",
+    "stack",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-06",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-archive/v-b30e84103361/poster.webp"
+  },
+  {
+   "title": "Gallery: Archive",
+   "url": "https://motion.dev/examples/react-gallery-archive",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel",
+    "3d-webgl"
+   ],
+   "description": "An example of creating a backstage collection that switches between a 3D staircase lookbook and a vertical archive list with an index, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "galleryDetail",
+    "list",
+    "ripple",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Backstage",
+   "url": "https://motion.dev/examples/react-gallery-backstage",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a fan of accessories with a clickable index that opens each piece into a detail view with a thumbnail strip, using the ring arrangement and the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "galleryDetail",
+    "ring",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useMotionValue",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Barrel",
+   "url": "https://motion.dev/examples/react-gallery-barrel",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel",
+    "3d-webgl"
+   ],
+   "description": "An example of creating a 3D barrel gallery with the Motion+ Gallery component for React.",
+   "built_with": [
+    "barrel",
+    "Gallery",
+    "animate",
+    "motion",
+    "useMotionValue"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Cards",
+   "url": "https://motion.dev/examples/react-gallery-cards",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel",
+    "cursor-pointer",
+    "gesture-drag"
+   ],
+   "description": "An example of creating a swipeable deck of backstage frames with a clickable index and a live record panel, using the stack arrangement and the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "stack",
+    "tilt"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Coverflow",
+   "url": "https://motion.dev/examples/react-gallery-coverflow",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a coverflow gallery with the Motion+ Gallery component for React.",
+   "built_with": [
+    "coverflow",
+    "Gallery"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Detail",
+   "url": "https://motion.dev/examples/react-gallery-detail",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of opening gallery items into a detail view with a thumbnail strip using the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "galleryDetail",
+    "grid",
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Faces",
+   "url": "https://motion.dev/examples/react-gallery-faces",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a drifting globe of film and runway frames with a clickable number matrix and a live record panel, using the sphere arrangement and the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "sphere"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Film",
+   "url": "https://motion.dev/examples/react-gallery-film",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "text",
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a widescreen coverflow reel with a clickable cue sheet that opens each still into a letterboxed detail view, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "coverflow",
+    "Gallery",
+    "galleryDetail",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useMotionValue",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Fittings",
+   "url": "https://motion.dev/examples/react-gallery-fittings",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a slowly turning barrel of looks and pieces that opens each one into a detail view, using the barrel arrangement and the Motion+ Gallery component for React.",
+   "built_with": [
+    "barrel",
+    "Gallery",
+    "galleryDetail",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useMotionValue",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Fruit drinks",
+   "url": "https://motion.dev/examples/react-gallery-fruit-drinks",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "spring",
+    "gallery-carousel",
+    "commerce-ui"
+   ],
+   "description": "An example of creating a turning barrel drinks menu with a clickable index and a background that follows each drink, opening into a detail view, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "barrel",
+    "Gallery",
+    "galleryDetail",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useMotionValue",
+    "useTransform",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Grid",
+   "url": "https://motion.dev/examples/react-gallery-grid",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating an infinite, pannable grid gallery with the Motion+ Gallery component for React.",
+   "built_with": [
+    "grid",
+    "Gallery"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Helix",
+   "url": "https://motion.dev/examples/react-gallery-helix",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a spiral helix gallery with the Motion+ Gallery component for React.",
+   "built_with": [
+    "helix",
+    "Gallery"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Ice lollies",
+   "url": "https://motion.dev/examples/react-gallery-ice-lollies",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel",
+    "cursor-pointer",
+    "gesture-drag"
+   ],
+   "description": "An example of creating a swipeable ice lolly card stack with a colour-matched background, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "stack",
+    "tilt",
+    "AnimatePresence",
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: List",
+   "url": "https://motion.dev/examples/react-gallery-list",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An example of creating a draggable list gallery with the Motion+ Gallery component for React.",
+   "built_with": [
+    "list",
+    "Gallery"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Objects",
+   "url": "https://motion.dev/examples/react-gallery-objects",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-triggered",
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a tilted, infinite collection catalogue grid that reveals a specification sheet around each piece, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "galleryReveal",
+    "grid",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useMotionValue",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Odd lights",
+   "url": "https://motion.dev/examples/react-gallery-odd-lights",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-triggered",
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a tilted, infinite lamp catalogue grid that reveals a product panel around each lamp, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "galleryReveal",
+    "grid",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useMotionValue",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Odd lights coverflow",
+   "url": "https://motion.dev/examples/react-gallery-odd-lights-coverflow",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a coverflow lamp catalogue that opens each lamp into a detail view with a thumbnail strip, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "coverflow",
+    "Gallery",
+    "galleryDetail",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useMotionValue",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Playground",
+   "url": "https://motion.dev/examples/react-gallery-playground",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-triggered",
+    "gallery-carousel",
+    "cursor-pointer",
+    "gesture-drag"
+   ],
+   "description": "An example of switching between every Gallery arrangement and changing every option live, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "barrel",
+    "contract",
+    "coverflow",
+    "expand",
+    "fade",
+    "Gallery",
+    "galleryDetail",
+    "galleryReveal",
+    "grid",
+    "helix",
+    "list",
+    "ring",
+    "ripple",
+    "scatter",
+    "slideAlong",
+    "sphere",
+    "stack",
+    "tilt",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useTransform",
+    "drag"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Presence",
+   "url": "https://motion.dev/examples/react-gallery-presence",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of entering and exiting gallery items with presence presets and the Motion+ Gallery component for React.",
+   "built_with": [
+    "contract",
+    "expand",
+    "fade",
+    "Gallery",
+    "ring",
+    "scatter",
+    "slideAlong"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Reveal",
+   "url": "https://motion.dev/examples/react-gallery-reveal",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-triggered",
+    "gallery-carousel"
+   ],
+   "description": "An example of revealing a panel around an open gallery item using the Motion+ Gallery component for React.",
+   "built_with": [
+    "coverflow",
+    "Gallery",
+    "galleryReveal",
+    "useGallery",
+    "useGalleryLastSelected",
+    "motion",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Ring",
+   "url": "https://motion.dev/examples/react-gallery-ring",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a dial-shaped ring gallery with the Motion+ Gallery component for React.",
+   "built_with": [
+    "ring",
+    "Gallery"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Ripple",
+   "url": "https://motion.dev/examples/react-gallery-ripple",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An example of rippling gallery items with drag velocity using the ripple modifier and the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "list",
+    "ripple"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Runway",
+   "url": "https://motion.dev/examples/react-gallery-runway",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-linked",
+    "spring",
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An example of creating a scroll-linked helix of looks with a clickable index, where each look opens full-bleed and closes when you scroll on, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "galleryDetail",
+    "helix",
+    "motion",
+    "useMotionValue",
+    "useMotionValueEvent",
+    "useScroll",
+    "useSpring",
+    "useTransform",
+    "drag"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Sphere",
+   "url": "https://motion.dev/examples/react-gallery-sphere",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a spinning sphere gallery with the Motion+ Gallery component for React.",
+   "built_with": [
+    "sphere",
+    "Gallery"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Gallery: Tilt",
+   "url": "https://motion.dev/examples/react-gallery-tilt",
+   "platform": "react",
+   "section": "Gallery",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel",
+    "cursor-pointer",
+    "gesture-drag"
+   ],
+   "description": "An example of tilting gallery items with drag velocity using the tilt modifier and the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "list",
+    "tilt"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-10-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/gallery-showcase/v-007b4233230d/poster.webp"
+  },
+  {
+   "title": "Footer reveal",
+   "url": "https://motion.dev/examples/react-footer-reveal",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered"
+   ],
+   "description": "An example of a sticky under-page footer that fades from transparent to opaque as scroll uncovers it, using useScroll in Motion for React.",
+   "built_with": [
+    "motion",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-07-29",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Rolling text button",
+   "url": "https://motion.dev/examples/react-rolling-text-button",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "An example of rolling a duplicate button label into place on hover with Motion for React.",
+   "built_with": [
+    "motion",
+    "animate",
+    "variants"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-07-29",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Rolling text button: Staggered",
+   "url": "https://motion.dev/examples/react-rolling-text-button-stagger",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "An example of splitting two button labels into characters and rolling them with a stagger in Motion for React.",
+   "built_with": [
+    "animate",
+    "hover",
+    "stagger",
+    "splitText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-07-29",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Scroll word reveal",
+   "url": "https://motion.dev/examples/react-text-scroll-word-reveal",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered",
+    "text"
+   ],
+   "description": "An example of revealing text word by word across a scroll range with useScroll and useTransform in Motion for React.",
+   "built_with": [
+    "motion",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-07-29",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Layout Anchor",
+   "url": "https://motion.dev/examples/react-layout-anchor",
+   "platform": "react",
+   "section": "Layout animations",
+   "themes": [
+    "layout"
+   ],
+   "description": "Control which point on a child element stays fixed during a parent's layout animation with layoutAnchor",
+   "built_with": [
+    "motion"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2026-03-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/create-button/v-a42aa9660c72/poster.webp"
+  },
+  {
+   "title": "OSS Hero",
+   "url": "https://motion.dev/examples/react-hero-stagger",
+   "platform": "react",
+   "section": "Heros",
+   "themes": [
+    "spring",
+    "cursor-pointer"
+   ],
+   "description": "Open source project hero with staggered spring entrance animations",
+   "built_with": [
+    "motion",
+    "animate",
+    "whileHover",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-03-11",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/hero-stagger/v-8f01af499aab/poster.webp"
+  },
+  {
+   "title": "Radial Menu",
+   "url": "https://motion.dev/examples/react-radial-menu",
+   "platform": "react",
+   "section": "Navigation",
+   "themes": [
+    "spring",
+    "cursor-pointer",
+    "commerce-ui"
+   ],
+   "description": "A circular radial menu where options fan out from a central button with staggered spring animations.",
+   "built_with": [
+    "AnimatePresence",
+    "motion",
+    "animate",
+    "whileHover",
+    "whileTap"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-03-05",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/command-palette/v-63fd67e87de2/poster.webp"
+  },
+  {
+   "title": "Context Menu",
+   "url": "https://motion.dev/examples/react-context-menu",
+   "platform": "react",
+   "section": "Navigation",
+   "themes": [
+    "spring",
+    "text",
+    "commerce-ui"
+   ],
+   "description": "A custom context menu with submenus, diagonal safe-zone cone, and spring animations using Motion for React.",
+   "built_with": [
+    "AnimatePresence",
+    "frame",
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-03-03",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/command-palette/v-63fd67e87de2/poster.webp"
+  },
+  {
+   "title": "Mega Menu",
+   "url": "https://motion.dev/examples/react-mega-menu",
+   "platform": "react",
+   "section": "Navigation",
+   "themes": [
+    "scroll-triggered",
+    "layout",
+    "spring",
+    "commerce-ui"
+   ],
+   "description": "Animated navigation menu with sliding indicator, spring-driven dropdown, and staggered column reveals",
+   "built_with": [
+    "AnimatePresence",
+    "motion",
+    "animate",
+    "variants",
+    "layoutId"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-03-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/command-palette/v-63fd67e87de2/poster.webp"
+  },
+  {
+   "title": "AnimateView: Clip path",
+   "url": "https://motion.dev/examples/react-animate-view-clip-path",
+   "platform": "react",
+   "section": "View",
+   "themes": [
+    "scroll-triggered",
+    "view-transitions"
+   ],
+   "description": "An example of using AnimateView with custom clipPath values to create a reveal animation from center outwards using Motion for React.",
+   "built_with": [
+    "AnimateView"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2026-02-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/animate-view-app-store/v-a166a2a58167/poster.webp"
+  },
+  {
+   "title": "AnimateView: Reorder items",
+   "url": "https://motion.dev/examples/react-animate-view-reorder",
+   "platform": "react",
+   "section": "View",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "spring"
+   ],
+   "description": "An example of using AnimateView to animate list items as they reorder, using Motion for React's view transition API.",
+   "built_with": [
+    "spring",
+    "AnimateView"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2026-02-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/animate-view-app-store/v-a166a2a58167/poster.webp"
+  },
+  {
+   "title": "AnimateView: Toggle",
+   "url": "https://motion.dev/examples/react-animate-view-toggle",
+   "platform": "react",
+   "section": "View",
+   "themes": [
+    "view-transitions",
+    "spring"
+   ],
+   "description": "An example of using AnimateView to animate a toggle switch with smooth update animations using Motion for React.",
+   "built_with": [
+    "spring",
+    "AnimateView"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2026-02-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/animate-view-app-store/v-a166a2a58167/poster.webp"
+  },
+  {
+   "title": "AnimateView: Transition types",
+   "url": "https://motion.dev/examples/react-animate-view-types",
+   "platform": "react",
+   "section": "View",
+   "themes": [
+    "view-transitions",
+    "spring"
+   ],
+   "description": "An example of using AnimateView with addTransitionType to create directional prev/next slideshow animations using Motion for React.",
+   "built_with": [
+    "spring",
+    "wrap",
+    "AnimateView"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2026-02-10",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/animate-view-app-store/v-a166a2a58167/poster.webp"
+  },
+  {
+   "title": "Scroll Direction: Hide Header",
+   "url": "https://motion.dev/examples/react-scroll-hide-header",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "A sticky header that hides when scrolling down and reappears when scrolling up. Uses useMotionValueEvent to detect scroll direction.",
+   "built_with": [
+    "motion",
+    "useScroll",
+    "useMotionValueEvent",
+    "animate"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2026-01-29",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Scroll Horizontal Gallery",
+   "url": "https://motion.dev/examples/react-scroll-horizontal",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel"
+   ],
+   "description": "A horizontal gallery that scrolls sideways as you scroll down. Uses sticky positioning with scroll-linked x translation.",
+   "built_with": [
+    "motion",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2026-01-29",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Scroll Image Reveal",
+   "url": "https://motion.dev/examples/react-scroll-image-reveal",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered",
+    "view-transitions"
+   ],
+   "description": "Images reveal with a clip-path curtain effect as you scroll. Uses useScroll with element targeting and useTransform for clipPath and scale.",
+   "built_with": [
+    "motion",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-01-29",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Scroll Text Lines",
+   "url": "https://motion.dev/examples/react-scroll-text-lines",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked",
+    "text",
+    "gallery-carousel"
+   ],
+   "description": "Editorial-style text effect with multiple lines moving horizontally at different speeds as you scroll. Uses Ticker for seamless infinite text.",
+   "built_with": [
+    "Ticker",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-01-29",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Scroll Zoom Hero",
+   "url": "https://motion.dev/examples/react-scroll-zoom-hero",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "An immersive hero section where the background image scales up, blurs, and fades as you scroll. Creates a dramatic entry effect.",
+   "built_with": [
+    "motion",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-01-29",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Scramble text",
+   "url": "https://motion.dev/examples/react-scramble-text",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "Text that scrambles through random characters when transitioning between words using the ScrambleText component.",
+   "built_with": [],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-01-27",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Scramble text: Hover",
+   "url": "https://motion.dev/examples/react-scramble-text-hover",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "Text that scrambles through random characters on hover using the ScrambleText component.",
+   "built_with": [],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-01-27",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Scramble text: Stagger from center",
+   "url": "https://motion.dev/examples/react-scramble-text-stagger-center",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "Text that scrambles from the center outward on hover using ScrambleText with stagger delay.",
+   "built_with": [],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2026-01-27",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Scroll velocity: 3D planes",
+   "url": "https://motion.dev/examples/react-scroll-velocity-linked-offset",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel",
+    "3d-webgl"
+   ],
+   "description": "An example of creating a 3D gallery with a scroll velocity-linked wave and a detail view, using the Motion+ Gallery component for React.",
+   "built_with": [
+    "Gallery",
+    "galleryDetail",
+    "list",
+    "ripple",
+    "useGallery",
+    "useGalleryLastSelected",
+    "AnimatePresence",
+    "motion",
+    "useTransform",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2026-01-27",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Carousel",
+   "url": "https://motion.dev/examples/react-carousel",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a carousel using the Motion+ Carousel component for React.",
+   "built_with": [
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Autoplay",
+   "url": "https://motion.dev/examples/react-carousel-autoplay",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "loading"
+   ],
+   "description": "An example of creating an autoplay carousel with a progress bar indicator using the Motion+ Carousel component for React.",
+   "built_with": [
+    "animate",
+    "motion",
+    "useMotionValue"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Coverflow",
+   "url": "https://motion.dev/examples/react-carousel-coverflow",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "3d-webgl"
+   ],
+   "description": "An example of creating a coverflow-style carousel with 3D rotation using the Motion+ Carousel component for React.",
+   "built_with": [
+    "motion",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Free scroll",
+   "url": "https://motion.dev/examples/react-carousel-free-scroll",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a free-scrolling carousel without snap points using the Motion+ Carousel component for React.",
+   "built_with": [],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: iOS exposure slider",
+   "url": "https://motion.dev/examples/react-carousel-ios-exposure-slider",
+   "platform": "react",
+   "section": "Forms",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a camera exposure slider interface with animated notches using the Motion+ Carousel component for React.",
+   "built_with": [
+    "frame",
+    "motion",
+    "useMotionValue",
+    "useMotionValueEvent",
+    "useTransform",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-ios-exposure-slider/v-8d5bce13387a/poster.webp"
+  },
+  {
+   "title": "Carousel: Offset-linked animations",
+   "url": "https://motion.dev/examples/react-carousel-item-offset",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a carousel with offset-linked animations using the Motion+ Carousel component for React.",
+   "built_with": [
+    "motion",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Lightbox",
+   "url": "https://motion.dev/examples/react-carousel-lightbox",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a carousel with lightbox overlay functionality using the Motion+ Carousel component for React.",
+   "built_with": [
+    "AnimatePresence",
+    "motion",
+    "animate",
+    "whileHover",
+    "whileTap"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Loop",
+   "url": "https://motion.dev/examples/react-carousel-loop",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a carousel with infinite scrolling using the Motion+ Carousel component for React.",
+   "built_with": [],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Pagination",
+   "url": "https://motion.dev/examples/react-carousel-pagination-arrows",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a carousel with clickable pagination dots and navigation arrows using the Motion+ Carousel component for React.",
+   "built_with": [
+    "motion",
+    "whileHover",
+    "whileTap"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Pagination with page count",
+   "url": "https://motion.dev/examples/react-carousel-pagination-page-count",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a carousel with pagination indicators that show the current page and total pages using the Motion+ Carousel component for React.",
+   "built_with": [
+    "motion",
+    "whileHover",
+    "whileTap"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Scaling pagination dots",
+   "url": "https://motion.dev/examples/react-carousel-pagination-scaling",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "layout",
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a carousel with pagination dots that scale down at the edges in Motion for React.",
+   "built_with": [
+    "motion",
+    "animate",
+    "whileHover",
+    "whileTap",
+    "layoutId"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Parallax",
+   "url": "https://motion.dev/examples/react-carousel-parallax",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "scroll-linked",
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a carousel with a parallax effectusing the Motion+ Carousel component for React.",
+   "built_with": [
+    "motion",
+    "useTransform",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Progress scrubber",
+   "url": "https://motion.dev/examples/react-carousel-progress-scrubber",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "gesture-drag",
+    "loading"
+   ],
+   "description": "An example of creating a carousel with a progress scrubber using the Motion+ Carousel component for React.",
+   "built_with": [
+    "motion",
+    "useMotionValue",
+    "useMotionValueEvent",
+    "useTransform",
+    "drag"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "C",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: RTL",
+   "url": "https://motion.dev/examples/react-carousel-rtl",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "layout",
+    "gallery-carousel"
+   ],
+   "description": "An example of creating a carousel with RTL support using the Motion+ Carousel component for React. The layout of the carousel items is automatically reversed.",
+   "built_with": [
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Thumbnail gallery",
+   "url": "https://motion.dev/examples/react-carousel-thumbnail-gallery",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a carousel with a thumbnail navigation gallery using the Motion+ Carousel",
+   "built_with": [
+    "motion",
+    "animate",
+    "whileHover",
+    "whileTap"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Carousel: Vertical",
+   "url": "https://motion.dev/examples/react-carousel-vertical",
+   "platform": "react",
+   "section": "Carousel",
+   "themes": [
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a vertical carousel with navigation in Motion for React.",
+   "built_with": [
+    "motion",
+    "whileHover",
+    "whileTap"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-17",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/carousel-vertical/v-da0f5e143a17/poster.webp"
+  },
+  {
+   "title": "Ticker: RTL",
+   "url": "https://motion.dev/examples/react-ticker-rtl",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "text",
+    "gallery-carousel"
+   ],
+   "description": "An example of Motion+ Ticker component for React with RTL support.",
+   "built_with": [
+    "Ticker",
+    "motion",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-10-13",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Cursor: Floating target",
+   "url": "https://motion.dev/examples/react-cursor-floating-target",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "spring",
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a floating target with rotating text and hover effects using the Motion+ Cursor and usePointerPosition.",
+   "built_with": [
+    "Cursor",
+    "usePointerPosition",
+    "motion",
+    "useAnimate",
+    "useSpring",
+    "useTransform",
+    "animate",
+    "whileHover",
+    "whileTap",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-08-21",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Cursor trail",
+   "url": "https://motion.dev/examples/react-cursor-trail",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a cursor trail with images in Motion for React.",
+   "built_with": [
+    "wrap",
+    "usePointerPosition",
+    "AnimatePresence",
+    "motion",
+    "useMotionValueEvent",
+    "useTransform",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-08-01",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Cursor trail velocity",
+   "url": "https://motion.dev/examples/react-cursor-trail-velocity",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "scroll-linked",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a cursor trail with velocity-based inertia animations in Motion for React.",
+   "built_with": [
+    "wrap",
+    "usePointerPosition",
+    "AnimatePresence",
+    "motion",
+    "useMotionValueEvent",
+    "useTransform",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-08-01",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Base UI: Context menu",
+   "url": "https://motion.dev/examples/react-base-context-menu",
+   "platform": "react",
+   "section": "Base UI",
+   "themes": [
+    "text",
+    "commerce-ui"
+   ],
+   "description": "An example of creating a context menu with smooth animations using Base UI and Motion for React.",
+   "built_with": [
+    "AnimatePresence",
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-07-30",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/base-checkbox/v-f799851f5912/poster.webp"
+  },
+  {
+   "title": "Base UI: Dropdown menu",
+   "url": "https://motion.dev/examples/react-base-menu",
+   "platform": "react",
+   "section": "Base UI",
+   "themes": [
+    "cursor-pointer",
+    "commerce-ui"
+   ],
+   "description": "An example of creating a dropdown menu with smooth animations using Base UI and Motion for React.",
+   "built_with": [
+    "AnimatePresence",
+    "motion",
+    "animate",
+    "whileHover",
+    "whileTap",
+    "whileFocus"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-07-30",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/base-checkbox/v-f799851f5912/poster.webp"
+  },
+  {
+   "title": "Infinite loading",
+   "url": "https://motion.dev/examples/react-infinite-loading",
+   "platform": "react",
+   "section": "Lists",
+   "themes": [
+    "loading"
+   ],
+   "description": "An example of creating an infinite loading list with staggered animations in Motion for React.",
+   "built_with": [
+    "motion",
+    "animate",
+    "onViewportEnter",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-07-28",
+   "thumbnail_url": "https://images.motion.dev/examples/js/card-stack.png"
+  },
+  {
+   "title": "Scroll highlight",
+   "url": "https://motion.dev/examples/react-scroll-highlight",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered"
+   ],
+   "description": "An example of creating a scrollable list of items where the item in the center of the view is highlighted, using the `useInView` hook and the `animate` function in Motion for React.",
+   "built_with": [
+    "motion",
+    "animate",
+    "onViewportEnter"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-07-14",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Ticker: Overflow",
+   "url": "https://motion.dev/examples/react-ticker-overflow",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "layout",
+    "text",
+    "gallery-carousel"
+   ],
+   "description": "An example of an animated list of items using the Motion+ Ticker component for React. This example sets the overflow prop, which allows the ticker items to visually extend outside their layout. This makes it easier to embed a ticker within a longer document, but have the ticker effect extend out to the edges of the screen.",
+   "built_with": [
+    "Ticker",
+    "motion"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-07-02",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Ticker",
+   "url": "https://motion.dev/examples/react-ticker",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "text",
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of an animated list of items using the Motion+ Ticker component for React.",
+   "built_with": [
+    "Ticker",
+    "motion",
+    "whileHover",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-06-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Ticker: Draggable",
+   "url": "https://motion.dev/examples/react-ticker-draggable",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "text",
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An example of an draggable list of items using the Motion+ Ticker component for React.",
+   "built_with": [
+    "Ticker",
+    "motion",
+    "useMotionValue",
+    "drag"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-06-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Ticker: Scroll",
+   "url": "https://motion.dev/examples/react-ticker-scroll",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "scroll-linked",
+    "text",
+    "gallery-carousel"
+   ],
+   "description": "An example of a scroll-driven ticker animation Motion+ Ticker component for React.",
+   "built_with": [
+    "Ticker",
+    "motion",
+    "useScroll",
+    "useTransform",
+    "onViewportEnter"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-06-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Ticker: UseTickerItem",
+   "url": "https://motion.dev/examples/react-ticker-use-ticker-item",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "text",
+    "gallery-carousel"
+   ],
+   "description": "An example of animating ticker items based on their current offset using the Motion+ Ticker's useTickerItem hook for React.",
+   "built_with": [
+    "Ticker",
+    "motion",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-06-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Ticker: Vertical scrolling",
+   "url": "https://motion.dev/examples/react-ticker-y-axis",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "scroll-linked",
+    "text",
+    "gallery-carousel"
+   ],
+   "description": "An example of a vertical scrolling ticker using the Motion+ Ticker component for React.",
+   "built_with": [
+    "Ticker"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-06-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Ticker: Cursor",
+   "url": "https://motion.dev/examples/react-ticker-cursor",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "text",
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a custom cursor that combines the Motion+ Ticker and Cursor components.",
+   "built_with": [
+    "Cursor",
+    "Ticker",
+    "AnimatePresence",
+    "motion",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-06-03",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Ticker: Text hover effect",
+   "url": "https://motion.dev/examples/react-ticker-text-hover-effect",
+   "platform": "react",
+   "section": "Ticker",
+   "themes": [
+    "text",
+    "gallery-carousel",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a text hover effect that replaces the label with a live ticker, using Motion+ Ticker.",
+   "built_with": [
+    "Ticker",
+    "AnimatePresence",
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-06-03",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/ticker-rtl/v-ebb60904248e/poster.webp"
+  },
+  {
+   "title": "Cursor: Magnetic target",
+   "url": "https://motion.dev/examples/react-cursor-magnetic",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "cursor-pointer"
+   ],
+   "description": "An example of Motion+ Cursor with magnetic target snapping enabled. Motion+ Cursor is exclusive to Motion+ members.",
+   "built_with": [
+    "Cursor",
+    "animate",
+    "motion",
+    "useMotionValue",
+    "whileTap",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-05-12",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Cursor: Image hover",
+   "url": "https://motion.dev/examples/react-cursor-hover-follow",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "scroll-linked",
+    "spring",
+    "cursor-pointer"
+   ],
+   "description": "An example of a cursor image hover effect using Motion for React. It links skewX and skewY to the cursor velocity, smoothed via useSpring.",
+   "built_with": [
+    "Cursor",
+    "usePointerPosition",
+    "AnimatePresence",
+    "motion",
+    "useSpring",
+    "useTransform",
+    "useVelocity",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-03-28",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Split text",
+   "url": "https://motion.dev/examples/react-split-text",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "scroll-triggered",
+    "text"
+   ],
+   "description": "An example of creating a text reveal animation with split text in Motion for React",
+   "built_with": [
+    "animate",
+    "stagger",
+    "splitText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-13",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Scatter text",
+   "url": "https://motion.dev/examples/react-split-text-scatter",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "An example of creating a scatter text animation with split text in Motion for React",
+   "built_with": [
+    "animate",
+    "hover",
+    "splitText",
+    "useMotionValue"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-13",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Wavy text",
+   "url": "https://motion.dev/examples/react-split-text-wavy",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "text"
+   ],
+   "description": "An example of creating a wavy text animation with split text in Motion for React",
+   "built_with": [
+    "animate",
+    "stagger",
+    "splitText"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-03-13",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Fill text",
+   "url": "https://motion.dev/examples/react-loading-fill-text",
+   "platform": "react",
+   "section": "Loading",
+   "themes": [
+    "spring",
+    "text",
+    "loading"
+   ],
+   "description": "An example of creating a text fill loading animation with Motion for React.",
+   "built_with": [
+    "motion",
+    "useSpring",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Loading overlay",
+   "url": "https://motion.dev/examples/react-loading-line-reveal",
+   "platform": "react",
+   "section": "Loading",
+   "themes": [
+    "scroll-triggered",
+    "spring",
+    "loading"
+   ],
+   "description": "An example of creating a line reveal loading animation with clipPath in Motion for React",
+   "built_with": [
+    "animate",
+    "motion",
+    "useMotionValue",
+    "useMotionValueEvent",
+    "useSpring",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-03-04",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/skeleton-shimmer/v-f0f308c02203/poster.webp"
+  },
+  {
+   "title": "Image reveal slider",
+   "url": "https://motion.dev/examples/react-image-reveal-slider",
+   "platform": "react",
+   "section": "Interactions",
+   "themes": [
+    "scroll-triggered",
+    "gallery-carousel",
+    "gesture-drag"
+   ],
+   "description": "An example of creating an interactive image comparison slider with Motion for React.",
+   "built_with": [
+    "animate",
+    "motion",
+    "useMotionValue",
+    "useTransform",
+    "drag"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-02-21",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/js/add-to-basket/v-8f93cb3ecd5d/poster.webp"
+  },
+  {
+   "title": "Modal: Shared layout",
+   "url": "https://motion.dev/examples/react-modal-shared-layout",
+   "platform": "react",
+   "section": "Dialog",
+   "themes": [
+    "layout",
+    "commerce-ui"
+   ],
+   "description": "A modal example demonstrating shared layout animations between a grid of items and a fullscreen modal using Motion for React.",
+   "built_with": [
+    "AnimatePresence",
+    "frame",
+    "motion",
+    "MotionConfig",
+    "useMotionValue",
+    "animate",
+    "layoutId"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-02-14",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/modal/v-f1fc27d6fbab/poster.webp"
+  },
+  {
+   "title": "Reveal text effect",
+   "url": "https://motion.dev/examples/react-text-reveal",
+   "platform": "react",
+   "section": "Text",
+   "themes": [
+    "scroll-triggered",
+    "layout",
+    "text",
+    "cursor-pointer"
+   ],
+   "description": "An example of revealing text on hover using flexbox and Motion for React's layout animations.",
+   "built_with": [
+    "motion"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "B",
+   "published": "2025-02-04",
+   "thumbnail_url": "https://images.motion.dev/examples/js/typewriter-change-content.png"
+  },
+  {
+   "title": "Radix: Context Menu",
+   "url": "https://motion.dev/examples/react-radix-context-menu",
+   "platform": "react",
+   "section": "Radix",
+   "themes": [
+    "text",
+    "commerce-ui"
+   ],
+   "description": "A context menu with smooth animations using Radix UI and Motion. Note: This example doesn't use AnimatePresence to add exit animations because ContextMenu.Root doesn't support controlled state. We need access to this state for AnimatePresence to conditionally render the children.",
+   "built_with": [
+    "motion",
+    "animate"
+   ],
+   "motion_plus_only": true,
+   "motionscore": null,
+   "published": "2025-01-31",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/number-radix-slider/v-6d199655df90/poster.webp"
+  },
+  {
+   "title": "AnimateView: App Store",
+   "url": "https://motion.dev/examples/react-animate-view-app-store",
+   "platform": "react",
+   "section": "View",
+   "themes": [
+    "layout",
+    "view-transitions",
+    "spring",
+    "commerce-ui"
+   ],
+   "description": "An example of animating cards inspired by the iOS App Store using AnimateView's shared element transitions from Motion for React.",
+   "built_with": [
+    "spring",
+    "AnimateView"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2025-01-14",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/animate-view-app-store/v-a166a2a58167/poster.webp"
+  },
+  {
+   "title": "Parallax",
+   "url": "https://motion.dev/examples/react-parallax",
+   "platform": "react",
+   "section": "Scroll",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "Scroll-linked parallax effect where background images move at a different speed to foreground content, creating a sense of depth.",
+   "built_with": [
+    "motion",
+    "useScroll",
+    "useTransform"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2025-01-14",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/vue/scroll-hide-header/v-019a67108f8b/poster.webp"
+  },
+  {
+   "title": "Element scroll-linked animation",
+   "url": "https://motion.dev/examples/react-scroll-container",
+   "platform": "react",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "An example of a scroll-linked animation using a specific element's scroll position using Motion for React's useScroll hook.",
+   "built_with": [
+    "animate",
+    "motion",
+    "useMotionValue",
+    "useMotionValueEvent",
+    "useScroll"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "C",
+   "published": "2025-01-14",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Track element within viewport",
+   "url": "https://motion.dev/examples/react-scroll-track-element-in-viewport",
+   "platform": "react",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered"
+   ],
+   "description": "An example of tracking an element within the viewport using Motion for React's useScroll hook.",
+   "built_with": [
+    "motion",
+    "useScroll"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "C",
+   "published": "2025-01-14",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Cursor: Custom content",
+   "url": "https://motion.dev/examples/react-cursor-custom-content",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "cursor-pointer"
+   ],
+   "description": "An example of adding custom content to Motion+ Cursor when hovering over a specific element. Motion+ Cursor is exclusive to Motion+ members.",
+   "built_with": [
+    "Cursor",
+    "motion",
+    "whileHover"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2024-12-19",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Cursor: Follow",
+   "url": "https://motion.dev/examples/react-cursor-follow",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "spring",
+    "cursor-pointer"
+   ],
+   "description": "An example of making an element follow the cursor with a spring animation using Motion+ Cursor. Motion+ Cursor is exclusive to Motion+ members.",
+   "built_with": [
+    "Cursor",
+    "AnimatePresence",
+    "motion",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2024-12-19",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Cursor: Multi-follow",
+   "url": "https://motion.dev/examples/react-cursor-multifollow",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "spring",
+    "cursor-pointer"
+   ],
+   "description": "An example of attaching multiple elements to follow the cursor at the same time, all with different spring animations. Motion+ Cursor is exclusive to Motion+ members.",
+   "built_with": [
+    "Cursor",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2024-12-19",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Cursor: Adaptive caret size",
+   "url": "https://motion.dev/examples/react-cursor",
+   "platform": "react",
+   "section": "Cursor",
+   "themes": [
+    "cursor-pointer"
+   ],
+   "description": "An example of Motion+ Cursor with default settings. Motion+ Cursor is exclusive to Motion+ members.",
+   "built_with": [
+    "Cursor",
+    "variants"
+   ],
+   "motion_plus_only": true,
+   "motionscore": "A",
+   "published": "2024-12-18",
+   "thumbnail_url": "https://images.motion.dev/examples/previews/react/bobble-hover/v-aca70763c4a9/poster.webp"
+  },
+  {
+   "title": "Layout animation",
+   "url": "https://motion.dev/examples/react-layout-animation",
+   "platform": "react",
+   "section": "Basics",
+   "themes": [
+    "layout"
+   ],
+   "description": "An example of animating a layout change using Motion for React's simple layout prop.",
+   "built_with": [
+    "motion"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2024-12-17",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Scroll-linked animations",
+   "url": "https://motion.dev/examples/react-scroll-linked",
+   "platform": "react",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked"
+   ],
+   "description": "An example of linking an animation to scroll using Motion for React's useScroll hook.",
+   "built_with": [
+    "motion",
+    "useScroll"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2024-12-17",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Scroll-linked spring animation",
+   "url": "https://motion.dev/examples/react-scroll-linked-with-spring",
+   "platform": "react",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked",
+    "spring"
+   ],
+   "description": "An example of linking an animation to scroll using Motion for React's useScroll hook and smoothing it with useSpring.",
+   "built_with": [
+    "motion",
+    "useSpring",
+    "useScroll"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "A",
+   "published": "2024-12-17",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Scroll-triggered animations",
+   "url": "https://motion.dev/examples/react-scroll-triggered",
+   "platform": "react",
+   "section": "Basics",
+   "themes": [
+    "scroll-linked",
+    "scroll-triggered"
+   ],
+   "description": "An example of triggering an animation when an element enters or leaves the viewport using Motion for React's whileInView prop.",
+   "built_with": [
+    "motion",
+    "whileInView",
+    "variants"
+   ],
+   "motion_plus_only": false,
+   "motionscore": null,
+   "published": "2024-12-17",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  },
+  {
+   "title": "Shared layout animation",
+   "url": "https://motion.dev/examples/react-shared-layout-animation",
+   "platform": "react",
+   "section": "Basics",
+   "themes": [
+    "layout"
+   ],
+   "description": "An example of a shared layout animation, where two elements are animated from one to the other, using Motion for React's simple layoutId prop.",
+   "built_with": [
+    "AnimatePresence",
+    "motion",
+    "animate",
+    "layoutId"
+   ],
+   "motion_plus_only": false,
+   "motionscore": "B",
+   "published": "2024-12-17",
+   "thumbnail_url": "https://images.motion.dev/examples/js/drag.png"
+  }
+ ]
+}

@@ -1,0 +1,577 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "https://onlywhatsneeded-revamp-preview.vercel.app/",
+  "mode": "hosted",
+  "category": "default",
+  "storeType": null,
+  "date": "2026-12-04T09:24:10.893Z",
+  "gates": {
+    "firstProductMaxScreens": 2,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 12,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 1,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.5 s (limit 1.5 s): \"Food meets democracy.\"",
+      "value": 451,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"ORDER NOW · ₹3,899 (24G WHEY PROTEIN CONCENTRATE, 1 KG, COCO\", ₹3,899) 0.2 screens down (limit 2)",
+      "value": 0.2,
+      "limit": 2
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "7 products in the first 3 screens (need 4); 10 on the whole page, 10 with quick add",
+      "value": 7,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": true,
+      "text": "4th different product 2.2 screens down (limit 3); 2nd at 2.2",
+      "value": 2.2,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": false,
+      "text": "17.7 phone screens long (guide 12; a guide, not a gate)",
+      "value": 17.7,
+      "limit": 12,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "0.5 screens with no product, no buy button and no sticky buy bar (screens 0.5 to 1; limit 1.5)",
+      "value": 0.5,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": false,
+      "text": "1.5 screens of scroll where the screen does not move on (limit 1)",
+      "value": 1.5,
+      "limit": 1
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "6 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "rail pictures ready before the swipe",
+      "ok": false,
+      "text": "3 of 3 cards waiting in a swipe rail have their picture hidden until they are swiped in (a guide, not a gate yet)",
+      "value": 3,
+      "limit": 0,
+      "soft": true
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 6 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 17.7,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 451,
+      "ctaMs": 451,
+      "imageMs": 653,
+      "headline": "Food meets democracy.",
+      "cta": "Download App to save 5% (opens the app download page)"
+    },
+    "firstProduct": {
+      "screens": 0.2,
+      "name": "ORDER NOW · ₹3,899 (24G WHEY PROTEIN CONCENTRATE, 1 KG, COCO",
+      "price": "₹3,899",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.9,
+      "text": "ORDER NOW · ₹3,899 (24G WHEY PROTEIN CONCENTRATE, 1 KG, COCO"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 7,
+      "first5": 7,
+      "total": 10,
+      "withQuickAdd": 10
+    },
+    "choice": {
+      "second": 2.2,
+      "fourth": 2.2
+    },
+    "images": {
+      "judged": 6,
+      "onTime": 6,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 3,
+      "railHidden": 3
+    },
+    "sellingShare": 25,
+    "readyMs": 451,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0.5,
+      "from": 0.5,
+      "to": 1,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 11,
+      "from": 2.5,
+      "to": 13.5,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": true,
+    "pinnedScreens": 1.5,
+    "stickyBar": "+ ADD 1 KG WHEY · ₹3,899",
+    "firstScreen": {
+      "h1": {
+        "text": "Food meets democracy.",
+        "top": 163
+      },
+      "price": {
+        "text": "₹3,899",
+        "top": 699,
+        "h": 13
+      },
+      "buy": {
+        "text": "ORDER NOW · ₹3,899 (24G WHEY PROTEIN CONCENTRATE, 1 KG, COCO",
+        "top": 679,
+        "docY": 679,
+        "h": 52,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 1,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false,
+      "pinnedNext": true
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 4,
+      "buys": 3,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 4,
+      "buys": 3,
+      "shops": 1,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 8018,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8440,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 8862,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 9284,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 23,
+      "scrollY": 9706,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 24,
+      "scrollY": 10128,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 25,
+      "scrollY": 10550,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 26,
+      "scrollY": 10972,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 27,
+      "scrollY": 11394,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 28,
+      "scrollY": 11816,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 29,
+      "scrollY": 12238,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 30,
+      "scrollY": 12660,
+      "cards": 1,
+      "buys": 1,
+      "shops": 2,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 31,
+      "scrollY": 13082,
+      "cards": 1,
+      "buys": 1,
+      "shops": 2,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 32,
+      "scrollY": 13504,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 33,
+      "scrollY": 13926,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 34,
+      "scrollY": 14107,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

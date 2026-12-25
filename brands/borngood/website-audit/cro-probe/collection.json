@@ -1,0 +1,201 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/collections/clothing-care-laundry-products/",
+  "mode": "preview",
+  "date": "2026-11-15T20:29:18.412Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"clothing care\" at 149 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Menu: shop by room\" at 51 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"shop all 43 products\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "46 tracked elements, 12 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 8880,
+    "screens": 10.5,
+    "overflow": false,
+    "h1": {
+      "text": "clothing care",
+      "y": 149,
+      "h": 34,
+      "w": 215
+    },
+    "price": {
+      "text": "₹199",
+      "y": 676,
+      "h": 20,
+      "w": 149
+    },
+    "buyCta": {
+      "text": "+ add · choose pack",
+      "tracked": true,
+      "y": 752,
+      "h": 48,
+      "w": 157
+    },
+    "anyCta": {
+      "text": "Menu: shop by room",
+      "y": 51,
+      "h": 44,
+      "w": 44
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 49,
+    "tracked": {
+      "count": 46,
+      "events": [
+        "collection_filter_open",
+        "collection_filter",
+        "collection_card_pack_open",
+        "collection_feature_pack_open",
+        "collection_feature_add",
+        "collection_card_add",
+        "collection_sort",
+        "collection_bar_shop",
+        "collection_compare_add",
+        "collection_bundle_add",
+        "collection_next_room",
+        "collection_next_shop"
+      ]
+    },
+    "addButtons": 10,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "shop all 43 products",
+      "h": 68
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6460,
+    "screens": 7.2,
+    "overflow": false,
+    "h1": {
+      "text": "clothing care",
+      "y": 171,
+      "h": 53,
+      "w": 334
+    },
+    "price": {
+      "text": "₹199",
+      "y": 776,
+      "h": 20,
+      "w": 229
+    },
+    "buyCta": {
+      "text": "+ add · choose pack",
+      "tracked": true,
+      "y": 852,
+      "h": 48,
+      "w": 237
+    },
+    "anyCta": {
+      "text": "+ add · choose pack",
+      "y": 852,
+      "h": 48,
+      "w": 237
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 49,
+    "tracked": {
+      "count": 46,
+      "events": [
+        "collection_filter_open",
+        "collection_filter",
+        "collection_card_pack_open",
+        "collection_feature_pack_open",
+        "collection_feature_add",
+        "collection_card_add",
+        "collection_sort",
+        "collection_bar_shop",
+        "collection_compare_add",
+        "collection_bundle_add",
+        "collection_next_room",
+        "collection_next_shop"
+      ]
+    },
+    "addButtons": 10,
+    "errors": []
+  }
+}

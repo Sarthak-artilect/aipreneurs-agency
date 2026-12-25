@@ -1,0 +1,731 @@
+{
+  "name": "onefinestay-collection",
+  "type": "home",
+  "url": "https://www.onefinestay.com/search/london/500",
+  "mode": "url",
+  "category": "gifting-home-decor",
+  "storeType": null,
+  "date": "2026-11-28T05:22:23.590Z",
+  "gates": {
+    "firstProductMaxScreens": 1.7,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 11,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "no readable headline in the first 6 s",
+      "value": null,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": false,
+      "text": "no product with a picture and a price anywhere on the page",
+      "value": null,
+      "limit": 1.7
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": false,
+      "text": "0 products in the first 3 screens (need 4); 0 on the whole page, 0 with quick add",
+      "value": 0,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": false,
+      "text": "fewer than 4 products on the page (0)",
+      "value": null,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": false,
+      "text": "13.8 phone screens long (guide 11; a guide, not a gate)",
+      "value": 13.8,
+      "limit": 11,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": false,
+      "text": "10.8 screens with no product, no buy button and no sticky buy bar (screens 0 to 10.8; limit 1.5); sticky bar \"View Map\" is navigation, not a buy button",
+      "value": 10.8,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 13.8,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": null,
+      "ctaMs": 687,
+      "imageMs": 3381,
+      "headline": null,
+      "cta": "London Add dates • Add guests"
+    },
+    "firstProduct": null,
+    "firstBuy": null,
+    "cards": {
+      "first1": 0,
+      "first3": 0,
+      "first5": 0,
+      "total": 0,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": null,
+      "fourth": null
+    },
+    "images": {
+      "judged": 0,
+      "onTime": 0,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 0,
+    "readyMs": null,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 10.8,
+      "from": 0,
+      "to": 10.8,
+      "bar": "View Map",
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 10.8,
+      "from": 0,
+      "to": 10.8,
+      "bar": "View Map",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": "View Map",
+    "firstScreen": {
+      "h1": {
+        "text": "42 homes to rent in London",
+        "top": 290
+      },
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 211,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 422,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 633,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 1055,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 1477,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 1899,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 2321,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 2743,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 3165,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 3587,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 4009,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 4431,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 23,
+      "scrollY": 4853,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 24,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 25,
+      "scrollY": 5275,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 26,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 27,
+      "scrollY": 5697,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 28,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 29,
+      "scrollY": 6119,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 30,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 31,
+      "scrollY": 6541,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 32,
+      "scrollY": 6752,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 33,
+      "scrollY": 6963,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 34,
+      "scrollY": 7174,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 35,
+      "scrollY": 7385,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 36,
+      "scrollY": 7596,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 37,
+      "scrollY": 7807,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 38,
+      "scrollY": 8018,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 39,
+      "scrollY": 8229,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 40,
+      "scrollY": 8440,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 41,
+      "scrollY": 8651,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 42,
+      "scrollY": 8862,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 43,
+      "scrollY": 9073,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 44,
+      "scrollY": 9284,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 45,
+      "scrollY": 9495,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 46,
+      "scrollY": 9706,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 47,
+      "scrollY": 9917,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 48,
+      "scrollY": 10128,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 49,
+      "scrollY": 10339,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 50,
+      "scrollY": 10550,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 51,
+      "scrollY": 10761,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 52,
+      "scrollY": 10837,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "View Map",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

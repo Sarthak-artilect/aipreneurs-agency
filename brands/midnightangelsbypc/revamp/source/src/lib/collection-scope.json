@@ -1,0 +1,9 @@
+{
+  "_note": "Products the collection page renders (vite.config.js builds virtual:catalogue/collection from this; JS budget, DESIGN-DIRECTION §4). Every product of the listed collections and the kids twin of every T-shirt PJs set are added automatically. Search and recently viewed load the full catalogue on demand (data.js loadFullCatalogue).",
+  "_counts": "The Wardrobe Switch files Satin / Velvet by each product's own Material: line (Satin 6, Velvet 14), not by the products.json category field (Satin Nightwear 7, Velvet Nightwear 10), because DESIGN-DIRECTION §6 forbids naming a fabric the product's Material line does not state: butterfly-nightwear is categorised Satin Nightwear but its Material is Cotton Rayon; mehroon-velvet-ribbon-nightwear, heart-velvet-nightwear-mehroon and heart-velvet-nightwear-black (Printed Nightwear) and navy-blue-butterfly-velvet-nightwear-women (Pyjama Nightwear) say Material: Velvet. The fabric note on the page says so. 6XL: 15 of 77 list the option, 14 have it in stock (butterfly-nightwear sold out), so the size line says \"in stock in 6XL: 14 of 77\".",
+  "collections": ["all-sleepwear-women", "tshirt-pjs-by-pc"],
+  "products": [
+    "mon-cheri-kids-tshirt-pjs-by-pc",
+    "red-gingham-couple-nightwear", "blue-gingham-couple-nightwear", "hearts-on-display-kids-nightwear"
+  ]
+}

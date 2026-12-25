@@ -1,0 +1,149 @@
+/* pdp-main (DESIGN-DIRECTION §5 Product #2). Linked in products/orion/index.html <head> as well (prerendered: no FOUC).
+   Phone: full-bleed snap gallery + counter, then the panel. Desktop: gallery grid left, sticky buy box right. */
+.pdp { padding-bottom: clamp(48px, 7vw, 112px); }
+
+.pdp__crumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding-block: 14px; margin: 0; list-style: none;
+  font: 400 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.pdp__crumb li + li::before { content: "›"; margin-right: 10px; color: var(--accent-line); }
+.pdp__crumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.pdp__crumb a:hover { text-decoration-color: currentColor; }
+.pdp__crumb [aria-current] { color: var(--ink); }
+
+.pdp__grid { display: grid; gap: var(--s-5); }
+
+/* Gallery: phone = full-bleed rail */
+.pdp__gallery { margin-inline: calc(-1 * var(--gutter)); min-width: 0; }
+.pdp__rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.pdp__rail::-webkit-scrollbar { display: none; }
+.pdp__rail:focus-visible { outline-offset: -3px; }
+.pdp__slide { scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
+.pdp__shot { aspect-ratio: 1; margin: 0; background-color: #fdfdfd; }
+.pdp__shot > img { width: 100%; height: 100%; object-fit: cover; }
+/* Lead: the piece on the --orion-deep board square, the same board Rank by Rank uses (8 files of hairlines + the
+   piece's glow), a–h edge labels along the base and a floor shadow. data-square="deep" on the <li> sets the colours. */
+.pdp__board { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); color: var(--ink); }
+.pdp__board::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46% 42% at 50% 58%, color-mix(in oklab, var(--orion) 62%, transparent), transparent 72%),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 8%, transparent) 0 1px, transparent 1px 12.5%); }
+.pdp__board::after { content: ""; position: absolute; left: 0; right: 0; bottom: 34px; height: 1px; z-index: -1;
+  background: color-mix(in oklab, var(--ink) 14%, transparent); }
+.pdp__piece { position: absolute; left: 50%; bottom: 52px; height: calc(100% - 96px); aspect-ratio: 298 / 731; translate: -50% 0; }
+.pdp__cut { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+.pdp__floor { position: absolute; left: -22%; right: -22%; bottom: -10px; height: 22px;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .7), transparent 70%); }
+.pdp__mark { position: absolute; left: 14px; top: 14px; color: var(--metal); text-transform: uppercase; }
+.pdp__files { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+  height: 34px; align-items: center; text-align: center; font: 400 10px/1 var(--mono); letter-spacing: .08em; color: var(--accent-line); }
+.pdp__img--carry { view-transition-name: carry; }
+
+.pdp__meter { display: flex; align-items: center; gap: var(--s-4); padding: 12px var(--gutter) 0; }
+.pdp__count { font: 400 11px/1 var(--mono); letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; }
+.pdp__track { position: relative; flex: 1; height: 2px; background: var(--line); overflow: hidden; }
+.pdp__track i { position: absolute; inset: 0 auto 0 0; width: calc(100% / var(--n)); background: var(--metal);
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--t-base) var(--ease-out); }
+
+/* Buy panel */
+.pdp__buy { display: grid; gap: 14px; align-content: start; }
+.pdp__label { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 11px; }
+.pdp__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; }
+.pdp__nm { font: 600 clamp(40px, 11vw, 76px)/.95 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
+.pdp__ml { font: 400 12px/1 var(--mono); letter-spacing: .1em; color: var(--ink-soft); }
+.pdp__rating { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -8px;
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
+.pdp__rating:hover { text-decoration-color: currentColor; }
+.pdp__stars { color: var(--metal); font-size: 13px; }
+.pdp__occ { font: 500 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--metal); }
+.pdp__smell { font: 400 var(--fs-lg)/1.45 var(--body); max-width: 34ch; }
+.pdp__price { padding-block: 6px 2px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* The other three: a strip of three board squares */
+.pdp__switch { display: grid; gap: 10px; margin-top: 4px; }
+.pdp__others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 0; }
+.pdp__other { display: grid; grid-template-rows: auto auto auto; gap: 2px; padding-bottom: 8px; background: var(--stone);
+  transition: background-color var(--t-fast) linear; }
+.pdp__other:hover { background: color-mix(in oklab, var(--piece) 14%, var(--stone)); }
+.pdp__other-sq { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; }
+.pdp__other-sq::after { content: ""; position: absolute; left: 34%; right: 34%; bottom: 7%; height: 6%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .3), transparent 70%); }
+.pdp__other-sq img { position: absolute; z-index: 1; left: 50%; bottom: 9%; height: 80%; width: auto; max-width: none;
+  transform: translateX(-50%); transition: transform var(--t-base) var(--ease-out); }
+.pdp__other:hover .pdp__other-sq img, .pdp__other:focus-visible .pdp__other-sq img { transform: translate(-50%, -4px); }
+.pdp__other-nm { padding-inline: 10px; font: 600 13px/1.2 var(--display); text-transform: uppercase; }
+.pdp__other-lb { padding-inline: 10px; font: 400 10px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Quantity + Add to Cart */
+.pdp__form { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px; margin-top: 6px; }
+.pdp__qty { display: grid; grid-template-columns: 44px 40px 44px; border: 1px solid var(--line); }
+.pdp__q { min-height: 52px; font: 400 18px/1 var(--mono); }
+.pdp__q:hover { background: var(--stone); }
+.pdp__qn { width: 100%; border: 0; background: transparent; text-align: center; font: 500 14px/1 var(--mono); -moz-appearance: textfield; appearance: textfield; }
+.pdp__qn::-webkit-inner-spin-button, .pdp__qn::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.pdp__atc { min-height: 54px; width: 100%; font-size: 12px; }
+
+.pdp__service { display: grid; gap: 0; margin: 2px 0 0; border-top: 1px solid var(--line); }
+.pdp__service li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0;
+  border-bottom: 1px solid var(--line); font: 400 12px/1.45 var(--body); color: var(--ink-soft); }
+.pdp__svc-a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.pdp__svc-a:hover { text-decoration-color: currentColor; }
+.pdp__service li::before { content: ""; width: 6px; height: 6px; background: var(--metal); transform: translateY(-1px); }
+.pdp__gift { line-height: 1.3; }
+
+/* Phones (Run D5): the first screen holds the board square AND name, rating, price + tax and Add to Cart, checked at
+   390 × 844, 360 × 740 and 375 × 667. The gallery takes what the buy rows leave (100svh − ~392 px of service bar,
+   header, crumb, counter and buy rows), floored at 220 px and capped at 112vw; every slide shares that height so the
+   rail row never grows. The buy rows: label / title / rating + price side by side / qty + Add to Cart, then the
+   occasion, the smell line and the piece switch (the form now precedes the switch in the DOM too, so tab order matches). */
+@media (max-width: 599px) {
+  .pdp { --pdp-h: max(220px, min(112vw, calc(100svh - 392px))); }
+  .pdp__crumb ol { padding-block: 0; }
+  .pdp__grid { gap: 14px; }
+  .pdp__shot, .pdp__slide--lead .pdp__shot { aspect-ratio: auto; height: var(--pdp-h); }
+  .pdp__piece { bottom: 46px; height: calc(100% - 74px); }
+  .pdp__mark { left: 12px; top: 10px; }
+  .pdp__meter { padding-top: 10px; }
+  .pdp__buy { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px;
+    grid-template-areas: "label label" "title title" "rating price" "form form" "occ occ" "smell smell" "switch switch" "service service" "gift gift"; }
+  .pdp__label { grid-area: label; }
+  .pdp__title { grid-area: title; }
+  .pdp__rating { grid-area: rating; align-self: center; }
+  .pdp__price { grid-area: price; align-self: center; border-top: 0; padding: 0; text-align: right; }
+  .pdp__price .price__row { justify-content: flex-end; }
+  .pdp__form { grid-area: form; margin-top: 2px; }
+  .pdp__occ { grid-area: occ; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .pdp__smell { grid-area: smell; }
+  .pdp__switch { grid-area: switch; }
+  .pdp__service { grid-area: service; }
+  .pdp__gift { grid-area: gift; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .pdp__gallery { margin-inline: 0; }
+  .pdp__rail { grid-auto-columns: 72%; gap: 2px; }
+  .pdp__meter { padding-inline: 0; }
+}
+@media (min-width: 1024px) {
+  .pdp__grid { grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr); gap: clamp(32px, 4vw, 72px); align-items: start; }
+  .pdp__gallery { margin-inline: 0; }
+  .pdp__rail { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; overflow: visible; }
+  .pdp__slide--lead { grid-column: 1 / -1; }
+  .pdp__slide--lead .pdp__shot { aspect-ratio: 6 / 5; }
+  .pdp__piece { bottom: 64px; height: calc(100% - 128px); }
+  .pdp__board::after { bottom: 44px; }
+  .pdp__files { height: 44px; font-size: 11px; }
+  .pdp__mark { left: 20px; top: 20px; }
+  .pdp__slide:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .pdp__meter { display: none; }
+  .pdp__panel { position: sticky; top: calc(var(--header-h) + 24px); }
+  .pdp__buy { padding-top: 8px; }
+}
+/* ≥ 1280: three columns, so the gallery ends beside the buy box */
+@media (min-width: 1280px) {
+  .pdp__rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pdp__slide:last-child:nth-child(even) { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdp__track i, .pdp__other-sq img { transition: none; }
+}

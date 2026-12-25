@@ -1,0 +1,12 @@
+/* Recently viewed: a quiet native snap rail, same card snippet as the rest of the store. */
+.recent { padding-block: var(--s-8); background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.recent[hidden] { display: none; }
+.recent__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
+.recent__title { font: 400 var(--fs-h3)/1 var(--display); letter-spacing: -0.01em; }
+.recent__note { font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.recent__rail { display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 0 var(--gutter) var(--s-2); scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
+.recent__rail::-webkit-scrollbar { display: none; }
+.recent__item { flex: none; width: min(42vw, 220px); scroll-snap-align: start; }
+@media (max-width: 599px) { .recent__item .card__view { display: none; } }
+@media (min-width: 1440px) { .recent__rail { padding-inline: calc((100vw - var(--max)) / 2 + var(--gutter)); } }

@@ -1,0 +1,154 @@
+/* Home hero (plan row `hero`, 0.6 screen; DESIGN-DIRECTION §4.1 Curtains Open, §5 Home). Phone, in px from the top of the hero: H1 4–66 · window 72–254 ·
+   search card on the sill 238–358 · proof + WhatsApp row · chips · ends by 462. Desktop: copy in the left 42 %, the window in the right 58 %, 640 px tall.
+   The window's frames are CSS variables; the open frame is also what reduced motion shows (no JS). Nothing moves at rest. */
+.hero { overflow-x: clip; --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
+.hero__h1 { padding: 0 var(--gutter); font-size: 28px; line-height: 32px; font-weight: 500; letter-spacing: 0; text-wrap: nowrap; }
+.hero__l { display: block; }
+
+/* ---- the window ---- */
+.hero-window {
+  --pull: 0; --sx-base: 1; --rod-top: 0px; --wh: 182px; --bunch: 18px; --gap: 6px; --sw: 30%; --pleats: 7; --tie: 0;
+  --clip: inset(0 12px round 18px); --rod-l: calc(12px * (1 - .3 * var(--pull))); --rod-r: var(--rod-l);
+  --sx: calc(var(--sx-base) * (1 - .2875 * var(--pull)));
+  --stretch: calc(62% + 18% * var(--pull)); --weight: calc(300 + 120 * var(--pull));
+  position: relative; margin-top: 6px; height: 182px;
+}
+.window { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; clip-path: var(--clip); background: var(--shade); --wink: var(--black); }
+.window[data-ink="linen"] { --wink: var(--linen); }
+.window__pic, .window__view { position: absolute; inset: 0; display: block; }
+.window__view img { width: 100%; height: 100%; object-fit: cover; }
+/* the opening photo carries a bnbme mark at its top left: keep the frame right of it and below it */
+.window__view[data-wm] img { object-position: 100% 60%; }
+.window__view--next { opacity: 0; }
+.window__view--next.is-in { opacity: 1; transition: opacity 400ms var(--ease-out); }
+.window__rod { position: absolute; z-index: 3; top: var(--rod-top); left: var(--rod-l); right: var(--rod-r); height: 2px; background: var(--gold); pointer-events: none; }
+.window__rod::before, .window__rod::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.window__rod::before { left: -4px; } .window__rod::after { right: -4px; }
+
+.window__word {
+  position: absolute; z-index: 1; top: 12%; left: 0; right: 0; text-align: center; white-space: nowrap; pointer-events: none;
+  font-family: "Archivo Word", var(--display); font-size: calc((100cqw - 2 * (var(--bunch) + var(--gap))) * var(--fit, .2)); line-height: .82; letter-spacing: -.01em;
+  font-stretch: var(--stretch); font-weight: var(--weight); color: transparent; -webkit-text-stroke: 1.5px var(--wink);
+}
+.window__word.is-out { opacity: 0; transition: opacity 160ms var(--ease-out); }
+.window__word.is-in { animation: word-in 240ms var(--ease-out) both; }
+@keyframes word-in { from { opacity: 0; font-stretch: 87%; } }
+
+@property --n { syntax: "<number>"; inherits: true; initial-value: 7; }
+.window__sheer {
+  --n: var(--pleats);
+  position: absolute; z-index: 2; top: 0; bottom: 0; width: var(--sw); transform: scaleX(var(--sx));
+  background:
+    linear-gradient(to bottom, rgb(28 25 23 / .07), transparent 22px),
+    repeating-linear-gradient(90deg, var(--sheer) 0, rgb(231 224 211 / .88) calc(100% / (var(--n) * 2)), var(--sheer) calc(100% / var(--n)));
+  box-shadow: inset 0 -3px 0 rgb(201 174 122 / .55); will-change: transform;
+}
+/* the tie-back: a 2 px gold band at 55 % of the height, only on the drawn-aside bunch */
+.window__sheer::after { content: ""; position: absolute; inset: 55% 0 auto 0; height: 2px; background: var(--gold); opacity: var(--tie); }
+/* the depth cut (§4.1): the same picture again, laid above the word and clipped to the Burj Khalifa. It is sized like object-fit: cover (width: the larger of the box and the picture at the box height;
+   right edge, 60 % down) so the polygon, in picture percentages, lands on the tower at every width. Phone: the 15:7 band. Desktop: the 1280 x 853 file. */
+.window__front {
+  --tower-p: polygon(28.42% 2.14%, 28.42% 4.29%, 28.58% 4.29%, 28.58% 8.57%, 28.75% 8.57%, 28.75% 11.43%, 28.92% 11.43%, 28.92% 12.14%, 29.08% 12.14%, 29.08% 24.29%, 29.25% 24.29%, 29.25% 30.71%, 29.42% 30.71%, 29.42% 42.86%, 29.58% 42.86%, 29.58% 47.86%, 29.92% 47.86%, 29.92% 48.57%, 30.42% 48.57%, 30.42% 49.29%, 30.58% 49.29%, 30.58% 78.57%, 30.75% 78.57%, 30.75% 100%, 24.25% 100%, 24.25% 90%, 24.75% 90%, 24.75% 76.43%, 24.92% 76.43%, 24.92% 75%, 25.08% 75%, 25.08% 74.29%, 25.75% 74.29%, 25.75% 56.43%, 26.08% 56.43%, 26.08% 37.14%, 26.42% 37.14%, 26.42% 36.43%, 26.58% 36.43%, 26.58% 18.57%, 26.75% 18.57%, 26.75% 17.86%, 27.25% 17.86%, 27.25% 17.14%, 27.42% 17.14%, 27.42% 3.57%, 27.58% 3.57%, 27.58% 2.14%);
+  --tower-d: polygon(66.45% 0.7%, 66.45% 1.41%, 66.52% 1.41%, 66.52% 2.81%, 66.6% 2.81%, 66.6% 3.75%, 66.68% 3.75%, 66.68% 3.99%, 66.76% 3.99%, 66.76% 7.97%, 66.84% 7.97%, 66.84% 10.08%, 66.91% 10.08%, 66.91% 14.07%, 66.99% 14.07%, 66.99% 15.71%, 67.15% 15.71%, 67.15% 15.94%, 67.38% 15.94%, 67.38% 16.18%, 67.46% 16.18%, 67.46% 25.79%, 67.54% 25.79%, 67.54% 40.8%, 67.77% 40.8%, 67.77% 41.03%, 68.16% 41.03%, 68.16% 41.27%, 68.32% 41.27%, 68.32% 41.5%, 68.4% 41.5%, 68.4% 46.89%, 68.63% 46.89%, 68.63% 55.1%, 64.1% 55.1%, 64.1% 46.89%, 64.26% 46.89%, 64.26% 46.66%, 64.49% 46.66%, 64.49% 29.54%, 64.73% 29.54%, 64.73% 25.09%, 64.8% 25.09%, 64.8% 24.62%, 64.88% 24.62%, 64.88% 24.38%, 65.2% 24.38%, 65.2% 18.52%, 65.35% 18.52%, 65.35% 12.19%, 65.51% 12.19%, 65.51% 11.96%, 65.59% 11.96%, 65.59% 6.1%, 65.66% 6.1%, 65.66% 5.86%, 65.9% 5.86%, 65.9% 5.63%, 65.98% 5.63%, 65.98% 1.17%, 66.05% 1.17%, 66.05% 0.7%);
+  position: absolute; z-index: 2; right: 0; top: 60%; translate: 0 -60%; width: max(100cqw, calc(var(--wh) * 15 / 7)); aspect-ratio: 15 / 7; clip-path: var(--tower-p); pointer-events: none;
+}
+.window__front picture, .window__front img { display: block; width: 100%; height: 100%; }
+@media (min-width: 1024px) { .window__front { width: max(100cqw, calc(var(--wh) * 1280 / 853)); aspect-ratio: 1280 / 853; clip-path: var(--tower-d); } }
+.window__sheer--l { left: 0; transform-origin: left; } .window__sheer--r { right: 0; transform-origin: right; }
+.hero-window.is-drawn { --sx-base: .8; }
+.hero-window.is-gliding .window__sheer { transition: transform 900ms var(--ease-inout); }
+
+.window__caption {
+  position: absolute; z-index: 3; right: 12px; bottom: 24px; max-width: 64%; display: inline-block; box-sizing: border-box; min-height: 44px; padding: 7px 10px; border-radius: 10px;
+  background: var(--black); color: var(--linen); font: 560 14px/15px var(--body); font-stretch: 87%; font-variant-numeric: tabular-nums;
+}
+.window__cp { display: inline; }
+.window__caption:hover { background: color-mix(in oklab, var(--black) 88%, var(--gold)); }
+
+/* the open frame: Curtains Open, beat 3 and 4. Also the frame under reduced motion, and the latched state (html.window-open, set before first paint). */
+.hero-window.is-open, html.window-open .hero-window {
+  --clip: inset(0 round 0); --rod-l: 0px; --rod-r: 0px; --sx: 1; --sw: var(--bunch); --pleats: 3; --tie: 1; --stretch: 125%; --weight: 720;
+}
+.hero-window.is-open .window, .hero-window.is-open .window__rod, .hero-window.is-open .window__sheer, .hero-window.is-open .window__word {
+  transition: width 900ms var(--ease-out), --n 900ms var(--ease-out), opacity 600ms var(--ease-out) 300ms, clip-path 900ms var(--ease-out), left 900ms var(--ease-out), right 900ms var(--ease-out), top 900ms var(--ease-out), transform 900ms var(--ease-out), font-stretch 900ms var(--ease-out), font-weight 900ms var(--ease-out), color 600ms var(--ease-out) 300ms, -webkit-text-stroke-color 600ms;
+}
+.hero-window.is-open .window__word, html.window-open .window__word { color: var(--wink); }
+.hero-window.is-open .window__sheer::after { transition: opacity 600ms var(--ease-out) 300ms; }
+.hero-window.no-glide *, .hero-window.no-glide { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-window { --clip: inset(0 round 0); --rod-l: 0px; --rod-r: 0px; --sx: 1; --sw: var(--bunch); --pleats: 3; --tie: 1; --stretch: 125%; --weight: 720; }
+  .hero-window .window__word { color: var(--wink); }
+  .hero-window * { transition: none !important; animation: none !important; }
+}
+
+/* ---- the search card, on the sill ---- */
+.hsearch { position: relative; z-index: 4; display: grid; gap: 8px; margin: -16px 12px 0; padding: 8px; border-radius: 16px; background: var(--paper); box-shadow: 0 8px 22px rgb(28 25 23 / .16), 0 0 0 1px var(--line); }
+.hsearch__fields { display: grid; grid-template-columns: 1.04fr .96fr .94fr; gap: 6px; }
+.hf { position: relative; display: flex; align-items: center; gap: 5px; min-width: 0; height: 48px; padding: 0 6px 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--linen); font: 560 14px/1.2 var(--body); font-stretch: 90%; color: var(--black); text-align: left; cursor: pointer; }
+.hf:hover { border-color: var(--black); }
+.hf svg { flex: none; color: var(--gold-ink); }
+.hf select { appearance: none; -webkit-appearance: none; flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-overflow: ellipsis; cursor: pointer; }
+.hf select:focus-visible, .hf:has(select:focus-visible) { outline: 0; }
+.hf:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hf > span:not(.visually-hidden) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hsearch__row { display: flex; align-items: center; gap: 10px; }
+.hsearch__go { flex: 1 1 auto; min-height: 48px; width: 100%; white-space: nowrap; }
+
+/* ---- proof beside the ask, and the person ---- */
+.hero__proof { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; margin-top: 2px; padding: 0 var(--gutter); min-height: 36px; font: 520 14px/18px var(--body); font-stretch: 87%; }
+.hero__rate { font-variant-numeric: tabular-nums; }
+.hero__star { color: var(--gold); }
+.hero__wa { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; margin-block: -4px; text-align: right; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
+.hero__wa:hover { text-decoration-color: var(--black); }
+/* the cancellation promise beside the ask (CRO #8): one 14 px line under the proof row */
+.hero__cancel { grid-column: 1 / -1; margin-top: 4px; font: 520 14px/16px var(--body); font-stretch: 76%; white-space: nowrap; color: var(--black-2); }
+.hero__cancel-n { color: var(--black-2); }
+
+/* ---- the area chips (44 px hit area, 36 px pill) ---- */
+.hero__chips { margin-top: 0; }
+.hero .chips { display: flex; gap: 6px; margin: 0; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--gutter); }
+.hero .chips::-webkit-scrollbar { display: none; }
+/* the link is 44 px tall (the tap target); the pill is drawn 36 px tall inside it */
+.achip { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; font: 560 14px/1 var(--body); font-stretch: 90%; white-space: nowrap; transition: transform 120ms var(--ease-out); }
+.achip::before { content: ""; position: absolute; inset: 4px 0; z-index: -1; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--paper); transition: border-color var(--t-fast); }
+.chips { isolation: isolate; }
+.achip:hover::before { border-color: var(--black); }
+.achip:active { transform: scale(.97); }
+.achip__n { font-variant-numeric: tabular-nums; color: var(--gold-ink); }
+
+/* ---- the dates pill, after the hero (§4.3): drops in under the header once Search has left the screen ---- */
+.home-pill { position: fixed; z-index: calc(var(--z-nav) - 1); inset: 0 0 auto 0; padding: 4px var(--gutter) 7px; background: var(--linen); transform: translateY(-110%); visibility: hidden; transition: transform var(--t-fast) var(--ease-out), visibility 0s var(--t-fast); }
+.home-pill.is-on { transform: translateY(var(--header-h)); visibility: visible; transition: transform var(--t-fast) var(--ease-out), visibility 0s; }
+html.header-hidden .home-pill.is-on { transform: translateY(0); }
+.home-pill::after { left: 12%; right: 12%; bottom: 2px; transform: scaleX(0); transform-origin: center; transition: transform 320ms var(--ease-out) 80ms; }
+.home-pill.is-on::after { transform: scaleX(1); }
+.home-pill__in { display: flex; align-items: center; gap: 8px; max-width: 720px; min-height: 48px; margin: 0 auto; padding: 0 5px 0 14px; border: 1px solid var(--black); border-radius: var(--radius-pill); background: var(--paper); }
+.home-pill__btn { flex: 1 1 auto; min-width: 0; min-height: 46px; text-align: left; font: 600 14px/1.2 var(--body); font-stretch: 94%; font-variant-numeric: tabular-nums; }
+.home-pill__t { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-pill__go { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--black); color: var(--linen); font: 600 14px/1 var(--body); font-stretch: 94%; }
+.home-pill__go:hover { background: var(--gold); color: var(--black); }
+@media (prefers-reduced-motion: reduce) { .home-pill, .home-pill::after { transition: none !important; } }
+
+/* ---- desktop: copy in the left 42 %, the window in the right 58 %, 640 px tall ---- */
+@media (min-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "h1 win" "search win" "proof win" "chips win"; padding-top: 0; min-height: 640px; }
+  .hero__h1 { grid-area: h1; align-self: end; padding: 48px 32px 24px var(--edge); font-size: clamp(44px, 4.6vw, 66px); line-height: 1.06; text-wrap: balance; }
+  .hero__l { display: inline; }
+  .hero-window {
+    grid-area: win; grid-row: 1 / -1; height: 640px; margin: 0; --rod-top: 24px; --wh: 640px; --bunch: 32px;
+    --clip: inset(24px 24px 24px 0 round 18px); --rod-l: 0px; --rod-r: calc(24px * (1 - .3 * var(--pull)));
+  }
+  .hero-window.is-open, html.window-open .hero-window { --clip: inset(0 0 24px 0 round 0 0 0 18px); --rod-top: 0px; --rod-r: 0px; }
+  @media (prefers-reduced-motion: reduce) { .hero-window { --clip: inset(0 0 24px 0 round 0 0 0 18px); --rod-top: 0px; --rod-r: 0px; } }
+  .hsearch { grid-area: search; margin: 0 32px 0 var(--edge); max-width: 560px; }
+  .hero__proof { grid-area: proof; padding: 0 32px 0 var(--edge); max-width: calc(560px + var(--edge) + 32px); margin-top: 10px; }
+  .hero__chips { grid-area: chips; align-self: start; margin-top: 6px; padding: 0 32px 0 var(--edge); max-width: calc(560px + var(--edge) + 32px); }
+  .hero .chips { padding: 0; }
+  .window__caption { right: auto; max-width: calc(100% - 40px); left: 20px; bottom: 44px; padding: 13px 10px; font: 560 14px/18px var(--body); font-stretch: 90%; }
+  .home-pill { padding-block: 6px 9px; }
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .hero-window:not(.is-open) .window__sheer { transition: translate 220ms var(--ease-out), transform 900ms var(--ease-inout); }
+  .hero-window:not(.is-open):hover .window__sheer--l { translate: -12px 0; }
+  .hero-window:not(.is-open):hover .window__sheer--r { translate: 12px 0; }
+}

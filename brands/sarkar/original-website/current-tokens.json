@@ -1,0 +1,371 @@
+{
+  "stylesheets": [
+    "https://www.sarkar.store/cdn/shop/t/94/assets/slick-theme.css?v=78835634187939786781795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/slick.css?v=130374471402607296861795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/component-cart-items.css?v=67425390873462226821795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/base.css?v=59992816517595652871795703341",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/custom.css?v=154274785228478986871795705898",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/swiper.min.css?v=122566261443062448241795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/component-cart-drawer.css?v=140000321316333295061795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/component-cart.css?v=164708765130180853531795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/component-totals.css?v=101930099526193632881795704543",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/component-price.css?v=47596247576480123001795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/component-discounts.css?v=152760482443307489271795694917",
+    "https://www.sarkar.store/cdn/shop/t/94/assets/component-predictive-search.css?v=118923337488134913561795694917"
+  ],
+  "css_bytes": 272218,
+  "color_vars": {
+    "--color-background": "255,255,255",
+    "--gradient-background": "#ffffff",
+    "--color-foreground": "18,18,18",
+    "--color-background-contrast": "191,191,191",
+    "--color-shadow": "18,18,18",
+    "--color-button": "18,18,18",
+    "--color-button-text": "255,255,255",
+    "--color-secondary-button": "255,255,255",
+    "--color-secondary-button-text": "18,18,18",
+    "--color-link": "18,18,18",
+    "--color-badge-foreground": "18,18,18",
+    "--color-badge-background": "255,255,255",
+    "--color-badge-border": "18,18,18",
+    "--payment-terms-background-color": "rgb(255 255 255)",
+    "--jdgm-primary-color": "#108474",
+    "--jdgm-secondary-color": "rgba(16,132,116,0.1)",
+    "--jdgm-star-color": "#858282",
+    "--jdgm-write-review-text-color": "white",
+    "--jdgm-write-review-bg-color": "#108474",
+    "--jdgm-paginate-color": "#108474",
+    "--jdgm-reviewer-name-color": "#108474",
+    "--jdgm-snippet-card-color": "#fff",
+    "--jdgm-snippet-text-color": "#000",
+    "--jdgm-snippet-lighter-text-color": "#7B7B7B",
+    "--jdgm-snippet-star-color": "#108474",
+    "--jdgm-snippet-arrows-bg-color": "#fff",
+    "--jdgm-snippet-arrows-color": "#000",
+    "--alpha-button-background": "1",
+    "--swiper-theme-color": "#007aff",
+    "--swiper-preloader-color": "#fff"
+  },
+  "font_vars": {
+    "--font-body-family": "Unbounded, sans-serif",
+    "--font-body-style": "normal",
+    "--font-body-weight": "400",
+    "--font-body-weight-bold": "700",
+    "--font-heading-family": "Unbounded, sans-serif",
+    "--font-heading-style": "normal",
+    "--font-heading-weight": "600",
+    "--font-body-scale": "1.0",
+    "--font-heading-scale": "1.0",
+    "--font-regular-family": "Unbounded"
+  },
+  "spacing_vars": {
+    "--media-padding": "px",
+    "--page-width": "120rem",
+    "--page-width-margin": "0rem",
+    "--product-card-image-padding": "0.0rem",
+    "--collection-card-image-padding": "0.0rem",
+    "--blog-card-image-padding": "0.0rem",
+    "--spacing-sections-desktop": "0px",
+    "--spacing-sections-mobile": "0px",
+    "--grid-desktop-vertical-spacing": "8px",
+    "--grid-desktop-horizontal-spacing": "8px",
+    "--grid-mobile-vertical-spacing": "4px",
+    "--grid-mobile-horizontal-spacing": "4px",
+    "--inputs-margin-offset": "0px",
+    "--image-padding": "var(--product-card-image-padding)"
+  },
+  "radius_vars": {
+    "--media-radius": "0px",
+    "--media-shadow-blur-radius": "5px",
+    "--product-card-corner-radius": "0.0rem",
+    "--product-card-shadow-blur-radius": "0.5rem",
+    "--collection-card-corner-radius": "0.0rem",
+    "--collection-card-shadow-blur-radius": "0.5rem",
+    "--blog-card-corner-radius": "0.0rem",
+    "--blog-card-shadow-blur-radius": "0.5rem",
+    "--badge-corner-radius": "4.0rem",
+    "--popup-corner-radius": "0px",
+    "--popup-shadow-blur-radius": "5px",
+    "--drawer-shadow-blur-radius": "5px",
+    "--text-boxes-radius": "0px",
+    "--text-boxes-shadow-blur-radius": "5px",
+    "--buttons-radius": "0px",
+    "--buttons-radius-outset": "0px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--inputs-radius": "0px",
+    "--inputs-shadow-blur-radius": "5px",
+    "--inputs-radius-outset": "0px",
+    "--variant-pills-radius": "40px",
+    "--variant-pills-shadow-blur-radius": "5px",
+    "--jdgm-border-radius": "0",
+    "--jdgm-snippet-border-radius": "8px",
+    "--border-radius": "var(--product-card-corner-radius)",
+    "--shadow-blur-radius": "var(--product-card-shadow-blur-radius)",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--buttons-radius-outset)"
+  },
+  "button_vars": {
+    "--color-button": "18,18,18",
+    "--color-button-text": "255,255,255",
+    "--color-secondary-button": "255,255,255",
+    "--color-secondary-button-text": "18,18,18",
+    "--buttons-radius": "0px",
+    "--buttons-radius-outset": "0px",
+    "--buttons-border-width": "1px",
+    "--buttons-border-opacity": "1.0",
+    "--buttons-shadow-opacity": "0.0",
+    "--buttons-shadow-visible": "0",
+    "--buttons-shadow-horizontal-offset": "0px",
+    "--buttons-shadow-vertical-offset": "4px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--buttons-border-offset": "0px",
+    "--alpha-button-background": "1",
+    "--alpha-button-border": "1",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--buttons-radius-outset)",
+    "--shopify-accelerated-checkout-button-box-shadow": "var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius) rgba(var(--color-shadow), var(--shadow-opacity))"
+  },
+  "font_faces": [
+    "Unbounded",
+    "Unbounded-Light",
+    "JudgemeStar",
+    "slick",
+    "swiper-icons"
+  ],
+  "font_families_used": [
+    [
+      "\"Unbounded\"",
+      7
+    ],
+    [
+      "var(--font-body-family)",
+      7
+    ],
+    [
+      "\"Unbounded\", sans-serif",
+      5
+    ],
+    [
+      "inherit",
+      5
+    ],
+    [
+      "Unbounded",
+      3
+    ],
+    [
+      "slick",
+      3
+    ],
+    [
+      "'JudgemeStar'",
+      2
+    ],
+    [
+      "unbounded",
+      2
+    ],
+    [
+      "var(--font-heading-family)",
+      2
+    ],
+    [
+      "swiper-icons",
+      2
+    ],
+    [
+      "\"Unbounded-Light\"",
+      1
+    ],
+    [
+      "\"unbounded\"",
+      1
+    ],
+    [
+      "\"object-fit: contain\"",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#fff",
+      62
+    ],
+    [
+      "#000000",
+      56
+    ],
+    [
+      "#000",
+      43
+    ],
+    [
+      "#ffffff",
+      38
+    ],
+    [
+      "#b48839",
+      12
+    ],
+    [
+      "#108474",
+      8
+    ],
+    [
+      "#f3e3ae",
+      8
+    ],
+    [
+      "#999",
+      6
+    ],
+    [
+      "#160508",
+      6
+    ],
+    [
+      "#2a0911",
+      6
+    ],
+    [
+      "#969696",
+      5
+    ],
+    [
+      "#111111",
+      4
+    ],
+    [
+      "#d9d9d9",
+      4
+    ],
+    [
+      "#b8924a",
+      4
+    ],
+    [
+      "#eee",
+      3
+    ],
+    [
+      "#e5e5e5",
+      3
+    ],
+    [
+      "#ebeaea",
+      3
+    ],
+    [
+      "#0c0c0c",
+      3
+    ],
+    [
+      "#a8a6a2",
+      3
+    ],
+    [
+      "#e6cc8a",
+      3
+    ],
+    [
+      "#4a1220",
+      3
+    ],
+    [
+      "#858282",
+      2
+    ],
+    [
+      "#bfbfbf",
+      2
+    ],
+    [
+      "#ff0000",
+      2
+    ],
+    [
+      "#2e7d32",
+      2
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "10px",
+      41
+    ],
+    [
+      "14px",
+      40
+    ],
+    [
+      "11px",
+      30
+    ],
+    [
+      "9px",
+      29
+    ],
+    [
+      "8px",
+      28
+    ],
+    [
+      "18px",
+      19
+    ],
+    [
+      "7px",
+      18
+    ],
+    [
+      "12px",
+      18
+    ],
+    [
+      "1.6rem",
+      11
+    ],
+    [
+      "6px",
+      11
+    ],
+    [
+      "1.2rem",
+      10
+    ],
+    [
+      "1.4rem",
+      10
+    ],
+    [
+      "20px",
+      6
+    ],
+    [
+      "13px",
+      5
+    ],
+    [
+      "1.5rem",
+      4
+    ],
+    [
+      "17px",
+      4
+    ],
+    [
+      "0",
+      3
+    ],
+    [
+      "7.5px",
+      3
+    ],
+    [
+      "26px",
+      3
+    ],
+    [
+      "calc(10 * var(--u))",
+      3
+    ]
+  ]
+}

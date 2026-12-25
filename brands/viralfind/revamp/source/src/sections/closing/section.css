@@ -1,0 +1,13 @@
+.cl { padding: 56px 0 48px; overflow: clip; text-align: center; }
+.cl[data-ground="stage"] { background: linear-gradient(180deg, #051033 0%, #0c1a48 100%); }
+.cl__in { display: grid; gap: 14px; justify-items: center; max-width: 760px; }
+.cl__eyebrow { color: var(--dark-soft); letter-spacing: .14em; }
+.cl__eyebrow::before { display: none; }
+.cl__h { font-size: clamp(40px, 5.3vw, 76px); }
+.cl__lead { color: var(--dark-soft); text-align: center; }
+.cl__act { display: grid; gap: 10px; justify-items: center; margin-top: 6px; }
+.cl__note { font-size: 13px; color: var(--dark-soft); text-wrap: pretty; max-width: 36em; }
+.cl__note b { color: #fff; font-weight: 650; }
+.cl__by { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--dark-soft); margin-top: 6px; }
+.cl__by img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+@media (min-width: 900px) { .cl { padding: var(--section-y) 0; } }

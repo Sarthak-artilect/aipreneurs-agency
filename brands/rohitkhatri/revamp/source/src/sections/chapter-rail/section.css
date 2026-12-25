@@ -1,0 +1,71 @@
+/* Build-log rail. Phone first: bottom-centre pill + sheet. >= 1024: fixed left rail of vertical chapter words. */
+.crail__list, .crail__jump { display: none; }
+.crail__pill {
+  position: fixed; left: 50%; bottom: max(var(--s-4), env(safe-area-inset-bottom)); z-index: var(--z-rail);
+  translate: -50% 0;
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 48px; padding: 4px var(--s-4) 4px 4px;
+  background: var(--paper); border: var(--border); border-radius: var(--radius-pill);
+  font: 700 var(--fs-xs)/1 var(--body); letter-spacing: var(--spec-tracking); font-variant-numeric: tabular-nums;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.crail__pill:active { transform: scale(.97); }
+/* RK ring: fills clockwise with page progress (--p set by one ScrollTrigger). */
+.crail__ring {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 12px/1 var(--body); letter-spacing: 0;
+  background:
+    radial-gradient(closest-side, var(--volt) 76%, transparent 78% 100%),
+    conic-gradient(var(--ink) calc(var(--p, 0) * 1turn), color-mix(in oklab, var(--ink) 14%, transparent) 0);
+}
+.crail__label { display: inline-block; white-space: nowrap; }
+.crail__sheet { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.crail__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 40%, transparent); }
+.crail__panel {
+  position: absolute; inset: auto 0 0; max-height: 88svh; overflow: auto;
+  padding: var(--s-5) var(--gutter) max(var(--s-5), env(safe-area-inset-bottom));
+  background: var(--paper); border-top: var(--border); border-radius: 20px 20px 0 0;
+  display: grid; gap: var(--s-4);
+}
+.crail__title { color: var(--graphite); }
+.crail__slist { display: grid; gap: 0; }
+.crail__sa { display: flex; align-items: baseline; gap: var(--s-3); min-height: 48px; padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.crail__sa .crail__n { font: 700 var(--fs-xs)/1 var(--body); color: var(--graphite); font-variant-numeric: tabular-nums; }
+.crail__sa .crail__w { font: 800 var(--fs-h4)/1 var(--display); }
+.crail__sjump { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.crail__close { width: 100%; }
+
+/* Pencil vs ink words (shared). The ink copy covers the pencil copy when the chapter has been visited. */
+.crail__w { position: relative; display: inline-block; }
+.crail__pencil { color: color-mix(in oklab, var(--pencil) 22%, transparent); -webkit-text-stroke: 1px var(--pencil); }
+.crail__ink { position: absolute; inset: 0; color: var(--ink); clip-path: inset(0 100% 0 0); transition: clip-path var(--t-base) var(--ease-out); }
+.is-on .crail__ink { clip-path: inset(0 0 0 0); }
+.crail__sa[aria-current] .crail__n::before { content: "● "; color: var(--signal); }
+
+@media (min-width: 1024px) {
+  .crail__pill, .crail__sheet { display: none !important; }
+  .crail__list {
+    display: flex; flex-direction: column; gap: var(--s-2);
+    position: fixed; left: 10px; top: 50%; translate: 0 -50%; z-index: var(--z-rail);
+  }
+  .crail__a {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 4px; border-radius: 6px;
+    font: 700 11px/1 var(--body); letter-spacing: var(--spec-tracking);
+  }
+  .crail__a .crail__n { color: var(--graphite); font-variant-numeric: tabular-nums; font-size: 10px; }
+  .crail__a .crail__w { writing-mode: vertical-rl; rotate: 180deg; }
+  .crail__a .crail__ink { clip-path: inset(0 0 100% 0); }
+  .crail__a.is-on .crail__ink { clip-path: inset(0 0 0 0); }
+  .crail__a[aria-current] .crail__n { color: var(--ink); }
+  .crail__a[aria-current] .crail__n::after { content: ""; display: block; width: 6px; height: 6px; margin: 4px auto 0; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 2px var(--ink); }
+  .crail__a:hover .crail__pencil { color: color-mix(in oklab, var(--pencil) 40%, transparent); }
+  .crail__jump { display: block; position: fixed; left: 10px; bottom: var(--s-5); z-index: var(--z-rail); }
+  /* Short laptop screens (<= 880 px tall): the rail starts under the header and tightens, so it never runs into
+     "Skip to worlds" at the bottom. */
+  @media (max-height: 880px) {
+    .crail__list { top: calc(var(--header-h) + var(--s-2)); translate: none; gap: 0; }
+    .crail__a { padding-block: 4px; }
+  }
+  .crail__skip { display: inline-block; writing-mode: vertical-rl; rotate: 180deg; padding: 6px 4px; font: 700 11px/1 var(--body); letter-spacing: var(--spec-tracking); text-transform: uppercase; }
+}
+@media (prefers-reduced-motion: reduce) { .crail__ink { transition: none; } }

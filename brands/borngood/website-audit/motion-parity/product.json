@@ -1,0 +1,507 @@
+{
+  "page": "product",
+  "url": "http://localhost:4327/products/fragrance-detergents/",
+  "date": "2026-11-15T20:11:16.358Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.09,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.09"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "po",
+      "desktop": 333,
+      "phone": 153,
+      "desktopVisual": 0.2823,
+      "phoneVisual": 0.1298
+    },
+    {
+      "section": "pdp",
+      "desktop": 54,
+      "phone": 57,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 48,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "reviews",
+      "desktop": 25,
+      "phone": 13,
+      "desktopVisual": 0.1288,
+      "phoneVisual": 0.1765
+    },
+    {
+      "section": "how-to-use",
+      "desktop": 16,
+      "phone": 16,
+      "desktopVisual": 0.0823,
+      "phoneVisual": 0.1472
+    },
+    {
+      "section": "ph",
+      "desktop": 15,
+      "phone": 15,
+      "desktopVisual": 0.1836,
+      "phoneVisual": 0.3251
+    },
+    {
+      "section": "ppr",
+      "desktop": 12,
+      "phone": 6,
+      "desktopVisual": 0.3635,
+      "phoneVisual": 0.2215
+    },
+    {
+      "section": "pdt",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.1828,
+      "phoneVisual": 0.1961
+    },
+    {
+      "section": "hdr",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "ph__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "po__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "pdt__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "ppr__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "pdp": 0
+        },
+        "hits": {
+          "pdp": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 901,
+        "visual": 0.1132,
+        "perSection": {
+          "pdp": 0,
+          "ph": 0.1836
+        },
+        "hits": {
+          "page": 4,
+          "hdr": 4,
+          "pdp": 5,
+          "ph__head": 3,
+          "ph": 15
+        }
+      },
+      {
+        "step": 2,
+        "y": 1802,
+        "visual": 0.033,
+        "perSection": {
+          "ph": 0,
+          "po": 0.0381
+        },
+        "hits": {
+          "page": 4,
+          "po__head": 3,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2703,
+        "visual": 0.0092,
+        "perSection": {
+          "po": 0.0092
+        },
+        "hits": {
+          "page": 4,
+          "po": 82,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 3604,
+        "visual": 0.2823,
+        "perSection": {
+          "po": 0.2823
+        },
+        "hits": {
+          "page": 4,
+          "po": 87,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 4505,
+        "visual": 0.0007,
+        "perSection": {
+          "po": 0.0009,
+          "how-to-use": 0
+        },
+        "hits": {
+          "page": 4,
+          "po": 164,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 5407,
+        "visual": 0.1356,
+        "perSection": {
+          "how-to-use": 0.0823,
+          "pdt": 0.1828
+        },
+        "hits": {
+          "page": 4,
+          "how-to-use": 16,
+          "pdt__head": 3,
+          "pdt": 6,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 6308,
+        "visual": 0,
+        "perSection": {
+          "pdt": 0
+        },
+        "hits": {
+          "page": 4,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 7209,
+        "visual": 0.1073,
+        "perSection": {
+          "pdt": 0,
+          "reviews": 0.1288
+        },
+        "hits": {
+          "page": 4,
+          "reviews": 19,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 8110,
+        "visual": 0.0208,
+        "perSection": {
+          "reviews": 0.05,
+          "pfq": 0
+        },
+        "hits": {
+          "page": 4,
+          "reviews": 6,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 9011,
+        "visual": 0.303,
+        "perSection": {
+          "pfq": 0,
+          "ppr": 0.3635
+        },
+        "hits": {
+          "page": 4,
+          "ppr__head": 3,
+          "ppr": 12,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 9912,
+        "visual": 0,
+        "perSection": {
+          "ppr": 0,
+          "prc": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4,
+          "pdp": 5
+        }
+      },
+      {
+        "step": 12,
+        "y": 10813,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4,
+          "pdp": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 200,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "pdp": 0
+        },
+        "hits": {
+          "pdp": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 882,
+        "visual": 0.0063,
+        "perSection": {
+          "pdp": 0,
+          "ph": 0.0352
+        },
+        "hits": {
+          "hdr": 4,
+          "pdp": 6
+        }
+      },
+      {
+        "step": 2,
+        "y": 1763,
+        "visual": 0.3126,
+        "perSection": {
+          "ph": 0.3251
+        },
+        "hits": {
+          "ph__head": 3,
+          "ph": 15,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2645,
+        "visual": 0.1298,
+        "perSection": {
+          "po": 0.1298
+        },
+        "hits": {
+          "po__head": 3,
+          "po": 149,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 3526,
+        "visual": 0,
+        "perSection": {
+          "po": 0
+        },
+        "hits": {
+          "po": 4,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 4408,
+        "visual": 0.0815,
+        "perSection": {
+          "po": 0,
+          "how-to-use": 0.1256
+        },
+        "hits": {
+          "how-to-use": 9,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 5290,
+        "visual": 0.1787,
+        "perSection": {
+          "how-to-use": 0.1472,
+          "pdt": 0.1961
+        },
+        "hits": {
+          "how-to-use": 7,
+          "pdt__head": 3,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 6171,
+        "visual": 0.0912,
+        "perSection": {
+          "pdt": 0.1129,
+          "reviews": 0
+        },
+        "hits": {
+          "pdt": 6,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 7053,
+        "visual": 0.1477,
+        "perSection": {
+          "reviews": 0.1765,
+          "pfq": 0
+        },
+        "hits": {
+          "reviews": 13,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 7934,
+        "visual": 0.0225,
+        "perSection": {
+          "pfq": 0,
+          "ppr": 0.085
+        },
+        "hits": {
+          "ppr__head": 3,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 8816,
+        "visual": 0.1235,
+        "perSection": {
+          "ppr": 0.2215,
+          "prc": 0
+        },
+        "hits": {
+          "ppr": 6,
+          "pdp": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 9697,
+        "visual": 0,
+        "perSection": {
+          "prc": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 7
+        }
+      },
+      {
+        "step": 12,
+        "y": 10579,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 214,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 2,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

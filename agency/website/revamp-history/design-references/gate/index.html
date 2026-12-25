@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiPreneurs Revamp Direction</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300;400&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One visual world: black page, kit mint labels, a live event colour the reader can switch. Layout: full-bleed hero, then numbered decisions, then the page map. */
+@font-face { font-family: "Clash Display"; src: url(fonts/clash-display-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url(fonts/clash-display-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #000; --plate: #101010; --line: #2A2A2A; --ink: #fff; --dim: #A3A39C; --mint: #B7E2C7;
+  --b0: #FFF3E8; --b1: #FF9A4D; --b2: #FF4A12; --b3: #E01A0F; --b4: #6E0416; --on: #000;
+  --display: "Clash Display", "Arial Black", sans-serif; --body: "Schibsted Grotesk", system-ui, sans-serif; --mono: "Martian Mono", ui-monospace, monospace;
+  --gut: clamp(18px, 4vw, 56px);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--body); }
+img { display: block; max-width: 100%; }
+.mono { font: 400 12.5px/1.5 var(--mono); letter-spacing: .02em; color: var(--mint); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+h2 { font-size: clamp(38px, 6vw, 84px); line-height: 1; letter-spacing: -.02em; }
+h3 { font-size: 22px; line-height: 1.15; font-weight: 500; }
+section { padding: clamp(56px, 8vw, 104px) var(--gut); border-top: 1px solid var(--line); }
+.lead { color: var(--dim); max-width: 60ch; margin-top: 14px; }
+.hero { position: relative; display: grid; align-content: end; min-height: min(86vh, 56vw + 220px); padding: 28px var(--gut); overflow: hidden; }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.62), transparent 62%); }
+.hero > div { position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(46px, 8.4vw, 132px); line-height: .96; max-width: 11em; letter-spacing: -.025em; margin-top: 10px; }
+.hero h1 em { font-style: normal; color: var(--b2); }
+.step { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+.step div { background: var(--plate); padding: 18px; border-top: 2px solid var(--b2); }
+.step b { display: block; font: 500 26px/1.1 var(--display); margin-bottom: 6px; }
+.step p { color: var(--dim); font-size: 15px; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+.opt { background: var(--plate); position: relative; }
+.opt.pick { outline: 2px solid var(--b2); }
+.opt img { aspect-ratio: 16/9; width: 100%; object-fit: cover; }
+.opt > div { padding: 16px; }
+.opt p { color: var(--dim); font-size: 15px; margin-top: 6px; }
+.tag { display: inline-block; background: var(--b2); color: var(--on); font: 400 11.5px/1 var(--mono); padding: 5px 7px; margin-bottom: 9px; }
+button.band { all: unset; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; background: var(--plate); position: relative; }
+button.band:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+button.band[aria-pressed="true"] { outline: 2px solid #fff; }
+.swatch { height: 280px; flex: none; position: relative; overflow: hidden; background: #fff; }
+.swatch i { position: absolute; inset: 0; }
+.swatch i + i { background: radial-gradient(130% 62% at 50% 112%, #000 58%, transparent 100%); }
+button.band > div:last-child { padding: 16px; }
+button.band p { color: var(--dim); font-size: 15px; margin-top: 6px; }
+.cta { display: inline-block; background: var(--b2); color: var(--on); font-weight: 500; padding: 13px 20px; margin-top: 24px; }
+.map { display: grid; gap: 1px; margin-top: 32px; background: var(--line); }
+.row { display: grid; grid-template-columns: 58px 1.1fr 1fr 1.5fr; gap: 16px; background: var(--bg); padding: 15px 0; align-items: baseline; }
+.row.h { color: var(--mint); font: 400 12px/1.3 var(--mono); }
+.row b { font: 500 19px/1.2 var(--display); }
+.row span { color: var(--dim); font-size: 15px; }
+.row .n { font: 400 12.5px/1.3 var(--mono); color: var(--b2); }
+.row.ch { background: var(--plate); padding: 10px 12px; font: 400 12.5px/1.3 var(--mono); color: var(--ink); display: block; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 32px; }
+.fact { background: var(--plate); padding: 18px; }
+.fact s { color: var(--dim); text-decoration-color: var(--b2); }
+.fact p { margin-top: 6px; }
+.dec { display: grid; gap: 10px; margin-top: 32px; counter-reset: d; }
+.dec li { list-style: none; display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; background: var(--plate); padding: 16px 18px; }
+.dec span { color: var(--dim); font-size: 15px; }
+.dec b { font-weight: 500; }
+@media (max-width: 780px) {
+  .opts, .step, .facts { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 34px 1fr; gap: 3px 10px; }
+  .row > :nth-child(n+3) { grid-column: 2; }
+  .row.h { display: none; }
+  .dec li { grid-template-columns: 1fr; gap: 3px; }
+  .hero { min-height: 74vh; }
+  .hero video { object-position: 74% 50%; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <video src="img/hero-day-loop-720.mp4" poster="img/monument-day.jpg" autoplay muted loop playsinline aria-label="Clouds drifting behind three chevron-shaped glass towers on a sunny headland"></video>
+  <div>
+    <p class="mono">The AiPreneurs · approved direction · hero review</p>
+    <h1>Find out where AI fits your brand.</h1>
+    <a class="cta" href="#ok">Book a free audit</a>
+  </div>
+</header>
+
+<section>
+  <p class="mono">Concept</p>
+  <h2>Three Steps Ahead</h2>
+  <p class="lead">Your logo is three forward chevrons. Each scroll pushes one giant chevron across the screen and moves the brand forward one step. No other agency can draw this hero.</p>
+  <div class="step">
+    <div><b>» Today</b><p>Daylight. What your team still does by hand.</p></div>
+    <div><b>»» Next</b><p>Golden hour. Services, process, reel.</p></div>
+    <div><b>»»» Ahead</b><p>Ember sunset. Live systems, Rohit, the audit.</p></div>
+  </div>
+</section>
+
+<section id="page">
+  <p class="mono">The page · every moment you named, in scroll order</p>
+  <h2>One landing page, plus contact</h2>
+  <div class="map">
+    <div class="row h"><div>#</div><div>Section</div><div>Learned from</div><div>What the visitor gets</div></div>
+    <div class="row"><div class="n">01</div><b>The Fill</b><span>Exo Ape preloader</span><span>Logo fills chevron by chevron, the page arrives through it. Skipped on a repeat visit.</span></div>
+    <div class="row"><div class="n">02</div><b>Three Steps hero</b><span>Exo Ape hero, Scroll cursor</span><span>Full headline over the daylight Monument. Scroll runs the day into an ember sunset, then to white.</span></div>
+    <div class="row"><div class="n">03</div><b>Ember band</b><span>Darkroom gradient</span><span>White melts into the colour, then into black. Also on phones, where Darkroom has none.</span></div>
+    <div class="row ch">» Today</div>
+    <div class="row"><div class="n">04</div><b>Beat by beat</b><span>Morningside</span><span>Four sentences, one per scroll, as the About story.</span></div>
+    <div class="row ch">»» Next</div>
+    <div class="row"><div class="n">05</div><b>The Swap</b><span>Leo9, and better</span><span>Automate, Converse, Build, Grow, Create. Word sticks left, visual swaps right inside a chevron frame.</span></div>
+    <div class="row"><div class="n">06</div><b>Spine</b><span>Wallaroo</span><span>Brand audit, scope of work, demo build, book a demo. The rail fills as you scroll.</span></div>
+    <div class="row"><div class="n">07</div><b>Made with AI reel</b><span>Exo Ape Work in Motion</span><span>Video zooms from small to full screen with Play cursor.</span></div>
+    <div class="row ch">»»» Ahead</div>
+    <div class="row"><div class="n">08</div><b>The Stack</b><span>Codilar case studies, Exo Ape View cursor</span><span>Four live systems, each slides over the last.</span></div>
+    <div class="row"><div class="n">09</div><b>Rohit rises</b><span>LeftClick layout</span><span>White section, his portrait, three-time founder, Senior PM at Microsoft (Xbox), then team and Instagram.</span></div>
+    <div class="row"><div class="n">10</div><b>FAQ</b><span>Noir &amp; Blanco, AEO plan</span><span>Direct answers, with schema for Google and AI search.</span></div>
+    <div class="row"><div class="n">11</div><b>Three-armed galaxy</b><span>Exo Ape footer</span><span>Our own revolving galaxy behind the final call to action.</span></div>
+    <div class="row"><div class="n">12</div><b>Read more</b><span>Noir &amp; Blanco</span><span>Real expandable SEO copy, a handful of links, full schema.</span></div>
+    <div class="row"><div class="n">13</div><b>Matrix footer</b><span>Schbang</span><span>Logo and AiPreneurs as a living glyph grid. Hover shows Contact us, click opens the contact page.</span></div>
+    <div class="row"><div class="n">14</div><b>Contact page</b><span>Ours</span><span>Three questions, each fills one chevron, the last opens WhatsApp prefilled.</span></div>
+  </div>
+</section>
+
+<section>
+  <p class="mono">What reverse engineering changed</p>
+  <h2>Four things were not what they looked like</h2>
+  <div class="facts">
+    <div class="fact"><h3>Exo Ape hero</h3><p><s>Moving video of a Russian monument</s></p><p>A still photo of a Venetian-style church. That keeps it fast, so ours is a still too.</p></div>
+    <div class="fact"><h3>Exo Ape galaxy</h3><p><s>Live 3D</s></p><p>A 1.08 MB, 15 second video loop. We can render our own for a similar weight.</p></div>
+    <div class="fact"><h3>LeftClick founders</h3><p><s>Animated, white background</s></p><p>No animation, and portraits on grey. The layout is useful; the motion will be ours.</p></div>
+    <div class="fact"><h3>Noir &amp; Blanco Read more</h3><p><s>Clean SEO block</s></p><p>About 150 links squeezed into a 4 px box, which looks like a link farm. We take the idea and leave the trick.</p></div>
+  </div>
+</section>
+
+<section id="ok">
+  <p class="mono">Locked with you</p>
+  <h2>What is decided</h2>
+  <ul class="dec" style="padding:0">
+    <li><b>Hero</b><span>The Monument in daylight, clouds moving.</span></li>
+    <li><b>Colour</b><span>Ember.</span></li>
+    <li><b>Headline</b><span>Find out where AI fits your brand.</span></li>
+    <li><b>Button</b><span>Book a free audit, with the demo as an offer inside the process.</span></li>
+    <li><b>Cases</b><span>AiPreneurs School named. Green Soul shown as a D2C brand.</span></li>
+    <li><b>Pages</b><span>One landing page plus contact. In the News cut for now.</span></li>
+  </ul>
+  <p class="lead">Before launch: calendar link, Rohit's high-res photo and Instagram, team names and photos, legal name.</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* #11 Final CTA (New Leaf): mist panel; the form first on phone; the SAMPLE Snapshot beside it on desktop. */
+.wl__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.wl__main { display: flex; flex-direction: column; }
+.wl__h { font: 750 40px/1.02 var(--display); letter-spacing: -0.03em; color: var(--ink); }
+.wl__tag { margin-top: 12px; font-size: var(--fs-body); line-height: 1.45; color: var(--ink-soft); }
+.wl__slot { margin-top: 22px; }
+.wl__slot[hidden] { display: none; }
+.wl__form { display: grid; gap: 8px; margin-top: 22px; }
+.wl__label { font: 600 15px/1.2 var(--body); color: var(--ink); }
+.wl__row { display: grid; gap: 10px; }
+.wl__input {
+  height: 52px; padding: 0 16px; border-radius: var(--r-md); border: 1.5px solid var(--ink-soft); background: var(--page);
+  font: 400 16px/1 var(--body); color: var(--ink); min-width: 0;
+}
+.wl__input::placeholder { color: var(--ink-soft); opacity: 1; }
+.wl__input:focus { outline: none; border-color: var(--ink); box-shadow: var(--ring); }
+.wl__input[aria-invalid="true"] { border-color: var(--needs); }
+.wl__submit { width: 100%; }
+.wl__lbl { display: inline-flex; align-items: center; gap: 10px; }
+.wl__lbl svg:not(.btn__leaf) { width: 16px; height: 16px; color: var(--sprout); }
+.wl__err { font: 500 14px/1.3 var(--body); color: var(--needs); }
+.wl__err:empty { display: none; }
+.wl__consent { margin-top: 12px; }
+.wl__consent .needs-input { font-size: 14px; }
+.wl__note { margin-top: 8px; font: 400 14px/1.45 var(--body); color: var(--ink-soft); }
+.wl__checks { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.wl__checks li { display: flex; align-items: center; gap: 10px; font: 500 16px/1.3 var(--body); color: var(--ink); }
+.wl__snap { padding: 18px 18px 20px; }
+.wl__st { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font: 400 14px/1.3 var(--body); color: var(--ink-soft); }
+.wl__st b { font-weight: 600; color: var(--ink); }
+.wl__rows { display: grid; gap: 2px; margin: 10px 0 16px; }
+.wl__r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.wl__r dt { font: 500 15px/1.3 var(--body); color: var(--ink-soft); }
+.wl__r dd { margin: 0; }
+/* L10: Funnel Display 600 with tabular numerals, in a fixed box (the count-up never shifts anything). */
+.wl__n { display: inline-block; min-width: 4.6ch; text-align: right; font: 600 26px/1.1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: var(--ink); }
+/* H3: "Create Flow" is the mock app's own control, not a page button: 34 px, mist, ink text, no leaf, aria-hidden. */
+.wl__flow { display: inline-grid; place-items: center; height: 34px; padding: 0 14px; border-radius: var(--r-sm); background: var(--mist); border: 1.5px solid var(--line); color: var(--ink); font: 500 14px/1 var(--body); cursor: default; }
+.wl__ok { display: flex; align-items: center; gap: 8px; font: 600 16px/1.3 var(--body); color: var(--ink); }
+.wl__ok[hidden] { display: none; }
+.wl__ok svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--sprout); color: var(--ink); }
+/* M6: after joining, the button is secondary ("Change email"); the one solid ask on screen is gone. */
+.wl .wl__submit--alt { background: var(--page); color: var(--ink); border: 1.5px solid var(--ink); }
+@media (hover: hover) { .wl .wl__submit--alt:hover { background: var(--mist); border-color: var(--ink); } }
+
+@media (min-width: 768px) {
+  .wl__h { font-size: 56px; }
+  .wl__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .wl__submit { width: auto; }
+  .wl__checks { grid-auto-flow: column; justify-content: start; gap: 22px; }
+  .wl__snap { max-width: 520px; padding: 24px 26px 26px; }
+  .wl__n { font-size: 32px; }
+}
+@media (min-width: 1024px) {
+  .wl__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 72px; align-items: center; }
+  .wl__h { font-size: clamp(56px, 5vw, 72px); }
+  /* Desktop order: heading, tagline, check row, then the form. */
+  .wl__checks { order: 1; margin-top: 24px; }
+  .wl__slot { order: 2; }
+  .wl__form { order: 3; margin-top: 28px; }
+  .wl__consent { order: 4; }
+  .wl__note { order: 5; }
+  .wl__snap { justify-self: end; width: 100%; }
+}

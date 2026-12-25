@@ -1,0 +1,339 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-29T23:01:19.030Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Holiday homes in Dubai, looked after by hoteliers\" at 96 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"See all 56 priced homes in Dubai →\" at 1317 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Privacy↗\" (a fixed strip, not a named buy bar)"
+    },
+    {
+      "item": "S7·P18",
+      "ok": true,
+      "text": "foot at 390x664: top of page consent 600-664 · mid-page consent 600-664 (overlap 0 px, stack 64 px tall)"
+    },
+    {
+      "item": "S7·P18",
+      "ok": true,
+      "text": "foot at 390x844: top of page consent 780-844 · mid-page consent 780-844 (overlap 0 px, stack 64 px tall)"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "no [data-add] button on this page"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "116 tracked elements, 32 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 7515,
+    "screens": 8.9,
+    "overflow": false,
+    "h1": {
+      "text": "Holiday homes in Dubai, looked after by hoteliers",
+      "y": 96,
+      "h": 64,
+      "w": 390
+    },
+    "price": {
+      "text": "AED 1,912",
+      "y": 709,
+      "h": 38,
+      "w": 164
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "See all 56 priced homes in Dubai →",
+      "y": 1317,
+      "h": 44,
+      "w": 273
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 46,
+    "tracked": {
+      "count": 116,
+      "events": [
+        "announce_cancellation",
+        "menu_dubai",
+        "menu_riyadh",
+        "menu_munich",
+        "menu_help_and_faq",
+        "menu_list_your_property",
+        "menu_about",
+        "menu_manage_my_booking",
+        "menu_whatsapp",
+        "header_whatsapp",
+        "header_stay",
+        "home_window_open",
+        "home_dates_open",
+        "home_hero_search",
+        "home_hero_whatsapp",
+        "home_chip_area",
+        "home_pill_dates",
+        "home_pill_search",
+        "home_card_open",
+        "home_rail_see_all",
+        "home_door_open",
+        "home_review_open",
+        "home_faq_open",
+        "home_ask_whatsapp",
+        "home_owner_open",
+        "home_closing_search",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_link",
+        "consent_privacy",
+        "consent_essential",
+        "consent_all"
+      ]
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "stack": {
+      "664": {
+        "top": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 600,
+              "bottom": 664,
+              "h": 64
+            }
+          ],
+          "stackTop": 600,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        },
+        "mid": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 600,
+              "bottom": 664,
+              "h": 64
+            }
+          ],
+          "stackTop": 600,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        }
+      },
+      "844": {
+        "top": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 780,
+              "bottom": 844,
+              "h": 64
+            }
+          ],
+          "stackTop": 780,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        },
+        "mid": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 780,
+              "bottom": 844,
+              "h": 64
+            }
+          ],
+          "stackTop": 780,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        }
+      }
+    },
+    "sticky": {
+      "text": "Privacy↗",
+      "h": 64,
+      "named": false,
+      "bottom": 844,
+      "top": 780
+    },
+    "bag": {
+      "tried": false
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 9592,
+    "screens": 10.7,
+    "overflow": false,
+    "h1": {
+      "text": "Holiday homes in Dubai, looked after by hoteliers",
+      "y": 92,
+      "h": 282,
+      "w": 605
+    },
+    "price": {
+      "text": "AED 1,912",
+      "y": 1209,
+      "h": 20,
+      "w": 419
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "See all 56 priced homes in Dubai →",
+      "y": 1759,
+      "h": 44,
+      "w": 273
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 15,
+      "worst": [
+        {
+          "text": "Homes in Dubai",
+          "y": 9109,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Homes in Riyadh ↗",
+          "y": 9143,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Homes in Munich ↗",
+          "y": 9177,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Manage my booking ↗",
+          "y": 9211,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Help centre ↗",
+          "y": 9245,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "FAQ ↗",
+          "y": 9279,
+          "h": 34,
+          "w": 309
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 46,
+    "tracked": {
+      "count": 116,
+      "events": [
+        "announce_cancellation",
+        "menu_dubai",
+        "menu_riyadh",
+        "menu_munich",
+        "menu_help_and_faq",
+        "menu_list_your_property",
+        "menu_about",
+        "menu_manage_my_booking",
+        "menu_whatsapp",
+        "header_whatsapp",
+        "header_stay",
+        "home_window_open",
+        "home_dates_open",
+        "home_hero_search",
+        "home_hero_whatsapp",
+        "home_chip_area",
+        "home_pill_dates",
+        "home_pill_search",
+        "home_card_open",
+        "home_rail_see_all",
+        "home_door_open",
+        "home_review_open",
+        "home_faq_open",
+        "home_ask_whatsapp",
+        "home_owner_open",
+        "home_closing_search",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_link",
+        "consent_privacy",
+        "consent_essential",
+        "consent_all"
+      ]
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

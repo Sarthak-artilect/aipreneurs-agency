@@ -1,0 +1,111 @@
+/* Header · Seven Swipes. White glass bar, the real black wordmark, ink tabs; the active tab carries a pink swipe.
+   Fixed (so hide/show is a transform, never a reflow); #header-root reserves --hdr-h in base.css. */
+.hdr {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
+  background: var(--paper);
+  transition: transform 360ms var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.hdr.is-scrolled { transform: translateY(calc(-1 * var(--offer-h))); box-shadow: 0 1px 0 var(--line); }
+.hdr.is-hidden { transform: translateY(-100%); }
+
+/* Offer line: static, one rule, reserved height (2 lines on phones) */
+.hdr__offer {
+  height: var(--offer-h); display: grid; place-items: center; padding: 0 var(--gutter);
+  background: var(--ink); color: var(--paper); text-align: center;
+  font: 600 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.01em;
+}
+.hdr__offer-in { display: block; max-width: 34ch; }
+.hdr__cod { display: none; }
+@media (min-width: 768px) {
+  .hdr__offer-in { max-width: none; }
+  .hdr__cod { display: inline; color: color-mix(in oklab, var(--paper) 78%, transparent); }
+}
+
+.hdr__row {
+  height: var(--hdr-row); max-width: var(--max); margin-inline: auto;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-4);
+  padding-inline: var(--gutter) calc(var(--gutter) - 8px);
+}
+.hdr__logo { display: block; padding: 6px 0; }
+.hdr__logo img { width: auto; height: 34px; }
+@media (min-width: 768px) { .hdr__logo img { height: 42px; } }
+
+.hdr__nav { display: none; justify-self: center; }
+.hdr__nav ul { display: flex; gap: clamp(4px, 1.2vw, 18px); margin: 0; padding: 0; }
+.hdr__tab {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3);
+  font: 600 var(--fs-base)/1 var(--body); color: var(--ink);
+}
+.hdr__tab::after {
+  content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: 6px; height: 4px; border-radius: 4px;
+  background: var(--tint, var(--pink)); transform: scaleX(0); transform-origin: left center;
+  transition: transform 420ms var(--ease-swipe);
+}
+.hdr__tab:hover::after, .hdr__tab:focus-visible::after, .hdr__tab[aria-current="page"]::after { transform: scaleX(1); }
+.hdr__tab[aria-current="page"]::after { background: var(--pink); }
+.hdr__tab[data-unbuilt] { text-decoration: none; }
+@media (min-width: 1024px) { .hdr__nav { display: block; } }
+
+.hdr__tools { display: flex; align-items: center; justify-self: end; gap: 2px; }
+.hdr__account { display: none; }
+@media (min-width: 768px) { .hdr__account { display: inline-grid; } }
+.hdr__count {
+  position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--pink); color: var(--paper); font: 700 12px/18px var(--body); text-align: center; font-variant-numeric: tabular-nums;
+}
+.hdr__count[hidden] { display: none; }
+.hdr__count.is-bump { animation: hdr-bump 320ms var(--ease-out); }
+@keyframes hdr-bump { 40% { transform: scale(1.3); } }
+
+/* Phone bottom tab bar: six tabs sized to their labels, 14 px text, 44 px targets, each with a little shade swipe */
+.tabbar {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-nav);
+  background: var(--glass); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform 300ms var(--ease-out);
+}
+.tabbar ul { display: flex; justify-content: space-between; height: var(--tabbar-h); margin: 0; padding: 0 6px; }
+.tabbar li { display: flex; }
+.tabbar__a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  min-width: 44px; padding: 0 6px; color: var(--ink-soft);
+  font: 600 var(--fs-xs)/1 var(--body); white-space: nowrap; text-decoration: none !important;
+}
+.tabbar__swipe { width: 26px; height: 9px; overflow: visible; }
+.tabbar__swipe path { stroke: var(--tint); stroke-width: 3.5px; stroke-linecap: round; opacity: 0.5; transition: opacity var(--t-fast) var(--ease-out), stroke-width var(--t-fast) var(--ease-out); }
+.tabbar__a[aria-current="page"] { color: var(--ink); }
+.tabbar__a[aria-current="page"] .tabbar__swipe path, .tabbar__a:active .tabbar__swipe path { opacity: 1; stroke-width: 5px; }
+html.nav-hidden .tabbar { transform: translateY(105%); }
+/* When both bottom bars are up (scrolling back up), the buy bar sits on the tab bar */
+html.sbar-on:not(.nav-hidden) .sbar { translate: 0 calc(-1 * (var(--tabbar-h) + env(safe-area-inset-bottom))); }
+@media (min-width: 768px) { .tabbar { display: none; } }
+
+/* Search dialog (search.js): a sheet from the top */
+.search { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.search[hidden] { display: none; }
+.search__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 30%, transparent); opacity: 0; transition: opacity 240ms var(--ease-out); }
+.search__panel {
+  position: relative; max-width: 760px; margin: 0 auto; max-height: 86svh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); border-radius: 0 0 20px 20px; padding: var(--s-3) var(--gutter) var(--s-5);
+  transform: translateY(-24px); opacity: 0; transition: transform 260ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+.search.is-open .search__scrim { opacity: 1; }
+.search.is-open .search__panel { transform: none; opacity: 1; }
+.search__form { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-2); }
+.search__input {
+  width: 100%; min-height: 52px; padding: 0 var(--s-4); border: 1.5px solid var(--ink); border-radius: var(--radius-pill);
+  background: var(--paper); font: 500 var(--fs-base)/1 var(--body);
+}
+.search__input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.search__status { padding: var(--s-3) var(--s-2) var(--s-2); }
+.search__list { margin: 0; padding: 0; display: grid; }
+.search__list.is-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.search__chip { min-height: 44px; padding: 0 var(--s-4); border-radius: var(--radius-pill); background: var(--blush); font: 600 var(--fs-sm)/1 var(--body); }
+.search__chip:hover { background: color-mix(in oklab, var(--pink) 14%, var(--paper)); }
+.search__hit { display: grid; gap: 4px; padding: var(--s-3) var(--s-2); border-bottom: 1px solid var(--line); text-decoration: none !important; border-radius: var(--radius-sm); }
+.search__hit:hover { background: var(--blush); }
+.search__name { font: 600 var(--fs-base)/1.3 var(--body); }
+.search__meta { font-size: var(--fs-sm); color: var(--ink-soft); }
+.search__meta .price { font-size: var(--fs-base); color: var(--ink); }
+.search__out { color: var(--pink-deep); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .hdr, .tabbar, .search__panel, .search__scrim { transition: none !important; } }

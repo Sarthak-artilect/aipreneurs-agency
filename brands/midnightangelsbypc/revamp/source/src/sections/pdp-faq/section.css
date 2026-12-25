@@ -1,0 +1,4 @@
+/* Product §10: the FAQ look comes from home-faq/section.css (imported by pages/product.js). */
+.pdp-faq { padding-block: var(--s-6); }
+/* Inline answer link ("this link"): a 44 px tap target without opening up the line. */
+.pdp-faq .faq__a a { display: inline-block; padding-block: 13px; margin-block: -13px; font-weight: 600; }

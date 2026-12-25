@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Kritika Khurana Jewels · website audit · The AiPreneurs</title><style>/* The detailed audit page: one web page per brand, linked from slides 3 and 6 of the deck for a founder who wants to read more.
+   Read on a phone first (it is opened from a message), in the same house style as the deck. Written by engine/tools/outreach.js. */
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-medium.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-semibold.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(assets/schibsted-grotesk-latin.woff2) format("woff2"); font-weight: 400 800; }
+:root {
+  --paper: #FAFAF6; --paper-2: #F0F2EC; --ink: #0E1411; --ink-2: #4A544E; --mute: #6F7973; --line: #D9DED8;
+  --green: #007049; --mint: #B7E2C7; --mint-2: #E4F3EA; --flag: #B3261E; --flag-bg: #FBE9E7;
+  --display: "Clash Display", "Schibsted Grotesk", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--green); font-weight: 700; text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(36px, 7vw, 68px); margin-top: 14px; }
+h2 { font-size: clamp(27px, 4.4vw, 42px); margin-top: 10px; }
+h3 { font-size: 20px; line-height: 1.2; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.lede { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.45; color: var(--ink-2); margin-top: 16px; max-width: 760px; }
+.ph { background: var(--flag-bg); color: var(--flag); border: 1.5px dashed var(--flag); padding: 0 6px; font-weight: 600; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1.5px solid var(--line); font-size: 14px; color: var(--mute); }
+.top img { height: 26px; display: block; }
+.hero { padding: 44px 0 8px; }
+section { padding: 44px 0 0; }
+
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 24px; }
+.numc { background: #fff; border: 1.5px solid var(--line); padding: 20px 20px 22px; }
+.numc small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.numc b { display: block; font-family: var(--display); font-weight: 600; font-size: 46px; line-height: 1; margin-top: 10px; }
+.numc h3 { margin-top: 12px; }
+.numc p { color: var(--ink-2); margin-top: 6px; font-size: 16px; }
+
+.screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 16px; margin-top: 24px; }
+.screen .phone { width: 100%; max-width: 250px; aspect-ratio: 390 / 844; border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; }
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.screen h3 { margin-top: 12px; font-size: 18px; }
+.screen p { font-size: 15px; color: var(--flag); font-weight: 600; margin-top: 4px; line-height: 1.35; }
+
+.probs { margin-top: 22px; border-top: 2px solid var(--ink); }
+.prob { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.prob .n { font-family: var(--display); font-weight: 600; font-size: 22px; color: var(--mute); }
+.prob h3 { font-size: 19px; }
+.prob .why { grid-column: 2; color: var(--ink-2); }
+.prob .fix { grid-column: 2; margin-top: 6px; font-size: 15.5px; }
+.prob .fix b { display: inline-block; background: var(--mint-2); color: var(--green); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; margin-right: 6px; }
+@media (min-width: 860px) { .prob { grid-template-columns: 44px 1fr 1fr 1fr; align-items: start; } .prob .why, .prob .fix { grid-column: auto; margin-top: 0; } }
+
+.tablewrap { overflow-x: auto; margin-top: 22px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 16px; }
+th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding: 0 16px 10px 0; border-bottom: 2px solid var(--ink); }
+td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 700; }
+td .was { color: var(--flag); font-weight: 600; }
+@media (max-width: 700px) { /* on a phone each measure becomes a small card: no sideways scroll */
+  table { min-width: 0; } tr:first-child { display: none; } tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  td { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border: 0; } td:first-child { display: block; font-size: 17px; padding-bottom: 6px; }
+  td[data-col]::before { content: attr(data-col); color: var(--mute); }
+}
+td .now { color: var(--green); font-weight: 700; }
+
+.pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 22px; }
+.pagec { display: block; background: #fff; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink); }
+.pagec img { display: block; width: 100%; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; border-bottom: 1.5px solid var(--line); }
+.pagec div { padding: 14px 16px 16px; }
+.pagec small { display: block; color: var(--green); font-weight: 700; margin-top: 4px; word-break: break-word; }
+
+.cta { margin-top: 48px; background: var(--ink); color: var(--paper); padding: 34px 24px; }
+.cta h2 { margin: 0; }
+.cta p { color: #C9D1CB; margin-top: 10px; }
+.cta .who { margin-top: 18px; display: grid; gap: 4px; font-weight: 600; }
+.cta a { color: var(--mint); }
+footer { padding: 26px 0 60px; font-size: 13.5px; color: var(--mute); }
+</style></head><body><div class="wrap">
+  <div class="top"><img src="assets/logo-primary-horizontal-green.svg" alt="The AiPreneurs"><span>Website audit · November 2026</span></div>
+  <div class="hero"><div class="eyebrow">Kritika Khurana Jewels · kritikakhuranajewels.in</div><h1>On a phone, the store hides the jewellery.</h1><p class="lede">Your pieces and photography look like a fashion label. The product is not the problem. We looked at your home page, the Luna collection and the Medusa product page as a shopper on a phone would, on 29 November 2026.</p>
+    <div class="nums"><div class="numc"><small>Home</small><h3>Opens on a video, with no shop button.</h3><p>Screen one: a video, your logo and the menu. No shop button.</p></div><div class="numc"><small>Medusa</small><h3>Can't find the Add to Cart button.</h3><p>On Medusa, Eris and Cleo, Add to cart is 1.8 to 1.9 screens down.</p></div><div class="numc"><small>Medusa</small><h3>Free shipping and repairs never show at the button.</h3><p>On all three, free repairs sit 3.3 to 3.4 screens down. Free shipping: not shown.</p></div></div></div>
+  <section><div class="eyebrow">On a phone</div><h2>What a shopper sees today</h2>
+    <div class="screens"><div class="screen"><div class="phone"><img src="img/audit-1.jpg" alt=""></div><h3>Home</h3><p>A video, three seconds after the tap. Your tagline is in the bar at the top; there is no headline and no shop button.</p></div><div class="screen"><div class="phone"><img src="img/audit-2.jpg" alt=""></div><h3>Medusa</h3><p>The first screen. The price is at the bottom edge and there is no Add to cart.</p></div><div class="screen"><div class="phone"><img src="img/audit-3.jpg" alt=""></div><h3>Medusa, at the button</h3><p>Add to cart, 1.8 screens down. Free shipping and free repairs are not beside it.</p></div><div class="screen"><div class="phone"><img src="img/audit-4.jpg" alt=""></div><h3>Luna</h3><p>A grid with no title. The page never says “Luna”.</p></div></div></section>
+  <section><div class="eyebrow">The problems</div><h2>The 6 problems that cost the most orders</h2>
+    <div class="probs"><div class="prob"><div class="n">01</div><h3>The home page opens on a video with no headline and no shop button</h3><p class="why">A new visitor has to open the menu or scroll to start shopping.</p><p class="fix"><b>In the new store</b>Your tagline as a live headline, with Shop Solaris and Shop Luna on the first screen.</p></div><div class="prob"><div class="n">02</div><h3>Add to cart is 1.8 to 1.9 screens down on Medusa, Eris and Cleo, below the description</h3><p class="why">A shopper who wants the piece has to scroll past the description to buy it.</p><p class="fix"><b>In the new store</b>Name, price and Add to bag on the first screen.</p></div><div class="prob"><div class="n">03</div><h3>Free repairs first appear 3.3 screens down on those three pages, and free shipping is not shown on them</h3><p class="why">Your strongest reasons to buy are not there when a shopper decides.</p><p class="fix"><b>In the new store</b>Free shipping, dispatch time and free repairs listed right under the buy button, and in a strip at the top of every page.</p></div><div class="prob"><div class="n">04</div><h3>The home page weighs about 55 MB on a phone, most of it one video</h3><p class="why">On mobile data that is slow and costly before a single piece shows.</p><p class="fix"><b>In the new store</b>The new home page weighs 1.1 MB.</p></div><div class="prob"><div class="n">05</div><h3>Luna is a grid with no title: the page never says “Luna”</h3><p class="why">Your strongest creative idea, two collections as two skies, is invisible.</p><p class="fix"><b>In the new store</b>Luna and Solaris each open with their own name and count, and the home page is built around the two.</p></div><div class="prob"><div class="n">06</div><h3>No reviews, ratings or customer photos on the product page</h3><p class="why">Nothing shows that other women bought and loved a piece.</p><p class="fix"><b>In the new store</b>A reviews block is built and stays empty until you have real reviews. Nothing is invented.</p></div></div></section>
+  <section><div class="eyebrow">Measured the same way</div><h2>Today → the new store</h2>
+    <div class="tablewrap"><table><tr><th>On a phone</th><th>Today → the preview</th></tr><tr><td>Shop buttons on the home page's first screen</td><td data-col="Today → the preview"><span class="was">None</span> → <span class="now">Two</span></td></tr><tr><td>Add to cart on Medusa</td><td data-col="Today → the preview"><span class="was">1.8 screens down</span> → <span class="now">First screen</span></td></tr><tr><td>Free repairs on Medusa</td><td data-col="Today → the preview"><span class="was">3.3 screens down</span> → <span class="now">At the button</span></td></tr><tr><td>Home page weight on a phone</td><td data-col="Today → the preview"><span class="was">55 MB</span> → <span class="now">1.1 MB</span></td></tr><tr><td>Google speed score, home page</td><td data-col="Today → the preview"><span class="was">52 to 72</span> → <span class="now">89 to 93</span></td></tr></table></div></section>
+  <section><div class="eyebrow">Already built</div><h2>See the new store, page by page</h2>
+    <div class="pages"><a class="pagec" href="https://kk-revamp-preview.vercel.app/"><img src="img/card-home.jpg" alt=""><div><h3>Home</h3><small>kk-revamp-preview.vercel.app</small></div></a><a class="pagec" href="https://kk-revamp-preview.vercel.app/collections/luna/"><img src="img/card-collection.jpg" alt=""><div><h3>Luna</h3><small>kk-revamp-preview.vercel.app/collections/luna</small></div></a><a class="pagec" href="https://kk-revamp-preview.vercel.app/products/medusa/"><img src="img/card-product.jpg" alt=""><div><h3>Medusa</h3><small>kk-revamp-preview.vercel.app/products/medusa</small></div></a></div></section>
+  <div class="cta"><h2>Let’s build this together.</h2><p>A free 30-minute call: we walk you through the thinking.</p>
+    <div class="who"><span><a class="pl" href="https://www.instagram.com/rohitkhatri.ai/">Rohit Khatri</a>, The AiPreneurs</span><span>+91 96677 52043 · <a href="mailto:tech@theaipreneurs.com">tech@theaipreneurs.com</a></span></div></div>
+  <footer>Measured on 29 Nov 2026 on a phone-size screen (390 × 844): kritikakhuranajewels.in against the preview at kk-revamp-preview.vercel.app. Positions were read from the pages themselves, on Medusa, Eris and Cleo; weight and speed score are from Lighthouse 12.8.2 on its phone profile, two runs each. The preview carries none of your apps or tracking tags; the real store adds those back. On 11 Nov a sign-up form opened within six seconds on every page; on 29 Nov it no longer appeared, so it is not listed. We won’t quote a sales uplift before a test runs. This page is private and not indexed.</footer>
+</div></body></html>

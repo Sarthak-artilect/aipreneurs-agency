@@ -1,0 +1,178 @@
+/* Product main: breadcrumb, gallery, buy block, zoom dialog. Phone first: the first 844 px hold the name, reviews,
+   price, quantity + Add to bag, Buy now and the policy line (CRO-SPEC §5). Tokens only. Inlined into the product
+   page's HTML (src/pages/product.js head, styles/sections.js PAGE_ONLY). */
+
+/* ---------- Breadcrumb: one line, the product name truncated ---------- */
+.pcrumb ol { display: flex; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; font: 400 var(--fs-xs)/28px var(--body); color: var(--ink-soft); white-space: nowrap; }
+.pcrumb li { flex: none; display: inline-flex; align-items: center; }
+.pcrumb li + li::before { content: "/"; margin: 0 .5em; }
+.pcrumb .pcrumb__last { flex: 1 1 auto; min-width: 0; }
+.pcrumb__last span { overflow: hidden; text-overflow: ellipsis; }
+.pcrumb a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -8px; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+
+/* ---------- Layout: phones stack gallery → buy block → handmade note; ≥ 768 two columns ---------- */
+.pdp__grid { display: flex; flex-direction: column; }
+
+/* ---------- Gallery ---------- */
+.gal { --gal-h: clamp(220px, calc(100svh - 532px), 312px); position: relative; }
+.gal__stage { position: relative; margin-inline: calc(-1 * var(--gutter)); background: var(--jute); }
+.gal__rail {
+  position: relative; display: flex; height: var(--gal-h); margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.gal__rail::-webkit-scrollbar { display: none; }
+.gal__rail:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.gal__slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: var(--jute) var(--lqip, none) center / cover no-repeat; }
+.gal__zoom { display: block; width: 100%; height: 100%; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.gal__zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.gal__zoom > picture { display: block; width: 100%; height: 100%; }
+.gal__img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+/* White-ground shots and the measured drawing: shown whole, their white melted into the jute well (never on photos). */
+.gal__slide--contain .gal__img { object-fit: contain; mix-blend-mode: multiply; }
+/* The card photo on the collection grows into this one (cross-document View Transition, base.css). */
+.gal__slide:first-child .gal__img { view-transition-name: pdp-photo; }
+
+/* The stall tag: collection membership, then the spec's own words (phones: the first part only). */
+.gal__tag { position: absolute; left: var(--gutter); bottom: 2px; z-index: 2; display: flex; align-items: center; max-width: calc(100% - 2 * var(--gutter)); margin: 0; pointer-events: none; }
+.gal__maker { display: inline-flex; align-items: center; min-height: var(--tap); pointer-events: auto; }
+.gal__tag-a { padding: 3px 8px; background: var(--kraft); color: var(--ink); border-radius: 2px; font: 400 var(--fs-xs)/1.25 var(--mono); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; transition: background-color var(--t-fast) var(--ease-out); }
+.gal__maker:hover .gal__tag-a { background: var(--haldi); }
+.gal__tag-b { display: none; }
+.gal__tp { white-space: nowrap; } /* each part of the stall tag stays whole; it wraps only at the space before a part */
+
+/* Dots + count under the photo (phones); thumbnails and arrows ≥ 768. */
+.gal__meta { position: relative; display: flex; align-items: center; justify-content: center; height: 22px; }
+.gal__dots { display: flex; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.gal__dots li { width: 6px; height: 6px; border-radius: 50%; background: var(--plaster); transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.gal__dots li.is-on { background: var(--sheesham); transform: scale(1.3); }
+.gal__count { position: absolute; right: 0; top: 0; font: 400 var(--fs-xs)/22px var(--mono); color: var(--ink-soft); }
+.gal__thumbs, .gal__arrow { display: none; }
+
+/* ---------- Buy block ---------- */
+.buy { display: flex; flex-direction: column; margin-top: 6px; }
+.buy__h { font: 600 28px/1.1 var(--display); letter-spacing: -.01em; }
+.buy__meta { margin-top: 4px; font: 400 var(--fs-sm)/22px var(--body); }
+.buy__rev { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -11px; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.buy__prow { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--s-3); margin-top: 6px; }
+.buy__price { font: 600 26px/1.2 var(--body); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
+.buy__tax { font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); }
+.buy__sku { margin-left: auto; font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .02em; color: var(--ink-soft); }
+.buy__row { display: flex; gap: var(--s-2); margin-top: 10px; }
+.buy__qty { flex: none; }
+.buy__qty .qty__b { height: 50px; }
+.buy__qty .qty__n { line-height: 50px; }
+.buy__add { flex: 1 1 auto; min-height: 52px; padding-inline: var(--s-4); }
+.buy__now { margin-top: 8px; }
+.buy__policy { margin-top: 8px; }
+
+.dlv { display: grid; gap: var(--s-2); margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.dlv__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font: 600 var(--fs-sm)/1.4 var(--body); }
+.dlv__form { display: grid; gap: 6px; }
+.dlv__label { font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.dlv__row { display: flex; gap: var(--s-2); }
+.dlv__in { flex: 1 1 auto; min-width: 0; height: var(--btn-h); padding: 0 var(--s-3); border: 1.5px solid var(--line); border-radius: var(--radius-card); background: var(--white); font: 400 var(--fs-base)/1 var(--body); letter-spacing: .08em; }
+.dlv__in::placeholder { color: var(--ink-soft); letter-spacing: 0; }
+.dlv__in:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+.dlv__btn { flex: none; }
+.dlv__out { font: 400 var(--fs-xs)/1.45 var(--body); color: var(--ink); }
+.dlv__out:empty { display: none; }
+.buy .pay-marks { margin-top: var(--s-4); }
+.buy__help { display: grid; margin-top: var(--s-3); font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); }
+.buy__help p { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.buy__wa { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); color: var(--lane-deep); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.buy__wa svg { width: 20px; height: 20px; flex: none; }
+.buy__share { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: 0 var(--s-1); font: 600 var(--fs-sm)/1 var(--body); color: var(--ink); text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+
+/* The handmade line: under the buy block on phones, under the gallery ≥ 768. */
+.pdp__note { order: 3; display: flex; align-items: baseline; gap: var(--s-2); margin-top: var(--s-4); font: 400 var(--fs-sm)/1.45 var(--body); color: var(--ink-soft); }
+.pdp__mark { flex: none; width: 14px; height: 2px; background: var(--lane-dash-x); background-size: 14px 2px; transform: translateY(-4px); }
+
+@media (max-width: 379px) {
+  .buy__h { font-size: 26px; }
+  .buy__add { padding-inline: var(--s-3); }
+}
+
+/* ---------- ≥ 768: two columns, a square stage with arrows and thumbnails ---------- */
+@media (min-width: 768px) {
+  /* The stage is a square that fits the screen's height; the buy column sits beside it (≤ 560 px) and the pair is
+     centred, so no empty gutter opens between them on wide screens. */
+  .pdp { --stage: min(calc(100vh - 250px), 680px, 52vw); }
+  .buy__add { white-space: nowrap; }
+  .pdp__grid {
+    display: grid; grid-template-columns: var(--stage) minmax(0, 560px); grid-template-areas: "gal buy" "note buy";
+    grid-template-rows: auto 1fr; gap: 0 clamp(32px, 4.4vw, 64px); justify-content: center; align-items: start; margin-top: var(--s-2);
+  }
+  .gal { grid-area: gal; }
+  .gal__stage { width: var(--stage); aspect-ratio: 1; margin: 0; border-radius: var(--radius-card); overflow: hidden; }
+  .gal__rail { height: 100%; }
+  .gal__meta { display: none; }
+  .gal__tag { left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 0 10px; background: var(--kraft); border-radius: 2px; font: 400 var(--fs-xs)/1.25 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+  .gal__tag-a { padding: 0; background: none; }
+  .gal__maker { flex: none; }
+  .gal__tag { flex-wrap: wrap; }
+  .gal__tag-b { display: inline; min-width: 0; padding-block: 6px; }
+  .gal__maker:hover .gal__tag-a { background: none; text-decoration: underline; text-underline-offset: .2em; }
+  .gal__arrow {
+    position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: var(--tap); height: var(--tap);
+    border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--chuna); color: var(--ink);
+    transform: translateY(-50%); transition: opacity var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+  }
+  .gal__arrow:hover { background: var(--white); }
+  .gal__arrow--prev { left: 12px; }
+  .gal__arrow--prev svg { transform: rotate(180deg); }
+  .gal__arrow--next { right: 12px; }
+  .gal__arrow:disabled { opacity: 0; pointer-events: none; }
+  .gal__thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(44px, (100% - 56px) / 8), 1fr)); gap: 8px; width: var(--stage); margin: 12px 0 0; padding: 0; list-style: none; }
+  .gal__thumb { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border: 1.5px solid transparent; border-radius: 4px; background: var(--jute); transition: border-color var(--t-fast) var(--ease-out); }
+  .gal__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .gal__thumb--white img { mix-blend-mode: multiply; }
+  .gal__thumb:hover { border-color: var(--plaster); }
+  .gal__thumb[aria-current="true"] { border-color: var(--sheesham); }
+  .buy { grid-area: buy; margin-top: 0; padding-top: var(--s-1); }
+  .buy__h { font-size: clamp(30px, 1.5vw + 16px, 44px); line-height: 1.08; }
+  .buy__meta { margin-top: var(--s-3); }
+  .buy__prow { margin-top: var(--s-3); }
+  .buy__price { font-size: 30px; }
+  .buy__row { margin-top: var(--s-4); }
+  .buy__now { margin-top: var(--s-2); }
+  .buy__policy { margin-top: var(--s-3); }
+  .pdp__note { grid-area: note; order: 0; max-width: 62ch; margin-top: var(--s-3); }
+}
+/* Tablets: a smaller stage, so the buy column keeps "Add to bag · ₹999" on one line beside the quantity. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pdp { --stage: min(calc(100vh - 250px), 44vw); }
+  .buy__add { padding-inline: var(--s-3); }
+  /* The stall tag's first part only, as on phones (the full strip wrapped to five lines on the 338 px stage). */
+  .gal__tag { padding: 0; background: none; }
+  .gal__tag-a { padding: 3px 8px; background: var(--kraft); }
+  .gal__tag-b { display: none; }
+.gal__tp { white-space: nowrap; } /* each part of the stall tag stays whole; it wraps only at the space before a part */
+}
+/* 1024–1679: the stage is ≤ 600 px, where the full strip wrapped raggedly (1366, 1440): "In Azaad Ji's collection ·
+   Sheesham wood" only. Handcrafted and Made in India are in the highlights and the specifications. */
+@media (min-width: 1024px) and (max-width: 1679px) {
+  .gal__tp ~ .gal__tp { display: none; }
+}
+/* Short laptops (≤ 800 px tall: 1440 × 760, 1366 × 768, 1280 × 720): a tighter block, so the policy line stays in view. */
+@media (min-width: 768px) and (max-height: 800px) {
+  .buy__h { font-size: clamp(28px, 1.2vw + 14px, 36px); }
+  .buy__meta, .buy__prow { margin-top: var(--s-2); }
+  .buy__row { margin-top: var(--s-3); }
+}
+
+/* ---------- Zoom dialog (built on first open, appended to body) ---------- */
+.zoom { position: fixed; inset: 0; z-index: var(--z-sheet); display: flex; flex-direction: column; background: var(--chuna); }
+.zoom[hidden] { display: none; }
+.zoom__top { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: var(--s-2) var(--s-3) var(--s-2) var(--gutter); }
+.zoom__top::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--lane-dash-x); }
+.zoom__n { font: 400 var(--fs-xs)/1 var(--mono); color: var(--ink-soft); }
+.zoom__rail { position: relative; flex: 1 1 auto; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--jute); }
+.zoom__rail::-webkit-scrollbar { display: none; }
+.zoom__s { flex: 0 0 100%; display: grid; place-items: center; padding: var(--s-4); scroll-snap-align: center; scroll-snap-stop: always; }
+.zoom__s img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 92px); object-fit: contain; }
+.zoom__s--white img { mix-blend-mode: multiply; }
+.zoom__step { position: absolute; top: 50%; z-index: 1; border: 1px solid var(--line); background: var(--chuna); transform: translateY(-50%); }
+.zoom__step--prev { left: 8px; }
+.zoom__step--prev svg { transform: rotate(180deg); }
+.zoom__step--next { right: 8px; }
+::view-transition-group(pdp-zoom) { animation-duration: 300ms; animation-timing-function: var(--ease-out); }

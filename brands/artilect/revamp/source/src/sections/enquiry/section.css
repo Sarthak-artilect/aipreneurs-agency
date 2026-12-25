@@ -1,0 +1,21 @@
+/* Enquiry (§5.11, v6 §2): the bookend plate on --plate, logo-teal letters (≥ 80 px, 800); the plate is the h2 */
+.enquiry { position: relative; z-index: 3; background: var(--bg); color: var(--ink); --sy: 2.2; }
+.enquiry__in { padding: 72px var(--gutter) 56px; container-type: inline-size; display: grid; gap: 34px; }
+.eplate { font: var(--dw) calc(100cqw / (var(--ep) * var(--wfit)) * .995)/.84 var(--sans); letter-spacing: var(--dtrack); white-space: nowrap; color: var(--teal); font-variation-settings: 'opsz' 32; }
+.enquiry { --ep: 5.936; } /* widest line in em (measured, see audit/measure-v62.mjs) */
+.eline { display: block; padding-top: calc(.84em * (var(--sy) - 1)); }
+.eline + .eline { margin-top: .06em; }
+.eline__in { display: block; transform-origin: 50% 100%; transform: scaleY(var(--sy)); }
+.pl { display: inline-block; }
+.pl--sp { white-space: pre; }
+.pl-i { display: inline-block; transform-origin: 50% 95%; }
+.enquiry__foot { display: grid; gap: 22px; justify-items: start; }
+.enquiry__btn { min-width: 240px; }
+.enquiry__contact { display: grid; gap: 2px; font-style: normal; font: 400 16px/1.4 var(--body); }
+.enquiry__contact a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (min-width: 768px) {
+  .enquiry { --sy: 1; }
+  .enquiry__in { padding-block: 120px 132px; gap: 48px; }
+  .enquiry__foot { grid-auto-flow: column; justify-content: space-between; align-items: center; }
+  .enquiry__contact { grid-auto-flow: column; gap: 36px; font-size: 17px; }
+}

@@ -1,0 +1,236 @@
+/* Out of the Pouch (home hero, DESIGN-DIRECTION §4.1). Default = the static page (no JS, before the scene mounts,
+   reduced motion): the load frame (one screen under the bar and header), then the static block — the four-stripe rule,
+   the five pieces with their full ingredient lists, the buy card. Live = .hero[data-live] (set by section.js once the
+   scene is built): the section becomes the runway (phone 260svh, desktop 320vh) and the frame sticks for one screen.
+   The load frame is identical in both, so the switch moves nothing on screen. Only transform, opacity, the arch's
+   path d / stroke-width, the curls' dash offset and the card's clip-path move. */
+.hero { position: relative; background: var(--cream); --top: calc(var(--bar-h) + var(--hdr-h) + 2px); }
+.hero__frame { position: relative; }
+
+/* ---------------- Load frame: the first phone screen (CRO-SPEC §5) ---------------- */
+.hero__load {
+  display: flex; flex-direction: column;
+  height: calc(100svh - var(--top)); min-height: 500px;
+  padding: 14px var(--gutter) 12px;
+}
+.hero__copy { position: relative; z-index: 1; display: grid; gap: 10px; }
+.hero__h1 { font-size: var(--fs-hero); line-height: 1.08; color: var(--cocoa); }
+.hero__l { display: block; }
+.hero__sub { font: 800 20px/1.3 var(--body); text-wrap: balance; max-width: 24ch; }
+
+.hero__stage { position: relative; flex: 1 1 auto; min-height: 150px; margin-top: 14px; display: grid; place-items: center; }
+.hero__sky { position: absolute; inset: 0; z-index: 0; border-radius: var(--radius-stage); background: var(--stage); transform-origin: 50% 50%; }
+.hero__stage .pouch { z-index: 4; width: min(330px, calc(100vw - 2 * var(--gutter) - 28px), calc(26svh * 1.528)); transform-origin: 0 0; }
+
+.hero__tray { position: relative; z-index: 11; display: grid; gap: 6px; margin-top: 12px; }
+.hero__ctas { display: grid; gap: 4px; }
+.hero__ctas .btn { padding: 0 12px; font-size: clamp(15px, 4.2vw, 17px); white-space: nowrap; }
+.hero__cta2 { min-height: var(--tap); }
+.hero__cta2 svg { width: 16px; height: 16px; margin-left: -2px; }
+.hero__proof { min-height: 42px; font: 700 var(--fs-sm)/1.4 var(--body); text-align: center; text-wrap: balance; color: var(--cocoa); }
+.hero__proof .nw { white-space: nowrap; }
+.hero__proof .rating__n { color: var(--cocoa-soft); font-weight: 600; }
+
+/* ---------------- Static block (reduced motion, no JS, before mount) ---------------- */
+.hero__more { position: relative; display: grid; gap: var(--s-4); padding: var(--s-6) var(--gutter) var(--s-7); }
+.hero__rule { display: block; height: 12px; border-radius: 3px; background: var(--rainbow-y); }
+.hero__inset { font: 800 var(--fs-base)/1.4 var(--body); text-wrap: balance; }
+.hero__dwell, .hero__curls, .hero__shadow, .hero__arch, .hero__traypanel { display: none; }
+.hero__pieces { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.pc { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--s-3); align-items: center; padding: 10px 12px; border-radius: 20px; background: var(--canvas); }
+.pc__btn { position: relative; display: grid; place-items: center; }
+.pc__img { height: 64px; width: auto; max-width: 76px; object-fit: contain; }
+.pc__tag, .pc__n { display: none; }
+.pc__name { font: 800 17px/1.3 var(--body); }
+.pc__ing { margin-top: 2px; font: 500 var(--fs-sm)/1.45 var(--body); color: var(--cocoa); }
+.pc__lbl { font-weight: 800; }
+
+.hero__card { position: relative; padding: var(--s-4); border-radius: var(--radius-card); background: var(--canvas); }
+.hero__card::before { content: ""; position: absolute; inset: 4px; border: var(--stitch); border-radius: 21px; pointer-events: none; }
+.hero__cardin { position: relative; display: grid; gap: 8px; }
+.hero__kits { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hk { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "txt add" "price add"; gap: 2px 12px; align-items: center; padding: 10px 10px 10px 14px; border-radius: 18px; background: var(--cream); }
+.hk__txt { grid-area: txt; min-width: 0; }
+.hk__name { font: 800 var(--fs-base)/1.25 var(--body); }
+.hk__name a { color: inherit; }
+.hk__meta { font: 600 var(--fs-sm)/1.35 var(--body); color: var(--cocoa-soft); }
+.hk__meta .t-rating { color: var(--cocoa); }
+.hk__price { grid-area: price; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.hk__add { grid-area: add; min-height: var(--tap); padding: 0 16px; gap: 6px; font-size: var(--fs-sm); background: var(--cream); }
+.hk__add svg { width: 18px; height: 18px; }
+.hero__policy { padding: 2px 6px 0; text-align: center; color: var(--cocoa); }
+
+/* ---------------- Name sheet (the "Type their name" field lives here, never in the scrubbed frame) ---------------- */
+.ns { display: grid; gap: 10px; padding: 4px var(--s-5) var(--s-4); }
+.ns__pouch { width: min(400px, 100%, calc(22svh * 1.528)); justify-self: center; margin: 14px 0 6px; }
+.ns__foot {
+  position: sticky; bottom: 0; z-index: 2; display: grid; gap: 8px;
+  padding: 12px var(--s-5) calc(12px + env(safe-area-inset-bottom)); background: var(--canvas);
+  box-shadow: 0 -12px 18px -16px color-mix(in oklab, var(--cocoa) 50%, transparent);
+}
+@media (max-width: 767px) {
+  .sheet--name .sheet__panel { bottom: var(--vv-b, 0px); max-height: calc(var(--vv-h, 100svh) * 0.94); scroll-padding-top: 70px; }
+  .sheet--name.is-kb .ns__foot .ns__policy { display: none; }
+  .sheet--name.is-kb .ns__foot { gap: 6px; padding-block: 8px; }
+}
+.ns__label { font: 800 var(--fs-sm)/1.3 var(--body); }
+.ns__in {
+  width: 100%; min-height: 52px; padding: 0 18px; border-radius: var(--radius-pill); border: 2px solid var(--cocoa);
+  background: var(--cream); font: 800 20px/1 var(--body); color: var(--navy); letter-spacing: 0.02em;
+}
+.ns__in::placeholder { color: var(--cocoa-soft); font-weight: 600; opacity: 1; }
+.ns__in:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ns__hint { font: 600 var(--fs-xs)/1.45 var(--body); color: var(--cocoa-soft); }
+.ns__lim-s { display: none; }
+@media (max-height: 720px) {
+  .ns__lim { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ns__lim-s { display: inline; }
+  .ns__pouch { width: min(400px, 100%, calc(16svh * 1.528)); margin-top: 8px; } /* the call note sits above the footer at rest */
+}
+.ns__kit { display: grid; gap: 2px; margin-top: 4px; padding: 12px 14px; border-radius: 18px; background: var(--cream); }
+.ns__kit-name { font: 400 22px/1.15 var(--display); }
+.ns__kit-meta { font: 600 var(--fs-sm)/1.35 var(--body); color: var(--cocoa-soft); }
+.ns__kit-meta .t-rating { color: var(--cocoa); }
+.ns__kit-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.ns__policy { margin-top: 2px; text-align: center; }
+/* the set's rating in the footer: only where the kit card would hide under it at rest (short screens) */
+.ns__foot-r { display: none; text-align: center; font: 700 var(--fs-sm)/1.3 var(--body); }
+@media (max-height: 720px) { .ns__foot-r { display: block; } .sheet--name.is-kb .ns__foot-r { display: none; } }
+@media (min-width: 768px) { .ns__pouch { width: min(400px, 100%); } }
+@media (min-width: 768px) {
+  .sheet--name .sheet__panel {
+    left: auto; top: 0; width: min(480px, 100vw); max-height: none; height: 100%;
+    border-radius: var(--radius-card) 0 0 var(--radius-card); transform: translateX(100%);
+  }
+  .sheet--name .sheet__edge { border-radius: var(--radius-card) 0 0 0; }
+}
+
+/* ---------------- Very short phones (< 660 px tall): no "In the set" line in the end frame ---------------- */
+@media (max-width: 1023px) and (max-height: 659px) { .hero[data-live] .hero__inset { display: none; } }
+
+/* ---------------- Short phones (≤ 720 px tall): each kit row on one line ---------------- */
+@media (max-width: 1023px) and (max-height: 720px) {
+  .hero[data-live] .hero__inset { font-size: var(--fs-sm); }
+  .hero[data-live] .hk__meta { display: none; }
+  .hero[data-live] .hk { grid-template-areas: "txt price add"; grid-template-columns: minmax(0, 1fr) auto auto; padding-block: 6px; }
+  .hero[data-live] .hk__name { font-size: var(--fs-sm); }
+  .hero[data-live] .hk__price .t-strike, .hero[data-live] .hk__price .t-off { display: none; }
+}
+
+/* ======================= Live scene (motion only) ======================= */
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-live] { height: 260svh; }
+  .hero[data-live] .hero__frame { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+  .hero[data-live] .hero__arch {
+    display: block; position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+    contain: strict; pointer-events: none; opacity: 0; visibility: hidden;
+  }
+  .hero[data-live] .hero__traypanel { display: block; position: absolute; z-index: 9; border-radius: 24px; background: var(--canvas); box-shadow: 0 0 0 1px var(--line); opacity: 0; visibility: hidden; }
+
+  .hero[data-live] .hero__more { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; }
+  .hero[data-live] .hero__rule { display: none; }
+  .hero[data-live] .hero__inset {
+    position: absolute; z-index: 9; left: var(--gutter); right: var(--gutter); top: var(--inset-y, 64px);
+    text-align: center; opacity: 0; visibility: hidden;
+  }
+  .hero[data-live] .hero__pieces { position: absolute; inset: 0; display: block; }
+  .hero[data-live] .pc { display: block; padding: 0; background: none; border-radius: 0; }
+  .hero[data-live] .pc__btn {
+    position: absolute; left: 0; top: 0; z-index: 3; display: block; pointer-events: auto; cursor: pointer;
+    transform-origin: 50% 50%; opacity: 0; visibility: hidden; -webkit-tap-highlight-color: transparent;
+  }
+  .hero[data-live] .pc__btn::before { content: ""; position: absolute; inset: -8px; } /* ≥ 48 px to tap */
+  .hero[data-live] .pc__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 16px; }
+  .hero[data-live] .hero__pieces.is-front .pc__btn { z-index: 6; }
+  .hero[data-live] .pc__img { height: calc(var(--ph, 84px) * var(--ps, 1)); width: auto; max-width: none; }
+  .hero[data-live] .pc__txt {
+    position: absolute; z-index: 8; left: var(--ing-x); top: var(--ing-y); width: var(--ing-w);
+    padding: 12px 16px 14px; border-radius: 22px; background: var(--cream); box-shadow: inset 0 0 0 2px var(--cocoa);
+    opacity: 0; visibility: hidden;
+  }
+  .hero[data-live] .pc__n { display: block; position: absolute; top: 14px; right: 16px; font: 700 var(--fs-xs)/1.2 var(--body); color: var(--cocoa-soft); }
+  .hero[data-live] .pc__name { padding-right: 44px; }
+  .hero[data-live] .hero__dwell {
+    display: grid; gap: 2px; position: absolute; z-index: 8; left: var(--ing-x); top: var(--ing-y); width: var(--ing-w);
+    padding: 14px 16px; border-radius: 22px; background: var(--cream); box-shadow: inset 0 0 0 2px var(--cocoa);
+    text-align: center; opacity: 0; visibility: hidden;
+  }
+  .hero__dwell-a { font: 800 17px/1.3 var(--body); }
+  .hero__dwell-b { font: 600 var(--fs-sm)/1.4 var(--body); color: var(--cocoa-soft); }
+  .hero[data-live] .hero__curls { display: block; position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .hero__curl { fill: none; stroke: var(--cocoa); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 6; opacity: 0; visibility: hidden; }
+  [data-curl-m] { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  .hero[data-live] .hero__shadow {
+    display: block; position: absolute; z-index: 5; height: 18px; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--cocoa) 24%, transparent), transparent); opacity: 0; visibility: hidden;
+  }
+  .hero[data-live] .hero__card {
+    position: absolute; z-index: 10; left: var(--card-x); width: var(--card-w); bottom: var(--card-b);
+    padding: 14px 12px var(--card-pb); pointer-events: auto; opacity: 0; visibility: hidden;
+  }
+  .hero[data-live] .hero__card::before { bottom: calc(var(--card-pb) - 4px); }
+
+  /* tap a piece: its card comes back with a 2 px ring on the piece (DESIGN-DIRECTION §4.1 ingredient card) */
+  .hero[data-recall] .pc__txt, .hero[data-recall] .hero__dwell { opacity: 0 !important; visibility: hidden !important; }
+  .hero[data-recall="0"] .pc[data-pc="0"] .pc__txt, .hero[data-recall="1"] .pc[data-pc="1"] .pc__txt,
+  .hero[data-recall="2"] .pc[data-pc="2"] .pc__txt, .hero[data-recall="3"] .pc[data-pc="3"] .pc__txt,
+  .hero[data-recall="4"] .pc[data-pc="4"] .pc__txt { opacity: 1 !important; visibility: visible !important; }
+  .hero[data-recall="0"] .pc[data-pc="0"] .pc__btn::after, .hero[data-recall="1"] .pc[data-pc="1"] .pc__btn::after,
+  .hero[data-recall="2"] .pc[data-pc="2"] .pc__btn::after, .hero[data-recall="3"] .pc[data-pc="3"] .pc__btn::after,
+  .hero[data-recall="4"] .pc[data-pc="4"] .pc__btn::after { content: ""; position: absolute; inset: -6px; border-radius: 18px; box-shadow: 0 0 0 2px var(--navy); }
+
+  .hero.is-near[data-live] .hero__sky, .hero.is-near[data-live] .hero__stage .pouch,
+  .hero.is-near[data-live] .hero__tray, .hero.is-near[data-live] .pc__btn { will-change: transform; }
+}
+/* the bar never shows over the hero (mountBar after the section); nothing else to hide here */
+
+/* ======================= Desktop (≥ 1024 px) ======================= */
+@media (min-width: 1024px) {
+  .hero__load {
+    display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 32px; height: calc(100vh - var(--top)); min-height: 560px; padding: 14px var(--gutter) 24px;
+  }
+  .hero__copy { grid-column: 1; grid-row: 2; gap: 14px; }
+  .hero__h1 { font-size: min(60px, 4.3vw); }
+  .hero__sub { font-size: 24px; max-width: none; }
+  .hero__tray { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 30px; gap: 12px; }
+  .hero__ctas { display: flex; gap: 10px; }
+  .hero__ctas .btn { padding: 0 22px; font-size: 17px; }
+  .hero__cta2 { min-height: 52px; }
+  .hero__proof { min-height: 0; text-align: left; font-size: var(--fs-base); }
+  .hero__stage { grid-column: 2; grid-row: 1 / -1; margin: 0; min-height: 0; }
+  .hero__stage .pouch { width: min(460px, calc(100% - 64px)); }
+
+  .hero__more { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: var(--s-7); }
+  .hero__rule, .hero__inset, .hero__card { grid-column: 1 / -1; }
+  .hero__inset { text-align: center; }
+  .hero__pieces { display: contents; }
+  .pc { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px 14px; align-content: start; }
+  .pc__img { height: 120px; max-width: 100%; }
+  .hero__card { justify-self: center; width: min(820px, 100%); }
+  .hero__kits { grid-template-columns: 1fr 1fr; }
+  .ns__pouch { margin-top: 8px; }
+
+  .hero[data-live] { height: 320vh; }
+  .hero[data-live] .hero__frame { height: 100vh; }
+  .hero[data-live] .hero__tray { justify-self: start; }
+  .hero[data-live] .hero__more { grid-template-columns: none; }
+  .hero[data-live] .hero__card { padding: 18px 16px var(--card-pb); }
+  .hero[data-live] .pc__tag {
+    display: block; position: absolute; top: 50%; padding: 6px 12px; border-radius: var(--radius-pill);
+    background: var(--cream); box-shadow: inset 0 0 0 2px var(--cocoa); font: 800 17px/1.2 var(--body); white-space: nowrap;
+    opacity: 0; visibility: hidden; translate: 0 -50%;
+  }
+  .hero[data-live] .pc--r .pc__tag { left: calc(100% + 10px); }
+  .hero[data-live] .pc--l .pc__tag { right: calc(100% + 10px); }
+  .hero[data-live] .pc--tr .pc__tag { top: 2px; left: calc(100% + 10px); translate: 0 0; }
+  .hero[data-live] .pc__txt { padding: 16px 20px 18px; }
+  .hero[data-live] .pc__n { top: 18px; right: 20px; }
+}
+
+/* Narrow phones (< 375 px): the end-frame rows' Add is the round "+" alone (its label stays for screen readers) */
+@media (max-width: 374px) {
+  .hero[data-live] .hk__add { width: var(--tap); padding: 0; }
+  .hero[data-live] .hk__add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}

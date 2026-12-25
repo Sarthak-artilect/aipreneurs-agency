@@ -1,0 +1,223 @@
+/* Wave sort (§4.6): job chips + filter & sort sheet + trust line + grid. Bright: paper page, the room colour only on
+   the active chip, the match ring and the wave band. Chips are a native horizontal snap row on phones (no pin). */
+.wsort { padding-block: 10px var(--section-y); }
+.wsort__tools { margin-inline: calc(var(--gutter) * -1); }
+.wsort__chips {
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  padding: 2px var(--gutter) 4px; scroll-padding-inline: var(--gutter);
+}
+.wsort__chips::-webkit-scrollbar { display: none; }
+.wsort__chip {
+  flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border-radius: var(--radius-pill); background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--bottle-2);
+  font: 600 var(--fs-sm)/1 var(--body); white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.wsort__chip:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.wsort__chip[aria-pressed="true"] { position: relative; background: var(--metal); box-shadow: inset 0 0 0 1.5px var(--metal); color: var(--ink-deep); }
+/* the active chip's 2 px crest-wave underline (the label wave, wave.svg) */
+.wsort__chip[data-job][aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 5px; background: currentColor;
+  -webkit-mask: url('../../assets/wave.svg') 0 50% / 60px 100% repeat-x; mask: url('../../assets/wave.svg') 0 50% / 60px 100% repeat-x;
+}
+.wsort__n { font: 500 var(--fs-xs)/1 var(--mono); }
+.wsort__chip--filter { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.wsort__badge { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--forest); color: var(--on-forest); font: 700 var(--fs-xs)/1 var(--body); }
+.wsort__badge[hidden] { display: none; }
+.wsort__why { display: flex; align-items: center; gap: 4px 10px; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--haze); color: var(--room-ink); font: 500 var(--fs-sm)/1.45 var(--body); max-width: 72ch; }
+.wsort__why-t { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.wsort__why.is-open .wsort__why-t { -webkit-line-clamp: unset; display: block; }
+.wsort__more { flex: none; min-height: 44px; margin-block: -12px; font: 650 var(--fs-sm)/1 var(--body); color: var(--ink); } /* 44 px tap, 20 px in the flow: the slot keeps its height */
+.wsort__more[hidden] { display: none; }
+.wsort__status[hidden] { display: none; }
+/* One fixed slot for the chip's reason line and the trust line (stacked in one grid cell): the slot is always as tall
+   as the taller of the two at rest, so tapping a chip never moves the grid. While a reason shows, the trust line
+   steps back (it returns on "all"); "more" opens the reason in place (a jump the visitor asked for). */
+.wsort__slot { display: grid; align-items: center; margin: 8px 0 12px; }
+.wsort__slot > * { grid-area: 1 / 1; min-width: 0; }
+.wsort__slot > .wsort__why[hidden] { display: flex; visibility: hidden; }
+.wsort__slot:has(> .wsort__why:not([hidden])) > .wsort__trust { visibility: hidden; }
+.wsort__why a { color: var(--ink); font-weight: 650; margin-left: 4px; }
+.wsort__status { flex: none; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding-left: 4px; font: 600 var(--fs-sm)/1.3 var(--body); white-space: nowrap; }
+.wsort__clear { min-height: 44px; font-weight: 650; }
+.wsort__trust { margin: 0; }
+.wsort__ts { display: none; }
+@media (max-width: 767px) { /* phones: the short forms, two rows at most */
+  .wsort__tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wsort__ts { display: inline; }
+  .wsort__trust { gap: 0 6px; }
+}
+/* the quiet divider after a chip's matches */
+.wsort__div { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 4px 0 -2px; font: 600 var(--fs-sm)/1.2 var(--body); color: var(--ink-soft); }
+.wsort__div::after { content: ""; flex: 1; height: 1.5px; background: var(--bottle-2); }
+.wsort__grid { position: relative; z-index: 0; } /* its own stack at 0: the wave's clip box (z 20) always paints over it */
+.wsort__note { margin-top: var(--s-3); font: 500 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); }
+.wsort__grid > [hidden] { display: none; }
+.card.is-match { box-shadow: 0 0 0 2.5px var(--metal); }
+.wsort__end { margin-top: var(--s-5); font: 600 var(--fs-base)/1.4 var(--body); }
+.wsort__end a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* the band: inside a clip box fixed over the on-screen area under the chips; never interactive, hidden at rest.
+   The ghost = a snapshot of the old state, visible only ahead of the band (counter transforms). */
+.wsort__clip { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 20; overflow: hidden; pointer-events: none; visibility: hidden; opacity: 0; }
+.wsort__ghost, .wsort__ghost-in { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+.wsort__copy { position: absolute; margin: 0; max-width: none; background: var(--paper); }
+.wsort__band { position: absolute; left: 0; top: 0; will-change: transform; }
+.wsort__body { position: absolute; inset: 0 39px 0 0; background: linear-gradient(to right, color-mix(in oklab, var(--label-blue) 0%, transparent), var(--label-blue) 55%); } /* the tail recedes */
+.wsort__band.is-y .wsort__body { background: linear-gradient(to bottom, var(--label-blue) 40%, color-mix(in oklab, var(--label-blue) 0%, transparent)); }
+.wsort__crest--x { position: absolute; top: 0; right: 0; width: 40px; height: 100%; }
+.wsort__crest--y { display: none; }
+.wsort__band.is-y .wsort__crest--x { display: none; }
+.wsort__band.is-y .wsort__crest--y { display: block; position: absolute; left: 0; right: 0; top: 0; height: 72px; overflow: hidden; }
+.wsort__band.is-y .wsort__body { inset: 71px 0 0 0; }
+.wsort__band.is-y .wsort__crest--y .wave { width: 200%; max-width: none; height: 100%; }
+
+@media (min-width: 768px) {
+  .wsort { padding-top: 12px; }
+  .wsort__tools { margin-inline: 0; }
+  .wsort__chips { flex-wrap: wrap; overflow: visible; padding-inline: 0; }
+  .wsort__chip--filter { order: 9; margin-left: auto; }
+  .wsort__trust { margin: 10px 0 16px; }
+}
+
+/* Filter & sort sheet: bottom sheet on phones, a right-hand panel from 768 px (paper, bright) */
+.fs { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.fs[hidden] { display: none; }
+.fs__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 28%, transparent); opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.fs__panel {
+  position: absolute; inset: auto 0 0 0; max-height: 88svh; overflow-y: auto; overscroll-behavior: contain; outline: none;
+  background: var(--paper); border-radius: var(--radius-card) var(--radius-card) 0 0; padding: 4px var(--gutter) 0;
+  transform: translateY(100%); transition: transform var(--t-fast) var(--ease-out);
+}
+@media (min-width: 768px) {
+  .fs__panel { inset: 0 0 0 auto; max-height: none; width: min(440px, 100vw); border-radius: var(--radius-card) 0 0 var(--radius-card); transform: translateX(100%); }
+}
+.fs.is-open .fs__scrim { opacity: 1; }
+.fs.is-open .fs__panel { transform: none; }
+.fs__top { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+.fs__h { font: 400 var(--fs-h4)/1 var(--display); }
+.fs__g { border: 0; padding: 0; margin: 0 0 18px; }
+.fs__g legend { font: 650 var(--fs-sm)/1.2 var(--body); margin-bottom: 8px; padding: 0; }
+.fs__opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fs__opt {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill);
+  background: var(--bottle); font: 600 var(--fs-sm)/1.1 var(--body); text-align: left;
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.fs__opt[aria-pressed="true"] { background: var(--haze); box-shadow: inset 0 0 0 2px var(--ink); }
+.fs__opt:disabled { background: transparent; box-shadow: inset 0 0 0 1px var(--bottle-2); color: var(--ink-soft); cursor: not-allowed; text-decoration: line-through; text-decoration-thickness: 1px; }
+.fs__n { font: 500 var(--fs-xs)/1 var(--mono); color: var(--ink-soft); }
+.fs__note { font-size: var(--fs-sm); color: var(--ink-soft); margin-bottom: 12px; }
+.fs__foot { position: sticky; bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--bottle-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fs__panel, .fs__scrim, .wsort__chip { transition: none !important; }
+}
+/* 1280 px +: one row of five, so the first row's price and add sit inside a 900 px laptop screen */
+@media (min-width: 1280px) { .cards.wsort__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); } }
+/* 1280 px +: square media so the first row's add sits inside a 900 px laptop screen. The photo is contained (never
+   cropped) on its own sampled ground, so the extra side space is the same colour; the badge cut moves with it. */
+@media (min-width: 1280px) {
+  .wsort__grid .card__media { aspect-ratio: 1 / 1; }
+  .wsort__grid .card__img { object-fit: contain; object-position: 50% 100%; }
+  .wsort__grid .card__media--badge .card__img:not(.card__img--alt) { clip-path: polygon(0 0, 74% 0, 74% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+}
+
+/* Short phones (≤ 700 px tall, e.g. 375 × 667): the first price and add stay inside the screen. Photos crop to about
+   4 : 3 (contained on their own ground, so nothing is cut), the trust line one row in the condensed width. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .wsort__grid .card__media { aspect-ratio: 10 / 7; }
+  .wsort__grid .card__img { object-fit: contain; object-position: 50% 100%; }
+  .wsort__grid .card__media--badge .card__img:not(.card__img--alt) { clip-path: polygon(0 0, 66% 0, 66% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+  .trust-line.wsort__trust { font-variation-settings: "wdth" 78; letter-spacing: -0.01em; gap: 0 4px; margin: 6px 0 10px; line-height: 1.3; }
+  /* card text in the condensed width (Bricolage wdth 82), so name, pack and unit hold fewer rows */
+  .wsort__grid .card__name, .wsort__grid .card__pack, .wsort__grid .card__rev { font-variation-settings: "wdth" 82, "opsz" 14; letter-spacing: -0.005em; }
+  .wsort__grid .card__unit .t-mono { font-family: var(--body); font-variation-settings: "wdth" 82; font-weight: 600; }
+  .wsort__grid .card__body { gap: 2px; padding-top: 10px; }
+}
+.wsort__by { white-space: nowrap; color: var(--ink-soft); }
+/* this page's sections breathe a little less on desktop (critic round 0) */
+body[data-page="collection"] { --section-y: clamp(64px, 8vw, 112px); }
+/* grid cards are moved by Flip (transforms): no CSS transform transition on them, or the two fight */
+.wsort__grid > .card { transition: box-shadow var(--t-base) var(--ease-out); }
+
+/* ---------- Row 2: the resting-page signature (feature()). The bottle large on its own sampled ground, the kinetic
+   "laundry" huge behind it (the bottle's silhouette cuts it: inline mask, the home hero's PNG), the label wave at its
+   foot and the buy chip on it, as in the home hero. Phones: stage, then the chip; 768 +: chip left, bottle centre,
+   the brand's "for" line right. ---------- */
+.wfeat {
+  --stage-h: 360px; --band-top: calc(var(--stage-h) - 44px);
+  grid-column: 1 / -1; grid-row: 2; position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-rows: var(--stage-h) auto; border-radius: var(--radius-card); background: var(--ground, var(--haze));
+}
+.wfeat__stage { grid-row: 1; grid-column: 1; position: relative; min-width: 0; }
+.wfeat__img { position: absolute; left: 50%; bottom: 0; height: 92%; width: auto; max-width: none; aspect-ratio: 1125 / 1300; transform: translateX(-50%); object-fit: cover; object-position: 50% 100%; }
+.wfeat__img--badge { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+/* the word element spans past the stage on both sides by the same amount, so the silhouette (centred, 92 % high) sits
+   exactly on the bottle */
+.wfeat__word {
+  position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw; z-index: 1; margin: 0; pointer-events: none;
+  display: flex; justify-content: center; align-items: flex-start; padding-top: 2%; font-size: clamp(88px, 27vw, 120px); line-height: 1;
+  -webkit-mask-size: 100% 100%, auto 92%; mask-size: 100% 100%, auto 92%;
+  -webkit-mask-position: 0 0, 50% 100%; mask-position: 0 0, 50% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.wfeat__word-t {
+  display: inline-block; contain: layout paint; padding: 0.04em 0.06em 0.1em;
+  font-family: var(--kinetic); line-height: 0.86; letter-spacing: -0.035em; color: var(--metal);
+  font-variation-settings: "wdth" 100, "wght" 800, "opsz" 96;
+}
+html.js .wfeat__word-t { font-variation-settings: "wdth" 75, "wght" 300, "opsz" 96; }
+@media (prefers-reduced-motion: reduce) { html.js .wfeat__word-t { font-variation-settings: "wdth" 100, "wght" 800, "opsz" 96; } }
+/* the label wave at the bottle's foot (rises on view: maskWipe), its fill carries on under the chip */
+.wfeat__wave { position: absolute; left: 0; right: 0; top: var(--band-top); bottom: 0; z-index: 2; pointer-events: none; }
+.wfeat__wave .wipe__in { position: absolute; inset: 0; display: grid; grid-template-rows: 44px 1fr; }
+.wfeat__wave .wfeat__wave-svg { width: 130%; max-width: none; height: 44px; display: block; }
+.wfeat__wave-fill { display: block; background: var(--metal); margin-top: -1px; }
+/* the buy chip (paper, as the home hero's) */
+.wfeat__copy {
+  grid-row: 2; grid-column: 1; position: relative; z-index: 3; display: grid; gap: 6px; align-content: start;
+  margin: -8px 10px 10px; padding: 14px 14px 12px; border-radius: 18px; background: var(--paper);
+  box-shadow: 0 10px 28px -16px color-mix(in oklab, var(--ink) 55%, transparent);
+}
+.wfeat__name { font: 400 var(--fs-h4)/1.12 var(--display); color: var(--room-ink); }
+.wfeat__link::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.wfeat__link:focus-visible { outline: none; }
+.wfeat__copy:has(.wfeat__link:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+.wfeat__rev { font: 600 var(--fs-sm)/1.3 var(--body); color: var(--ink); }
+.wfeat__rev .card__fn { position: relative; z-index: 1; }
+.wfeat__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.wfeat__price .t-price { font-size: 22px; }
+.wfeat__unit { flex-basis: 100%; font-size: 14px; color: var(--ink); }
+.wfeat__acts { display: grid; gap: 8px; margin-top: 4px; }
+.wfeat__pack, .wfeat__add { position: relative; z-index: 1; }
+.wfeat__pack {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 44px; padding: 6px 14px; border-radius: var(--radius-pill);
+  background: var(--haze); color: var(--ink); font: 600 var(--fs-sm)/1.25 var(--body); text-align: left;
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--metal) 70%, var(--ink)); transition: box-shadow var(--t-fast) var(--ease-out);
+}
+.wfeat__pack:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+.wfeat__pack-k, .wfeat__for-k { font: 600 var(--fs-xs)/1 var(--mono); color: var(--ink-soft); }
+.wfeat__pack-n { margin-left: auto; font: 500 var(--fs-xs)/1 var(--mono); text-decoration: underline; text-underline-offset: 3px; }
+.wfeat__add { width: 100%; }
+@media (max-width: 767px) { .wfeat__pack-k { display: none; } }
+.wfeat__for { grid-row: 3; grid-column: 1; position: relative; z-index: 3; margin: 0 10px 12px; padding: 0 4px; font: 500 var(--fs-sm)/1.45 var(--body); color: var(--ink-deep); }
+@media (min-width: 768px) {
+  .wfeat {
+    --stage-h: clamp(460px, 40vw, 600px); --band-top: calc(var(--stage-h) - 150px);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); grid-template-rows: var(--stage-h);
+  }
+  .wfeat__stage { grid-column: 2; grid-row: 1; }
+  .wfeat__word { font-size: clamp(8rem, 18vw, 16rem); padding-top: 1%; }
+  .wfeat__wave .wipe__in { grid-template-rows: 64px 1fr; }
+  .wfeat__wave .wfeat__wave-svg { height: 64px; }
+  .wfeat__copy { grid-column: 1; grid-row: 1; align-self: end; margin: 0 0 24px 24px; padding: 18px 18px 16px; gap: 8px; }
+  .wfeat__name { font-size: clamp(22px, 1.2vw + 12px, 30px); }
+  .wfeat__acts { grid-template-columns: 1fr; }
+  .wfeat__for { grid-column: 3; grid-row: 1; align-self: end; margin: 0 28px 40px 8px; font-size: var(--fs-base); color: var(--ink-deep); }
+}
+@media (min-width: 1280px) {
+  .wfeat__copy { max-width: 400px; }
+}
+@media (max-width: 767px) and (max-height: 700px) { .wfeat { --stage-h: 320px; } }

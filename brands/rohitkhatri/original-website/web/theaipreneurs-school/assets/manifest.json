@@ -1,0 +1,133 @@
+{
+  "products": [
+    {
+      "product": "ai-foundations",
+      "index": 1,
+      "src": "https://cdn.shopify.com/s/files/1/0734/1313/2504/files/hf_20260503_035307_54283aa4-b3d4-403d-b0ed-10568e4dd969.jpg?v=1780134511",
+      "width": 2048,
+      "height": 2048,
+      "alt": null,
+      "source_url": "https://www.theaipreneurs.school/products/ai-foundations",
+      "file": "originals/products/ai-foundations-1.jpg",
+      "bytes": 220986,
+      "web": "web/products/ai-foundations-1.webp",
+      "web_width": 2000,
+      "web_height": 2000,
+      "original_width": 2048,
+      "original_height": 2048
+    }
+  ],
+  "brand": [
+    {
+      "kind": "logo",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/taps-logo-stacked-white.png?v=163796161169251210501786686134",
+      "file": "originals/brand/logo-1.png",
+      "bytes": 20081,
+      "web": "web/brand/logo-1.webp",
+      "web_width": 1052,
+      "web_height": 359,
+      "original_width": 1052,
+      "original_height": 359
+    },
+    {
+      "kind": "og-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/taps-og-share.jpg?v=81787390455893776521786686147",
+      "file": "originals/brand/og-image-1.jpg",
+      "bytes": 19364,
+      "web": "web/brand/og-image-1.webp",
+      "web_width": 1200,
+      "web_height": 630,
+      "original_width": 1200,
+      "original_height": 630
+    },
+    {
+      "kind": "favicon",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/taps-favicon-32.png?v=142970623088235563041786686113",
+      "file": "originals/brand/favicon-1.png",
+      "bytes": 1962,
+      "web": "web/brand/favicon-1.webp",
+      "web_width": 32,
+      "web_height": 32,
+      "original_width": 32,
+      "original_height": 32
+    },
+    {
+      "kind": "home-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/taps-favicon-180.png?v=125759207557494938681786686113",
+      "file": "originals/brand/home-image-1.png",
+      "bytes": 9643,
+      "web": "web/brand/home-image-1.webp",
+      "web_width": 180,
+      "web_height": 180,
+      "original_width": 180,
+      "original_height": 180
+    },
+    {
+      "kind": "home-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/hk-hero.jpg?v=87026726174045168701786686035",
+      "file": "originals/brand/home-image-2.jpg",
+      "bytes": 101335,
+      "web": "web/brand/home-image-2.webp",
+      "web_width": 1024,
+      "web_height": 1024,
+      "original_width": 1024,
+      "original_height": 1024
+    },
+    {
+      "kind": "home-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/hk-mentor-1.jpg?v=115408421771715216051786686036",
+      "file": "originals/brand/home-image-3.jpg",
+      "bytes": 29071,
+      "web": "web/brand/home-image-3.webp",
+      "web_width": 700,
+      "web_height": 700,
+      "original_width": 700,
+      "original_height": 700
+    },
+    {
+      "kind": "home-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/hk-mentor-2.jpg?v=29425985414686677841786686036",
+      "file": "originals/brand/home-image-4.jpg",
+      "bytes": 43295,
+      "web": "web/brand/home-image-4.webp",
+      "web_width": 700,
+      "web_height": 700,
+      "original_width": 700,
+      "original_height": 700
+    },
+    {
+      "kind": "home-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/t/20/assets/hk-mentor-3.jpg?v=68206028506920749271786686037",
+      "file": "originals/brand/home-image-5.jpg",
+      "bytes": 39903,
+      "web": "web/brand/home-image-5.webp",
+      "web_width": 700,
+      "web_height": 700,
+      "original_width": 700,
+      "original_height": 700
+    },
+    {
+      "kind": "home-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/files/Facebook_post_-_4.png?v=12719407974434671899",
+      "file": "originals/brand/home-image-6.png",
+      "bytes": 109781,
+      "web": "web/brand/home-image-6.webp",
+      "web_width": 2000,
+      "web_height": 583,
+      "original_width": 2400,
+      "original_height": 700
+    },
+    {
+      "kind": "home-image",
+      "src": "https://www.theaipreneurs.school/cdn/shop/files/Facebook_post_-_1.png?v=9835132186072059248",
+      "file": "originals/brand/home-image-7.png",
+      "bytes": 34068,
+      "web": "web/brand/home-image-7.webp",
+      "web_width": 2000,
+      "web_height": 583,
+      "original_width": 2400,
+      "original_height": 700
+    }
+  ],
+  "failed": []
+}

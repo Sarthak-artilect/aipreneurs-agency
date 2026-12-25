@@ -1,0 +1,468 @@
+{
+  "page": "product",
+  "url": "http://localhost:4327/products/recode-velvet-vibes-lip-crayon-1-5-g/",
+  "date": "2026-11-15T20:04:11.749Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 3.26,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 3.26"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.001, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "pdp",
+      "desktop": 832,
+      "phone": 832,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0076
+    },
+    {
+      "section": "pairs",
+      "desktop": 428,
+      "phone": 422,
+      "desktopVisual": 0.0818,
+      "phoneVisual": 0.1881
+    },
+    {
+      "section": "facts",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.1605,
+      "phoneVisual": 0.333
+    },
+    {
+      "section": "page",
+      "desktop": 5,
+      "phone": 9,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hdr",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "ftr",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0.1098,
+      "phoneVisual": 0.1866
+    },
+    {
+      "section": "reviews",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.0618,
+      "phoneVisual": 0.181
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "pdp": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 1,
+        "y": 295,
+        "visual": 0,
+        "perSection": {
+          "pdp": 0
+        },
+        "hits": {
+          "hdr": 4,
+          "page": 1,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 2,
+        "y": 590,
+        "visual": 0.0589,
+        "perSection": {
+          "pdp": 0,
+          "facts": 0.1605
+        },
+        "hits": {
+          "facts": 6,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 3,
+        "y": 885,
+        "visual": 0,
+        "perSection": {
+          "pdp": 0,
+          "facts": 0
+        },
+        "hits": {
+          "page": 2,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 4,
+        "y": 1180,
+        "visual": 0,
+        "perSection": {
+          "facts": 0,
+          "reviews": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 5,
+        "y": 1475,
+        "visual": 0.0155,
+        "perSection": {
+          "facts": 0,
+          "reviews": 0.0618,
+          "pairs": 0
+        },
+        "hits": {
+          "reviews": 3,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 6,
+        "y": 1770,
+        "visual": 0.045,
+        "perSection": {
+          "facts": 0,
+          "reviews": 0,
+          "pairs": 0.0818
+        },
+        "hits": {
+          "pairs": 44,
+          "pdp": 64
+        }
+      },
+      {
+        "step": 7,
+        "y": 2064,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "pairs": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 8,
+        "y": 2359,
+        "visual": 0,
+        "perSection": {
+          "pairs": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 9,
+        "y": 2654,
+        "visual": 0.0201,
+        "perSection": {
+          "pairs": 0,
+          "ftr": 0.1098
+        },
+        "hits": {
+          "ftr": 4,
+          "page": 2,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 10,
+        "y": 2949,
+        "visual": 0,
+        "perSection": {
+          "pairs": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 11,
+        "y": 3244,
+        "visual": 0,
+        "perSection": {
+          "pairs": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 12,
+        "y": 3539,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      }
+    ],
+    "run": {
+      "n": 81,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0.0011881446618602109
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "pdp": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 1,
+        "y": 414,
+        "visual": 0.0074,
+        "perSection": {
+          "pdp": 0.0076
+        },
+        "hits": {
+          "hdr": 4,
+          "page": 2,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 2,
+        "y": 827,
+        "visual": 0.1745,
+        "perSection": {
+          "pdp": 0,
+          "facts": 0.333
+        },
+        "hits": {
+          "page": 3,
+          "facts": 3,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 3,
+        "y": 1241,
+        "visual": 0,
+        "perSection": {
+          "facts": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 4,
+        "y": 1654,
+        "visual": 0.043,
+        "perSection": {
+          "facts": 0.047,
+          "reviews": 0
+        },
+        "hits": {
+          "facts": 3,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 5,
+        "y": 2068,
+        "visual": 0.0679,
+        "perSection": {
+          "facts": 0,
+          "reviews": 0.181,
+          "pairs": 0
+        },
+        "hits": {
+          "reviews": 3,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 6,
+        "y": 2481,
+        "visual": 0.1321,
+        "perSection": {
+          "reviews": 0,
+          "pairs": 0.1881
+        },
+        "hits": {
+          "pairs": 38,
+          "pdp": 64
+        }
+      },
+      {
+        "step": 7,
+        "y": 2895,
+        "visual": 0.0304,
+        "perSection": {
+          "pairs": 0,
+          "ftr": 0.1866
+        },
+        "hits": {
+          "ftr": 4,
+          "page": 4,
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 8,
+        "y": 3308,
+        "visual": 0,
+        "perSection": {
+          "pairs": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 9,
+        "y": 3722,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 10,
+        "y": 4135,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 11,
+        "y": 4549,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      },
+      {
+        "step": 12,
+        "y": 4962,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "pdp": 64,
+          "pairs": 32
+        }
+      }
+    ],
+    "run": {
+      "n": 119,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 4,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

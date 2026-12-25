@@ -1,0 +1,207 @@
+{
+  "source": "https://shop.recodestudios.com/",
+  "header": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Shop",
+      "href": "/collections/eye-makeup-products"
+    },
+    {
+      "label": "Aflairza Professional",
+      "href": "/collections/aflairza-professional"
+    },
+    {
+      "label": "Recode Everyday Makeup",
+      "href": "/collections/recode-everyday-makeup"
+    },
+    {
+      "label": "Super Saver Combos",
+      "href": "/collections/recode-combos"
+    },
+    {
+      "label": "Recode Lipsticks",
+      "href": "/collections/best-lipsticks"
+    },
+    {
+      "label": "Recode Lip - Tint - Balm - Scrub",
+      "href": "/collections/lip-balm-caress-your-lips"
+    },
+    {
+      "label": "Recode Eyes",
+      "href": "/collections/eye-makeup-products"
+    },
+    {
+      "label": "Recode Powders",
+      "href": "/collections/powders"
+    },
+    {
+      "label": "Recode Eyelashes",
+      "href": "/collections/eyelashes"
+    },
+    {
+      "label": "Recode Palettes",
+      "href": "/collections/recode-palettes"
+    },
+    {
+      "label": "Recode Face",
+      "href": "/collections/face-products"
+    },
+    {
+      "label": "Recode Brushes",
+      "href": "/collections/recode-brushes-collection"
+    },
+    {
+      "label": "Recode Foundations and Concealers",
+      "href": "/collections/foundation-and-concealer"
+    },
+    {
+      "label": "Recode Face Washes & Scrubs",
+      "href": "/collections/recode-face-wash-scrub"
+    },
+    {
+      "label": "About Us",
+      "href": "/pages/about-us"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "Track Your Order",
+      "href": "https://shop-recodestudios.clickpost.ai/"
+    },
+    {
+      "label": "Store Locator",
+      "href": "/pages/locations"
+    },
+    {
+      "label": "Blogs",
+      "href": "/blogs/beauty"
+    },
+    {
+      "label": "Investors",
+      "href": "#"
+    },
+    {
+      "label": "Board of Directors",
+      "href": "/pages/board-of-directors"
+    },
+    {
+      "label": "Offer Documents",
+      "href": "/pages/drhp"
+    },
+    {
+      "label": "Annual Report",
+      "href": "/pages/annual-report"
+    },
+    {
+      "label": "Industry Report",
+      "href": "/pages/industry-report"
+    },
+    {
+      "label": "Policies",
+      "href": "/pages/investor-relation"
+    },
+    {
+      "label": "Composition of the Committee",
+      "href": "/pages/composition-of-the-committee"
+    },
+    {
+      "label": "Earnings Call/Investor Meet",
+      "href": "/pages/earnings-call-investor-meet"
+    },
+    {
+      "label": "Corporate Announcement",
+      "href": "/pages/corporate-announcement"
+    },
+    {
+      "label": "Kiosk Locations",
+      "href": "/pages/kiosk-locations"
+    },
+    {
+      "label": "Welcome Sign In/ Register",
+      "href": "https://shop.recodestudios.com/customer_authentication/redirect?locale=en®ion_country=IN"
+    },
+    {
+      "label": "India ( INR₹ )",
+      "href": "#"
+    },
+    {
+      "label": "English",
+      "href": "#"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Shop",
+      "href": "/collections/eye-makeup-products"
+    },
+    {
+      "label": "About Us",
+      "href": "/pages/about-us"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "Track Your Order",
+      "href": "https://shop-recodestudios.clickpost.ai/"
+    },
+    {
+      "label": "Store Locator",
+      "href": "/pages/locations"
+    },
+    {
+      "label": "Blogs",
+      "href": "/blogs/beauty"
+    },
+    {
+      "label": "Investors",
+      "href": "#"
+    },
+    {
+      "label": "Kiosk Locations",
+      "href": "/pages/kiosk-locations"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/policies/privacy-policy"
+    },
+    {
+      "label": "Refund Policy",
+      "href": "/policies/refund-policy"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/policies/terms-of-service"
+    },
+    {
+      "label": "Shipping Policy",
+      "href": "/pages/shipping-policy"
+    },
+    {
+      "label": "Blog",
+      "href": "/blogs/beauty"
+    },
+    {
+      "label": "Raise a ticket",
+      "href": "/pages/contact-us"
+    },
+    {
+      "label": "Data Deletion Policy",
+      "href": "/pages/data-deletion-policy"
+    },
+    {
+      "label": "Terms & conditions",
+      "href": "#"
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+{
+  "_doc": "The PM's plan for how this site sells. Written by revamp-pm, checked by `node engine/tools/pm-check.js <slug>` (which also renders SELL-PLAN.md for the owner). The art director designs inside it, the builder builds it, sell-probe.js measures the result against it. Stage 8 fix pass, 2026-11-26: the owner said \"fix hero mainly, else is fine\", so only the home hero and the one NEW section directly under it change; every other row is the accepted build as it stands.",
+  "version": 1,
+  "brand": "MidNight Angels by PC",
+  "mode": "revamp",
+  "category": "apparel-fashion",
+  "subtype": "Sleepwear and loungewear (women and kids), playbook §3.5",
+  "storeType": "wide-catalogue",
+  "confidence": "medium",
+  "shopper": {
+    "who": "Women 18 to 35 buying printed cotton PJs for themselves (77 women's sets, ₹1,450 to ₹3,500) and matching sets for a child or partner (Family Matching 18, Couple 17, Kids 49); 251 products in all, 245 in stock (clients/midnightangelsbypc/source/products.json, collections.json; playbook apparel-fashion §1)",
+    "from": "Instagram and Meta on a phone, plus brand search after Shark Tank India Season 2 (pages__about-us.md; Instagram @midnightangelsbypc in the footer). No ad library data in source/: the ad mix is assumed",
+    "landsOn": "Today a paid click most likely lands on a product or a collection; home takes brand search, the Instagram bio and Shark Tank viewers. It should be: one-print ad → that product page; a range or occasion ad (Christmas, velvet, matching family) → that collection; brand or founder story → home (playbook §3.4)",
+    "decision": "fit-anxious",
+    "job": "Comfy cotton PJs I can sleep in and still be seen in (\"from Sleep to Slay\"), in a fun print, in my size; often the same print for my kid or partner, or as a gift (pages__about-us.md, products.json descriptions)",
+    "awareness": "solution",
+    "mustBelieve": [
+      "It fits me: sizes S to 3XL (some sets to 6XL), a size chart in body inches, \"MODEL IS WEARING SIZE SMALL\" (products.json, pages__faqs.md)",
+      "It looks like the photo: on-model daylight photos, review counts where the store shows them (collections__all-sleepwear-women.md)",
+      "A wrong size is not lost money: 15-day returns as store credit, size-only exchange (policies__refund-policy.md)",
+      "It arrives and I can pay my way: free shipping on prepaid orders, standard 5-7 working days, COD ₹150 extra per order (policies__shipping-policy.md, pages__faqs.md)"
+    ],
+    "nextAction": "Home: reach a product card and add it with the \"+\" (size sheet, then bag). Collection: open or quick-add a card. Product: Add to bag · ₹1,799"
+  },
+  "diagnosis": [
+    {
+      "id": "D1",
+      "problem": "Home: after the hero a visitor meets trust labels, six category tiles and a chapter title before the first product card",
+      "measured": "First product with a price 2.3 screens down (limit 1.7); 2 products in the first 3 screens (need 8); 4th product 3.6 screens down (limit 3). Live site: 0.7 / 26 / 0.7",
+      "source": "clients/midnightangelsbypc/audit/sell-probe/home.json",
+      "cost": "A brand-search or Shark Tank visitor flicks twice before a second product appears; the live home shows 26 in the same space, so the new home is behind live on 3 gates",
+      "fix": "NEW 8-card Best sellers swipe rail directly under the hero (the store's own Best Seller Nightwears collection); hero bottom at most 760 px so the rail's heading shows in screen 1",
+      "pxl": [
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "D4",
+      "problem": "Home: 2.5 screens in a row with nothing to buy (offers, founders, FAQ, email capture, closing), outside the hero",
+      "measured": "Longest stretch with nothing to buy 2.5 screens, screens 6 to 8.5 (limit 1 for a wide catalogue); the phone bar says \"Shop women's PJs · 77\", which is navigation and does not count",
+      "source": "clients/midnightangelsbypc/audit/sell-probe/home.json",
+      "cost": "A visitor who reads to the end meets no price and no add button for 2.5 screens; only a minority of phone visitors scroll this far",
+      "fix": "Owner said these sections are fine: question to the senior (A: keep them and record a brand exception; B: the phone bar carries the hero set's Add to bag up to the footer). Scored here as option B",
+      "pxl": [
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "D2",
+      "problem": "The hero's price chip is a real quick add, but its label (\"Pretty Gangsta · ₹1,799 · Add +\") never says bag, and the probe finds no buy button in screen 1",
+      "measured": "First screen: buy = none; first buy button 2.5 screens down; the chip is the only product in screen 1 and is not counted as one",
+      "source": "clients/midnightangelsbypc/audit/sell-probe/home.json",
+      "cost": "The one product in screen 1 reads as a caption; a visitor scrolls looking for a button that is already there",
+      "fix": "The chip's visible words say Add to bag, the set name is never cut, same pattern for all three sets",
+      "pxl": [
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "D3",
+      "problem": "Desktop: the hero holds the page for 120 vh of scroll before anything below it moves, so the new rail would wait 1.2 screens behind it",
+      "measured": "ScrollTrigger pin: true, end +=120% at 768 px and wider (home-getup/section.js line 155); 0 px pinned on phones (sell-probe)",
+      "source": "clients/midnightangelsbypc/preview/src/sections/home-getup/section.js",
+      "cost": "A desktop visitor's first scrolls only play the animation; the products wait behind it (NN/g S14: scroll-jacking costs more than it gives)",
+      "fix": "Unpin: on desktop the payoff plays once by itself after the opening (as on phones), plays on tap, and follows scroll only while the stage crosses the screen",
+      "pxl": [
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ]
+    }
+  ],
+  "heroProducts": [
+    {
+      "handle": "pretty-gangsta-tshirt-pjs-by-pc",
+      "why": "The owner's hero set (DESIGN-DIRECTION owner decision 2): ₹1,799, S to 3XL all in stock, 12 photos including the flat-lay and worn pair the Get-Up runs on, a kids twin at ₹1,299 to ₹1,499, one verbatim review"
+    },
+    {
+      "handle": "sardines-tshirt-pjs-by-pc",
+      "why": "Most reviewed set in the women's collection (7 reviews, collections__all-sleepwear-women.md), ₹1,799, all sizes in stock, hero dot set 3"
+    },
+    {
+      "handle": "be-hot-tshirt-pjs-by-pc",
+      "why": "Hero dot set 2: 3 reviews, ₹1,799, all sizes in stock, flat-lay and worn pair"
+    },
+    {
+      "handle": "butterfly-nightwear",
+      "why": "Leads the NEW Best sellers rail: in the store's own collection Best Seller Nightwears (Women) (best-sellers-women-nightwear, 10 products, all in stock), ₹1,800, 8 of 9 sizes in stock, 9 photos, on-model daylight first"
+    },
+    {
+      "handle": "mehroon-frill-velvet-nightwear",
+      "why": "Best Seller Nightwears (Women), ₹2,800, S to 6XL in stock, the brightest daylight photo of the velvet sets; velvet is the winter line in late November"
+    }
+  ],
+  "pages": {
+    "home": {
+      "type": "home",
+      "job": "Show a stranger what MidNight Angels sells and put 8 buyable sets within one flick of the hero, without the hero holding the scroll",
+      "primaryAction": "Shop women's PJs · 77 (and the \"+\" quick add on every card)",
+      "firstScreen": {
+        "headline": "We make sleep, lounge & travel wear for her, and matching sets for the family.",
+        "shows": [
+          "hero product worn (Get-Up stage, Pretty Gangsta)",
+          "price ₹1,799 on the chip, labelled Add to bag",
+          "cta Shop women's PJs · 77 and the secondary link",
+          "proof line",
+          "top edge of the Best sellers rail (its heading)"
+        ],
+        "cta": "Shop women's PJs · 77",
+        "proof": "As Seen On SHARK TANK INDIA · EST. 2017 · MADE IN INDIA (clients/midnightangelsbypc/source/content/pages__about-us.md)"
+      },
+      "sections": [
+        {
+          "id": "header (shell)",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "content": "KEEP · announcement bar and header as built",
+          "source": "clients/midnightangelsbypc/source/navigation.json",
+          "mustHaves": [
+            "S1",
+            "S2",
+            "S4"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged: announcement 0-32 px, header 32-88 px at 390 × 844"
+        },
+        {
+          "id": "home-getup",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "content": "RESIZE + UNPIN + RELABEL · The Get-Up stays the page's one signature moment. Phone: hero bottom moves from about 790 px to at most 760 px (bottom padding one spacing step down, tighter CTA-to-link gap; stage 344 px to no less than 320 px only if still over). H1, proof line, CTA \"Shop women's PJs · 77\" and the secondary link \"Matching sets for kids & couples →\" stay. The price chip's visible words say Add to bag for all three sets. Desktop: the 120 vh pin is removed; the payoff plays once by itself after the opening, plays on tap both ways, and follows scroll only while the stage crosses the screen",
+          "source": "clients/midnightangelsbypc/source/products.json#pretty-gangsta-tshirt-pjs-by-pc",
+          "mustHaves": [
+            "H1",
+            "H6",
+            "S9"
+          ],
+          "motion": "signature",
+          "acceptance": "At 390 × 844: hero bottom ≤ 760 px; H1 top ≤ 470 px and readable ≤ 1.5 s (today 0.6 s); CTA and secondary link fully inside 844 px; sell-probe reads the chip as the first-screen buy (buy not null, top ≤ 450 px, not covered); 0 px held scroll at 390 and at 1440 px; the payoff frame (worn photo fills the stage, SLAY, Slay mode) plays once by itself on both widths; motion-parity home PASS; nothing in the hero is [data-reveal] or starts at opacity 0"
+        },
+        {
+          "id": "NEW: home-bestsellers (Best sellers rail)",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "content": "NEW, built from the brand's own rail and card (lib/home-rail.js railHtml, lib/card.js storeCard with reveal off). H2 \"Best sellers\" and a link \"All 10 →\" to best-sellers-women-nightwear (honest unbuilt link). Exactly 8 cards in this order: butterfly-nightwear, black-velvet-butterfly-nightwear, navy-blue-butterfly-velvet-nightwear-women, teal-velvet-pyjama-set, black-frill-velvet-nightwear, mehroon-lace-velvet-nightwear, mehroon-frill-velvet-nightwear, butterfly-satin-nightwear (its only photo is a flat-lay, so it goes last); end tile \"All 10 best sellers\". Classic Satin and Blue Frill Velvet, the other two of the 10, already sit in the SLEEP rail",
+          "source": "clients/midnightangelsbypc/source/collections.json#best-sellers-women-nightwear",
+          "mustHaves": [
+            "H4",
+            "S9"
+          ],
+          "motion": "none",
+          "acceptance": "Section top ≤ 760 px with its H2 inside the first 844 px; first two card photos start ≤ 810 px; 8 product cards plus the end tile, each card with price and the 44 px \"+\" quick add; no card carries data-reveal, so all 8 count: sell-probe first product ≤ 1.7 (expected about 1.2), products in the first 3 screens ≥ 8, 4th product ≤ 3.0; pictures painted when the card enters the screen (0 blank at 1.5 s, late share ≤ 0.25); assertUniquePhotos passes; section height ≤ 550 px"
+        },
+        {
+          "id": "home-trust",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.18,
+          "pinScreens": 0,
+          "content": "KEEP · four woven labels as built; now sits under the rail, the playbook's order (§3.1 row 5 after bestsellers)",
+          "source": "clients/midnightangelsbypc/source/content/policies__shipping-policy.md",
+          "mustHaves": [
+            "H2"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/home-trust/ (git diff empty); starts directly under the rail"
+        },
+        {
+          "id": "home-portals",
+          "job": "choose",
+          "sells": false,
+          "screens": 0.57,
+          "pinScreens": 0,
+          "content": "KEEP · \"Which one is mine?\" six tiles with counts (For Her 77, T-shirt PJs 16, Family Matching 18, Couple 17, Kids 49, For Him 12)",
+          "source": "clients/midnightangelsbypc/source/collections.json",
+          "mustHaves": [
+            "H3"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/home-portals/; the run trust + tiles with nothing to buy stays ≤ 1 screen in sell-probe"
+        },
+        {
+          "id": "home-sleep",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.0,
+          "pinScreens": 0,
+          "content": "KEEP · Chapter 01 SLEEP: kinetic word, About-page line, rail of 7 at-home sets with quick add",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "H4"
+          ],
+          "motion": "reveal",
+          "acceptance": "No change in sections/home-sleep/; its first priced card is on screen by 3.3 screens"
+        },
+        {
+          "id": "home-slay",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.33,
+          "pinScreens": 0,
+          "content": "KEEP · Chapter 02 SLAY: shop-the-look photo with one hotspot, rail of the 16 T-shirt PJs at ₹1,799",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "H4"
+          ],
+          "motion": "reveal",
+          "acceptance": "No change in sections/home-slay/"
+        },
+        {
+          "id": "home-studio",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.75,
+          "pinScreens": 0,
+          "content": "KEEP · What makes it different: tee close-up with four verbatim tags, T-shirt PJs in S to 3XL",
+          "source": "clients/midnightangelsbypc/source/content/pages__about-us.md",
+          "mustHaves": [
+            "H5"
+          ],
+          "motion": "reveal",
+          "acceptance": "No change in sections/home-studio/; the gap it makes between the SLAY and MATCH prices stays ≤ 1 screen in sell-probe"
+        },
+        {
+          "id": "home-match",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.08,
+          "pinScreens": 0,
+          "content": "KEEP · Chapter 03 MATCH: Just me / + Mini pairs with real twin prices",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "H4",
+            "H7"
+          ],
+          "motion": "reveal",
+          "acceptance": "No change in sections/home-match/"
+        },
+        {
+          "id": "home-offers",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.45,
+          "pinScreens": 0,
+          "content": "KEEP · Offers & extras: FLAT150 with its small print, bulk orders on WhatsApp, personalisation",
+          "source": "clients/midnightangelsbypc/source/content/pages__special-offers-discount-codes.md",
+          "mustHaves": [
+            "H7"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/home-offers/ (start of the D4 stretch: senior question)"
+        },
+        {
+          "id": "home-founders",
+          "job": "story",
+          "sells": false,
+          "screens": 1.03,
+          "pinScreens": 0,
+          "content": "KEEP · 1500/- founders band: Shark Tank line, the sisters, Roshini's verbatim review, Meet the founders",
+          "source": "clients/midnightangelsbypc/source/content/pages__about-us.md",
+          "mustHaves": [
+            "H6",
+            "H8"
+          ],
+          "motion": "reveal",
+          "acceptance": "No change in sections/home-founders/ (inside the D4 stretch: senior question)"
+        },
+        {
+          "id": "home-faq",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.52,
+          "pinScreens": 0,
+          "content": "KEEP · five buying questions verbatim from the FAQ and refund policy",
+          "source": "clients/midnightangelsbypc/source/content/pages__faqs.md",
+          "mustHaves": [
+            "H9"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/home-faq/ (inside the D4 stretch: senior question)"
+        },
+        {
+          "id": "home-capture",
+          "job": "capture",
+          "sells": false,
+          "screens": 0.45,
+          "pinScreens": 0,
+          "content": "KEEP · Get Exclusive Offers & Discounts, one email field, consent placeholder",
+          "source": "clients/midnightangelsbypc/source/content/home.md",
+          "mustHaves": [
+            "H10"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/home-capture/ (inside the D4 stretch: senior question)"
+        },
+        {
+          "id": "home-closing",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.55,
+          "pinScreens": 0,
+          "content": "KEEP · Sleep in it. Slay in it.: Shop women's PJs · 77 and Shop T-shirt PJs · ₹1,799, proof and policy line",
+          "source": "clients/midnightangelsbypc/source/content/home.md",
+          "mustHaves": [
+            "H11"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/home-closing/; the page still ends on the primary action"
+        }
+      ],
+      "stickyBuyBar": {
+        "from": "home-offers",
+        "to": "end",
+        "action": "Pretty Gangsta · Add to bag · ₹1,799",
+        "_why": "Senior answer 2026-11-26 (see senior): the home phone bar becomes the hero set's quick add from home-offers to the footer."
+      }
+    },
+    "collection": {
+      "type": "collection",
+      "job": "Let a shopper pick a line and a size from the 77 women's sets and add one from the card",
+      "primaryAction": "+ quick add on a card (size sheet, then bag)",
+      "firstScreen": {
+        "headline": "For Her: All Sleepwear",
+        "shows": [
+          "H1, count and price range",
+          "Wardrobe Switch chips",
+          "Filter · Sort bar",
+          "trust line",
+          "first-card row with price and +"
+        ],
+        "cta": "+ Add to bag: choose a size",
+        "proof": "Free shipping on prepaid orders · 15-day returns as store credit (clients/midnightangelsbypc/source/content/policies__refund-policy.md)"
+      },
+      "sections": [
+        {
+          "id": "header (shell)",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "content": "KEEP · announcement bar and header",
+          "source": "clients/midnightangelsbypc/source/navigation.json",
+          "mustHaves": [
+            "S1",
+            "S2",
+            "S4"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "col-head",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.32,
+          "pinScreens": 0,
+          "content": "KEEP · breadcrumb, kinetic H1 For Her: All Sleepwear, 77 sets · ₹1,450-₹3,500, fact line",
+          "source": "clients/midnightangelsbypc/source/collections.json",
+          "mustHaves": [
+            "C1"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/col-head/"
+        },
+        {
+          "id": "col-shop · Wardrobe Switch, Filter · Sort, trust line",
+          "job": "choose",
+          "sells": false,
+          "screens": 0.19,
+          "pinScreens": 0,
+          "content": "KEEP · line chips with counts, filter sheet, swipeable trust labels",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "C6",
+            "C2",
+            "C5"
+          ],
+          "motion": "signature",
+          "acceptance": "No change in sections/col-shop/; first card still recognisable by 0.8 screen (sell-probe today 0.8)"
+        },
+        {
+          "id": "col-shop · grid rows 1-3",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.25,
+          "pinScreens": 0,
+          "content": "KEEP · 6 store cards, first two eager",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "C3",
+            "C4",
+            "S9"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged: 14 products in the first 3 screens (need 6), 0 pictures blank"
+        },
+        {
+          "id": "col-shop · Make it a Match band",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.85,
+          "pinScreens": 0,
+          "content": "KEEP · Twin with your mini, both prices",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "C7"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "col-shop · grid rows 4-5 and look tile 1",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.7,
+          "pinScreens": 0,
+          "content": "KEEP · 4 cards and a daylight look with one hotspot",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "C3"
+          ],
+          "motion": "reveal",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "col-shop · grid rows 6-10 and look tile 2",
+          "job": "sell",
+          "sells": true,
+          "screens": 2.9,
+          "pinScreens": 0,
+          "content": "KEEP · 10 cards and a second look",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "C3"
+          ],
+          "motion": "reveal",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "col-shop · grid rows 11-12 and Show more",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.9,
+          "pinScreens": 0,
+          "content": "KEEP · 4 cards, Show 24 more",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "C3"
+          ],
+          "motion": "reveal",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "col-next",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "content": "KEEP · Family Matching 18, Couple 17, Kids 49, back to top",
+          "source": "clients/midnightangelsbypc/source/collections.json",
+          "mustHaves": [
+            "C8"
+          ],
+          "motion": "reveal",
+          "acceptance": "No change in sections/col-next/"
+        },
+        {
+          "id": "col-recent",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "content": "KEEP · recently viewed rail, hidden when empty",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "C9"
+          ],
+          "motion": "none",
+          "acceptance": "No change in sections/col-recent/"
+        }
+      ]
+    },
+    "product": {
+      "type": "product",
+      "job": "Turn \"I like this print\" into Add to bag in the first screen, with the fit and returns answer beside the button",
+      "primaryAction": "Add to bag · ₹1,799",
+      "firstScreen": {
+        "headline": "Pretty Gangsta",
+        "shows": [
+          "name",
+          "rating 5.0 · 1 review",
+          "price ₹1,799",
+          "size choice S-3XL",
+          "buy: Add to bag · ₹1,799 and Buy it now",
+          "policy line"
+        ],
+        "cta": "Add to bag · ₹1,799",
+        "proof": "★ 5.0 · 1 review (clients/midnightangelsbypc/source/content/products__pretty-gangsta-tshirt-pjs-by-pc.md)"
+      },
+      "sections": [
+        {
+          "id": "pdp-main",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.9,
+          "pinScreens": 0,
+          "content": "KEEP · breadcrumb, gallery, buy block, help line, Make it a Match",
+          "source": "clients/midnightangelsbypc/source/products.json#pretty-gangsta-tshirt-pjs-by-pc",
+          "mustHaves": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8",
+            "P9",
+            "P10",
+            "P12",
+            "P17",
+            "P19"
+          ],
+          "motion": "signature",
+          "acceptance": "Unchanged: price at 406 px and Add to bag at 562 px, both inside 844 (sell-probe)"
+        },
+        {
+          "id": "pdp-highlights",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.35,
+          "pinScreens": 0,
+          "content": "KEEP · four woven highlights",
+          "source": "clients/midnightangelsbypc/source/content/products__pretty-gangsta-tshirt-pjs-by-pc.md",
+          "mustHaves": [
+            "P13"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "pdp-details",
+          "job": "explain",
+          "sells": false,
+          "screens": 1.4,
+          "pinScreens": 0,
+          "content": "KEEP · open details and inline size chart",
+          "source": "clients/midnightangelsbypc/source/products.json#pretty-gangsta-tshirt-pjs-by-pc",
+          "mustHaves": [
+            "P14"
+          ],
+          "motion": "reveal",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "pdp-delivery",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.7,
+          "pinScreens": 0,
+          "content": "KEEP · delivery and returns verbatim",
+          "source": "clients/midnightangelsbypc/source/content/policies__refund-policy.md",
+          "mustHaves": [
+            "P11"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "pdp-reviews",
+          "job": "prove",
+          "sells": false,
+          "screens": 0.5,
+          "pinScreens": 0,
+          "content": "KEEP · 5.0 · 1 review, Roshini verbatim",
+          "source": "clients/midnightangelsbypc/source/content/products__pretty-gangsta-tshirt-pjs-by-pc.md",
+          "mustHaves": [
+            "P15"
+          ],
+          "motion": "reveal",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "pdp-faq",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.65,
+          "pinScreens": 0,
+          "content": "KEEP · product FAQ verbatim",
+          "source": "clients/midnightangelsbypc/source/content/pages__faqs.md",
+          "mustHaves": [
+            "P16"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "pdp-more",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.95,
+          "pinScreens": 0,
+          "content": "KEEP · More Slay sets: the other 15 T-shirt PJs with quick add",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "P17"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "pdp-recent",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "content": "KEEP · recently viewed, hidden when empty",
+          "source": "clients/midnightangelsbypc/source/products.json",
+          "mustHaves": [
+            "P19"
+          ],
+          "motion": "none",
+          "acceptance": "Unchanged"
+        }
+      ]
+    }
+  },
+  "landing": [
+    {
+      "ad": "A Reel or ad showing one print (Pretty Gangsta, Sardines, BE HOT)",
+      "landOn": "product",
+      "why": "That set's product page: name, price, sizes and Add to bag inside 844 px already (playbook §3.4, PM-MINDSET §4c rule 1)"
+    },
+    {
+      "ad": "A range or occasion ad (Christmas PJs, velvet sets, matching family)",
+      "landOn": "collection",
+      "why": "The matching collection with the first card inside screen 1 (§4c rule 3); home would add a step"
+    },
+    {
+      "ad": "Brand, founders or Shark Tank story",
+      "landOn": "home",
+      "why": "Home after this pass: hero with a buyable chip, then 8 best sellers by about 1.2 screens (playbook §3.4 row 5)"
+    }
+  ],
+  "gates": {
+    "_doc": "Only the numbers that differ from library/pm/gates.json for this category. None changed. home.maxNoSellStretchScreens stays 1 while the senior question (D4) is open; a looser number needs the senior's recorded answer."
+  },
+  "team": [
+    {
+      "role": "revamp-builder",
+      "task": "Rebuild home rows home-getup and NEW home-bestsellers to this plan: resize and unpin the hero, relabel its chip, add the 8-card Best sellers rail directly under it, wire it in pages/home.js. Touch nothing else",
+      "deliverable": "clients/midnightangelsbypc/preview/src/sections/home-bestsellers/ (NEW), edits in preview/src/sections/home-getup/ and preview/src/pages/home.js, then a fresh clients/midnightangelsbypc/audit/sell-probe/home.json",
+      "acceptance": [
+        "sell-probe home, judged with the numbers sell-compare prints: first product ≤ 1.7 screens, ≥ 8 products in the first 3 screens, 4th product ≤ 3.0, 0 pinned, headline ≤ 1.5 s, 0 pictures never painted, late share ≤ 0.25; the only ✗ allowed is the D4 stretch line",
+        "At 390 × 844: hero bottom ≤ 760 px, rail H2 inside 844 px, first two card photos start ≤ 810 px, chip read as the first-screen buy (top ≤ 450 px)",
+        "0 px held scroll at 1440 px; motion-parity home PASS; assertUniquePhotos passes; no console error",
+        "git diff --stat lists only sections/home-getup/*, sections/home-bestsellers/*, pages/home.js (and index.html only if the stage height changed)"
+      ]
+    },
+    {
+      "role": "revamp-critic",
+      "task": "Score home against design/RUBRIC.md after the pass, with snap.js shots and motion-parity; judge that the Get-Up still lands its payoff without held scroll and that the rail sits inside the Sleep to Slay look",
+      "deliverable": "Critic report for home (score /40 and fixes) from clients/midnightangelsbypc/audit/preview-shots/home-*.png and audit/motion-parity/home.json",
+      "acceptance": [
+        "Home ≥ 32/40 (the accepted score) with no dimension below 3",
+        "motion-parity home PASS; phone and desktop reach the same payoff frame (worn photo fills the stage, SLAY, Slay mode)",
+        "The rail uses lib/card.js store cards with no new card style; every fix names a rubric line"
+      ]
+    },
+    {
+      "role": "revamp-cro-reviewer",
+      "task": "Re-score home on CRO-CHECKLIST with cro-probe and sell-probe; list every sell-probe ✗ line word for word",
+      "deliverable": "clients/midnightangelsbypc/audit/cro-probe/home.json and clients/midnightangelsbypc/audit/sell-probe/home.json with the /20 verdict",
+      "acceptance": [
+        "Home ≥ 17/20 with every ★ item met (was 20/20)",
+        "sell.failed holds at most the D4 stretch line",
+        "H1 still has one primary CTA with a count, one secondary link and the proof line; H4 rail has price and quick add on all 8 cards; H2 trust strip directly under the rail"
+      ]
+    },
+    {
+      "role": "revamp-fact-checker",
+      "task": "Check every visible fact the pass adds: the 8 rail cards, the rail heading and its count, the three chip labels",
+      "deliverable": "pass/fail verdict with violations for the home hero and the Best sellers rail",
+      "acceptance": [
+        "Every rail name, price and review count matches products.json or collections__all-sleepwear-women.md; no struck compare-at where it is lower than the price (navy, teal and black butterfly velvet)",
+        "\"Best sellers\" appears only as the rail heading and traces to collections.json best-sellers-women-nightwear; \"All 10\" matches its products_count 10; no badge or rating on any card",
+        "Chip price ₹1,799 for Pretty Gangsta, BE HOT and Sardines (products.json)"
+      ]
+    }
+  ],
+  "senior": {
+    "asked": true,
+    "question": "Owner: 'fix hero mainly, else is fine'. The home run offers → founders → FAQ → capture → closing has 2.5 screens with nothing to buy (screens 6–8.5; wide-catalogue limit 1). A: keep it and set home.maxNoSellStretchScreens 2.5 with the owner's words as the reason. B: make the home phone bar a real buy bar.",
+    "answer": "B, narrower (revamp-growth-lead, 2026-11-26). home-bar keeps 'Shop women's PJs · 77' while the product rails are on screen; when home-offers comes into view it becomes the hero set's quick add 'Pretty Gangsta · Add to bag · ₹1,799' (size sheet, then bag) and stays up to the footer, over the closing band too. No section changes, no gate loosened. Reasons: 2.5 fails every limit in the library (gates 1.0, apparel §9 1.5, PM-MINDSET §4c rule 11); a sticky bar that opens the picker added 5.2 % phone orders where a bar that only scrolls did nothing (TRAFFIC §6, S39); the gap holds the FAQ on size and returns, read by the fit-anxious shoppers closest to buying. Would change if the brand's data shows < 10 % of home phone sessions reach home-offers and home-to-collection visits drop more than bar quick-adds rise. Risk: the bar must hide while an input has focus (home-capture) and must not cover the closing band's two buttons."
+  },
+  "openQuestions": [
+    "Scope: the owner said \"fix hero mainly, else is fine\". Only home-getup and the NEW rail under it change; the collection and product pages pass every gate and are untouched.",
+    "Senior question D4 (open): the 2.5-screen run with nothing to buy (offers → closing) is outside the hero, so the plan keeps it and pm-check fails on that one line until the senior answers. The hero pass does not depend on the answer.",
+    "Best sellers rail: it uses the store's own collection Best Seller Nightwears (Women) (10 products, all satin and velvet, all in stock). 8 show; Classic Satin and Blue Frill Velvet already sit in the SLEEP rail. Is this still your best-seller list? Send a current one (for example T-shirt PJs) and the rail takes any 8 in-stock handles.",
+    "Order differs from the playbook (tiles before bestsellers): with this hero, tiles first puts the first card near 1.9 screens (gate 1.7). Nykd does it this way (product carousel at 0.85, purpose tiles at 1.6, playbook §10). The trust strip moves under the rail, which is the playbook's own row order.",
+    "Length: the rows add up to 9.4 screens; with the 0.95-screen footer (shell, left out of the rows as the probe leaves it out of the stretch) the page is about 10.4 against a guide of 10. The rail adds 0.6; nothing is cut to make room because the owner said the rest is fine.",
+    "D3 (desktop unpin) scores 7 on the PXL (park) but is done in this pass: the builder is already in this section, the brief's rule 4 and PM-MINDSET §4c rule 21 forbid held scroll above the products, and with the rail under the hero a desktop pin would hold it back 1.2 screens. One-line revert if the owner wants the pin back. D2 (chip label, 9) is done for the same reason: 1 hour, same section.",
+    "Engine notes (not for this brand): sell-probe misses a buy button whose label ends in \"Add +\" (its pattern looks for add at the start), and skips rail cards that [data-reveal] keeps at opacity 0 until swiped, so the SLEEP and SLAY rails count 2 products each. The saved home.json also carries gate firstProductMaxScreens 2 and length 12 (default layer) while sell-compare judges 1.7 and 10.",
+    "Still open from earlier: review counts exist only for page 1 of the live collection; model height, payment marks, founder photo and consent wording are placeholders; the live home leads with Christmas PJs while this one keeps Pretty Gangsta (owner decision 2)."
+  ],
+  "status": "draft"
+}

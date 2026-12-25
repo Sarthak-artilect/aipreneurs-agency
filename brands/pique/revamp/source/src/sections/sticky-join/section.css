@@ -1,0 +1,13 @@
+/* Phone sticky bar (.sbar, engine starter class name kept). White, hairline, pine button; slides 300 ms. */
+.sbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-nav) - 1);
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  background: rgb(255 255 255 / .94); -webkit-backdrop-filter: saturate(1.2) blur(8px); backdrop-filter: saturate(1.2) blur(8px);
+  border-top: 1px solid var(--line);
+  transform: translateY(110%); visibility: hidden;
+  transition: transform 300ms var(--ease), visibility 0s linear 300ms;
+}
+.sbar.is-on { transform: none; visibility: visible; transition: transform 300ms var(--ease), visibility 0s; }
+.sbar__in { max-width: 560px; margin-inline: auto; }
+.sbar .sbar__btn { width: 100%; min-height: 52px; }
+@media (min-width: 768px) { .sbar { display: none; } }

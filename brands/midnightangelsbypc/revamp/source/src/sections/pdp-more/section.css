@@ -1,0 +1,7 @@
+/* Product §11: the T-shirt PJs rail (rail look from styles/chapter.css) + next steps. */
+.pdp-more { padding-block: var(--s-6); }
+.pdp-more__head { display: grid; gap: var(--s-1); margin-bottom: var(--s-4); }
+.pdp-more__head .t-eyebrow { color: var(--angel-deep); }
+.pdp-more__next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-5); }
+.pdp-more__line { display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--fs-base)/1.2 var(--body); }
+@media (max-width: 767px) { .pdp-more__next .btn { width: 100%; } }

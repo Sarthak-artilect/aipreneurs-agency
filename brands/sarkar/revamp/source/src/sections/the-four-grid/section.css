@@ -1,0 +1,78 @@
+/* The Four: parfum cards. Each piece stands on its own square (ivory/stone checker). Phone 2 cols, desktop 4. */
+/* Run C pacing: sections pad clamp(56px, 7vw, 112px); where two ivory grids meet, each gives half, so The Moves
+   heading sits ~96 px under the Four footnote at 1440. */
+.four { padding-block: clamp(56px, 7vw, 112px) clamp(28px, 3.5vw, 56px); }
+.four__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; list-style: none; padding: 0; }
+.pcard { --metal: var(--piece); --metal-ink: var(--ivory); display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 0 0 var(--s-4); background: var(--ivory); }
+.pcard[data-tone="stone"] { background: var(--stone); }
+.pcard__link { display: grid; gap: 8px; padding: 0 12px; color: inherit; }
+.pcard__sq { position: relative; display: block; aspect-ratio: 4 / 5; margin-inline: -12px; overflow: hidden; }
+.pcard__sq::before { /* soft light pooled under the piece, in its own colour */
+  content: ""; position: absolute; inset: 20% 10% 0;
+  background: radial-gradient(50% 42% at 50% 78%, color-mix(in oklab, var(--piece-lit) 34%, transparent), transparent 75%);
+  opacity: .9;
+}
+.pcard__lab { position: absolute; left: 10px; top: 10px; }
+.pcard__piece { position: absolute; inset: 10% 0 9%; z-index: 1; }
+.pcard__piece::after { left: 32%; right: 32%; bottom: -3%; height: 6%; z-index: -1; transition: transform var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease-out); }
+.pcard .pcard__piece img { position: absolute; left: 0; right: 0; bottom: 0; margin-inline: auto; height: 100%; width: auto; max-width: none;
+  transition: transform var(--t-base) var(--ease-out); }
+.pcard__link:hover .pcard__piece img, .pcard__link:focus-visible .pcard__piece img { transform: translateY(-4%); }
+.pcard__link:hover .pcard__piece::after, .pcard__link:focus-visible .pcard__piece::after { transform: scaleX(1.25); opacity: .35; }
+.pcard__link:focus-visible { outline-offset: -3px; }
+.pcard__name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.pcard__nm { font: 600 clamp(16px, 1.2vw + 11px, 24px)/1.05 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.pcard__link:hover .pcard__nm { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.pcard__ml { font: 400 10px/1 var(--mono); letter-spacing: .08em; color: var(--accent-line); }
+.pcard__label, .pcard__trip, .pcard__facts, .pcard__buy { padding-inline: 12px; }
+.pcard__label { font: 500 9.5px/1.3 var(--mono); letter-spacing: .1em; color: var(--piece); }
+.pcard__trip { display: flex; flex-wrap: wrap; gap: 0 .45em; font: 400 10.5px/1.45 var(--mono); letter-spacing: .06em; color: var(--ink); }
+.pcard__facts { display: grid; gap: 4px; margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--line); margin-inline: 12px; padding-inline: 0; }
+.pcard__facts div { display: grid; gap: 1px; }
+@media (min-width: 600px) { .pcard__facts div { grid-template-columns: 4.6em minmax(0, 1fr); gap: 6px; align-items: baseline; } }
+.pcard__facts dt { font: 400 9px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-line); }
+.pcard__facts dd { margin: 0; font: 400 11px/1.4 var(--mono); letter-spacing: .02em; }
+.pcard__facts .review-line { font-size: 10.5px; }
+.pcard__facts .review-line__confirm { display: block; font-size: 9px; }
+.pcard__buy { display: grid; gap: 10px; margin-top: auto; padding-top: 6px; }
+.pcard__atc { width: 100%; min-height: 44px; padding-inline: 8px; font-size: 11px; letter-spacing: .1em; }
+
+@media (min-width: 768px) {
+  .pcard__link, .pcard__label, .pcard__trip, .pcard__buy { padding-inline: 18px; }
+  .pcard__sq { margin-inline: -18px; }
+  .pcard__facts { margin-inline: 18px; }
+}
+@media (min-width: 1024px) {
+  .four__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pcard, .pcard[data-tone] { background: var(--ivory); }
+  .pcard:nth-child(even) { background: var(--stone); }
+  .pcard { padding-bottom: var(--s-5); gap: 10px; }
+  .pcard__sq { aspect-ratio: 1 / 1.1; }
+  .pcard__label { font-size: 10.5px; }
+  .pcard__trip { font-size: 12px; }
+  .pcard__facts dd { font-size: 12px; }
+  .pcard__facts .review-line { font-size: 12px; }
+  .pcard__facts .review-line__confirm { display: inline; }
+  .pcard .price__now { font-size: 17px; }
+  .pcard__atc { min-height: 48px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcard__link:hover .pcard__piece img { transform: none; }
+}
+.pcard__ast { margin-left: 1px; color: var(--accent-line); }
+.four__foot { margin-top: var(--s-4); font: 400 10.5px/1.5 var(--mono); letter-spacing: .04em; color: var(--rule-ink); }
+
+/* Throne's Add to Cart: true ebony with ivory text (its --piece grey read as disabled beside the other three),
+   matching the duo buttons; a 1 px ivory inner rule on hover. */
+.pcard[data-piece="throne"] .pcard__atc, .pcard[data-piece="throne"] .pcard__atc:hover { background: var(--ebony); color: var(--ivory); }
+.pcard[data-piece="throne"] .pcard__atc:hover { box-shadow: inset 0 0 0 3px var(--ebony), inset 0 0 0 4px var(--ivory); }
+
+/* Sell-plan pass: first shelf, directly under the filter bar; first card top ≤ 480 px at 390 × 844. */
+.four { padding-top: clamp(12px, 3vw, 40px); }
+.four .shelf-head { margin-bottom: clamp(10px, 2vw, 24px); }
+@media (max-width: 599px) {
+  .four .shelf-head { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 10px; }
+  .four .shelf-head > .t-label { display: none; }
+  .four .shelf-head__title { font-size: 22px; }
+  .four .shelf-head__meta { text-align: right; font-size: 10px; }
+}

@@ -1,0 +1,207 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-22T00:01:08.254Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"For the Seasoned. For the Seasoned. For the Seasoned. For the Seasoned\" at 150 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Shop Active · ₹5,499\" at 635 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Shop Active · ₹5,499\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "34 tracked elements, 21 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (4 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9813,
+    "screens": 11.6,
+    "overflow": false,
+    "h1": {
+      "text": "For the Seasoned. For the Seasoned. For the Seasoned. For the Seasoned",
+      "y": 150,
+      "h": 98,
+      "w": 305
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 650,
+      "h": 18,
+      "w": 53
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "Shop Active · ₹5,499",
+      "y": 635,
+      "h": 48,
+      "w": 182
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 34,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_whatsapp",
+        "header_bag",
+        "menu_whatsapp",
+        "home_hero_shop",
+        "home_teardown_parts",
+        "home_teardown_shop",
+        "home_bar_shop",
+        "home_tile_shop",
+        "home_notify",
+        "home_range_all",
+        "home_card_sizes",
+        "home_lining_bodyscience",
+        "home_v8_story",
+        "home_compare_shop",
+        "home_faq_whatsapp",
+        "home_close_shop",
+        "home_capture_submit",
+        "footer_whatsapp",
+        "footer_notify"
+      ]
+    },
+    "addButtons": 5,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Shop Active · ₹5,499",
+      "h": 65
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 6,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 11911,
+    "screens": 13.2,
+    "overflow": false,
+    "h1": {
+      "text": "For the Seasoned. For the Seasoned. For the Seasoned. For the Seasoned",
+      "y": 363,
+      "h": 181,
+      "w": 550
+    },
+    "price": {
+      "text": "₹5,499",
+      "y": 669,
+      "h": 20,
+      "w": 60
+    },
+    "buyCta": null,
+    "anyCta": {
+      "text": "Shop Active · ₹5,499",
+      "y": 653,
+      "h": 52,
+      "w": 230
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": null,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 34,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_whatsapp",
+        "header_bag",
+        "menu_whatsapp",
+        "home_hero_shop",
+        "home_teardown_parts",
+        "home_teardown_shop",
+        "home_bar_shop",
+        "home_tile_shop",
+        "home_notify",
+        "home_range_all",
+        "home_card_sizes",
+        "home_lining_bodyscience",
+        "home_v8_story",
+        "home_compare_shop",
+        "home_faq_whatsapp",
+        "home_close_shop",
+        "home_capture_submit",
+        "footer_whatsapp",
+        "footer_notify"
+      ]
+    },
+    "addButtons": 5,
+    "errors": []
+  }
+}

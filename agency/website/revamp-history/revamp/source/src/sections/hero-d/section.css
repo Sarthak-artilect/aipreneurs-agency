@@ -1,0 +1,180 @@
+/* hero-d: the opening cover, the main hero and the film frame. Generated from design/hero-tests (d/d.css + the few shared
+   rules it needs), every class prefixed hd- so nothing here meets the site's own .btn, .stage, .hero or .grow. */
+.hd-hero { position: relative; height: 320svh; }
+.hd-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+.hd-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--metal); color: #000; font: 600 16px/1 var(--body); text-decoration: none; }
+.hd-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / .55), rgb(0 0 0 / .18) 34%, transparent 58%), linear-gradient(to bottom, rgb(0 0 0 / .3), transparent 22%); }
+.hd-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.hd-root *, .hd-root *::before, .hd-root *::after { box-sizing: border-box; }
+:where(.hd-root) :where(p, h1, h2, ul) { max-width: none; } /* the site's reading widths do not apply here; the rules below set their own */
+/* while this section is on screen its docked band is the header; past it, the band leaves and the site header takes over */
+body.hd-own #header-root { opacity: 0; visibility: hidden; pointer-events: none; }
+.hd-cover.is-docked { transition: transform .45s cubic-bezier(.65, 0, .2, 1); }
+.hd-cover.is-docked.is-away { transform: translate3d(0, -110%, 0); }
+/* Test D: the ember cover plays on its own (logo top-left with the first line, then it closes into a ticker band and the
+   band docks as the header) -> the mark in 3D -> the film frame grows. Everything that moves here moves by transform or
+   opacity only. No visible text is under 14 px. */
+.hd-root { --strip-h: 48px; --band-h: 64px; --ink-on: #0a0a0a; --paper: #f6f4ef; --ember-hi: #ff5a1f; --gutter: clamp(16px, 4vw, 56px); --title: min(8.4vw, 15svh); --bottom: clamp(32px, 6svh, 72px); }
+
+/* ---------- Opening: the cover ---------- */
+.hd-cover { position: fixed; inset: 0; z-index: 60; color: var(--ink-on); pointer-events: none; }
+.hd-cover__bg { position: absolute; inset: 0; background: var(--band-2); transform-origin: 50% 0; will-change: transform; }
+.hd-cover__big { position: absolute; inset: 0; padding: clamp(20px, 3.4svh, 34px) var(--gutter) var(--bottom); }
+/* the logo and the headline are one centred stack: the logo arrives first, the lines come in under it, and each arrival
+   moves what is already there up (--o is set by the script). On closing the logo shrinks from where it stands. */
+.hd-cover__stack { position: absolute; left: var(--gutter); right: var(--gutter); top: 50%; translate: 0 -50%; display: grid; justify-items: center; gap: clamp(18px, 3.4svh, 36px); }
+.hd-cover__wm { width: clamp(220px, 24vw, 400px); overflow: hidden; transform-origin: 0 0; will-change: transform, opacity; transform: translate3d(0, var(--o, 0px), 0); transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.hd-cover__wm svg { display: block; width: 100%; height: auto; fill: currentColor; transform: translate3d(-103%, 0, 0); transition: transform .85s cubic-bezier(.16, 1, .3, 1); }
+.hd-cover__meta { position: absolute; top: clamp(20px, 3.4svh, 34px); right: var(--gutter); display: flex; flex-wrap: wrap; gap: 6px clamp(22px, 3.4vw, 56px); font: 600 14px/1.3 var(--body); letter-spacing: -.005em; }
+.hd-cover__meta p { margin: 0; opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .6s ease .3s, transform .9s cubic-bezier(.16, 1, .3, 1) .3s; }
+.hd-cover__h { margin: 0; text-align: center; font: 600 clamp(44px, min(9vw, 17svh), 160px)/.93 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+/* stack (default): each beat rises in under the ones before it, and they move up to make room (--o is set by main.js) */
+.hd-cover__h .hd-ln { display: block; overflow: hidden; padding: .04em 0 .1em; margin: -.04em 0 -.1em; white-space: nowrap; transform: translate3d(0, var(--o, 0px), 0); transition: transform .8s cubic-bezier(.16, 1, .3, 1); will-change: transform; }
+.hd-cover__h .hd-ln > span { display: block; width: fit-content; margin: 0 auto; transform: translate3d(0, 108%, 0); transition: transform .85s cubic-bezier(.16, 1, .3, 1); }
+.hd-cover__h .hd-ln.is-on > span { transform: none; }
+.hd-cover.is-in .hd-cover__wm svg { transform: none; }
+.hd-cover.is-in .hd-cover__meta p { opacity: 1; transform: none; }
+.hd-cover.is-live .hd-cover__big * { transition: none !important; }
+
+/* the band: a ticker while it sits in the middle, the header once docked */
+.hd-band { transition: opacity .45s ease; position: absolute; left: 0; right: 0; top: 50%; height: var(--band-h); margin-top: calc(var(--band-h) / -2); display: flex; align-items: center; overflow: hidden; opacity: 0; will-change: transform, opacity; }
+.hd-band__track { display: flex; align-items: center; white-space: nowrap; will-change: transform; }
+.hd-tk { flex: none; margin-right: calc(var(--gutter) + 14px); font: 600 14px/1.2 var(--body); letter-spacing: -.005em; }
+.hd-tk--wm svg { display: block; height: 19px; width: auto; fill: currentColor; }
+.hd-band__cta { position: absolute; right: 0; top: 0; height: 100%; display: flex; align-items: center; padding: 0 calc(var(--gutter) + 17px) 0 112px; background: linear-gradient(270deg, var(--band-2) calc(100% - 96px), rgb(255 74 18 / 0)); color: #fff; text-decoration: none; font: 600 14px/1 var(--body); isolation: isolate; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
+.hd-band__cta::before { content: ""; position: absolute; right: var(--gutter); left: 95px; top: 50%; height: 32px; translate: 0 -50%; border-radius: 999px; background: #0a0a0a; z-index: -1; }
+/* docked: the cover is only the header strip from here on (the first line stays in the page for screen readers) */
+.hd-cover.is-docked { bottom: auto; height: var(--strip-h); }
+.hd-cover.is-docked .hd-cover__big { inset: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hd-cover.is-docked .hd-band { top: 0; margin: 0; height: 100%; opacity: 1; }
+.hd-cover.is-docked .hd-band__cta { opacity: 1; visibility: visible; pointer-events: auto; }
+
+/* the cover's mark on its way to the 3D logo: drawn at the 3D logo's size and scaled down from there, so it stays sharp */
+.hd-fly { position: fixed; left: 0; top: 0; z-index: 61; pointer-events: none; opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+.hd-fly[hidden] { display: none; }
+.hd-fly svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.hd-fly__ink { fill: var(--ink-on); }
+.hd-fly__brand { fill: var(--metal); opacity: 0; }
+.hd-fly__glow { fill: var(--metal); opacity: 0; filter: blur(30px); }
+
+/* ---------- Scroll 2: the mark ---------- */
+.hd-dA { height: 215svh; }
+.hd-dA .hd-stage { background: #0a0a0c; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#gl, #fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#fx { pointer-events: none; z-index: 2; }
+.hd-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 4svh 0 0 40vw; }
+.hd-fallback[hidden], .hd-s2__hint[hidden] { display: none; }
+.hd-fallback svg { width: min(30vw, 44svh); fill: var(--band-2); filter: drop-shadow(0 0 40px rgb(255 74 18 / .55)); }
+.hd-s2 { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: var(--paper); opacity: 0;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto auto; row-gap: clamp(12px, 2svh, 18px); padding: var(--strip-h) var(--gutter) clamp(22px, 4.2svh, 44px);
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--jx, 0px), var(--jy, 0px), 0); transform-origin: 50% 50%; will-change: transform, opacity; }
+.hd-s2__head { align-self: center; justify-self: start; width: min(47vw, 720px); display: grid; justify-items: start; gap: clamp(14px, 2.4svh, 24px); }
+.hd-s2__eyebrow { margin: 0; display: inline-flex; align-items: center; gap: .7em; font: 500 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgb(246 244 239 / .82); }
+.hd-s2__eyebrow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--band-2); }
+.hd-s2__title { margin: 0; font: 600 min(5vw, 9.4svh)/1 var(--display); letter-spacing: -.038em; }
+.hd-s2__title span { display: block; width: fit-content; white-space: nowrap; opacity: 0; transform: translate3d(0, .22em, 0); transition: opacity .7s cubic-bezier(.22, .61, .36, 1), transform .8s cubic-bezier(.16, 1, .3, 1), color .35s ease; }
+.hd-s2.is-in .hd-s2__title span { opacity: 1; transform: none; }
+.hd-s2.is-in .hd-s2__title span:nth-child(2) { transition-delay: .08s, .08s, 0s; }
+.hd-s2.is-in .hd-s2__title span:nth-child(3) { transition-delay: .16s, .16s, 0s; }
+.hd-s2__title span.on { color: var(--ember-hi); }
+.hd-s2__sub { margin: 0; max-width: 31em; font: 400 clamp(17px, 1.3vw, 20px)/1.45 var(--body); color: rgb(246 244 239 / .92); text-wrap: pretty; }
+.hd-s2__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-top: 4px; }
+.hd-s2__btn { pointer-events: auto; }
+.hd-s2__btn i { font-style: normal; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.hd-s2__btn:hover i { transform: translateX(4px); }
+.hd-s2__note { margin: 0; font: 500 15px/1.35 var(--body); color: rgb(246 244 239 / .82); }
+/* under the hero: how to play with the mark, then what we do about each problem and who does it */
+.hd-s2__tips { display: flex; justify-content: space-between; align-items: center; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgb(246 244 239 / .84); white-space: nowrap; }
+.hd-s2__hint { margin: 0; display: flex; align-items: center; gap: 26px; }
+.hd-s2__hint > span { display: inline-flex; align-items: center; gap: .6em; }
+.hd-s2__hint svg { flex: none; width: 16px; height: 16px; fill: var(--band-2); }
+.hd-s2__hint b { font-weight: 500; }
+.hd-s2__hint [hidden] { display: none; }
+.hd-s2__scroll { display: inline-flex; align-items: center; gap: 10px; }
+.hd-s2__scroll i { width: 28px; height: 28px; border: 1px solid rgb(246 244 239 / .5); border-radius: 50%; display: grid; place-items: center; font: 400 14px/1 var(--body); font-style: normal; }
+.hd-s2__fixes { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid rgb(246 244 239 / .18); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); }
+.hd-s2__fixes li { pointer-events: auto; display: grid; align-content: start; gap: 8px; }
+.hd-s2__fixes b { font: 500 14px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgb(246 244 239 / .74); transition: color .3s ease, border-color .3s ease; }
+.hd-s2__fixes b i { margin-right: .7em; font-style: normal; color: var(--band-2); }
+.hd-s2__fixes span { font: 400 15px/1.4 var(--body); color: rgb(246 244 239 / .9); text-wrap: pretty; }
+.hd-s2__fixes li.on b { color: var(--ember-hi); }
+.hd-s2__eyebrow, .hd-s2__sub, .hd-s2__cta, .hd-s2__tips, .hd-s2__fixes { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity .7s ease .26s, transform .8s cubic-bezier(.16, 1, .3, 1) .26s; }
+.hd-s2.is-in .hd-s2__eyebrow, .hd-s2.is-in .hd-s2__sub, .hd-s2.is-in .hd-s2__cta, .hd-s2.is-in .hd-s2__tips, .hd-s2.is-in .hd-s2__fixes { opacity: 1; transform: none; }
+.hd-s2.is-in .hd-s2__eyebrow { transition-delay: 0s; }
+.hd-s2.is-in .hd-s2__cta { transition-delay: .34s; }
+.hd-s2.is-in .hd-s2__tips, .hd-s2.is-in .hd-s2__fixes { transition-delay: .46s; }
+
+/* ---------- Scroll 3: the offer, then the film frame grows ---------- */
+.hd-dB { position: relative; z-index: 2; background: var(--band-0); color: var(--ink-on); }
+.hd-lead { position: relative; height: 56svh; min-height: 400px; padding: calc(var(--strip-h) + clamp(40px, 9svh, 96px)) var(--gutter) 0; display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
+.hd-lead__label { margin: .5em 0 0; font: 500 14px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ember-text); }
+.hd-lead__say { margin: 0; font: 500 clamp(32px, 4.3vw, 76px)/1.02 var(--display); letter-spacing: -.034em; }
+.hd-lead__say span, .hd-lead__say em { display: block; white-space: nowrap; }
+.hd-lead__say em { font-style: normal; font-weight: 600; color: var(--ember-text); }
+.hd-grow { position: relative; height: 200svh; }
+.hd-grow__pin { position: sticky; top: 0; height: 100svh; }
+.hd-frame { position: absolute; inset: 0; overflow: hidden; background: #000; transform-origin: 50% 50%; transform: translate3d(0, -100px, 0) scale(.4); will-change: transform; }
+.hd-end { position: absolute; inset: 0; color: #fff; opacity: 0; }
+.hd-end__title { position: absolute; left: var(--gutter); bottom: var(--bottom); margin: 0; width: min(9em, calc(100% - 2 * var(--gutter) - 300px)); font: 600 var(--title)/.86 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.hd-end .hd-btn { position: absolute; right: var(--gutter); bottom: var(--bottom); }
+
+/* stacked: phones, and tablets held upright. Words on top, the mark in the middle, then the three ways in, the button, the hints. */
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .hd-s2 { grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto; row-gap: 10px; padding: calc(var(--strip-h) + 18px) var(--gutter) calc(16px + env(safe-area-inset-bottom)); }
+  .hd-s2__head { display: contents; }
+  .hd-s2__eyebrow { grid-row: 1; }
+  .hd-s2__title { grid-row: 2; font-size: min(7.6vw, 62px); line-height: 1.06; }
+  .hd-s2__sub { grid-row: 3; font-size: 16px; max-width: none; }
+  /* the three ways in as chips; their lines stay on wider screens */
+  .hd-s2__fixes { grid-row: 5; border-top: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 6px; }
+  .hd-s2__fixes li { display: block; }
+  .hd-s2__fixes b { display: block; padding: 8px 10px; border: 1px solid rgb(246 244 239 / .3); border-radius: 999px; letter-spacing: .04em; }
+  .hd-s2__fixes b i { margin-right: .45em; }
+  .hd-s2__fixes li.on b { border-color: var(--ember-hi); }
+  .hd-s2__fixes span { display: none; }
+  .hd-s2__cta { grid-row: 6; display: grid; gap: 8px; margin: 0; }
+  .hd-s2__btn { width: 100%; max-width: 460px; justify-content: center; }
+  .hd-s2__note { font-size: 14px; }
+  .hd-s2__tips { grid-row: 7; flex-direction: row-reverse; }
+  .hd-s2__hint { gap: 14px; letter-spacing: .04em; }
+  .hd-s2__hint > span { gap: .4em; }
+  .hd-s2__scroll span { display: none; }
+  .hd-fallback { padding: 6svh 0 0; }
+  .hd-fallback svg { width: 56vw; }
+}
+/* short phones: the mark keeps its room, the smaller lines give way */
+@media (max-width: 767px) and (max-height: 720px), (max-width: 1100px) and (orientation: portrait) and (max-height: 720px) { .hd-s2__eyebrow, .hd-s2__note { display: none; } }
+@media (max-width: 767px) {
+  .hd-root { --strip-h: 44px; --band-h: 56px; --title: 15vw; }
+  .hd-cover__big { padding: 18px var(--gutter) max(34px, env(safe-area-inset-bottom)); }
+  .hd-cover__wm { width: 58vw; }
+  .hd-cover__meta { top: 18px; left: var(--gutter); right: auto; }
+  .hd-cover__h { font-size: 10.6vw; line-height: 1; }
+  .hd-cover__h .hd-ln { white-space: normal; }
+  .hd-tk--wm svg { height: 17px; }
+  .hd-tk:not(.hd-tk--wm) { transition: opacity .5s ease .5s; }
+  .hd-cover.is-docked .hd-tk:not(.hd-tk--wm) { opacity: 0; } /* a phone header has room for the logo and the button only */
+  .hd-band__cta { padding: 0 calc(var(--gutter) + 13px) 0 69px; background: linear-gradient(270deg, var(--band-2) calc(100% - 56px), rgb(255 74 18 / 0)); }
+  .hd-band__cta::before { left: 56px; height: 30px; }
+  .hd-lead { grid-template-columns: 1fr; gap: 18px; height: 60svh; padding-top: calc(var(--strip-h) + 44px); }
+  .hd-lead__say { font-size: 8.6vw; }
+  .hd-frame { transform: translate3d(0, -60px, 0) scale(.5); }
+  .hd-end__title { right: var(--gutter); width: auto; bottom: 150px; font-size: 15vw; line-height: .9; text-shadow: 0 2px 28px rgb(0 0 0 / .45); }
+  .hd-end .hd-btn { left: var(--gutter); right: var(--gutter); bottom: 62px; width: auto; justify-content: center; }
+}
+@media (max-width: 359px) { /* the smallest phones: the two hints and the three chips need their whole rows */
+  .hd-s2__scroll { display: none; }
+  .hd-s2__hint { gap: 10px; letter-spacing: 0; }
+  .hd-s2__fixes { gap: 8px 4px; }
+  .hd-s2__fixes b { padding: 8px 7px; letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hd-cover__big *, .hd-s2 * { transition: none !important; }
+  .hd-cover__h .hd-ln > span { transform: none; }
+}
+
+@media (max-width: 767px) {
+  .hd-btn { width: 100%; justify-content: center; }
+  .hd-scrim { background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .5) 38%, transparent 66%), linear-gradient(to bottom, rgb(0 0 0 / .42), transparent 26%); }
+  .hd-frame video { object-position: 73% 50%; }
+}

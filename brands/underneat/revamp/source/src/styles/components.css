@@ -1,0 +1,216 @@
+/* Shared components used by more than one page: compression meter, rating, swatches, time markers, rails.
+   Tokens only, so every component flips with the day/evening scheme. */
+
+/* ---------- Compression meter (§4.6) ---------- */
+.cmeter { display: inline-grid; gap: 6px; color: var(--ink); }
+.cmeter--sm { grid-template-columns: auto auto; align-items: center; column-gap: var(--s-2); }
+.cmeter__name { font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.02em; }
+.cmeter__track { display: inline-grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 54px; }
+.cmeter--lg .cmeter__track { width: min(100%, 320px); gap: 4px; }
+.cmeter__seg {
+  position: relative; height: 5px; border-radius: var(--radius-pill); overflow: hidden;
+  background: color-mix(in oklab, var(--ink) 14%, transparent);
+}
+.cmeter--lg .cmeter__seg { height: 8px; }
+.cmeter__seg::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--metal);
+  transform: scaleX(0); transform-origin: left center;
+}
+/* Filled when in view: a short coral sweep segment by segment. */
+.cmeter.is-filled .cmeter__seg.is-on::after {
+  transform: none;
+  transition: transform var(--t-base) var(--ease-out);
+  transition-delay: calc(var(--i) * 140ms + 80ms);
+}
+/* No JS: filled. */
+html:not(.js) .cmeter__seg.is-on::after { transform: none; }
+.cmeter.no-anim .cmeter__seg::after { transition: none !important; }
+.cmeter__labels { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 320px); font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.08em; color: var(--ink-soft); }
+.cmeter__labels .is-current { color: var(--ink); font-weight: 500; }
+
+/* ---------- Rating (verbatim "4.7 (2708)") ---------- */
+.rating { font: 400 var(--fs-xs)/1.2 var(--mono); letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
+
+/* ---------- Colour swatches ---------- */
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.swatch {
+  width: 14px; height: 14px; border-radius: 50%; background: var(--sw, var(--taupe));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent);
+}
+
+/* ---------- Airflow+ tag ---------- */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 8px;
+  border-radius: var(--radius-pill); font: 500 var(--fs-xs)/1 var(--body); letter-spacing: 0.02em;
+  background: var(--haze); color: var(--ink); border: 1px solid var(--line);
+}
+
+/* ---------- Snap rail (phones: scroll-snap, never pinned travel) ---------- */
+.rail {
+  position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--rail-col, 72%); gap: var(--s-4);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1);
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; min-width: 0; }
+@media (min-width: 768px) { .rail { --rail-col: 38%; } }
+@media (min-width: 1100px) { .rail { --rail-col: calc((100% - 3 * var(--s-5)) / 4); gap: var(--s-5); } }
+
+/* ---------- Section heading block ---------- */
+.section-head { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); max-width: 760px; }
+.section-head--row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4); max-width: none; }
+
+/* ---------- Brand quote attribution helpers ---------- */
+.brand-says::before { content: "“"; }
+.brand-says::after { content: "”"; }
+
+/* ---------- Product card (lib/card.js) ---------- */
+/* One stretched link (the name) covers the card; the two size-sheet buttons sit above it. */
+.pcard { position: relative; min-width: 0; display: grid; gap: var(--s-3); align-content: start; }
+.pcard__media {
+  position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+}
+.pcard__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform var(--t-slow) var(--ease-out); }
+.pcard:hover .pcard__img { transform: scale(1.03); }
+/* Optional second photo (card.js opts.hover): desktop pointers only, crossfades in on hover/focus. */
+.pcard__img--alt { position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-base) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+@media (hover: none), (pointer: coarse) { .pcard__img--alt { display: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover .has-alt .pcard__img--alt, .pcard:focus-within .has-alt .pcard__img--alt { opacity: 1; }
+}
+.pcard__tag { position: absolute; left: var(--s-3); top: var(--s-3); background: var(--cream); color: var(--cocoa); border-color: transparent; }
+.pcard__body { display: grid; gap: var(--s-2); padding-inline: 2px; }
+.pcard__name { font: 500 var(--fs-base)/1.3 var(--body); color: var(--ink); }
+.pcard__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-card); }
+.pcard__link:focus-visible { outline: none; }
+.pcard__link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 4px; }
+.pcard__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.pcard__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 16px; }
+.pcard__sizes { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink-soft); }
+.pcard__range, .pcard__guide { white-space: nowrap; }
+.pcard__nocm { display: none; } /* reserved compression row (collection grid hides it) */
+/* Rails: untagged products keep an empty fixed-height compression row, so the cards line up. */
+.rail .pcard__nocm { display: block; min-height: 14px; font: 400 var(--fs-xs)/14px var(--mono); color: var(--ink-soft); }
+.rail .pcard .cmeter--sm { min-height: 14px; }
+.pcard__sizes--none { min-height: 16px; }
+.pcard__media.is-loaded { background: var(--haze); }
+/* Size guide: small text button with a full 44 px tap target. */
+.pcard__guide {
+  position: relative; z-index: 2; min-height: var(--tap); padding-inline: 4px; margin-block: -14px;
+  font: 500 var(--fs-xs)/1 var(--body); letter-spacing: 0.02em; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.pcard__guide:hover { color: var(--accent-text); }
+/* Choose size: pill on the photo. Always visible on phones/touch; on desktop pointers it rises in on hover/focus. */
+.pcard__choose {
+  position: absolute; z-index: 2; left: var(--s-3); right: var(--s-3); bottom: var(--s-3);
+  min-height: var(--tap); border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--cream) 94%, transparent); color: var(--cocoa);
+  font: 500 var(--fs-sm)/1 var(--body); letter-spacing: 0.02em;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--cocoa) 12%, transparent);
+  transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+.pcard__choose:hover { background: var(--cream); }
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .pcard__choose { opacity: 0; transform: translateY(8px); }
+  .pcard:hover .pcard__choose, .pcard:focus-within .pcard__choose { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pcard__img, .pcard__img--alt, .pcard__choose { transition: none; } }
+
+/* ---------- Size sheet (lib/sheet.js) ---------- */
+.sheet {
+  width: 100%; max-width: 100%; max-height: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--ink); overflow: hidden;
+}
+.sheet::backdrop { background: color-mix(in oklab, var(--night) 55%, transparent); }
+.sheet[open] { display: flex; align-items: flex-end; }
+.sheet__panel {
+  width: 100%; max-height: 88svh; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; gap: var(--s-5); padding: var(--s-5) var(--gutter) max(var(--s-6), env(safe-area-inset-bottom));
+  background: var(--bg); border-radius: 20px 20px 0 0; border-top: 1px solid var(--line);
+  animation: sheet-up var(--t-fast) var(--ease-out);
+}
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+.sheet__head { display: flex; justify-content: space-between; align-items: start; gap: var(--s-4); }
+.sheet__kicker { color: var(--accent-text); margin-bottom: var(--s-2); }
+.sheet__title { font-family: var(--display); font-variation-settings: var(--display-vs); font-weight: 400; font-size: var(--fs-h4); line-height: 1.15; margin-bottom: var(--s-1); }
+.sheet__close {
+  flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--line-strong);
+  font-size: 22px; line-height: 1; display: grid; place-items: center;
+}
+.sheet__sizes { border: 0; padding: 0; min-width: 0; }
+.sheet__h { font: 500 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: var(--s-3); padding: 0; }
+.sheet__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.sheet__chip { position: relative; }
+.sheet__chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.sheet__chip span {
+  display: inline-grid; place-items: center; min-width: 56px; min-height: var(--tap); padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font: 500 var(--fs-sm)/1 var(--body);
+}
+.sheet__chip input:checked + span { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+.sheet__chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+.sheet__chip.is-sold input { cursor: not-allowed; }
+.sheet__chip.is-sold span { color: var(--ink-soft); border-style: dashed; }
+.sheet__chip.is-sold small { font: 400 var(--fs-xs)/1 var(--mono); margin-left: 4px; }
+.sheet__add { width: 100%; }
+.sheet__add:disabled { opacity: 0.5; cursor: not-allowed; }
+.sheet__chart { display: grid; gap: var(--s-3); }
+.sheet__chart:focus { outline: none; }
+.sheet__chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); }
+.sheet__chart-head .sheet__h { margin: 0; }
+.sheet__units { display: flex; gap: var(--s-2); }
+.sheet__units .chip { min-height: 36px; font-size: var(--fs-xs); }
+.sheet__table-wrap { overflow-x: auto; }
+.sheet__table { width: 100%; border-collapse: collapse; font: 400 var(--fs-sm)/1.2 var(--mono); font-feature-settings: "tnum" 1; }
+.sheet__table th, .sheet__table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sheet__table thead th { font: 500 var(--fs-xs)/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.sheet__table tbody th { font-weight: 500; }
+.sheet__tip { padding: var(--s-4); border-radius: var(--radius-sm); background: var(--haze); font-size: var(--fs-sm); line-height: 1.5; }
+.sheet__tip .t-count { display: block; color: var(--accent-text); margin-bottom: var(--s-2); }
+.sheet__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-sm); }
+.sheet__links a { min-height: var(--tap); display: inline-flex; align-items: center; }
+@media (min-width: 768px) {
+  .sheet[open] { justify-content: flex-end; align-items: stretch; }
+  .sheet__panel {
+    width: min(480px, 100%); max-height: 100%; height: 100%; align-content: start;
+    border-radius: 0; border-top: 0; border-left: 1px solid var(--line); padding: var(--s-6);
+    animation-name: sheet-in;
+  }
+  @keyframes sheet-in { from { transform: translateX(24px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .sheet__panel { animation: none; } }
+
+/* ---------- Accordion (.acc: collection fabric note + FAQ, PDP details) ---------- */
+.acc { border-bottom: 1px solid var(--line-strong); }
+.acc:first-child { border-top: 1px solid var(--line-strong); }
+.acc__sum {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: 64px; padding-block: var(--s-4); cursor: pointer; font: 500 var(--fs-lg)/1.35 var(--body); color: var(--ink);
+}
+.acc__sum::-webkit-details-marker { display: none; }
+.acc__sum:hover { color: var(--accent-text); }
+.acc__icon { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong); }
+.acc__icon::before, .acc__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: currentColor; translate: -50% -50%; transition: transform var(--t-fast) var(--ease-out); }
+.acc__icon::after { transform: rotate(90deg); }
+.acc[open] .acc__icon::after { transform: rotate(0deg); }
+.acc__body { display: grid; gap: var(--s-3); padding-bottom: var(--s-5); max-width: 66ch; line-height: 1.6; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .acc__icon::before, .acc__icon::after { transition: none; } }
+
+/* ---------- Rail arrows (lib/rail.js): >=768 px only; phones keep the plain snap rail ---------- */
+.rail-nav { display: none; }
+@media (min-width: 768px) {
+  .rail-nav { display: inline-flex; gap: var(--s-2); }
+  .rail-nav__btn {
+    display: inline-grid; place-items: center; width: var(--tap, 44px); height: var(--tap, 44px); padding: 0;
+    border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+    font: 400 18px/1 var(--body); cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), opacity var(--t-fast);
+  }
+  .rail-nav__btn:hover:not(:disabled) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .rail-nav__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .rail-nav__btn:disabled { opacity: 0.35; cursor: default; }
+}
+.rail-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }

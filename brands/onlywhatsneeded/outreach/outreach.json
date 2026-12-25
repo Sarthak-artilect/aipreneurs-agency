@@ -1,0 +1,440 @@
+{
+  "_how": "Only What's Needed brief, story mode (the owner wrote the pages on 4 Dec 2026; the builder renders them). Pictures and before/after pairs come from `problems`. Every figure measured on 4 Dec: MEASURED.md.",
+  "status": "draft",
+  "measuredOn": "4 Dec 2026",
+  "brand": {
+    "name": "Only What's Needed",
+    "site": "https://onlywhatsneeded.in",
+    "logo": "preview/public/img/logo-1.webp",
+    "coverImages": [
+      "source/assets/web/products/whey-protein-2-1.webp",
+      "source/assets/web/products/plant-cocoa-1kg-1.webp"
+    ],
+    "panel": "#F4F2EC"
+  },
+  "to": {
+    "founder": "Revant Himatsingka",
+    "firstName": "Revant",
+    "source": "source/missing.md",
+    "email": "",
+    "channel": ""
+  },
+  "cover": {
+    "headline": ""
+  },
+  "hook": {
+    "line": "that every batch is tested and every result is public",
+    "say": "that every batch is tested",
+    "source": "audit/report/SUMMARY.md"
+  },
+  "concept": {
+    "name": "",
+    "line": "",
+    "say": ""
+  },
+  "deck": {
+    "hook": "",
+    "stake": "",
+    "wayOut": "",
+    "proof": "",
+    "ask": "",
+    "question": ""
+  },
+  "story": [
+    {
+      "type": "cover",
+      "eyebrow": "A concept for Only What's Needed",
+      "background": "home",
+      "phone": "home",
+      "headline": "We explored your website. Here's what your digital presence could look like.",
+      "copy": [
+        "A review of your online store, and a working concept built from your public website and brand assets, to show what Only What's Needed could look like with a better shopping experience."
+      ],
+      "linkLabel": "See the new look"
+    },
+    {
+      "type": "index",
+      "eyebrow": "What's inside",
+      "headline": "Five minutes: what your website is missing, and what it could become.",
+      "lines": [
+        "What your website is missing",
+        "What we built",
+        "What it means for your brand",
+        "What we'd build with you",
+        "Let's talk"
+      ],
+      "background": "collection"
+    },
+    {
+      "type": "findings",
+      "eyebrow": "03 · What's missing",
+      "headline": "Your products deserve a better digital experience.",
+      "intro": "Food built by public vote, every batch tested, every result public. Your website does not yet show it.",
+      "items": [
+        {
+          "bold": "Google can't read your proof.",
+          "line": "Your headline, vote counts and test stamps are pictures, not text."
+        },
+        {
+          "bold": "Your bestseller opens on a video.",
+          "line": "Reviews, pack sizes and test results all sit below it."
+        },
+        {
+          "bold": "Shoppers can't compare value.",
+          "line": "500 g and 1 kg packs mixed, no price per kg, no sort."
+        },
+        {
+          "bold": "Your bestseller is slow to appear.",
+          "line": "Over ten seconds in Google's phone speed test."
+        },
+        {
+          "bold": "Your promises are buried.",
+          "line": "Delivery and replacement terms live in policy pages."
+        }
+      ]
+    },
+    {
+      "type": "built",
+      "eyebrow": "04 · What we built",
+      "headline": "We audited your store and built an enhanced version of it.",
+      "copy": [
+        "We went through your store as a shopper on a phone would. Then we rebuilt three pages to show the direction."
+      ],
+      "closing": "Three pages as examples. The thinking extends to the whole store."
+    },
+    {
+      "type": "impact",
+      "eyebrow": "05 · Why it matters",
+      "headline": "What this means for your brand.",
+      "copy": [
+        "Each gap is a moment where a shopper, or Google, loses you. Closing them turns the same visitors into more orders."
+      ],
+      "items": [
+        {
+          "label": "Found.",
+          "line": "Your votes and tests in live text, so Google and every new visitor read your proof."
+        },
+        {
+          "label": "Chosen faster.",
+          "line": "Price per kg and a protein chooser, so a shopper picks in one visit."
+        },
+        {
+          "label": "Bought with confidence.",
+          "line": "Reviews, sizes and Add to bag together on the first screen."
+        },
+        {
+          "label": "Ads that land.",
+          "line": "Pages that show in about two seconds, so every post and ad pays."
+        }
+      ],
+      "background": "product"
+    },
+    {
+      "type": "offer",
+      "eyebrow": "06 · What we'd build with you",
+      "headline": "A new storefront for Only What's Needed, built on what you already have.",
+      "copy": [
+        "Your products, your proof and your voice stay. We rebuild how a shopper meets them."
+      ],
+      "items": [
+        {
+          "label": "Presentation",
+          "line": "Home and product pages that put your idea, your tests and your price up front."
+        },
+        {
+          "label": "Discovery",
+          "line": "Shop All with price per kg, filters, sort, and a chooser for whey, isolate and plant."
+        },
+        {
+          "label": "Mobile first",
+          "line": "Every page built for a phone: price and Add to bag on the first screen."
+        },
+        {
+          "label": "Speed",
+          "line": "A storefront that shows its product in about two seconds."
+        }
+      ],
+      "closing": "Home, Shop All and Whey Protein are already built. Open them and judge for yourself.",
+      "background": "home"
+    },
+    {
+      "type": "ask",
+      "eyebrow": "07 · Next",
+      "headline": "Think your brand deserves a better digital presence? Let's talk.",
+      "copy": [
+        "We've explored your website, found where it can do more for your brand, and built an enhanced version to show what's possible."
+      ],
+      "cta": "Book a free 30-minute strategy call.",
+      "ctaLine": "We'll walk you through the audit, the new experience, and how to take your store forward.",
+      "linkLabel": "See the new look",
+      "background": "collection"
+    }
+  ],
+  "problems": [
+    {
+      "page": "home",
+      "label": "Home",
+      "title": "Google can't read your proof.",
+      "proof": "",
+      "measured": "",
+      "means": "",
+      "capture": {
+        "page": "home",
+        "wait": 3
+      },
+      "shot": "img/live-1.jpg",
+      "focus": 40,
+      "say": "your home headline is a picture",
+      "source": "outreach/MEASURED.md",
+      "fix": {
+        "page": "home",
+        "line": "",
+        "was": "",
+        "gain": {
+          "label": "",
+          "was": "",
+          "now": ""
+        },
+        "source": "outreach/MEASURED.md",
+        "capture": {
+          "page": "home",
+          "scroll": 0
+        },
+        "zoom": {
+          "y": 150,
+          "h": 172
+        }
+      },
+      "zoom": {
+        "y": 440,
+        "h": 180
+      }
+    },
+    {
+      "page": "product",
+      "label": "Whey Protein",
+      "title": "Your bestseller opens on a video.",
+      "proof": "",
+      "measured": "",
+      "means": "",
+      "capture": {
+        "page": "product",
+        "wait": 4
+      },
+      "shot": "img/live-2.jpg",
+      "focus": 30,
+      "say": "whey protein opens on a video",
+      "source": "outreach/MEASURED.md",
+      "fix": {
+        "page": "product",
+        "line": "",
+        "was": "",
+        "gain": {
+          "label": "",
+          "was": "",
+          "now": ""
+        },
+        "source": "outreach/MEASURED.md",
+        "zoom": {
+          "y": 700,
+          "h": 144
+        }
+      },
+      "zoom": {
+        "y": 250,
+        "h": 150
+      }
+    },
+    {
+      "page": "collection",
+      "label": "Shop All",
+      "title": "Shoppers can't compare value.",
+      "proof": "",
+      "measured": "",
+      "means": "",
+      "capture": {
+        "page": "collection",
+        "scroll": 0
+      },
+      "shot": "img/live-3.jpg",
+      "focus": 20,
+      "say": "Shop All has no price per kg",
+      "source": "outreach/MEASURED.md",
+      "fix": {
+        "page": "collection",
+        "capture": {
+          "page": "collection",
+          "scroll": 560
+        },
+        "shot": "img/fix-3.jpg",
+        "line": "",
+        "was": "",
+        "gain": {
+          "label": "",
+          "was": "",
+          "now": ""
+        },
+        "source": "outreach/MEASURED.md",
+        "zoom": {
+          "y": 262,
+          "h": 150
+        }
+      },
+      "zoom": {
+        "y": 236,
+        "h": 190
+      }
+    }
+  ],
+  "preview": {
+    "url": "https://onlywhatsneeded-revamp-preview.vercel.app",
+    "needs": [],
+    "also": []
+  },
+  "pages": [
+    {
+      "page": "home",
+      "label": "Home",
+      "at": 0
+    },
+    {
+      "page": "product",
+      "label": "Whey Protein",
+      "at": 0
+    },
+    {
+      "page": "collection",
+      "label": "Shop All",
+      "at": 560
+    }
+  ],
+  "ask": {
+    "page": "product"
+  },
+  "audit": {
+    "headline": "Your products deserve a better digital experience.",
+    "intro": "Only What's Needed has something rare: food built by public vote, every batch tested, every result public. We reviewed the home page, Shop All and the whey protein page as a shopper on a phone would, on 4 December 2026.",
+    "screens": [
+      {
+        "shot": "img/live-1.jpg",
+        "title": "Home, three seconds in",
+        "note": "A video and a picture headline. The votes and the tests are not in readable text."
+      },
+      {
+        "shot": "img/live-2.jpg",
+        "title": "Whey Protein, first screen",
+        "note": "A video and the Order Now bar with the price. The reviews, pack sizes and test results sit a screen below."
+      },
+      {
+        "shot": "img/live-3.jpg",
+        "title": "Shop All",
+        "note": "A category rail and cards with a price. No heading, no sort, no price per kg."
+      }
+    ],
+    "problems": [
+      {
+        "problem": "In Google's phone speed test the whey protein page's main picture takes over ten seconds (11.4 s and 11.9 s)",
+        "why": "On a slow connection a shopper from Instagram waits before seeing the product.",
+        "fix": "The preview shows its main picture in about two seconds in the same test."
+      },
+      {
+        "problem": "The whey protein page opens on a video; the reviews, pack sizes and test results sit a screen below",
+        "why": "What makes the decision easy is not in front of the shopper when she lands.",
+        "fix": "Price, sizes, quantity and Add to bag on the first screen, with cancel and replacement terms under the button."
+      },
+      {
+        "problem": "Shop All mixes 500 g and 1 kg packs with no price per kg and no sort",
+        "why": "A shopper cannot weigh whey, isolate, plant and yeast on value.",
+        "fix": "Price per kg on every card, filters, and sort by price per kg."
+      },
+      {
+        "problem": "The home page headline, the vote counts and the test stamps are images",
+        "why": "Hard to read on a phone, and Google cannot read them at all.",
+        "fix": "\"Food meets democracy.\" as a live headline; the votes and the seven tests as text."
+      },
+      {
+        "problem": "Delivery, cancellation and replacement terms appear only in policy pages",
+        "why": "Your best reasons to trust the order are not there when a shopper decides.",
+        "fix": "Cancel-any-time and replacement lines under the buy button, and a delivery check by PIN code."
+      },
+      {
+        "problem": "The home page has no heading and no help choosing a protein until the end",
+        "why": "A new visitor cannot tell the range apart.",
+        "fix": "A \"Which protein is mine?\" chooser on home and Shop All."
+      }
+    ],
+    "measured": {
+      "columns": [
+        "Today → the preview"
+      ],
+      "rows": [
+        {
+          "measure": "Main picture on the whey protein page, phone",
+          "values": [
+            "11 to 12 s → about 2 s"
+          ]
+        },
+        {
+          "measure": "Reviews and pack sizes on the whey protein page",
+          "values": [
+            "One screen down → First screen"
+          ]
+        },
+        {
+          "measure": "Price per kg on Shop All",
+          "values": [
+            "None → Every card"
+          ]
+        },
+        {
+          "measure": "Home page headline",
+          "values": [
+            "A picture → Live text"
+          ]
+        },
+        {
+          "measure": "Google speed score, whey protein page, phone",
+          "values": [
+            "44 to 53 → 98"
+          ]
+        }
+      ]
+    },
+    "method": "Measured on 4 Dec 2026 on a phone-size screen (390 × 844): onlywhatsneeded.in against the preview at onlywhatsneeded-revamp-preview.vercel.app. Positions and visible text were read from the pages themselves; speed from Lighthouse 12.8.2 on its phone profile, two runs each. The preview is a concept: it carries none of your apps or tracking tags, which the real store adds back.",
+    "source": "outreach/MEASURED.md"
+  },
+  "video": {
+    "situation": "Revant, I really liked that every batch is tested. On a phone, your home headline is a picture. Whey protein opens on a video; reviews sit below. Shop All has no price per kg.",
+    "newStore": "Here is the working preview. This is the new home page. Your idea in live text, and the price on the first button. This is Shop All, with price per kg on every pack. And this is whey protein. Reviews, sizes and Add to bag on the first screen."
+  },
+  "email": {
+    "finding": "On a phone, your whey protein page opens on a video, and its reviews and pack sizes sit a screen below it.",
+    "observation": 1,
+    "question": ""
+  },
+  "links": {
+    "audit": "",
+    "deck": "[needs: deck link]",
+    "video": "[needs: video link]"
+  },
+  "film": [
+    {
+      "page": "home",
+      "seconds": 6
+    },
+    {
+      "page": "collection",
+      "seconds": 6
+    },
+    {
+      "page": "product",
+      "seconds": 6
+    }
+  ],
+  "log": {
+    "sent": "",
+    "channel": "",
+    "reply": "",
+    "meeting": ""
+  }
+}

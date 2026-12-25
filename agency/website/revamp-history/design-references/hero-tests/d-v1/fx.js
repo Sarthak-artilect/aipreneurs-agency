@@ -1,0 +1,148 @@
+// The 2D layer above the WebGL stage: five long lines that cross the screen through the mark, the pulses that run
+// along them, the electricity that jumps between them when one is touched, and the blast's flash, ring and sparks.
+// Technique studied on trionn.com: lines as screen-space curves forced through an anchor on the object, a touch as
+// several short bursts of bolts to the neighbouring lines. Drawing code, shapes and numbers are our own.
+const TAU = Math.PI * 2, N = 110;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+/** Midpoint-displacement bolt from a to b. */
+function jag(a, b, rough, depth, out = []) {
+  if (depth <= 0) { out.push(b); return out; }
+  const dx = b[0] - a[0], dy = b[1] - a[1]; const len = Math.hypot(dx, dy) || 1;
+  const off = (Math.random() - 0.5) * len * rough;
+  const m = [(a[0] + b[0]) / 2 - (dy / len) * off, (a[1] + b[1]) / 2 + (dx / len) * off];
+  jag(a, m, rough, depth - 1, out); jag(m, b, rough, depth - 1, out); return out;
+}
+
+export function createFx(canvas, { phone = false } = {}) {
+  const ctx = canvas.getContext('2d'); let W = 0, H = 0, dpr = 1, dirty = false, time = 0;
+  const items = []; const timers = []; let ring = null;
+  const api = { reveal: 0, onArrive: null, onZap: null };
+  function resize(w, h) { W = w; H = h; dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+
+  // ---- lines
+  // y0 / y1: where a line leaves the left and right screen edges (fraction of the height). anchor(): where it passes through the mark.
+  const lines = [];
+  function setLines(defs) { lines.length = 0; defs.forEach((d, i) => lines.push({ ...d, x: new Float32Array(N), y: new Float32Array(N), a: null, ph: i * 1.7, glow: 0, armed: true, next: rnd(1, 3.5), ok: false })); }
+  function shape(dt) {
+    for (const L of lines) {
+      const a = L.anchor(); if (!a) { L.ok = false; continue; }
+      if (!L.a) L.a = [a[0], a[1]]; else { const k = Math.min(1, dt * 9); L.a[0] += (a[0] - L.a[0]) * k; L.a[1] += (a[1] - L.a[1]) * k; }
+      const p0 = [-40, H * (L.y0 + 0.012 * Math.sin((time * TAU) / 16.5 + L.ph))], p2 = [W + 40, H * (L.y1 + 0.012 * Math.sin((time * TAU) / 33 + L.ph * 2))];
+      const cx = 2 * L.a[0] - (p0[0] + p2[0]) / 2, cy = 2 * L.a[1] - (p0[1] + p2[1]) / 2; // control point that puts the anchor at the middle of the curve
+      for (let i = 0; i < N; i++) { const s = i / (N - 1), u = 1 - s; L.x[i] = u * u * p0[0] + 2 * s * u * cx + s * s * p2[0]; L.y[i] = u * u * p0[1] + 2 * s * u * cy + s * s * p2[1]; }
+      L.ok = true; L.glow = Math.max(0, L.glow - dt * 2.4);
+    }
+  }
+  function drawLines() {
+    const r = api.reveal; if (r <= 0) return;
+    const mid = (N - 1) / 2, half = Math.max(1, Math.round(mid * r));
+    ctx.shadowBlur = 0; ctx.lineCap = 'round';
+    for (const L of lines) {
+      if (!L.ok) continue;
+      const i0 = Math.round(mid - half), i1 = Math.round(mid + half);
+      const g = ctx.createLinearGradient(L.x[0], L.y[0], L.x[N - 1], L.y[N - 1]); const hi = 0.34 + L.glow * 0.5, lo = 0.1 + L.glow * 0.3;
+      g.addColorStop(0, `rgba(128,142,168,${hi})`); g.addColorStop(0.38, `rgba(128,142,168,${hi})`); g.addColorStop(0.5, `rgba(128,142,168,${lo})`); g.addColorStop(0.62, `rgba(128,142,168,${hi})`); g.addColorStop(1, `rgba(128,142,168,${hi})`);
+      ctx.strokeStyle = g; ctx.lineWidth = 0.9 + L.glow * 0.6; ctx.beginPath(); ctx.moveTo(L.x[i0], L.y[i0]); for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(L.x[i], L.y[i]); ctx.stroke();
+    }
+  }
+  /** Nearest point on any line to (x, y). */
+  function hit(x, y) {
+    let best = null;
+    lines.forEach((L, li) => { if (!L.ok) return; for (let i = 0; i < N; i++) { const d = Math.hypot(L.x[i] - x, L.y[i] - y); if (!best || d < best.d) best = { li, idx: i, d, x: L.x[i], y: L.y[i] }; } });
+    return best;
+  }
+  const at = (L, i) => { i = clamp(Math.round(i), 0, N - 1); return [L.x[i], L.y[i]]; };
+  function nearestOn(L, p) { let bi = 0, bd = 1e9; for (let i = 0; i < N; i += 2) { const d = Math.hypot(L.x[i] - p[0], L.y[i] - p[1]); if (d < bd) { bd = d; bi = i; } } return bi; }
+
+  // ---- strokes
+  function stroke(pts, alpha, width, glow = '80,150,255', core = '255,255,255', mid = '140,195,255') {
+    if (pts.length < 2 || alpha <= 0) return;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.shadowColor = `rgba(${glow},${Math.min(1, alpha)})`; ctx.shadowBlur = 20; ctx.strokeStyle = `rgba(${mid},${alpha * 0.75})`; ctx.lineWidth = width * 2.4; ctx.stroke();
+    ctx.shadowBlur = 5; ctx.strokeStyle = `rgba(${core},${alpha})`; ctx.lineWidth = width; ctx.stroke();
+  }
+  const dot = (p, r, rgb, a) => { const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.shadowBlur = 0; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU); ctx.fill(); };
+
+  /** A bolt from a to b: it re-strikes on a new path every few frames, with an optional fork. */
+  function bolt(a, b, { life = 0.1, width = 1.4, forks = 0, rough = 0.24 } = {}) {
+    let path = null, next = 0;
+    items.push({ t: 0, life, draw(t) {
+      if (t >= next) { const main = jag(a, b, rough, 3, [a]); const tw = []; for (let f = 0; f < forks; f++) { const s = main[Math.floor(rnd(0.25, 0.75) * main.length)]; const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + rnd(-1.1, 1.1); const len = Math.hypot(b[0] - a[0], b[1] - a[1]) * rnd(0.16, 0.36); tw.push(jag(s, [s[0] + Math.cos(ang) * len, s[1] + Math.sin(ang) * len], 0.34, 2, [s])); } path = { main, tw }; next = t + rnd(0.03, 0.06); }
+      const alpha = (1 - t / life) * (0.6 + Math.random() * 0.4);
+      stroke(path.main, alpha, width); for (const f of path.tw) stroke(f, alpha * 0.6, width * 0.7);
+    } });
+  }
+
+  /** A stretch of one line shaking with current, spreading both ways from where it was touched. */
+  function surge(li, idx, { life = 0.7, reach = 46, amp = 8 } = {}) {
+    const L = lines[li];
+    items.push({ t: 0, life, draw(t) {
+      if (!L.ok) return; const k = t / life; const span = Math.max(2, Math.round(reach * (1 - Math.pow(1 - k, 2.2)))); const env = 1 - k;
+      const i0 = clamp(idx - span, 0, N - 1), i1 = clamp(idx + span, 0, N - 1); const out = [];
+      for (let i = i0; i <= i1; i++) { const a = at(L, i - 1), b = at(L, i + 1); const dx = b[0] - a[0], dy = b[1] - a[1]; const len = Math.hypot(dx, dy) || 1; const edge = Math.min(i - i0, i1 - i) / Math.max(1, (i1 - i0) / 2); const j = (Math.random() - 0.5) * 2 * amp * env * (1.15 - edge * 0.7); out.push([L.x[i] - (dy / len) * j, L.y[i] + (dx / len) * j]); }
+      stroke(out, env * (0.65 + Math.random() * 0.35), 1.25);
+      dot(out[0], 24, '200,228,255', 0.8 * env); dot(out[out.length - 1], 24, '200,228,255', 0.8 * env);
+    } });
+  }
+
+  /** Touching a line: several bursts, each throwing bolts to the nearest points of the neighbouring lines. */
+  function touch(li, idx, power = 1) {
+    const L = lines[li]; if (!L?.ok) return;
+    L.glow = 1; surge(li, idx, { reach: power > 1 ? 54 : 40, amp: power > 1 ? 10 : 7 });
+    const bursts = (phone ? 4 : 5) + Math.floor(rnd(0, 2)) + (power > 1 ? 2 : 0); let when = 0;
+    const others = lines.map((_, i) => i).filter((i) => i !== li && lines[i].ok);
+    for (let n = 0; n < bursts; n++) {
+      timers.push({ at: time + when, run() {
+        if (!L.ok) return; const from = at(L, idx + rnd(-3, 3));
+        const picks = others.slice().sort(() => Math.random() - 0.5).slice(0, 1 + (Math.random() < 0.6 ? 1 : 0));
+        let shots = phone ? 3 : 5;
+        for (const o of picks) { const T = lines[o]; const j = nearestOn(T, from); const per = Math.ceil(shots / picks.length); for (let s = 0; s < per; s++) bolt(from, at(T, j + rnd(-9, 9)), { life: rnd(0.05, 0.14), width: rnd(1, 1.7), forks: Math.random() < 0.3 ? 1 : 0 }); T.glow = Math.max(T.glow, 0.55); }
+        items.push({ t: 0, life: 0.09, draw(t) { dot(from, 34, '190,220,255', 0.9 * (1 - t / 0.09)); } }); api.onZap?.(power, from[0], from[1]);
+      } });
+      when += rnd(0.04, 0.1);
+    }
+    // the current runs down the line to the mark and lands on it
+    timers.push({ at: time + 0.05, run() { runner(li, idx, 0.3, true); } });
+  }
+
+  /** A pulse that runs along line li from sample `from` to the anchor in `dur` seconds: ember head, blue tail. */
+  function runner(li, from, dur = 0.4, strike = false) {
+    const L = lines[li]; const mid = (N - 1) / 2;
+    items.push({ t: 0, life: dur + 0.12, done: false, draw(t) {
+      if (!L.ok) return; const k = clamp(t / dur); const e = k * k * (3 - 2 * k); const h = from + (mid - from) * e; const dirn = Math.sign(mid - from) || 1;
+      const tail = []; const len = 16 * (1 - e * 0.5); for (let s = 0; s <= len; s += 1) tail.push(at(L, h - dirn * s));
+      const fade = t > dur ? 1 - (t - dur) / 0.12 : 1;
+      stroke(tail, 0.75 * fade, 1.1, '80,150,255', '225,238,255', '120,180,255');
+      dot(at(L, h), strike ? 22 : 16, '255,150,70', 0.95 * fade); dot(at(L, h), 6, '255,240,220', fade);
+      if (k >= 1 && !this.done) { this.done = true; api.onArrive?.(li, strike ? 1 : 0.45); }
+    } });
+  }
+
+  function flash(x, y, { life = 0.3, r = 420 } = {}) { items.push({ t: 0, life, draw(t) { const k = 1 - t / life; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,244,228,${0.55 * k * k})`); g.addColorStop(0.35, `rgba(255,120,50,${0.2 * k * k})`); g.addColorStop(1, 'rgba(255,74,18,0)'); ctx.shadowBlur = 0; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); } }); }
+  function shock(x, y, { life = 0.75, r = 560 } = {}) { items.push({ t: 0, life, draw(t) { const k = t / life; const e = 1 - Math.pow(1 - k, 3); ctx.shadowBlur = 18; ctx.shadowColor = 'rgba(255,110,40,.9)'; ctx.strokeStyle = `rgba(255,214,170,${(1 - k) * 0.8})`; ctx.lineWidth = 2.5 * (1 - k) + 0.5; ctx.beginPath(); ctx.ellipse(x, y, r * e, r * e * 0.62, -0.2, 0, TAU); ctx.stroke(); } }); }
+  function sparks(x, y, n = 46, speed = 640) {
+    const ps = Array.from({ length: n }, () => { const a = rnd(0, TAU), s = rnd(0.25, 1) * speed; return { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s * 0.8, l: rnd(0.45, 1.05), hot: Math.random() < 0.35 }; }); let last = 0;
+    items.push({ t: 0, life: 1.1, draw(t) { const dt = t - last; last = t; ctx.shadowBlur = 8; ctx.shadowColor = 'rgba(255,90,20,.9)'; ctx.lineCap = 'round';
+      for (const p of ps) { if (t > p.l) continue; const drag = Math.exp(-2.4 * dt); p.vx *= drag; p.vy = p.vy * drag + 260 * dt; const ox = p.x, oy = p.y; p.x += p.vx * dt; p.y += p.vy * dt; const a = 1 - t / p.l; ctx.strokeStyle = p.hot ? `rgba(255,240,215,${a})` : `rgba(255,112,40,${a})`; ctx.lineWidth = p.hot ? 1.6 : 1.2; ctx.beginPath(); ctx.moveTo(ox - p.vx * 0.012, oy - p.vy * 0.012); ctx.lineTo(p.x, p.y); ctx.stroke(); } } });
+  }
+
+  function frame(dt, idle = true) {
+    time += dt;
+    for (let i = timers.length - 1; i >= 0; i--) if (timers[i].at <= time) { const tm = timers.splice(i, 1)[0]; tm.run(); }
+    const live = api.reveal > 0;
+    if (!live && !items.length && !ring && !dirty) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    if (live) {
+      shape(dt); drawLines();
+      if (idle && api.reveal >= 1) for (const [li, L] of lines.entries()) { L.next -= dt; if (L.next <= 0 && L.ok) { L.next = rnd(1.5, 4); runner(li, Math.random() < 0.5 ? 0 : N - 1, 0.42); } }
+    }
+    for (let i = items.length - 1; i >= 0; i--) { const it = items[i]; it.t += dt; if (it.t >= it.life) { items.splice(i, 1); continue; } it.draw(it.t); }
+    if (ring) { const { x, y, c } = ring; ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 30, 0, TAU); ctx.stroke();
+      ctx.shadowBlur = 14; ctx.shadowColor = 'rgba(255,90,20,.9)'; ctx.strokeStyle = `rgba(255,${150 + Math.round(c * 80)},${90 + Math.round(c * 90)},.95)`; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y, 30, -TAU / 4, -TAU / 4 + TAU * c); ctx.stroke(); }
+    dirty = live || items.length > 0 || !!ring;
+  }
+  return Object.assign(api, { resize, frame, setLines, hit, touch, bolt, flash, shock, sparks, lines, setRing(r) { ring = r; dirty = true; } });
+}

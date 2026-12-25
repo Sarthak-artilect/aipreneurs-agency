@@ -1,0 +1,16 @@
+{
+  "slug": "the-aipreneurs",
+  "name": "The AiPreneurs",
+  "liveOrigin": null,
+  "baseline": "Sarthak-artilect/the-aipreneurs-site (Development Engine build, unhosted; theaipreneurs.com redirects to the school)",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/the-aipreneurs/research/agency-references.md",
+  "primaryAction": "book",
+  "whatsapp": "919667752043",
+  "formEndpoint": null,
+  "pages": {
+    "home": { "html": "index.html", "route": "/", "live": null },
+    "contact": { "html": "contact/index.html", "route": "/contact/", "live": null }
+  }
+}

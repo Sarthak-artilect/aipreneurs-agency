@@ -1,0 +1,206 @@
+/* Luna collection grid: sticky filter bar with moon-phase line, 2 / 4 column grid, editorial portrait tiles. */
+.cgrid { position: relative; background: var(--bg); color: var(--ink); padding-bottom: var(--section-y); overflow: clip; }
+/* overflow: clip (not hidden) so portrait parallax and Flip leave-animations can never extend the page's scroll
+   height, while the sticky filter bar keeps working (clip does not create a scroll container). */
+body[data-page="collection"] > main { overflow: clip; }
+
+/* Sticky toolbar under the floating nav pill */
+.cgrid__bar { position: sticky; top: 74px; z-index: 5; margin-bottom: var(--s-6); background: var(--bg); }
+/* Stuck: the solid ground reaches up behind the nav pill, so page text never shows through the gap. */
+.cgrid__bar::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 0; background: var(--bg); pointer-events: none; }
+.cgrid__bar.is-stuck::before { height: 120px; }
+.cgrid__bar.is-stuck { box-shadow: 0 1px 0 var(--line); }
+
+/* Phone bar (one row): "Filter & sort" sheet button + active-filter summary + clear. Hidden from 768 px. */
+.cgrid__mbar { display: none; }
+@media (max-width: 767px) {
+  .cgrid__mbar { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding-block: 6px; }
+  .cgrid__open { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--ink); border-radius: var(--radius-pill); color: var(--ink);
+    font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .cgrid__open-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+    background: var(--ink); color: var(--bg); font-size: 10px; letter-spacing: 0; }
+  .cgrid__open-n[hidden] { display: none; }
+  .cgrid__summary { flex: 1 1 auto; min-width: 0; display: grid; font: 400 var(--fs-mono-xs)/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .cgrid__sum-l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+  .cgrid__clear--m { flex: none; font: 400 var(--fs-mono-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .cgrid__bar { margin-bottom: var(--s-4); }
+  .cgrid__bar .phase { padding-block: 4px 8px; }
+}
+
+/* Filter sheet (phones): native modal dialog sliding up from the bottom. */
+.cgrid__sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 86svh; margin: 0; padding: 0; border: 0;
+  border-radius: 16px 16px 0 0; background: var(--bg); color: var(--ink); box-shadow: 0 -20px 60px rgb(0 0 0 / .35); }
+.cgrid__sheet::backdrop { background: rgb(0 0 0 / .5); }
+.cgrid__sheet[open] { animation: cgrid-sheet-in var(--t-base) var(--ease-out); }
+@keyframes cgrid-sheet-in { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .cgrid__sheet[open] { animation: none; } }
+.cgrid__sheet-in { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 86svh; }
+.cgrid__sheet-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) var(--gutter) 0; }
+.cgrid__sheet-title { font: 400 var(--fs-h4)/1 var(--display); }
+.cgrid__sheet-x { width: 44px; height: 44px; margin-right: -10px; font-size: 26px; line-height: 1; color: var(--ink); }
+.cgrid__sheet-body { overflow-y: auto; padding: var(--s-3) 0; overscroll-behavior: contain; }
+.cgrid__sheet-foot { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+/* Inside the sheet the chip rail wraps into groups, and sort sits below them. */
+.cgrid__sheet .cgrid__bar-in { display: grid; gap: var(--s-4); padding: 0 var(--gutter); }
+.cgrid__sheet .cgrid__rail { flex-wrap: wrap; overflow: visible; gap: var(--s-4); -webkit-mask-image: none; mask-image: none; }
+.cgrid__sheet .cgrid__rail::after, .cgrid__sheet .cgrid__more, .cgrid__sheet .cgrid__sep { display: none; }
+.cgrid__sheet .cgrid__group { flex-wrap: wrap; flex: 1 1 100%; }
+.cgrid__sheet .cgrid__count, .cgrid__sheet .cgrid__clear { display: none; }
+.cgrid__sheet .cgrid__sort select { max-width: none; }
+/* Bar: one chip rail (type | price) and a tools row (count, clear all, sort). Phones: two rows; from 1024 px one row. */
+.cgrid__bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s-4); padding-block: var(--s-2) 0; }
+.cgrid__railbox { position: relative; flex: 1 1 100%; min-width: 0; }
+.cgrid__rail { position: relative; display: flex; align-items: center; gap: var(--s-2); min-width: 0; overflow-x: auto;
+  scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 2px; margin: -2px -2px; overscroll-behavior-x: contain; }
+.cgrid__rail::-webkit-scrollbar { display: none; }
+.cgrid__group { display: flex; align-items: center; gap: var(--s-2); flex: none; }
+.cgrid__more { position: absolute; right: 0; top: 50%; translate: 0 -50%; pointer-events: none; font-size: 15px; color: var(--metal);
+  opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.cgrid__railbox.is-more .cgrid__more { opacity: 1; }
+.is-more > .cgrid__rail { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); }
+.cgrid__rail::after { content: ""; flex: none; width: 40px; } /* scroll room so the last chip clears the fade */
+.chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: var(--radius-pill); white-space: nowrap;
+  font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out); }
+.chip:hover { color: var(--ink); border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip__n { font-size: 10px; opacity: .85; letter-spacing: 0; } /* .6 failed contrast (2.8:1) on the Luna ground */
+.chip.is-off { opacity: .38; cursor: not-allowed; border-style: dashed; }
+.chip.is-off:hover { color: var(--ink-soft); border-color: var(--line); }
+.cgrid__sep { flex: none; width: 1px; height: 20px; margin-inline: var(--s-1); background: var(--line); }
+
+.cgrid__tools { flex: 1 1 100%; display: flex; align-items: center; gap: var(--s-3); min-width: 0;
+  font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.cgrid__count { margin-right: auto; white-space: nowrap; }
+.cgrid__count [data-shown] { color: var(--ink); }
+.cgrid__clear { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); letter-spacing: inherit; text-transform: inherit; }
+.cgrid__clear:hover { text-decoration-color: currentColor; }
+.cgrid__clear[hidden] { display: none; }
+.cgrid__sort { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 34px 0 14px;
+  border: 1px solid var(--line); border-radius: var(--radius-pill); }
+.cgrid__sort::after { content: ""; position: absolute; right: 15px; top: 50%; width: 6px; height: 6px; margin-top: -4px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; rotate: 45deg; pointer-events: none; }
+.cgrid__sort:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+.cgrid__sort-l { color: var(--ink-soft); }
+.cgrid__sort select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--ink);
+  font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0; min-height: 42px; cursor: pointer; outline: none; max-width: 52vw; }
+.cgrid__sort select option { background: var(--haze); color: var(--ink); text-transform: none; }
+.cgrid__legend { margin: calc(var(--s-3) * -1) 0 var(--s-5); font-size: var(--fs-mono-xs); letter-spacing: .08em; color: var(--ink-soft); }
+@media (max-width: 767px) {
+  .cgrid__bar-in { padding-block: var(--s-2) 0; }
+  .chip { padding: 0 14px; }
+  .cgrid__of { display: none; }
+}
+/* Desktop: one row. The live count moves to the moon-phase readout ("phase 07/22" counts what is showing);
+   the text count stays for screen readers. */
+@media (min-width: 1024px) {
+  .cgrid__bar-in { flex-wrap: nowrap; }
+  .cgrid__railbox { flex: 1 1 0; }
+  .cgrid__tools { flex: none; }
+  .cgrid__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chip { padding: 0 14px; }
+  .cgrid__rail::after { width: 24px; }
+  .cgrid__tools { flex: none; }
+}
+
+/* Trust strip tile: closes row 2, full width, flush with the grid (no extra gutters). */
+.cgrid__trust { grid-column: 1 / -1; }
+.cgrid__trust .trust { --n: 3; background: transparent; }
+.cgrid__trust .trust .trust__list { padding-inline: 0; }
+@media (max-width: 899px) {
+  .cgrid__trust .trust__list { grid-template-columns: 1fr; }
+  .cgrid__trust .trust__item, .cgrid__trust .trust__item:nth-child(even) { padding: var(--s-3) 0; border-left: 0; }
+  .cgrid__trust .trust__item + .trust__item { border-top: 1px solid var(--line); }
+}
+
+/* Quick add on Luna cards: phones keep only "Add to bag" (the whole card already opens the piece). */
+@media (max-width: 599px) { .cgrid .card__view { display: none; } .cgrid .card__add { margin-left: -10px; } }
+
+/* Moon-phase line: part of the design. 2 px silver track, a 14 px waxing moon riding it, mono readout at the end. */
+.phase { display: flex; align-items: center; gap: var(--s-4); padding-block: 10px 12px; }
+.phase__track { position: relative; flex: 1; height: 2px; border-radius: 2px; background: color-mix(in oklab, var(--luna-silver) 18%, transparent); }
+.phase__fill { position: absolute; inset: 0; border-radius: inherit; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(to right, color-mix(in oklab, var(--luna-silver) 30%, transparent), color-mix(in oklab, var(--luna-silver) 60%, transparent) 40%, var(--luna-glow)); }
+.phase__moon { --phase: 0; position: absolute; top: 50%; left: 0; width: 14px; height: 14px; translate: -50% -50%; border-radius: 50%; overflow: hidden;
+  background: var(--luna-ink); box-shadow: 0 0 14px 2px color-mix(in oklab, var(--luna-glow) 55%, transparent), 0 0 0 1px color-mix(in oklab, var(--luna-silver) 60%, transparent); }
+.phase__moon span { position: absolute; inset: -1px; border-radius: 50%; background: var(--luna-bg); transform: translateX(calc(var(--phase) * 110%)); }
+.phase__read { flex: none; font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.phase__read [data-phase-n] { color: var(--metal-text); }
+
+/* Entrance light sweep: one diagonal specular band crosses each photo once as it enters. */
+.cgrid .card__media::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .34) 47%, rgb(255 255 255 / .55) 50%, rgb(255 255 255 / .34) 53%, transparent 70%);
+  mix-blend-mode: soft-light; transform: translateX(-110%); }
+.cgrid .card__media.is-lit::before { animation: cgrid-sweep var(--t-slow) var(--ease-out) .15s 1 both; }
+@keyframes cgrid-sweep { 0% { opacity: 1; transform: translateX(-110%); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(110%); } }
+@media (prefers-reduced-motion: reduce) { .cgrid .card__media.is-lit::before { animation: none; } }
+
+/* Grid: 2 columns phone, 4 desktop */
+.cgrid__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-3); }
+@media (min-width: 600px) { .cgrid__list { gap: var(--s-8) var(--s-5); } }
+@media (min-width: 1024px) { .cgrid__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-9) var(--s-5); } }
+.cgrid__tile[hidden] { display: none; }
+/* Name and price in mono on this page */
+.cgrid .card__meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+.cgrid .card__name { font: 400 var(--fs-sm)/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; font-variation-settings: normal; }
+.cgrid .card__price { color: var(--metal-text); }
+.cgrid .card__sky { display: none; }
+.cgrid .card__media { box-shadow: 0 40px 70px -50px rgb(0 0 0 / .9); }
+.cgrid__na { margin-top: 4px; font-size: var(--fs-mono-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Editorial portrait tile: full width */
+.cgrid__portrait { grid-column: 1 / -1; }
+.ptile { margin: 0 calc(var(--gutter) * -1); display: grid; }
+.ptile__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--lqip, none) center / cover no-repeat, var(--haze); }
+.ptile__tag { position: absolute; z-index: 2; top: var(--s-3); left: var(--s-3); padding: 6px 10px; border-radius: var(--radius-pill);
+  font-size: var(--fs-mono-xs); letter-spacing: .16em; text-transform: uppercase; color: var(--luna-ink);
+  background: color-mix(in oklab, var(--luna-bg) 55%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ptile__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ptile__media::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, var(--bg), transparent); }
+.ptile__cap { position: relative; display: grid; gap: var(--s-2); justify-items: start; padding: 0 var(--gutter); margin-top: calc(var(--s-8) * -1); }
+.ptile__name { font: 400 var(--fs-h2)/.95 var(--display); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; text-wrap: balance; }
+.ptile__price { color: var(--metal-text); font-size: var(--fs-base); }
+.ptile__desc { max-width: 40ch; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-soft); }
+.ptile__cta { margin-top: var(--s-3); }
+@media (min-width: 1024px) {
+  .ptile { margin: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; gap: var(--s-8); }
+  .ptile__media { aspect-ratio: 4 / 5; max-height: 86svh; width: 100%; }
+  .ptile__media::after { display: none; }
+  .ptile__cap { margin: 0; padding: 0; gap: var(--s-3); }
+  .ptile__cap { padding-bottom: var(--s-6); }
+  .ptile__name { font-size: clamp(96px, 10vw, 160px); line-height: .88; }
+  .cgrid__portrait--flip .ptile { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .cgrid__portrait--flip .ptile__media { order: 2; }
+  .cgrid__portrait--flip .ptile__cap { justify-items: end; text-align: right; }
+  /* Closing figure: when the last row has 2 free columns the next portrait fills them as ONE editorial unit,
+     photo in the first column (same height as the card photos beside it), caption in the second, its last line
+     sitting on the photo's baseline. A hairline frame and the "Worn" tag keep it from reading as a card. */
+  .cgrid__portrait--tail .ptile, .cgrid__portrait--tail.cgrid__portrait--flip .ptile {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); align-items: end; align-self: start;
+    border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: calc(var(--s-4) * -1 - 1px); }
+  .cgrid__portrait--tail .ptile__media { aspect-ratio: 2 / 3; max-height: none; order: 0; align-self: start; border-radius: var(--radius-card); }
+  .cgrid__portrait--tail .ptile__cap { align-self: end; justify-items: start; text-align: left; padding-bottom: 0; gap: var(--s-3);
+    padding-left: var(--s-5); border-left: 1px solid var(--line); }
+  .cgrid__portrait--tail .ptile__name { font-size: clamp(80px, 7.6vw, 128px); line-height: .84; margin-left: -0.04em; }
+  .cgrid__portrait--tail .ptile__desc { font-size: var(--fs-xs); }
+}
+
+.cgrid__empty { display: grid; justify-items: center; gap: var(--s-5); padding-block: var(--s-9); text-align: center; }
+.cgrid__empty[hidden] { display: none; }
+@media (min-width: 1024px) { .cgrid__bar { top: 84px; } }
+
+/* Founder + press proof tile: full width, flush with the grid */
+.cgrid__proof { grid-column: 1 / -1; }
+
+/* ---- Solaris sky: same grid on the bone ground; the phase line and sweep take the gold ---- */
+.cgrid--sol .card__media { box-shadow: 0 40px 70px -56px rgb(60 36 8 / .55); }
+.cgrid--sol .phase__track { background: color-mix(in oklab, var(--sol-gold) 22%, transparent); }
+.cgrid--sol .phase__fill { background: linear-gradient(to right, color-mix(in oklab, var(--sol-gold) 30%, transparent), var(--sol-gold)); }
+.cgrid--sol .phase__moon { background: var(--sol-gold); box-shadow: 0 0 14px 2px color-mix(in oklab, var(--sol-gold) 55%, transparent); }
+.cgrid--sol .phase__moon span { background: var(--sol-bg); }
+.cgrid--sol .ptile__tag { color: var(--sol-ink); background: color-mix(in oklab, var(--sol-bg) 70%, transparent); }
+.cgrid__sheet-foot .btn { white-space: nowrap; padding-inline: 20px; }

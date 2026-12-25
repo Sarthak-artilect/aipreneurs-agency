@@ -1,0 +1,14 @@
+/* Pairs with · a rail of shelf cards on phones, four columns from 900 px; ends on the next step. */
+.pairs__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.pairs__k { color: var(--pink-deep); }
+.pairs__rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 62%); gap: var(--s-4); align-items: stretch;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) var(--s-3); scrollbar-width: none;
+}
+.pairs__rail::-webkit-scrollbar { display: none; }
+.pairs__rail > * { scroll-snap-align: start; }
+.pairs__end { display: flex; justify-content: center; margin-top: var(--s-7); }
+@media (min-width: 900px) {
+  .pairs__rail { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); overflow: visible; margin-inline: 0; padding-inline: 0; }
+}

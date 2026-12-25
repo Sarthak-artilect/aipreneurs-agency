@@ -1,0 +1,12 @@
+/* Area directory (plan row `area-links`, 0.5 screen, 338 px on a phone): the Dubai line, then 3 x 5 hairline cells of 44 px. */
+.coll-areas { max-width: var(--max); margin: 24px auto 0; padding: 20px var(--gutter) 20px; }
+.coll-areas__line { font: 400 16px/22px var(--body); color: var(--black-2); }
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.areas li { min-width: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.areas__a { display: flex; align-items: center; min-height: 44px; height: 100%; padding: 4px 8px; font: 520 14px/18px "Archivo", "Archivo Fallback", var(--body); font-stretch: 80%; } /* Archivo on purpose: 7 of 14 area names wrap at 360 in Montserrat (type.css) */
+.areas__a:hover { background: var(--shade); }
+.areas__c { font-variant-numeric: tabular-nums; color: var(--black-2); font-weight: 400; }
+.areas__s { color: var(--black-2); font-weight: 400; }
+@media (min-width: 768px) { .areas { grid-template-columns: repeat(5, minmax(0, 1fr)); } .areas__a { font-size: 15px; font-stretch: 90%; } }
+.coll-areas__other { margin: 8px 0 0; font: 400 14px/20px var(--body); color: var(--black-2); }
+.areas__nb { white-space: nowrap; } /* the count stays with the last word of its area */

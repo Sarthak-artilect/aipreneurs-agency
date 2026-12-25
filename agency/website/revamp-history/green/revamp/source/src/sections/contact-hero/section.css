@@ -1,0 +1,58 @@
+/* Contact hero (§5 contact row 2). Full-bleed F3, "Contact us" low left at 17vw (22vw, two lines, on phones). */
+.chero {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: 100svh; display: grid; align-items: end;
+  background: #000;
+}
+.chero__media {
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--lqip-desk) center / cover no-repeat #06140d;
+  will-change: transform;
+}
+.chero__media picture, .chero__img { width: 100%; height: 100%; }
+.chero__img { color: transparent; object-fit: cover; object-position: 60% 50%; transform-origin: 60% 60%; }
+/* Bottom-up scrim: the title sits on water and rock, white needs >= 4.5:1 (checked on the real frame). */
+.chero__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(0 0 0 / .78) 0%, rgb(0 0 0 / .5) 30%, rgb(0 0 0 / 0) 58%),
+              linear-gradient(to bottom, rgb(0 0 0 / .45) 0, rgb(0 0 0 / 0) 18%);
+}
+.chero__scrim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 1; }
+
+/* Ember blade: a band between two parallel chevron edges, driven by lib/chevron.js wipeSetter. */
+.chero__bladebox { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+.chero__blade {
+  position: absolute; left: 0; top: 0; height: 100%; z-index: 2;
+  background: linear-gradient(90deg, var(--band-3), var(--band-2) 55%, var(--band-1));
+  visibility: hidden; pointer-events: none; will-change: transform;
+}
+
+.chero__body {
+  position: relative; z-index: 3; width: 100%;
+  padding: calc(var(--header-h) + var(--s-6)) var(--gutter) clamp(28px, 4vw, 64px);
+  display: grid; gap: var(--s-5);
+}
+.chero__eyebrow { color: var(--accent-line); }
+.chero__title {
+  font: 600 var(--fs-hero)/.84 var(--display); letter-spacing: -0.035em;
+  font-size: clamp(96px, 17vw, 300px);
+  margin-left: -0.04em; text-wrap: nowrap; color: #fff;
+}
+.chero__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); }
+.chero__sub { max-width: 34ch; color: #fff; }
+.chero__cta { min-height: 52px; padding-inline: var(--s-7); font-size: var(--fs-base); flex: none; }
+.chero__cta .chev { rotate: 90deg; }
+.chero__cta:active { transform: scale(.97); }
+
+@media (max-width: 767px) {
+  .chero { min-height: 88svh; }
+  .chero__media { background-image: var(--lqip); }
+  .chero__img { object-position: 50% 30%; }
+  .chero__media::after {
+    background: linear-gradient(to top, rgb(0 0 0 / .85) 0%, rgb(0 0 0 / .55) 34%, rgb(0 0 0 / 0) 62%),
+                linear-gradient(to bottom, rgb(0 0 0 / .45) 0, rgb(0 0 0 / 0) 16%);
+  }
+  .chero__title { font-size: 22vw; line-height: .86; text-wrap: wrap; }
+  .chero__body { gap: var(--s-4); }
+  .chero__cta { width: 100%; }
+}

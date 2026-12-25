@@ -1,0 +1,215 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/collections/spice-boxes/",
+  "mode": "preview",
+  "date": "2026-11-24T09:50:39.280Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"SPICE BOXES\" at 150 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"+ Add\" at 736 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Filter & sort · 20 boxes\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "71 tracked elements, 19 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (0 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 8246,
+    "screens": 9.8,
+    "overflow": false,
+    "h1": {
+      "text": "SPICE BOXES",
+      "y": 150,
+      "h": 37,
+      "w": 300
+    },
+    "price": {
+      "text": "₹999",
+      "y": 737,
+      "h": 21,
+      "w": 62
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 736,
+      "h": 44,
+      "w": 72
+    },
+    "anyCta": {
+      "text": "+ Add",
+      "y": 736,
+      "h": 44,
+      "w": 72
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 198,
+    "tracked": {
+      "count": 71,
+      "events": [
+        "announcement_whatsapp",
+        "header_search_open",
+        "header_whatsapp",
+        "menu_whatsapp",
+        "collection_clear",
+        "collection_sort",
+        "collection_filter_open",
+        "collection_filter",
+        "collection_bar_whatsapp",
+        "collection_bar_filter",
+        "collection_sheet_apply",
+        "collection_card_add",
+        "collection_proof",
+        "collection_faq_whatsapp",
+        "collection_back_lanes",
+        "collection_next_lane",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_call"
+      ]
+    },
+    "addButtons": 26,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Filter & sort · 20 boxes",
+      "h": 73
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6194,
+    "screens": 6.9,
+    "overflow": false,
+    "h1": {
+      "text": "SPICE BOXES",
+      "y": 172,
+      "h": 70,
+      "w": 578
+    },
+    "price": {
+      "text": "₹999",
+      "y": 837,
+      "h": 23,
+      "w": 62
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 838,
+      "h": 44,
+      "w": 72
+    },
+    "anyCta": {
+      "text": "+ Add",
+      "y": 838,
+      "h": 44,
+      "w": 72
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 198,
+    "tracked": {
+      "count": 71,
+      "events": [
+        "announcement_whatsapp",
+        "header_search_open",
+        "header_whatsapp",
+        "menu_whatsapp",
+        "collection_clear",
+        "collection_sort",
+        "collection_filter_open",
+        "collection_filter",
+        "collection_bar_whatsapp",
+        "collection_bar_filter",
+        "collection_sheet_apply",
+        "collection_card_add",
+        "collection_proof",
+        "collection_faq_whatsapp",
+        "collection_back_lanes",
+        "collection_next_lane",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_call"
+      ]
+    },
+    "addButtons": 26,
+    "errors": []
+  }
+}

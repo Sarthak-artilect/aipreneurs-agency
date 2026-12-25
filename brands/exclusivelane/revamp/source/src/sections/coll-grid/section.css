@@ -1,0 +1,71 @@
+/* The grid: stall cards (styles/components.css .cards / .card) in cells the chooser hides, orders and reflows. The lane's
+   dashed line runs down the middle gutter (2 and 4 columns; static). */
+.cg { padding-bottom: var(--s-8); }
+.cg__grid { position: relative; margin-top: var(--s-5); }
+.cg__grid::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; background: var(--lane-dash-y); opacity: .6; pointer-events: none; }
+@media (min-width: 768px) and (max-width: 1099px) { .cg__grid::before { display: none; } }
+.cg__cell { min-width: 0; }
+.cg__cell[hidden] { display: none; }
+.cg__cell > .card { height: 100%; }
+/* §4.6 payoff: while a filter is on, every match's stall tag is lit, inverted (haldi-ink, lime-wash text, a leading ✓),
+   from the tap on (box-chooser marks the matches .is-match at 0 ms, so the leaving cards keep their kraft tags). */
+.cg__grid .card__tag { transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.cg__grid.is-filtered .is-match .card__tag { background: var(--haldi-ink); color: var(--chuna); }
+.cg__grid.is-filtered .is-match .card__tag::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+/* While the step-back and the reflow run, GSAP alone moves the cards (no CSS transform transitions on top), and a
+   receding card (out of the flow at its last box) takes no taps. */
+.cg__grid.is-moving .cg__cell > .card { transition: none !important; }
+.cg__cell.is-leaving { pointer-events: none; }
+/* Paint order while it runs (fix round 2): leaving cards under everything (z 0), arrivals over them (z 1), the matches
+   that move on top (z 2): an opaque card always covers a fading one, so two names or prices never mix. */
+.cg__grid.is-moving > .cg__cell { z-index: 1; }
+.cg__grid.is-moving > .cg__cell.is-staying { z-index: 2; }
+.cg__grid > .cg__cell.is-leaving { z-index: 0; }
+/* Narrow phones (≤ 374 px): the lit tag's ✓ takes room, so its padding gives way ("✓ HAND-ENGRAVED" stays whole). */
+@media (max-width: 374px) { .cg__grid.is-filtered .is-match .card__tag { padding-inline: 4px 5px; letter-spacing: 0; } }
+/* 768–1099 px (three columns): the tag's first part only, as on phones (no dangling "·" where both parts do not fit). */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .cg .card--grid .card__tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cg .card--grid .card__tag-b { display: none; }
+}
+/* Store proof after row 2: cells in rows 1–2 (by visible index) come first, then the proof row, then the rest. */
+.cg__cell { order: 2; }
+.cg__proof { order: 1; grid-column: 1 / -1; position: relative; z-index: 1; display: flex; justify-content: center; }
+/* One verbatim review about a box in this grid, its name (the product page) and the store's count (the live reviews
+   page, ↗), on a band of page colour over the dashed line. */
+.cg__quote { display: grid; justify-items: center; gap: var(--s-2); max-width: 46rem; margin: 0; padding: var(--s-3) var(--s-4); background: var(--bg); text-align: center; }
+.cg__proof-tag { padding: 3px 7px; background: var(--kraft); border-radius: 2px; font: 400 var(--fs-xs)/1.25 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+/* The store's count beside its heading (the live reviews page, ↗): a 44 px tap target that does not grow the tag. */
+.cg__proof-tag a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -14px; color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.cg__proof-tag a:hover { text-decoration-thickness: 2px; }
+.cg__q { margin: 0; font: 600 var(--fs-lg)/1.35 var(--body); color: var(--ink); text-wrap: balance; }
+.cg__by { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px var(--s-3); font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); }
+.cg__by a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -10px; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.cg__by a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 767px) { .cg__cell:is([data-vi="0"], [data-vi="1"], [data-vi="2"], [data-vi="3"]) { order: 0; } }
+@media (min-width: 768px) and (max-width: 1099px) { .cg__cell:is([data-vi="0"], [data-vi="1"], [data-vi="2"], [data-vi="3"], [data-vi="4"], [data-vi="5"]) { order: 0; } }
+@media (min-width: 1100px) { .cg__cell:is([data-vi="0"], [data-vi="1"], [data-vi="2"], [data-vi="3"], [data-vi="4"], [data-vi="5"], [data-vi="6"], [data-vi="7"]) { order: 0; } }
+@media (min-width: 1024px) and (max-height: 920px) { .cg__grid { margin-top: var(--s-4); } }
+@media (min-width: 1024px) and (max-height: 860px) { .cg__grid { margin-top: var(--s-2); } } /* 1470 × 840: + Add ≤ 832 */
+/* Short phones: the spec line keeps its two full lines (the collection's line above gives way, coll-header), so the first
+   card's price and + Add stay in the first screen. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .cg__grid { margin-top: var(--s-4); }
+}
+/* Pages only on the live site: "↗" on the photo's corner (never clipped by the two-line name). */
+.card__live { position: absolute; top: var(--s-2); right: var(--s-2); z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 3px; background: var(--chuna); color: var(--ink-soft); font: 400 15px/1 var(--body); pointer-events: none; }
+.card--live a.card__link[data-unbuilt]::after { content: none; }
+/* Quiet layer (§4.6): rows 3 and on stand up once as they enter (rotateX 10° + 24 px → flat, origin bottom), through the
+   shared in-view reveal (lib/motion.js initReveals; coll-grid mount marks the cards). Rows 1–2 never animate. A one-shot
+   reveal rather than the planned CSS view() timeline: a position-linked timeline puts every row below the screen back at
+   its first frame, so the full-page review captures showed an empty grid. */
+html.motion-ok .cg__cell > .card[data-reveal] { transform: perspective(900px) rotateX(10deg) translateY(24px); transform-origin: 50% 100%; }
+html.motion-ok .cg__cell > .card[data-reveal].is-in { transform: none; }
+.cg__cell:nth-child(even of .cg__cell) > .card[data-reveal] { --reveal-delay: 90ms; }
+@media (hover: none) { html.motion-ok .cg__cell > .card[data-reveal].is-in:active { transform: scale(.97); transition-duration: var(--t-fast); } }
+/* AVIF cards wrap the main photo in <picture>: the shared white-ground hover rule (components.css) targets a direct
+   child, so its <picture> form is repeated here (the white hover photo replaces the main one, no ghosting). */
+@media (hover: hover) and (pointer: fine) {
+  .card__media:has(> .card__img--alt.is-white) > picture > .card__img { transition: opacity var(--t-fast) var(--ease-out); }
+  .card:hover .card__media:has(> .card__img--alt.is-white) > picture > .card__img { opacity: 0; }
+}

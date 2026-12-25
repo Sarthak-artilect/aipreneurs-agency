@@ -1,0 +1,79 @@
+/* Home 3 + 4 · Choose your pair: two tiles on the series grounds (the pair as shot on that ground), the coming-soon
+   line, then "All five styles" as a snap rail of cards (phones: two cards and ≥ 24 px of the third), five across from
+   1024 px. */
+.ch__h { margin: var(--s-2) 0 var(--s-5); }
+.ch__list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.ch__tile {
+  display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: var(--radius-card); overflow: hidden;
+  background: var(--world); color: var(--char); transition: transform var(--t-fast) var(--ease-out);
+}
+.ch__tile:active { transform: scale(.98); }
+/* The pair photo fills the art box (its own ground); its lower edge dissolves into the tile's series colour */
+.ch__art { display: block; aspect-ratio: 5 / 4; overflow: hidden; transition: transform var(--t-base) var(--ease-out); }
+.ch__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+.ch__art.is-low { transform: translateY(6px); }
+.ch__body { display: grid; gap: 6px; align-content: start; padding: var(--s-2) var(--s-3) var(--s-4); }
+.ch__name { font: 700 var(--fs-h3)/1 var(--display); font-stretch: 112%; letter-spacing: -0.02em; }
+.ch__line { font: 400 var(--fs-base)/1.35 var(--body); }
+.ch__meta { font: 700 var(--fs-sm)/1.3 var(--body); }
+.ch__closure { font: 400 var(--fs-sm)/1.35 var(--body); }
+.ch__cta { margin-top: var(--s-2); justify-self: stretch; padding: 0 var(--s-3); font-size: 16px; }
+.ch__soon { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: var(--s-3); font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); }
+.ch__notify { min-height: var(--tap); padding: 0 var(--s-4); border-radius: var(--radius-pill); border: 1.5px solid var(--line-strong); font: 700 var(--fs-sm)/1 var(--body); color: var(--char); }
+.ch__notify:hover { border-color: var(--char); }
+@media (hover: hover) and (pointer: fine) {
+  .ch__tile:hover .ch__art { transform: translateY(-6px); }
+}
+
+/* All five styles */
+.ch__rhead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: var(--s-5) 0 var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.ch__rh { font: 700 var(--fs-h4)/1.1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; }
+.ch__all { font-weight: 700; white-space: nowrap; }
+.ch__rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2.15); gap: var(--s-3);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 0 var(--gutter) var(--s-2); scroll-padding-inline: var(--gutter);
+}
+.ch__rail::-webkit-scrollbar { display: none; }
+.ch__rail > * { scroll-snap-align: start; }
+.ch__rail .card__add { top: var(--s-2); right: var(--s-2); }
+
+@media (min-width: 768px) {
+  .ch__list { gap: var(--s-4); }
+  .ch__tile { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; align-items: stretch; min-height: 380px; }
+  .ch__art { aspect-ratio: auto; height: 100%; }
+  .ch__body { padding: var(--s-6) var(--s-5); gap: var(--s-2); align-content: center; }
+  .ch__cta { justify-self: start; padding: 0 var(--s-5); font-size: var(--fs-base); }
+  .ch__rail { grid-auto-columns: 30vw; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .ch__tile { grid-template-columns: 1fr; } .ch__art { aspect-ratio: 5 / 4; height: auto; }
+  .ch__art img { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); } /* stacked, as on phones */
+}
+/* Side by side (≥ 1101 px), close-out fix: no sideways mask (it faded the pair itself: Ease's grey heel and white sole
+   turned salmon, Active's heel washed out). The art box keeps the photo's own 4:5 (the whole pair, heel and sole fully
+   opaque, none cut off at 1101 px), centred in the tile; the tile takes the photo's own ground: a vertical band sampled
+   from the right-edge column of <handle>-1 (720w, the last 12 px, every 10 % of the height), as tall as the photo
+   (62.5 % of the tile width: half the tile × 5/4, cqw of the list item) and centred with it, over the band's first and
+   last colour; so the photo meets the text with no seam. Only the photo's top and bottom 6 % soften into that ground
+   (the pair sits at 35–70 % of its height, untouched). */
+@media (min-width: 1101px) {
+  .ch__i { container-type: inline-size; }
+  .ch__art { height: auto; aspect-ratio: 4 / 5; align-self: center; }
+  .ch__art img { -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent); }
+  .ch__tile[data-series="active"] { background:
+    linear-gradient(180deg, #bed0c5, #c0cfc5 10%, #bed0c5 20%, #becfc4 30%, #bfcec4 40%, #bcccc2 50%, #bcccc2 60%, #becdc3 70%, #c1d0c7 80%, #c1d0c7) 0 50% / 100% 62.5cqw no-repeat,
+    linear-gradient(180deg, #bed0c5 50%, #c1d0c7 50%); }
+  .ch__tile[data-series="ease"] { background:
+    linear-gradient(180deg, #e56742, #e96844 10%, #ea653e 20%, #ea6034 30%, #e95a2d 40%, #e9572b 50%, #eb5f31 60%, #e55426 70%, #e95722 80%, #f66834 90%, #f66a35) 0 50% / 100% 62.5cqw no-repeat,
+    linear-gradient(180deg, #e56742 50%, #f66a35 50%); }
+}
+@media (min-width: 1024px) {
+  .ch__rail { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; max-width: var(--max); margin-inline: auto; gap: var(--s-5) var(--s-4); }
+}
+@media (prefers-reduced-motion: reduce) { .ch__art.is-low { transform: none; } }
+
+/* Home chapters run tighter on phones (target length, DESIGN-DIRECTION §5 Home) */
+@media (max-width: 767px) { #choose.section { padding-block: 40px; } } /* home-section-y */
+@media (min-width: 1024px) { #choose.section { padding-block: 80px; } } /* home-section-y: ~160 px between chapters on desktop */

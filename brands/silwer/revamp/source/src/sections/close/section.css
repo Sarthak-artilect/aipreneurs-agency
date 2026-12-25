@@ -1,0 +1,36 @@
+/* Home 11 · Closing CTA: the brand's balcony photo, ungraded. Phones: a full-bleed 390 × 300 crop, the copy under it on
+   cream. From 1024 px: the full frame full-bleed, the copy in the photo's own white fade on the left (a mask turns that
+   white into the page's cream, so the band has no seam). */
+.cl { padding: 0 0 var(--s-7); }
+.cl__band { position: relative; overflow: hidden; }
+.cl__photo { display: block; aspect-ratio: 390 / 300; overflow: hidden; background: #f4efeb; } /* sampled: the crop's left edge */
+.cl__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 70% 60%;
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+.cl__wrap { position: relative; }
+.cl__copy { display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+.cl__h { font-size: clamp(32px, 8.4vw, 64px); max-width: 14ch; }
+.cl__sub { font: 400 var(--fs-base)/1.45 var(--body); max-width: 34ch; }
+.cl__ctas { display: grid; grid-template-columns: auto auto; gap: var(--s-2); margin-top: var(--s-2); }
+.cl__ctas .btn { padding: 0 10px; font-size: 16px; white-space: nowrap; }
+@media (max-width: 374px) { .cl__ctas .btn { padding: 0 8px; font-size: 15px; } }
+/* The promise (a button into "Our promises") and the rating: two items that wrap without a dangling separator */
+.cl__proof { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-4); font: 400 var(--fs-sm)/1.45 var(--body); }
+.cl__dot { display: none; }
+.cl__proof .rating { font-size: var(--fs-sm); vertical-align: -1px; }
+.cl__on { white-space: nowrap; }
+@media (min-width: 600px) {
+  .cl__photo { aspect-ratio: 2000 / 900; background: var(--bg); }
+  .cl__photo img { -webkit-mask-image: linear-gradient(90deg, transparent 0 14%, #000 34%); mask-image: linear-gradient(90deg, transparent 0 14%, #000 34%); }
+  .cl__copy { margin-top: var(--s-5); }
+}
+@media (min-width: 1024px) {
+  .cl { padding-bottom: 0; }
+  .cl__wrap { position: absolute; inset: 0; display: flex; align-items: center; }
+  .cl__copy { margin: 0; width: min(36%, 540px); gap: var(--s-4); }
+  .cl__h { font-size: clamp(44px, 4.4vw, 64px); }
+  .cl__sub { font-size: var(--fs-lg); }
+  .cl__ctas { display: flex; flex-wrap: wrap; }
+  .cl__ctas .btn { padding: 0 var(--s-5); font-size: var(--fs-base); }
+  .cl__proof { font-size: var(--fs-base); }
+  .cl__proof .rating { font-size: var(--fs-base); }
+}

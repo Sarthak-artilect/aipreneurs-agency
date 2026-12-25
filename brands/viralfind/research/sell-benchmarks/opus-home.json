@@ -1,0 +1,294 @@
+{
+  "name": "opus-home",
+  "type": "landing",
+  "url": "https://www.opus.pro/",
+  "mode": "url",
+  "category": "app-saas-landing",
+  "storeType": null,
+  "date": "2026-12-01T06:26:43.298Z",
+  "gates": {
+    "actionInFirstScreen": true,
+    "maxLengthScreens": 10,
+    "maxNoSellStretchScreens": 3,
+    "maxPinnedScreens": 1,
+    "headlineByMs": 1500
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 1.1 s (limit 1.5 s): \"Turn any footage into 10 viral clips 10x faster\"",
+      "value": 1087,
+      "limit": 1500
+    },
+    {
+      "id": "the action in the first screen",
+      "ok": false,
+      "text": "the first \"Contact Us\" button is 6.5 screens down",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "7.9 phone screens long (guide 10; a guide, not a gate)",
+      "value": 7.9,
+      "limit": 10,
+      "soft": true
+    },
+    {
+      "id": "longest stretch without the action",
+      "ok": false,
+      "text": "6 screens with no action button (screens 0 to 6; limit 3); sticky bar \"Get 90 Credits for Free 🎁 No credit card required\"",
+      "value": 6,
+      "limit": 3
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 1)",
+      "value": 0,
+      "limit": 1
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 7.9,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 1087,
+      "ctaMs": 1087,
+      "imageMs": 1087,
+      "headline": "Turn any footage into 10 viral clips 10x faster",
+      "cta": "OpusClip 4.0 is here. See what's new"
+    },
+    "firstProduct": null,
+    "firstBuy": {
+      "screens": 6.5,
+      "text": "Contact Us"
+    },
+    "cards": {
+      "first1": 0,
+      "first3": 0,
+      "first5": 0,
+      "total": 0,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": null,
+      "fourth": null
+    },
+    "images": {
+      "judged": 0,
+      "onTime": 0,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 0,
+    "readyMs": 1087,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 6,
+      "from": 0,
+      "to": 6,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 6,
+      "from": 0,
+      "to": 6,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": "Get 90 Credits for Free 🎁 No credit card required",
+    "firstScreen": {
+      "h1": {
+        "text": "Turn any footage into a polished interview scroll-stopping R",
+        "top": 159
+      },
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": [
+      "Cannot read properties of null (reading 'addEventListener')",
+      "Failed to read a named property 'pathname' from 'Location': Blocked a frame with origin \"https://clip.opus.pro\" from accessing a frame with origin \"https://www.",
+      "Cannot set properties of undefined (setting 'iframeReady')",
+      "Cannot set properties of undefined (setting 'windowOnloadTriggered')"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": true
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 14,
+      "scrollY": 5827,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Get 90 Credits for Free 🎁 No credit card required",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+/* Trust strip: a small "Underneat promises" label, then three short lines with one dot style, between hairlines.
+   Phone: the lines wrap into a short stacked list (nothing is cut off). >=900 px: label and lines on one row.
+   Vertical rhythm sits on the section (base.css resets ul[role="list"] padding). */
+.trust { border-block: 1px solid var(--line); padding-block: var(--s-5); }
+.trust__inner { display: grid; gap: var(--s-3); }
+.trust__label { margin: 0; font-weight: 500; color: var(--accent-text, var(--ink)); letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-xs); }
+.trust .trust__list {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-7);
+  margin: 0; padding: 0; font-size: var(--fs-sm); line-height: 1.4;
+}
+.trust__item { display: flex; gap: var(--s-3); align-items: baseline; }
+.trust__item::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--metal); translate: 0 -2px; }
+@media (max-width: 599px) {
+  .trust .trust__list { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+}
+@media (min-width: 900px) {
+  .trust { padding-block: var(--s-6); }
+  .trust__inner { grid-template-columns: auto 1fr; align-items: center; gap: var(--s-8); }
+  .trust .trust__list { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: var(--s-2) var(--s-8); }
+}
+.trust__link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); }
+.trust__link:hover { text-decoration-color: currentColor; }
+@media (min-width: 1280px) { .trust .trust__list { grid-template-columns: repeat(4, auto); justify-content: space-between; } }

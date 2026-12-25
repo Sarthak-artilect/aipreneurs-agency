@@ -1,0 +1,130 @@
+{
+  "source": "https://onlywhatsneeded.in/",
+  "header": [
+    {
+      "label": "Login",
+      "href": null,
+      "children": []
+    },
+    {
+      "label": "Download App to save 5%",
+      "href": "https://app.onlywhatsneeded.in/site",
+      "children": []
+    },
+    {
+      "label": "All Products",
+      "href": null,
+      "children": [
+        {
+          "label": "24g Yeast Protein (Cocoa)",
+          "href": "/product/yeast-cocoa-1kg"
+        },
+        {
+          "label": "24g Plant Protein (Cocoa)",
+          "href": "/product/plant-cocoa-1kg"
+        },
+        {
+          "label": "26g Whey Protein Concentrate (Unflavoured)",
+          "href": "/product/whey-unflavoured-1kg-mix"
+        },
+        {
+          "label": "24g Whey Protein Concentrate (Cocoa)",
+          "href": "/product/whey-protein-2"
+        },
+        {
+          "label": "24g Whey Protein Isolate (Cocoa)",
+          "href": "/product/whey-isolate-500g"
+        },
+        {
+          "label": "OWN Metal Shaker",
+          "href": "/product/metal-shaker"
+        }
+      ]
+    },
+    {
+      "label": "Shop All",
+      "href": "/shop/all",
+      "children": []
+    },
+    {
+      "label": "Why are whey prices increasing?",
+      "href": "/engage/whey-tracker",
+      "children": []
+    },
+    {
+      "label": "For you",
+      "href": null,
+      "children": [
+        {
+          "label": "Protein (Myth or Fact)",
+          "href": "/engage/myth-or-fact"
+        },
+        {
+          "label": "Check your protein intake",
+          "href": "/engage/protein-shelf"
+        },
+        {
+          "label": "Health wordsearch",
+          "href": "/engage/wordsearch"
+        }
+      ]
+    },
+    {
+      "label": "Refer now",
+      "href": "/referral",
+      "children": []
+    },
+    {
+      "label": "Check test reports",
+      "href": "/habit/honest-report",
+      "children": []
+    },
+    {
+      "label": "Vote now",
+      "href": "https://onlywhatsneeded.in/engage/",
+      "children": []
+    }
+  ],
+  "footer": [
+    {
+      "label": "Manufacturing",
+      "href": "/pages/manufacturing-details"
+    },
+    {
+      "label": "Our Story",
+      "href": "/pages/our-story"
+    },
+    {
+      "label": "Testing",
+      "href": "/pages/testing-proof"
+    },
+    {
+      "label": "FAQs",
+      "href": "/pages/faqs"
+    },
+    {
+      "label": "Returns & Refunds",
+      "href": "/refunds-policy"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/contactus"
+    },
+    {
+      "label": "Follow us on Instagram",
+      "href": "https://www.instagram.com/onlywhatsneeded/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://onlywhatsneeded.in/blog/"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms-and-conditions"
+    }
+  ]
+}

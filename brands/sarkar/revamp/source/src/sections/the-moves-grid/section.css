@@ -1,0 +1,49 @@
+/* The Moves: five duo cards. Snap rail on phones and tablets, 5-up from 1024. */
+.mgrid { padding-block: clamp(28px, 3.5vw, 56px); overflow: hidden; contain: paint; }
+.mgrid .rail-nav { display: none; gap: 2px; }
+.mgrid .rail-nav__btn { width: 44px; height: 44px; border: 1px solid var(--line); font: 400 16px/1 var(--mono); }
+.mgrid .rail-nav__btn:disabled { opacity: .3; cursor: default; }
+.mgrid .rail-nav__btn:not(:disabled):hover { background: var(--ink); color: var(--bg); }
+
+.mgrid .mgrid__rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(74vw, 300px); gap: 2px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  padding: 0 var(--gutter) var(--s-3); list-style: none; margin: 0; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.mgrid__rail::-webkit-scrollbar { display: none; }
+.mcard { --metal: var(--piece); scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr; min-width: 0; background: var(--stone); }
+.mcard__media { display: block; aspect-ratio: 5 / 4; background: var(--stone); }
+@media (min-width: 1024px) { .mcard__media { aspect-ratio: 1; } }
+.mcard__media .duo { transition: transform var(--t-slow) var(--ease-out); transform-origin: 50% 90%; }
+.mcard__media:hover .duo { transform: scale(1.04); }
+/* Flex column: the price block takes the free space above it, so prices and buttons line up across the row even
+   when a name wraps to two lines. */
+.mcard__body { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: var(--s-4) var(--s-4) var(--s-5); }
+.mcard__body > .price { margin-top: auto; }
+.mcard__move { display: flex; align-items: center; gap: 8px; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.mcard__pc { display: inline-flex; align-items: center; gap: 6px; }
+.mcard__pc .pdot { background: var(--piece); outline: 0; }
+.mcard__arrow { width: 34px; height: 10px; flex: none; overflow: visible; }
+.mcard__arrow path:first-child { fill: none; stroke: var(--piece); stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.mcard__head { fill: var(--piece); }
+.mcard__name { font: 600 clamp(18px, 1vw + 14px, 22px)/1.1 var(--display); }
+.mcard__name a:hover, .mcard__name a:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mcard__pair { font: 400 11.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-soft); }
+.mcard__pair span { color: var(--rule-ink); margin-left: 4px; }
+.mcard__actions { display: grid; gap: 2px; margin-top: var(--s-2); }
+.mcard__atc { min-height: 44px; }
+.mcard__play { min-height: 44px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); transition: border-color var(--t-fast) linear, background-color var(--t-fast) linear; }
+.mcard__play:hover { border-color: var(--ink); }
+
+/* The pair arrow draws on enter (initReveals adds .is-in). Without JS / reduced motion it is shown drawn. */
+html.motion-ok .mcard .mcard__arrow path:first-child { stroke-dashoffset: 1; }
+html.motion-ok .mcard .mcard__head { opacity: 0; }
+html.motion-ok .mcard.is-in .mcard__arrow path:first-child { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t-base) var(--ease-out) calc(var(--reveal-delay, 0ms) + 360ms); }
+html.motion-ok .mcard.is-in .mcard__head { opacity: 1; transition: opacity 120ms linear calc(var(--reveal-delay, 0ms) + 800ms); }
+
+@media (min-width: 768px) { .mgrid .rail-nav { display: flex; } }
+@media (min-width: 1024px) {
+  .mgrid .rail-nav { display: none; }
+  .mgrid .mgrid__rail { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; max-width: var(--max); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .mcard__media:hover .duo { transform: none; } }

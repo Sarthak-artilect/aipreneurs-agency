@@ -1,0 +1,14 @@
+/* The folio (DESIGN-DIRECTION §5 Components): a hotel bill, paper on shade, a gold rod on its top edge, label left and value right
+   with a dotted leader. Phone: 422 px at most at 390 x 844 (PM sign-off 2). */
+.pdp-terms { background: var(--shade); padding: 8px var(--gutter); }
+.pdp-folio { position: relative; max-width: 720px; margin-inline: auto; padding: 12px 12px 4px; background: var(--paper); border-radius: 0 0 var(--radius-card) var(--radius-card); box-shadow: 0 0 0 1px var(--line); }
+.pdp-folio::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--gold); }
+.pdp-folio__h { font: 560 14px/20px var(--body); font-stretch: 87%; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-ink); }
+.pdp-folio__l { margin: 4px 0 0; }
+.pdp-folio__r { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px dotted color-mix(in oklab, var(--black) 35%, transparent); }
+.pdp-folio__r:first-child { border-top: 0; }
+.pdp-folio__r dt { font: 520 14px/20px var(--body); font-stretch: 87%; color: var(--black-2); }
+.pdp-folio__r dd { margin: 0; font: 520 14px/20px var(--mono); font-stretch: 94%; font-variant-numeric: tabular-nums; }
+.pdp-folio__q { padding: 4px 0 6px; border-top: 1px dotted color-mix(in oklab, var(--black) 35%, transparent); font: 400 14px/20px var(--body); }
+.pdp-tag { display: inline-block; padding: 0 6px; border-radius: 6px; font: 560 14px/20px var(--body); font-stretch: 90%; color: var(--gold-ink); box-shadow: inset 0 0 0 1px var(--gold); white-space: nowrap; }
+@media (min-width: 768px) { .pdp-terms { padding: var(--s-6) var(--gutter); } .pdp-folio { padding: 20px 24px 8px; } .pdp-folio__r { grid-template-columns: 180px minmax(0, 1fr); padding: 10px 0; } }

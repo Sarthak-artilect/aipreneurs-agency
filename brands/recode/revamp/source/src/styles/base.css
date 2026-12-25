@@ -1,0 +1,267 @@
+/* Base: reset, surfaces, focus, utilities shared by every section. Uses only the variables in tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+::selection { background: var(--pink); color: var(--paper); }
+
+/* Focus: always visible for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.skip-link {
+  position: fixed; left: var(--s-4); top: var(--s-4); z-index: calc(var(--z-toast) + 1);
+  padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--bg);
+  font: 500 var(--fs-sm)/1 var(--body); border-radius: var(--radius-pill);
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Shell: the fixed header's height is reserved before JS runs (no CLS); phones leave room for the bottom tab bar. */
+#header-root { height: var(--hdr-h); }
+#footer-root { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { #footer-root { padding-bottom: 0; } }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Missing facts render visibly, never invented. */
+.src-tag {
+  display: inline-block; font: 500 max(14px, 0.78em)/1.2 var(--mono); letter-spacing: 0.02em; color: var(--ink-soft); white-space: nowrap;
+}
+.needs-input {
+  display: inline-block;
+  font-family: var(--mono); font-size: max(14px, 0.78em); letter-spacing: 0.02em;
+  padding: 0.1em 0.5em; border: 1px dashed currentColor; border-radius: 2px;
+  color: var(--ink-soft); background: color-mix(in oklab, var(--pink) 6%, transparent);
+  white-space: normal;
+}
+
+/* Buttons: ink with white text; the live shade shows as a swipe under the label and a dot inside it, never as the
+   fill (contrast rule, DESIGN-DIRECTION §2). Labels state the outcome and the price: "Add Saturday · ₹299". */
+.btn {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 52px; padding: 0 var(--s-6);
+  border-radius: var(--radius-pill);
+  font: 700 var(--fs-base)/1 var(--body); letter-spacing: 0.01em;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); }
+.btn--solid { background: var(--ink); color: var(--paper); }
+.btn--solid:hover { background: color-mix(in oklab, var(--ink) 86%, var(--shade)); }
+.btn--ghost { border: 1.5px solid var(--ink); color: var(--ink); background: var(--paper); }
+.btn--ghost:hover { background: var(--blush); }
+.btn--block { width: 100%; }
+/* The shade dot inside a button */
+.btn__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--shade); box-shadow: 0 0 0 2px var(--paper); flex: none; transition: background-color var(--t-base) var(--ease-inout); }
+/* The swipe under a button label (an inline swipeSvg({ line: true, cls: 'btn__swipe' })) */
+.btn__swipe { position: absolute; left: 18%; right: 18%; bottom: 7px; height: 8px; width: auto; pointer-events: none; }
+.btn__swipe path { stroke: var(--shade); stroke-width: 4px; transition: stroke var(--t-base) var(--ease-inout); }
+.link-underline { background: linear-gradient(currentColor 0 0) 0 100% / 0 1.5px no-repeat; transition: background-size var(--t-base) var(--ease-out); }
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1.5px; }
+.link { color: var(--pink-deep); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+/* Swatch dot (cards, pickers, bag lines): a real <button> wherever it chooses something; 44 px hit area */
+.dot { --size: 28px; position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.dot::before { content: ""; width: var(--size); height: var(--size); border-radius: 50%; background: var(--dot, var(--shade)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); transition: transform var(--t-fast) var(--ease-out); }
+.dot::after { content: ""; position: absolute; width: calc(var(--size) + 10px); height: calc(var(--size) + 10px); border-radius: 50%; border: 2px solid var(--ink); opacity: 0; transform: scale(0.85); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.dot[aria-pressed="true"]::after, .dot[aria-checked="true"]::after, .dot.is-on::after { opacity: 1; transform: none; }
+.dot:hover::before { transform: scale(1.08); }
+
+/* The swipe SVG (lib/swipe.js) */
+.swipe { display: block; width: 100%; height: auto; overflow: visible; }
+.swipe path { transition: stroke var(--t-base) var(--ease-inout); }
+
+/* Light sweep (optional signature effect): a soft specular highlight that follows --mx/--my (set by lib/motion lightSweep). */
+.sweep { position: relative; overflow: hidden; isolation: isolate; }
+.sweep::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(38% 30% at var(--mx, 50%) var(--my, 30%),
+    color-mix(in oklab, white 42%, transparent), transparent 70%);
+  mix-blend-mode: soft-light; opacity: var(--sweep-o, 0);
+  transition: opacity var(--t-base) var(--ease-out);
+}
+.sweep:hover, .sweep.is-sweeping { --sweep-o: 1; }
+
+/* Reveal states: only hidden when JS + motion are available, so content never disappears. */
+html.motion-ok [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); }
+html.motion-ok [data-reveal].is-in { opacity: 1; transform: none; transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+/* Fill variant (Moods, brand band): base = ink outline, overlay = shade fill clipped in on .is-in. Markup:
+   <span class="fill" data-reveal="fill"><span class="fill__base">Name</span><span class="fill__ink" aria-hidden="true">Name</span></span> */
+.fill { position: relative; display: inline-block; }
+.fill__base { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.fill__ink { position: absolute; inset: 0; color: var(--fill, var(--shade)); clip-path: inset(0 0 0 0); }
+html.motion-ok .fill:not(.is-in) .fill__ink { clip-path: inset(0 100% 0 0); }
+html.motion-ok .fill.is-in .fill__ink { transition: clip-path 700ms var(--ease-swipe) var(--reveal-delay, 0ms); }
+html.motion-ok [data-reveal="fill"], html.motion-ok [data-reveal="draw"] { opacity: 1; transform: none; }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word > span { display: inline-block; will-change: transform; }
+
+/* Toast (used for "not in this preview" and UI-only bag) */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + max(var(--s-5), env(safe-area-inset-bottom))); z-index: var(--z-toast);
+  translate: -50% 0; padding: var(--s-3) var(--s-5); border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font: 600 var(--fs-sm)/1.3 var(--body);
+  max-width: calc(100vw - 32px); text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
+
+/* Page stub (removed once a page's sections are built) */
+.page-stub { min-height: 70svh; font-size: var(--fs-sm); display: grid; place-content: center; gap: var(--s-4); text-align: center; padding: 140px var(--gutter) var(--s-9); }
+
+/* ---- Page transitions: cross-document View Transitions (<= 400 ms) ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 200ms var(--ease-inout) both vt-out; }
+::view-transition-new(root) { animation: 360ms var(--ease-out) both vt-in; }
+/* Swatch-morph (§4.5): the card's dot → the PDP swipe, the card packshot → the first gallery frame */
+::view-transition-group(site-nav), ::view-transition-group(shade-swipe), ::view-transition-group(pdp-hero) { animation-duration: 360ms; animation-timing-function: var(--ease-out); }
+.hdr { view-transition-name: site-nav; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition-duration: 200ms; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation: none !important; }
+}
+
+/* ================= Conversion shell (CRO checklist S1–S10), in the Seven Swipes language =================
+   Classes kept from the starter: .trust, .sbar, .bag, .qty. White stage, ink type, shade dots, swipe meter. */
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); position: relative; transition: background-color var(--t-fast) var(--ease-out); }
+.icon-btn:hover { background: var(--blush); }
+html.dialog-open { overflow: hidden; }
+
+/* Trust strip: 3–4 verbatim facts near every ask (2 x 2 on phones, one row from 768 px). Each starts with a tiny swipe tick. */
+.trust { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none; background: var(--blush); border-radius: var(--radius-card); }
+.trust__i { display: flex; align-items: center; gap: var(--s-2); min-height: 56px; padding: var(--s-3) var(--s-4); font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink); }
+.trust__i::before { content: ""; flex: none; width: 14px; height: 8px; border-radius: 4px 8px 4px 8px; background: var(--pink); transform: rotate(-18deg); }
+.trust__i:nth-child(even) { border-left: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+.trust__i:nth-child(n + 3) { border-top: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+@media (min-width: 768px) {
+  .trust { display: flex; }
+  .trust__i { flex: 1 1 0; justify-content: center; text-align: left; border-top: 0 !important; }
+  .trust__i + .trust__i { border-left: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+}
+
+/* Sticky phone bar (lib/sticky-bar.js): hidden until JS shows it, phones only. While it shows, the tab bar steps aside
+   (html.sbar-on), so the phone never carries two bottom bars. */
+.sbar {
+  position: fixed; inset: auto 0 0 0; z-index: calc(var(--z-nav) + 1);
+  background: var(--glass); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform 300ms var(--ease-out), visibility 0s;
+}
+html.js .sbar:not(.is-on) { transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s 300ms; }
+.sbar__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: center; min-height: 68px; padding: var(--s-2) var(--gutter); }
+.sbar .btn { min-height: 52px; padding: 0 var(--s-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar__label { display: flex; align-items: center; gap: var(--s-2); min-width: 0; font: 600 var(--fs-sm)/1.2 var(--body); }
+.sbar__label .btn__dot { box-shadow: none; }
+@media (min-width: 768px) { .sbar { display: none; } }
+
+/* Bag drawer (lib/bag.js): bottom sheet on phones, right drawer from 768 px */
+.bag { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.bag[hidden] { display: none; }
+.bag__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 36%, transparent); opacity: 0; transition: opacity 300ms var(--ease-out); }
+.bag__panel {
+  position: absolute; inset: auto 0 0 0; max-height: 88svh; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); outline: none; border-radius: 20px 20px 0 0;
+  transform: translateY(100%); transition: transform 320ms var(--ease-out);
+}
+@media (min-width: 768px) {
+  .bag__panel { inset: 0 0 0 auto; max-height: none; width: min(460px, 100vw); border-radius: 0; transform: translateX(100%); }
+}
+.bag.is-open .bag__scrim { opacity: 1; }
+.bag.is-open .bag__panel { transform: none; }
+.bag__top { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 64px; padding: 0 var(--s-3) 0 var(--gutter); }
+.bag__h { display: flex; align-items: center; gap: var(--s-2); font: 750 var(--fs-h4)/1 var(--display); font-variation-settings: "wdth" 85; letter-spacing: -0.02em; }
+.bag__n { min-width: 26px; padding: 4px 8px; border-radius: var(--radius-pill); background: var(--pink); color: var(--paper); font: 700 var(--fs-xs)/1 var(--body); text-align: center; font-variant-numeric: tabular-nums; }
+.bag__meter { flex: none; padding: 0 var(--gutter) var(--s-4); }
+.bag__meter[hidden] { display: none; }
+.bag__meter-msg { font: 600 var(--fs-sm)/1.35 var(--body); min-height: 2.7em; }
+.bag__meter-track { position: relative; margin-top: var(--s-2); padding-bottom: 26px; }
+.bag__meter-svg { width: 100%; height: 22px; overflow: visible; }
+.bag__meter-base { stroke: var(--blush); stroke-width: 12px; stroke-linecap: round; }
+.bag__meter-fill { stroke: var(--pink); stroke-width: 12px; stroke-linecap: round; }
+.bag__mark { position: absolute; top: 0; left: var(--at); height: 22px; width: 0; border-left: 2px dashed var(--ink); }
+.bag__mark > span { position: absolute; top: 26px; left: 0; transform: translateX(-50%); white-space: nowrap; font: 600 var(--fs-xs)/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.bag__mark--end > span { transform: translateX(-100%); }
+.bag .bag__list { flex: 1 1 auto; margin: 0; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); }
+.bag__item { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.bag__thumb { display: block; width: 72px; aspect-ratio: 4 / 5; background: var(--paper); border: 1px solid var(--line); overflow: hidden; border-radius: var(--radius-sm); }
+.bag__thumb img { width: 100%; height: 100%; object-fit: contain; }
+.bag__body { display: grid; gap: var(--s-1); min-width: 0; }
+.bag__name { font: 650 var(--fs-sm)/1.3 var(--body); }
+.bag__var { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-xs); color: var(--ink-soft); }
+.bag__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--dot, var(--shade)); flex: none; }
+.bag__item.is-new .bag__dot { animation: bag-dot var(--t-fast) var(--ease-out) both; }
+@keyframes bag-dot { from { transform: scale(0); } }
+.bag__end { display: grid; gap: var(--s-1); justify-items: end; text-align: right; }
+.bag__price { font: 600 var(--fs-base)/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+.bag__rm { min-height: 44px; padding: 0 2px; font-size: var(--fs-xs); color: var(--ink-soft); text-decoration: underline; text-underline-offset: 0.2em; }
+.bag__rm:hover { color: var(--pink-deep); }
+.bag__empty { display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-7) var(--gutter); text-align: center; font-size: var(--fs-base); }
+.bag__empty img { width: 64px; height: auto; }
+.bag__empty[hidden] { display: none; }
+.bag__foot { flex: none; display: grid; gap: var(--s-3); padding: var(--s-4) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 700 var(--fs-lg)/1.3 var(--body); font-variant-numeric: tabular-nums; }
+.bag__policy, .bag__note { font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-soft); }
+.bag__checkout { width: 100%; min-height: 56px; }
+.bag__checkout:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty { display: inline-flex; align-items: center; justify-self: start; margin-top: var(--s-1); border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); }
+.qty__b { display: grid; place-items: center; width: 44px; height: 44px; font-size: 20px; line-height: 1; border-radius: 50%; }
+.qty__b:disabled { opacity: 0.3; cursor: not-allowed; }
+.qty__n { min-width: 28px; text-align: center; font: 700 var(--fs-base)/44px var(--body); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .bag__panel, .bag__scrim, .sbar { transition: none !important; } }
+
+/* Links to pages outside the preview (data.js linkAttrs): marked before the tap, so the demo has no surprise dead ends. */
+a[data-unbuilt] { text-decoration: underline dashed 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); cursor: help; }
+
+/* ---------- Home rhythm (fix round 3): chapters, not gaps. Sections sit clamp(64px, 8vw, 120px) apart (half the
+   gap on each side) and each opens on a 1 px rule with a small mono chapter label ("04 · BESTSELLERS"). ---------- */
+body[data-page="home"] .section { padding-block: clamp(32px, 4vw, 60px); }
+.chapter { margin-bottom: var(--s-5); }
+.chapter__l {
+  display: flex; align-items: center; gap: 6px; padding-top: var(--s-3);
+  border-top: 1px solid var(--accent-line); color: var(--ink-2); text-transform: uppercase;
+}
+.chapter__n { color: var(--ink); font-variant-numeric: tabular-nums; }

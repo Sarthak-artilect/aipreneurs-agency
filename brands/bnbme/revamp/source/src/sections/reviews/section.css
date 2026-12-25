@@ -1,0 +1,27 @@
+/* Reviews (plan row `reviews`, 0.8 screen): the aggregate with "4.8" in the expanded display, one lead quote, two smaller quotes in a snap row. */
+.rev { max-width: var(--max); margin: 0 auto; padding: 24px var(--gutter) 8px; }
+.rev__h { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; font: 400 16px/1.3 var(--body); }
+.rev__num { font: 720 56px/1 "Archivo Word", var(--display); font-stretch: 125%; letter-spacing: -.02em; }
+html.motion-ok .rev__num[data-reveal="open"]:not(.is-in) { font-stretch: 87%; }
+html.motion-ok .rev__num[data-reveal="open"].is-in { transition: font-stretch 900ms var(--ease-out); }
+.q { margin: 0; }
+.q blockquote p { quotes: none; }
+.q--lead { position: relative; margin-top: 12px; padding-top: 22px; }
+.q--lead::before { content: "“"; position: absolute; top: -4px; left: -2px; font: 720 56px/1 "Archivo Word", var(--display); color: var(--gold); }
+.q--lead blockquote p { font: 300 20px/28px var(--body); font-stretch: 100%; }
+.q figcaption { margin-top: 6px; font: 400 14px/20px var(--body); color: var(--black-2); }
+.q__by strong { color: var(--black); font-weight: 600; }
+.q__home { min-height: 44px; }
+.rev__small { display: flex; gap: 12px; margin: 8px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.rev__small::-webkit-scrollbar { display: none; }
+.q--small { flex: 0 0 82%; scroll-snap-align: start; padding: 12px 14px; border-radius: 12px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.q--small blockquote p { font: 400 15px/21px var(--body); }
+/* the open owner question sits at the quotes: one 14 px line */
+.rev__note { margin-top: 2px; }
+@media (min-width: 768px) {
+  .rev__note { grid-column: 1 / -1; }
+  .rev { padding-block: var(--s-7); display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-5) var(--s-7); }
+  .rev__h { grid-column: 1 / -1; } .rev__num { font-size: 96px; }
+  .q--lead { margin: 0; } .q--lead blockquote p { font-size: 28px; line-height: 38px; }
+  .rev__small { display: grid; margin: 0; padding: 0; overflow: visible; } .q--small { flex: none; }
+}

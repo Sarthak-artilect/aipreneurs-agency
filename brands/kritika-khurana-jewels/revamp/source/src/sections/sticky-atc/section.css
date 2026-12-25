@@ -1,0 +1,17 @@
+/* Mobile sticky add-to-bag bar. Hidden at >= 900 px, where the buy panel sits beside the sticky gallery. */
+.satc { position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-nav) - 1); padding: 0 10px max(10px, env(safe-area-inset-bottom));
+  transform: translateY(110%); transition: transform var(--t-base) var(--ease-out); pointer-events: none; }
+.satc.is-on { transform: none; pointer-events: auto; }
+.satc__inner { display: flex; align-items: center; gap: var(--s-3); padding: 6px 6px 6px 6px; border-radius: 20px;
+  background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 0 0 1px var(--line), 0 12px 40px -12px rgb(0 0 0 / .35); }
+.satc__thumb { flex: none; width: 44px; height: 52px; overflow: hidden; border-radius: 14px; background: var(--haze); }
+.satc__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.satc__meta { display: grid; min-width: 0; flex: 1; line-height: 1.2; }
+.satc__name { font: 400 20px/1.1 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.satc__price { font-size: var(--fs-mono-xs); letter-spacing: .08em; color: var(--ink-soft); }
+.satc__add { flex: none; min-height: 52px; padding-inline: var(--s-5); border-radius: 15px; }
+@media (min-width: 900px) { .satc { display: none; } }
+/* Keyboard focus scrolled to the bottom edge must land above the bar, not under it. */
+@media (max-width: 899px) { html:has(.satc) { scroll-padding-bottom: 88px; } }
+@media (prefers-reduced-motion: reduce) { .satc { transition: opacity 200ms linear; transform: none; opacity: 0; } .satc.is-on { opacity: 1; } }

@@ -1,0 +1,140 @@
+/* Sticky filter + sort rail: a ruled strip like the pouch's top band. Row 1 = type chips with a 40 px swatch inside (56 px
+   tall); row 2 = flavour, size, sort, status. Phones: row 1 is a snap rail + a Filter toggle that opens row 2. */
+.chips {
+  position: sticky; top: var(--chips-top, 0px); z-index: 40;
+  background: var(--paper); border-bottom: var(--rule);
+  transition: top var(--t-base) var(--ease-out);
+  scroll-margin-top: 64px;
+}
+.chips .chips__in { position: relative; display: flex; align-items: center; padding-inline: 0; }
+/* Phones: the rail runs full width under the Filter button; its padding-right is the button's width, so the last chip
+   scrolls clear of it, and a fade mask sits just left of the button while there is more rail to the right. */
+.chips__rail {
+  --toggle-w: 60px;
+  flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  padding: 8px calc(var(--toggle-w) + var(--gutter) + 8px) 8px var(--gutter); scrollbar-width: none; scroll-padding-inline: var(--gutter);
+}
+.chips__rail::-webkit-scrollbar { display: none; }
+.chip {
+  position: relative; isolation: isolate;
+  flex: none; scroll-snap-align: start; display: grid; grid-template: "sw sw" auto "s n" auto / auto auto;
+  align-items: center; justify-content: center; justify-items: center; column-gap: 4px; row-gap: 4px;
+  min-width: 56px; min-height: 56px; padding: 5px 7px 6px; background: var(--paper);
+  font: 600 13px/1 var(--mono); letter-spacing: 0; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--label-ink);
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-fast) linear;
+}
+.chip:active { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--label-ink); }
+/* Pressed: the chip's pouch pastel inside a white border, ink rule outside (never solid black). */
+.chip[aria-pressed="true"] {
+  background: var(--chip-c, var(--metal)); color: var(--label-ink);
+  box-shadow: inset 0 0 0 1px var(--label-ink), inset 0 0 0 4px #fff, inset 0 0 0 5px var(--label-ink);
+}
+.chip[aria-pressed="mixed"] { background: color-mix(in oklab, var(--chip-c, var(--metal)) 45%, var(--paper)); box-shadow: inset 0 0 0 1px var(--label-ink); outline: 1px dashed var(--label-ink); outline-offset: -5px; }
+.chip[aria-disabled="true"], .fchip[aria-disabled="true"] { opacity: 0.38; cursor: not-allowed; }
+.chip:focus-visible, .fchip:focus-visible, .chips__toggle:focus-visible { outline-offset: 2px; }
+.chip__l { display: none; }
+.chip__s { grid-area: s; }
+.chip__n { grid-area: n; font-weight: 400; }
+/* The coded beat (W2 r2, The Colour Code payoff): when the last pouch lands, every swatch grows 40 → 48 px (the 48 px
+   box is reserved from the first frame, so nothing shifts), each chip floods with its pastel for ~400 ms and settles
+   (left to right, 50 ms apart), and the counts flap up from 0 (moments.js). Reduced motion / no JS: 48 px, no flood. */
+.chip::before { content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--chip-c); opacity: 0; pointer-events: none; }
+.is-coded .chip::before { animation: chip-flood 640ms var(--ease-out) calc(var(--i, 0) * 50ms) both; }
+@keyframes chip-flood { 0% { opacity: 0; } 18% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
+.chip__n { display: inline-block; min-width: 1ch; }
+/* Landing pulse (The Colour Code): the chip border thickens and springs back as its pouch lands. */
+.chip.is-landed { animation: chip-land 520ms var(--ease-stamp); }
+@keyframes chip-land {
+  0% { box-shadow: inset 0 0 0 1px var(--label-ink), 0 0 0 0 var(--label-ink); }
+  30% { box-shadow: inset 0 0 0 3px var(--label-ink), 0 0 0 3px color-mix(in oklab, var(--chip-c) 90%, var(--label-ink)); }
+  100% { box-shadow: inset 0 0 0 1px var(--label-ink), 0 0 0 0 transparent; }
+}
+
+/* The swatch: a 40 px pastel square, ruled like a card tile. Dock swatches hold one pouch (bottom centre); the pouch
+   starts hidden under motion (moments.js reveals it as the shelf pouch lands). All = 5 pastel stripes; Bundles =
+   whey | shaker split (CSS only). */
+.sw { grid-area: sw; position: relative; display: flex; width: 48px; height: 48px; overflow: hidden; background: var(--chip-c); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--label-ink) 30%, transparent); }
+.sw--dock { justify-content: center; align-items: flex-end; }
+.sw__i { display: block; height: 43px; width: auto; max-width: none; margin-bottom: 1px; flex: none; }
+.sw--shaker .sw__i { mix-blend-mode: multiply; }
+.sw--all i, .sw--bundles i { flex: 1 1 0; }
+.sw--all i:nth-child(1) { background: var(--whey); }
+.sw--all i:nth-child(2) { background: var(--isolate); }
+.sw--all i:nth-child(3) { background: var(--yeast); }
+.sw--all i:nth-child(4) { background: var(--plant); }
+.sw--all i:nth-child(5) { background: var(--unflav); }
+.sw--bundles i:nth-child(1) { background: var(--whey); }
+.sw--bundles i:nth-child(2) { background: var(--shaker-bg, #fff); border-left: 1px solid color-mix(in oklab, var(--label-ink) 30%, transparent); }
+.chip[aria-pressed="true"] .sw { box-shadow: inset 0 0 0 1px var(--label-ink); }
+html.motion-ok .is-dock-live .sw { transform: scale(0.8334); transition: transform 460ms var(--ease-stamp); }
+html.motion-ok .is-dock-live.is-coded .sw { transform: none; transition-delay: calc(var(--i, 0) * 50ms); }
+html.motion-ok .is-dock-live [data-dock-fill] { opacity: 0; }
+html.motion-ok .is-dock-live [data-dock-fill].is-in { opacity: 1; }
+
+/* Phones / tablets: a 2 px swipe track under the chips (the "more to the right" cue; the chips end on a chip boundary,
+   so nothing is half-cut). Its thumb = the share of the rail in view, at the scroll position (shop-chips/section.js).
+   It is also the colourCode landing edge: a pouch whose chip is scrolled out of view shrinks and fades at its end. */
+.chips__edge {
+  display: none; position: absolute; left: var(--gutter); right: calc(var(--toggle-w, 60px) + var(--gutter) + 8px); bottom: 3px; height: 2px;
+  pointer-events: none; z-index: 1; background: color-mix(in oklab, var(--label-ink) 14%, transparent);
+}
+.chips__edge::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--thumb, 1) * 100%);
+  translate: calc(var(--pos, 0) * (1 / var(--thumb, 1) - 1) * 100%) 0; background: var(--label-ink);
+}
+.chips:not(.has-scroll) .chips__edge { visibility: hidden; }
+@media (max-width: 1023px) { .chips__edge { display: block; } }
+/* 390 px: four chips fill the visible rail exactly (rail content box = 100cqw), so it ends on a chip boundary. */
+@media (max-width: 767px) {
+  .chips__rail { container-type: inline-size; }
+  .chip { min-width: calc((100cqw - 18px) / 4); padding-inline: 4px; }
+}
+
+/* Phone toggle: a ruled button pinned at the right end of row 1, over the rail's padding (so no chip sits under it). */
+.chips__toggle {
+  position: absolute; right: var(--gutter); top: 8px; z-index: 2; display: grid; justify-items: center; align-content: center; gap: 3px;
+  width: var(--toggle-w, 60px); min-height: 76px; background: var(--paper);
+  /* paper on both sides: 8 px before it, the whole gutter after it, so no chip shows around the button */
+  box-shadow: inset 0 0 0 1px var(--label-ink), -8px 0 0 var(--paper), calc(var(--gutter) + 2px) 0 0 var(--paper);
+}
+.chips__toggle svg { width: 22px; height: 22px; }
+.chips__tl { font-size: 13px; font-weight: 600; line-height: 1; }
+.chips__toggle[aria-expanded="true"] { background: var(--label-ink); color: var(--paper); }
+.chips__badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--label-ink); color: var(--paper); box-shadow: 0 0 0 2px var(--paper); }
+.chips__badge[hidden] { display: none; }
+
+/* Row 2: facets, sort, status. Phones: hidden until the toggle opens it (inside the sticky rail). */
+.chips__more { display: none; flex-wrap: wrap; align-items: center; gap: 10px var(--s-4); padding-block: 4px 12px; }
+.chips.is-open .chips__more { display: flex; }
+.facet { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.facet__k { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-right: 2px; }
+.fchip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 600;
+  background: var(--paper); box-shadow: inset 0 0 0 1px var(--label-ink); transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.fchip:active { transform: translateY(1px); }
+.fchip[aria-pressed="true"] { background: var(--label-ink); color: var(--paper); }
+.fchip__n { font-weight: 400; }
+.sort { display: flex; align-items: center; gap: 8px; }
+.sort__box { position: relative; display: inline-flex; }
+.sort__sel { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 34px 0 12px; font-size: 13px; font-weight: 600; color: var(--label-ink); background: var(--paper); border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--label-ink); cursor: pointer; }
+.sort__sel:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sort__chev { position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border-right: 1.5px solid var(--label-ink); border-bottom: 1.5px solid var(--label-ink); transform: rotate(45deg); pointer-events: none; }
+.chips__status { font-size: 13px; margin-left: auto; }
+.chips__clear { min-height: 44px; padding: 0 4px; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.chips__clear[hidden] { display: none; }
+
+@media (min-width: 1024px) {
+  .chips__rail { flex-wrap: wrap; overflow: visible; padding-block: 10px 6px; padding-right: var(--gutter); }
+  .chip { grid-template: "sw l n" auto / auto auto auto; column-gap: 10px; min-height: 56px; padding: 0 16px 0 8px; font-size: 14px; }
+  .chip__l { display: inline; grid-area: l; }
+  .chip__s { display: none; }
+  .chips__toggle { display: none; }
+  .chips__more { display: flex; padding-block: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chips, .chip { transition: none; }
+  .chip.is-landed, .is-coded .chip::before { animation: none; }
+  html.motion-ok .is-dock-live [data-dock-fill] { opacity: 1; }
+}

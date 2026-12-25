@@ -1,0 +1,47 @@
+/* Type scale (DESIGN-DIRECTION §2 rules).
+   - Caprasimo (one weight, 400) for H1, H2 and product names only; never body, never under 22 px (card names 19–20 px
+     are the one exception the direction names, §5 "Card component").
+   - Nunito for everything else: body 400–600 at 17 px on phones, UI 700–800, prices 800 with tabular figures.
+   - Nothing under 14 px. Rainbow colours are surfaces and big type only; yellow is never text. Links are navy.
+   - Puff type (chapter words, the child's name): Nunito 300 → 1000 with a static offset shadow in the chapter colour. */
+.t-hero, .t-h1, .t-h2, .t-h3, .t-name {
+  font-family: var(--display); font-weight: 400; letter-spacing: -0.005em; text-wrap: balance;
+  font-synthesis: none;
+}
+.t-hero { font-size: var(--fs-hero); line-height: 1.08; }
+.t-h1 { font-size: var(--fs-h1); line-height: 1.02; }
+.t-h2 { font-size: var(--fs-h2); line-height: 1.05; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.1; }
+.t-name { font-size: clamp(19px, .3vw + 18px, 20px); line-height: 1.18; }
+.t-h4 { font: 800 var(--fs-h4)/1.2 var(--body); letter-spacing: -0.01em; text-wrap: balance; }
+
+.t-eyebrow { font: 800 var(--fs-sm)/1.3 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cocoa-soft); }
+.t-lede { font: 600 var(--fs-lg)/1.45 var(--body); text-wrap: pretty; }
+.t-body { font: 400 var(--fs-base)/var(--lh-body) var(--body); text-wrap: pretty; }
+.t-meta { font: 600 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); }
+.t-small { font: 500 var(--fs-xs)/1.45 var(--body); color: var(--ink-soft); }
+/* On marigold the soft ink goes to full cocoa (5.0:1 is the floor; never grey on a coloured ground) */
+.on-marigold .t-meta, .on-marigold .t-small { color: var(--cocoa); }
+
+/* Numbers and prices: Nunito with tabular figures (Caprasimo has no ₹) */
+.num, .t-price, .t-strike, .t-count { font-family: var(--body); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; }
+.num { font-weight: inherit; }
+.t-price { font-size: var(--fs-base); font-weight: 800; }
+.t-price--lg { font-size: clamp(24px, 1vw + 20px, 30px); }
+.t-strike { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.t-off { font: 800 var(--fs-sm)/1.2 var(--body); color: var(--red-ink); }
+.t-rating { font: 700 var(--fs-sm)/1.3 var(--body); font-variant-numeric: tabular-nums; }
+.t-rating .star { color: var(--cocoa); }
+
+/* Puff type: the box keeps the final (1000) width; the decorative copy is aria-hidden, the real heading sits beside it */
+.t-puff {
+  font: 1000 var(--fs-puff)/0.9 var(--body); letter-spacing: -0.02em; color: var(--cocoa);
+  text-shadow: 5px 5px 0 var(--chapter); contain: layout paint;
+}
+
+/* Links: navy, underlined; a standalone link is padded to the 48 px tap height */
+.link { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.link:hover { text-decoration-thickness: 2.5px; }
+.link--block { display: inline-flex; align-items: center; gap: 0.35em; min-height: var(--tap); }
+/* Live-site pages: ↗ before the tap (S10) */
+.ext { font-family: var(--body); font-weight: 700; margin-left: 0.2em; }

@@ -1,0 +1,70 @@
+/* Product 8 · Reviews: summary card (score, SVG stars, bars, Write a review) + the verbatim list. */
+.rv { padding-block: var(--s-7); scroll-margin-top: 24px; }
+.rv__in { display: grid; gap: var(--s-6); }
+.rv__h { margin-top: var(--s-2); font-size: clamp(30px, 8vw, 56px); }
+.rv__card { display: grid; gap: var(--s-4); margin-top: var(--s-4); padding: var(--s-5); border-radius: var(--radius-card); background: var(--stone); }
+.rv__score { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.rv__big { font-size: 48px; line-height: 1; font-weight: 700; }
+.rv__count { font: 700 var(--fs-base)/1.2 var(--body); }
+.rv__stars { position: relative; display: inline-block; line-height: 0; }
+.rv__row { display: inline-flex; gap: 2px; color: color-mix(in oklab, var(--char) 22%, transparent); }
+.rv__row svg { width: 20px; height: 20px; }
+.rv__row--on { position: absolute; inset: 0 auto 0 0; width: var(--fill); overflow: hidden; color: var(--char); }
+.rv__bars { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rv__bar { display: grid; grid-template-columns: 14px 16px minmax(0, 1fr) 24px; gap: 8px; align-items: center; font: 600 var(--fs-sm)/1 var(--body); }
+.rv__star svg { width: 14px; height: 14px; }
+.rv__track { height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--char) 12%, transparent); overflow: hidden; }
+.rv__fillbar { display: block; width: var(--w); height: 100%; background: var(--char); }
+.rv__bn { text-align: right; }
+.rv__held { margin-bottom: var(--s-3); font: 400 var(--fs-sm)/1.45 var(--body); color: var(--ink-soft); }
+.rv__ul { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.rv__i { display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--radius-card); background: var(--paper); }
+.rv__who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
+.rv__five { margin-left: auto; line-height: 0; }
+.rv__init { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--world); font: 700 15px/1 var(--display); font-stretch: 100%; }
+.rv__name { font: 700 var(--fs-base)/1.3 var(--body); }
+.rv__five .rv__row svg { width: 16px; height: 16px; }
+.rv__q { margin: 0; }
+.rv__q p { font: 400 var(--fs-base)/1.55 var(--body); }
+.rv__on { font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); }
+.rv__more { margin-top: var(--s-3); }
+.rv__photos { margin-top: var(--s-4); font: 400 var(--fs-xs)/1.45 var(--body); color: var(--ink-soft); }
+@media (min-width: 1024px) {
+  .rv { padding-block: var(--s-8); }
+  .rv__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); align-items: start; }
+  .rv__sum { position: sticky; top: 96px; }
+  .rv__h { font-size: var(--fs-h3); }
+  .rv__q p { font-size: var(--fs-lg); line-height: 1.5; }
+}
+/* From 768 px the list is two columns (fix round 2): a multi-column flow, so cards stack with no hole under a short one,
+   and the source order reads top to bottom, column by column */
+@media (min-width: 768px) {
+  .rv__ul { display: block; columns: 2; column-gap: var(--s-4); }
+  .rv__i { break-inside: avoid; margin-bottom: var(--s-4); }
+}
+/* Read more: only for the reviews flagged long for that width (section.js), so a "Read more" always has lines to reveal
+   (html.js: from the first paint, so nothing moves at mount; without JS every review is in full). Phones to 439 px:
+   5 lines. 440–767 px (one wide column): 8 lines. 768 px up (two columns): 8 lines. */
+.rv__read { display: none; }
+@media (max-width: 439px) {
+  html.js .rv [data-long-phone]:not(.is-open):not(button) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  html.js .rv__read[data-long-phone] { display: inline-flex; align-items: center; }
+}
+@media (min-width: 440px) and (max-width: 767px) {
+  html.js .rv [data-long-mid]:not(.is-open):not(button) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
+  html.js .rv__read[data-long-mid] { display: inline-flex; align-items: center; }
+}
+@media (min-width: 768px) {
+  html.js .rv [data-long-desk]:not(.is-open):not(button) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
+  html.js .rv__read[data-long-desk] { display: inline-flex; align-items: center; }
+}
+.rv__read { justify-self: start; min-height: var(--tap); margin: -8px 0 -6px; padding: 0 2px; font: 700 var(--fs-base)/1 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: .25em; }
+.rv__read:hover { color: var(--char); }
+/* Phones (page length, fix round 1): a tighter summary card; every review is on this pair, so its "On …" line is desktop only */
+@media (max-width: 1023px) {
+  .rv__card { gap: var(--s-3); margin-top: var(--s-3); padding: var(--s-4); }
+  .rv__big { font-size: 40px; }
+  .rv__bars { gap: 4px; }
+  .rv__in { gap: var(--s-5); }
+  .rv__on { display: none; }
+}

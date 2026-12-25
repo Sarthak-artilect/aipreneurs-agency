@@ -1,0 +1,289 @@
+/* Base: reset, surfaces, focus, buttons, utilities and the conversion shell (bag, qty, trust, sticky bar, pack sheet,
+   search, toast, room wipe) in the One Good Bottle language. Uses only the variables in tokens.css.
+   Bright, never dark: paper and bottle surfaces; the room colour only on waves, rings and fills (DESIGN-DIRECTION §2). */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  scroll-padding-top: calc(var(--hdr-h) + 16px);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  font-variation-settings: "opsz" 14;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+::selection { background: var(--haze); color: var(--ink); }
+
+/* Focus: always visible for keyboard users (forest ring, 6:1 on paper). */
+:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.skip-link {
+  position: fixed; left: var(--s-4); top: var(--s-4); z-index: calc(var(--z-toast) + 1);
+  padding: var(--s-3) var(--s-4); background: var(--forest); color: var(--on-forest);
+  font: 600 var(--fs-sm)/1 var(--body); border-radius: var(--radius-pill);
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.wave { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Missing facts render visibly, never invented. */
+.needs-input {
+  display: inline-block;
+  font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.35; letter-spacing: 0;
+  padding: 0.15em 0.55em; border: 1px dashed currentColor; border-radius: 6px;
+  color: var(--ink-soft); background: color-mix(in oklab, var(--paper) 70%, transparent);
+  white-space: normal;
+}
+
+/* Buttons: forest pill, white text, 48 px (§2 rules). Secondary: ink outline on transparent. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--tap); padding: 0 var(--s-5);
+  border-radius: var(--radius-pill);
+  font: 650 var(--fs-base)/1 var(--body); letter-spacing: 0;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform 120ms var(--ease-out);
+}
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn--solid { background: var(--forest); color: var(--on-forest); }
+.btn--solid:hover { background: color-mix(in oklab, var(--forest) 86%, black); }
+.btn--ghost { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+.btn--ghost:hover { background: var(--bottle); }
+/* Tonal: the quiet buy (row adds, hero chip). Cream fill, forest 2 px outline and text, 48 px; one solid per phone screen. */
+.btn--tonal { background: var(--paper); color: var(--forest); box-shadow: inset 0 0 0 2px var(--forest); min-height: 48px; }
+.btn--tonal:hover { background: color-mix(in oklab, var(--forest) 9%, var(--paper)); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.link-underline { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); transition: text-decoration-color var(--t-fast) var(--ease-out); }
+.link-underline:hover, .link-underline:focus-visible { text-decoration-color: currentColor; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); }
+
+/* Reveal states: only hidden when JS + motion are available, so content never disappears.
+   §4: 600 ms, --ease-out, 16 px rise, 90 ms stagger. Never use on the LCP image, the H1, a price or a buy button. */
+html.motion-ok [data-reveal] { opacity: 0; transform: translate3d(0, 16px, 0); }
+html.motion-ok [data-reveal].is-in { opacity: 1; transform: none; transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word > span { display: inline-block; }
+
+/* maskWipe markup helper: <div class="wipe"><div class="wipe__in">…</div></div> */
+.wipe { overflow: hidden; }
+.wipe__in { will-change: transform; }
+
+/* Toast ("not in this preview", Buy now, Checkout) */
+.toast {
+  position: fixed; left: 50%; bottom: max(var(--s-5), calc(env(safe-area-inset-bottom) + 12px)); z-index: var(--z-toast);
+  translate: -50% 0; padding: var(--s-3) var(--s-5); border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font: 600 var(--fs-sm)/1.3 var(--body);
+  max-width: calc(100vw - 32px); width: max-content; text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
+
+/* Page stub (removed once a page's sections are built) */
+.page-stub { min-height: 50svh; display: grid; place-content: center; gap: var(--s-4); text-align: center; padding: var(--s-9) var(--gutter); }
+
+/* ---- Room wipe (§4.7): cross-document View Transitions, the new page rises behind the label wave, ≤ 400 ms ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  /* the mask is twice the screen tall: transparent top half, the label wave, solid bottom half (assets/wave-wipe.svg) */
+  animation: 380ms cubic-bezier(.45, 0, .2, 1) both room-wipe;
+  -webkit-mask: url('../assets/wave-wipe.svg') 0 0 / 100% 200% no-repeat;
+  mask: url('../assets/wave-wipe.svg') 0 0 / 100% 200% no-repeat;
+}
+::view-transition-group(site-nav) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
+@keyframes room-wipe {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to   { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation: none !important; }
+  html.motion-ok [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ================= Conversion shell (library/conversion/PAGE-ESSENTIALS.md "Every page") ================= */
+html.dialog-open { overflow: hidden; }
+
+/* Trust strip (lib/components/trust.js): 2 × 2 on phones, one row from 768 px; small wave marks in the room colour */
+.trust { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--accent-line); border-block: 1px solid var(--accent-line); }
+.trust__i { display: flex; align-items: center; gap: var(--s-2); min-height: 64px; padding: var(--s-3) var(--s-4); background: var(--paper); font: 600 var(--fs-sm)/1.3 var(--body); }
+.trust__mark { flex: none; width: 24px; height: 12px; color: var(--metal); transition: color var(--t-base) var(--ease-out); }
+@media (min-width: 768px) {
+  .trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .trust__i { justify-content: center; text-align: left; }
+}
+.trust-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s-2); font: 600 var(--fs-sm)/1.35 var(--body); color: var(--ink); }
+.trust-line__dot { color: var(--ink-soft); }
+.policy-line { font: 500 var(--fs-sm)/1.45 var(--body); color: var(--ink); }
+
+/* Sticky phone bar (lib/sticky-bar.js + lib/components/sticky-bar.js): bottle sheet with a still wave edge in the
+   room colour; slides 240 ms; phones only. */
+.sbar {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-nav);
+  background: var(--bottle); padding-bottom: env(safe-area-inset-bottom);
+  transition: transform var(--t-fast) var(--ease-out), visibility 0s;
+}
+.sbar::before { /* the wave edge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; background: var(--bottle);
+  -webkit-mask: url('../assets/wave.svg') 0 0 / 600px 100% repeat-x; mask: url('../assets/wave.svg') 0 0 / 600px 100% repeat-x;
+}
+.sbar::after { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 3px; background: var(--metal); opacity: .9; transition: background-color var(--t-base) var(--ease-out);
+  -webkit-mask: url('../assets/wave.svg') 0 0 / 600px 14px repeat-x; mask: url('../assets/wave.svg') 0 0 / 600px 14px repeat-x; }
+html.js .sbar:not(.is-on) { transform: translateY(calc(100% + 16px)); visibility: hidden; transition: transform var(--t-fast) var(--ease-out), visibility 0s var(--t-fast); }
+.sbar__in { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-2); align-items: center; min-height: 68px; padding: var(--s-2) var(--gutter) var(--s-3); }
+.sbar--2 .sbar__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-auto-columns: unset; }
+.sbar .btn { min-height: var(--tap); padding: 0 var(--s-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-sm); }
+@media (min-width: 768px) { .sbar { display: none; } }
+
+/* Bag drawer (lib/bag.js): bottom sheet on phones, side drawer from 768 px, on --bottle */
+.bag { position: fixed; inset: 0; z-index: calc(var(--z-sheet) + 2); }
+.bag[hidden] { display: none; }
+.bag__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 28%, transparent); opacity: 0; transition: opacity 300ms var(--ease-out); }
+.bag__panel {
+  position: absolute; inset: auto 0 0 0; height: min(88svh, 760px); display: flex; flex-direction: column;
+  background: var(--bottle); color: var(--ink); outline: none; border-radius: var(--radius-card) var(--radius-card) 0 0;
+  transform: translateY(100%); transition: transform 300ms var(--ease-out);
+}
+@media (min-width: 768px) {
+  .bag__panel { inset: 0 0 0 auto; height: auto; width: min(460px, 100vw); border-radius: var(--radius-card) 0 0 var(--radius-card); transform: translateX(100%); }
+}
+.bag.is-open .bag__scrim { opacity: 1; }
+.bag.is-open .bag__panel { transform: none; }
+.bag__top { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 64px; padding: 0 var(--s-3) 0 var(--gutter); }
+.bag__h { display: flex; align-items: center; gap: var(--s-2); font: 400 var(--fs-h4)/1 var(--display); }
+.bag__n { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: var(--radius-pill); background: var(--haze); color: var(--ink); box-shadow: 0 0 0 2px var(--metal); font: 700 var(--fs-xs)/1 var(--body); font-variant-numeric: tabular-nums; }
+/* the wave line toward free shipping (§4.5) */
+.ship { flex: none; display: grid; gap: var(--s-2); padding: 0 var(--gutter) var(--s-4); }
+.ship__text { font: 600 var(--fs-sm)/1.35 var(--body); }
+.ship__track { position: relative; height: 14px; border-radius: var(--radius-pill); background: var(--paper); overflow: hidden; box-shadow: inset 0 0 0 1px var(--accent-line); }
+.ship__fill { position: absolute; inset: 0; overflow: hidden; }
+.ship__in { position: absolute; inset: 0; background: var(--metal); transition: background-color var(--t-base) var(--ease-out); }
+.ship__crest { position: absolute; left: 0; top: -2px; width: calc(100% + 80px); height: 8px; color: var(--paper); opacity: .45; }
+.ship__crest .wave { transform: scaleY(-1); }
+.ship.is-done .ship__in { background: var(--leaf); }
+.bag .bag__list { flex: 1 1 auto; margin: 0; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-block: 1px solid var(--accent-line); }
+.bag__item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: var(--s-4) 0; border-bottom: 1px solid var(--accent-line); }
+.bag__item:last-child { border-bottom: 0; }
+.bag__thumb { display: block; width: 76px; aspect-ratio: 1125 / 1300; background: var(--ground, var(--haze)); overflow: hidden; border-radius: var(--radius-sm); }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* the "AS SEEN ON TV" corner box is clipped in bag and pack-sheet thumbs as on the cards (the ground shows through) */
+.bag__thumb--badge img, .psheet__thumb--badge img { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+.bag__body { display: grid; gap: var(--s-2); min-width: 0; }
+.bag__name { font: 650 var(--fs-sm)/1.3 var(--body); }
+.bag__var { font-size: var(--fs-sm); color: var(--ink-soft); }
+.bag__cap { font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); } /* "Trial packs: 1 set per order" (terms of service) */
+.bag__packw { display: block; }
+.bag__pack {
+  width: 100%; max-width: 100%; min-height: 44px; padding: 0 36px 0 var(--s-3); border: 1.5px solid var(--accent-line); border-radius: var(--radius-sm);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313312a' stroke-width='2'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center / 18px;
+  appearance: none; font: 500 var(--fs-sm)/1.2 var(--body); text-overflow: ellipsis;
+}
+.bag__end { display: grid; gap: var(--s-1); justify-items: end; text-align: right; }
+.bag__price { font: 700 var(--fs-sm)/1.3 var(--body); font-variant-numeric: tabular-nums; }
+.bag__rm { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: flex-end; font-size: var(--fs-sm); color: var(--ink-soft); }
+.bag__empty { padding: var(--s-6) var(--gutter); font-size: var(--fs-sm); background: var(--paper); }
+.bag__empty[hidden] { display: none; }
+.bag__foot { flex: none; display: grid; gap: var(--s-2); padding: var(--s-4) var(--gutter) calc(var(--s-4) + env(safe-area-inset-bottom)); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 700 var(--fs-lg)/1.3 var(--body); font-variant-numeric: tabular-nums; }
+.bag__tax, .bag__policy, .bag__help, .bag__note { font-size: var(--fs-sm); line-height: 1.4; color: var(--ink-soft); }
+.bag__policy { color: var(--ink); }
+.bag__checkout { width: 100%; min-height: 52px; margin-block: var(--s-1); }
+.qty { display: inline-flex; align-items: center; justify-self: start; border: 1.5px solid var(--accent-line); border-radius: var(--radius-pill); background: var(--paper); }
+.qty__b { display: grid; place-items: center; width: 44px; height: 44px; font-size: 20px; line-height: 1; border-radius: var(--radius-pill); transition: background-color var(--t-fast) var(--ease-out); }
+.qty__b:hover:not(:disabled) { background: var(--bottle); }
+.qty__b:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty__n { min-width: 28px; text-align: center; font: 700 var(--fs-sm)/44px var(--body); font-variant-numeric: tabular-nums; }
+
+/* Pack sheet (lib/pack-sheet.js) */
+.psheet { position: fixed; inset: 0; z-index: calc(var(--z-sheet) + 1); }
+.psheet[hidden] { display: none; }
+.psheet__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 28%, transparent); opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.psheet__panel {
+  position: absolute; inset: auto 0 0 0; max-height: 86svh; overflow-y: auto; overscroll-behavior: contain; outline: none;
+  background: var(--paper); border-radius: var(--radius-card) var(--radius-card) 0 0; padding: var(--s-3) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom));
+  transform: translateY(100%); transition: transform var(--t-fast) var(--ease-out);
+}
+@media (min-width: 768px) {
+  .psheet__panel { inset: 50% auto auto 50%; width: min(520px, 92vw); border-radius: var(--radius-card); padding: var(--s-4) var(--s-5) var(--s-5); transform: translate(-50%, -46%); opacity: 0; transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out); }
+  .psheet.is-open .psheet__panel { transform: translate(-50%, -50%); opacity: 1; }
+}
+.psheet.is-open .psheet__scrim { opacity: 1; }
+.psheet.is-open .psheet__panel { transform: none; }
+@media (min-width: 768px) { .psheet.is-open .psheet__panel { transform: translate(-50%, -50%); } }
+.psheet__top { display: grid; grid-template-columns: 64px 1fr 44px; gap: var(--s-3); align-items: center; padding-bottom: var(--s-3); }
+.psheet__thumb { width: 64px; aspect-ratio: 1125 / 1300; border-radius: var(--radius-sm); background: var(--ground); overflow: hidden; }
+.psheet__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.psheet__kicker { font: 500 var(--fs-sm)/1.2 var(--body); color: var(--ink-soft); }
+.psheet__h { font: 400 var(--fs-lg)/1.2 var(--display); }
+.psheet__list { display: grid; gap: var(--s-2); }
+.psheet__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; grid-template-areas: "pack price plus" "unit price plus"; align-items: center; column-gap: var(--s-3);
+  width: 100%; min-height: 60px; padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); text-align: left;
+  background: var(--bottle); border-radius: var(--radius-sm); transition: background-color var(--t-fast) var(--ease-out);
+}
+.psheet__row:hover { background: var(--haze); }
+.psheet__pack { grid-area: pack; font: 650 var(--fs-sm)/1.25 var(--body); }
+.psheet__unit { grid-area: unit; }
+.psheet__price { grid-area: price; display: grid; justify-items: end; }
+.psheet__plus { grid-area: plus; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--forest); color: var(--on-forest); font: 500 24px/1 var(--body); }
+.psheet__note { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--ink-soft); }
+
+/* Search overlay (lib/search.js) */
+.srch { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.srch[hidden] { display: none; }
+.srch__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 28%, transparent); opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.srch__panel { position: absolute; inset: 0 0 auto 0; max-height: 100svh; display: flex; flex-direction: column; background: var(--paper); border-radius: 0 0 var(--radius-card) var(--radius-card); transform: translateY(-16px); opacity: 0; transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out); }
+.srch.is-open .srch__scrim { opacity: 1; }
+.srch.is-open .srch__panel { transform: none; opacity: 1; }
+.srch__bar { display: grid; grid-template-columns: 24px 1fr 44px; align-items: center; gap: var(--s-3); min-height: 72px; border-bottom: 2px solid var(--metal); }
+.srch__in { width: 100%; min-height: 48px; border: 0; background: transparent; font: 500 var(--fs-lg)/1.2 var(--body); outline: none; }
+.srch__in:focus-visible { outline: none; }
+.srch__bar:focus-within { box-shadow: 0 2px 0 0 var(--ink); }
+.srch__in::-webkit-search-cancel-button { display: none; }
+.srch__status { padding-block: var(--s-3); font-size: var(--fs-sm); color: var(--ink-soft); }
+.srch__scroll { overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--s-6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bag__panel, .bag__scrim, .sbar, .psheet__panel, .psheet__scrim, .srch__panel, .srch__scrim, .ship__in, .trust__mark { transition: none !important; }
+}
+
+/* Links to pages outside the preview (data.js linkAttrs): marked before the tap, so the demo has no surprise dead ends. */
+a[data-unbuilt] { text-decoration: underline dashed 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+a[data-unbuilt].card__link, a[data-unbuilt].hdr__logo, a[data-unbuilt].icon-btn, a[data-unbuilt].btn, a[data-unbuilt].menu__room, a[data-unbuilt].hdr__link { text-decoration: none; }
+/* A button that leaves the preview says so before the tap. */
+/* Header (shared shell): room links, menu tiles, menu links and the Account icon say "↗" when they leave the preview. */
+a[data-unbuilt].hdr__link > span:first-child::after, a[data-unbuilt].menu__room .menu__room-l::after, a[data-unbuilt].menu__link::after { content: " \2197"; font-weight: 500; opacity: .72; }
+a[data-unbuilt].hdr__account { position: relative; }
+a[data-unbuilt].hdr__account::after { content: "\2197"; position: absolute; right: 2px; top: 2px; font: 600 14px/1 var(--body); color: var(--ink-soft); }
+a[data-unbuilt].btn::after { content: "live store \2197"; font: 500 14px/1 var(--body); opacity: .72; white-space: nowrap; }

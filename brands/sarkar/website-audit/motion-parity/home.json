@@ -1,0 +1,543 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-26T17:32:50.185Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.14,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.14"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0.5 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "identity",
+      "desktop": 7788,
+      "phone": 7617,
+      "desktopVisual": 0.1137,
+      "phoneVisual": 0.1473
+    },
+    {
+      "section": "piece-regal",
+      "desktop": 382,
+      "phone": 381,
+      "desktopVisual": 0.0992,
+      "phoneVisual": 0.1132
+    },
+    {
+      "section": "piece-noble",
+      "desktop": 380,
+      "phone": 380,
+      "desktopVisual": 0.0921,
+      "phoneVisual": 0.0898
+    },
+    {
+      "section": "piece-throne",
+      "desktop": 378,
+      "phone": 382,
+      "desktopVisual": 0.1651,
+      "phoneVisual": 0.2383
+    },
+    {
+      "section": "piece-orion",
+      "desktop": 378,
+      "phone": 376,
+      "desktopVisual": 0.2372,
+      "phoneVisual": 0.2743
+    },
+    {
+      "section": "page",
+      "desktop": 49,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "reviews",
+      "desktop": 40,
+      "phone": 40,
+      "desktopVisual": 0.0091,
+      "phoneVisual": 0.0094
+    },
+    {
+      "section": "ident__sig",
+      "desktop": 38,
+      "phone": 38,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "moves",
+      "desktop": 25,
+      "phone": 10,
+      "desktopVisual": 0.3247,
+      "phoneVisual": 0.2555
+    },
+    {
+      "section": "full-board",
+      "desktop": 21,
+      "phone": 18,
+      "desktopVisual": 0.25,
+      "phoneVisual": 0.2627
+    },
+    {
+      "section": "finder",
+      "desktop": 10,
+      "phone": 10,
+      "desktopVisual": 0.005,
+      "phoneVisual": 0.0132
+    },
+    {
+      "section": "hdr",
+      "desktop": 8,
+      "phone": 8,
+      "desktopVisual": 0.7229,
+      "phoneVisual": 0.1627
+    },
+    {
+      "section": "ftr",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hero-oo",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0.141
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "hero-oo": 0,
+          "full-board": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 804,
+        "visual": 0.25,
+        "perSection": {
+          "hdr": 0.7229,
+          "full-board": 0.25
+        },
+        "hits": {
+          "hdr": 4,
+          "page": 5,
+          "full-board": 21,
+          "finder": 1
+        }
+      },
+      {
+        "step": 2,
+        "y": 1608,
+        "visual": 0.0043,
+        "perSection": {
+          "full-board": 0,
+          "finder": 0.005
+        },
+        "hits": {
+          "page": 4,
+          "finder": 1
+        }
+      },
+      {
+        "step": 3,
+        "y": 2411,
+        "visual": 0.2922,
+        "perSection": {
+          "finder": 0,
+          "moves": 0.3247
+        },
+        "hits": {
+          "page": 4,
+          "moves": 25,
+          "finder": 1
+        }
+      },
+      {
+        "step": 4,
+        "y": 3215,
+        "visual": 0.1458,
+        "perSection": {
+          "moves": 0,
+          "piece-throne": 0.1651
+        },
+        "hits": {
+          "page": 4,
+          "piece-throne": 374,
+          "finder": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 4019,
+        "visual": 0.113,
+        "perSection": {
+          "piece-throne": 0.1493,
+          "piece-regal": 0.0992
+        },
+        "hits": {
+          "page": 4,
+          "piece-throne": 4,
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1,
+          "piece-regal": 376
+        }
+      },
+      {
+        "step": 6,
+        "y": 4823,
+        "visual": 0.0712,
+        "perSection": {
+          "piece-regal": 0.0335,
+          "piece-noble": 0.0921
+        },
+        "hits": {
+          "page": 4,
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1,
+          "piece-regal": 6,
+          "piece-noble": 376,
+          "finder": 1
+        }
+      },
+      {
+        "step": 7,
+        "y": 5626,
+        "visual": 0.1634,
+        "perSection": {
+          "piece-noble": 0.0816,
+          "piece-orion": 0.2372
+        },
+        "hits": {
+          "page": 4,
+          "piece-noble": 4,
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1,
+          "piece-orion": 375,
+          "finder": 1
+        }
+      },
+      {
+        "step": 8,
+        "y": 6430,
+        "visual": 0.0387,
+        "perSection": {
+          "piece-orion": 0.0569,
+          "reviews": 0.0091
+        },
+        "hits": {
+          "page": 4,
+          "reviews": 40,
+          "piece-orion": 3,
+          "finder": 1
+        }
+      },
+      {
+        "step": 9,
+        "y": 7234,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "gifts": 0
+        },
+        "hits": {
+          "page": 4,
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1
+        }
+      },
+      {
+        "step": 10,
+        "y": 8038,
+        "visual": 0.0161,
+        "perSection": {
+          "gifts": 0,
+          "identity": 0.0359
+        },
+        "hits": {
+          "page": 4,
+          "identity": 2606,
+          "finder": 1
+        }
+      },
+      {
+        "step": 11,
+        "y": 8841,
+        "visual": 0.0701,
+        "perSection": {
+          "identity": 0.1137,
+          "promise": 0
+        },
+        "hits": {
+          "page": 4,
+          "identity": 4741,
+          "ident__sig": 34,
+          "finder": 1
+        }
+      },
+      {
+        "step": 12,
+        "y": 9645,
+        "visual": 0,
+        "perSection": {
+          "promise": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4,
+          "identity": 441,
+          "finder": 1
+        }
+      }
+    ],
+    "run": {
+      "n": 222,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0076,
+        "perSection": {
+          "hdr": 0,
+          "hero-oo": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 909,
+        "visual": 0.2552,
+        "perSection": {
+          "hdr": 0.1627,
+          "hero-oo": 0.141,
+          "full-board": 0.2627
+        },
+        "hits": {
+          "hdr": 4,
+          "page": 1,
+          "full-board": 15,
+          "finder": 1
+        }
+      },
+      {
+        "step": 2,
+        "y": 1818,
+        "visual": 0.0124,
+        "perSection": {
+          "full-board": 0,
+          "finder": 0.0132
+        },
+        "hits": {
+          "full-board": 3,
+          "finder": 1
+        }
+      },
+      {
+        "step": 3,
+        "y": 2727,
+        "visual": 0.2088,
+        "perSection": {
+          "moves": 0.2555,
+          "piece-throne": 0
+        },
+        "hits": {
+          "moves": 10,
+          "finder": 1
+        }
+      },
+      {
+        "step": 4,
+        "y": 3636,
+        "visual": 0.143,
+        "perSection": {
+          "piece-throne": 0.143
+        },
+        "hits": {
+          "piece-throne": 379,
+          "finder": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 4545,
+        "visual": 0.142,
+        "perSection": {
+          "piece-throne": 0.2383,
+          "piece-regal": 0.1132
+        },
+        "hits": {
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1,
+          "piece-throne": 3,
+          "piece-regal": 3
+        }
+      },
+      {
+        "step": 6,
+        "y": 5455,
+        "visual": 0.0693,
+        "perSection": {
+          "piece-regal": 0.0743,
+          "piece-noble": 0.0599
+        },
+        "hits": {
+          "finder": 1,
+          "piece-regal": 378,
+          "piece-noble": 3
+        }
+      },
+      {
+        "step": 7,
+        "y": 6364,
+        "visual": 0.0898,
+        "perSection": {
+          "piece-noble": 0.0898
+        },
+        "hits": {
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1,
+          "piece-noble": 377,
+          "finder": 1
+        }
+      },
+      {
+        "step": 8,
+        "y": 7273,
+        "visual": 0.2743,
+        "perSection": {
+          "piece-orion": 0.2743
+        },
+        "hits": {
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1,
+          "piece-orion": 373,
+          "finder": 1
+        }
+      },
+      {
+        "step": 9,
+        "y": 8182,
+        "visual": 0.0579,
+        "perSection": {
+          "piece-orion": 0.1308,
+          "reviews": 0.0094
+        },
+        "hits": {
+          "hdr": 1,
+          "ident__sig": 1,
+          "ftr": 1,
+          "piece-orion": 3,
+          "reviews": 40,
+          "finder": 1
+        }
+      },
+      {
+        "step": 10,
+        "y": 9091,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "gifts": 0,
+          "identity": 0
+        },
+        "hits": {
+          "finder": 1
+        }
+      },
+      {
+        "step": 11,
+        "y": 10000,
+        "visual": 0.0687,
+        "perSection": {
+          "identity": 0.1473,
+          "promise": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "identity": 5683,
+          "ident__sig": 34
+        }
+      },
+      {
+        "step": 12,
+        "y": 10909,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "identity": 1934,
+          "finder": 1
+        }
+      }
+    ],
+    "run": {
+      "n": 204,
+      "long": 1,
+      "p95": 16.799999999999272,
+      "longTasks": 5,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

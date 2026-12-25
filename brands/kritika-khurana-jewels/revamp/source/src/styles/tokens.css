@@ -1,0 +1,78 @@
+:root {
+  /* Solaris (day) */
+  --sol-bg:     #f1ebe1;  /* sunlit bone */
+  --sol-ink:    #1b1510;
+  --sol-gold:   #c08a2c;  /* molten gold, sampled range from product shots (graphics: discs, rings, dots) */
+  --sol-gold-text: #8a5c14; /* text-only gold: 4.9:1 on --sol-bg (the graphic gold is 2.6:1, too light for type) */
+  --sol-ember:  #7a4316;
+  --sol-haze:   #e3d6c2;
+  /* Luna (night) */
+  --luna-bg:    #07080c;  /* deep space ink */
+  --luna-ink:   #eceae4;  /* starlight */
+  --luna-silver:#b9bec8;  /* chrome */
+  --luna-glow:  #8ea2ff;  /* faint cold glow, used for lines and focus only */
+  --luna-haze:  #151821;
+  /* Type */
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;   /* contemporary editorial serif; sister of the live site's Instrument Sans */
+  --body:    "Geist", system-ui, sans-serif;
+  --mono:    "Geist Mono", ui-monospace, monospace;   /* prices, counts, "coordinates" */
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 240ms; --t-base: 600ms; --t-slow: 1100ms;
+}
+
+/* ---- Foundation additions (not in DESIGN-DIRECTION verbatim, derived from it) ---- */
+:root {
+  /* Spacing: 4px base, fluid section rhythm */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(72px, 12vw, 176px);
+  --max: 1440px;
+  --radius-pill: 999px;
+  --radius-card: 2px;
+  /* Layers */
+  --z-sticky: 40; --z-nav: 50; --z-sheet: 60; --z-toast: 70; --z-eclipse: 90;
+  --ann-h: 44px; /* announcement bar (44 px so its arrow / pause buttons meet the 44 px tap target) */
+  /* Type scale (fluid, 390 -> 1440) */
+  --fs-mono-xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: clamp(18px, 1.1vw + 13px, 21px);
+  --fs-h4: clamp(22px, 1.4vw + 16px, 30px);
+  --fs-h3: clamp(28px, 2.4vw + 18px, 44px);
+  --fs-h2: clamp(40px, 4.6vw + 22px, 88px);
+  --fs-h1: clamp(52px, 8vw + 20px, 152px);
+  --fs-mega: clamp(72px, 17vw, 300px);  /* kinetic wordmarks: LUNA, SOLARIS */
+}
+
+/* The active sky. Components use ONLY --bg / --ink / --metal / --haze (+ derived). */
+:root, [data-sky="sol"] {
+  --bg: var(--sol-bg);
+  --ink: var(--sol-ink);
+  --metal: var(--sol-gold);
+  --metal-text: var(--sol-gold-text);
+  --haze: var(--sol-haze);
+  --accent-line: var(--sol-ember);
+  --focus: var(--sol-ember);
+  --ink-soft: color-mix(in oklab, var(--ink) 66%, var(--bg));
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+  --glass: color-mix(in oklab, var(--bg) 62%, transparent);
+  --logo-filter: none;
+  color-scheme: light;
+}
+[data-sky="luna"] {
+  --bg: var(--luna-bg);
+  --ink: var(--luna-ink);
+  --metal: var(--luna-silver);
+  --metal-text: var(--luna-silver);
+  --haze: var(--luna-haze);
+  --accent-line: var(--luna-glow);
+  --focus: var(--luna-glow);
+  --ink-soft: color-mix(in oklab, var(--ink) 64%, var(--bg));
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+  --glass: color-mix(in oklab, var(--luna-haze) 58%, transparent);
+  --logo-filter: invert(1);
+  color-scheme: dark;
+}

@@ -1,0 +1,1277 @@
+{
+ "home": {
+  "pageH": 7980,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://sonder.com/property/equinox-hotel-new-york/BC-5018321",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$995",
+    "txt": "Frequently Viewed Hotel Equinox Hotel New York New York · Hudson Yards 8.7 Fabulous ( 194 Reviews ) Private Pool Breakfast Private Pool Brea"
+   },
+   {
+    "h": "https://sonder.com/property/your-terrace-studio-apartment-in-midtown-east-new-york-ny/EP-111088766",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$300",
+    "txt": "Frequently Viewed Apartment Your Terrace Studio | Apartment in Midtown East, New York, NY New York · Midtown East 8.0 Excellent ( 1 Review )"
+   },
+   {
+    "h": "https://sonder.com/property/moxy-nyc-chelsea/BC-3390635",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$369",
+    "txt": "Frequently Viewed Hotel Moxy NYC Chelsea New York · Midtown South 8.2 Excellent ( 2372 Reviews ) Parking Balcony/Terrace Parking Balcony/Ter"
+   },
+   {
+    "h": "https://sonder.com/property/contemporary-one-bedroom-with-full-kitchen-apartment-in-niagara-falls-new-york/EP-112096857",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$182",
+    "txt": "Apartment Contemporary One-Bedroom with Full Kitchen | Apartment in Niagara Falls, New York New York · Niagara Falls 10.0 Exceptional ( 1 Re"
+   },
+   {
+    "h": "https://sonder.com/property/hotel-belleclaire-central-park-a-small-luxury-hotel/BC-56087",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$279",
+    "txt": "Price Dropped Hotel Hotel Belleclaire Central Park, a Small Luxury Hotel New York · Central Park West 8.5 Fabulous ( 4408 Reviews ) Breakfas"
+   },
+   {
+    "h": "https://sonder.com/property/lovely-2-bdrm-apartment-on-bidwell-pkwy-off-elmwood-2nd-floor/EP-72818820",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$176",
+    "txt": "Apartment Lovely 2 Bdrm Apartment on Bidwell Pkwy off Elmwood - 2nd Floor New York · Buffalo 9.2 Exceptional ( 25 Reviews ) 1 Bedroom Parkin"
+   },
+   {
+    "h": "https://sonder.com/property/the-frederick-hotel-tribeca-a-small-luxury-hotel/BC-337776",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$364",
+    "txt": "Frequently Viewed Hotel The Frederick Hotel Tribeca, a Small Luxury Hotel New York · Tribeca 8.3 Excellent ( 2217 Reviews ) Breakfast Parkin"
+   },
+   {
+    "h": "https://sonder.com/property/elmwood-village-victorian-delight-for-all/EP-93054816",
+    "top": 893,
+    "bottom": 1414,
+    "w": 308,
+    "priced": true,
+    "price": "$840",
+    "txt": "Apartment Elmwood Village Victorian Delight for All! Buffalo · North Buffalo 9.8 Exceptional ( 6 Reviews ) 3 Bedrooms 8 Guests Balcony/Terra"
+   }
+  ],
+  "firstCardTop": 893,
+  "controls": {
+   "dates": null,
+   "guests": null,
+   "bedrooms": null,
+   "price": null,
+   "area": {
+    "top": 382,
+    "text": "Where are you headed?"
+   },
+   "map": null,
+   "sort": null,
+   "filter": null
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 2363,
+      "vtop": 2363,
+      "fixed": false,
+      "text": "Cancellation terms, check-in details, and any trade-offs shown before "
+     },
+     {
+      "top": 5746,
+      "vtop": 5746,
+      "fixed": false,
+      "text": "Can I cancel a Sonder booking?"
+     },
+     {
+      "top": 5782,
+      "vtop": 5782,
+      "fixed": false,
+      "text": "Cancellation terms are set by each property and shown before you book."
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 1192,
+      "vtop": 1192,
+      "fixed": false,
+      "text": "194 Reviews"
+     },
+     {
+      "top": 1192,
+      "vtop": 1192,
+      "fixed": false,
+      "text": "2372 Reviews"
+     },
+     {
+      "top": 1213,
+      "vtop": 1213,
+      "fixed": false,
+      "text": "1 Review"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 1140,
+      "vtop": 1140,
+      "fixed": false,
+      "text": "Private Pool"
+     },
+     {
+      "top": 1224,
+      "vtop": 1224,
+      "fixed": false,
+      "text": "Private Pool"
+     },
+     {
+      "top": 5450,
+      "vtop": 5450,
+      "fixed": false,
+      "text": "You book through our trusted travel partners, including Booking.com, E"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 167,
+      "vtop": 167,
+      "fixed": false,
+      "text": "after a great night's sleep."
+     },
+     {
+      "top": 1336,
+      "vtop": 1336,
+      "fixed": false,
+      "text": "/Night"
+     },
+     {
+      "top": 1336,
+      "vtop": 1336,
+      "fixed": false,
+      "text": "/Night"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 2323,
+      "vtop": 2323,
+      "fixed": false,
+      "text": "No surprises at check-in"
+     },
+     {
+      "top": 2363,
+      "vtop": 2363,
+      "fixed": false,
+      "text": "Cancellation terms, check-in details, and any trade-offs shown before "
+     },
+     {
+      "top": 5782,
+      "vtop": 5782,
+      "fixed": false,
+      "text": "Cancellation terms are set by each property and shown before you book."
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 1347,
+      "vtop": 1347,
+      "fixed": false,
+      "text": "View Deal"
+     },
+     {
+      "top": 1347,
+      "vtop": 1347,
+      "fixed": false,
+      "text": "View Deal"
+     },
+     {
+      "top": 1347,
+      "vtop": 1347,
+      "fixed": false,
+      "text": "View Deal"
+     }
+    ],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 1332,
+      "vtop": 1332,
+      "fixed": false,
+      "text": "US $995"
+     },
+     {
+      "top": 1332,
+      "vtop": 1332,
+      "fixed": false,
+      "text": "US $300"
+     },
+     {
+      "top": 1332,
+      "vtop": 1332,
+      "fixed": false,
+      "text": "US $369"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://sonder.com/"
+ },
+ "res": {
+  "pageH": 11222,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://sonder.com/property/sofitel-london-st-james/BC-35820",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$396",
+    "txt": "Highly Rated Hotel Sofitel London St James London · London City Centre 9.1 Exceptional ( 794 Reviews ) Hot Tub Breakfast Hot Tub Breakfast P"
+   },
+   {
+    "h": "https://sonder.com/property/a-c-lift-earlydrop-flexpolicy-king-full-kitchen/EP-119087578",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$744",
+    "txt": "Apartment A/C*Lift*EarlyDrop*FlexPolicy*King*Full Kitchen London · Marylebone 10.0 Exceptional ( 2 Reviews ) 2 Bedrooms 5 Guests Kitchen Air"
+   },
+   {
+    "h": "https://sonder.com/property/spacious-kensington-area-apartment-near-london-museums-and-westfield-shopping-centre-apartment-in-ha/BC-17121054",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$244",
+    "txt": "Frequently Viewed Apartment Spacious Kensington-Area Apartment near London Museums and Westfield Shopping Centre | Apartment in Hammersmith "
+   },
+   {
+    "h": "https://sonder.com/property/ifield-road-jewel-with-balcony-apartment-in-redcliffe-london-united-kingdom/EP-115637892",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$834",
+    "txt": "Apartment Ifield Road Jewel with Balcony | Apartment in Redcliffe, London, United Kingdom London · Redcliffe 8.0 Excellent ( 2 Reviews ) 2 B"
+   },
+   {
+    "h": "https://sonder.com/property/the-imperial/BC-15857012",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$277",
+    "txt": "Highly Rated Hotel The Imperial London · Bloomsbury 9.3 Exceptional ( 285 Reviews ) Breakfast EV Charge Station Breakfast EV Charge Station "
+   },
+   {
+    "h": "https://sonder.com/property/wimbledon-2br-indoor-outdoor-living-patio/EP-129282391",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$436",
+    "txt": "Apartment Wimbledon 2BR | Indoor-Outdoor Living & Patio London · Wimbledon 10.0 Exceptional ( 1 Review ) 1 Bedroom 4 Guests Parking Kitchen "
+   },
+   {
+    "h": "https://sonder.com/property/still-life-moorgate-deluxe/BC-5395561",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$102",
+    "txt": "Apartment Still Life Moorgate Deluxe London · St Luke's 8.0 Excellent ( 1 Review ) 1 Bedroom 2 Guests Air Conditioner Internet Air Condition"
+   },
+   {
+    "h": "https://sonder.com/property/your-king-suite-with-full-kitchen-apartment-in-westminster-united-kingdom/EP-107242070",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$828",
+    "txt": "Apartment Your King Suite with Full Kitchen | Apartment in Westminster, United Kingdom London · Westminster 9.4 Exceptional ( 25 Reviews ) 2"
+   },
+   {
+    "h": "https://sonder.com/property/the-adria/BC-406728",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$363",
+    "txt": "Price Dropped Hotel The Adria London · South Kensington 9.1 Exceptional ( 736 Reviews ) Breakfast Spa Breakfast Spa Kitchen Air Conditioner "
+   },
+   {
+    "h": "https://sonder.com/property/cosy-apartment-5-guests-3-beds-1-sofa-bed-lewisham-london/EP-96358197",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$208",
+    "txt": "Apartment Cosy Apartment 5 guests - 3 beds + 1 sofa bed Lewisham, London London · Lee Green 9.4 Exceptional ( 3 Reviews ) 2 Bedrooms 5 Guest"
+   },
+   {
+    "h": "https://sonder.com/property/prime-central-london-residences/BC-11542225",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$680",
+    "txt": "Top 10% in Fitzrovia Apartment Prime Central London Residences London · Fitzrovia 8.4 Excellent ( 312 Reviews ) 20 Bedrooms 44 Guests Intern"
+   },
+   {
+    "h": "https://sonder.com/property/cosy-flat-in-sutton-with-parking-free/EP-103627020",
+    "top": 1920,
+    "bottom": 2441,
+    "w": 308,
+    "priced": true,
+    "price": "$170",
+    "txt": "Apartment Cosy Flat in Sutton with Parking free London · Sutton 9.6 Exceptional ( 5 Reviews ) 1 Bedroom 3 Guests Parking Kitchen Parking Kit"
+   },
+   {
+    "h": "https://sonder.com/property/marlin-westminster-apartments/BC-13900909",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$553",
+    "txt": "Top 10% in Bishop's Apartment Marlin Westminster Apartments London · Bishop's 8.4 Excellent ( 180 Reviews ) 9 Bedrooms 22 Guests Kitchen Int"
+   },
+   {
+    "h": "https://sonder.com/property/belvilla-ilford-hill-hotel-london-standard-double/EP-116770161",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$68",
+    "txt": "Apartment Belvilla Ilford Hill Hotel London Standard Double London · Loxford 8.8 Fabulous ( 10 Reviews ) 1 Bedroom 2 Guests Kitchen Internet"
+   },
+   {
+    "h": "https://sonder.com/property/threadneedles-autograph-collection/BC-362783",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$348",
+    "txt": "Hotel Threadneedles, Autograph Collection London · Cornhill 8.8 Fabulous ( 247 Reviews ) Breakfast Kitchen Breakfast Kitchen Air Conditioner"
+   },
+   {
+    "h": "https://sonder.com/property/wimbledon-apartment-fantastic-one-bedroom-apartment-in-the-centre-of-wimbledon-with-free-parking/EP-96232788",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$189",
+    "txt": "Apartment Wimbledon Apartment - Fantastic One Bedroom Apartment in the centre of Wimbledon with free parking! London · Wimbledon 8.0 Excelle"
+   },
+   {
+    "h": "https://sonder.com/property/mayfair-grand-serviced-suites-with-kitchen-apartment-in-mayfair-london-united-kingdom/BC-16037983",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$1,755",
+    "txt": "Apartment Mayfair Grand Serviced Suites with Kitchen | Apartment in Mayfair, London, United Kingdom London · Mayfair 10.0 Exceptional ( 2 Re"
+   },
+   {
+    "h": "https://sonder.com/property/contemporary-2-bedroom-with-wi-fi-apartment-in-redcliffe-london-united-kingdom/EP-115637886",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$1,057",
+    "txt": "Apartment Contemporary 2-Bedroom with Wi-Fi | Apartment in Redcliffe, London, United Kingdom London · Redcliffe 9.0 Exceptional ( 2 Reviews "
+   },
+   {
+    "h": "https://sonder.com/property/one-hundred-shoreditch/BC-590840",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$308",
+    "txt": "Hotel One Hundred Shoreditch London · Shoreditch 8.7 Fabulous ( 4435 Reviews ) Breakfast Parking Breakfast Parking Spa Balcony/Terrace US $3"
+   },
+   {
+    "h": "https://sonder.com/property/retreat-with-steam-room-king-bed-near-tube/EP-85474085",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$173",
+    "txt": "Apartment Retreat with Steam room, KING bed near tube London · Coldharbour 9.4 Exceptional ( 6 Reviews ) 1 Bedroom Kitchen Laundry Kitchen L"
+   },
+   {
+    "h": "https://sonder.com/property/12th-floor-skyline-apartment-with-air-conditioning-56th-floor-bar-1-min-walk-to-station-apartment-in/BC-16425883",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$391",
+    "txt": "Apartment 12th-Floor Skyline Apartment with Air Conditioning, 56th-Floor Bar & 1-Min Walk to Station | Apartment in Canary Wharf, United Kin"
+   },
+   {
+    "h": "https://sonder.com/property/welcome-to-plotseekers-2-bedroom-charming-family-apartment/EP-109781292",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$316",
+    "txt": "Apartment Welcome to Plotseeker’s 2 Bedroom Charming Family Apartment London · West Kensington 8.0 Excellent ( 1 Review ) 2 Bedrooms 7 Guest"
+   },
+   {
+    "h": "https://sonder.com/property/h10-london-waterloo/BC-175978",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$282",
+    "txt": "Hotel H10 London Waterloo London · Newington 8.8 Fabulous ( 2725 Reviews ) Balcony/Terrace Kitchen Balcony/Terrace Kitchen Air Conditioner I"
+   },
+   {
+    "h": "https://sonder.com/property/luxury-studio-central-london-with-ac/EP-94896817",
+    "top": 2599,
+    "bottom": 3120,
+    "w": 308,
+    "priced": true,
+    "price": "$465",
+    "txt": "Apartment Luxury Studio | Central London | WITH AC London · Marylebone 10.0 Exceptional ( 1 Review ) 1 Bedroom 3 Guests Balcony/Terrace Kitc"
+   },
+   {
+    "h": "https://sonder.com/property/holmes-hotel-london/BC-217306",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$368",
+    "txt": "Hotel Holmes Hotel London London · Marylebone 8.8 Fabulous ( 1974 Reviews ) Breakfast Balcony/Terrace Breakfast Balcony/Terrace Air Conditio"
+   },
+   {
+    "h": "https://sonder.com/property/the-marylebone-hotel/BC-36205",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$418",
+    "txt": "Hotel The Marylebone Hotel London · Marylebone 8.7 Fabulous ( 985 Reviews ) Private Pool Breakfast Private Pool Breakfast Pool Balcony/Terra"
+   },
+   {
+    "h": "https://sonder.com/property/the-lansbury-heritage-hotel-spa-by-sunday-canary-wharf-london/BC-2258282",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$209",
+    "txt": "Hotel The Lansbury Heritage Hotel & Spa by Sunday Canary Wharf, London London · Canary Wharf 8.2 Excellent ( 2383 Reviews ) Breakfast Parkin"
+   },
+   {
+    "h": "https://sonder.com/property/the-rockwell/BC-34195",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$118",
+    "txt": "Price Dropped Hotel The Rockwell London · Kensington 8.4 Excellent ( 3759 Reviews ) View Air Conditioner View Air Conditioner Internet Child"
+   },
+   {
+    "h": "https://sonder.com/property/georgian-house-lodgings-hotel-in-london-united-kingdom/BC-121462",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$213",
+    "txt": "Hotel Georgian House Lodgings | Hotel in London, United Kingdom London · Warwick 8.2 Excellent ( 1366 Reviews ) Internet Child Friendly Inte"
+   },
+   {
+    "h": "https://sonder.com/property/twenty-nevern-square-hotel/BC-116309",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$232",
+    "txt": "Hotel Twenty Nevern Square Hotel London · Earl's Court 8.2 Excellent ( 1765 Reviews ) Parking Balcony/Terrace Parking Balcony/Terrace Air Co"
+   },
+   {
+    "h": "https://sonder.com/property/me-by-meli%c3%a1-london-covent-garden/BC-397899",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$449",
+    "txt": "Hotel ME by Meliá London - Covent Garden London · Temple 8.2 Excellent ( 1031 Reviews ) Breakfast Parking Breakfast Parking Balcony/Terrace "
+   },
+   {
+    "h": "https://sonder.com/property/milestone-hotel-kensington/BC-123081",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$548",
+    "txt": "Highly Rated Hotel Milestone Hotel Kensington London · Queen's Gate 9.5 Exceptional ( 1390 Reviews ) Private Pool Breakfast Private Pool Bre"
+   },
+   {
+    "h": "https://sonder.com/property/inhabit-southwick-street-a-member-of-design-hotels/BC-36633",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$253",
+    "txt": "Hotel Inhabit Southwick Street, a Member of Design Hotels London · Paddington 8.1 Excellent ( 2942 Reviews ) Parking Spa Parking Spa Kitchen"
+   },
+   {
+    "h": "https://sonder.com/property/page8-page-hotels/BC-5250443",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$357",
+    "txt": "Frequently Viewed Hotel Page8, Page Hotels London · London City Centre 9.2 Exceptional ( 4199 Reviews ) Breakfast Balcony/Terrace Breakfast "
+   },
+   {
+    "h": "https://sonder.com/property/ten-manchester-street-hotel/BC-179947",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "$305",
+    "txt": "Hotel Ten Manchester Street Hotel London · Marylebone 8.3 Excellent ( 649 Reviews ) Breakfast Balcony/Terrace Breakfast Balcony/Terrace Air "
+   },
+   {
+    "h": "https://sonder.com/property/the-webster-covent-garden-60-food-drink-credit-and-on-site-restaurant-hotel-in-holborn-united-kingdo/BC-15698524",
+    "top": 3278,
+    "bottom": 3799,
+    "w": 308,
+    "priced": true,
+    "price": "£60",
+    "txt": "Hotel The Webster Covent Garden, £60 Food & Drink Credit and on-site Restaurant | Hotel in Holborn, United Kingdom London · Holborn 8.9 Fabu"
+   },
+   {
+    "h": "https://sonder.com/property/new-modern-spacious-flat-next-to-wembley-stadium-with-free-parking/BC-16210388",
+    "top": 8555,
+    "bottom": 8636,
+    "w": 254,
+    "priced": false,
+    "price": null,
+    "txt": "NEW Modern spacious flat next to Wembley Stadium with free Parking!"
+   },
+   {
+    "h": "https://sonder.com/property/64-sq-ft-room-sleeps-5-with-parking-apartment-in-southgate-green-london-united-kingdom/BC-13298359",
+    "top": 8641,
+    "bottom": 8722,
+    "w": 254,
+    "priced": false,
+    "price": null,
+    "txt": "64 sq ft room (sleeps 5) with Parking | Apartment in Southgate Green, London, United Kingdom"
+   },
+   {
+    "h": "https://sonder.com/property/riverside-imperial-apartment-apartment-in-sands-end-london-united-kingdom/BC-14602798",
+    "top": 8727,
+    "bottom": 8808,
+    "w": 254,
+    "priced": false,
+    "price": null,
+    "txt": "Riverside Imperial Apartment | Apartment in Sands End, London, United Kingdom"
+   },
+   {
+    "h": "https://sonder.com/property/penthouse-cheyne-mulberry-l-luxury-chelsea-retreat-with-thames-view/BC-16816651",
+    "top": 8813,
+    "bottom": 8894,
+    "w": 254,
+    "priced": false,
+    "price": null,
+    "txt": "Penthouse Cheyne Mulberry l Luxury Chelsea Retreat with Thames View"
+   }
+  ],
+  "firstCardTop": 1920,
+  "controls": {
+   "dates": {
+    "top": 333,
+    "text": "DESTINATION DATES GUESTS Search stays"
+   },
+   "guests": {
+    "top": 333,
+    "text": "DESTINATION DATES GUESTS Search stays"
+   },
+   "bedrooms": null,
+   "price": null,
+   "area": {
+    "top": 333,
+    "text": "DESTINATION DATES GUESTS Search stays"
+   },
+   "map": null,
+   "sort": null,
+   "filter": null
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 2219,
+      "vtop": 2219,
+      "fixed": false,
+      "text": "794 Reviews"
+     },
+     {
+      "top": 2219,
+      "vtop": 2219,
+      "fixed": false,
+      "text": "285 Reviews"
+     },
+     {
+      "top": 2219,
+      "vtop": 2219,
+      "fixed": false,
+      "text": "1 Review"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 3528,
+      "vtop": 3528,
+      "fixed": false,
+      "text": "Private Pool"
+     },
+     {
+      "top": 3528,
+      "vtop": 3528,
+      "fixed": false,
+      "text": "Private Pool"
+     },
+     {
+      "top": 3612,
+      "vtop": 3612,
+      "fixed": false,
+      "text": "Private Pool"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 2364,
+      "vtop": 2364,
+      "fixed": false,
+      "text": "/Night"
+     },
+     {
+      "top": 2364,
+      "vtop": 2364,
+      "fixed": false,
+      "text": "/Night"
+     },
+     {
+      "top": 2364,
+      "vtop": 2364,
+      "fixed": false,
+      "text": "/Night"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 5938,
+      "vtop": 5938,
+      "fixed": false,
+      "text": "Street life softens into leisurely walks, pale light on façades, cafés"
+     },
+     {
+      "top": 8406,
+      "vtop": 8406,
+      "fixed": false,
+      "text": "Yes, they are convenient for first-time visitors. Choose a central, we"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 2374,
+      "vtop": 2374,
+      "fixed": false,
+      "text": "View Deal"
+     },
+     {
+      "top": 2374,
+      "vtop": 2374,
+      "fixed": false,
+      "text": "View Deal"
+     },
+     {
+      "top": 2374,
+      "vtop": 2374,
+      "fixed": false,
+      "text": "View Deal"
+     }
+    ],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 2360,
+      "vtop": 2360,
+      "fixed": false,
+      "text": "US $396"
+     },
+     {
+      "top": 2360,
+      "vtop": 2360,
+      "fixed": false,
+      "text": "US $744"
+     },
+     {
+      "top": 2360,
+      "vtop": 2360,
+      "fixed": false,
+      "text": "US $244"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://sonder.com/all/united-kingdom/england/london"
+ },
+ "list": {
+  "pageH": 23985,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://sonder.com/property/marylebone-apartments-by-sleepy-lodge/BC-13843162",
+    "top": 5641,
+    "bottom": 6162,
+    "w": 358,
+    "priced": true,
+    "price": "$4,648",
+    "txt": "Apartment Marylebone Apartments by Sleepy Lodge London · Bryanston and Dorset Square 8.5 Fabulous ( 19 Reviews ) 2 Bedrooms 6 Guests Interne"
+   },
+   {
+    "h": "https://sonder.com/property/stay-at-bell-street-apartment-with-wi-fi-apartment-in-marylebone-london-united-kingdom/BC-14282478",
+    "top": 6162,
+    "bottom": 6683,
+    "w": 358,
+    "priced": true,
+    "price": "$435",
+    "txt": "Apartment Stay at Bell Street Apartment with Wi-Fi | Apartment in Marylebone, London, United Kingdom London · Marylebone 8.7 Fabulous ( 4 Re"
+   },
+   {
+    "h": "https://sonder.com/property/luxury-studio-central-london-with-ac/EP-94896817",
+    "top": 6683,
+    "bottom": 7204,
+    "w": 358,
+    "priced": true,
+    "price": "$465",
+    "txt": "Apartment Luxury Studio | Central London | WITH AC London · Marylebone 10.0 Exceptional ( 1 Review ) 1 Bedroom 3 Guests Balcony/Terrace Kitc"
+   },
+   {
+    "h": "https://sonder.com/property/holmes-hotel-london/BC-217306",
+    "top": 7204,
+    "bottom": 7725,
+    "w": 358,
+    "priced": true,
+    "price": "$368",
+    "txt": "Hotel Holmes Hotel London London · Marylebone 8.8 Fabulous ( 1974 Reviews ) Breakfast Balcony/Terrace Breakfast Balcony/Terrace Air Conditio"
+   },
+   {
+    "h": "https://sonder.com/property/the-marylebone-hotel/BC-36205",
+    "top": 7725,
+    "bottom": 8246,
+    "w": 358,
+    "priced": true,
+    "price": "$418",
+    "txt": "Hotel The Marylebone Hotel London · Marylebone 8.7 Fabulous ( 985 Reviews ) Private Pool Breakfast Private Pool Breakfast Pool Balcony/Terra"
+   },
+   {
+    "h": "https://sonder.com/property/chic-marylebone-village-w-premium-mattress-and-55-inch-tv-by-the-design-traveller/BC-14072007",
+    "top": 8246,
+    "bottom": 8767,
+    "w": 358,
+    "priced": true,
+    "price": "$295",
+    "txt": "Price Dropped Apartment Chic Marylebone Village w Premium Mattress and 55 inch TV, by The Design Traveller London · Bryanston and Dorset Squ"
+   },
+   {
+    "h": "https://sonder.com/property/stylish-large-cool-3-bed-3-bath-marylebone-ac/BC-6949490",
+    "top": 8767,
+    "bottom": 9288,
+    "w": 358,
+    "priced": true,
+    "price": "$678",
+    "txt": "Apartment Stylish large cool 3 bed 3 bath Marylebone +AC London · Marylebone 9.1 Exceptional ( 14 Reviews ) 3 Bedrooms 6 Guests EV Charge St"
+   },
+   {
+    "h": "https://sonder.com/property/3-bed-apartment-in-the-heart-of-fitzrovia/BC-13825112",
+    "top": 9288,
+    "bottom": 9809,
+    "w": 358,
+    "priced": true,
+    "price": "$377",
+    "txt": "Apartment 3-Bed Apartment in the Heart of Fitzrovia London · Marylebone 8.9 Fabulous ( 69 Reviews ) 3 Bedrooms 8 Guests Internet Child Frien"
+   },
+   {
+    "h": "https://sonder.com/property/chic-marble-arch-with-100-inch-cinema-premium-mattress-by-the-design-traveller/BC-13514721",
+    "top": 9809,
+    "bottom": 10330,
+    "w": 358,
+    "priced": true,
+    "price": "$375",
+    "txt": "Apartment Chic Marble Arch with 100 inch Cinema & Premium Mattress, by The Design Traveller London · Bryanston and Dorset Square 8.0 Excelle"
+   },
+   {
+    "h": "https://sonder.com/property/nottingham-place-hotel/BC-231468",
+    "top": 10330,
+    "bottom": 10851,
+    "w": 358,
+    "priced": true,
+    "price": "$316",
+    "txt": "Hotel Nottingham Place Hotel London · Marylebone 8.0 Excellent ( 568 Reviews ) Air Conditioner Internet Air Conditioner Internet Child Frien"
+   },
+   {
+    "h": "https://sonder.com/property/hyde-park-oxford-street-elegant-house-2br-2ba/BC-13775184",
+    "top": 10851,
+    "bottom": 11372,
+    "w": 358,
+    "priced": true,
+    "price": "$697",
+    "txt": "Price Dropped Apartment Hyde Park & Oxford Street Elegant House 2BR 2BA London · Bryanston and Dorset Square 8.2 Excellent ( 15 Reviews ) 2 "
+   },
+   {
+    "h": "https://sonder.com/property/urban-chic-kenrick/BC-15585382",
+    "top": 11372,
+    "bottom": 11893,
+    "w": 358,
+    "priced": true,
+    "price": "$940",
+    "txt": "Apartment Urban Chic - Kenrick London · Marylebone 9.0 Exceptional ( 13 Reviews ) 5 Bedrooms 14 Guests Internet Child Friendly Internet Chil"
+   },
+   {
+    "h": "https://sonder.com/property/ten-manchester-street-hotel/BC-179947",
+    "top": 11893,
+    "bottom": 12414,
+    "w": 358,
+    "priced": true,
+    "price": "$305",
+    "txt": "Hotel Ten Manchester Street Hotel London · Marylebone 8.3 Excellent ( 649 Reviews ) Breakfast Balcony/Terrace Breakfast Balcony/Terrace Air "
+   },
+   {
+    "h": "https://sonder.com/property/cozy-and-bright-one-bed-in-marylebone/BC-11744410",
+    "top": 12414,
+    "bottom": 12935,
+    "w": 358,
+    "priced": true,
+    "price": "$282",
+    "txt": "Apartment Cozy and Bright one bed in Marylebone London · Marylebone 8.3 Excellent ( 51 Reviews ) 1 Bedroom 4 Guests Child Friendly Security/"
+   },
+   {
+    "h": "https://sonder.com/property/marylebone-luxury-duplex-3-bedroom-residence/BC-2713915",
+    "top": 12935,
+    "bottom": 13456,
+    "w": 358,
+    "priced": true,
+    "price": "$964",
+    "txt": "Highly Rated Apartment Marylebone Luxury Duplex 3 Bedroom Residence London · Bryanston and Dorset Square 9.0 Exceptional ( 70 Reviews ) 3 Be"
+   },
+   {
+    "h": "https://sonder.com/property/bright-3-bed-marylebone-flat-balcony-sleeps-7/BC-15091780",
+    "top": 13456,
+    "bottom": 13977,
+    "w": 358,
+    "priced": true,
+    "price": "$1,041",
+    "txt": "Apartment Bright 3-Bed Marylebone Flat - Balcony - Sleeps 7 London · Marylebone 9.3 Exceptional ( 3 Reviews ) 3 Bedrooms 7 Guests Internet C"
+   },
+   {
+    "h": "https://sonder.com/property/baker-st-flat-private-terrace-central-london/BC-14675631",
+    "top": 13977,
+    "bottom": 14498,
+    "w": 358,
+    "priced": true,
+    "price": "$537",
+    "txt": "Apartment Baker St Flat, Private Terrace & Central London London · Bryanston and Dorset Square 9.2 Exceptional ( 20 Reviews ) 1 Bedroom 4 Gu"
+   },
+   {
+    "h": "https://sonder.com/property/lux-baker-st-flat-outdoor-space-central-london/BC-14604809",
+    "top": 14498,
+    "bottom": 15019,
+    "w": 358,
+    "priced": true,
+    "price": "$300",
+    "txt": "Apartment Lux Baker St Flat, Outdoor Space & Central London London · Bryanston and Dorset Square 8.7 Fabulous ( 27 Reviews ) 1 Bedroom 4 Gue"
+   },
+   {
+    "h": "https://sonder.com/property/stunning-marylebone-apartment/BC-9871809",
+    "top": 15019,
+    "bottom": 15540,
+    "w": 358,
+    "priced": true,
+    "price": "$1,012",
+    "txt": "Apartment Stunning Marylebone apartment London · Marylebone 8.8 Fabulous ( 28 Reviews ) 2 Bedrooms 4 Guests Internet Child Friendly Internet"
+   },
+   {
+    "h": "https://sonder.com/property/the-fitz-central-apartment/BC-14008887",
+    "top": 15540,
+    "bottom": 16061,
+    "w": 358,
+    "priced": true,
+    "price": "$408",
+    "txt": "Apartment The Fitz Central Apartment London · Marylebone 8.7 Fabulous ( 37 Reviews ) 1 Bedroom 4 Guests Internet Child Friendly Internet Chi"
+   },
+   {
+    "h": "https://sonder.com/property/marylebone-2-bed-2-bath-with-wi-fi-2-mins-to-marylebone-station-apartment-in-london-united-kingdom/BC-17138973",
+    "top": 16061,
+    "bottom": 16582,
+    "w": 358,
+    "priced": true,
+    "price": "$466",
+    "txt": "Apartment Marylebone 2-Bed, 2-Bath with Wi-Fi, 2 mins to Marylebone Station | Apartment in London, United Kingdom London · Bryanston and Dor"
+   },
+   {
+    "h": "https://sonder.com/property/the-marylebone-residence/BC-13319327",
+    "top": 16582,
+    "bottom": 17103,
+    "w": 358,
+    "priced": true,
+    "price": "$404",
+    "txt": "Apartment The Marylebone Residence London · Marylebone 8.0 Excellent ( 3 Reviews ) 1 Bedroom 6 Guests Air Conditioner Internet Air Condition"
+   },
+   {
+    "h": "https://sonder.com/property/24-molyneux-street/BC-4406918",
+    "top": 17103,
+    "bottom": 17624,
+    "w": 358,
+    "priced": true,
+    "price": "$318",
+    "txt": "Highly Rated Apartment 24 Molyneux Street London · Bryanston and Dorset Square 9.0 Exceptional ( 52 Reviews ) 2 Bedrooms 4 Guests Internet B"
+   }
+  ],
+  "f": {
+   "dates": {
+    "inflow": [
+     {
+      "top": 1009,
+      "vtop": 1009,
+      "fixed": false,
+      "text": "Arrivals & Check-in"
+     },
+     {
+      "top": 1040,
+      "vtop": 1040,
+      "fixed": false,
+      "text": "Self check-in, cool air, Oxford Street 1 minute away"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 3568,
+      "vtop": 3568,
+      "fixed": false,
+      "text": "Booking"
+     },
+     {
+      "top": 4511,
+      "vtop": 4511,
+      "fixed": false,
+      "text": "Check Availability"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 789,
+      "vtop": 789,
+      "fixed": true,
+      "text": "View Deal"
+     }
+    ]
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 610,
+      "vtop": 610,
+      "fixed": false,
+      "text": "2 reviews"
+     },
+     {
+      "top": 5961,
+      "vtop": 5961,
+      "fixed": false,
+      "text": "19 Reviews"
+     }
+    ],
+    "fixed": []
+   },
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "price": {
+    "inflow": [
+     {
+      "top": 4306,
+      "vtop": 4306,
+      "fixed": false,
+      "text": "US $744"
+     },
+     {
+      "top": 6082,
+      "vtop": 6082,
+      "fixed": false,
+      "text": "US $4,648"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 792,
+      "vtop": 792,
+      "fixed": true,
+      "text": "US $744"
+     }
+    ]
+   },
+   "night": {
+    "inflow": [
+     {
+      "top": 4315,
+      "vtop": 4315,
+      "fixed": false,
+      "text": "/ night before tax"
+     },
+     {
+      "top": 6085,
+      "vtop": 6085,
+      "fixed": false,
+      "text": "/Night"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 796,
+      "vtop": 796,
+      "fixed": true,
+      "text": "/ Night"
+     }
+    ]
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 610,
+      "vtop": 610,
+      "fixed": false,
+      "text": "2 reviews"
+     },
+     {
+      "top": 5961,
+      "vtop": 5961,
+      "fixed": false,
+      "text": "19 Reviews"
+     },
+     {
+      "top": 6482,
+      "vtop": 6482,
+      "fixed": false,
+      "text": "4 Reviews"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 3861,
+      "vtop": 3861,
+      "fixed": false,
+      "text": "Is there an elevator in the building?"
+     },
+     {
+      "top": 3918,
+      "vtop": 3918,
+      "fixed": false,
+      "text": "Yes, the building has an elevator. The apartment is also wheelchair ac"
+     },
+     {
+      "top": 7972,
+      "vtop": 7972,
+      "fixed": false,
+      "text": "Private Pool"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 4319,
+      "vtop": 4319,
+      "fixed": false,
+      "text": "/ night before tax"
+     },
+     {
+      "top": 6084,
+      "vtop": 6084,
+      "fixed": false,
+      "text": "/Night"
+     },
+     {
+      "top": 6605,
+      "vtop": 6605,
+      "fixed": false,
+      "text": "/Night"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 796,
+      "vtop": 796,
+      "fixed": true,
+      "text": "/ Night"
+     }
+    ]
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 854,
+      "vtop": 854,
+      "fixed": false,
+      "text": "Set in Marylebone, this Sonder Apartment places you close to Oxford St"
+     },
+     {
+      "top": 1011,
+      "vtop": 1011,
+      "fixed": false,
+      "text": "Arrivals & Check-in"
+     },
+     {
+      "top": 1040,
+      "vtop": 1040,
+      "fixed": false,
+      "text": "Self check-in, cool air, Oxford Street 1 minute away"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 4525,
+      "vtop": 4525,
+      "fixed": false,
+      "text": "Check Availability"
+     },
+     {
+      "top": 6096,
+      "vtop": 6096,
+      "fixed": false,
+      "text": "View Deal"
+     },
+     {
+      "top": 6617,
+      "vtop": 6617,
+      "fixed": false,
+      "text": "View Deal"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 802,
+      "vtop": 802,
+      "fixed": true,
+      "text": "View Deal"
+     }
+    ]
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 4300,
+      "vtop": 4300,
+      "fixed": false,
+      "text": "US $744"
+     },
+     {
+      "top": 6081,
+      "vtop": 6081,
+      "fixed": false,
+      "text": "US $4,648"
+     },
+     {
+      "top": 6602,
+      "vtop": 6602,
+      "fixed": false,
+      "text": "US $435"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 792,
+      "vtop": 792,
+      "fixed": true,
+      "text": "US $744"
+     }
+    ]
+   }
+  },
+  "url": "https://sonder.com/property/a-c-lift-earlydrop-flexpolicy-king-full-kitchen/EP-119087578"
+ }
+}

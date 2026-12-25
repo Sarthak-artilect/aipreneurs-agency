@@ -1,0 +1,66 @@
+{
+  "origin": "https://bnbmehomes.com",
+  "slug": "bnbme",
+  "platform": "generic",
+  "started": "2026-11-28T04:28:28.086Z",
+  "finished": "2026-11-28T04:44:13.810Z",
+  "requests": 1012,
+  "pages": {
+    "discovered": 144,
+    "fetched": 144,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "collection": 22,
+      "other": 12,
+      "product": 109
+    }
+  },
+  "catalogue": {
+    "products": 109,
+    "collections": [
+      "Stay somewhere worth the journey (4)",
+      "Every home, every city (30)",
+      "Explore Dubai (30)",
+      "Explore Riyadh (3)",
+      "Explore Munich (30)",
+      "Holiday homes in Al Badia Hillside (1)",
+      "Holiday homes in Al Barsha South (1)",
+      "Holiday homes in Al Olaya (2)",
+      "Holiday homes in Business Bay (5)",
+      "Holiday homes in Downtown (23)",
+      "Holiday homes in Dubai Creek Harbour (1)",
+      "Holiday homes in Dubai Marina (6)",
+      "Holiday homes in Dubai Maritime City (1)",
+      "Holiday homes in Dubai Production City (1)",
+      "Holiday homes in Dubai Sport City (1)",
+      "Holiday homes in Jumeirah Beach Residence (1)",
+      "Holiday homes in Jumeirah Lake Towers (2)",
+      "Holiday homes in Jumeirah Village Circle (4)",
+      "Holiday homes in Palm Jumeirah (12)",
+      "Holiday homes in The Greens (2)",
+      "Explore Moosburg (3)",
+      "Explore Bad Kissingen (4)",
+      "Explore Bayrischzell (1)"
+    ],
+    "price_range": [
+      157.5,
+      4515
+    ],
+    "categories": [
+      "VacationRental / Accommodation"
+    ]
+  },
+  "assets": {
+    "product_images": 864,
+    "brand_media": 10,
+    "failed": 0
+  },
+  "gaps": [
+    "Medium: No contact page found.",
+    "High: 1 of 109 products have little or no description.",
+    "High: 51 of 109 stays show no price in their page data (the live cards may say \"Price on request\"). Never invent a rate.",
+    "Info: 45 of 109 stays carry no rating in their page data. Card ratings and review counts on listing pages are in collections.json → cards (quote verbatim).",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

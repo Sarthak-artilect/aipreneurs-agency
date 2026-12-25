@@ -1,0 +1,20 @@
+/* Reviews: one ruled strip, four cells (rating, reviews, sold, the two actions), one quiet note under it. */
+.prev { background: var(--paper); }
+.prev:focus { outline: none; }
+.prev__sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: var(--rule-2); border-bottom: var(--rule); }
+.prev__sum > * { margin: 0; padding: var(--s-4) var(--s-2) var(--s-4) 0; min-width: 0; }
+.prev__sum > * + * { border-left: var(--rule); padding-left: var(--s-3); }
+.prev__sum dd { margin: 6px 0 0; }
+.prev__big { font-size: clamp(28px, 3vw + 14px, 64px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.prev__big small { font-size: 0.35em; letter-spacing: 0; }
+.prev__act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-2); border-top: var(--rule); }
+.prev__sum > .prev__act { border-left: 0; padding: var(--s-4) 0; }
+.prev__act .btn { flex: 1 1 auto; }
+.prev__note { display: none; margin-top: var(--s-3); font-size: var(--fs-xs); line-height: 1.5; }
+html.show-sources .prev__note { display: block; } /* internal note: ?sources only */
+@media (min-width: 768px) {
+  .prev__sum { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); }
+  .prev__act { grid-column: auto; flex-direction: column; align-items: stretch; justify-content: center; border-top: 0; }
+  .prev__sum > .prev__act { border-left: var(--rule); padding: var(--s-4) 0 var(--s-4) var(--s-5); }
+  .prev__act .btn { flex: none; }
+}

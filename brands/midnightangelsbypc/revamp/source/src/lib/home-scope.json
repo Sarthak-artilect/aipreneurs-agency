@@ -1,0 +1,13 @@
+{
+  "_note": "Products the home page renders (vite.config.js builds virtual:catalogue/home from this). Every product of the listed collections and the kids twin of every T-shirt PJs set are added automatically. Add a handle here when a home section starts using it; search loads the full catalogue on demand.",
+  "collections": ["tshirt-pjs-by-pc"],
+  "products": [
+    "pretty-gangsta-tshirt-pjs-by-pc", "be-hot-tshirt-pjs-by-pc", "sardines-tshirt-pjs-by-pc",
+    "merry-christmas-nightwear-ho-ho-ho-xmas", "hearts-on-display-nightwear", "stripes-bow-nightwear", "lilac-bows-nightwear", "silly-sicily-polkas-nightwear-pink",
+    "classic-satin-nightwear", "blue-frill-velvet-nightwear",
+    "amalfi-tshirt-pjs-by-pc", "hearts-on-display-kids-nightwear",
+    "red-gingham-couple-nightwear", "blue-gingham-couple-nightwear", "soft-blue-cotton-nightwear-men",
+    "butterfly-nightwear", "black-velvet-butterfly-nightwear", "navy-blue-butterfly-velvet-nightwear-women", "teal-velvet-pyjama-set", "black-frill-velvet-nightwear", "mehroon-lace-velvet-nightwear", "mehroon-frill-velvet-nightwear", "butterfly-satin-nightwear",
+    "personalise-your-nightwear"
+  ]
+}

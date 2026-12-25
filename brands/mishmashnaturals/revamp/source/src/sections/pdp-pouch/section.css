@@ -1,0 +1,73 @@
+/* Product 4 · Into the Pouch (§4.7): the stage on the brand's staging sky (--stage), the copy beside it.
+   Phones: heading → stage → name field → copy (fix round 1, D2). Desktop: stage left, heading + copy right. */
+.ip { background: linear-gradient(180deg, var(--cream) 0, color-mix(in oklab, var(--peri) 18%, var(--cream)) 100%); }
+.ip__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+.ip__head { display: grid; gap: 4px; }
+.ip__k { margin: 0; }
+.ip__h { font-size: clamp(32px, 2.6vw + 18px, 56px); }
+.ip__stage {
+  position: relative; height: 260px; border-radius: var(--radius-stage); background: var(--stage); overflow: hidden;
+  --ph: 60px; -webkit-tap-highlight-color: transparent;
+}
+.ip__stage--name { height: auto; display: grid; place-items: center; padding: 40px 16px 24px; }
+/* phones: one row of pieces (back then front), centred above the pouch */
+.ip__pieces { position: absolute; left: 0; right: 0; top: 14px; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
+.ip__row { display: contents; margin: 0; padding: 0; list-style: none; }
+.ip__pc { flex: none; height: calc(var(--ph) * var(--ps)); width: calc(var(--ph) * var(--ps) * var(--pr)); transform-origin: 50% 50%; list-style: none; }
+.ip__pc img { width: 100%; height: 100%; }
+.ip__pouch { position: absolute; z-index: 3; left: 50%; bottom: 30px; width: 200px; translate: -50% 0; }
+.ip__stage--name .ip__pouch { position: relative; left: auto; bottom: auto; translate: none; width: min(300px, 82%); margin-top: 18px; }
+/* "Tap to play it again" only once the scene has played (fix round 1, D6) */
+.ip__replay { position: absolute; left: 0; right: 0; bottom: 7px; z-index: 4; text-align: center; font: 700 var(--fs-xs)/1.2 var(--body); color: var(--cocoa); opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.ip__stage.is-played .ip__replay { opacity: 0.85; }
+.pouch__name.is-waiting .pl__c { opacity: 0; }
+.ip__copy { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ip__without { font: 600 var(--fs-base)/1.5 var(--body); text-wrap: pretty; }
+.ip__set { font: 500 var(--fs-sm)/1.5 var(--body); color: var(--cocoa-soft); text-wrap: pretty; }
+.ip__offer { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 20px; background: var(--canvas); }
+.ip__thumb { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; }
+.ip__ot { display: grid; gap: 2px; min-width: 0; }
+.ip__on { font-size: 19px; }
+.ip__om { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font: 700 var(--fs-sm)/1.4 var(--body); }
+.ip__step { font: 800 var(--fs-sm)/1.4 var(--body); color: var(--green-ink); }
+.ip__field { display: grid; gap: 8px; }
+.ip__label { font: 800 var(--fs-sm)/1.3 var(--body); }
+.ip__in {
+  width: 100%; min-height: 52px; padding: 0 18px; border-radius: var(--radius-pill); border: 2px solid var(--cocoa);
+  background: var(--cream); font: 800 20px/1 var(--body); color: var(--navy); letter-spacing: 0.02em;
+}
+.ip__in::placeholder { color: var(--cocoa-soft); font-weight: 600; opacity: 1; }
+.ip__in:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ip__note { font: 600 var(--fs-xs)/1.45 var(--body); color: var(--cocoa); }
+.ip__btns { display: grid; gap: 10px; }
+.ip__b { width: 100%; white-space: nowrap; padding-inline: var(--s-4); font-size: clamp(15px, 4.2vw, var(--fs-base)); }
+.ip__bs { display: none; }
+@media (max-width: 379px) { .ip__bl { display: none; } .ip__bs { display: inline; } }
+@media (min-width: 560px) and (max-width: 1023px) { .ip__stage { height: 320px; --ph: 72px; } .ip__pouch { width: 250px; } }
+@media (min-width: 1024px) {
+  .ip__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-areas: "stage head" "stage copy"; grid-template-rows: auto 1fr; column-gap: var(--s-7); row-gap: var(--s-4); align-items: start; }
+  .ip__head { grid-area: head; }
+  .ip__stage { grid-area: stage; height: 612px; --ph: 136px; }
+  .ip__copy { grid-area: copy; }
+  /* desktop reading order: the "without a pouch" line and the offer before the field */
+  .ip__without { order: 1; } .ip__offer { order: 2; } .ip__field { order: 3; } .ip__btns { order: 4; } .ip__policy { order: 5; } .ip__set { order: 6; }
+  /* two staggered rows (fix round 1, D4): the tall pieces at the back, the compacts in front */
+  .ip__pieces { display: block; inset: 0; top: 0; }
+  .ip__row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
+  .ip__row--back { top: 34px; z-index: 1; }
+  .ip__row--front { top: calc(34px + var(--ph) * 0.72); z-index: 2; gap: 40px; } /* close-out, 6: less overlap, not a heap */
+  .ip__pouch { width: min(440px, 78%); bottom: 28px; }
+  .ip__stage--name { height: auto; padding: 64px 32px 40px; }
+  .ip__stage--name .ip__pouch { width: min(420px, 86%); }
+  .ip__replay { display: none; }
+  .ip__btns { grid-template-columns: minmax(0, 440px); }
+  .ip__b { font-size: var(--fs-base); }
+}
+/* the replay hint only where the scene plays (phones, motion allowed, JS) */
+html:not(.js) .ip__replay { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ip__pieces, .ip__replay { display: none; }
+  .ip__stage:not(.ip__stage--name) { height: 220px; }
+  .pouch__name.is-waiting .pl__c { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1024px) { .ip__stage:not(.ip__stage--name) { height: 420px; } }

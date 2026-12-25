@@ -1,0 +1,101 @@
+/* Header shell: announcement bar + header + menu sheet. Bright (paper and bottle), the room colour only on the
+   underline, the bag badge ring and the menu swatches. 44–48 px targets. */
+#header-root, .shell { display: contents; }
+
+/* ---- Announcement bar (static; lines 2–3 on tap / swipe / arrows) ---- */
+.annc { background: var(--bottle); color: var(--ink); border-bottom: 1px solid var(--accent-line); }
+.annc__in { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; min-height: var(--bar-h); padding-inline: max(4px, calc(var(--gutter) - 12px)); }
+.annc__nav { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); color: var(--ink-soft); transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
+.annc__nav:hover { color: var(--ink); background: var(--bottle-2); }
+.annc__lines { display: grid; place-items: center; min-height: 44px; text-align: center; cursor: pointer; user-select: none; touch-action: pan-y; border-radius: var(--radius-sm); }
+.annc__line { grid-area: 1 / 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: var(--s-2); font: 600 var(--fs-sm)/1.25 var(--body); padding-block: 4px; }
+.annc__line[hidden] { display: none; }
+.annc__tag { font: 400 var(--fs-xs)/1.2 var(--body); color: var(--ink-soft); font-style: italic; }
+
+/* ---- Header row ---- */
+.hdr {
+  position: sticky; top: 0; z-index: var(--z-nav);
+  background: color-mix(in oklab, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px); backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 2px solid var(--bottle-2);
+  transition: transform 320ms var(--ease-out), border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+  view-transition-name: site-nav;
+}
+.hdr.is-scrolled { border-bottom-color: var(--metal); }
+.hdr.is-hidden { transform: translateY(-105%); }
+.hdr__in { display: grid; grid-template-columns: 44px auto 1fr auto; align-items: center; gap: var(--s-2); min-height: var(--hdr-h); }
+.hdr__logo { display: block; justify-self: start; border-radius: var(--radius-sm); }
+.hdr__logo img { height: 30px; width: auto; }
+.hdr__nav { display: none; }
+.hdr__tools { display: flex; align-items: center; justify-content: flex-end; gap: 2px; grid-column: 4; }
+/* account shows on phones too (CRO S2); under 390 px the logo steps down so four icons and the logo fit */
+@media (max-width: 389px) { .hdr__logo img { height: 26px; } .hdr__in { gap: 6px; } .hdr__tools { gap: 0; } }
+.hdr .icon-btn { width: 44px; height: 44px; transition: background-color var(--t-fast) var(--ease-out); }
+.hdr .icon-btn:hover { background: var(--bottle); }
+.hdr__bag { position: relative; }
+.hdr__badge {
+  position: absolute; top: 3px; right: 1px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: var(--radius-pill);
+  display: grid; place-items: center; font: 700 14px/1 var(--body); font-variant-numeric: tabular-nums;
+  background: var(--haze); color: var(--ink); box-shadow: 0 0 0 2px var(--metal);
+  transition: background-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.hdr__badge[hidden] { display: none; }
+
+@media (min-width: 768px) {
+  .hdr__logo img { height: 34px; }
+}
+@media (min-width: 1280px) {
+  .hdr__in { grid-template-columns: auto 1fr auto; gap: var(--s-5); }
+  .hdr .hdr__menu { display: none; }
+  .hdr__tools { grid-column: 3; }
+  .hdr__nav { display: block; justify-self: center; }
+  .hdr__nav ul { display: flex; gap: clamp(2px, 0.6vw, 10px); }
+  .hdr__link {
+    position: relative; display: inline-flex; align-items: baseline; gap: 5px; min-height: 44px; padding: 13px 8px 0;
+    font: 600 15px/1 var(--body); white-space: nowrap; border-radius: var(--radius-sm);
+  }
+  .hdr__link-n { font: 400 var(--fs-xs)/1 var(--mono); color: var(--ink-soft); }
+  /* the room underline: each link's own room colour on hover; the active room keeps it */
+  .hdr__link::after {
+    content: ""; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 3px; border-radius: 3px; background: var(--metal);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out);
+  }
+  .hdr__link:hover::after, .hdr__link:focus-visible::after, .hdr__link[aria-current]::after { transform: none; }
+  .hdr__link:not([data-ground])::after { background: var(--leaf); }
+}
+
+/* ---- Menu sheet (phones and tablets) ---- */
+.menu { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.menu[hidden] { display: none; }
+.menu__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 28%, transparent); opacity: 0; transition: opacity 300ms var(--ease-out); }
+.menu__panel {
+  position: absolute; inset: 0 auto 0 0; width: min(420px, 92vw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); padding: 0 var(--gutter) calc(var(--s-6) + env(safe-area-inset-bottom)); outline: none;
+  transform: translateX(-100%); transition: transform 300ms var(--ease-out);
+}
+.menu.is-open .menu__scrim { opacity: 1; }
+.menu.is-open .menu__panel { transform: none; }
+.menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.menu__h { font: 400 var(--fs-h4)/1 var(--display); }
+.menu__rooms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.menu__room {
+  position: relative; display: grid; align-content: space-between; gap: var(--s-4); min-height: 104px; padding: var(--s-3) var(--s-4) var(--s-4);
+  background: var(--haze); color: var(--ink); border-radius: var(--radius-card); overflow: hidden; isolation: isolate;
+  transition: transform 120ms var(--ease-out);
+}
+.menu__room::after { /* the label wave at the tile's foot, in the room's label colour */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 26px; z-index: -1; background: var(--metal); opacity: .55;
+  -webkit-mask: url('../../assets/wave.svg') 0 0 / 200% 100% repeat-x; mask: url('../../assets/wave.svg') 0 0 / 200% 100% repeat-x;
+}
+.menu__room:active { transform: scale(.97); }
+.menu__room[aria-current] { box-shadow: inset 0 0 0 2px var(--ink); }
+.menu__room-i { font: 400 var(--fs-xs)/1 var(--mono); color: var(--ink-soft); }
+.menu__room-l { font: 650 var(--fs-base)/1.15 var(--body); }
+.menu__room-n { position: absolute; top: var(--s-3); right: var(--s-4); font: 400 var(--fs-xs)/1 var(--mono); }
+.menu__more { display: grid; margin-top: var(--s-5); border-top: 1px solid var(--line); }
+.menu__link { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); font: 600 var(--fs-base)/1 var(--body); }
+.menu__help { margin-top: var(--s-5); font-size: var(--fs-sm); color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hdr, .menu__panel, .menu__scrim, .hdr__badge, .hdr__link::after { transition: none !important; }
+}

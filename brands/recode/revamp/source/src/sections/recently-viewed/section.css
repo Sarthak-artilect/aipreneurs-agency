@@ -1,0 +1,6 @@
+/* Recently viewed · a quiet snap rail of the same cards */
+.recent { padding-block: var(--s-8); }
+.recent .t-h3 { margin-bottom: var(--s-5); }
+.recent__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(160px, 44%); gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s-3); scrollbar-width: thin; }
+.recent__card { scroll-snap-align: start; }
+@media (min-width: 768px) { .recent__rail { grid-auto-columns: minmax(220px, 23%); } }

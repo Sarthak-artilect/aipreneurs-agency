@@ -1,0 +1,52 @@
+/* Our Products: the V2 store cards (styles/components.css .card), 2 columns on phones, 3 from 768 px (6 cards = 3 x 2 /
+   2 x 3), closed by a full-width "Shop all 14 →" bar in the whey pastel. */
+.lcards { background: var(--paper); }
+.lcards__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.lcards__h { font-size: var(--fs-h2); }
+.lcards__tile { grid-column: 1 / -1; display: flex; min-width: 0; border-right: var(--rule); border-bottom: var(--rule); }
+.lcards__all {
+  flex: 1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-2) var(--s-4);
+  min-height: 112px; padding: var(--s-4); background: var(--whey); color: var(--label-ink); transition: background-color var(--t-fast) var(--ease-out);
+}
+.lcards__all:hover { background: color-mix(in oklab, var(--whey) 80%, var(--label-ink) 8%); }
+.lcards__all:active { transform: translateY(1px); }
+.lcards__all:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.lcards__k { order: 2; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.lcards__l { order: 1; font-family: var(--display, inherit); font-weight: 800; font-stretch: 80%; font-size: clamp(36px, 3vw + 24px, 72px); line-height: 0.95; letter-spacing: -0.02em; }
+.lcards__l span { display: inline-block; transition: transform var(--t-base) var(--ease-out); }
+.lcards__all:hover .lcards__l span { transform: translateX(8px); }
+@media (min-width: 768px) { .lcards__all { padding: var(--s-6); min-height: 160px; } }
+@media (prefers-reduced-motion: reduce) { .lcards__l span { transition: none; } }
+/* W3 r1 phones: a swipe rail right under the trust strip (two cards and a peek in view), compact head, so the first
+   card sits ~1.6 screens down. The "Shop all" tile closes the rail. */
+@media (max-width: 767px) {
+  .lcards.section { padding-block: var(--s-3) var(--s-7); }
+  /* W3 r2: the eyebrow sits beside the H2 (one row), so the first card is ~20 px higher. */
+  .lcards__head { margin-bottom: var(--s-2); grid-template-columns: auto 1fr; align-items: end; gap: var(--s-3); }
+  .lcards__head .t-eyebrow { order: 2; justify-self: end; text-align: right; max-width: 9em; padding-bottom: 6px; }
+  .lcards__grid.cards {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter); border-left: 0;
+  }
+  .lcards__grid.cards::-webkit-scrollbar { display: none; }
+  .lcards__grid > li { scroll-snap-align: start; }
+  .lcards__grid > li:first-child { border-left: var(--rule); }
+  /* W3 r2: names wrap to 2 whole-word lines in the 44 % column ("Whey Protein / Concentrate", never "Concentr…"). */
+  .lcards__grid .card__name { font-size: 19px; font-stretch: 78%; overflow-wrap: normal; }
+  .lcards__tile { grid-column: auto; }
+  .lcards__all { flex-direction: column; align-items: start; justify-content: end; }
+  .lcards__l { font-size: 36px; }
+}
+/* W3 r2 phones: the swipe cue under the rail: seven dots (the current one wide) + "1 / 7" + "Swipe →". 44 px tall. */
+.lcards__cue { display: none; }
+@media (max-width: 767px) {
+  .lcards__cue { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; margin-top: var(--s-2); font-size: 13px; }
+  .lcards__cue > span:last-child { margin-left: auto; }
+  .lcards__dots { display: flex; gap: 6px; }
+  .lcards__dots i { width: 8px; height: 8px; border: 1.5px solid var(--label-ink); border-radius: 4px; transition: width var(--t-fast) var(--ease-out), background-color var(--t-fast) linear; }
+  .lcards__dots i.is-on { width: 22px; background: var(--label-ink); }
+  .lcards__arr { display: inline-block; animation: lcards-nudge 1.6s var(--ease-inout) infinite; }
+}
+@keyframes lcards-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .lcards__dots i { transition: none; } .lcards__arr { animation: none; } }

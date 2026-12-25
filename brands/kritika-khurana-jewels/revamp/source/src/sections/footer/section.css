@@ -1,0 +1,51 @@
+.footer { position: relative; border-top: 1px solid var(--line); padding-block: var(--s-9) max(var(--s-6), env(safe-area-inset-bottom)); background: var(--bg); }
+.footer__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); padding-bottom: var(--s-8); }
+.footer__logo { width: min(260px, 70vw); height: auto; filter: var(--logo-filter); }
+.footer__hello { margin-top: var(--s-5); color: var(--metal-text); }
+.footer__news { max-width: 460px; }
+.footer__wa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.footer__wa-label { font-size: var(--fs-mono-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.footer__pay { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); padding-block: var(--s-5); border-top: 1px solid var(--line); }
+.footer__marks { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.footer__mark { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--s-3); border: 1px solid var(--line); border-radius: 6px; font-size: var(--fs-xs); letter-spacing: .06em; }
+.footer__mark--no { border-style: dashed; color: var(--ink-soft); }
+.footer__ship { flex-basis: 100%; font-size: var(--fs-xs); letter-spacing: .04em; color: var(--ink-soft); }
+@media (min-width: 900px) { .footer__ship { flex-basis: auto; margin-left: auto; } }
+.footer__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); padding-block: var(--s-7); border-top: 1px solid var(--line); }
+.footer__col { display: grid; align-content: start; gap: var(--s-3); }
+.footer__col:first-child { grid-column: 1 / -1; }
+.footer__col ul { display: grid; gap: 0; font-size: var(--fs-sm); }
+/* 44 px tap targets for every footer link. */
+.footer a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.footer__sub { font-family: var(--display); font-size: var(--fs-h4); line-height: 1.1; }
+.footer__muted { color: var(--ink-soft); max-width: 36ch; }
+.footer__contact { display: grid; justify-items: start; font-size: var(--fs-sm); line-height: 1.4; overflow-wrap: anywhere; }
+.footer__contact br { display: none; }
+.footer__base { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); justify-content: space-between; padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--fs-mono-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+/* Open questions for the client, folded behind the "Concept preview" line. */
+.footer__qs { flex-basis: 100%; order: 3; }
+.footer__qs summary { display: block; min-height: 44px; padding-block: 13px; line-height: 1.5; cursor: pointer; list-style: none; }
+.footer__qs summary::-webkit-details-marker { display: none; }
+.footer__qs summary::after { content: "+"; margin-left: var(--s-2); font-size: 1.4em; line-height: 1; color: var(--metal); }
+.footer__qs[open] summary::after { content: "−"; }
+.footer__qs summary:hover { color: var(--ink); }
+.footer__qs-n { color: var(--ink); } /* gold small text failed contrast (2.6:1) on the Solaris cream */
+.footer__qs-body { padding: var(--s-3) 0 var(--s-5); max-width: 72ch; text-transform: none; letter-spacing: .02em; line-height: 1.5; font-size: var(--fs-xs); }
+.footer__qs-title { margin-bottom: var(--s-3); color: var(--ink); text-transform: uppercase; letter-spacing: .14em; font-size: var(--fs-mono-xs); }
+.footer__qs ol { display: grid; gap: var(--s-2); list-style: decimal; padding-left: 1.4em; }
+
+@media (max-width: 899px) {
+  .footer { padding-top: var(--s-8); }
+  .footer__top { padding-bottom: var(--s-7); }
+  .footer__grid { row-gap: var(--s-6); }
+}
+@media (min-width: 900px) {
+  .footer__top { grid-template-columns: 1.2fr 1fr; align-items: end; }
+  .footer__news { justify-self: end; width: 100%; }
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .footer__col:first-child { grid-column: auto; }
+  .footer__grid--3 { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+.footer__col a > span[aria-hidden] { margin-left: 4px; }
+.footer__col .footer__muted.mono { margin-left: 6px; font-size: var(--fs-xs); }

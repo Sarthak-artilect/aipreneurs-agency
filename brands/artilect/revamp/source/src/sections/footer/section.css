@@ -1,0 +1,17 @@
+.footer { position: relative; z-index: 3; background: var(--bg); color: var(--ink); font-size: 15px; }
+.footer__in { padding-block: 32px 24px; display: grid; gap: 32px; }
+.footer__logo { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__logo img { height: 16px; width: auto; }
+.footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+.footer__cols h2 { font: 400 12px/1.4 var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+.footer__cols li { padding-block: 2px; }
+.footer__cols a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.footer__cols a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer__base { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--ink-soft); font-size: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+.footer__base a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 767px) { .footer__contact { display: none; } } /* the enquiry plate right above carries it */
+@media (min-width: 768px) {
+  .footer__in { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding-block: 72px 32px; }
+  .footer__cols { grid-template-columns: repeat(3, 1fr); }
+  .footer__base { grid-column: 1 / -1; }
+}

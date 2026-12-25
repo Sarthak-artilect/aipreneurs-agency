@@ -1,0 +1,31 @@
+/* Reviews: the summary (count, the widget's own bars) beside four verbatim quotes. No stars, no average. */
+.prv { outline: none; background: color-mix(in oklab, var(--neel) 40%, var(--chuna)); }
+.prv__in { display: grid; gap: var(--s-6); }
+.prv__sum { display: grid; gap: var(--s-3); align-content: start; }
+.prv__line { color: var(--ink-soft); }
+.prv__bars { display: grid; gap: 6px; margin: var(--s-2) 0 0; padding: 0; }
+.prv__bar { display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px; align-items: center; gap: var(--s-3); min-height: 28px; }
+.prv__stars { font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.prv__n { font: 400 var(--fs-xs)/1 var(--body); color: var(--ink-soft); text-align: right; white-space: nowrap; }
+/* Meter (lib/motion-base.js meterFill): filled by default; only empty while it waits for its in-view fill. */
+.cmeter { position: relative; display: block; height: 10px; overflow: hidden; border-radius: 2px; background: color-mix(in oklab, var(--neel-ink) 12%, var(--white)); }
+.cmeter__fill { position: absolute; inset: 0; background: var(--neel-ink); transform-origin: 0 50%; transform: scaleX(var(--v, 0)); }
+html.motion-ok .cmeter:not(.is-filled) .cmeter__fill { transform: scaleX(0); }
+.cmeter.is-filled:not(.no-anim) .cmeter__fill { transition: transform 900ms var(--ease-out); }
+.prv__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-3); }
+/* From 768 px: a compact Add to bag beside Write a review (phones have the sticky bar). */
+.prv__add { display: none; }
+@media (min-width: 768px) {
+  .prv__add { display: inline-flex; min-height: var(--btn-h); padding-inline: var(--s-5); white-space: nowrap; }
+}
+.prv__list { display: grid; gap: var(--s-3); margin: 0; padding: 0; }
+.prv__q { display: grid; gap: var(--s-3); align-content: space-between; padding: var(--s-5); border-radius: var(--radius-card); background: var(--chuna); }
+.prv__q blockquote { display: grid; gap: var(--s-2); margin: 0; font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink); }
+.prv__t { font-weight: 600; }
+.prv__by { display: inline-flex; justify-self: start; padding: 3px 7px; background: var(--kraft); border-radius: 2px; font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+@media (min-width: 768px) {
+  .prv__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+}
+@media (min-width: 1024px) {
+  .prv__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); }
+}

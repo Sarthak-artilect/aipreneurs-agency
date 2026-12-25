@@ -1,0 +1,207 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-15T20:29:12.474Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"we make every cleaner in your home plant-based.\" at 115 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Menu: shop by room\" at 51 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"shop all 43 products\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "48 tracked elements, 15 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "3 placeholder tags above the footer (4 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 13029,
+    "screens": 15.4,
+    "overflow": false,
+    "h1": {
+      "text": "we make every cleaner in your home plant-based.",
+      "y": 115,
+      "h": 96,
+      "w": 358
+    },
+    "price": {
+      "text": "₹199",
+      "y": 794,
+      "h": 18,
+      "w": 34
+    },
+    "buyCta": {
+      "text": "Add · ₹199",
+      "tracked": true,
+      "y": 761,
+      "h": 48,
+      "w": 101
+    },
+    "anyCta": {
+      "text": "Menu: shop by room",
+      "y": 51,
+      "h": 44,
+      "w": 44
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 63,
+    "tracked": {
+      "count": 48,
+      "events": [
+        "home_hero_shop",
+        "home_hero_add",
+        "home_hero_room",
+        "home_index_add",
+        "home_bar_shop",
+        "home_bar_add",
+        "home_room_tile",
+        "home_rail_all",
+        "home_card_pack_open",
+        "home_card_add",
+        "home_proof_ingredients",
+        "home_ladder_add",
+        "home_faq_all",
+        "home_capture_submit",
+        "home_close_shop"
+      ]
+    },
+    "addButtons": 19,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "shop all 43 products",
+      "h": 68
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 12753,
+    "screens": 14.2,
+    "overflow": false,
+    "h1": {
+      "text": "we make every cleaner in your home plant-based.",
+      "y": 253,
+      "h": 245,
+      "w": 521
+    },
+    "price": {
+      "text": "₹199",
+      "y": 830,
+      "h": 18,
+      "w": 34
+    },
+    "buyCta": {
+      "text": "Add · ₹199",
+      "tracked": true,
+      "y": 805,
+      "h": 48,
+      "w": 101
+    },
+    "anyCta": {
+      "text": "shop all 43 products",
+      "y": 562,
+      "h": 48,
+      "w": 220
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 3
+    },
+    "unbuiltLinks": 63,
+    "tracked": {
+      "count": 48,
+      "events": [
+        "home_hero_shop",
+        "home_hero_add",
+        "home_hero_room",
+        "home_index_add",
+        "home_bar_shop",
+        "home_bar_add",
+        "home_room_tile",
+        "home_rail_all",
+        "home_card_pack_open",
+        "home_card_add",
+        "home_proof_ingredients",
+        "home_ladder_add",
+        "home_faq_all",
+        "home_capture_submit",
+        "home_close_shop"
+      ]
+    },
+    "addButtons": 19,
+    "errors": []
+  }
+}

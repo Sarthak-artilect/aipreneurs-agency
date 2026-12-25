@@ -1,0 +1,14 @@
+{
+  "verdict": "Partly: the product page sells, but home holds the scroll 2.5 screens before the first product (2.7) and collection puts single scents about 2.6 screens down.",
+  "sells": "partly",
+  "liveBetterOn": ["First product on home 1.3 screens down (new 2.7)", "Collection first product 0.6 screens down (new 4.7)", "No held scroll; home 8.6 screens (new 18.7)", "12 products in first 3 collection screens (new 0)"],
+  "previewBetterOn": ["Product page loads in 0.2 s (live 3.1 s)", "Sticky buy bar names the size", "Rating 4.0 · 967 reviews on screen 1", "Review counts on every single card"],
+  "topFixes": [
+    {"fix": "Make the home chess board a tap-to-play still with no held scroll (2.5 screens now) and add a Shop The Four button", "pxl": 13},
+    {"fix": "Put The Four grid right under the collection header; first card is 4.7 screens down, limit 0.8", "pxl": 12},
+    {"fix": "Move The Four to start about 0.9 screen down on home; 4th product is 6.4 screens down, limit 3", "pxl": 11},
+    {"fix": "Load first grid pictures first and speed the collection headline (1.7 s, limit 1.5 s; Throne picture blank at 1.5 s)", "pxl": 10},
+    {"fix": "Shrink home from 18.7 to about 9 screens; cut the 3.5-screen stretch with nothing to buy to 1.5", "pxl": 9}
+  ],
+  "homeOrder": ["Offer bar and header · 0.12", "Hero with board still · 0.8", "The Four 2 x 2 · 1.3", "Legacy Set try-first band · 0.8", "Trust strip · 0.2", "The Moves duos · 1.0", "Signature: play the board · 1.0", "Four scent chapters, short · 2.0", "Customer reviews verbatim · 0.6", "Founder line, FAQ, footer · 1.0"]
+}

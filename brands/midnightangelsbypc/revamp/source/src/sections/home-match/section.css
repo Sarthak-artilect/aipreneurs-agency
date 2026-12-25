@@ -1,0 +1,59 @@
+.match__links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.pairs.pairs { position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: var(--s-3);
+  margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--s-2); list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.pairs::-webkit-scrollbar { display: none; }
+.pair {
+  position: relative; scroll-snap-align: start; display: grid; gap: var(--s-3); align-content: start;
+  padding: var(--s-3); border-radius: var(--radius-card); background: var(--haze); box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.pair__chips { display: flex; gap: var(--s-2); }
+.pair__chips .chip { background: var(--sheet); }
+.pair__chips .chip.is-on { background: var(--sea); color: var(--haze); }
+.pair__frame { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+.pair.is-both .pair__frame { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pair__col { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.pair__col[hidden] { display: none; }
+.pair__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: var(--sheet) var(--lqip, none) center / cover no-repeat; }
+.pair__mwrap { position: relative; }
+/* The kids' twin at rest (fix round 3): a fixed 96 px rounded thumbnail in the photo's bottom-right corner + its price range. */
+.pair__mini {
+  position: absolute; right: 10px; bottom: 10px; display: grid; justify-items: end; gap: 6px;
+  border-radius: 16px; cursor: pointer;
+}
+.pair__mini img {
+  width: 96px; height: 96px; object-fit: cover; object-position: 50% 22%; border-radius: 16px;
+  box-shadow: 0 0 0 3px var(--haze), 0 10px 22px -12px rgb(31 20 32 / .6);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.pair__minil {
+  padding: 4px 10px; border-radius: var(--radius-pill); background: var(--haze); color: var(--ink);
+  font: 700 var(--fs-sm)/1.3 var(--body); white-space: nowrap; box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+@media (hover: hover) { .pair__mini:hover img { transform: translateY(-2px) rotate(-2deg); } }
+.pair__mini:active img { transform: scale(.97); }
+.pair__mini:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.pair.is-both .pair__mini { display: none; }
+.pair__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.pair__name { font: 700 var(--fs-base)/1.25 var(--body); }
+.pair__price { color: var(--ink); }
+.pair__rev { font-size: var(--fs-sm); color: var(--ink-soft); }
+.pair__size select {
+  width: 100%; min-height: 44px; padding: 0 var(--s-3); border-radius: 12px; border: 0;
+  background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--accent-line); font: 600 var(--fs-base)/1 var(--body);
+}
+.pair__size select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pair__add { width: 100%; }
+.pair__msg { color: var(--angel-deep); font-weight: 600; min-height: 0; }
+.pair__msg:empty { display: none; }
+@media (max-width: 767px) {
+  .pair__media { aspect-ratio: 1; }
+  .match__links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .match__links::-webkit-scrollbar { display: none; }
+  .match__links .chip { flex: none; }
+}
+@media (min-width: 768px) {
+  .pairs.pairs { grid-auto-columns: calc((100% - 2 * var(--s-4)) / 3); gap: var(--s-4); margin: 0; padding: 0 0 var(--s-2); scroll-padding-inline: 0; }
+}

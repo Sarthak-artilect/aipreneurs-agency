@@ -1,0 +1,20 @@
+/* Product 6 · Details: native accordions on a hairline list; Size & fit open by default. */
+.dt { padding-block: var(--s-7); }
+.dt__in { display: grid; gap: var(--s-4); }
+.dt__h { margin-top: var(--s-2); max-width: 18ch; }
+.dt__list { border-top: 1px solid var(--line-strong); }
+.dt__i { border-bottom: 1px solid var(--line-strong); scroll-margin-top: calc(var(--header-h) + 16px); }
+.dt__q { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 60px; padding: var(--s-2) 0; cursor: pointer; list-style: none; font: 700 var(--fs-lg)/1.3 var(--body); }
+.dt__q::-webkit-details-marker { display: none; }
+.dt__q::after { content: "+"; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--stone); font: 600 22px/1 var(--display); font-stretch: 100%; }
+.dt__i[open] .dt__q::after { content: "−"; }
+.dt__a { padding: 0 0 var(--s-5); max-width: 68ch; font: 400 var(--fs-base)/1.6 var(--body); }
+.dt__size { padding-top: 0; }
+.dt__dl { display: grid; gap: var(--s-3); margin: 0; }
+.dt__dl dt { font: 700 var(--fs-sm)/1.3 var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+.dt__dl dd { margin: 2px 0 0; }
+@media (min-width: 1024px) {
+  .dt { padding-block: var(--s-8); }
+  .dt__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-7); align-items: start; }
+}
+@media (max-width: 1023px) { .dt__q { min-height: 52px; } .dt__in { gap: var(--s-3); } }

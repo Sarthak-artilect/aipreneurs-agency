@@ -1,0 +1,552 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-15T19:59:56.832Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 0.93,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 0.93"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.006, phone 0.001"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "fdr",
+      "desktop": 2222,
+      "phone": 2190,
+      "desktopVisual": 0.1174,
+      "phoneVisual": 0.1217
+    },
+    {
+      "section": "wave-wash",
+      "desktop": 908,
+      "phone": 568,
+      "desktopVisual": 0.3226,
+      "phoneVisual": 0.0969
+    },
+    {
+      "section": "proof",
+      "desktop": 151,
+      "phone": 81,
+      "desktopVisual": 0.0156,
+      "phoneVisual": 0.0696
+    },
+    {
+      "section": "close",
+      "desktop": 135,
+      "phone": 183,
+      "desktopVisual": 0.1824,
+      "phoneVisual": 0.7465
+    },
+    {
+      "section": "cap",
+      "desktop": 52,
+      "phone": 52,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 50,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "once",
+      "desktop": 25,
+      "phone": 22,
+      "desktopVisual": 0.109,
+      "phoneVisual": 0.1221
+    },
+    {
+      "section": "bs",
+      "desktop": 18,
+      "phone": 9,
+      "desktopVisual": 0.3678,
+      "phoneVisual": 0.1624
+    },
+    {
+      "section": "hdr",
+      "desktop": 15,
+      "phone": 7,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "fb",
+      "desktop": 15,
+      "phone": 9,
+      "desktopVisual": 0.1646,
+      "phoneVisual": 0.1729
+    },
+    {
+      "section": "home-trust",
+      "desktop": 12,
+      "phone": 12,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0028
+    },
+    {
+      "section": "ftr",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "rooms__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "once__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hfaq",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.0262,
+      "phoneVisual": 0.0531
+    },
+    {
+      "section": "rooms",
+      "desktop": 0,
+      "phone": 30,
+      "desktopVisual": 0.0409,
+      "phoneVisual": 0.1167
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "wave-wash": 0
+        },
+        "hits": {
+          "cap": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 988,
+        "visual": 0.3226,
+        "perSection": {
+          "wave-wash": 0.3226
+        },
+        "hits": {
+          "page": 2,
+          "wave-wash": 386,
+          "hdr": 7,
+          "ftr": 1,
+          "home-trust": 4,
+          "cap": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1976,
+        "visual": 0.1155,
+        "perSection": {
+          "wave-wash": 0.1155
+        },
+        "hits": {
+          "page": 8,
+          "wave-wash": 299,
+          "hdr": 6,
+          "ftr": 2,
+          "home-trust": 8,
+          "cap": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2963,
+        "visual": 0.0557,
+        "perSection": {
+          "wave-wash": 0.1068,
+          "home-trust": 0,
+          "rooms": 0.0409
+        },
+        "hits": {
+          "page": 4,
+          "wave-wash": 221,
+          "hdr": 2,
+          "rooms__head": 3,
+          "cap": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 3951,
+        "visual": 0.0149,
+        "perSection": {
+          "rooms": 0,
+          "bs": 0.0527
+        },
+        "hits": {
+          "page": 4,
+          "wave-wash": 1,
+          "bs": 3,
+          "cap": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 4939,
+        "visual": 0.2448,
+        "perSection": {
+          "bs": 0.3678,
+          "proof": 0.0156
+        },
+        "hits": {
+          "page": 4,
+          "proof": 76,
+          "bs": 15,
+          "cap": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 5927,
+        "visual": 0.0047,
+        "perSection": {
+          "proof": 0.0047
+        },
+        "hits": {
+          "page": 4,
+          "proof": 75,
+          "cap": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 6914,
+        "visual": 0.109,
+        "perSection": {
+          "once": 0.109
+        },
+        "hits": {
+          "page": 4,
+          "once__head": 3,
+          "once": 21,
+          "cap": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 7902,
+        "visual": 0.1146,
+        "perSection": {
+          "once": 0.0063,
+          "fb": 0.1646
+        },
+        "hits": {
+          "page": 4,
+          "once": 4,
+          "fb": 9,
+          "cap": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 8890,
+        "visual": 0.1087,
+        "perSection": {
+          "fb": 0.0945,
+          "fdr": 0.1174
+        },
+        "hits": {
+          "page": 4,
+          "fdr": 2096,
+          "fb": 6,
+          "cap": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 9878,
+        "visual": 0.0187,
+        "perSection": {
+          "fdr": 0,
+          "hfaq": 0.0262,
+          "cap": 0
+        },
+        "hits": {
+          "page": 4,
+          "fdr": 126,
+          "hfaq": 3,
+          "cap": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 10865,
+        "visual": 0.1125,
+        "perSection": {
+          "cap": 0,
+          "close": 0.1824
+        },
+        "hits": {
+          "page": 4,
+          "close": 89,
+          "wave-wash": 1,
+          "cap": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 11853,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "page": 4,
+          "close": 46,
+          "cap": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 201,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0.006116999421296296
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "wave-wash": 0
+        },
+        "hits": {
+          "cap": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 1015,
+        "visual": 0.0969,
+        "perSection": {
+          "wave-wash": 0.0969
+        },
+        "hits": {
+          "hdr": 6,
+          "wave-wash": 339,
+          "ftr": 2,
+          "home-trust": 8,
+          "cap": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 2031,
+        "visual": 0.0551,
+        "perSection": {
+          "wave-wash": 0.0577,
+          "home-trust": 0.0028
+        },
+        "hits": {
+          "wave-wash": 224,
+          "ftr": 1,
+          "home-trust": 4,
+          "hdr": 1,
+          "cap": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 3046,
+        "visual": 0.1144,
+        "perSection": {
+          "rooms": 0.1167
+        },
+        "hits": {
+          "wave-wash": 2,
+          "rooms__head": 3,
+          "rooms": 20,
+          "cap": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 4062,
+        "visual": 0.1304,
+        "perSection": {
+          "rooms": 0.0751,
+          "bs": 0.1624
+        },
+        "hits": {
+          "rooms": 10,
+          "bs": 9,
+          "cap": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 5077,
+        "visual": 0.0629,
+        "perSection": {
+          "bs": 0,
+          "proof": 0.0696
+        },
+        "hits": {
+          "proof": 81,
+          "cap": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 6093,
+        "visual": 0.0915,
+        "perSection": {
+          "proof": 0,
+          "once": 0.1221
+        },
+        "hits": {
+          "once__head": 3,
+          "once": 8,
+          "cap": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 7108,
+        "visual": 0.0842,
+        "perSection": {
+          "once": 0.0842
+        },
+        "hits": {
+          "once": 14,
+          "cap": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 8123,
+        "visual": 0.1338,
+        "perSection": {
+          "once": 0,
+          "fb": 0.1729
+        },
+        "hits": {
+          "fb": 9,
+          "cap": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 9139,
+        "visual": 0.1091,
+        "perSection": {
+          "fdr": 0.1217,
+          "hfaq": 0.0531
+        },
+        "hits": {
+          "hfaq": 3,
+          "fdr": 2114,
+          "cap": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 10154,
+        "visual": 0,
+        "perSection": {
+          "hfaq": 0,
+          "cap": 0
+        },
+        "hits": {
+          "fdr": 76,
+          "wave-wash": 3,
+          "cap": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 11170,
+        "visual": 0.2548,
+        "perSection": {
+          "close": 0.7465,
+          "ftr": 0
+        },
+        "hits": {
+          "close": 182,
+          "cap": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 12185,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "close": 1,
+          "cap": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 210,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 4,
+      "overflow": 0,
+      "cls": 0.0007100869713457032
+    }
+  },
+  "reducedMotionHidden": []
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "kritika-khurana-jewels",
+  "brand": "Kritika Khurana Jewels",
+  "date": "2026-11-29T13:40:00.730Z",
+  "ready": false,
+  "gaps": [
+    {
+      "field": "brief.links.deck",
+      "value": "[needs: deck link]"
+    },
+    {
+      "field": "brief.links.video",
+      "value": "[needs: video link]"
+    },
+    {
+      "field": "brief.links.audit",
+      "value": "no audit link: the proof page shows none until the audit page is hosted"
+    }
+  ],
+  "problems": [],
+  "confirm": [
+    "agency website: \"https://the-aipreneurs-green.vercel.app\"",
+    "agency people.0.role: \"Founder, The AiPreneurs\"",
+    "agency people.0.credential: \"Previously Xbox Commerce at Microsoft\"",
+    "agency video.intro: \"Hi, I am Rohit Khatri, founder of The AiPreneurs. We help brands grow in this AI era. I have worked at Microsoft and with multiple brands. I have built two startups. We came across your brand and rebuilt part of your store. Let me show you.\""
+  ],
+  "counts": {
+    "pages": 7,
+    "words": [
+      35,
+      71,
+      109,
+      30,
+      30,
+      31,
+      83
+    ],
+    "wordsTotal": 389,
+    "auditProblems": 6,
+    "scriptWords": 154,
+    "emailWords": 72
+  },
+  "channel": "not known",
+  "files": {
+    "deck": "deck.html",
+    "audit": "audit.html",
+    "script": "video-script.md",
+    "storyboard": "storyboard.html",
+    "email": "email.md",
+    "pdf": "deck.pdf",
+    "slides": "slides/slide-1.png … slide-7.png",
+    "phoneSize": "slides/phone/",
+    "storyboardImage": "storyboard.png",
+    "auditPhone": "audit-phone.png"
+  },
+  "log": {
+    "sent": "",
+    "channel": "",
+    "reply": "",
+    "meeting": ""
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "url": "https://kk-revamp-preview.vercel.app/",
+  "lighthouse": "12.8.2",
+  "fetchTime": "2026-11-29T12:59:35.146Z",
+  "performance": 93,
+  "lcp": "2.8 s",
+  "fcp": "1.7 s",
+  "weightMB": 1.1
+}

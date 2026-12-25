@@ -1,0 +1,169 @@
+/* Home hero "Into the Lane": the LOOK of frame 0 and of the "Pick a lane" end frame. Geometry the engine measures is in
+   styles/lane.css (do not move it here). Frame 0 order (CRO-SPEC §5): eyebrow, H1, sub, primary CTA, secondary, trust
+   (the honest return line right under the CTAs), proof, then the best-seller photo with its stall tag.
+   Phones: the announcement carries free shipping and the COD charge on one line, so the strip here is the other two
+   facts as one mono run-in block; measured stack in CRO-SPEC §5 (fix round 1, 2026-11-23). */
+.hero-lane .lane-copy { position: relative; background: var(--chuna); }
+.hl-copy { display: grid; gap: 8px; padding: 10px var(--gutter) var(--s-2); }
+.hl-eyebrow { text-wrap: balance; }
+@media (max-width: 379px) { .hl-eyebrow { letter-spacing: 0; } } /* one line at 360 */
+.hl-h1 { font-size: var(--fs-h1); max-width: 14ch; }
+.hl-h1 .w { display: inline-block; }
+.hl-sub { font-size: var(--fs-base); line-height: 1.42; max-width: 46ch; }
+.hl-ctas { display: flex; flex-wrap: wrap; gap: 2px var(--s-5); align-items: center; }
+.hl-second {
+  display: inline-flex; align-items: center; min-height: var(--tap); font: 600 var(--fs-base)/1.2 var(--body);
+  text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px;
+}
+.hl-second:hover { text-decoration-thickness: 2px; }
+.hl-proof { font: 400 var(--fs-xs)/1.4 var(--body); color: var(--ink-soft); }
+/* Trust strip inside the hero. Phones: the two facts the announcement does not carry, as one mono run-in block (the
+   return rule first), a plain " · " between them (ink-soft; the cyan dash stays decoration). From 768 px: all four,
+   one per line (a 2 × 2 grid left orphan words in the narrow column). */
+@media (max-width: 767px) {
+  .hl-trust { display: block; border: 0; padding: 0; font: 400 var(--fs-xs)/1.3 var(--mono); } /* the block's own line height, not the body's */
+  .hl-trust .trust__i { display: inline; min-height: 0; padding: 0; letter-spacing: -0.03em; }
+  .hl-trust .trust__i:nth-child(-n+2) { display: none; } /* in the announcement on phones */
+  .hl-trust .trust__mark { display: none; }
+  .hl-trust .trust__i:nth-child(4)::before { content: "\00a0\00b7\0020"; color: var(--ink-soft); }
+}
+@media (min-width: 768px) {
+  .hl-trust { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 2px 0; }
+  .hl-trust .trust__i { min-height: 0; padding: 5px 0; gap: 6px; align-items: start; }
+  .hl-trust .trust__mark { width: 10px; background-size: 10px 2px; margin-top: .6em; }
+}
+
+/* The lane line from the logo (§4.2): phone, straight down the left gutter to the photo's corner. */
+.hl-lane { position: absolute; inset: 0; pointer-events: none; }
+.hl-lane__x { display: none; }
+.hl-lane__y { position: absolute; left: calc(var(--gutter) / 2 - 1px); top: 0; bottom: 0; width: 2px; background: var(--lane-dash-y); }
+
+/* The best-seller photo and its stall tag (the LCP: no entrance, never hidden). */
+.lane-hero { position: relative; background: var(--jute); }
+.hl-photo { width: 100%; height: auto; }
+.hl-tag {
+  position: absolute; left: var(--s-3); top: var(--s-3); right: var(--s-3); max-width: 348px; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-3); align-items: center;
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3); background: var(--kraft); border-radius: 3px;
+  transition: opacity var(--t-fast) var(--ease-out), visibility 0s;
+}
+.hl-tag__name { grid-column: 1; font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+.hl-tag__name:hover { text-decoration: underline; text-underline-offset: .2em; }
+.hl-tag__name::before { content: ""; position: absolute; inset: 0; border-radius: 3px; } /* the whole tag opens the product; + Add sits above it */
+.hl-tag__name:focus-visible { outline: none; }
+.hl-tag__name:focus-visible::before { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hl-tag__row { grid-column: 1; font: 400 var(--fs-xs)/1.3 var(--body); }
+.hl-tag__price { font: 600 var(--fs-base)/1.2 var(--body); font-variant-numeric: tabular-nums lining-nums; }
+.hl-tag__add { grid-column: 2; grid-row: 1 / span 2; }
+/* Once the photo is a stall in the street, its tag steps aside (the phone bar carries the price from the same moment). */
+.hero-lane.is-walking .hl-tag { opacity: 0; visibility: hidden; transition: opacity var(--t-fast) var(--ease-out), visibility 0s var(--t-fast); }
+
+/* The end frame: "Pick a lane", 2 × 3 phone, 3 × 2 desktop. Each stall carries its kraft tag: name and in-stock count. */
+.hl-cross__h { margin: var(--s-4) 0 var(--s-3); font: 600 var(--fs-h2)/var(--lh-head) var(--display); letter-spacing: -0.008em; }
+.hl-cross__g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.lane-cross__tile { position: relative; display: block; border-radius: var(--radius-card); overflow: hidden; background: var(--jute); }
+.lane-cross__tile img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; transition: transform var(--t-base) var(--ease-out); }
+.hl-stall {
+  position: absolute; left: var(--s-2); bottom: var(--s-2); max-width: calc(100% - 16px);
+  padding: 4px 8px; background: var(--kraft); border-radius: 2px;
+  font: 400 var(--fs-xs)/1.25 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: var(--ink);
+}
+.hl-stall__n { color: var(--sheesham-mid); }
+/* Phones: the kraft label is one compact row (name, then its count, then the "↗" of a page outside the preview, S10;
+   the name may take two lines, the count never breaks) and never covers more than the foot of the tile. */
+@media (max-width: 767px) {
+  .hl-stall { display: flex; align-items: baseline; gap: 5px; padding: 2px 5px; letter-spacing: -0.02em; }
+  .hl-stall__n { flex: none; white-space: nowrap; }
+  .lane-cross__tile[data-unbuilt] .hl-stall::after { flex: none; margin-left: -1px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .lane-cross__tile:hover img { transform: scale(1.03); }
+  .lane-cross__tile:hover .hl-stall { background: var(--haldi); }
+}
+.lane-cross__tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- Static flow (no JS or reduced motion): frame 0, then "Pick a lane" ---------- */
+.hero-lane .lane-cross { padding-bottom: var(--s-6); }
+@media (min-width: 768px) {
+  .hero-lane .lane-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; max-width: var(--max); margin-inline: auto; }
+  .hero-lane .lane-floor, .hero-lane .lane-track { display: contents; }
+  .hero-lane .lane-copy { background: transparent; }
+  .hero-lane .lane-hero { grid-column: 2; grid-row: 1; max-height: 78vh; overflow: hidden; }
+  .hero-lane .lane-hero .hl-photo { height: 78vh; object-fit: cover; }
+  .hero-lane .lane-cross { grid-column: 1 / -1; grid-row: 2; }
+  .hl-copy { gap: var(--s-4); padding-block: var(--s-7); }
+  .hl-h1 { font-size: clamp(44px, min(5.2vw, 9.6svh), 84px); }
+  .hl-ctas { gap: var(--s-2) var(--s-5); }
+  .hl-trust { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hl-trust .trust__i { padding: 7px 0; }
+  .hl-lane__y { display: none; }
+  .hl-tag { left: var(--s-4); top: var(--s-4); }
+  .hl-cross__g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .lane-cross__tile img { aspect-ratio: 1; }
+  .hl-stall { left: var(--s-3); bottom: var(--s-3); padding: 5px 10px; }
+}
+
+/* ---------- The scene (JS + motion allowed): styles/lane.css sets the stage; this is the look inside it ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero-lane .lane-cross { padding-bottom: 0; }
+  /* Phone end frame: three rows of stalls between the header's 64 px and the bar's 72 px on every height. */
+  html.js .hero-lane .lane-cross__tile img { aspect-ratio: 5 / 6; }
+  /* Short phones (≤ 700 px tall): a tighter frame 0 without the proof line (the stall tag's "67 reviews" is the proof
+     beside the ask here), and the tag's full name on up to two lines, so the whole tag with its + Add is on screen at
+     360 × 640 before the first scroll. */
+  @media (max-width: 767px) and (max-height: 700px) {
+    .hl-copy { gap: 4px; padding-top: 8px; padding-bottom: 6px; }
+    .hl-h1 { font-size: 34px; }
+    .hl-sub { font-size: 16px; line-height: 1.4; }
+    .hl-proof { display: none; }
+    .hl-tag { top: var(--s-2); padding: 6px var(--s-2) 6px var(--s-3); }
+  }
+
+  /* The opening (§4.2): by itself at first paint, ≤ 1 s, once per session (html.seen skips it). Then nothing moves. */
+  html.js:not(.seen) .hl-h1 .w { animation: hl-rise 600ms var(--ease-out) both; animation-delay: calc(var(--i) * 50ms); }
+  html.js:not(.seen) .hl-lane__y { animation: hl-draw-y 900ms var(--ease-inout) 100ms both; }
+
+  @media (min-width: 768px) {
+    html.js .hero-lane .lane-stage { display: grid; grid-template-columns: 1fr; max-width: none; align-items: stretch; }
+    html.js .hero-lane .lane-floor, html.js .hero-lane .lane-track { display: block; }
+    html.js .hero-lane .lane-hero { grid-column: auto; grid-row: auto; max-height: none; overflow: visible; }
+    html.js .hero-lane .lane-hero .hl-photo { height: 100%; }
+    html.js .hero-lane .lane-cross { padding-inline: 0; }
+    html.js .hero-lane .lane-cross__tile img { aspect-ratio: 1; }
+    /* The copy box is the whole stage (so the L-shaped lane line can reach the photo); only the text takes taps.
+       The stage starts under the header (lane.css --hdr-h): the copy is centred in what the first screen shows below
+       it, and never above 44 px under the header, where the L's horizontal run (24 px) passes. The photo's box
+       (--photo-left, --photo-top) comes from lane.css. */
+    html.js .hero-lane .lane-copy {
+      width: auto; margin: 0; align-self: stretch; pointer-events: none;
+      display: grid; align-items: safe center; padding-top: calc(var(--hdr-h) + 44px); padding-bottom: 0;
+    }
+    /* The copy never reaches the photo: it ends ≥ 40 px before the photo's left edge at every width. */
+    html.js .hl-copy { pointer-events: auto; width: min(560px, calc(var(--photo-left) - var(--copy-left) - 40px)); margin-left: var(--copy-left); padding: 0; }
+    /* The L: along under the header to the column gutter, then down to the photo's corner. */
+    html.js .hl-lane__x { display: block; position: absolute; top: calc(var(--hdr-h) + 24px); left: var(--copy-left); width: calc(var(--photo-left) - var(--copy-left)); height: 2px; background: var(--lane-dash-x); }
+    html.js .hl-lane__y { display: block; left: calc(var(--photo-left) - 2px); top: calc(var(--hdr-h) + 24px); bottom: auto; height: calc(var(--photo-top) - var(--hdr-h) - 24px); }
+    /* A landscape crop on short screens keeps the box's front corner and the spoon (the open lid's far bar gives way). */
+    html.js .hero-lane .lane-hero img { object-position: 50% 80%; }
+    html.js:not(.seen) .hl-lane__x { animation: hl-draw-x 350ms var(--ease-inout) 100ms both; }
+    html.js:not(.seen) .hl-lane__y { animation: hl-draw-y 550ms var(--ease-inout) 450ms both; }
+  }
+  /* Short desktops: tighter gaps so the copy (now ≥ 40 px clear of the photo, so narrower) still ends inside the screen. */
+  @media (min-width: 768px) and (max-height: 860px) {
+    html.js .hl-copy { gap: 12px; }
+    html.js .hl-trust .trust__i { padding-block: 4px; }
+  }
+  @media (min-width: 1024px) and (max-height: 760px) {
+    html.js .hl-h1 { font-size: clamp(44px, min(5.2vw, 8.4svh), 84px); }
+  }
+  /* 768–1023: the copy column is narrow beside the photo, so the H1 steps down. Portrait: the end grid is 2 × 3. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    html.js .hl-h1 { font-size: 38px; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+    html.js .hl-cross__g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+@keyframes hl-rise { from { opacity: 0; transform: translateY(.5em); } }
+@keyframes hl-draw-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hl-draw-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

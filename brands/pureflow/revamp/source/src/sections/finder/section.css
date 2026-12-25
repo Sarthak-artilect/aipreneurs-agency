@@ -1,0 +1,49 @@
+/* Quiz tiles with packshots (section.js). Phones: 2 × 2; 768 px and up: four across. Each tile is a subgrid of six rows
+   (packshot / question / quote / link / per-strip / price), so a missing row is a matching blank row in its neighbour. */
+.fy { position: relative; z-index: 1; }
+.fy__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+.fy__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.fy__chip {
+  position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--s-1); min-width: 0;
+  padding: var(--s-1) var(--s-1) var(--s-3); background: var(--wall); border-top: 3px solid var(--flow); border-radius: var(--radius-card);
+  transition: background-color var(--t-base) var(--ease-out);
+}
+.fy__chip > :not(.fy__media) { margin-inline: 5px; min-width: 0; }
+.fy__media { grid-row: 1; position: relative; aspect-ratio: 1.1; overflow: hidden; border-radius: 2px; background: var(--card-surface, var(--wall)); margin-bottom: var(--s-1); }
+.fy__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fy__media .mcard__add { position: absolute; right: 6px; bottom: 6px; }
+.fy__qq { grid-row: 2; align-self: end; font-size: var(--fs-sm); color: var(--ink-2); }
+.fy__need { grid-row: 3; font: 800 var(--fs-sm)/1.2 var(--display); font-variation-settings: "wdth" 90; color: var(--ink); text-wrap: balance; }
+.fy__to { grid-row: 4; display: flex; gap: var(--s-2); align-items: baseline; margin-top: var(--s-1); font: 700 var(--fs-sm)/1.3 var(--body); letter-spacing: .01em; }
+.fy__arrow { color: var(--tide); }
+.fy__link { color: var(--ink); overflow-wrap: anywhere; padding-block: 4px; }
+.fy__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-card); }
+.fy__link:focus-visible { outline: none; }
+.fy__chip:has(.fy__link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.fy__unit { grid-row: 5; color: var(--ink-2); }
+.fy__unit, .fy__rev { font-size: var(--fs-sm); line-height: 1.3; white-space: nowrap; font-stretch: 87.5%; }
+.fy__foot { grid-row: 6; align-self: end; }
+.fy__buy { display: grid; gap: 2px; min-width: 0; }
+.fy__price { display: flex; align-items: baseline; gap: 2px var(--s-2); white-space: nowrap; }
+.fy__rev { color: var(--ink-2); }
+.fy__sold { position: absolute; right: 8px; bottom: 8px; color: var(--ink-2); }
+.fy__more { margin-top: var(--s-5); }
+@media (hover: hover) and (pointer: fine) {
+  .fy__chip:hover { background: var(--flow); }
+  .fy__chip:hover .fy__arrow, .fy__chip:hover .fy__qq, .fy__chip:hover .fy__rev, .fy__chip:hover .fy__unit, .fy__chip:hover .t-strike, .fy__chip:hover .card__from { color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { .fy__chip { transition: none; } }
+/* Phones: the Pro and Junior packs fill the frame from their bottom edge (no empty cyan above half a pouch); the
+   section starts 24 px under the hero so its heading is on the first screen. */
+@media (max-width: 767px) {
+  #app > .section.fy { margin-top: 24px; }
+  .fy__chip[data-handle="pureflow-nasal-strips"] .fy__media img, .fy__chip[data-handle="pureflow-junior-nasal-strips"] .fy__media img { object-fit: cover; object-position: 50% 100%; }
+}
+@media (min-width: 768px) {
+  .fy__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .fy__chip { padding: var(--s-3) var(--s-3) var(--s-4); }
+  .fy__media { aspect-ratio: 1; }
+  .fy__need { font-size: var(--fs-h4); }
+  .fy__to { font-size: var(--fs-base); }
+}
+.fy .fy__unit, .fy .fy__rev { font-stretch: 75%; letter-spacing: 0; }

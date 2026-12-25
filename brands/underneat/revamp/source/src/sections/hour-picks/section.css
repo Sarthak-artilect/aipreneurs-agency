@@ -1,0 +1,15 @@
+/* 9 AM / 9 PM picks (§4.4). Toggle above a snap rail; the whole stage crossfades in place. */
+.hour__head { align-items: end; margin-bottom: var(--s-5); }
+.hour__toggle { display: inline-flex; gap: var(--s-2); padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--line); }
+.hour__btn { border-color: transparent; font-family: var(--display); font-variation-settings: var(--display-vs); font-size: var(--fs-base); letter-spacing: 0.02em; }
+.hour__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--metal); }
+.hour__dot--pm { background: var(--night); box-shadow: 0 0 0 1px var(--sand); }
+.hour__line { max-width: 72ch; margin-bottom: var(--s-6); color: var(--ink-soft); }
+@media (max-width: 767px) {
+  .hour__head { margin-bottom: var(--s-4); }
+  .hour__line { margin-bottom: var(--s-4); }
+}
+.hour__rail { --rail-col: 70%; padding-bottom: var(--s-2); }
+@media (min-width: 768px) { .hour__rail { --rail-col: 38%; } }
+@media (min-width: 1100px) { .hour__rail { --rail-col: calc((100% - 3 * var(--s-5)) / 4.3); } }
+.hour__all { margin-top: var(--s-5); }

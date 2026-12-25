@@ -1,0 +1,3 @@
+/* PDP sticky buy: the phone split bar and the desktop label strip are styled in styles/components.css (.sbar, .pstrip).
+   This wrapper has no box of its own. */
+.pdp-sticky { display: contents; }

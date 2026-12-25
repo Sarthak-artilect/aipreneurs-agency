@@ -1,0 +1,150 @@
+# What the crawl could not establish — https://underneat.in
+
+Everything here must be supplied by the client or left as a visible placeholder. Never fill it with invented facts.
+
+- **High · Product copy** — 3 of 66 products have little or no description.
+  <details><summary>3 refs</summary>
+
+  - https://underneat.in/products/🎁-round-nipple-pasties-cotton-medical-grade-adhesive-full-coverage-breathable-invisible-pair-of-5-beige-m-5
+  - https://underneat.in/products/undernear-club-membership
+  - https://underneat.in/products/🎁-round-nipple-pasties-cotton-medical-grade-adhesive-full-coverage-breathable-invisible-pair-of-5-beige-l-5
+  </details>
+- **High · Product facts** — 65 products state no material. Do not invent materials; ask the client.
+  <details><summary>65 refs</summary>
+
+  - https://underneat.in/products/anti-chefing-gym-leggings
+  - https://underneat.in/products/high-waist-tummy-tucker-shorts-black
+  - https://underneat.in/products/strapless-butt-lifting-bodysuit-beige
+  - https://underneat.in/products/🎁-round-nipple-pasties-cotton-medical-grade-adhesive-full-coverage-breathable-invisible-pair-of-5-beige-m-5
+  - https://underneat.in/products/all-way-motion-medium-impact-sports-bra
+  - https://underneat.in/products/all-day-high-rise-brief
+  - https://underneat.in/products/every-day-comfort-bamboo-bralette
+  - https://underneat.in/products/all-day-comfort-camisole
+  - https://underneat.in/products/high-waisted-briefs
+  - https://underneat.in/products/all-day-comfort-bamboo-slip-on-bra
+  - https://underneat.in/products/all-day-comfort-boy-shorts-1
+  - https://underneat.in/products/bandeau-no-slip-non-padded-wireless-seamless-tube-bra
+  - https://underneat.in/products/anti-sweat-resusable-comma-lift-covers
+  - https://underneat.in/products/everyday-support-jelly-bra
+  - https://underneat.in/products/everyday-t-shirt-jelly-bra
+  - https://underneat.in/products/everyday-comfort-jelly-bra
+  - https://underneat.in/products/soft-coverage-t-shirt-bra
+  - https://underneat.in/products/perfect-coverage-bra
+  - https://underneat.in/products/anti-sweat-resusable-bunny-lift-covers
+  - https://underneat.in/products/high-waisted-tummy-tucker-briefs
+  - https://underneat.in/products/undernear-club-membership
+  - https://underneat.in/products/🎁-round-nipple-pasties-cotton-medical-grade-adhesive-full-coverage-breathable-invisible-pair-of-5-beige-l-5
+  - https://underneat.in/products/long-sleeve-shapewear
+  - https://underneat.in/products/short-sleeve-shapwear
+  - https://underneat.in/products/butt-padded-shorts
+  - https://underneat.in/products/hip-dip-shapewear-shorts
+  - https://underneat.in/products/bunny-ups
+  - https://underneat.in/products/reusable-lift-nipple-cover-bunny-ups
+  - https://underneat.in/products/every-day-high-waisted-briefs
+  - https://underneat.in/products/all-day-comfort-boy-shorts
+  - https://underneat.in/products/fashion-tape
+  - https://underneat.in/products/backless-butt-lifting-bodysuit
+  - https://underneat.in/products/strapless-brief-bodysuit
+  - https://underneat.in/products/front-zip-brief-bodysuit
+  - https://underneat.in/products/saree-shapewear
+  - https://underneat.in/products/petal-pasties-tape
+  - https://underneat.in/products/tear-drop-tape
+  - https://underneat.in/products/round-pasties-tape
+  - https://underneat.in/products/everyday-t-shirt-bra
+  - https://underneat.in/products/supportable-adhesive-bra
+  - https://underneat.in/products/bandeau
+  - https://underneat.in/products/all-day-cycling-shorts
+  - https://underneat.in/products/non-adhesive-nipple-pasties
+  - https://underneat.in/products/skin-fit-bodycon-dress
+  - https://underneat.in/products/all-day-hold-strapless-bra
+  - https://underneat.in/products/butt-padded-short-back
+  - https://underneat.in/products/open-bust-lifting-bodysuit
+  - https://underneat.in/products/front-zip-thong-bodysuit
+  - https://underneat.in/products/body-tape
+  - https://underneat.in/products/padded-all-day-bra
+  - https://underneat.in/products/adhesive-nipple-covers
+  - https://underneat.in/products/crossover-bralette
+  - https://underneat.in/products/underwire-push-up-bra
+  - https://underneat.in/products/minimizer-bra
+  - https://underneat.in/products/wireless-support-bra
+  - https://underneat.in/products/wireless-shaping-bra
+  - https://underneat.in/products/mid-waist-butt-lifting-shorts
+  - https://underneat.in/products/strapless-butt-lifting-bodysuit
+  - https://underneat.in/products/brief-bodysuit
+  - https://underneat.in/products/mid-thigh-bodysuit
+  </details>
+- **Medium · Product facts** — 64 products state no dimensions or size.
+  <details><summary>64 refs</summary>
+
+  - https://underneat.in/products/anti-chefing-gym-leggings
+  - https://underneat.in/products/high-waist-tummy-tucker-shorts-black
+  - https://underneat.in/products/strapless-butt-lifting-bodysuit-beige
+  - https://underneat.in/products/🎁-round-nipple-pasties-cotton-medical-grade-adhesive-full-coverage-breathable-invisible-pair-of-5-beige-m-5
+  - https://underneat.in/products/all-way-motion-medium-impact-sports-bra
+  - https://underneat.in/products/all-day-high-rise-brief
+  - https://underneat.in/products/every-day-comfort-bamboo-bralette
+  - https://underneat.in/products/all-day-comfort-camisole
+  - https://underneat.in/products/high-waisted-briefs
+  - https://underneat.in/products/all-day-comfort-bamboo-slip-on-bra
+  - https://underneat.in/products/bandeau-no-slip-non-padded-wireless-seamless-tube-bra
+  - https://underneat.in/products/anti-sweat-resusable-comma-lift-covers
+  - https://underneat.in/products/everyday-support-jelly-bra
+  - https://underneat.in/products/everyday-t-shirt-jelly-bra
+  - https://underneat.in/products/everyday-comfort-jelly-bra
+  - https://underneat.in/products/soft-coverage-t-shirt-bra
+  - https://underneat.in/products/perfect-coverage-bra
+  - https://underneat.in/products/anti-sweat-resusable-bunny-lift-covers
+  - https://underneat.in/products/high-waisted-tummy-tucker-briefs
+  - https://underneat.in/products/undernear-club-membership
+  - https://underneat.in/products/🎁-round-nipple-pasties-cotton-medical-grade-adhesive-full-coverage-breathable-invisible-pair-of-5-beige-l-5
+  - https://underneat.in/products/long-sleeve-shapewear
+  - https://underneat.in/products/short-sleeve-shapwear
+  - https://underneat.in/products/butt-padded-shorts
+  - https://underneat.in/products/hip-dip-shapewear-shorts
+  - https://underneat.in/products/bunny-ups
+  - https://underneat.in/products/reusable-lift-nipple-cover-bunny-ups
+  - https://underneat.in/products/every-day-high-waisted-briefs
+  - https://underneat.in/products/fashion-tape
+  - https://underneat.in/products/backless-butt-lifting-bodysuit
+  - https://underneat.in/products/strapless-brief-bodysuit
+  - https://underneat.in/products/front-zip-brief-bodysuit
+  - https://underneat.in/products/saree-shapewear
+  - https://underneat.in/products/petal-pasties-tape
+  - https://underneat.in/products/tear-drop-tape
+  - https://underneat.in/products/round-pasties-tape
+  - https://underneat.in/products/everyday-t-shirt-bra
+  - https://underneat.in/products/supportable-adhesive-bra
+  - https://underneat.in/products/bandeau
+  - https://underneat.in/products/all-day-cycling-shorts
+  - https://underneat.in/products/non-adhesive-nipple-pasties
+  - https://underneat.in/products/skin-fit-bodycon-dress
+  - https://underneat.in/products/all-day-hold-strapless-bra
+  - https://underneat.in/products/sculpt-fit-padded-shorts
+  - https://underneat.in/products/butt-padded-short-back
+  - https://underneat.in/products/open-bust-lifting-bodysuit
+  - https://underneat.in/products/front-zip-thong-bodysuit
+  - https://underneat.in/products/body-tape
+  - https://underneat.in/products/padded-all-day-bra
+  - https://underneat.in/products/adhesive-nipple-covers
+  - https://underneat.in/products/crossover-bralette
+  - https://underneat.in/products/underwire-push-up-bra
+  - https://underneat.in/products/minimizer-bra
+  - https://underneat.in/products/wireless-support-bra
+  - https://underneat.in/products/wireless-shaping-bra
+  - https://underneat.in/products/mid-waist-butt-lifting-shorts
+  - https://underneat.in/products/strapless-butt-lifting-bodysuit
+  - https://underneat.in/products/brief-bodysuit
+  - https://underneat.in/products/mid-thigh-bodysuit
+  - https://underneat.in/products/high-waist-tummy-tucker-shorts
+  </details>
+- **Low · Accessibility** — 953 product images have no alt text.
+- **Info · Not collected** — Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client.
+- **Info · Catalogue (added by hand)** — 3 items cost ₹0 and are not real products: two free-gift nipple-pasty variants (handles start with `🎁-round-nipple-pasties`) and `undernear-club-membership`. Keep them out of grids, counts and price ranges. The real price range is ₹499–₹3,475.
+- **Info · Product facts (added by hand)** — Materials, care, returns and manufacturing details are in the product page HTML (`content/products__*.md`, 12 pages fetched), not in `products.json`. Example: the Strapless Butt Lifting Bodysuit page lists a care guide and a return window. For the other 54 products, treat materials as unknown.
+- **Info · Ratings (added by hand)** — Star ratings and review counts appear on the live site through the Nector reviews app (e.g. "4.7 (2708)" in `content/home.md`). They may be quoted only verbatim from `source/`.
+- **Med · Client question (added by hand)** — Long Sleeve Bodysuit (`long-sleeve-shapewear`) and Short Sleeve Bodysuit (`short-sleeve-shapwear`) carry the `Returnable-Items` tag in `products.json`, but the returns policy lists only Bras, Saree Shapewear and Bodycon Dress as returnable and says "Bodysuits & brief bodysuits" cannot be returned. Which is correct? The preview follows the written policy until the client confirms.
+- **Info · Stock (added by hand)** — Per-size availability in `products.json` is a crawl snapshot; on the live store stock is live data. The preview size sheet marks a size "Sold out" only when every variant of that size was `available: false` in the snapshot.
+- **Med · Client question (added by hand)** — Live PDP names both Sensil® and Airflow+; which is correct? On `strapless-butt-lifting-bodysuit` the FAQ "Do we need to wear a bra or underwear under this?" says "This product is made with Sensil® yarn", while "What fabric is it made of?" says "Airflow+ yarn powers this strapless butt lifting bodysuit". The preview shows only the Airflow+ line (matching the product's Airflow+ tag) until the client confirms.
+- **Low · Client question (added by hand)** — Two PIN codes for the same Gurugram address. The `strapless-butt-lifting-bodysuit` PDP "Manufacturing details" says "…Sector 20, Gurugram, Haryana 122022", while the Contact Us page (`content/pages__contact-us.md`, "PIN Code: 122016") and the Privacy Policy ("…Gurugram, Haryana 122016") give 122016, the PIN the footer uses (`preview/src/lib/brand.js` contact.address). Which PIN code is correct? The preview quotes both word for word until the client confirms.
+- **Med · Client question (added by hand)** — Shipping wording conflicts. Shipping policy (`content/pages__shipping-policy.md`): "Free shipping on all orders above ₹999" and delivery "7–8 business days from the date of dispatch". PDP Shipping tab (`content/products__*.md`): "free shipping on domestic orders over ₹1000", processing 1–4 business days, delivery 2–4 days. Which is current? The preview quotes the policy page until the client confirms.
+- **Med · Client question (added by hand)** — The founder band uses `assets/web/brand/home-image-8.webp`, served live as `Kusha_JPG.jpg`. The identification rests on the filename only. Confirm it is Kusha Kapila and cleared for use.

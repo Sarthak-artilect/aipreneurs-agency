@@ -1,0 +1,49 @@
+/* Shell footer: navy, gold logo. 324 px on a phone at load (cap 338): 24 pad · logo 28 · 8 · two 44 px pills · 8 · three 44 px tabs · 8 · 44 px disclosure · 8 · DTCM line (3 lines at 14/20) · payment tag · 24 pad. */
+#footer-root, .shell-foot { display: contents; }
+.site-footer { background: var(--black); color: var(--linen); padding-block: 20px; }
+.site-footer a:hover { color: var(--gold); }
+.site-footer__in { display: grid; gap: 8px; }
+.f-top { display: grid; gap: 8px; }
+.f-logo { display: flex; align-items: center; min-height: 44px; }
+.f-logo img { width: 84px; height: auto; }
+.f-contact { display: flex; flex-wrap: wrap; gap: 8px; }
+.f-pill { display: inline-flex; white-space: nowrap; align-items: center; min-height: 44px; padding: 0 var(--s-4); border: 1px solid color-mix(in oklab, var(--linen) 32%, transparent); border-radius: var(--radius-pill); font: 560 14px/1 var(--body); font-stretch: 94%; }
+.f-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.f-tab { min-height: 44px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--linen) 10%, transparent); font: 600 14px/1 var(--body); font-stretch: 94%; }
+.f-tab[aria-expanded="true"] { background: var(--gold); color: var(--black); }
+.f-list { padding: 4px 0; }
+.f-list ul { margin: 0; padding: 0; }
+.f-h { display: none; font: 600 14px/1 var(--body); font-stretch: 94%; color: var(--gold); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.f-a { display: flex; align-items: center; min-height: 44px; font: 400 14px/1.3 var(--body); }
+.f-a .ext { color: var(--gold); }
+.f-open__s { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border: 1px dashed var(--gold); border-radius: 12px; font: 560 14px/1.2 var(--body); font-stretch: 94%; cursor: pointer; list-style: none; }
+.f-open__s::-webkit-details-marker { display: none; }
+.f-open__s::after { content: "+"; margin-left: auto; padding-left: 12px; font-size: 20px; }
+.f-open[open] .f-open__s::after { content: "−"; }
+.f-open__l { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; font: 400 14px/1.4 var(--body); }
+.f-legal { font: 400 14px/20px var(--body); color: color-mix(in oklab, var(--linen) 86%, transparent); }
+.f-pay { font-size: 14px; line-height: 20px; }
+.f-pay .needs-input { color: var(--gold); text-decoration-color: var(--gold); }
+html:not(.consent-done) .site-footer { padding-bottom: calc(20px + var(--consent-h)); }
+@media (min-width: 768px) {
+  .site-footer { padding-block: 40px; }
+  .site-footer__in { grid-template-columns: minmax(200px, 1fr) 3fr; gap: 24px 48px; align-items: start; }
+  .f-top { grid-row: span 2; }
+  .f-tabs { display: none; }
+  .f-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .f-list[hidden] { display: block; }
+  .f-h { display: block; }
+  .f-open, .f-legal, .f-pay { grid-column: 2; }
+  .f-a { min-height: 34px; }
+}
+
+/* Consent: linen, top hairline, 64 px at most, at the foot. Never over a price, the dates or Reserve (the Reserve bar stacks above it). */
+.consent { position: fixed; inset: auto 0 0 0; z-index: var(--z-consent); height: var(--consent-h); background: var(--linen); border-top: 1px solid var(--line); transition: transform var(--t-fast) var(--ease-out); }
+html.consent-done .consent { transform: translateY(100%); visibility: hidden; transition: transform var(--t-fast) var(--ease-out), visibility 0s var(--t-fast); }
+.consent__in { display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 100%; padding-block: 0; }
+.consent__t { flex: 1; min-width: 0; font: 400 14px/18px var(--body); }
+.consent__a { display: inline-block; padding: 15px 0; margin: -15px 0; text-decoration: underline; text-underline-offset: .2em; }
+.consent__b { min-height: 44px; padding: 0 12px; border: 1px solid var(--black); border-radius: var(--radius-pill); font: 600 14px/1 var(--body); font-stretch: 94%; white-space: nowrap; }
+.consent__b--ok { background: var(--black); color: var(--linen); }
+@media (min-width: 768px) { .consent__in { justify-content: center; } .consent__t { flex: none; margin-right: 16px; } }
+@media (prefers-reduced-motion: reduce) { .consent { transition: none !important; } }

@@ -1,0 +1,59 @@
+{
+  "origin": "https://kritikakhuranajewels.in",
+  "slug": "kritika-khurana-jewels",
+  "platform": "shopify",
+  "started": "2026-10-24T19:55:49.419Z",
+  "finished": "2026-10-24T19:57:19.105Z",
+  "requests": 60,
+  "pages": {
+    "discovered": 61,
+    "fetched": 36,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "page": 8,
+      "collection": 12,
+      "blog": 1,
+      "other": 2,
+      "product": 12
+    }
+  },
+  "catalogue": {
+    "products": 36,
+    "collections": [
+      "Bangles (5)",
+      "Bangles (0)",
+      "Earring (17)",
+      "Home page (31)",
+      "Luna (22)",
+      "Necklace (10)",
+      "New Arrivals (36)",
+      "Pre-order (0)",
+      "Rings (4)",
+      "Set (1)",
+      "Sets (0)",
+      "Solaris (14)"
+    ],
+    "price_range": [
+      950,
+      11450
+    ],
+    "categories": [
+      "Earring",
+      "Necklace",
+      "Ring",
+      "Bangles"
+    ]
+  },
+  "assets": {
+    "product_images": 114,
+    "brand_media": 14,
+    "failed": 0
+  },
+  "gaps": [
+    "Medium: No dedicated About / Our Story page. The only brand story is the Founder's Note on the home page; a fuller story needs client input.",
+    "Medium: 1 products state no dimensions or size.",
+    "Low: 114 product images have no alt text.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "source": "https://kritikakhuranajewels.in/",
+  "header": [
+    {
+      "label": "Kritika Khurana Jewels",
+      "href": "/"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Luna",
+      "href": "/collections/luna"
+    },
+    {
+      "label": "Solaris",
+      "href": "/collections/solaris"
+    },
+    {
+      "label": "Earrings",
+      "href": "/collections/earring"
+    },
+    {
+      "label": "Bangles",
+      "href": "/collections/bangles"
+    },
+    {
+      "label": "Necklace",
+      "href": "/collections/necklace"
+    },
+    {
+      "label": "Rings",
+      "href": "/collections/rings"
+    },
+    {
+      "label": "Cart",
+      "href": "/cart"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Search",
+      "href": "/search"
+    },
+    {
+      "label": "Shipping & Delivery",
+      "href": "/pages/shipping-delivery"
+    },
+    {
+      "label": "Terms & Conditions",
+      "href": "/pages/terms-conditions"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/pages/privacy-policy"
+    },
+    {
+      "label": "Shipping Policy",
+      "href": "/pages/shipping-policy"
+    },
+    {
+      "label": "Exchange & Return Policy",
+      "href": "/pages/exchange-return-policy"
+    },
+    {
+      "label": "FAQ",
+      "href": "/pages/frequently-asked-questions-faq"
+    },
+    {
+      "label": "Evolve Digital",
+      "href": "https://evolvedigital.in/"
+    }
+  ]
+}

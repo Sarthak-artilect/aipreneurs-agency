@@ -1,0 +1,230 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://exclusivelane.com/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058",
+  "mode": "live",
+  "date": "2026-11-21T16:40:47.389Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": false,
+      "text": "no visible <h1>"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price Rs. 999 at 709 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "buy button \"+ Add to cart\" at 1139 px = 1.3 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"BUY NOW Extra 3% Off on Prepaid Orders\""
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "18 tap targets under 44 px, e.g. \"Pause slideshow\" 12x2, \"jdgm-prev-badge__stars\" 90x18, \"51% (34) reviews with 5 star rating\" 88x18"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 4957,
+    "screens": 5.9,
+    "overflow": false,
+    "h1": null,
+    "price": {
+      "text": "Rs. 999",
+      "y": 709,
+      "h": 24,
+      "w": 58
+    },
+    "buyCta": {
+      "text": "+ Add to cart",
+      "tracked": false,
+      "y": 1139,
+      "h": 48,
+      "w": 275
+    },
+    "anyCta": {
+      "text": "+ Add to cart",
+      "y": 1139,
+      "h": 48,
+      "w": 275
+    },
+    "inFirstScreen": {
+      "h1": false,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.3,
+    "smallTargets": {
+      "count": 18,
+      "worst": [
+        {
+          "text": "Pause slideshow",
+          "y": 7,
+          "h": 2,
+          "w": 12
+        },
+        {
+          "text": "jdgm-prev-badge__stars",
+          "y": 689,
+          "h": 18,
+          "w": 90
+        },
+        {
+          "text": "51% (34) reviews with 5 star rating",
+          "y": 2359,
+          "h": 18,
+          "w": 88
+        },
+        {
+          "text": "49% (33) reviews with 4 star rating",
+          "y": 2389,
+          "h": 18,
+          "w": 88
+        },
+        {
+          "text": "0% (0) reviews with 3 star rating",
+          "y": 2419,
+          "h": 18,
+          "w": 88
+        },
+        {
+          "text": "0% (0) reviews with 2 star rating",
+          "y": 2449,
+          "h": 18,
+          "w": 88
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "BUY NOW Extra 3% Off on Prepaid Orders",
+      "h": 70
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 4237,
+    "screens": 4.7,
+    "overflow": false,
+    "h1": {
+      "text": "Spice Box With Spoon In Sheesham Wood",
+      "y": 161,
+      "h": 73,
+      "w": 624
+    },
+    "price": {
+      "text": "Rs. 999",
+      "y": 299,
+      "h": 33,
+      "w": 80
+    },
+    "buyCta": {
+      "text": "+ Add to cart",
+      "tracked": false,
+      "y": 751,
+      "h": 50,
+      "w": 530
+    },
+    "anyCta": {
+      "text": "+ Add to cart",
+      "y": 751,
+      "h": 50,
+      "w": 530
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 16,
+      "worst": [
+        {
+          "text": "Pause slideshow",
+          "y": 6,
+          "h": 2,
+          "w": 12
+        },
+        {
+          "text": "51% (34) reviews with 5 star rating",
+          "y": 1816,
+          "h": 17,
+          "w": 86
+        },
+        {
+          "text": "49% (33) reviews with 4 star rating",
+          "y": 1837,
+          "h": 17,
+          "w": 86
+        },
+        {
+          "text": "0% (0) reviews with 3 star rating",
+          "y": 1858,
+          "h": 17,
+          "w": 86
+        },
+        {
+          "text": "0% (0) reviews with 2 star rating",
+          "y": 1879,
+          "h": 17,
+          "w": 86
+        },
+        {
+          "text": "0% (0) reviews with 1 star rating",
+          "y": 1900,
+          "h": 17,
+          "w": 86
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

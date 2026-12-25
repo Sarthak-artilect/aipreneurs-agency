@@ -1,0 +1,38 @@
+.t1 { padding: 48px 0; background: var(--paper); overflow: clip; }
+.t1__in { display: grid; gap: 22px; }
+.t1__copy { display: grid; gap: 12px; }
+.t1__pts { gap: 10px; font-size: 15px; }
+.t1__pts b { font-weight: 700; color: var(--ink); }
+.t1__vis { position: relative; }
+.t1__crumb { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.t1__list { display: grid; margin: 0; padding: 6px 12px 8px; }
+.t1__list li { display: grid; grid-template-columns: 18px 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.t1__list li:first-child { border-top: 0; }
+@media (max-width: 899px) { .t1__desk .t1__list li:nth-child(n + 6) { display: none; } .t1__list li { grid-template-columns: 20px 32px minmax(0, 1fr) auto; gap: 8px; padding-right: 4px; } }
+.t1__n { font-size: 12px; font-weight: 700; color: var(--ink-soft); text-align: center; }
+.t1__list li:first-child .t1__n { color: var(--brand); }
+.t1__list img:not(.ava) { width: 32px; height: 44px; border-radius: 6px; object-fit: cover; }
+.t1__t { display: grid; gap: 1px; min-width: 0; font-size: 12px; color: var(--ink-soft); }
+.t1__t b { font-size: 13.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t1__t span { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.t1__t span i { font-style: normal; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t1__h { font-style: normal; }
+@media (max-width: 899px) { .t1__h { display: none; } }
+.t1__t .ava { --s: 16px; }
+.t1__phone { display: none; }
+html.motion-ok .t1__desk { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+html.motion-ok .t1__vis.is-on .t1__desk { opacity: 1; transform: none; }
+@media (min-width: 900px) {
+  .t1 { padding: var(--section-y) 0; }
+  .t1__in { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .t1__vis { padding-right: 150px; padding-bottom: 30px; }
+  .t1__desk .t1__list li { padding-right: 76px; }
+  .t1__phone { display: block; position: absolute; right: 0; bottom: 0; width: 220px; padding: 9px; border-radius: 28px; }
+  .t1__phone .phone__screen { border-radius: 20px; }
+  .t1__phone .t1__list li { grid-template-columns: 14px 26px minmax(0, 1fr) auto; gap: 6px; }
+  .t1__phone .t1__list img:not(.ava) { width: 26px; height: 36px; }
+  .t1__phone .t1__t b { font-size: 12px; }
+  .t1__phone .t1__t span { font-size: 10.5px; }
+  html.motion-ok .t1__phone { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease-out) .2s, transform .7s var(--ease-out) .2s; }
+  html.motion-ok .t1__vis.is-on .t1__phone { opacity: 1; transform: none; }
+}

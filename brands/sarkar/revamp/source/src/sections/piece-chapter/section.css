@@ -1,0 +1,56 @@
+/* Four Pieces: each chapter is a dark square in its piece's deep colour. Phone: scene on top, text + ATC below.
+   Desktop: sticky split (scene sticky on one side, text scrolls on the other), sides alternate. */
+.chap { position: relative; border-top: 1px solid color-mix(in oklab, var(--piece-lit) 18%, transparent); }
+.chap__grid { display: grid; }
+.chap__scene { aspect-ratio: 4 / 5; }
+.chap__scene picture, .chap__scene img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.chap__body { display: grid; gap: var(--s-4); align-content: start; padding: var(--s-7) var(--gutter) var(--s-8); }
+.chap__meta { display: flex; align-items: center; gap: var(--s-3); }
+.chap__meta .board-label { color: var(--piece-lit); }
+.chap__title { display: grid; gap: var(--s-3); font-weight: inherit; }
+.chap__name { font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+.chap__trip {
+  font: 300 clamp(36px, 10.4vw, 96px)/.98 var(--display); letter-spacing: -0.015em; text-transform: uppercase;
+  color: var(--piece-lit); transition: font-weight 900ms var(--ease-out);
+}
+.chap__trip.is-set { font-weight: 700; }
+.chap__trip .word { margin-right: .18em; }
+.chap__family { color: var(--ink-soft); }
+.chap__occ { font: 400 12px/1.5 var(--mono); letter-spacing: .06em; color: var(--piece-lit); }
+.chap__smells { max-width: 34ch; }
+.chap__notes { display: grid; border-top: 1px solid var(--line); }
+.chap__notes > div { display: grid; grid-template-columns: 72px 1fr; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.chap__notes dt { font: 500 11px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.chap__notes dd { margin: 0; font: 400 var(--fs-base)/1.45 var(--body); }
+.chap__specs { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; border: 1px solid var(--line); }
+.chap__specs li { display: grid; gap: 6px; padding: var(--s-3); border-left: 1px solid var(--line); font: 400 12px/1.35 var(--mono); }
+.chap__specs li:first-child { border-left: 0; }
+.chap__specs .t-label { font-size: 9.5px; color: var(--ink-soft); }
+.chap__buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); padding-top: var(--s-3); }
+.chap__buy .price__now { color: var(--ink); }
+.chap__atc { flex: 1 1 180px; }
+/* Throne's lit tone is a grey (#C2C2C2) that reads as disabled on ebony: its primary CTA is ivory on ebony instead. */
+.chap[data-piece="throne"] .chap__atc { background: var(--ivory); color: var(--ebony); border: 1px solid var(--ivory); }
+.chap[data-piece="throne"] .chap__atc:hover { background: var(--ebony); color: var(--ivory); }
+.chap__more { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding-block: 14px; }
+
+/* Clip reveal (§4.2): only hidden when JS + motion are on (html.motion-ok, lib/motion initReveals). */
+html.motion-ok .chap [data-reveal="clip"] { opacity: 1; transform: none; clip-path: inset(14% 0 0 0); }
+html.motion-ok .chap [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0); transition: clip-path var(--t-slow) var(--ease-out); }
+html.motion-ok .chap [data-reveal="clip"] img { transform: scale(1.08); transition: transform 1400ms var(--ease-out); }
+html.motion-ok .chap [data-reveal="clip"].is-in img { transform: none; }
+
+@media (min-width: 768px) {
+  .chap__scene { aspect-ratio: 16 / 11; }
+}
+@media (min-width: 1024px) {
+  .chap__grid { grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .chap[data-side="right"] .chap__media { order: 2; }
+  .chap__media { position: relative; }
+  .chap__scene { position: sticky; top: 0; height: 100vh; aspect-ratio: auto; }
+  .chap__body { align-content: center; padding: var(--s-9) clamp(40px, 6vw, 112px); }
+  .chap__trip { font-size: min(5.6vw, 96px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chap__trip { transition: none; }
+}

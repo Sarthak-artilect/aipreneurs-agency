@@ -1,0 +1,156 @@
+/* Three to send (§4.13). Night scheme, real mark white on black with an ember lead edge, one question at a time. */
+.tts {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: auto; display: grid; align-items: center;
+  padding: var(--section-y) var(--gutter);
+  background: var(--bg);
+}
+/* Send sweep: one large ember chevron blade across the whole section (clip set from lib/chevron.js blade()). */
+.tts__sweep {
+  position: absolute; z-index: 5; top: 0; left: 0; height: 100%; width: 0;
+  background: var(--band-2); visibility: hidden; pointer-events: none; will-change: transform;
+}
+/* Ghost chevron (the mark's first polygon) that crosses the section with scroll. */
+.tts__ghost {
+  position: absolute; z-index: -1; top: -10%; left: 0;
+  height: 120%; aspect-ratio: .492;
+  background: linear-gradient(100deg, #0a0a0a 0%, #111 100%);
+  will-change: transform; pointer-events: none;
+}
+
+.tts__grid {
+  width: 100%; max-width: var(--max); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8);
+  align-items: start;
+}
+.tts__side { position: sticky; top: calc(var(--header-h) + var(--s-6)); display: grid; gap: var(--s-5); justify-items: start; }
+
+/* Mark: ghost, ember lead and white fill stacked; each chevron fills by clip-path inset (as the preloader). */
+.tts__mark { position: relative; width: min(26vw, 380px); aspect-ratio: 183.23 / 179.18; overflow: clip; }
+/* Blade that crosses the mark on every Next (lib/chevron.js blade()), landing on the chevron that just filled. */
+.tts__blade {
+  position: absolute; top: 0; left: 0; height: 100%; width: 0; z-index: 2;
+  background: var(--band-2); opacity: 0; pointer-events: none; will-change: transform;
+}
+.tts__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tts__svg--ghost { color: rgb(255 255 255 / .22); }
+.tts__svg--lead { color: var(--band-2); }
+.tts__svg--fill { color: #fff; }
+.tts__svg--lead .mark__c, .tts__svg--fill .mark__c { clip-path: inset(0 100% 0 0); }
+.tts__svg--lead .mark__c { transition: clip-path 520ms var(--ease-inout); }
+.tts__svg--fill .mark__c { transition: clip-path 600ms var(--ease-inout) 80ms; }
+.tts__mark[data-fill="1"] .mark__c--1,
+.tts__mark[data-fill="2"] :is(.mark__c--1, .mark__c--2),
+.tts__mark[data-fill="3"] .mark__c { clip-path: inset(0 0 0 0); }
+/* Before Q1 is answered: chevron 1 carries a whole ember outline (is-cued, after the wipe-in), never a fragment;
+   typing fills it white from the left. */
+.tts__mark.is-cued[data-fill="0"] .tts__svg--lead .mark__c--1 {
+  clip-path: none; fill: color-mix(in srgb, var(--band-2) 18%, transparent);
+  stroke: var(--band-2); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round;
+  transition: none;
+}
+.tts__mark[data-fill="0"] .tts__svg--fill .mark__c--1 { clip-path: inset(0 var(--fill1, 100%) 0 0); transition-duration: 320ms; transition-delay: 0ms; }
+
+.tts__count { font: 500 var(--fs-h4)/1 var(--mono); letter-spacing: .04em; color: #fff; display: flex; align-items: baseline; }
+.tts__count-mask { display: inline-block; overflow: clip; padding-block: .1em; margin-block: -.1em; }
+.tts__count-n { display: inline-block; will-change: transform; }
+.tts__count-of { white-space: pre; }
+.tts__count-of { color: var(--ink-dim); }
+.is-long .tts__count { display: none; }
+
+.tts__main { display: grid; gap: var(--s-5); min-width: 0; }
+.tts__title { font: 600 clamp(36px, 4.4vw, 76px)/.95 var(--display); letter-spacing: -0.025em; max-width: 14ch; }
+.tts__line { color: var(--ink-dim); max-width: 44ch; }
+
+.tts__form { display: grid; gap: var(--s-6); margin-top: var(--s-5); }
+.tts__form[hidden] { display: none; }
+.tts__stage { display: grid; gap: var(--s-8); min-height: 9em; align-content: start; }
+.is-long .tts__stage { min-height: 0; }
+.tts__step { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s-5); }
+.tts__step[hidden] { display: none; }
+.tts__q {
+  display: flex; gap: var(--s-4); align-items: baseline; padding: 0;
+  font: 500 clamp(30px, 3.4vw, 60px)/1.04 var(--display); letter-spacing: -0.015em; text-wrap: balance;
+}
+.tts__qn { font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: .08em; color: var(--metal); flex: none; translate: 0 -.6em; }
+html:not(.js) .tts__qn, .is-long .tts__qn { display: inline; }
+
+.tts__input {
+  width: 100%; min-height: 64px; padding: var(--s-2) 0;
+  background: transparent; border: 0; border-bottom: 2px solid rgb(255 255 255 / .28); border-radius: 0;
+  font: 500 clamp(26px, 2.6vw, 44px)/1.2 var(--display); letter-spacing: -0.01em; color: #fff;
+  caret-color: var(--metal);
+  transition: border-color var(--t-fast) var(--ease-out);
+}
+.tts__field { position: relative; display: block; }
+.tts__input::placeholder { color: var(--ink-dim); opacity: .55; }
+/* Ember caret segment on the underline while the empty field is not focused: the input reads as the next action. */
+.tts__caret {
+  position: absolute; left: 0; bottom: 0; width: clamp(40px, 4vw, 72px); height: 2px;
+  background: var(--band-2); pointer-events: none;
+  animation: tts-caret 1.1s steps(1, end) infinite;
+}
+.tts__input:focus ~ .tts__caret, .tts__input:not(:placeholder-shown) ~ .tts__caret { opacity: 0; animation: none; }
+@keyframes tts-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tts__caret { animation: none; } }
+.tts__input:hover { border-bottom-color: rgb(255 255 255 / .5); }
+.tts__input:focus-visible { outline: none; border-bottom-color: var(--accent-line); box-shadow: 0 2px 0 0 var(--accent-line); }
+.tts__input[aria-invalid="true"] { border-bottom-color: var(--metal); }
+
+.tts__chips { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.tts__chip { position: relative; display: inline-flex; }
+.tts__chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tts__chip span {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--s-5);
+  border: 1px solid rgb(255 255 255 / .3); border-radius: var(--radius-pill);
+  font: 500 var(--fs-lg)/1 var(--body); color: #fff; pointer-events: none;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.tts__chip:hover span { border-color: #fff; }
+.tts__chip input:checked + span { background: var(--metal); border-color: var(--metal); color: var(--on-metal); }
+.tts__chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+.tts__chip:active span { transform: scale(.97); }
+
+.tts__err { color: var(--metal); font: 500 var(--fs-sm)/1.4 var(--body); }
+.tts__err[hidden] { display: none; }
+
+.tts__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.tts__actions [hidden] { display: none; }
+.tts__send, .tts__next { min-height: 56px; padding-inline: var(--s-7); font-size: var(--fs-base); }
+.tts__hint { color: var(--ink-dim); font: 400 var(--fs-sm)/1.3 var(--body); margin-left: var(--s-3); }
+html:not(.js) :is(.tts__back, .tts__next) { display: none; }
+
+.tts__done { display: grid; gap: var(--s-6); margin-top: var(--s-5); }
+.tts__done[hidden] { display: none; }
+.tts__done-line { font: 500 clamp(28px, 3vw, 52px)/1.05 var(--display); letter-spacing: -0.015em; max-width: 18ch; outline: none; }
+.tts__done-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+/* ---- Phone (390 px first): one question per screen, mark 22vw top left, actions sticky above the keyboard ---- */
+@media (max-width: 767px) {
+  .tts { align-items: start; padding-block: calc(var(--s-8) + var(--s-2)) var(--s-8); }
+  .tts__ghost { height: 80%; top: 10%; }
+  .tts__grid { grid-template-columns: 1fr; gap: var(--s-6); }
+  .tts__side { position: static; grid-auto-flow: column; align-items: end; justify-content: start; gap: var(--s-4); }
+  .tts__mark { width: 22vw; }
+  .tts__count { font-size: 20px; }
+  .tts__title { font-size: 10vw; }
+  .tts__stage { min-height: auto; gap: var(--s-7); }
+  .tts__step { gap: var(--s-2); }
+  .tts__form { gap: var(--s-5); }
+  .tts__q { font-size: 8.4vw; flex-direction: column; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .tts__qn { translate: none; }
+  .tts__input { font-size: 7vw; min-height: 56px; }
+  .tts__chip span { min-height: 48px; padding: 0 var(--s-4); font-size: var(--fs-base); }
+  .tts__actions { flex-wrap: nowrap; }
+  .tts__hint { display: none; }
+  /* Sticky above the keyboard only while a text field has focus; otherwise in flow, ~24 px under the field. */
+  .is-stepped:has(.tts__input:focus) .tts__actions {
+    position: sticky; bottom: max(var(--s-3), env(safe-area-inset-bottom)); z-index: 2;
+    padding: var(--s-3); margin-inline: calc(-1 * var(--s-3));
+    background: rgb(0 0 0 / .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: calc(var(--radius-pill) / 1); flex-wrap: nowrap;
+  }
+  .tts__actions .btn { flex: 1 1 auto; white-space: nowrap; padding-inline: var(--s-5); }
+  .tts__actions .tts__back { flex: 0 0 auto; padding-inline: var(--s-4); }
+  .tts__done-actions .btn { width: 100%; }
+}

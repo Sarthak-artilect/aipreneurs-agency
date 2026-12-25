@@ -1,0 +1,71 @@
+{
+ "schema": "gpt-manifest/1",
+ "project_id": "revamp-engine",
+ "current_context": "ctx-20261209T065411Z-c303d1",
+ "consults": [
+  "cons-20261208T111244Z-942552"
+ ],
+ "history": [
+  {
+   "id": "ctx-20261209T065411Z-c303d1",
+   "kind": "context",
+   "sha256": "b66b2e720bf00f1aedd708e9d0232b68cb29ab2892e5665a0d7e22bb2d78e00f",
+   "words": 1430,
+   "published": "2026-12-09T12:25:03+05:30",
+   "handoff_snapshot": "snap-20261209T065352Z-4e7ebf",
+   "topic": null,
+   "file": "gpt/snapshots/ctx-20261209T065411Z-c303d1.md"
+  },
+  {
+   "id": "ctx-20261208T121645Z-4d12bc",
+   "kind": "context",
+   "sha256": "42ebe1fd5a54bbd0079a2aa61dfa51a45b17a83da132ebf1e4bac568309739ae",
+   "words": 1339,
+   "published": "2026-12-08T17:47:35+05:30",
+   "handoff_snapshot": "snap-20261208T121638Z-33e3d6",
+   "topic": null,
+   "file": "gpt/snapshots/ctx-20261208T121645Z-4d12bc.md"
+  },
+  {
+   "id": "cons-20261208T111244Z-942552",
+   "kind": "consult",
+   "sha256": "982622d90d587cc7c363a7e4fccfa0f936251a9f2ec3ceb1e4620bebca85d24c",
+   "words": 1178,
+   "published": "2026-12-08T16:45:16+05:30",
+   "handoff_snapshot": "snap-20261208T104315Z-d78f83",
+   "topic": "Revamp-Engine builder efficiency, generated page execution packages, shared reviewer evidence and targeted revision loops",
+   "file": "gpt/snapshots/cons-20261208T111244Z-942552.md"
+  },
+  {
+   "id": "ctx-20261208T104335Z-ac7f46",
+   "kind": "context",
+   "sha256": "4e4e18cc50e5212962431f137f45b14d8bd1a679195b7ef2d23ff70739a89bda",
+   "words": 1454,
+   "published": "2026-12-08T16:14:35+05:30",
+   "handoff_snapshot": "snap-20261208T104315Z-d78f83",
+   "topic": null,
+   "file": "gpt/snapshots/ctx-20261208T104335Z-ac7f46.md"
+  },
+  {
+   "id": "ctx-20261208T093203Z-8bed5b",
+   "kind": "context",
+   "sha256": "2a87f8605cfb31a22e8612afe8b25b578537757cb9da13d1f8172abc8a955a05",
+   "words": 1457,
+   "published": "2026-12-08T15:02:04+05:30",
+   "handoff_snapshot": null,
+   "topic": null,
+   "file": "gpt/snapshots/ctx-20261208T093203Z-8bed5b.md"
+  },
+  {
+   "id": "ctx-20261208T092946Z-cb5f34",
+   "kind": "context",
+   "sha256": "06c925cfeb994474998621bf51dd3b6d0ace28c58bbe8c4db7afda7a83fe7302",
+   "words": 1447,
+   "published": "2026-12-08T15:01:39+05:30",
+   "handoff_snapshot": null,
+   "topic": null,
+   "file": "gpt/snapshots/ctx-20261208T092946Z-cb5f34.md"
+  }
+ ],
+ "updated": "2026-12-09T12:25:03+05:30"
+}

@@ -1,0 +1,703 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-23T09:31:59.002Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.47,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.47"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "services",
+      "desktop": 2191,
+      "phone": 2065,
+      "desktopVisual": 0.0799,
+      "phoneVisual": 0.0446
+    },
+    {
+      "section": "work",
+      "desktop": 1061,
+      "phone": 1169,
+      "desktopVisual": 0.0909,
+      "phoneVisual": 0.0276
+    },
+    {
+      "section": "three-to-send",
+      "desktop": 948,
+      "phone": 650,
+      "desktopVisual": 0.0421,
+      "phoneVisual": 0.0166
+    },
+    {
+      "section": "process",
+      "desktop": 878,
+      "phone": 947,
+      "desktopVisual": 0.0172,
+      "phoneVisual": 0.0668
+    },
+    {
+      "section": "team",
+      "desktop": 263,
+      "phone": 262,
+      "desktopVisual": 0.091,
+      "phoneVisual": 0.3895
+    },
+    {
+      "section": "book",
+      "desktop": 224,
+      "phone": 331,
+      "desktopVisual": 0.1198,
+      "phoneVisual": 0.1915
+    },
+    {
+      "section": "faq",
+      "desktop": 216,
+      "phone": 207,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "filmSec",
+      "desktop": 156,
+      "phone": 138,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "process__head",
+      "desktop": 143,
+      "phone": 209,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "top",
+      "desktop": 108,
+      "phone": 92,
+      "desktopVisual": 0.8273,
+      "phoneVisual": 0.9986
+    },
+    {
+      "section": "cases__head",
+      "desktop": 70,
+      "phone": 142,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "reel",
+      "desktop": 61,
+      "phone": 87,
+      "desktopVisual": 0.9,
+      "phoneVisual": 0.8291
+    },
+    {
+      "section": "page",
+      "desktop": 50,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "today",
+      "desktop": 43,
+      "phone": 88,
+      "desktopVisual": 0.0002,
+      "phoneVisual": 0.2973
+    },
+    {
+      "section": "plate__top",
+      "desktop": 40,
+      "phone": 55,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hero",
+      "desktop": 21,
+      "phone": 19,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "site-header",
+      "desktop": 14,
+      "phone": 14,
+      "desktopVisual": 0.9437,
+      "phoneVisual": 1
+    },
+    {
+      "section": "sticky-cta",
+      "desktop": 8,
+      "phone": 8,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "site-footer",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0.0685,
+      "phoneVisual": 0.1353
+    },
+    {
+      "section": "header",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0.9297,
+      "phoneVisual": 0
+    },
+    {
+      "section": "menu",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0.2344,
+      "phoneVisual": 1
+    },
+    {
+      "section": "footer",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0.355
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.1262,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "top": 0.1262
+        },
+        "hits": {
+          "three-to-send": 37,
+          "plate__top": 5,
+          "top": 35,
+          "hero": 2
+        }
+      },
+      {
+        "step": 1,
+        "y": 2112,
+        "visual": 0.8273,
+        "perSection": {
+          "site-header": 0.9437,
+          "header": 0.9297,
+          "menu": 0.2344,
+          "top": 0.8273
+        },
+        "hits": {
+          "site-header": 5,
+          "page": 5,
+          "top": 73,
+          "filmSec": 61,
+          "three-to-send": 37,
+          "hero": 19
+        }
+      },
+      {
+        "step": 2,
+        "y": 4224,
+        "visual": 0.0002,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0.0026,
+          "today": 0.0002
+        },
+        "hits": {
+          "sticky-cta": 3,
+          "page": 4,
+          "filmSec": 95,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 3,
+        "y": 6336,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "today": 0
+        },
+        "hits": {
+          "today": 31,
+          "page": 4,
+          "site-header": 3,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 4,
+        "y": 8448,
+        "visual": 0.0292,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0.0026,
+          "team": 0.091,
+          "services": 0.0005
+        },
+        "hits": {
+          "today": 12,
+          "team": 247,
+          "page": 4,
+          "site-header": 3,
+          "sticky-cta": 1,
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 5,
+        "y": 10560,
+        "visual": 0.0799,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "services": 0.0799
+        },
+        "hits": {
+          "services": 926,
+          "page": 4,
+          "team": 16,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 6,
+        "y": 12672,
+        "visual": 0.0755,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "services": 0.0755
+        },
+        "hits": {
+          "services": 1127,
+          "page": 4,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 7,
+        "y": 14784,
+        "visual": 0.0172,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "process": 0.0172
+        },
+        "hits": {
+          "process": 657,
+          "page": 4,
+          "site-header": 3,
+          "services": 133,
+          "process__head": 139,
+          "sticky-cta": 1,
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 8,
+        "y": 16896,
+        "visual": 0.75,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "reel": 0.9,
+          "work": 0.0909
+        },
+        "hits": {
+          "process": 221,
+          "reel": 61,
+          "page": 4,
+          "process__head": 4,
+          "sticky-cta": 1,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 9,
+        "y": 19008,
+        "visual": 0.0104,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "work": 0.0104
+        },
+        "hits": {
+          "work": 606,
+          "page": 4,
+          "sticky-cta": 1,
+          "cases__head": 70,
+          "three-to-send": 37,
+          "services": 5
+        }
+      },
+      {
+        "step": 10,
+        "y": 21120,
+        "visual": 0.0002,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "work": 0.0002
+        },
+        "hits": {
+          "work": 431,
+          "page": 4,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 11,
+        "y": 23232,
+        "visual": 0.0399,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0.2135,
+          "about": 0,
+          "book": 0.1198,
+          "site-footer": 0.0685,
+          "footer": 0
+        },
+        "hits": {
+          "work": 24,
+          "book": 212,
+          "page": 5,
+          "faq": 206,
+          "sticky-cta": 1,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 12,
+        "y": 25344,
+        "visual": 0.0424,
+        "perSection": {
+          "site-header": 0,
+          "header": 0,
+          "menu": 0,
+          "three-to-send": 0.0421,
+          "site-footer": 0.0414,
+          "footer": 0
+        },
+        "hits": {
+          "book": 12,
+          "three-to-send": 504,
+          "page": 4,
+          "faq": 10,
+          "site-footer": 2
+        }
+      }
+    ],
+    "run": {
+      "n": 205,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0111,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "top": 0.0111
+        },
+        "hits": {
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 1,
+        "y": 1885,
+        "visual": 0.9986,
+        "perSection": {
+          "site-header": 1,
+          "menu": 1,
+          "top": 0.9986
+        },
+        "hits": {
+          "site-header": 5,
+          "top": 92,
+          "filmSec": 40,
+          "three-to-send": 37,
+          "hero": 19,
+          "page": 1,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 2,
+        "y": 3769,
+        "visual": 0.145,
+        "perSection": {
+          "site-header": 0.0431,
+          "menu": 0,
+          "top": 0.4847,
+          "today": 0.0139,
+          "sticky-cta": 0.0631
+        },
+        "hits": {
+          "three-to-send": 38,
+          "sticky-cta": 3,
+          "filmSec": 98,
+          "site-header": 3
+        }
+      },
+      {
+        "step": 3,
+        "y": 5654,
+        "visual": 0.2973,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "today": 0.2973,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "today": 60,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 4,
+        "y": 7538,
+        "visual": 0.3895,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "team": 0.3895,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "team": 247,
+          "site-header": 3,
+          "today": 28,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 5,
+        "y": 9423,
+        "visual": 0.0297,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "services": 0.0297,
+          "sticky-cta": 0.0064
+        },
+        "hits": {
+          "sticky-cta": 1,
+          "services": 343,
+          "team": 15,
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 6,
+        "y": 11308,
+        "visual": 0.0446,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0.0585,
+          "services": 0.0446,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "services": 1617,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 7,
+        "y": 13192,
+        "visual": 0.0668,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "process": 0.0668,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "services": 100,
+          "process": 475,
+          "site-header": 3,
+          "process__head": 203,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 8,
+        "y": 15077,
+        "visual": 0.8092,
+        "perSection": {
+          "site-header": 0.0667,
+          "menu": 0.2973,
+          "reel": 0.8291,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "process": 472,
+          "reel": 87,
+          "process__head": 6,
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 9,
+        "y": 16961,
+        "visual": 0.0276,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "work": 0.0276,
+          "sticky-cta": 0.0052
+        },
+        "hits": {
+          "work": 708,
+          "sticky-cta": 1,
+          "cases__head": 142,
+          "services": 5,
+          "three-to-send": 37,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 10,
+        "y": 18846,
+        "visual": 0.0005,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0,
+          "work": 0.0005,
+          "faq": 0,
+          "sticky-cta": 0
+        },
+        "hits": {
+          "work": 457,
+          "three-to-send": 38,
+          "plate__top": 5
+        }
+      },
+      {
+        "step": 11,
+        "y": 20730,
+        "visual": 0.1086,
+        "perSection": {
+          "site-header": 0,
+          "menu": 0.3373,
+          "about": 0,
+          "book": 0.1915,
+          "site-footer": 0.1353,
+          "footer": 0.355
+        },
+        "hits": {
+          "book": 293,
+          "faq": 201,
+          "work": 4,
+          "page": 1,
+          "sticky-cta": 3,
+          "three-to-send": 37
+        }
+      },
+      {
+        "step": 12,
+        "y": 22615,
+        "visual": 0.0097,
+        "perSection": {
+          "site-header": 0.0007,
+          "menu": 0,
+          "three-to-send": 0.0166,
+          "site-footer": 0.0079,
+          "footer": 0
+        },
+        "hits": {
+          "faq": 6,
+          "book": 38,
+          "three-to-send": 204,
+          "site-footer": 2,
+          "plate__top": 15
+        }
+      }
+    ],
+    "run": {
+      "n": 256,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 13,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

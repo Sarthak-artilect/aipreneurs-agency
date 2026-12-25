@@ -1,0 +1,235 @@
+{
+  "source": "https://underneat.in/",
+  "header": [
+    {
+      "label": "BestSellers",
+      "href": "/collections/bestsellers"
+    },
+    {
+      "label": "Jelly Bra",
+      "href": "https://underneat.in/collections/jelly-bra"
+    },
+    {
+      "label": "Backless Bra",
+      "href": "/search?q=Backless+Bra&type=product"
+    },
+    {
+      "label": "Shapewear",
+      "href": "/search?q=Shapewear&type=product"
+    },
+    {
+      "label": "Bodysuit",
+      "href": "/search?q=Bodysuit&type=product"
+    },
+    {
+      "label": "Minimizer Bra",
+      "href": "/search?q=Minimizer+Bra&type=product"
+    },
+    {
+      "label": "4.6 15 Reviews",
+      "href": "#nector-reviews"
+    },
+    {
+      "label": "VIEW PRODUCT",
+      "href": "/products/all-way-motion-medium-impact-sports-bra"
+    },
+    {
+      "label": "4.7 2708 Reviews",
+      "href": "#nector-reviews"
+    },
+    {
+      "label": "VIEW PRODUCT",
+      "href": "/products/strapless-butt-lifting-bodysuit"
+    },
+    {
+      "label": "4.7 1003 Reviews",
+      "href": "#nector-reviews"
+    },
+    {
+      "label": "VIEW PRODUCT",
+      "href": "/products/backless-butt-lifting-bodysuit"
+    },
+    {
+      "label": "4.6 146 Reviews",
+      "href": "#nector-reviews"
+    },
+    {
+      "label": "VIEW PRODUCT",
+      "href": "/products/everyday-support-jelly-bra"
+    },
+    {
+      "label": "Search",
+      "href": "/search"
+    },
+    {
+      "label": "All Products",
+      "href": "/collections/all-products"
+    },
+    {
+      "label": "Bestsellers",
+      "href": "https://underneat.in/collections/bestsellers"
+    },
+    {
+      "label": "All Shapewear",
+      "href": "/collections/shapewear"
+    },
+    {
+      "label": "Kusha's Top Picks",
+      "href": "/collections/kusha-s-top-picks"
+    },
+    {
+      "label": "New Arrivals",
+      "href": "/collections/new-arrival"
+    },
+    {
+      "label": "Collections",
+      "href": "https://underneat.in/collections/all-products"
+    },
+    {
+      "label": "Blogs",
+      "href": "/blogs/shapewear-blogs"
+    },
+    {
+      "label": "Find Your Fit",
+      "href": "https://underneat.in/pages/find-your-fit"
+    },
+    {
+      "label": "Account",
+      "href": "/account"
+    },
+    {
+      "label": "Cart",
+      "href": "/cart"
+    },
+    {
+      "label": "All-Way Motion Medium Impact Sports Bra Rs. 1,499.00",
+      "href": "/products/all-way-motion-medium-impact-sports-bra"
+    },
+    {
+      "label": "Strapless Butt Lifting Bodysuit Rs. 2,199.00",
+      "href": "/products/strapless-butt-lifting-bodysuit"
+    },
+    {
+      "label": "Backless Butt Lifting Bodysuit Rs. 2,199.00",
+      "href": "/products/backless-butt-lifting-bodysuit"
+    },
+    {
+      "label": "Everyday Support Jelly Bra Rs. 1,999.00",
+      "href": "/products/everyday-support-jelly-bra"
+    },
+    {
+      "label": "Body Shaper",
+      "href": "/collections/bodysuit"
+    },
+    {
+      "label": "Bras",
+      "href": "/collections/bra"
+    },
+    {
+      "label": "Jelly Bra",
+      "href": "/collections/jelly-bra"
+    },
+    {
+      "label": "Underwear",
+      "href": "/collections/underwear-shorts"
+    },
+    {
+      "label": "Shaper Shorts",
+      "href": "/collections/shorts"
+    },
+    {
+      "label": "Accessories",
+      "href": "/collections/accessories"
+    },
+    {
+      "label": "Saree Shapewear",
+      "href": "/products/saree-shapewear"
+    },
+    {
+      "label": "Sleepwear/Lounge",
+      "href": "/collections/coolrest"
+    },
+    {
+      "label": "Airflow+",
+      "href": "/collections/airflow"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Privacy Policy",
+      "href": "/pages/privacy-policy"
+    },
+    {
+      "label": "Terms & Conditions",
+      "href": "/pages/terms-conditions"
+    },
+    {
+      "label": "Shipping/Delivery",
+      "href": "/pages/shipping-policy"
+    },
+    {
+      "label": "Returns & Exchange",
+      "href": "/pages/returns-and-exchanges"
+    },
+    {
+      "label": "Equal Opportunities Policy",
+      "href": "/pages/equal-opportunities-policy"
+    },
+    {
+      "label": "Payment Options Policy",
+      "href": "/pages/payment-options-policy"
+    },
+    {
+      "label": "The UnderClub Story",
+      "href": "/pages/about-us"
+    },
+    {
+      "label": "Our Founders",
+      "href": "/pages/our-founders"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/underneat.in"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@underneat_in"
+    },
+    {
+      "label": "WhatsApp",
+      "href": "https://wa.me/7428626444"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/underneat-in/"
+    },
+    {
+      "label": "Raise Return/Exchange",
+      "href": "https://underneat.in/apps/return_prime"
+    },
+    {
+      "label": "Size Guide",
+      "href": "/pages/size-guide"
+    },
+    {
+      "label": "Track Order",
+      "href": "https://underneat.shiprocket.co/"
+    },
+    {
+      "label": "FAQ's",
+      "href": "/pages/faqs"
+    },
+    {
+      "label": "Rewards",
+      "href": "/pages/rewards"
+    },
+    {
+      "label": "Refer & Earn",
+      "href": "/pages/refer-earn"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/pages/contact-us"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+/* Header V2: ruled bar like the pouch's top band. Mobile first (390 px): logo · search · bag · menu; the announcement
+   is a bar on phones and a right-side mono line from 1024 px. The five pouch worlds are filled 14 px dots in a pill. */
+#header-root {
+  position: sticky; top: 0; z-index: var(--z-nav);
+  transition: transform var(--t-base) var(--ease-out);
+  view-transition-name: site-header;
+}
+#header-root.is-hidden { transform: translateY(calc(-100% + 0px)); }
+@media (prefers-reduced-motion: reduce) { #header-root { transition: none; } }
+
+.site-header { background: var(--bg); color: var(--ink); border-bottom: var(--rule); transition: background-color var(--t-base) var(--ease-inout); }
+
+.announce { background: var(--label-ink); color: var(--paper); text-align: center; }
+.announce__link {
+  display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--gutter); /* 44 px tap target (CRO W2) */
+  font: 400 var(--fs-xs)/1.2 var(--mono); letter-spacing: 0.02em;
+}
+.announce__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.announce .out, .announce .fn { display: none; }
+.hbar__announce { display: none; }
+
+.hbar__inner { display: flex; align-items: center; gap: var(--s-2); height: var(--header-h); }
+.hbar__logo { flex: none; display: block; box-sizing: border-box; width: 44px; height: 44px; padding: 4px; margin-left: -4px; } /* 36 px logo in a 44 x 44 tap target */
+.hbar__logo img { width: 100%; height: 100%; object-fit: contain; }
+.hbar__actions { margin-left: auto; display: flex; align-items: center; gap: 0; }
+
+.icon-btn {
+  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; color: var(--ink);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:active { transform: translateY(1px); }
+.hbar__account { display: none; }
+.hbar__count {
+  position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px;
+  display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 600; line-height: 1;
+  background: var(--label-ink); color: var(--paper);
+}
+.hbar__count[hidden] { display: none; }
+
+/* Pouch worlds (§4.2): five filled 14 px dots in a ruled pill; the current one carries an ink ring. */
+.dots { display: inline-flex; align-items: center; gap: 2px; padding: 0 6px; border: var(--rule); border-radius: var(--radius-pill); background: var(--paper); }
+.dot { position: relative; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.dot::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--label-ink) 30%, transparent); transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out); }
+.dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--label-ink); }
+.dot:hover::before { transform: scale(1.15); }
+.dot:active::before { transform: scale(0.95); }
+.dots--bar { display: none; }
+.dots--sheet { padding: 4px 8px; }
+.dots--sheet .dot { width: 44px; height: 44px; }
+.dots--sheet .dot::before { width: 20px; height: 20px; }
+
+/* Desktop nav (>= 1024 px) */
+.hnav { display: none; }
+.hnav__list { display: flex; align-items: stretch; height: 100%; }
+.hnav__item { position: relative; display: flex; }
+.hnav__link, .hnav__trigger {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 var(--s-3); height: var(--header-h);
+  font: 400 var(--fs-xs)/1.2 var(--mono); letter-spacing: 0.01em; white-space: nowrap;
+  background: linear-gradient(var(--label-ink) 0 0) 0 100% / 0 2px no-repeat;
+  transition: background-size var(--t-base) var(--ease-out);
+}
+.hnav__link:hover, .hnav__trigger:hover, .hnav__trigger[aria-expanded="true"], .hnav__link[aria-current="page"] { background-size: 100% 2px; }
+.hnav__link--vote { font-weight: 600; }
+.chev { width: 14px; height: 14px; transition: transform var(--t-fast) var(--ease-out); }
+[aria-expanded="true"] > .chev { transform: rotate(180deg); }
+.out { width: 12px; height: 12px; display: inline-block; margin-left: 4px; vertical-align: -1px; }
+.hnav__panel {
+  position: absolute; top: 100%; left: 0; min-width: 320px; padding: var(--s-2) 0;
+  background: var(--paper); border: var(--rule); margin-top: 1px;
+}
+.hnav__sub { display: block; padding: var(--s-3) var(--s-4); font: 400 var(--fs-sm)/1.3 var(--mono); }
+.hnav__sub:hover, .hnav__sub:focus-visible { background: var(--haze); }
+.hnav__panel li + li { border-top: 1px solid var(--line); }
+
+/* Menu sheet (phones and tablets) */
+.sheet { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.sheet__scrim { position: absolute; inset: 0; background: rgb(17 17 17 / 0.4); opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.sheet__panel {
+  position: absolute; inset: 0 0 0 auto; width: min(100%, 420px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); color: var(--label-ink); border-left: var(--rule);
+  transform: translateX(100%); transition: transform var(--t-base) var(--ease-out);
+  padding: 0 var(--gutter) calc(var(--s-7) + env(safe-area-inset-bottom));
+}
+.sheet.is-open .sheet__scrim { opacity: 1; }
+.sheet.is-open .sheet__panel { transform: none; }
+.sheet__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); border-bottom: var(--rule); position: sticky; top: 0; background: var(--paper); z-index: 1; }
+.sheet__group { padding: var(--s-5) 0; border-bottom: var(--rule); }
+.sheet__h { margin-bottom: var(--s-3); }
+.sheet__list li + li { border-top: 1px solid var(--line); }
+.sheet__link { display: flex; align-items: center; min-height: 48px; font: 400 15px/1.3 var(--mono); }
+.sheet__btn { width: 100%; text-align: left; }
+.sheet__link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.sheet__list--small .sheet__link { min-height: 44px; font-size: var(--fs-sm); }
+.sheet__help { margin-top: var(--s-4); font-size: var(--fs-sm); }
+@media (prefers-reduced-motion: reduce) { .sheet__panel, .sheet__scrim { transition: none; } }
+
+@media (min-width: 1024px) {
+  .hbar__inner { gap: var(--s-2); }
+  .hbar__logo { width: 48px; height: 48px; }
+  .hnav { display: block; height: 100%; margin-left: var(--s-2); min-width: 0; }
+  .hnav__link, .hnav__trigger { padding: 0 var(--s-2); }
+  .hbar__menu { display: none; }
+  .hbar__account { display: inline-grid; }
+  .dots--bar { display: inline-flex; margin-right: var(--s-2); }
+  .sheet { display: none; }
+}
+/* W2 carry-over: at 1024-1599 px the bar had no room ("Vote now" ran into the dot pill at 1440). "Why are whey prices
+   increasing?" (the longest item, verbatim) moves to the top of the "For you" menu there; it returns to the bar at 1600. */
+.hnav__item--whey { display: none; }
+@media (min-width: 1600px) { .hnav__item--whey { display: flex; } .hnav__sub-whey { display: none; } }
+/* The announcement joins the bar as a mono line once the nav, the dots and the icons leave room (>= 1440 px). */
+@media (min-width: 1440px) {
+  .announce { display: none; }
+  .hbar__announce {
+    display: inline-flex; align-items: center; gap: 4px; margin-right: var(--s-2); padding: 0 10px; height: 44px;
+    font-size: var(--fs-xs); white-space: nowrap; background: var(--label-ink); color: var(--paper);
+  }
+  .hbar__announce .out { width: 11px; height: 11px; }
+  .hbar__announce .fn { display: none; }
+  .hbar__announce:hover { text-decoration: underline; text-underline-offset: 3px; }
+}

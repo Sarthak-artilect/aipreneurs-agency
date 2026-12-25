@@ -1,0 +1,6 @@
+/* Recently viewed (session): compact row cards in a swipe rail; hidden while empty. */
+/* Empty (the usual first visit): the band takes no room at all (it left 259 px of blank page on desktop). */
+.rv:has([data-rv][hidden]) { display: none; }
+.rv__in { padding-top: 0; }
+.rv__rail { grid-auto-columns: min(320px, 84%); }
+@media (min-width: 768px) { .rv__rail { grid-auto-columns: calc((100% - 3 * var(--s-5)) / 3.2); } }

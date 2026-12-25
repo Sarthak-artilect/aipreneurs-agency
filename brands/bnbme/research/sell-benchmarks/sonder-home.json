@@ -1,0 +1,366 @@
+{
+  "name": "sonder-home",
+  "type": "home",
+  "url": "https://sonder.com/",
+  "mode": "url",
+  "category": "gifting-home-decor",
+  "storeType": null,
+  "date": "2026-11-28T05:24:01.217Z",
+  "gates": {
+    "firstProductMaxScreens": 1.7,
+    "minCardsFirst3Screens": 4,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 11,
+    "maxNoSellStretchScreens": 1.5,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": false,
+      "text": "no button in the first 6 s",
+      "value": null,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Equinox Hotel New York\", $995) 1.2 screens down (limit 1.7)",
+      "value": 1.2,
+      "limit": 1.7
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "8 products in the first 3 screens (need 4); 8 on the whole page, 0 with quick add",
+      "value": 8,
+      "limit": 4
+    },
+    {
+      "id": "a choice of products",
+      "ok": true,
+      "text": "4th different product 1.2 screens down (limit 3); 2nd at 1.2",
+      "value": 1.2,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": true,
+      "text": "9.5 phone screens long (guide 11; a guide, not a gate)",
+      "value": 9.5,
+      "limit": 11,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": false,
+      "text": "5 screens with no product, no buy button and no sticky buy bar (screens 2 to 7; limit 1.5); a shop button is there; sticky bar \"Stays\" is navigation, not a buy button",
+      "value": 5,
+      "limit": 1.5
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "2 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "rail pictures ready before the swipe",
+      "ok": true,
+      "text": "6 rail cards beside the screen already show their pictures",
+      "value": 0,
+      "limit": 0,
+      "soft": true
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 9.5,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 631,
+      "ctaMs": null,
+      "imageMs": 631,
+      "headline": "That feeling when you wake up after a great night's sleep.",
+      "cta": null
+    },
+    "firstProduct": {
+      "screens": 1.2,
+      "name": "Equinox Hotel New York",
+      "price": "$995",
+      "quickAdd": false
+    },
+    "firstBuy": null,
+    "cards": {
+      "first1": 0,
+      "first3": 8,
+      "first5": 8,
+      "total": 8,
+      "withQuickAdd": 0
+    },
+    "choice": {
+      "second": 1.2,
+      "fourth": 1.2
+    },
+    "images": {
+      "judged": 2,
+      "onTime": 2,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 6,
+      "railHidden": 0
+    },
+    "sellingShare": 14,
+    "readyMs": null,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 5,
+      "from": 2,
+      "to": 7,
+      "bar": "Stays",
+      "shopButtons": 7
+    },
+    "longestNoSellInFlow": {
+      "screens": 5,
+      "from": 2,
+      "to": 7,
+      "bar": "Stays",
+      "shopButtons": 7
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": "Stays",
+    "firstScreen": {
+      "h1": {
+        "text": "That feeling when you wake up after a great night's sleep.",
+        "top": 137
+      },
+      "price": null,
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 2,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 3,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 2,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 17,
+      "scrollY": 7136,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Stays",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

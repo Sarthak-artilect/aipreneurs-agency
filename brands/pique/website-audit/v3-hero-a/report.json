@@ -1,0 +1,740 @@
+{
+  "date": "2026-11-15T22:17:50.332Z",
+  "url": "http://localhost:4393/",
+  "desktop": {
+    "ymap": {
+      "header": [
+        0,
+        72
+      ],
+      "eyebrow": [
+        225,
+        245
+      ],
+      "h1": [
+        261,
+        486
+      ],
+      "sub": [
+        510,
+        566
+      ],
+      "stepCaption": "hidden",
+      "stepBar": [
+        84,
+        134
+      ],
+      "phoneLabel": [
+        154,
+        174
+      ],
+      "phone": [
+        183,
+        797
+      ],
+      "tryRow": [
+        804,
+        871
+      ],
+      "chips": [
+        827,
+        871
+      ],
+      "cta": [
+        598,
+        650
+      ],
+      "more": [
+        662,
+        706
+      ],
+      "dashboard": [
+        184,
+        618
+      ]
+    },
+    "overflow": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "offenders": []
+    },
+    "smallText": [],
+    "tapTargets": [],
+    "handlesAtRest": {
+      "phone": [
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ],
+      "dashboard": [
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ]
+    },
+    "firstCycle": {
+      "heroInView": "at load",
+      "step1At": 884,
+      "typingAt": 1364
+    },
+    "handlesStep1": {
+      "phone": [
+        "@kavya_m",
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ],
+      "dashboard": [
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ]
+    },
+    "whoStep1": {
+      "composer": "K",
+      "posted": "@kavya_m",
+      "chipPressed": null
+    },
+    "banner": {
+      "text": "Here’s the free guide you asked for. Tap below to grab it.",
+      "truncated": false,
+      "lines": 2,
+      "insideScreen": true,
+      "heldMs": 1216
+    },
+    "round3": {
+      "typedAt300_500_900": {
+        "300": "GU",
+        "500": "GUI",
+        "900": "GUIDE"
+      },
+      "chipBeforePressMs": 683,
+      "pressReleasedAfterMs": 365,
+      "openLooksNormalNow": true,
+      "bubbleAfterPushEndMs": 517,
+      "dmFrames": 175,
+      "emptyDmFrames": 0,
+      "underline": "matrix(1, 0, 0, 1, 0, 0)",
+      "labels": {
+        "titles": [
+          "Comment",
+          "Auto-DM",
+          "Result"
+        ],
+        "tryLabel": "Try it: tap a word",
+        "chip": "Guide sent by Pique"
+      },
+      "initials": {
+        "@kavya_m": "K",
+        "@neha.daily": "N",
+        "@ira.n": "I",
+        "@riya.saves": "R",
+        "composer": "K"
+      },
+      "dashMarks": [
+        "@kavya_m:GUIDE:1",
+        "@neha.daily:-:1",
+        "@ira.n:LINK:1",
+        "@riya.saves:GUIDE:0"
+      ]
+    },
+    "tapTargetsStep3": [],
+    "handlesDone": {
+      "phone": [
+        "@kavya_m",
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ],
+      "dashboard": [
+        "@kavya_m",
+        "@neha.daily",
+        "@ira.n"
+      ]
+    },
+    "smallTextDone": [],
+    "guideDone": {
+      "snap": [
+        "1,249",
+        "1,104",
+        "312",
+        "190"
+      ],
+      "step3": "You see their click",
+      "card": "hidden"
+    },
+    "domNodesHero": 258,
+    "link": {
+      "clicks": "190",
+      "pressed": false
+    },
+    "free": {
+      "leads": "313",
+      "reply": true
+    },
+    "clsFullCycle": 0.0003,
+    "domNodesHeroMax": 258,
+    "nomatch": {
+      "plainRow": "No keyword · no DM",
+      "screen": "reel",
+      "steps": [
+        "done: You comment “hello”",
+        "off: No keyword, so no DM",
+        "off: Try GUIDE, LINK or FREE"
+      ],
+      "caption": "3Try GUIDE, LINK or FREE",
+      "dbOpacity": "0.45",
+      "dbRows": [
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ]
+    },
+    "sheetFocus": "js-email",
+    "dataLayer": [
+      "demo_autoplay:guide:",
+      "demo_autoplay:link:",
+      "demo_autoplay:free:",
+      "demo_back",
+      "demo_nomatch",
+      "cta_waitlist_hero"
+    ],
+    "errors": [],
+    "reducedMotion": {
+      "step": "4",
+      "screen": "dm",
+      "steps": [
+        "done",
+        "done",
+        "done"
+      ],
+      "phOpacity": "1",
+      "dbOpacity": "1",
+      "dashTop": "@kavya_m",
+      "snap": [
+        "1,249",
+        "1,104",
+        "312",
+        "190"
+      ],
+      "card": "hidden",
+      "autotyping": false
+    },
+    "reducedMotionErrors": [],
+    "clarity": {
+      "frames": 100,
+      "framesWithOffStepChange": 0,
+      "offStep": [],
+      "maxScreensChangingAtOnce": 2,
+      "garbleOverlaps": 0,
+      "garble": [],
+      "opaqueCovers": {
+        "div.ph__banner over span.ph__time": 2,
+        "div.ph__banner over span.scr__h": 3
+      },
+      "dim": {
+        "step1": {
+          "step": "1",
+          "ph": 1,
+          "db": 0.45,
+          "stack": 1
+        },
+        "step2": {
+          "step": "2",
+          "ph": 1,
+          "db": 0.45,
+          "stack": 1
+        },
+        "step3": {
+          "step": "3",
+          "ph": 0.45,
+          "db": 1,
+          "stack": 1
+        },
+        "done": {
+          "step": "4",
+          "ph": 1,
+          "db": 1,
+          "stack": 1
+        }
+      },
+      "screensSemiTransparent": 0,
+      "chipPressedDuringAutoplay": 0,
+      "composerInitials": [
+        "K"
+      ],
+      "errors": []
+    },
+    "tap": {
+      "postMs": 44,
+      "bubbleShownMs": 1063,
+      "bubbleFullMs": 1113,
+      "errors": []
+    }
+  },
+  "phone": {
+    "ymap": {
+      "header": [
+        0,
+        56
+      ],
+      "eyebrow": [
+        68,
+        88
+      ],
+      "h1": [
+        96,
+        216
+      ],
+      "sub": [
+        226,
+        298
+      ],
+      "stepCaption": [
+        308,
+        332
+      ],
+      "stepBar": "hidden",
+      "phoneLabel": [
+        335,
+        361
+      ],
+      "phone": [
+        348,
+        605
+      ],
+      "tryRow": [
+        615,
+        663
+      ],
+      "chips": [
+        615,
+        663
+      ],
+      "cta": [
+        675,
+        727
+      ],
+      "more": [
+        731,
+        775
+      ],
+      "dashboard": "hidden"
+    },
+    "overflow": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "offenders": []
+    },
+    "smallText": [],
+    "tapTargets": [],
+    "handlesAtRest": {
+      "phone": [
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ],
+      "dashboard": []
+    },
+    "firstCycle": {
+      "heroInView": "at load",
+      "step1At": 821,
+      "typingAt": 1301
+    },
+    "handlesStep1": {
+      "phone": [
+        "@kavya_m",
+        "@neha.daily",
+        "@ira.n"
+      ],
+      "dashboard": []
+    },
+    "whoStep1": {
+      "composer": "K",
+      "posted": "@kavya_m",
+      "chipPressed": null
+    },
+    "banner": {
+      "text": "Here’s the free guide you asked for. Tap below to grab it.",
+      "truncated": false,
+      "lines": 2,
+      "insideScreen": true,
+      "heldMs": 1217
+    },
+    "round3": {
+      "typedAt300_500_900": {
+        "300": "GU",
+        "500": "GUI",
+        "900": "GUIDE"
+      },
+      "chipBeforePressMs": 683,
+      "pressReleasedAfterMs": 365,
+      "openLooksNormalNow": true,
+      "bubbleAfterPushEndMs": 501,
+      "dmFrames": 176,
+      "emptyDmFrames": 0,
+      "underline": "matrix(1, 0, 0, 1, 0, 0)",
+      "labels": {
+        "titles": [
+          "Comment",
+          "Auto-DM",
+          "Result"
+        ],
+        "tryLabel": "Try it: tap a word",
+        "chip": "Guide sent by Pique"
+      },
+      "initials": {
+        "@kavya_m": "K",
+        "@neha.daily": "N",
+        "@ira.n": "I",
+        "@riya.saves": "R",
+        "composer": "K"
+      },
+      "dashMarks": [
+        "@kavya_m:GUIDE:1",
+        "@neha.daily:-:1",
+        "@ira.n:LINK:1",
+        "@riya.saves:GUIDE:0"
+      ],
+      "card": {
+        "bg": "rgb(12, 42, 32)",
+        "plusOne": "24px \"Funnel Display\"",
+        "centerAt": 0.74,
+        "gapToCropBottom": 30,
+        "text": "Your Pique dashboard SAMPLE Link Clicks 189 190 +1"
+      }
+    },
+    "tapTargetsStep3": [],
+    "step3Card": {
+      "bubbleTop": 452,
+      "threadTop": 422,
+      "bubbleFirstLineClear": true,
+      "card": [
+        503,
+        575
+      ],
+      "crop": [
+        16,
+        374,
+        605
+      ],
+      "cardSpansCrop": false,
+      "lastDmItemBottom": 495,
+      "cardClearOfDm": true,
+      "rows": [
+        "Link Clicks 189 190 +1"
+      ],
+      "dmShown": [
+        "dm__in"
+      ]
+    },
+    "handlesDone": {
+      "phone": [
+        "@kavya_m",
+        "@neha.daily",
+        "@ira.n"
+      ],
+      "dashboard": []
+    },
+    "smallTextDone": [],
+    "guideDone": {
+      "snap": [
+        "1,249",
+        "1,104",
+        "312",
+        "190"
+      ],
+      "step3": "You see their click",
+      "card": "Your Pique dashboard SAMPLE Link Clicks 189 190 +1"
+    },
+    "domNodesHero": 258,
+    "link": {
+      "clicks": "190",
+      "pressed": false
+    },
+    "free": {
+      "leads": "313",
+      "reply": true
+    },
+    "clsFullCycle": 0,
+    "domNodesHeroMax": 258,
+    "nomatch": {
+      "plainRow": "No keyword · no DM",
+      "screen": "reel",
+      "steps": [
+        "done: You comment “hello”",
+        "off: No keyword, so no DM",
+        "off: Try GUIDE, LINK or FREE"
+      ],
+      "caption": "3Try GUIDE, LINK or FREE",
+      "dbOpacity": "1",
+      "dbRows": [
+        "@neha.daily",
+        "@ira.n",
+        "@riya.saves"
+      ]
+    },
+    "sheetFocus": "js-email",
+    "dataLayer": [
+      "demo_autoplay:guide:",
+      "demo_autoplay:link:",
+      "demo_autoplay:free:",
+      "demo_back",
+      "demo_nomatch",
+      "cta_waitlist_hero"
+    ],
+    "errors": [],
+    "reducedMotion": {
+      "step": "4",
+      "screen": "dm",
+      "steps": [
+        "done",
+        "done",
+        "done"
+      ],
+      "phOpacity": "1",
+      "dbOpacity": "1",
+      "dashTop": "@kavya_m",
+      "snap": [
+        "1,249",
+        "1,104",
+        "312",
+        "190"
+      ],
+      "card": "Your Pique dashboardSampleLink Clicks189190+1",
+      "autotyping": false
+    },
+    "reducedMotionErrors": [],
+    "clarity": {
+      "frames": 100,
+      "framesWithOffStepChange": 0,
+      "offStep": [],
+      "maxScreensChangingAtOnce": 2,
+      "garbleOverlaps": 0,
+      "garble": [],
+      "opaqueCovers": {
+        "div.ph__banner over span.scr__h": 3,
+        "div.ph__banner over span.scr__cap": 2,
+        "div.ph__banner over span.mark": 4,
+        "div.ph__banner over span.cap-tail": 2,
+        "div.ph__banner over span.cmt__av": 2,
+        "div.ph__banner over span.scr__ctx": 1
+      },
+      "dim": {
+        "step1": {
+          "step": "1",
+          "ph": 1,
+          "db": null,
+          "stack": 1
+        },
+        "step2": {
+          "step": "2",
+          "ph": 1,
+          "db": null,
+          "stack": 1
+        },
+        "step3": {
+          "step": "3",
+          "ph": 0.45,
+          "db": null,
+          "stack": 1
+        },
+        "done": {
+          "step": "4",
+          "ph": 1,
+          "db": null,
+          "stack": 1
+        }
+      },
+      "screensSemiTransparent": 0,
+      "chipPressedDuringAutoplay": 0,
+      "composerInitials": [
+        "K"
+      ],
+      "errors": []
+    },
+    "tap": {
+      "postMs": 43,
+      "bubbleShownMs": 1064,
+      "bubbleFullMs": 1112,
+      "errors": []
+    },
+    "tapCpu4x": {
+      "postMs": 56,
+      "bubbleShownMs": 1076,
+      "bubbleFullMs": 1124,
+      "errors": []
+    }
+  },
+  "extra": {
+    "d1280": {
+      "ymap": {
+        "header": [
+          0,
+          72
+        ],
+        "eyebrow": [
+          177,
+          218
+        ],
+        "h1": [
+          234,
+          434
+        ],
+        "sub": [
+          458,
+          513
+        ],
+        "stepCaption": "hidden",
+        "stepBar": [
+          84,
+          134
+        ],
+        "phoneLabel": [
+          154,
+          174
+        ],
+        "phone": [
+          183,
+          696
+        ],
+        "tryRow": [
+          704,
+          771
+        ],
+        "chips": [
+          727,
+          771
+        ],
+        "cta": [
+          545,
+          597
+        ],
+        "more": [
+          609,
+          653
+        ],
+        "dashboard": [
+          184,
+          618
+        ]
+      },
+      "overflow": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "offenders": []
+      },
+      "smallText": [],
+      "fit": {
+        "stepBarTop": 84,
+        "chipRowBottom": 771,
+        "spare": 29
+      },
+      "errors": []
+    },
+    "se": {
+      "ymap": {
+        "header": [
+          0,
+          56
+        ],
+        "eyebrow": [
+          60,
+          80
+        ],
+        "h1": [
+          84,
+          204
+        ],
+        "sub": [
+          212,
+          279
+        ],
+        "stepCaption": [
+          281,
+          305
+        ],
+        "stepBar": "hidden",
+        "phoneLabel": [
+          306,
+          332
+        ],
+        "phone": [
+          319,
+          516
+        ],
+        "tryRow": [
+          520,
+          564
+        ],
+        "chips": [
+          520,
+          564
+        ],
+        "cta": [
+          570,
+          622
+        ],
+        "more": [
+          626,
+          650
+        ],
+        "dashboard": "hidden"
+      },
+      "overflow": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": []
+      },
+      "smallText": [],
+      "step2": {
+        "bubbleTop": 403,
+        "threadTop": 383,
+        "clearOfFade": true
+      },
+      "step3": {
+        "bubbleTop": 391,
+        "threadTop": 383,
+        "bubbleFirstLineClear": true,
+        "card": [
+          438,
+          510
+        ],
+        "crop": [
+          16,
+          359,
+          516
+        ],
+        "cardSpansCrop": false,
+        "lastDmItemBottom": 434,
+        "cardClearOfDm": true,
+        "rows": [
+          "Link Clicks 189 190 +1"
+        ],
+        "dmShown": [
+          "dm__in"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "weight": {
+    "heroSectionOnly": {
+      "minKB": 20.9,
+      "gzKB": 8.1
+    },
+    "heroSectionWithItsLibs_noGsap": {
+      "minKB": 39,
+      "gzKB": 15.2
+    },
+    "gsapPlusScrollTrigger": {
+      "minKB": 111.6,
+      "gzKB": 44
+    },
+    "wholePageJs_dist": {
+      "minKB": 195.5,
+      "gzKB": 72
+    },
+    "pageJsBeyondGsap_gzKB": 28
+  }
+}

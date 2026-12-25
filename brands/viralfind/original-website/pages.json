@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://viralfind-preview.vercel.app/",
+    "type": "home",
+    "title": "Viralfind: content intelligence for short-form creators",
+    "meta_description": "Find viral Reels in your niche, uncover what makes them stand out, and turn creative patterns into original content ideas.",
+    "canonical": null,
+    "og_title": "Viralfind: go viral, grow faster",
+    "og_image": "https://viralfind-preview.vercel.app/og.jpg",
+    "h1": [],
+    "headings": [],
+    "word_count": 0,
+    "image_count": 0,
+    "images_missing_alt": 0,
+    "structured_data": [],
+    "ctas": [],
+    "header_nav": [],
+    "footer_nav": [],
+    "internal_links": [
+      "https://viralfind-preview.vercel.app/"
+    ],
+    "status": 200,
+    "lastmod": null,
+    "content_file": "content/home.md"
+  }
+]

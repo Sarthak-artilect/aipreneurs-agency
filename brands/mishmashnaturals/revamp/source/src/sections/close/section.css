@@ -1,0 +1,22 @@
+/* Home 12 · Closing CTA: the marigold band, the pouch small with its rainbow rising over it */
+.close { background: var(--marigold); padding-block: var(--s-8) var(--section-y); overflow: clip; }
+.close__in { display: grid; gap: var(--s-6); align-items: center; }
+.close__art { position: relative; justify-self: center; width: min(300px, 70vw); margin-top: 26%; }
+.close__arch { position: absolute; left: 0; width: 100%; z-index: 0; overflow: visible; }
+.close__pouch { position: relative; z-index: 1; width: 100%; }
+.close__txt { display: grid; gap: var(--s-4); text-align: center; justify-items: center; }
+.close__h { max-width: 16ch; }
+.close__pair { display: grid; gap: 6px; justify-items: center; width: 100%; }
+.close__cta { width: 100%; max-width: 420px; padding: 0 14px; font-size: clamp(15px, 4.2vw, 17px); white-space: nowrap; }
+.close__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+.close__links .link { color: var(--cocoa); }
+.close__links svg { width: 16px; height: 16px; }
+.close__proof { font: 700 var(--fs-sm)/1.45 var(--body); text-wrap: balance; }
+.close__proof .nw { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .close__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); }
+  .close__art { width: min(380px, 100%); margin-top: 22%; }
+  .close__txt { text-align: left; justify-items: start; }
+  .close__pair { justify-items: start; }
+  .close__links { justify-content: flex-start; }
+}

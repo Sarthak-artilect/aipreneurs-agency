@@ -1,0 +1,23 @@
+/* the good feedback: quote cards on --bottle, initials on a room ground; a snap rail on phones. */
+.fb__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+.fb__sum { font: 500 var(--fs-base)/1.45 var(--body); color: var(--ink-soft); }
+.fb__sum b { color: var(--ink); font-weight: 650; }
+.fb .fb__list {
+  /* inside the page container; the phone rail bleeds to the screen edges and snaps on the gutter */
+  display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: var(--s-3); margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) var(--s-4);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; list-style: none;
+}
+.fb__list::-webkit-scrollbar { display: none; }
+.fb__card { scroll-snap-align: start; display: flex; }
+.fb__card figure { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5); margin: 0; padding: var(--s-5); background: var(--bottle); border-radius: var(--radius-card); width: 100%; }
+.fb__q { margin: 0; font: 400 var(--fs-base)/1.6 var(--body); }
+.fb__who { display: flex; align-items: center; gap: var(--s-3); font: 650 var(--fs-sm)/1.2 var(--body); }
+.fb__ini { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--haze); box-shadow: inset 0 0 0 2px var(--metal); font: 650 var(--fs-sm)/1 var(--body); }
+.fb__markets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-6); }
+.fb__mk-h { font: 400 var(--fs-h4)/1.2 var(--display); margin-right: var(--s-2); }
+.fb__mk { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s-4); border: 1.5px solid var(--accent-line); border-radius: var(--radius-pill); font: 650 var(--fs-sm)/1 var(--body); }
+@media (min-width: 1024px) {
+  .fb .fb__list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); margin: 0; padding: 0; overflow: visible; }
+  .fb__card figure { padding: var(--s-6); }
+  .fb__q { font-size: var(--fs-lg); }
+}

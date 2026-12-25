@@ -1,0 +1,558 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-23T00:19:12.078Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.04,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.04"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "colour",
+      "desktop": 4639,
+      "phone": 3819,
+      "desktopVisual": 0.1481,
+      "phoneVisual": 0.0944
+    },
+    {
+      "section": "name",
+      "desktop": 655,
+      "phone": 647,
+      "desktopVisual": 0.1167,
+      "phoneVisual": 0.1991
+    },
+    {
+      "section": "hero",
+      "desktop": 466,
+      "phone": 413,
+      "desktopVisual": 0.124,
+      "phoneVisual": 0.0626
+    },
+    {
+      "section": "close",
+      "desktop": 183,
+      "phone": 181,
+      "desktopVisual": 0.0174,
+      "phoneVisual": 0.011
+    },
+    {
+      "section": "safe",
+      "desktop": 102,
+      "phone": 90,
+      "desktopVisual": 0.0952,
+      "phoneVisual": 0.1065
+    },
+    {
+      "section": "play",
+      "desktop": 99,
+      "phone": 91,
+      "desktopVisual": 0.1854,
+      "phoneVisual": 0.3921
+    },
+    {
+      "section": "page",
+      "desktop": 53,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "capture",
+      "desktop": 52,
+      "phone": 52,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "kits",
+      "desktop": 24,
+      "phone": 3,
+      "desktopVisual": 0.1283,
+      "phoneVisual": 0.2655
+    },
+    {
+      "section": "proof",
+      "desktop": 21,
+      "phone": 6,
+      "desktopVisual": 0.0595,
+      "phoneVisual": 0.0846
+    },
+    {
+      "section": "site-header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "foot",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0004
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "hero": 0
+        },
+        "hits": {
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 1018,
+        "visual": 0.0378,
+        "perSection": {
+          "hero": 0.0378
+        },
+        "hits": {
+          "page": 7,
+          "site-header": 3,
+          "hero": 173,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 2036,
+        "visual": 0.124,
+        "perSection": {
+          "hero": 0.124
+        },
+        "hits": {
+          "page": 6,
+          "hero": 248,
+          "play": 6,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 3054,
+        "visual": 0.1462,
+        "perSection": {
+          "trust": 0,
+          "play": 0.1854,
+          "kits": 0.1101
+        },
+        "hits": {
+          "hero": 5,
+          "page": 4,
+          "colour": 286,
+          "play": 93,
+          "kits": 12,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 4072,
+        "visual": 0.1069,
+        "perSection": {
+          "kits": 0.1283,
+          "colour": 0
+        },
+        "hits": {
+          "page": 4,
+          "kits": 12,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 5090,
+        "visual": 0.1481,
+        "perSection": {
+          "colour": 0.1481
+        },
+        "hits": {
+          "page": 4,
+          "safe": 6,
+          "colour": 4115,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 6108,
+        "visual": 0.092,
+        "perSection": {
+          "safe": 0.0952
+        },
+        "hits": {
+          "page": 4,
+          "colour": 238,
+          "safe": 87,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 7126,
+        "visual": 0.0519,
+        "perSection": {
+          "safe": 0.02,
+          "proof": 0.0595
+        },
+        "hits": {
+          "page": 4,
+          "name": 40,
+          "safe": 9,
+          "proof": 12,
+          "hero": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 8144,
+        "visual": 0.0186,
+        "perSection": {
+          "proof": 0.021,
+          "name": 0
+        },
+        "hits": {
+          "page": 4,
+          "proof": 9,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 9162,
+        "visual": 0.1167,
+        "perSection": {
+          "name": 0.1167
+        },
+        "hits": {
+          "page": 4,
+          "name": 92,
+          "hero": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 10180,
+        "visual": 0.0273,
+        "perSection": {
+          "name": 0.038,
+          "faq": 0
+        },
+        "hits": {
+          "page": 4,
+          "name": 483,
+          "close": 12,
+          "hero": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 11198,
+        "visual": 0.0052,
+        "perSection": {
+          "faq": 0,
+          "capture": 0,
+          "close": 0.0174
+        },
+        "hits": {
+          "page": 4,
+          "close": 171,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 12216,
+        "visual": 0,
+        "perSection": {
+          "close": 0,
+          "foot": 0
+        },
+        "hits": {
+          "page": 4,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 200,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "hero": 0
+        },
+        "hits": {
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 955,
+        "visual": 0.0626,
+        "perSection": {
+          "hero": 0.0626
+        },
+        "hits": {
+          "site-header": 3,
+          "page": 1,
+          "play": 6,
+          "hero": 288,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1909,
+        "visual": 0,
+        "perSection": {
+          "hero": 0,
+          "trust": 0,
+          "play": 0
+        },
+        "hits": {
+          "hero": 75,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2864,
+        "visual": 0.3197,
+        "perSection": {
+          "play": 0.3921,
+          "kits": 0.2655
+        },
+        "hits": {
+          "hero": 7,
+          "page": 1,
+          "play": 85,
+          "kits": 3,
+          "colour": 286,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 3819,
+        "visual": 0.0687,
+        "perSection": {
+          "colour": 0.0687
+        },
+        "hits": {
+          "colour": 257,
+          "safe": 6,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 4773,
+        "visual": 0.1053,
+        "perSection": {
+          "colour": 0.0944,
+          "safe": 0.1065
+        },
+        "hits": {
+          "safe": 81,
+          "colour": 3136,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 5728,
+        "visual": 0.0801,
+        "perSection": {
+          "safe": 0.0752,
+          "proof": 0.0846
+        },
+        "hits": {
+          "colour": 140,
+          "safe": 3,
+          "proof": 3,
+          "name": 40,
+          "hero": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 6683,
+        "visual": 0.0391,
+        "perSection": {
+          "proof": 0.0456,
+          "name": 0
+        },
+        "hits": {
+          "proof": 3,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 7637,
+        "visual": 0.1991,
+        "perSection": {
+          "name": 0.1991
+        },
+        "hits": {
+          "name": 91,
+          "hero": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 8592,
+        "visual": 0.0276,
+        "perSection": {
+          "name": 0.0276
+        },
+        "hits": {
+          "name": 476,
+          "hero": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 9547,
+        "visual": 0,
+        "perSection": {
+          "faq": 0,
+          "capture": 0
+        },
+        "hits": {
+          "close": 12,
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 10501,
+        "visual": 0.0097,
+        "perSection": {
+          "close": 0.011,
+          "foot": 0.0004
+        },
+        "hits": {
+          "close": 169,
+          "hero": 7,
+          "page": 1,
+          "name": 4,
+          "capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 11456,
+        "visual": 0,
+        "perSection": {
+          "foot": 0
+        },
+        "hits": {
+          "hero": 4,
+          "name": 4,
+          "capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 226,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

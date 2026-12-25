@@ -1,0 +1,245 @@
+/* PDP top: breadcrumb, gallery, buy box. Mobile first: ONE column (P-1), every grid child min-width: 0.
+   V2 (V2-PLAN §5 Product): the first 390 px screen holds the gallery, name, rating, price, chips, quantity and
+   Add to bag + Buy now; the sticky split bar (sections/pdp-bar) covers the button once the gallery has scrolled out. */
+.pdp { position: relative; padding: 0 0 64px; } /* phones: 64 px from "View test results" to the report */
+/* Breadcrumb: ONE 13 px line on phones, laid over the tile's top-left (the last crumb truncates; its full text stays
+   for assistive tech); a normal row above the grid from 768 px. */
+.crumbs { position: absolute; left: var(--gutter); right: var(--gutter); top: 0; z-index: 2; }
+.crumbs ol { display: inline-flex; max-width: 100%; flex-wrap: nowrap; gap: 0; padding: 0; font-size: 13px; letter-spacing: 0.02em; color: var(--ink); overflow: hidden; }
+.crumbs li { display: inline-flex; align-items: center; flex: none; min-width: 0; white-space: nowrap; }
+.crumbs li + li::before { content: "›"; padding: 0 8px; color: var(--ink-2); }
+.crumbs .crumbs__last { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* phones: the current page is for AT only (the H1 says it) */
+.crumbs .crumbs__last span { overflow: hidden; text-overflow: ellipsis; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.crumbs a:hover { text-decoration-color: currentColor; }
+.crumbs [aria-current] { color: var(--ink); }
+
+.pdp__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-top: 0; }
+.pdp__grid > * { min-width: 0; }
+
+/* Gallery: full-bleed swipe rail on phones (native snap). Tile 1 = the hero cut-out on the pouch pastel (no raster
+   badge; one stamp component); pack photos sit whole on white; texture crops fill; tile 6 = the Factory Tour poster. */
+.gal { display: grid; gap: var(--s-2); margin-inline: calc(var(--gutter) * -1); }
+.gal__stage { position: relative; }
+.gal__rail {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; margin: 0; padding: 0; border-block: var(--rule);
+}
+.gal__rail::-webkit-scrollbar { display: none; }
+.gal__rail:focus-visible { outline-offset: -3px; }
+.gal__slide {
+  flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 390 / 304; position: relative; overflow: hidden;
+  background: #fff var(--lqip, none) center / cover no-repeat;
+}
+.gal__slide--cut { background: var(--whey); }
+.gal__slide--cut .gal__zoom { justify-items: center; align-items: end; }
+.gal__slide + .gal__slide { border-left: var(--rule); }
+.gal__zoom, .gal__play { display: grid; place-items: center; width: 100%; height: 100%; cursor: zoom-in; position: relative; }
+.gal__play { cursor: pointer; }
+.gal__img { width: 100%; height: 100%; object-fit: cover; }
+.gal__img--contain { object-fit: contain; }
+/* The cut-out keeps its own box (width/height auto): lib/stamps.js reads the printed band's place from it.
+   Phones (1:1 tile): the pouch stands 93 % of the tile tall (≥ 360 px at 390) on the tile's bottom edge, the scoop
+   bleeds off the right edge and the breadcrumb sits in the clear band above it. */
+.gal__img--cut { width: 88%; height: auto; max-width: none; max-height: none; margin: 0 0 4%; object-fit: contain; }
+/* The stamp sits in the clear space right of the pouch's top corner, above the scoop: never on the printed PASSED✓. */
+.gal__stamp { position: absolute; right: 10px; top: 46px; z-index: 2; pointer-events: none; }
+.gal__playtag {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: var(--paper); border: var(--rule); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap;
+}
+.gal__tri { width: 0; height: 0; border-left: 10px solid var(--label-ink); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.gal__video { width: 100%; height: 100%; object-fit: cover; background: #000; }
+.gal__plabel {
+  position: absolute; left: var(--gutter); bottom: var(--s-3); padding: 4px 8px; font-size: 13px;
+  background: var(--paper); border: var(--rule); pointer-events: none;
+}
+.gal__plabel[hidden] { display: none; }
+.gal__zoom:focus-visible, .gal__play:focus-visible { outline-offset: -4px; }
+.gal__count {
+  position: absolute; right: var(--gutter); bottom: var(--s-3); padding: 4px 8px; font-size: 13px;
+  background: var(--paper); border: var(--rule); pointer-events: none;
+}
+/* Phones: a 24 px dot row whose buttons keep a 44 px hit area; the thumbnails are a desktop column. */
+.gal__thumbs { display: none; }
+/* Phones: the dot row sits inside the tile's bottom margin (under the pouch), so it costs no height; it replaces the
+   n / N counter there. Each dot keeps a 44 px tall hit area. */
+.gal { position: relative; }
+.gal__dots { position: absolute; left: 0; right: 0; bottom: 3px; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 0; height: 12px; margin: 0; padding: 0 var(--gutter); }
+.gal__count { display: none; }
+.gal__dot { display: grid; place-items: center; width: 32px; height: 44px; margin: -16px 0; }
+.gal__dot span { width: 8px; height: 8px; border: 1px solid var(--label-ink); border-radius: 50%; background: transparent; transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.gal__dot[aria-current] span { background: var(--label-ink); transform: scale(1.25); }
+.gal__thumb { position: relative; display: block; width: 64px; height: 64px; border: 1px solid var(--line); background: #fff; transition: border-color var(--t-fast) var(--ease-out); }
+.gal__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.gal__thumb--cut { background: var(--whey); }
+.gal__thumb--cut img { object-fit: contain; padding: 6px; }
+.gal__thumb[aria-current] { border: var(--rule-2); }
+.gal__thumbtri { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 0; height: 0; border-left: 12px solid var(--paper); border-top: 7px solid transparent; border-bottom: 7px solid transparent; filter: drop-shadow(0 0 1px var(--label-ink)); }
+
+/* Buy box: a ruled label block. Archivo name + mono subline; price mono 600; chips; qty + Add to bag + Buy now. */
+.buy { display: grid; gap: 10px; align-content: start; }
+.buy__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; }
+.buy__h { display: grid; gap: 4px; }
+.buy__name { font-size: var(--fs-h3); line-height: 0.95; letter-spacing: -0.015em; }
+.buy__sub { font-size: var(--fs-base); line-height: 1.3; }
+.buy__share { display: grid; place-items: center; width: 44px; height: 44px; border: var(--rule); background: var(--paper); transition: background-color var(--t-fast) var(--ease-out); }
+.buy__share svg { width: 20px; height: 20px; }
+.buy__share:hover { background: var(--metal); }
+.buy__meta { min-height: 1.6em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-sm); }
+.buy__rating { display: inline-block; padding: 12px 0; margin: -12px 0; line-height: 20px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.buy__rating:hover { text-decoration-color: currentColor; }
+.buy__dot { color: var(--ink-2); }
+.buy__new { font-size: var(--fs-xs); padding: 2px 6px; border: var(--rule); }
+.buy__meta[hidden], .buy__shared[hidden], .buy__kg[hidden], .pick__step[hidden], .buy__offer[hidden] { display: none; }
+.buy__shared { line-height: 1.4; margin-top: -4px; font-size: var(--fs-xs); color: var(--ink); }
+.buy__shared, .buy__shared:empty { display: none; }
+html.show-sources .buy__shared:not(:empty) { display: block; } /* internal note: ?sources only */
+.buy__price { display: flex; align-items: baseline; gap: var(--s-3); padding-top: var(--s-2); border-top: var(--rule); }
+.buy__p { font-size: clamp(34px, 2vw + 24px, 44px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.buy__kg { font-size: var(--fs-sm); }
+.buy__offer { display: grid; gap: 2px; font-size: var(--fs-xs); line-height: 1.5; color: var(--ink); }
+.buy__nowrap { white-space: nowrap; }
+.buy__offer b { font-weight: 600; }
+.buy__offer .fn { font-size: 11px; }
+.buy__emitag { display: inline-block; padding: 0 6px; border: var(--rule); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Switcher: type and flavour as label-beside-chips rows on phones (side by side with labels on top from 768 px),
+   sizes with ₹/kg on their own row. The pressed option inverts like the live switcher; an option with no pack is
+   greyed before the tap (JS adds .is-off + the reason in title). */
+.pick { display: grid; gap: var(--s-3); }
+.pick__row { display: grid; gap: 8px; }
+.pick__step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pick__step--inline { display: grid; grid-template-columns: minmax(0, 8.25rem) minmax(0, 1fr); align-items: center; gap: 8px; }
+.pick__step--inline .pick__l { margin: 0; }
+.pick__step--inline .pick__t { min-height: 44px; }
+.pick__ln { display: none; }
+.pick__l { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.02em; margin-bottom: 6px; padding: 0; }
+.pick__opts { display: flex; gap: 6px; }
+.pick__o { position: relative; flex: 1 1 0; min-width: 0; }
+.pick__o input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick__t {
+  display: grid; place-items: center; align-content: center; gap: 2px; min-height: 44px; padding: 4px 6px; text-align: center;
+  font-size: var(--fs-sm); font-weight: 600; box-shadow: inset 0 0 0 1px var(--label-ink); background: var(--paper);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.pick__step--size .pick__o { display: grid; }
+.pick__step--size .pick__t { min-height: 48px; line-height: 1.2; } /* two lines each (size, ₹/kg); one row height */
+.pick__help { margin-top: 6px; font-size: 13px; }
+.pick__help[hidden] { display: none; }
+.pick__kg { font-size: 13px; font-weight: 400; color: var(--ink); white-space: nowrap; }
+.pick__n { font-size: 13px; font-weight: 400; white-space: nowrap; }
+.pick__why { font-size: 13px; line-height: 1.45; padding: 6px 10px; border-left: 2px solid var(--label-ink); }
+.pick__why[hidden] { display: none; }
+.pick__o:hover .pick__t { background: var(--metal); }
+.pick__o input:checked + .pick__t { background: var(--label-ink); color: var(--paper); }
+.pick__o input:checked + .pick__t .pick__kg { color: color-mix(in oklab, var(--paper) 78%, transparent); }
+.pick__o input:focus-visible + .pick__t { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pick__o:active .pick__t { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--label-ink); }
+.pick__o.is-off .pick__t { color: var(--ink-2); background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklab, var(--label-ink) 7%, transparent) 6px 7px); box-shadow: inset 0 0 0 1px var(--line); }
+.pick__o.is-off input { cursor: not-allowed; }
+.pick__o.is-off:hover .pick__t { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklab, var(--label-ink) 7%, transparent) 6px 7px); }
+.pick__sel { font-size: var(--fs-xs); }
+.pick__sel[hidden] { display: none; }
+
+/* Quantity + Add to bag + Buy now on one row (390 px: 108 + 154 + 80; every tap target ≥ 44 px). */
+.buy__row { display: grid; grid-template-columns: auto minmax(0, 1fr) 80px; gap: 8px; margin-top: var(--s-1); }
+.buy__qty { margin: 0; height: 52px; }
+.buy__qty .qty__b { width: 44px; min-width: 44px; height: 50px; }
+.buy__qty .qty__n { min-width: 44px; text-align: center; line-height: 50px; }
+.buy__order, .buy__buynow { min-height: 52px; padding: 0 6px; font-size: var(--fs-xs); letter-spacing: 0; white-space: nowrap; }
+.buy__order:disabled { opacity: 0.45; cursor: not-allowed; }
+.buy__policy { display: grid; gap: 6px; margin: 0; padding: var(--s-2) 0 0; font-size: var(--fs-xs); line-height: 1.5; }
+.buy__policy li { position: relative; padding-left: 18px; }
+.buy__policy li::before { content: "✓"; position: absolute; left: 0; top: 0; }
+.buy__policy a, .buy__wa a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: -12px 0; vertical-align: middle; text-decoration: underline; text-underline-offset: 3px; } /* 44 px tall target, no extra layout */
+.buy__policy .fn { font-size: 11px; }
+.buy__marks { display: inline-flex; gap: 4px; margin-left: 4px; vertical-align: middle; }
+.buy__marks i { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 5px; border: var(--rule); line-height: 1.3; }
+
+/* PIN code: label, 6-digit field, Check; the answer line is the one dashed placeholder of this box. */
+.buy__pin { display: grid; gap: 6px; padding-top: var(--s-3); border-top: var(--rule); }
+.buy__pinl { font-size: var(--fs-xs); font-weight: 600; }
+.buy__pinrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.buy__pinin { min-height: 44px; padding: 0 12px; border: var(--rule); background: #fff; font-size: 16px; min-width: 0; }
+.buy__pinin:focus-visible { outline-offset: 0; }
+.buy__pinin[aria-invalid="true"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }
+.buy__pincheck { min-height: 44px; padding: 0 var(--s-4); }
+.buy__pinout { font-size: var(--fs-xs); line-height: 1.5; }
+.buy__pinerr { color: #B3261E; font-weight: 600; }
+.buy__wa { font-size: var(--fs-xs); }
+
+/* The 4 highlights as a compact icon strip (2 x 2), then the link down to the batch report. */
+.hls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: var(--rule); border-left: var(--rule); }
+.hls:empty { display: none; }
+.hls__i { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; padding: 10px; border-right: var(--rule); border-bottom: var(--rule); font-size: 13px; line-height: 1.4; }
+.hls__ico { width: 22px; height: 22px; }
+.buy__tests { justify-self: start; font-size: var(--fs-sm); line-height: 20px; font-weight: 600; padding: 12px 0; margin-block: -8px; } /* W2: 44 px tap height, same layout */
+
+/* Zoom view (lib/lightbox.js). Phones: full screen (100vw x 100dvh), image centred, pinch-zoom, swipe, n / N. */
+.lbox {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: #fff; display: none; overscroll-behavior: contain;
+}
+.lbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.lbox::backdrop { background: color-mix(in oklab, var(--label-ink) 72%, transparent); }
+.lbox__bar { display: flex; align-items: center; gap: 8px; padding: 8px var(--gutter); padding-top: max(8px, env(safe-area-inset-top)); background: #fff; border-bottom: var(--rule); }
+.lbox__n { margin-right: auto; font-size: var(--fs-sm); font-weight: 600; }
+.lbox__n[hidden], .lbox__nav[hidden] { display: none; }
+.lbox__nav { min-width: 44px; min-height: 44px; padding: 0 12px; }
+.lbox__x { min-height: 44px; }
+.lbox__stage { position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden; touch-action: pinch-zoom; }
+.lbox__img { width: 100%; height: calc(100svh - 140px); max-height: 100%; object-fit: contain; touch-action: pinch-zoom; }
+.lbox__hint {
+  position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  padding: 4px 10px; font-size: 13px; background: var(--paper); border: var(--rule); pointer-events: none; white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .lbox { width: min(96vw, 1100px); height: min(94svh, 1180px); margin: auto; border: var(--rule); }
+  .lbox__img { height: 100%; }
+  .lbox__hint { display: none; }
+}
+
+@media (min-width: 768px) {
+  .pdp { padding-top: var(--s-4); padding-bottom: var(--s-8); }
+  .crumbs { position: static; }
+  .crumbs ol { display: flex; flex-wrap: wrap; overflow: visible; padding: 0; background: none; }
+  .crumbs .crumbs__last { position: static; width: auto; height: auto; overflow: visible; clip-path: none; flex: none; }
+  .crumbs a { min-height: 0; padding: 8px 0; }
+  .pdp__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; margin-top: var(--s-4); }
+  .gal__slide { aspect-ratio: 4 / 3; }
+  .gal__slide--cut .gal__zoom { justify-items: center; align-items: center; }
+  .gal__img--cut { width: auto; height: auto; max-width: 88%; max-height: 90%; margin: 0; }
+  .gal {
+    margin-inline: 0; position: sticky; top: 100px;
+    grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: var(--s-3);
+  }
+  .gal__stage { order: 2; }
+  .gal__rail { border: var(--rule); }
+  .gal__count { right: var(--s-3); }
+  .gal__dots { display: none; }
+  .gal__count { display: block; }
+  .buy__price { padding-top: var(--s-3); }
+  .gal .gal__thumbs { display: flex; order: 1; flex-direction: column; gap: 6px; margin: 0; padding: 0; }
+  .gal__stamp { right: var(--s-5); top: var(--s-5); }
+  .buy { padding-top: var(--s-2); padding-bottom: 0; gap: var(--s-4); }
+  .buy__name { font-size: clamp(40px, 3.6vw, 56px); }
+  .buy__row { grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; }
+  .buy__qty .qty__b { width: 44px; }
+  .buy__qty .qty__n { min-width: 32px; }
+  .buy__order, .buy__buynow { font-size: var(--fs-sm); padding: 0 var(--s-4); letter-spacing: 0.02em; }
+  .pick__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .pick__step--inline { display: block; }
+  .pick__step--inline .pick__l { margin-bottom: 6px; }
+  .pick__ln { display: inline; }
+  .pick__opts { flex-wrap: wrap; }
+  .hls__i { padding: 12px; font-size: var(--fs-sm); }
+}
+@media (min-width: 1280px) {
+  /* Wider gallery column: the stage reaches ~680 px wide at 1440 and stays sticky while the buy box scrolls. */
+  .pdp__grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .gal__stage { width: min(100%, 680px); }
+  .gal { grid-template-columns: 72px minmax(0, 1fr); }
+  .gal__thumb { width: 72px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .pick__t, .gal__thumb, .gal__dot span, .buy__share { transition: none; } }

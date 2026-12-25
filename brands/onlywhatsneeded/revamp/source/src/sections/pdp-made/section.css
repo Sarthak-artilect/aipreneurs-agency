@@ -1,0 +1,32 @@
+/* Where we make our protein (V2: a quiet strip): text, the Factory Tour poster and the 2 x 2 facility grid in one row
+   on desktop (media ≤ 272 px tall); on phones the text, then the two media tiles side by side. */
+.pmade { background: var(--paper); }
+.pmade .phead { margin-bottom: var(--s-3); }
+.pmade .phead__h { font-size: var(--fs-h4); }
+.pmade .phead__sub { font-size: var(--fs-sm); line-height: 1.4; max-width: 30rem; }
+.pmade .phead { gap: var(--s-2); }
+.pmade__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-items: start; }
+.pmade__text { grid-column: 1 / -1; display: grid; gap: var(--s-3); }
+.pmade__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; font-size: var(--fs-xs); font-weight: 600; }
+.pmade__tags li { padding: 6px 10px; border: var(--rule); }
+.pmade__links { display: flex; flex-wrap: wrap; align-items: start; gap: 4px var(--s-5); font-size: var(--fs-xs); font-weight: 600; }
+.pmade__more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-underline-offset: 3px; }
+.pmade__more summary::-webkit-details-marker { display: none; }
+.pmade__more[open] { flex-basis: 100%; }
+.pmade__link { display: inline-flex; align-items: center; min-height: 36px; }
+.pmade__lines { display: grid; gap: 8px; margin: var(--s-2) 0 0; padding: 0; font-size: var(--fs-sm); line-height: 1.5; max-width: 44rem; }
+.pmade__lines b { font-weight: 600; }
+.pmade__tour, .pmade__fig { margin: 0; min-width: 0; display: grid; gap: 6px; }
+.pmade .tour { margin-top: 0; }
+.pmade__play { position: relative; display: block; width: 100%; border: var(--rule); overflow: hidden; }
+.pmade__poster { aspect-ratio: 4 / 3; }
+.pmade__poster img, .pmade__img img { width: 100%; height: 100%; object-fit: cover; }
+.pmade__img { aspect-ratio: 4 / 3; border: var(--rule); }
+.pmade__fig figcaption { font-size: var(--fs-xs); }
+.pmade__play .tour__btn { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; }
+.pmade .tour__note { display: none; }
+@media (min-width: 768px) {
+  .pmade__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); }
+  .pmade__text { grid-column: auto; }
+  .pmade__poster, .pmade__img { aspect-ratio: auto; height: 248px; }
+}

@@ -1,0 +1,26 @@
+/* Wear it with: product pairings in the product's own sky. Phone = snap rail, desktop = 4-up row on one baseline. */
+.pair { padding-top: clamp(64px, 8vw, 120px); }
+.pair { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.pair__glow { position: absolute; z-index: -1; left: 50%; top: -30%; width: min(120vw, 1200px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--metal) 22%, transparent), transparent); opacity: .7; }
+.pair__head { display: grid; gap: var(--s-5); align-items: end; }
+.pair__head .eyebrow { display: flex; align-items: center; gap: 8px; }
+.pair__head .h2 { margin-top: var(--s-3); }
+.pair__quote { margin: 0; max-width: 34ch; }
+.pair__quote p { font: italic 400 var(--fs-lg)/1.4 var(--display); }
+.pair__quote figcaption { margin-top: var(--s-2); }
+.pair__wrap { margin-top: var(--s-7); }
+/* ".pair .pair__rail" outranks the ul[role="list"] padding reset in base.css, so the gutter actually applies. */
+@media (max-width: 899px) { .pair__wrap { padding-inline: 0; } .pair .pair__rail { padding-inline: var(--gutter); } }
+.pair__rail {
+  display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: var(--s-2);
+}
+.pair__rail::-webkit-scrollbar { display: none; }
+.pair__item { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
+.pair__foot { margin-top: var(--s-6); }
+@media (min-width: 900px) {
+  .pair__head { grid-template-columns: 1fr auto; }
+  .pair__rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); overflow: visible; }
+  .pair__foot { display: flex; justify-content: center; }
+}

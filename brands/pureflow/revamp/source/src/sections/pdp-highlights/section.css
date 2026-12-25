@@ -1,0 +1,22 @@
+/* Product highlights: five verbatim chips on mist, the brand's Shark Tank stamp. */
+.phl { position: relative; z-index: 1; padding-block: var(--s-7); background: var(--wall); border-top: 3px solid var(--flow); }
+.phl__in { display: grid; gap: var(--s-5); }
+.phl__head { display: grid; gap: var(--s-2); }
+.phl__sub { font: 400 var(--fs-base)/1.5 var(--body); color: var(--ink-2); }
+.phl__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.phl__chip { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--paper); box-shadow: inset 0 0 0 1px var(--tide); font: 600 var(--fs-sm)/1.3 var(--body); color: var(--ink); }
+.phl__stamp {
+  justify-self: start; display: inline-flex; flex-wrap: wrap; align-items: center; max-width: 100%;
+  padding: 8px 16px; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper);
+  box-shadow: inset 0 3px 0 var(--flow-logo); font: 600 14px/1.3 var(--mono); font-stretch: 87.5%; text-transform: uppercase; letter-spacing: .02em;
+}
+.phl__dot { white-space: pre; color: var(--flow-logo); }
+/* Narrow phones: "Season 5" on its own line instead of a ragged wrap (the pill becomes a two-line tag). */
+@media (max-width: 479px) {
+  .phl__stamp { display: grid; gap: 2px; padding: 8px 16px 9px; border-radius: var(--radius-card); }
+  .phl__stamp .phl__dot { display: none; }
+}
+@media (min-width: 900px) {
+  .phl__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: var(--s-8); }
+  .phl__stamp { grid-column: 2; }
+}

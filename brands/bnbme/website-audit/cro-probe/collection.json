@@ -1,0 +1,349 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/stays/dubai/",
+  "mode": "preview",
+  "date": "2026-11-29T23:01:25.859Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Holiday homes in Dubai\" at 102 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Add dates · 2 guests 4.8 across all homes · DTCM licensed Add your dat\" at 224 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Privacy↗\" (a fixed strip, not a named buy bar)"
+    },
+    {
+      "item": "S7·P18",
+      "ok": true,
+      "text": "foot at 390x664: top of page consent 600-664 · mid-page consent 600-664 (overlap 0 px, stack 64 px tall)"
+    },
+    {
+      "item": "S7·P18",
+      "ok": true,
+      "text": "foot at 390x844: top of page consent 780-844 · mid-page consent 780-844 (overlap 0 px, stack 64 px tall)"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "no [data-add] button on this page"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "121 tracked elements, 31 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 6179,
+    "screens": 7.3,
+    "overflow": false,
+    "h1": {
+      "text": "Holiday homes in Dubai",
+      "y": 102,
+      "h": 80,
+      "w": 322
+    },
+    "price": {
+      "text": "AED 957",
+      "y": 562,
+      "h": 40,
+      "w": 157
+    },
+    "buyCta": {
+      "text": "Add dates · 2 guests 4.8 across all homes · DTCM licensed Add your dat",
+      "tracked": true,
+      "y": 224,
+      "h": 48,
+      "w": 365
+    },
+    "anyCta": {
+      "text": "Add dates · 2 guests 4.8 across all homes · DTCM licensed Add your dat",
+      "y": 224,
+      "h": 48,
+      "w": 365
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.3,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 32,
+    "tracked": {
+      "count": 121,
+      "events": [
+        "announce_cancellation",
+        "menu_dubai",
+        "menu_riyadh",
+        "menu_munich",
+        "menu_help_and_faq",
+        "menu_list_your_property",
+        "menu_about",
+        "menu_manage_my_booking",
+        "menu_whatsapp",
+        "header_whatsapp",
+        "header_search",
+        "header_stay",
+        "collection_dates_open",
+        "collection_filter",
+        "collection_filter_open",
+        "collection_sort",
+        "collection_map",
+        "collection_clear",
+        "collection_filter_apply",
+        "collection_crumb",
+        "collection_card_open",
+        "collection_load_more",
+        "collection_ask_all",
+        "collection_ask_whatsapp",
+        "collection_area_link",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_link",
+        "consent_privacy",
+        "consent_essential",
+        "consent_all"
+      ]
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "stack": {
+      "664": {
+        "top": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 600,
+              "bottom": 664,
+              "h": 64
+            }
+          ],
+          "stackTop": 600,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        },
+        "mid": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 600,
+              "bottom": 664,
+              "h": 64
+            }
+          ],
+          "stackTop": 600,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        }
+      },
+      "844": {
+        "top": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 780,
+              "bottom": 844,
+              "h": 64
+            }
+          ],
+          "stackTop": 780,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        },
+        "mid": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 780,
+              "bottom": 844,
+              "h": 64
+            }
+          ],
+          "stackTop": 780,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": null,
+          "buyCovered": false
+        }
+      }
+    },
+    "sticky": {
+      "text": "Privacy↗",
+      "h": 64,
+      "named": false,
+      "bottom": 844,
+      "top": 780
+    },
+    "bag": {
+      "tried": false
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 4457,
+    "screens": 5,
+    "overflow": false,
+    "h1": {
+      "text": "Holiday homes in Dubai",
+      "y": 102,
+      "h": 146,
+      "w": 632
+    },
+    "price": {
+      "text": "AED 957",
+      "y": 695,
+      "h": 22,
+      "w": 301
+    },
+    "buyCta": {
+      "text": "Add dates · 2 guests 4.8 across all homes · DTCM licensed Add your dat",
+      "tracked": true,
+      "y": 256,
+      "h": 52,
+      "w": 560
+    },
+    "anyCta": {
+      "text": "Add dates · 2 guests 4.8 across all homes · DTCM licensed Add your dat",
+      "y": 256,
+      "h": 52,
+      "w": 560
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.3,
+    "smallTargets": {
+      "count": 15,
+      "worst": [
+        {
+          "text": "Homes in Dubai",
+          "y": 3974,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Homes in Riyadh ↗",
+          "y": 4008,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Homes in Munich ↗",
+          "y": 4042,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Manage my booking ↗",
+          "y": 4076,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Help centre ↗",
+          "y": 4110,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "FAQ ↗",
+          "y": 4144,
+          "h": 34,
+          "w": 309
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 32,
+    "tracked": {
+      "count": 121,
+      "events": [
+        "announce_cancellation",
+        "menu_dubai",
+        "menu_riyadh",
+        "menu_munich",
+        "menu_help_and_faq",
+        "menu_list_your_property",
+        "menu_about",
+        "menu_manage_my_booking",
+        "menu_whatsapp",
+        "header_whatsapp",
+        "header_search",
+        "header_stay",
+        "collection_dates_open",
+        "collection_filter",
+        "collection_filter_open",
+        "collection_sort",
+        "collection_map",
+        "collection_clear",
+        "collection_filter_apply",
+        "collection_crumb",
+        "collection_card_open",
+        "collection_load_more",
+        "collection_ask_all",
+        "collection_ask_whatsapp",
+        "collection_area_link",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_link",
+        "consent_privacy",
+        "consent_essential",
+        "consent_all"
+      ]
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

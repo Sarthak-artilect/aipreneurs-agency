@@ -1,0 +1,290 @@
+[
+ {
+  "n": "P1",
+  "name": "Film, desktop, JS on",
+  "pass": true,
+  "detail": "t +1 s 1.01 → +3 s 3.01 (Δ 2.01); paused false; readyState 4; opacity 1; v4/hero-reel.mp4; chip \"Film playing · sound off\"; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film, phone, JS on",
+  "pass": true,
+  "detail": "t +1 s 1.01 → +3 s 3.01 (Δ 2.00); paused false; readyState 4; opacity 1; v4/hero-phone-full.mp4; chip \"Film playing · sound off\"; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film, desktop, JS off",
+  "pass": true,
+  "detail": "t +1 s 0.99 → +3 s 2.99 (Δ 2.00); paused false; readyState 4; opacity 1; v4/hero-reel.mp4; chip \"Film playing · sound off\"; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film, phone, JS off",
+  "pass": true,
+  "detail": "t +1 s 1.00 → +3 s 3.00 (Δ 2.01); paused false; readyState 4; opacity 1; v4/hero-phone-full.mp4; chip \"Film playing · sound off\"; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film, desktop, reduced",
+  "pass": true,
+  "detail": "t +1 s 1.01 → +3 s 3.02 (Δ 2.01); paused false; readyState 4; opacity 1; v4/hero-reel.mp4; chip \"Film playing · sound off\"; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film, phone, reduced",
+  "pass": true,
+  "detail": "t +1 s 1.01 → +3 s 3.01 (Δ 2.00); paused false; readyState 4; opacity 1; v4/hero-phone-full.mp4; chip \"Film playing · sound off\"; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film, desktop, Save-Data",
+  "pass": true,
+  "detail": "t +1 s 0.00 → +3 s 0.00 (Δ 0.00); paused true; readyState 4; opacity 0; v4/hero-reel.mp4; chip \"Play film\"; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film, phone, Save-Data",
+  "pass": true,
+  "detail": "t +1 s 0.00 → +3 s 0.00 (Δ 0.00); paused true; readyState 4; opacity 0; v4/hero-phone-full.mp4; chip \"Play film\"; errors 0"
+ },
+ {
+  "n": "P2",
+  "name": "Press stops, desktop",
+  "pass": true,
+  "detail": "all column bottoms within ±4 px of §4.1; filmY p0 97 p1 0 p0.08 94 p0.35 34 p0.5 0 p0.65 0 p0.8 0; film ≤ min bottom true; masks/clips/radius on film chain none"
+ },
+ {
+  "n": "P2b",
+  "name": "Area change p0 → p1, desktop",
+  "pass": true,
+  "detail": "85 % of 96-cell grid changed (gate ≥ 70 %)"
+ },
+ {
+  "n": "P2c",
+  "name": "No text on the film, desktop",
+  "pass": true,
+  "detail": "copy opacity 0 before any column bottom passes it"
+ },
+ {
+  "n": "P2d",
+  "name": "Squash and stretch, glyph E, desktop",
+  "pass": true,
+  "detail": "scaleY ÷ rest at q .24 1.156 (≈1.12) · q .74 0.956 (≈1.0) · q 1 0.420 (squeezed; keyframes end at .42, §4.11 says ≈.55)"
+ },
+ {
+  "n": "P2",
+  "name": "Press stops, phone",
+  "pass": true,
+  "detail": "all column bottoms within ±4 px of §4.1; filmY p0 73 p1 0 p0.08 70 p0.35 0 p0.5 0 p0.65 0 p0.8 0; film ≤ min bottom true; masks/clips/radius on film chain none"
+ },
+ {
+  "n": "P2b",
+  "name": "Area change p0 → p1, phone",
+  "pass": true,
+  "detail": "81 % of 96-cell grid changed (gate ≥ 70 %)"
+ },
+ {
+  "n": "P2c",
+  "name": "No text on the film, phone",
+  "pass": true,
+  "detail": "copy opacity 0 before any column bottom passes it"
+ },
+ {
+  "n": "P2d",
+  "name": "Squash and stretch, glyph E, phone",
+  "pass": true,
+  "detail": "scaleY ÷ rest at q .24 1.156 (≈1.12) · q .74 0.956 (≈1.0) · q 1 0.420 (squeezed; keyframes end at .42, §4.11 says ≈.55)"
+ },
+ {
+  "n": "P2e",
+  "name": "Logo at rest, desktop",
+  "pass": true,
+  "detail": "8 glyphs; ratio vs file 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000; transforms none true; fills #00C09F #0A0A0A #0A0A0A #00C09F #0A0A0A #0A0A0A #0A0A0A #0A0A0A; cap 157 px (glyph box 164 px)"
+ },
+ {
+  "n": "P2e",
+  "name": "Logo at rest, phone",
+  "pass": true,
+  "detail": "8 glyphs; ratio vs file 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000; transforms none true; fills #00C09F #0A0A0A #0A0A0A #00C09F #0A0A0A #0A0A0A #0A0A0A #0A0A0A; turned 90°, cap 79 px (glyph box 83 px)"
+ },
+ {
+  "n": "P3",
+  "name": "Load-in, desktop",
+  "pass": true,
+  "detail": "flat at first paint true; press 134 → 1018 ms (884 ms, sampled every 50); min opacity 1; reload: intro false, letters at rest true; wheel at 200 ms → at rest true (1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00)"
+ },
+ {
+  "n": "P3",
+  "name": "Load-in, phone",
+  "pass": true,
+  "detail": "flat at first paint true; press 131 → 1011 ms (880 ms, sampled every 50); min opacity 1; reload: intro false, letters at rest true; wheel at 200 ms → at rest true (1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00)"
+ },
+ {
+  "n": "P4",
+  "name": "Line to Room, desktop",
+  "pass": true,
+  "detail": "before start p 0.00 drawing shown true; frame 1440 px wide at the drawing → 864 px as the room; at centre 40 % p 1.00 hidden true (at centre 50 % p 0.60); jump to centre p 1.00; viewport changed 65 % (gate ≥ 30); render L 0.398 p95 0.800; 28 louvres"
+ },
+ {
+  "n": "P4",
+  "name": "Line to Room, phone",
+  "pass": true,
+  "detail": "before start p 0.00 drawing shown true; frame 390 px wide at the drawing → 354 px as the room; at centre 40 % p 1.00 hidden true (at centre 50 % p 0.41); jump to centre p 1.00; viewport changed 37 % (gate ≥ 30); render L 0.392 p95 0.806; 14 louvres"
+ },
+ {
+  "n": "P4b",
+  "name": "Site walk, desktop",
+  "pass": true,
+  "detail": "p0 pins 0 marks 0 · p.56 pins 5/5 marks 5 label overlaps 0 outside frame 0 · p.72 ticked 5 · p1 pins 0 marks 0 caption \"Snag & Handover\""
+ },
+ {
+  "n": "P4b",
+  "name": "Site walk, phone",
+  "pass": true,
+  "detail": "p0 pins 0 marks 0 · p.56 pins 3/3 marks 3 label overlaps 0 outside frame 0 · p.72 ticked 3 · p1 pins 0 marks 0 caption \"Snag & Handover\""
+ },
+ {
+  "n": "P4c",
+  "name": "Green Thread, desktop",
+  "pass": true,
+  "detail": "frames seen 0,1,2,3,4,5,6; pinned 1.40 screens; film playing at idx 0: true,true; film off after: true; horizontal thread"
+ },
+ {
+  "n": "P4c",
+  "name": "Green Thread, phone",
+  "pass": true,
+  "detail": "frames seen 0,1,2,3,4,5,6; pinned 1.30 screens; film playing at idx 0: true,true; film off after: true; vertical thread"
+ },
+ {
+  "n": "P4d",
+  "name": "Plates, desktop",
+  "pass": true,
+  "detail": "#1 scale 0.940 zoom 1.080 top 81 · #2 scale 0.940 zoom 1.080 top 99 · #3 scale 0.990 zoom 1.013 top 117 · #4 scale 1.000 zoom 1.000 top 772 · #5 scale 1.000 zoom 1.000 top 1564"
+ },
+ {
+  "n": "P4d",
+  "name": "Plates, phone",
+  "pass": true,
+  "detail": "#1 scale 0.940 zoom 1.080 top 64 · #2 scale 0.940 zoom 1.080 top 74 · #3 scale 0.978 zoom 1.030 top 84 · #4 scale 1.000 zoom 1.000 top 565 · #5 scale 1.000 zoom 1.000 top 1126"
+ },
+ {
+  "n": "P10",
+  "name": "One logo on the first screen, desktop",
+  "pass": true,
+  "detail": "first 129 frames pill shown in 0; at rest op 0; mid-press op 0; logo off op 1; back at the top op 0; dock visible"
+ },
+ {
+  "n": "P10",
+  "name": "One logo on the first screen, phone",
+  "pass": true,
+  "detail": "first 127 frames pill shown in 0; at rest op 0; mid-press op 0; logo off op 1; back at the top op 0; dock visible"
+ },
+ {
+  "n": "P10",
+  "name": "Still hero (reduced), desktop",
+  "pass": true,
+  "detail": "first screen op 0; below the hero op 1"
+ },
+ {
+  "n": "P10",
+  "name": "JS off, desktop",
+  "pass": true,
+  "detail": "pill at y 916 (screen 900), visible visible: below the hero logo, not over it"
+ },
+ {
+  "n": "P10",
+  "name": "Still hero (reduced), phone",
+  "pass": true,
+  "detail": "first screen op 0; below the hero op 1"
+ },
+ {
+  "n": "P10",
+  "name": "JS off, phone",
+  "pass": true,
+  "detail": "pill at y 860 (screen 844), visible visible: below the hero logo, not over it"
+ },
+ {
+  "n": "P11",
+  "name": "Inter + Geist Mono only, desktop",
+  "pass": true,
+  "detail": "families Inter, Geist Mono; fonts fetched inter-latin-var.woff2, bricolage-svc-800-75-latin.woff2, geistmono-latin-var.woff2; h2 200, h1 200, body 400, button 500; 22 mono labels uppercase + tracked true; display Inter 300; service names Bricolage Grotesque"
+ },
+ {
+  "n": "P11",
+  "name": "Inter + Geist Mono only, phone",
+  "pass": true,
+  "detail": "families Inter, Geist Mono; fonts fetched inter-latin-var.woff2, bricolage-svc-800-75-latin.woff2, geistmono-latin-var.woff2; h2 200, h1 300, body 400, button 500; 22 mono labels uppercase + tracked true; display Inter 400; service names Bricolage Grotesque"
+ },
+ {
+  "n": "P5",
+  "name": "One video at a time, desktop",
+  "pass": true,
+  "detail": "y0 1(hero) · half 1(hero) · T 1(hero) · philosophy 0 · sustainability 1(sustainability) · films 1(films) · contact 0; 10 jumps max 0"
+ },
+ {
+  "n": "P5",
+  "name": "One video at a time, phone",
+  "pass": true,
+  "detail": "y0 1(hero) · half 1(hero) · T 1(hero) · philosophy 0 · sustainability 1(sustainability) · films 1(films) · contact 0; 10 jumps max 0"
+ },
+ {
+  "n": "P6",
+  "name": "reduced, desktop",
+  "pass": true,
+  "detail": "press 900 px (screen 900, no runway true); plate 42 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "reduced, phone",
+  "pass": true,
+  "detail": "press 844 px (screen 844, no runway true); plate 26 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "save-data, desktop",
+  "pass": true,
+  "detail": "press 900 px (screen 900, no runway true); plate 42 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "save-data, phone",
+  "pass": true,
+  "detail": "press 844 px (screen 844, no runway true); plate 26 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "no-js, desktop",
+  "pass": true,
+  "detail": "press 900 px (screen 900, no runway true); plate 45 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "no-js, phone",
+  "pass": true,
+  "detail": "press 844 px (screen 844, no runway true); plate 26 %; 39 must-see items visible true; invisible 0; canvas shown false; letters at rest true; live false; overflow 0"
+ },
+ {
+  "n": "P7",
+  "name": "Parity and smoothness",
+  "pass": true,
+  "detail": "PASS (2026-11-26T17:30:52.879Z); ✓ no section loses its motion on the phone: ok · ✓ phone motion ≥ 60 % of desktop: ratio 1.08 · ✓ smooth on a 4× slower phone (≤ 10 % frames > 50 ms): 0 % long frames, p95 17 ms · ✓ layout stable on load (CLS ≤ 0.1, both widths): desktop 0.000, phone 0.000 · ✓ no horizontal scroll: desktop 0px, phone 0px · ✓ reduced motion: nothing left invisible: ok · ✓ no page errors: ok"
+ },
+ {
+  "n": "P8",
+  "name": "Weight at load, desktop",
+  "pass": false,
+  "detail": "before the film 350 KB of 330 KB (html 12 KB, css 9 KB, js 74 KB, fonts 105 KB, poster 148 KB, other img 3 KB); mp4 "
+ },
+ {
+  "n": "P8",
+  "name": "Weight at load, phone",
+  "pass": true,
+  "detail": "before the film 237 KB of 270 KB (html 12 KB, css 9 KB, js 69 KB, fonts 105 KB, poster 41 KB, other img 3 KB); mp4 "
+ },
+ {
+  "n": "P9",
+  "name": "Real iPhone (Safari, Low Power on/off)",
+  "pass": null,
+  "detail": "not run: needs a deployed preview and a device (WebKit is not installed here)"
+ }
+]

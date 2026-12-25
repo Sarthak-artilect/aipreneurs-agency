@@ -1,0 +1,13 @@
+.close { position: relative; z-index: 1; padding-bottom: var(--section-y); }
+.band--close {
+  /* Three lines at line-height .9 must sit inside the surface from its first frame (scaleY .8, section.js), so the band
+     is at least 3 × line-height / .8 + 48 px tall: the words never spill out of the cyan. */
+  --close-fs: clamp(44px, 12.8vw, 150px);
+  height: auto; min-height: max(clamp(260px, 46svh, 420px), calc(3 * .9 * var(--close-fs) / .8 + 48px)); padding-block: var(--s-6);
+}
+.band--close .band__line { font-size: var(--close-fs); line-height: .9; }
+@media (min-width: 768px) { .band--close { min-height: max(clamp(380px, 60vh, 620px), calc(3 * .9 * var(--close-fs) / .8 + 48px)); } }
+.close__cta { display: grid; justify-items: center; gap: var(--s-3); padding-top: var(--s-6); text-align: center; }
+.close__btn { width: 100%; max-width: 420px; white-space: nowrap; }
+.close__proof { font: 600 var(--fs-sm)/1.4 var(--body); }
+.close__policy { max-width: 40ch; }

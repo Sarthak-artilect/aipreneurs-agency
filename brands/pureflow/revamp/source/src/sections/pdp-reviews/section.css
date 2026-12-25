@@ -1,0 +1,13 @@
+/* Reviews summary on mist + the expert quotes rail (proof/section.css classes). */
+.prv { position: relative; z-index: 1; padding-block: var(--s-7); }
+.prv__sum { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--mist); border-radius: var(--radius-card); border-top: 3px solid var(--flow); }
+.prv__count { display: grid; gap: var(--s-2); }
+.prv__h { font: 800 var(--fs-h2)/1 var(--display); color: var(--ink); }
+.prv__h .t-mono { font-weight: 600; letter-spacing: -0.03em; }
+.prv__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); }
+.prv__read { padding-inline: var(--s-5); }
+.prv__experts { margin-top: var(--s-7); }
+.prv__eh { margin-bottom: var(--s-4); }
+@media (min-width: 768px) {
+  .prv__sum { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: var(--s-6) var(--s-7); }
+}

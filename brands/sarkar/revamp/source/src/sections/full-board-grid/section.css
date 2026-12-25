@@ -1,0 +1,55 @@
+/* The Full Board & Gifts: Legacy Set first and larger, two gift sets beside it. Stone square. */
+.sets { padding-block: clamp(56px, 7vw, 112px); }
+.sets__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; list-style: none; padding: 0; }
+.scard { display: grid; grid-template-rows: auto 1fr; min-width: 0; background: var(--ivory); }
+.scard--legacy { grid-column: 1 / -1; }
+.scard__media { display: block; aspect-ratio: 1; }
+.scard__media img { transition: transform var(--t-slow) var(--ease-out); }
+.scard__media:hover img { transform: scale(1.03); }
+.scard__body { display: grid; gap: 8px; align-content: start; padding: var(--s-4) var(--s-3) var(--s-5); }
+.scard__name { font: 600 clamp(15px, .8vw + 12px, 20px)/1.15 var(--display); }
+.scard__name a:hover, .scard__name a:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.scard__name--lg { font-size: var(--fs-h3); line-height: 1.05; max-width: 14ch; }
+.scard__lead { font: 400 var(--fs-lg)/1.45 var(--body); max-width: 32ch; }
+.scard__label { font: 500 9.5px/1.3 var(--mono); letter-spacing: .1em; color: var(--rule-ink); }
+.scard .scard__eyebrow { line-height: 1.35; }
+.scard__ey-d { display: none; }
+.scard .scard__box { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 12px 0; border-block: 1px solid var(--line); }
+.scard__box li { display: inline-flex; align-items: center; gap: 8px; font: 500 10.5px/1.3 var(--mono); letter-spacing: .14em; }
+.scard__box .pdot { background: var(--piece); outline: 0; }
+.scard__buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); margin-top: var(--s-2); }
+.scard__buy .scard__atc { flex: 1 1 180px; }
+.scard__atc { min-height: 44px; padding-inline: 10px; }
+.scard--gift .scard__atc { margin-top: 6px; }
+.scard--legacy .scard__body { padding: var(--s-5) var(--s-4) var(--s-6); gap: 12px; }
+
+@media (min-width: 768px) {
+  .scard--legacy { grid-template-columns: 1.1fr 1fr; grid-template-rows: none; align-items: center; }
+  .scard--legacy .scard__body { padding: var(--s-6); }
+}
+@media (min-width: 1024px) {
+  .sets__grid { grid-template-columns: 2fr 1fr 1fr; }
+  .scard--legacy { grid-column: 1; grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .scard--legacy .scard__media { aspect-ratio: 16 / 11; }
+  .scard__body { padding: var(--s-5); }
+  .scard--legacy .scard__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-6); padding: var(--s-6); }
+  .scard--legacy .scard__body > .t-label, .scard--legacy .scard__name { grid-column: 1; }
+  .scard--legacy .scard__name--lg { max-width: none; font-size: clamp(26px, 2.2vw, 36px); }
+  .scard--legacy .scard__lead { grid-column: 2; }
+  .scard--legacy .scard__box { grid-column: 1 / -1; }
+  .scard--legacy .scard__lead { grid-row: 1 / span 2; align-self: end; }
+  .scard--legacy .scard__buy { grid-column: 1 / -1; }
+  .scard__ey-m { display: none; }
+  .scard__ey-d { display: inline; }
+  /* Gift sets stack in the right column; the two rows share the Legacy card's height, so no empty ivory under them.
+     The image takes what the row leaves after the text (landscape crop of square shots: the boxes stay whole). */
+  .sets__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+  .scard--legacy { grid-row: 1 / span 2; }
+  .scard--gift { grid-template-rows: minmax(180px, 1fr) auto; }
+  .scard--gift .scard__media { aspect-ratio: auto; min-height: 0; }
+  .scard--gift .scard__media img { position: absolute; inset: 0; object-position: 50% 60%; }
+  .scard--gift .scard__body { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--s-4); row-gap: 6px; padding: var(--s-4) var(--s-5) var(--s-5); }
+  .scard--gift .scard__label, .scard--gift .scard__name { grid-column: 1 / -1; }
+  .scard--gift .scard__atc { margin-top: 0; min-width: 160px; }
+}
+@media (prefers-reduced-motion: reduce) { .scard__media:hover img { transform: none; } }

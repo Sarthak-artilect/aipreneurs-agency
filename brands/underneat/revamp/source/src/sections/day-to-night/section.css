@@ -1,0 +1,61 @@
+/* Your 9 PM plan (§4.1). The page scheme flips to evening here; this section only uses surface tokens.
+   The hinge line is the brand's own sentence; the "9 AM → 9 PM" clock slides from AM to PM on the switch. */
+.night { padding-top: clamp(80px, 9vw, 128px); }
+.night__hinge { display: grid; gap: var(--s-5); max-width: 1100px; margin-bottom: clamp(64px, 8vw, 112px); }
+.night__clock {
+  display: inline-flex; align-items: center; gap: var(--s-3);
+  font-family: var(--display); font-variation-settings: var(--display-vs);
+  font-size: var(--fs-h4); letter-spacing: 0.02em;
+}
+.night__am, .night__pm { transition: opacity var(--t-slow) var(--ease-inout), color var(--t-slow) var(--ease-inout); }
+.night__arrow {
+  display: inline-block; width: clamp(48px, 8vw, 120px); height: 1px; overflow: hidden; text-indent: -999px;
+  background: linear-gradient(var(--metal) 0 0) left / 100% 100% no-repeat, var(--line-strong);
+  transition: background-size var(--t-slow) var(--ease-inout);
+}
+/* With motion, the coral rule draws from AM to PM on the switch; static views (no JS, reduced motion,
+   full-page captures that start in the evening) show it drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .night:not(.is-evening) .night__arrow { background-size: 0% 100%; }
+  html.js .night:not(.is-evening) .night__am { opacity: 1; }
+  html.js .night:not(.is-evening) .night__pm { opacity: 0.35; color: inherit; }
+}
+.night__am { opacity: 0.55; }
+.night__pm { color: var(--accent-text); }
+
+.night__quote { margin: 0; display: grid; gap: var(--s-4); }
+.night__quote p {
+  font-family: var(--display); font-variation-settings: var(--display-vs);
+  font-size: clamp(28px, 3.4vw + 14px, 68px); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance;
+}
+.night__lead { opacity: 0.8; }
+.night__clause { color: var(--ink); }
+
+.night__feature { display: grid; gap: var(--s-6); align-items: end; margin-bottom: var(--s-8); }
+.night__media {
+  aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+}
+.night__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.night__copy { display: grid; gap: var(--s-4); justify-items: start; padding-bottom: var(--s-4); }
+.night__lead2 { max-width: 46ch; }
+.night__marker { transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); }
+/* Hidden until the switch only when JS runs (no-JS and static views show it). */
+html.js .night:not(.is-evening) .night__marker { opacity: 0; transform: translateY(12px); }
+.night__rail { --rail-col: 70%; }
+.night__foot { justify-content: flex-end; margin-top: var(--s-5); }
+@media (max-width: 767px) { .night__foot { display: none; } }
+@media (min-width: 768px) { .night__rail { --rail-col: 38%; } }
+@media (min-width: 900px) {
+  .night__feature { grid-template-columns: 0.75fr 1fr; gap: var(--s-9); align-items: center; }
+  .night__copy { padding-bottom: 0; }
+}
+@media (min-width: 1100px) { .night__rail { --rail-col: calc((100% - 3 * var(--s-5)) / 4.3); } }
+@media (prefers-reduced-motion: reduce) {
+  .night__am, .night__pm, .night__arrow, .night__marker { transition: none; }
+  html.js .night .night__marker { opacity: 1; transform: none; }
+}
+
+/* Join: a hard edge (no gradient). The section's own evening surface starts at its top edge, and the 9 AM -> 9 PM
+   rule just below is the divider between the day and evening halves of the page. */
+.night { border-top: 1px solid var(--line); }

@@ -1,0 +1,32 @@
+.pr { padding: var(--section-y) 0; background: var(--paper); }
+.pr__head { display: grid; gap: 12px; justify-items: center; text-align: center; margin-bottom: 26px; }
+.pr__switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+.pr__period small { font-size: 14px; font-weight: 500; margin-left: 4px; }
+.pr__grid { display: grid; gap: 14px; max-width: 880px; margin: 0 auto; }
+.pl { padding: 24px; border-radius: 18px; display: grid; gap: 10px; align-content: start; }
+.pl--on { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand), var(--shadow-card); }
+.pl__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pl__top h3 { font-size: 18px; font-weight: 700; }
+.pl__for { font-size: 14px; color: var(--ink-soft); min-height: 2.8em; }
+.pl__price { display: flex; align-items: baseline; gap: 6px; }
+.pl__price { min-height: 44px; }
+.pl__price b { font-size: 46px; font-weight: 750; letter-spacing: -.045em; line-height: 1; display: inline-block; }
+.pl__price span { font-size: 13px; color: var(--ink-soft); }
+.pl__bill { font-size: 13px; color: var(--ink-soft); }
+.pl .btn { width: 100%; margin: 4px 0 2px; }
+.pl__more { padding: 8px 12px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); font-size: 13px; font-weight: 600; }
+.pl__list { font-size: 14px; padding-top: 8px; border-top: 1px solid var(--line); margin-top: 4px; }
+.pl__list b { font-weight: 700; }
+html.motion-ok .pr__grid .pl { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+html.motion-ok .pr__grid.is-on .pl { opacity: 1; transform: none; }
+html.motion-ok .pr__grid.is-on .pl:nth-child(2) { transition-delay: .12s; }
+.board { display: grid; gap: 8px; max-width: 900px; margin: 18px auto 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-soft); }
+.board li { display: flex; gap: 10px; align-items: baseline; }
+.board b { color: var(--ink); font-weight: 600; }
+.board .dot, .board .ring { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); position: relative; top: -1px; }
+.board .ring { background: transparent; border: 2px solid var(--bar); }
+@media (min-width: 760px) {
+  .pr__grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pl { padding: 26px; }
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}

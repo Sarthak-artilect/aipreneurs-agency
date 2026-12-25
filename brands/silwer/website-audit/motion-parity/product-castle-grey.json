@@ -1,0 +1,544 @@
+{
+  "page": "product-castle-grey",
+  "url": "http://localhost:4327/products/silwer-ease-castle-grey/",
+  "date": "2026-11-22T00:03:24.237Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 0.95,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 0.95"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "buy",
+      "desktop": 312,
+      "phone": 317,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "measured",
+      "desktop": 126,
+      "phone": 132,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "dlv",
+      "desktop": 52,
+      "phone": 52,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "foot__capture",
+      "desktop": 52,
+      "phone": 52,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 49,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "parts",
+      "desktop": 26,
+      "phone": 26,
+      "desktopVisual": 0.0659,
+      "phoneVisual": 0.0903
+    },
+    {
+      "section": "compare",
+      "desktop": 21,
+      "phone": 12,
+      "desktopVisual": 0.0529,
+      "phoneVisual": 0.0911
+    },
+    {
+      "section": "highlights",
+      "desktop": 18,
+      "phone": 18,
+      "desktopVisual": 0.179,
+      "phoneVisual": 0.2784
+    },
+    {
+      "section": "more-pairs",
+      "desktop": 12,
+      "phone": 3,
+      "desktopVisual": 0.5908,
+      "phoneVisual": 0.4414
+    },
+    {
+      "section": "site-header",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "buy": 0
+        },
+        "hits": {
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 710,
+        "visual": 0,
+        "perSection": {
+          "buy": 0
+        },
+        "hits": {
+          "page": 5,
+          "site-header": 3,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1419,
+        "visual": 0.1222,
+        "perSection": {
+          "buy": 0,
+          "highlights": 0.1705
+        },
+        "hits": {
+          "page": 4,
+          "highlights": 15,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2129,
+        "visual": 0.1611,
+        "perSection": {
+          "highlights": 0.179,
+          "measured": 0
+        },
+        "hits": {
+          "page": 4,
+          "highlights": 3,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 2838,
+        "visual": 0,
+        "perSection": {
+          "highlights": 0,
+          "measured": 0
+        },
+        "hits": {
+          "measured": 3,
+          "page": 4,
+          "parts": 5,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 3548,
+        "visual": 0,
+        "perSection": {
+          "measured": 0,
+          "parts": 0
+        },
+        "hits": {
+          "measured": 123,
+          "page": 4,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 4258,
+        "visual": 0.0472,
+        "perSection": {
+          "parts": 0.0659,
+          "details": 0
+        },
+        "hits": {
+          "page": 4,
+          "parts": 21,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 4967,
+        "visual": 0,
+        "perSection": {
+          "details": 0
+        },
+        "hits": {
+          "page": 4,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 5677,
+        "visual": 0.0432,
+        "perSection": {
+          "details": 0,
+          "compare": 0.0529
+        },
+        "hits": {
+          "page": 4,
+          "compare": 18,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 6386,
+        "visual": 0.0049,
+        "perSection": {
+          "compare": 0.0139,
+          "reviews": 0,
+          "faq": 0
+        },
+        "hits": {
+          "page": 4,
+          "compare": 3,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 7096,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "faq": 0,
+          "more-pairs": 0
+        },
+        "hits": {
+          "page": 4,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 7805,
+        "visual": 0.4234,
+        "perSection": {
+          "more-pairs": 0.5908,
+          "site-footer": 0,
+          "foot__capture": 0
+        },
+        "hits": {
+          "page": 4,
+          "more-pairs": 12,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 8515,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0,
+          "foot__capture": 0,
+          "foot__brand": 0
+        },
+        "hits": {
+          "page": 4,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 192,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "buy": 0
+        },
+        "hits": {
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 1,
+        "y": 684,
+        "visual": 0,
+        "perSection": {
+          "buy": 0,
+          "highlights": 0
+        },
+        "hits": {
+          "site-header": 3,
+          "page": 1,
+          "measured": 1,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1368,
+        "visual": 0.2503,
+        "perSection": {
+          "buy": 0,
+          "highlights": 0.2784
+        },
+        "hits": {
+          "buy": 26,
+          "page": 1,
+          "highlights": 15,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 3,
+        "y": 2053,
+        "visual": 0.1206,
+        "perSection": {
+          "highlights": 0.1629,
+          "measured": 0
+        },
+        "hits": {
+          "highlights": 3,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 4,
+        "y": 2737,
+        "visual": 0,
+        "perSection": {
+          "measured": 0
+        },
+        "hits": {
+          "measured": 24,
+          "parts": 5,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 5,
+        "y": 3421,
+        "visual": 0,
+        "perSection": {
+          "measured": 0,
+          "parts": 0
+        },
+        "hits": {
+          "measured": 107,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 4105,
+        "visual": 0.073,
+        "perSection": {
+          "parts": 0.0903,
+          "details": 0
+        },
+        "hits": {
+          "parts": 21,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 4789,
+        "visual": 0,
+        "perSection": {
+          "details": 0,
+          "compare": 0
+        },
+        "hits": {
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 5473,
+        "visual": 0.0508,
+        "perSection": {
+          "compare": 0.0911,
+          "reviews": 0
+        },
+        "hits": {
+          "compare": 12,
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 6158,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "faq": 0
+        },
+        "hits": {
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 6842,
+        "visual": 0,
+        "perSection": {
+          "faq": 0,
+          "more-pairs": 0
+        },
+        "hits": {
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 7526,
+        "visual": 0.2632,
+        "perSection": {
+          "more-pairs": 0.4414,
+          "site-footer": 0,
+          "foot__capture": 0
+        },
+        "hits": {
+          "more-pairs": 3,
+          "buy": 27,
+          "page": 1,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      },
+      {
+        "step": 12,
+        "y": 8210,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0,
+          "foot__capture": 0,
+          "foot__brand": 0
+        },
+        "hits": {
+          "buy": 24,
+          "dlv": 4,
+          "foot__capture": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 181,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

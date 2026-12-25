@@ -1,0 +1,178 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://www.pureflowtape.com/collections/frontpage",
+  "mode": "live",
+  "date": "2026-11-15T13:03:21.086Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Collection: Home page\" at 229 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"Add to cart\" at 1438 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 2957,
+    "screens": 3.5,
+    "overflow": false,
+    "h1": {
+      "text": "Collection: Home page",
+      "y": 229,
+      "h": 42,
+      "w": 359
+    },
+    "price": {
+      "text": "Rs.999",
+      "y": 672,
+      "h": 25,
+      "w": 172
+    },
+    "buyCta": {
+      "text": "Add to cart",
+      "tracked": false,
+      "y": 1438,
+      "h": 49,
+      "w": 172
+    },
+    "anyCta": {
+      "text": "Add to cart",
+      "y": 1438,
+      "h": 49,
+      "w": 172
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 2668,
+    "screens": 3,
+    "overflow": false,
+    "h1": {
+      "text": "Collection: Home page",
+      "y": 253,
+      "h": 57,
+      "w": 1155
+    },
+    "price": {
+      "text": "Rs.999",
+      "y": 794,
+      "h": 25,
+      "w": 268
+    },
+    "buyCta": {
+      "text": "Add to cart",
+      "tracked": false,
+      "y": 1315,
+      "h": 49,
+      "w": 268
+    },
+    "anyCta": {
+      "text": "Add to cart",
+      "y": 1315,
+      "h": 49,
+      "w": 268
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.5,
+    "smallTargets": {
+      "count": 4,
+      "worst": [
+        {
+          "text": "Availability",
+          "y": 423,
+          "h": 22,
+          "w": 93
+        },
+        {
+          "text": "Price",
+          "y": 423,
+          "h": 22,
+          "w": 54
+        },
+        {
+          "text": "facets__reset link underlined-link",
+          "y": 483,
+          "h": 26,
+          "w": 41
+        },
+        {
+          "text": "facets__reset link underlined-link",
+          "y": 483,
+          "h": 26,
+          "w": 41
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

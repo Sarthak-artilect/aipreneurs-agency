@@ -1,0 +1,24 @@
+/* Home, shared (DESIGN-DIRECTION §5 Home): section headings, the text links into the collection, and the mark on a card whose home page is outside the preview.
+   One container for every home section: var(--max), var(--gutter). Rails start on the same left edge and bleed to the right edge of the screen. */
+.home-sec { --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+.sec-h { font: 500 24px/32px var(--display); letter-spacing: 0; }
+@media (min-width: 768px) { .sec-h { font-size: clamp(28px, 2vw + 14px, 44px); line-height: 1.12; } }
+.sec-link { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1.2 var(--body); font-stretch: 94%; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.sec-link:hover { text-decoration-color: var(--black); }
+/* a home whose page is not in the preview is marked on its photo before the tap: a 28 px corner chip, bottom right; the full wording is its aria-label and the toast on tap */
+.card__out { display: grid; place-items: center; position: absolute; right: 6px; bottom: 6px; z-index: 2; width: 28px; height: 28px; border-radius: 8px; background: var(--linen); color: var(--black); font: 600 15px/1 var(--body); box-shadow: 0 0 0 1px var(--line); pointer-events: none; }
+.card__photo img[data-wm="hide"] { transform: scale(1.14); transform-origin: 100% 100%; }
+@media (hover: hover) and (pointer: fine) { .card__link:hover .card__photo img[data-wm="hide"] { transform: scale(1.17); } } /* motion +3: 1.14 x 1.03 */
+.card__photo img[data-wm="show"] { object-position: 50% 0; }
+.card__line { display: none; }
+@media (max-width: 767px) {
+  /* 2-column phone cards (the favourites): photo, price, name (2 lines), then one line: area · bedrooms · sleeps · rating */
+  .card__body--pl { grid-template-columns: minmax(0, 1fr); }
+  .card__body--pl > .card__spec, .card__body--pl > .card__rate { display: none; }
+  /* one card language: the area eyebrow as on the rails, then the price leads (16/20, 680), the name follows (15/19, 480, navy) */
+  .card__body--pl > .card__area { order: 0; font-size: 14px; line-height: 16px; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card__body--pl > .card__price { order: 1; margin-top: 0; font: 680 16px/20px var(--mono); font-stretch: 87%; }
+  .card__body--pl > .card__name { order: 2; font: 480 15px/19px var(--body); font-stretch: 90%; color: var(--black); }
+  .card__body--pl > .card__line { display: block; order: 3; font: 520 14px/1.3 var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; color: var(--black-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+.sec-link > span[aria-hidden] { margin-left: .3em; }

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KK Growth Audit</title>
+<style>
+@font-face { font-family: "Clash Display"; src: url(fonts/clash-display-medium.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Clash Display"; src: url(fonts/clash-display-semibold.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin.woff2) format("woff2"); font-weight: 400 800; }
+
+:root {
+  --paper: #FAFAF6;
+  --paper-2: #F0F2EC;
+  --ink: #0E1411;
+  --ink-2: #4A544E;
+  --mute: #7A847E;
+  --line: #D9DED8;
+  --green: #007049;
+  --mint: #B7E2C7;
+  --mint-2: #E4F3EA;
+  --marigold: #FFB224;
+  --flag: #B3261E;
+  --flag-bg: #FBE9E7;
+  --whey: #C3E2EC;
+  --display: "Clash Display", "Schibsted Grotesk", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, sans-serif;
+  --s: 1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #DCE0DA; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.deck { display: flex; flex-direction: column; align-items: center; gap: calc(24px * var(--s)); padding: calc(24px * var(--s)) 0; }
+.frame { width: calc(1920px * var(--s)); height: calc(1080px * var(--s)); overflow: hidden; box-shadow: 0 2px 24px rgb(0 0 0 / .08); }
+.slide {
+  width: 1920px; height: 1080px; transform: scale(var(--s)); transform-origin: 0 0;
+  background: var(--paper); position: relative; padding: 96px 120px 88px; display: flex; flex-direction: column;
+}
+
+/* type */
+.eyebrow { font-size: 22px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green); display: flex; gap: 18px; align-items: center; }
+.eyebrow b { background: var(--ink); color: var(--paper); padding: 6px 12px; letter-spacing: .08em; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; line-height: 1.02; }
+h1 { font-size: 112px; }
+h2 { font-size: 76px; margin-top: 22px; max-width: 1560px; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 38px; line-height: 1.1; }
+.lede { font-size: 32px; line-height: 1.35; color: var(--ink-2); margin-top: 22px; max-width: 1400px; }
+.small { font-size: 20px; color: var(--mute); line-height: 1.4; }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 36px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: var(--mute); }
+.foot img { height: 26px; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.ph { background: var(--flag-bg); color: var(--flag); border: 2px dashed var(--flag); padding: 2px 10px; font-weight: 600; }
+
+/* grids */
+.row { display: flex; gap: 32px; }
+.grid { display: grid; gap: 28px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+
+.card { background: #fff; border: 1.5px solid var(--line); padding: 36px; }
+.card p { font-size: 25px; line-height: 1.38; color: var(--ink-2); margin-top: 14px; }
+.num { font-family: var(--display); font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.02em; }
+.tile .num { font-size: 80px; }
+.tile .lab { font-size: 24px; color: var(--ink-2); margin-top: 14px; line-height: 1.3; }
+.tile.hero { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tile.hero .lab { color: #C9D1CB; }
+.tile.hero .num { color: var(--mint); }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; font-size: 25px; }
+th { text-align: left; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; padding: 0 20px 16px 0; border-bottom: 2px solid var(--ink); }
+td { padding: 19px 20px 19px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.32; }
+td.k { font-weight: 700; color: var(--ink); }
+td .t { color: var(--ink-2); }
+.tag { display: inline-block; font-size: 18px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; text-transform: uppercase; }
+.tag.no { background: var(--flag-bg); color: var(--flag); }
+.tag.yes { background: var(--mint-2); color: var(--green); }
+.tag.part { background: #FFF1D6; color: #7A4B00; }
+.up { color: var(--green); font-weight: 700; }
+.bad { color: var(--flag); font-weight: 700; }
+
+/* bars */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 24px; font-size: 26px; }
+.bar .track { position: relative; height: 54px; }
+.bar .fill { height: 100%; background: var(--ink-2); border-radius: 0 4px 4px 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 14px; color: #fff; font-weight: 700; font-size: 24px; min-width: 4px; }
+.bar.own .fill { background: transparent; color: var(--flag); justify-content: flex-start; padding-left: 16px; border-left: 4px solid var(--flag); border-radius: 0; }
+.bar.own .name { font-weight: 800; }
+
+/* phones */
+.phone { border: 9px solid var(--ink); border-radius: 40px; overflow: hidden; background: #fff; width: 272px; height: 589px; flex: none; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.phone.wide img { object-fit: cover; object-position: top left; width: 100%; }
+.cap { font-size: 21px; line-height: 1.32; margin-top: 16px; color: var(--ink-2); max-width: 300px; }
+.cap b { color: var(--ink); display: block; font-size: 24px; margin-bottom: 4px; }
+.cap .bad { display: block; }
+
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.step { padding: 36px 34px; border: 1.5px solid var(--line); background: #fff; position: relative; }
+.step + .step { border-left: none; }
+.step .n { font-family: var(--display); font-size: 26px; color: var(--green); font-weight: 600; }
+.step h3 { margin-top: 10px; }
+.step ul { margin-top: 18px; padding-left: 0; list-style: none; }
+.step li { font-size: 23px; line-height: 1.35; color: var(--ink-2); padding: 10px 0; border-top: 1px solid var(--line); }
+.step.accent { background: var(--mint-2); }
+
+.cover { background: var(--paper); padding: 0; display: grid; grid-template-columns: 1.15fr .85fr; }
+.cover .l { padding: 96px 0 96px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .r { background: var(--whey); position: relative; overflow: hidden; }
+.cover .r img { position: absolute; width: 470px; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .18)); }
+
+.zero { font-family: var(--display); font-weight: 600; font-size: 460px; line-height: .8; color: var(--ink); letter-spacing: -.04em; }
+.divider { background: var(--ink); color: var(--paper); }
+.divider .eyebrow { color: var(--mint); }
+.divider h2 { color: var(--paper); }
+.divider .lede { color: #C9D1CB; }
+.divider .foot { color: #9AA39D; }
+
+.ad { width: 300px; flex: none; }
+.ad img { width: 300px; height: 480px; object-fit: cover; object-position: top; display: block; border: 1.5px solid var(--line); }
+.ad .cap { max-width: 300px; }
+.live { display: inline-block; background: var(--marigold); color: var(--ink); font-size: 17px; font-weight: 800; padding: 3px 9px; letter-spacing: .06em; margin-bottom: 6px; }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: var(--paper); }
+  :root { --s: 1 !important; }
+  .deck { padding: 0; gap: 0; }
+  .frame { box-shadow: none; break-after: page; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 Cover -->
+<section class="frame"><div class="slide cover">
+  <div class="l">
+    <img src="img/logo-primary-horizontal-green.svg" alt="The AiPreneurs" style="height:52px;width:auto;align-self:flex-start">
+    <div>
+      <div class="eyebrow">Growth audit · November 2026</div>
+      <h1 style="font-size:88px;margin-top:28px">Your pieces already look like a fashion label.<br>Your store and your ads don't, yet.</h1>
+      <p class="lede">Kritika Khurana Jewels: a website audit, a Meta ads audit and our proposal. Prepared for Kritika Khurana.</p>
+    </div>
+    <p class="small">Every fact in this deck comes from KK's own site, Instagram and the public Meta Ad Library, checked 25 Oct to 11 Nov 2026. Sources are listed on the last page.</p>
+  </div>
+  <div class="r" style="background:#F1EBE1">
+    <img src="img/eos-choker-1.jpg" alt="Model wearing the Eos Choker" style="left:60px;top:90px;width:400px;transform:rotate(-5deg)">
+    <img src="img/esttele-1.jpg" alt="Model wearing the Estelle Choker" style="left:330px;top:420px;width:400px;transform:rotate(4deg)">
+  </div>
+</div></section>
+
+<!-- 2 Where you are -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">Where you are</div>
+  <h2 style="font-size:68px">A creator with 1.8 million followers, and a label that has reached 1.3% of them.</h2>
+  <div class="body">
+    <div class="grid g4">
+      <div class="card tile hero"><div class="num">1.8M</div><div class="lab">followers on @thatbohogirl, your own account</div></div>
+      <div class="card tile"><div class="num">23.8K</div><div class="lab">followers on @kritikakhuranajewels</div></div>
+      <div class="card tile"><div class="num">36</div><div class="lab">pieces across earrings, necklaces, rings and bangles</div></div>
+      <div class="card tile"><div class="num">2</div><div class="lab">collections with a real story: Solaris (14) and Luna (22)</div></div>
+      <div class="card tile"><div class="num">₹950–₹11,450</div><div class="lab">price range, brass with gold and silver plating</div></div>
+      <div class="card tile"><div class="num" style="font-size:58px;line-height:1.1">40 under 40</div><div class="lab">Times 40 under 40, as your Instagram bio says</div></div>
+      <div class="card tile"><div class="num">2</div><div class="lab">press features linked from your bio: India.com, Social Ketchup</div></div>
+      <div class="card tile"><div class="num">3</div><div class="lab">Meta ads live, all started 8–9 Nov 2026</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: kritikakhuranajewels.in, Instagram, Meta Ad Library, 11 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 3 Short version -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">The short version</div>
+  <h2>Your audience is huge. The path from your reels to a paid order leaks at every step.</h2>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="eyebrow"><b>01</b> Website</div><h3 style="margin-top:22px">Phone shoppers wait, then hit a popup</h3><p>The home page loads a 31 MB video and shows nothing for 10.7 seconds. A "leave your details" box covers every page within 6 seconds.</p></div>
+      <div class="card"><div class="eyebrow"><b>02</b> Meta ads</div><h3 style="margin-top:22px">Ads just started, without you in them</h3><p>3 ads, 2–3 days old: two near-identical carousels and a 10% code. No video, no reels, no founder. Other brands run your face instead.</p></div>
+      <div class="card" style="background:var(--mint-2);border-color:var(--mint)"><div class="eyebrow"><b>03</b> Proposal</div><h3 style="margin-top:22px">A store built to sell, plus a founder-led funnel</h3><p>A faster, conversion-ready store we have already built, and Meta ads that run on content you already make.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>The AiPreneurs × Kritika Khurana Jewels</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 4 Divider: website -->
+<section class="frame"><div class="slide divider">
+  <div class="body">
+    <div class="eyebrow">01 · Website audit</div>
+    <h2 style="font-size:120px">On a phone, the store hides the jewellery.</h2>
+    <p class="lede">Audited: home, the Luna collection and the Medusa product page, on phone and desktop.</p>
+  </div>
+  <div class="foot"><span>The AiPreneurs × Kritika Khurana Jewels</span><img src="img/logo-primary-horizontal-white.svg" alt=""></div>
+</div></section>
+
+<!-- 5 Speed -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">01 · Website · Speed</div>
+  <h2>On a phone, the main picture takes 5 to 12 seconds to appear.</h2>
+  <div class="body">
+    <div class="row" style="gap:72px">
+      <div style="flex:1">
+        <h3>Seconds until the main picture shows</h3>
+        <p class="small" style="margin:8px 0 26px">Google's "good" line is 2.5 s</p>
+        <div class="bars">
+          <div class="bar"><span class="name">Home</span><div class="track"><div class="fill" style="width:89.2%;background:var(--flag)">10.7 s</div></div></div>
+          <div class="bar"><span class="name">Luna</span><div class="track"><div class="fill" style="width:100%;background:var(--flag)">12.0 s*</div></div></div>
+          <div class="bar"><span class="name">Medusa</span><div class="track"><div class="fill" style="width:41.7%;background:var(--flag)">5.0 s</div></div></div>
+          <div class="bar"><span class="name" style="color:var(--green)">Good</span><div class="track"><div class="fill" style="width:20.8%;background:var(--green)">2.5 s</div></div></div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <h3>Google speed score, phone (out of 100)</h3>
+        <p class="small" style="margin:8px 0 26px">90+ counts as good</p>
+        <div class="bars">
+          <div class="bar"><span class="name">Home</span><div class="track"><div class="fill" style="width:47%">47</div></div></div>
+          <div class="bar"><span class="name">Luna</span><div class="track"><div class="fill" style="width:62%">62</div></div></div>
+          <div class="bar"><span class="name">Medusa</span><div class="track"><div class="fill" style="width:70%">70</div></div></div>
+          <div class="bar"><span class="name" style="color:var(--green)">Good</span><div class="track"><div class="fill" style="width:90%;background:var(--green)">90</div></div></div>
+        </div>
+        <p class="lede" style="font-size:27px;margin-top:34px">The home page downloads <b style="color:var(--flag)">41.9 MB</b> on a phone, mostly one full-HD video.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Lighthouse 13.6.0, mobile profile, 11 Nov 2026, one run per page. *On Luna the email popup is the largest element</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 6 Phone -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">01 · Website · Phone</div>
+  <h2 style="font-size:64px;margin-bottom:28px">What a phone shopper sees today</h2>
+  <div class="body">
+    <div class="row" style="gap:52px;justify-content:center;align-items:flex-start">
+      <div><div class="phone"><img src="img/live-home-phone-popup.jpg" alt="Live home page on a phone with the email popup"></div>
+        <div class="cap"><b>Every page, in 6 s</b><span class="bad">A full-screen box asks for email and phone before a single piece is seen.</span></div></div>
+      <div><div class="phone"><img src="img/live-home-phone.jpg" alt="Live home page on a phone"></div>
+        <div class="cap"><b>Home</b>A dark video with no headline and no button. A new visitor can't tell what you sell.</div></div>
+      <div><div class="phone"><img src="img/live-collection-phone.jpg" alt="Live Luna collection on a phone"></div>
+        <div class="cap"><b>Luna</b>No title, no story, no "why Luna". Just a grid with "Rs. 8,450.00".</div></div>
+      <div><div class="phone"><img src="img/live-product-phone.jpg" alt="Live Medusa product page on a phone"></div>
+        <div class="cap"><b>Medusa</b><span class="bad">Add to cart is about 2 screens down. Free shipping is never mentioned.</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Screenshots of kritikakhuranajewels.in at 390 px width, 11 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 7 Problems -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">01 · Website · Problems</div>
+  <h2 style="font-size:64px">The 8 problems that cost the most orders</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:44px">#</th><th style="width:46%">Problem</th><th>Why it costs orders</th></tr>
+      <tr><td>1</td><td class="k">A 31 MB video as the phone hero (10.7 s to show)</td><td class="t">Shoppers from Instagram leave before they see a single piece</td></tr>
+      <tr><td>2</td><td class="k">Full-screen email + phone popup within 6 s, on every page</td><td class="t">Every ad click and bio click lands on a form, not on jewellery</td></tr>
+      <tr><td>3</td><td class="k">Home hero has no headline and no button</td><td class="t">No promise, no next step in the first screen</td></tr>
+      <tr><td>4</td><td class="k">Add to cart is about 2 screens down on phones</td><td class="t">The buy action sits below the fold on the screen most people buy from</td></tr>
+      <tr><td>5</td><td class="k">Free shipping, free repairs and the gift box are buried</td><td class="t">Your best reasons to buy never appear near the price</td></tr>
+      <tr><td>6</td><td class="k">No reviews, ratings or customer photos anywhere</td><td class="t">Nothing shows that other women bought and loved a piece</td></tr>
+      <tr><td>7</td><td class="k">Collections have no story; Luna and Solaris are just grids</td><td class="t">Your strongest creative idea is invisible</td></tr>
+      <tr><td>8</td><td class="k">All 114 product images have no alt text; home and Luna have no meta description</td><td class="t">Weaker Google results, and inaccessible to screen readers</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>From our page-by-page audit of kritikakhuranajewels.in, 11 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 8 Divider: Meta -->
+<section class="frame"><div class="slide divider">
+  <div class="body">
+    <div class="eyebrow">02 · Meta ads audit</div>
+    <h2 style="font-size:120px">We went looking for your Meta ads.</h2>
+    <p class="lede">Meta Ad Library, India and worldwide, active and past. We searched the brand, the domain, your name and @thatbohogirl, and checked the pixel on your site.</p>
+  </div>
+  <div class="foot"><span>Checked 11 Nov 2026</span><img src="img/logo-primary-horizontal-white.svg" alt=""></div>
+</div></section>
+
+<!-- 9 Inventory -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Inventory</div>
+  <div class="body">
+    <div class="row" style="align-items:center;gap:96px">
+      <div class="zero">3</div>
+      <div style="flex:1">
+        <h2 style="margin-top:0;font-size:72px">Meta ads, all started on 8–9 November.</h2>
+        <table style="margin-top:40px">
+          <tr><td class="k">Brand advertiser Page</td><td><span class="tag yes">New, live</span></td></tr>
+          <tr><td class="k">Video or Reels ads</td><td><span class="tag no">0</span></td></tr>
+          <tr><td class="k">Ads with you (@thatbohogirl) in them</td><td><span class="tag no">0</span></td></tr>
+          <tr><td class="k">Meta pixel on your site</td><td><span class="tag yes">Working</span> page and product views</td></tr>
+          <tr><td class="k">Google Analytics</td><td><span class="tag no">None</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Meta Ad Library (IN + all countries) and a pixel check on kritikakhuranajewels.in, 11 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 10 The ads -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · What's running</div>
+  <h2 style="font-size:64px">A first test: the same carousel twice, and a discount</h2>
+  <div class="body">
+    <div class="row" style="gap:56px;align-items:center">
+      <img src="img/kk-active-ads-2026-11-11.jpg" alt="The three live Kritika Khurana Jewels ads in the Meta Ad Library" style="width:1060px;border:1.5px solid var(--line)">
+      <div style="flex:1">
+        <table>
+          <tr><td class="k">2 carousels</td><td class="t">Same 6 pieces (Cleo, Lyda, Idalia, Alai, Eris, Theia), different one-line captions</td></tr>
+          <tr><td class="k">1 discount ad</td><td class="t">"Use code SUGAR to get 10% OFF"</td></tr>
+          <tr><td class="k">Missing</td><td class="t">You, video, Luna and Solaris, gifting, free shipping, a reason to buy now</td></tr>
+        </table>
+        <p class="lede" style="font-size:27px">Leading with a discount teaches a ₹950–₹11,450 label's buyers to wait for a code.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Meta Ad Library records 1678135730343080, 1444032211018618, 2042192989820991</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 11 Category -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Category</div>
+  <h2 style="font-size:64px">Your competitors are running hundreds of ads</h2>
+  <div class="body">
+    <div class="row" style="gap:80px;align-items:center">
+      <div style="flex:1.2">
+        <p class="small" style="margin-bottom:24px">Active Meta ads in India, 11 Nov 2026 (Meta's own approximate count)</p>
+        <div class="bars">
+          <div class="bar"><span class="name">Palmonas</span><div class="track"><div class="fill" style="width:100%">~570</div></div></div>
+          <div class="bar"><span class="name">Joules By Radhika</span><div class="track"><div class="fill" style="width:22.8%">~130</div></div></div>
+          <div class="bar"><span class="name">Isharya</span><div class="track"><div class="fill" style="width:14.4%">~82</div></div></div>
+          <div class="bar"><span class="name">Outhouse</span><div class="track"><div class="fill" style="width:11.4%">~65</div></div></div>
+          <div class="bar own"><span class="name">Kritika Khurana Jewels</span><div class="track"><div class="fill">3</div></div></div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <table>
+          <tr><th>What they run</th><th>Who</th></tr>
+          <tr><td class="k">A celebrity face on every ad ("specially curated by Shraddha Kapoor")</td><td class="t">Palmonas</td></tr>
+          <tr><td class="k">Creator partnership ads</td><td class="t">Isharya, Palmonas</td></tr>
+          <tr><td class="k">Collection launches, "ready to ship"</td><td class="t">Outhouse</td></tr>
+          <tr><td class="k">Many versions of each ad, tested</td><td class="t">Joules By Radhika, Outhouse</td></tr>
+        </table>
+        <p class="lede" style="font-size:27px">Palmonas pays a star to do what you can do yourself.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Meta Ad Library, India, 11 Nov 2026. Counts by domain keyword; may include partner ads</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 12 Your face -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Your face</div>
+  <h2 style="font-size:64px">Other brands already pay to run your face</h2>
+  <div class="body">
+    <div class="row" style="gap:64px;align-items:center">
+      <div style="flex:1.3">
+        <table>
+          <tr><th>Advertiser</th><th>Ad</th><th>When</th></tr>
+          <tr><td class="k">Joules By Radhika <span class="tag part">jewellery</span></td><td class="t">"@thatbohogirl in Joules by Radhika jewellery"</td><td class="t">Jun 2026</td></tr>
+          <tr><td class="k">Mahima Mahajan</td><td class="t">Partnership ad: "thatbohogirl wearing Unnati saree"</td><td class="t">Aug–Oct 2026</td></tr>
+          <tr><td class="k">Rishi &amp; Vibhuti</td><td class="t">"@thatbohogirl is bringing you the ultimate Diwali party dressing inspiration"</td><td class="t"><span class="live">LIVE</span></td></tr>
+          <tr><td class="k">Makeup by Momina</td><td class="t">Tags @thatbohogirl</td><td class="t"><span class="live">LIVE</span></td></tr>
+        </table>
+      </div>
+      <div style="flex:1">
+        <div class="num" style="font-size:150px">0</div>
+        <p class="lede" style="margin-top:8px">of your label's ads feature you. A jewellery competitor already has.</p>
+        <p class="lede" style="font-size:27px">Your reels work as paid ads. You're just not running them for your own label.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Meta Ad Library, keyword "thatbohogirl", all countries, all dates, 11 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 13 Tracking -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">02 · Meta ads · Tracking</div>
+  <h2 style="font-size:64px">Three leaks between an ad and an order</h2>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><h3>The pixel sees views, not sales</h3><p>The Meta pixel works and sends page and product views. Add to bag, checkout and purchase events are unconfirmed, and server-side tracking is unknown.</p><p class="bad" style="font-size:24px">Meta can't optimise for buyers if it never sees a purchase.</p></div>
+      <div class="card"><h3>No Google Analytics</h3><p>No GA4, no Google Tag Manager, no Google Ads tag on the site.</p><p class="bad" style="font-size:24px">You can't see where shoppers drop off, or compare Instagram with ads.</p></div>
+      <div class="card"><h3>Ads land on a popup and a slow page</h3><p>A paid click opens a 10.7 s home page, or any page, and then a full-screen form within 6 s.</p><p class="bad" style="font-size:24px">You pay for the click; the popup takes the first impression.</p></div>
+    </div>
+    <p class="small" style="margin-top:28px">Pixel check: one browser session on 11 Nov 2026 (pixel installed through the Shopify Facebook &amp; Instagram app). Events Manager access would confirm the rest.</p>
+  </div>
+  <div class="foot"><span>kritikakhuranajewels.in, 11 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 14 Divider: proposal -->
+<section class="frame"><div class="slide divider">
+  <div class="body">
+    <div class="eyebrow">03 · Our proposal</div>
+    <h2 style="font-size:120px">Fix the store first. Then put you in the ads.</h2>
+    <p class="lede">Part 1 is already built as a private preview. Part 2 runs on content you already make.</p>
+  </div>
+  <div class="foot"><span>The AiPreneurs × Kritika Khurana Jewels</span><img src="img/logo-primary-horizontal-white.svg" alt=""></div>
+</div></section>
+
+<!-- 15 Store -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Part 1 · The store</div>
+  <h2 style="font-size:64px;margin-bottom:20px">Already built: Luna and Solaris, as a store</h2>
+  <div class="body">
+    <div class="row" style="gap:44px;justify-content:center;align-items:flex-start">
+      <div><div class="phone"><img src="img/live-product-phone.jpg" alt="Live product page on a phone"></div><div class="cap"><b>Medusa, today</b><span class="bad">Photo first, buy button 2 screens down</span></div></div>
+      <div style="align-self:center;font-family:var(--display);font-size:80px;color:var(--green)">→</div>
+      <div><div class="phone"><img src="img/new-product-phone.jpg" alt="New Medusa product page on a phone"></div><div class="cap"><b>Medusa, new</b>Name, price, Add to bag and Buy now on the first screen</div></div>
+      <div><div class="phone"><img src="img/new-home-phone.jpg" alt="New home page on a phone"></div><div class="cap"><b>Home, new</b>Your tagline as the headline, two clear buttons, no popup</div></div>
+      <div><div class="phone"><img src="img/new-collection-phone.jpg" alt="New Luna collection on a phone"></div><div class="cap"><b>Luna, new</b>Intro, your reach and press, Add to bag on every card</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Private, noindex preview: kk-revamp-preview.vercel.app. Built only from facts on your own site; your live store is untouched.</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 16 What the store adds -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Part 1 · Built to sell</div>
+  <h2 style="font-size:64px">Everything a jewellery store needs to sell</h2>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="eyebrow"><b>Home</b></div><h3 style="margin-top:18px">Says what you sell in 5 seconds</h3><p>Live headline and two buttons on the first screen · trust strip: free standard shipping, dispatch in 7–10 days, free repairs for 6 months, handcrafted in India · your 1.8M and your press · gifting under ₹3,000 · 6 FAQs from your own page · WhatsApp on every page</p></div>
+      <div class="card"><div class="eyebrow"><b>Collections</b></div><h3 style="margin-top:18px">Luna and Solaris, shoppable</h3><p>A real collection intro · filter and sort with live counts, never an empty grid · "Add to bag" on every card, letter picker for Cleo · gifting band · founder and press proof inside the grid · recently viewed</p></div>
+      <div class="card"><div class="eyebrow"><b>Product · all 36</b></div><h3 style="margin-top:18px">Name, price, Add to bag on the first screen</h3><p>Policy line and payment marks under the button (prepaid, no COD) · pincode check · the signature gift box · care, repairs, size, honest final-sale terms · share · complete the look · sticky buy bar</p></div>
+    </div>
+    <div class="row" style="gap:28px;margin-top:28px">
+      <div class="card tile hero" style="flex:1"><div class="num">19 · 18 · 18.5</div><div class="lab">out of 20 on our conversion checklist (home · Luna · Medusa), independent review, no must-pass item failed</div></div>
+      <div class="card tile" style="flex:1"><div class="num">39</div><div class="lab">working pages: home, Luna, Solaris and all 36 pieces, with a working bag and search</div></div>
+      <div class="card tile" style="flex:1"><div class="num">0</div><div class="lab">invented reviews, ratings, stock counts or "bestseller" badges. Open questions go to you, not onto the page</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Checked against our 20-point conversion checklist. No invented reviews, ratings, stock or "bestseller" claims.</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 17 Measured -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Part 1 · Measured</div>
+  <h2 style="font-size:64px">Today → new store, measured the same way</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:34%">Measure (phone)</th><th>Home</th><th>Luna</th><th>Medusa</th></tr>
+      <tr><td class="k">Google speed score</td><td><span class="bad">47</span> → <span class="up">86</span></td><td><span class="bad">62</span> → <span class="up">88</span></td><td><span class="bad">70</span> → <span class="up">94</span></td></tr>
+      <tr><td class="k">Main picture appears</td><td><span class="bad">10.7 s</span> → <span class="up">3.4 s</span></td><td><span class="bad">12.0 s</span> → <span class="up">3.7 s</span></td><td><span class="bad">5.0 s</span> → <span class="up">3.0 s</span></td></tr>
+      <tr><td class="k">Page weight</td><td><span class="bad">41.9 MB</span> → <span class="up">1.2 MB</span></td><td>2.9 MB → <span class="up">0.7 MB</span></td><td>3.5 MB → <span class="up">0.75 MB</span></td></tr>
+      <tr><td class="k">Accessibility score</td><td>94 → <span class="up">100</span></td><td>97 → 96</td><td>95 → <span class="up">100</span></td></tr>
+      <tr><td class="k">Popup on arrival</td><td><span class="bad">Yes, within 6 s</span> → <span class="up">None</span></td><td><span class="bad">Yes</span> → <span class="up">None</span></td><td><span class="bad">Yes</span> → <span class="up">None</span></td></tr>
+      <tr><td class="k">Add to bag on the first screen</td><td>"Shop Solaris / Shop Luna" on the hero</td><td>First Add to bag at 783 px</td><td>Price at 574 px, Add to bag at 646 px (screen: 844 px)</td></tr>
+    </table>
+    <p class="small" style="margin-top:28px">Lighthouse 13.6.0, one run per page. The preview carries none of your apps or tracking tags; the real store adds those back. The main picture is still a little above Google's 2.5 s line.</p>
+  </div>
+  <div class="foot"><span>Lighthouse mobile profile; today = kritikakhuranajewels.in, new = kk-revamp-preview.vercel.app, both 11 Nov 2026</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 18 Funnel -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Part 2 · The funnel</div>
+  <h2 style="font-size:64px">A founder-led funnel, built from what you already have</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="step accent"><div class="n">1 · Track</div><h3>See every sale</h3><ul><li>Pixel events checked: add to bag, checkout, purchase</li><li>Server-side Conversions API</li><li>Product feed for all 36 pieces</li><li>GA4 + one link-tagging rule</li></ul></div>
+      <div class="step"><div class="n">2 · Reach</div><h3>You, as the ad</h3><ul><li>Partnership ads from your best @thatbohogirl reels</li><li>Styling and "the process" reels, Reels-first</li><li>Bio and ads → the new collection pages</li></ul></div>
+      <div class="step"><div class="n">3 · Story</div><h3>Ads only KK can run</h3><ul><li>Luna and Solaris as two "drops"</li><li>"Made to be mixed, layered and worn your own way"</li><li>The gift-wrapped signature box, free repairs for 6 months</li></ul></div>
+      <div class="step"><div class="n">4 · Bring back</div><h3>Close the loop</h3><ul><li>Retarget piece viewers with styling and free shipping</li><li>Bag leavers: a first-order code, only here</li><li>Catalog ads across 36 pieces</li><li>Past buyers: layer it, the matching pieces</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Every ad claim comes from your site and your own content. Nothing is invented.</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 19 Now -> propose -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Now → we propose</div>
+  <h2 style="font-size:64px">Ranked by impact</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:44px">#</th><th style="width:38%">Now</th><th>We propose</th><th style="width:150px">Effort</th></tr>
+      <tr><td>1</td><td class="k">Popup within 6 s on every page</td><td class="t">Show it after real interest (scroll or time); never on ad landings</td><td>Hours</td></tr>
+      <tr><td>2</td><td class="k">31 MB video, 10.7 s home on phones</td><td class="t">Ship the new store; until then, a light phone hero</td><td>Built</td></tr>
+      <tr><td>3</td><td class="k">Pixel sees views, not sales</td><td class="t">Purchase events + Conversions API + catalog feed + GA4</td><td>Days</td></tr>
+      <tr><td>4</td><td class="k">0 founder ads</td><td class="t">Partnership ads from your reels as the main prospecting</td><td>1–2 weeks</td></tr>
+      <tr><td>5</td><td class="k">0 video ads</td><td class="t">5–8 Reels-first creatives a month: try-on, layering, unboxing</td><td>1–2 weeks</td></tr>
+      <tr><td>6</td><td class="k">Two copies of one carousel</td><td class="t">One account structure: prospecting, retargeting, catalog</td><td>Days</td></tr>
+      <tr><td>7</td><td class="k">Discount as the main hook</td><td class="t">Lead with story and proof; codes only for bag leavers</td><td>Days</td></tr>
+      <tr><td>8</td><td class="k">No reviews anywhere</td><td class="t">Reviews app + a WhatsApp ask after delivery; show photo reviews</td><td>Days</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Effort: hours or days = under a week; weeks = 1 to 2 weeks of work</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 20 Roadmap -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">03 · Roadmap</div>
+  <h2 style="font-size:64px">Four steps, each one proven before the next</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="step accent"><div class="n">Step 1</div><h3>Fix and track</h3><ul><li>Popup timing, light phone hero, trust line</li><li>Purchase events, Conversions API, feed, GA4</li><li>Reviews app switched on</li></ul></div>
+      <div class="step"><div class="n">Step 2</div><h3>New product page, tested</h3><ul><li>Port the new product page first</li><li>50/50 test against today's page for 2–4 weeks</li><li>Compare add-to-bag rate and orders per visit</li></ul></div>
+      <div class="step"><div class="n">Step 3</div><h3>Founder-led Meta test</h3><ul><li>Partnership + story + retargeting ads</li><li>Test budget: <span class="ph">to agree</span></li><li>Weekly report: cost per purchase, return on spend</li></ul></div>
+      <div class="step"><div class="n">Step 4</div><h3>Scale what works</h3><ul><li>Catalog ads and buyer audiences</li><li>Port the collections and home</li><li>Full store on your Shopify theme</li></ul></div>
+    </div>
+    <p class="small" style="margin-top:28px">We won't quote a sales uplift before the tests run.</p>
+  </div>
+  <div class="foot"><span>The AiPreneurs × Kritika Khurana Jewels</span><img src="img/logo-icon-green.svg" alt=""></div>
+</div></section>
+
+<!-- 21 Next -->
+<section class="frame"><div class="slide">
+  <div class="eyebrow">Next steps</div>
+  <h2 style="font-size:64px">What we need from you, and what happens next</h2>
+  <div class="body">
+    <div class="row" style="gap:64px">
+      <div style="flex:1">
+        <h3>Access and inputs</h3>
+        <table style="margin-top:20px">
+          <tr><td class="k">Meta Business: Events Manager + Ads Manager</td></tr>
+          <tr><td class="k">Shopify staff access (view), to check checkout events</td></tr>
+          <tr><td class="k">Customer reviews and photos, if you have any</td></tr>
+          <tr><td class="k">Your story for an About page, and piece sizes</td></tr>
+          <tr><td class="k">One answer on exchanges: your two policy pages disagree</td></tr>
+        </table>
+      </div>
+      <div style="flex:1">
+        <h3>Next</h3>
+        <table style="margin-top:20px">
+          <tr><td style="width:44px">1</td><td class="k">Open the store preview on your phone: kk-revamp-preview.vercel.app</td></tr>
+          <tr><td>2</td><td class="k">30-minute call to walk through it</td></tr>
+          <tr><td>3</td><td class="k">Share access, then start Step 1</td></tr>
+          <tr><td>4</td><td class="k">Investment: <span class="ph">AiPreneurs to fill</span></td></tr>
+        </table>
+        <div class="card" style="margin-top:36px;background:var(--ink);color:var(--paper);border-color:var(--ink)">
+          <img src="img/logo-primary-horizontal-white.svg" alt="The AiPreneurs" style="height:40px">
+          <p style="color:#C9D1CB"><span class="ph" style="background:transparent;color:var(--marigold);border-color:var(--marigold)">Contact: name · phone · email</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: KK site crawl (25 Oct 2026), Lighthouse reports and pixel check (11 Nov), Meta Ad Library and Instagram (11 Nov 2026). Full source list on request</span></div>
+</div></section>
+
+</main>
+<script>
+  function fit() {
+    if (matchMedia('print').matches) return;
+    var s = Math.min(1, (window.innerWidth - 32) / 1920);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  fit(); addEventListener('resize', fit);
+  addEventListener('beforeprint', function () { document.documentElement.style.setProperty('--s', 1); });
+  addEventListener('afterprint', fit);
+  addEventListener('keydown', function (e) {
+    var f = Array.from(document.querySelectorAll('.frame'));
+    var i = f.findIndex(function (x) { return x.getBoundingClientRect().top > 10; });
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); (f[i] || f[f.length - 1]).scrollIntoView({ behavior: 'smooth' }); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); (f[Math.max(0, i - 2)] || f[0]).scrollIntoView({ behavior: 'smooth' }); }
+  });
+</script>
+</body>
+</html>

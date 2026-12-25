@@ -1,0 +1,25 @@
+/* Collection 7 · Next step: the marigold band — help choosing, body care, a call, and one priced button */
+.cnext { background: var(--marigold); color: var(--cocoa); padding-block: var(--s-8); }
+.cnext__in { display: grid; gap: var(--s-6); }
+.cnext__h { max-width: 14ch; }
+.cnext__links { display: grid; gap: 8px; margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.cnext__a {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 56px; padding: 6px 16px;
+  border-radius: 18px; background: var(--cream); font: 800 var(--fs-base)/1.25 var(--body); color: var(--cocoa);
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.cnext__a:hover { background: var(--marigold-soft); }
+.cnext__links li:nth-child(1) .cnext__ic { color: var(--rb-red); }
+.cnext__links li:nth-child(2) .cnext__ic { color: var(--rb-green); }
+.cnext__links li:nth-child(3) .cnext__ic { color: var(--rb-blue); }
+.cnext__ic, .cnext__go { display: grid; place-items: center; }
+.cnext__go svg { width: 18px; height: 18px; }
+.cnext__pair { display: grid; gap: 10px; }
+.cnext__cta { width: 100%; padding: 0 16px; white-space: nowrap; }
+.cnext__proof { font: 700 var(--fs-sm)/1.45 var(--body); text-align: center; text-wrap: balance; }
+.cnext__proof .nw { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .cnext__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-8); align-items: end; }
+  .cnext__links { max-width: 520px; }
+  .cnext__proof { text-align: left; }
+}

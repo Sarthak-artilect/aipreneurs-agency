@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920"><meta name="robots" content="noindex,nofollow">
+<title>Sarkar · video plan</title><style>/* Master pitch deck, 6 slides at 1920 x 1080 (cover · problem · what it costs · solution · benefit · next), in The AiPreneurs house template (the same family as the growth-audit decks:
+   Clash Display + Schibsted Grotesk, paper, ink, green). The brand comes in through its own pictures, its logo and the cover
+   panel colour. Slide structure is written by engine/tools/outreach.js; restyle here. Fonts and logos: ./assets/. */
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-medium.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Clash Display"; src: url(assets/clash-display-semibold.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(assets/schibsted-grotesk-latin.woff2) format("woff2"); font-weight: 400 800; }
+@page { size: 1920px 1080px; margin: 0; }
+:root {
+  --paper: #FAFAF6; --paper-2: #F0F2EC; --ink: #0E1411; --ink-2: #4A544E; --mute: #7A847E; --line: #D9DED8;
+  --green: #007049; --mint: #B7E2C7; --mint-2: #E4F3EA; --flag: #B3261E; --flag-bg: #FBE9E7;
+  --panel: #F0F2EC; /* the cover's picture panel: the brand's own ground colour, from outreach.json */
+  --display: "Clash Display", "Schibsted Grotesk", system-ui, sans-serif;
+  --body: "Schibsted Grotesk", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #DCE0DA; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); margin: 0 auto 24px; padding: 88px 120px 0; break-after: page; }
+.in { height: 904px; display: flex; flex-direction: column; } /* 1080 - 88 top - 88 footer zone; outreach.js reports a slide whose content is taller */
+@media print { html { background: none; } .slide { margin: 0; } }
+a { color: inherit; }
+.pl { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: .14em; } /* a person's name, linked to their public profile */
+
+.eyebrow { font-size: 21px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green); display: flex; gap: 16px; align-items: center; }
+.eyebrow b { background: var(--ink); color: var(--paper); padding: 5px 11px; letter-spacing: .08em; font-weight: 700; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: 100px; line-height: 1.02; }
+h2 { font-size: 62px; line-height: 1.04; margin-top: 18px; max-width: 1500px; }
+h3 { font-size: 30px; line-height: 1.12; }
+.lede { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 22px; max-width: 1300px; text-wrap: balance; }
+.small { font-size: 19px; line-height: 1.4; color: var(--mute); }
+.ph { background: var(--flag-bg); color: var(--flag); border: 2px dashed var(--flag); padding: 1px 9px; font-weight: 600; } /* a visible gap */
+.foot { position: absolute; left: 120px; right: 120px; bottom: 34px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: var(--mute); }
+.foot span:last-child { display: flex; align-items: center; gap: 14px; }
+.foot img { height: 24px; }
+
+/* phones and browsers */
+.phone { position: relative; flex: none; width: 250px; aspect-ratio: 390 / 844; border: 8px solid var(--ink); border-radius: 36px; overflow: hidden; background: #fff; }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.mark { position: absolute; left: 0; right: 0; border-top: 3px solid var(--flag); }
+.mark span { position: absolute; right: 0; bottom: 0; background: var(--flag); color: #fff; font-size: 15px; font-weight: 700; line-height: 1; padding: 6px 8px 5px; border-radius: 5px 0 0 0; white-space: nowrap; }
+.mark.low span { bottom: auto; top: 0; border-radius: 0 0 0 5px; }
+.browser { border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -38px rgb(0 0 0 / .45); }
+.browser::before { content: ""; display: block; height: 28px; background: radial-gradient(circle at 20px 14px, var(--line) 5px, transparent 6px), radial-gradient(circle at 38px 14px, var(--line) 5px, transparent 6px), radial-gradient(circle at 56px 14px, var(--line) 5px, transparent 6px), var(--paper-2); }
+.browser img { display: block; width: 100%; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+.lab { font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+.lab.new { color: var(--green); }
+
+/* 1 cover */
+.cover { padding: 0; display: grid; grid-template-columns: 1.14fr .86fr; }
+.cover .l { padding: 88px 72px 80px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .logo { height: 50px; align-self: flex-start; }
+.cover .brand-logo { display: block; max-height: 56px; max-width: 340px; margin-bottom: 40px; }
+.cover h1 { margin-top: 26px; }
+.cover .r { position: relative; overflow: hidden; background: var(--panel); }
+.cover .r img.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover .r img.tilt { position: absolute; width: 410px; box-shadow: 0 30px 50px -10px rgb(0 0 0 / .22); } /* box-shadow, not a filter: a filter makes the PDF store the photo uncompressed */
+.cover .r img.tilt:nth-child(1) { left: 64px; top: 84px; transform: rotate(-5deg); }
+.cover .r img.tilt:nth-child(2) { left: 344px; top: 430px; transform: rotate(4deg); }
+.cover .r .mono { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 110px; font-weight: 600; text-align: center; padding: 60px; }
+
+/* 2 the problem: red is today, green is the new store, on every slide */
+.obs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 40px; }
+.obs { display: grid; grid-template-columns: 236px 1fr; gap: 30px; align-items: start; }
+.obs .phone { width: 236px; }
+.obs .lab { padding-top: 6px; }
+.num { font-family: var(--display); font-weight: 600; font-size: 60px; line-height: 1; letter-spacing: -.02em; color: var(--flag); }
+.num.long { font-size: 46px; line-height: 1.3; } /* a figure in words ("2 screens") */
+.obs h3 { margin-top: 20px; font-size: 29px; }
+.obs p { font-size: 22px; line-height: 1.42; color: var(--ink-2); margin-top: 14px; text-wrap: pretty; }
+.note { margin-top: auto; padding-bottom: 8px; font-size: 21px; color: var(--mute); }
+.strip { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 40px; background: var(--mint-2); padding: 20px 28px; font-size: 24px; }
+.strip b { font-weight: 700; }
+.strip a, .strip .ph { font-weight: 700; color: var(--green); white-space: nowrap; }
+
+/* 3 what it means for the business: problem -> what a shopper does -> what it costs, one row each */
+.chain { margin-top: 56px; display: grid; }
+.ch-head, .ch-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 76px minmax(0, 1fr) 76px minmax(0, 1fr); align-items: center; }
+.ch-head span { font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); padding-bottom: 16px; }
+.ch-head span:last-child { color: var(--flag); }
+.ch-row { border-top: 1.5px solid var(--line); padding: 40px 0; }
+.ch-row:last-child { border-bottom: 1.5px solid var(--line); }
+.ch-row .n { font-family: var(--display); font-weight: 600; font-size: 26px; color: var(--mute); align-self: start; padding-top: 5px; }
+.ch-a { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.15; text-wrap: balance; }
+.ch-b { font-size: 27px; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+.ch-c { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.15; color: var(--flag); text-wrap: balance; }
+.ch-row i { position: relative; height: 2.5px; background: var(--line); margin: 0 22px; } /* leads to */
+.ch-row i::after { content: ""; position: absolute; right: -1px; top: -7px; width: 14px; height: 14px; border-top: 2.5px solid var(--mute); border-right: 2.5px solid var(--mute); transform: rotate(45deg); }
+
+/* 4 the solution: three pages, desktop with the phone in front, one link each */
+.sol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 40px; }
+.sol-pic { position: relative; height: 380px; }
+.sol-pic .browser { width: 88%; }
+.sol-pic .phone { position: absolute; right: 0; top: 72px; width: 140px; border-width: 6px; border-radius: 22px; box-shadow: 0 24px 40px -22px rgb(0 0 0 / .5); }
+.sol-c .lab { margin: 4px 0 8px; }
+.sol-c h3 { font-size: 30px; }
+.sol-c ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+.sol-c li { position: relative; padding-left: 26px; font-size: 20px; line-height: 1.36; color: var(--ink-2); text-wrap: pretty; }
+.sol-c li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 11px; height: 11px; border-radius: 50%; background: var(--green); }
+.sol-c .go { margin-top: 16px; font-size: 20px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.sol-c .go a, .sol-c .go .ph { color: var(--green); }
+
+/* 5 the benefit: one card per point, one big figure per card */
+.impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 28px; margin-top: 40px; }
+.impact.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.imp { background: #fff; border: 1.5px solid var(--line); padding: 40px 36px 46px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; } /* the five rows line up across the cards, whatever wraps */
+.imp .lab { margin-bottom: 26px; }
+.imp-was { font-family: var(--display); font-weight: 600; font-size: 36px; line-height: 1.05; color: var(--flag); }
+.imp-was span, .imp-now span { display: block; font-family: var(--body); font-size: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+.imp-now { margin-top: 26px; padding-top: 24px; border-top: 1.5px solid var(--line); font-family: var(--display); font-weight: 600; font-size: 88px; line-height: .95; letter-spacing: -.02em; color: var(--green); white-space: nowrap; }
+.imp-now span { display: block; letter-spacing: .12em; margin-bottom: 12px; }
+.imp-now.word { font-size: 62px; line-height: 1.04; } /* a result in words ("No scroll") */
+.imp h3 { margin-top: 40px; font-size: 31px; line-height: 1.14; }
+.imp p { margin-top: 14px; font-size: 22px; line-height: 1.42; color: var(--ink-2); text-wrap: pretty; }
+
+/* 6 call to action */
+.dark { background: var(--ink); color: var(--paper); }
+.dark .eyebrow { color: var(--mint); }
+.dark .foot { color: #9AA39D; }
+.close { flex: 1; display: grid; grid-template-columns: 1fr 640px; gap: 88px; align-items: center; }
+.close h2 { font-size: 104px; line-height: 1; margin-top: 22px; }
+.close .lede { color: #C9D1CB; font-size: 28px; }
+.steps { list-style: none; counter-reset: s; margin-top: 40px; display: grid; gap: 16px; font-size: 26px; }
+.steps li { counter-increment: s; display: flex; gap: 20px; align-items: center; }
+.steps li::before { content: counter(s); flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--mint); color: var(--ink); font-size: 20px; font-weight: 800; display: grid; place-items: center; }
+.steps a { color: var(--mint); font-weight: 700; white-space: nowrap; }
+.more { margin-top: 34px; padding-top: 26px; border-top: 1.5px solid rgb(255 255 255 / .16); font-size: 24px; color: #C9D1CB; }
+.more a, .more .ph { color: var(--mint); font-weight: 700; }
+.who-card { background: var(--paper); color: var(--ink); padding: 40px 44px; }
+.who-card .logo { height: 34px; display: block; margin-bottom: 26px; }
+.who { padding: 20px 0; border-top: 1.5px solid var(--line); }
+.who b { display: block; font-family: var(--display); font-weight: 600; font-size: 36px; }
+.who span { display: block; font-size: 22px; margin-top: 4px; }
+.who small { display: block; font-size: 19px; color: var(--mute); margin-top: 3px; }
+.contact { padding-top: 22px; border-top: 1.5px solid var(--line); display: grid; gap: 7px; font-size: 23px; font-weight: 600; }
+.contact a { color: var(--green); }
+.sb{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:30px;flex:1}.sb>div{display:flex;flex-direction:column;border:1.5px solid var(--line);background:#fff}
+.sb-pic{height:280px;background:var(--paper-2);display:grid;place-items:center;overflow:hidden;border-bottom:1.5px solid var(--line)}
+.sb-face{width:100%;height:100%;background:var(--ink);color:var(--paper);display:grid;place-content:center;justify-items:center;gap:14px}.sb-face b{width:120px;height:120px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:44px}.sb-face span{font-size:19px;color:#C9D1CB}
+.sb-row{display:flex;gap:14px}.sb-row .phone{width:112px;border-width:4px;border-radius:16px}.sb-stack{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;width:100%}.sb-stack .browser{border-radius:8px}.sb-stack .browser::before{height:12px;background:var(--paper-2)}.sb-stack .browser:first-child{grid-column:1/3;width:62%;justify-self:center}
+.sb-t{padding:18px 22px 0;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:600;font-size:26px}.sb-t small{font-family:var(--body);font-size:18px;color:var(--mute);font-weight:600}
+.sb-tag{align-self:flex-start;margin:16px 22px 0;padding:4px 10px 3px;font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--mint-2);color:var(--green)}.sb-tag.all{background:var(--ink);color:var(--paper)}.sb-t{padding-top:12px;flex-direction:column;gap:4px}
+.sb-on{padding:6px 22px 0;font-size:18px;line-height:1.35;color:var(--green);font-weight:600}.sb-say{padding:14px 22px 22px;font-size:21px;line-height:1.4;color:var(--ink)}</style></head><body><section class="slide"><div class="in"><div class="eyebrow"><b>Video</b>Sarkar · 60 seconds · 148 words · English, no Hinglish</div><h2>One opening, one ending, your store in the middle.</h2>
+  <div class="sb"><div><div class="sb-pic"><div class="sb-face"><b>RK</b><span>Rohit Khatri, to camera</span></div></div><div class="sb-tag all">Same for every brand</div><div class="sb-t"><span>1 · Opening</span><small>0–19 s · 46 words</small></div><div class="sb-on">Rohit Khatri, to camera</div><div class="sb-say">“Hi, I am Rohit Khatri, founder of The AiPreneurs. We help brands grow in this AI era. I have worked at Microsoft and with multiple brands. I have built two startups. We came across your brand and rebuilt part of your store. Let me show you.”</div></div><div><div class="sb-pic"><div class="sb-row"><div class="phone"><img src="img/observed-1.jpg" alt=""></div><div class="phone"><img src="img/observed-2.jpg" alt=""></div><div class="phone"><img src="img/observed-3.jpg" alt=""></div></div></div><div class="sb-tag">Written for this brand</div><div class="sb-t"><span>2 · Their store today</span><small>19–32 s · 35 words</small></div><div class="sb-on">Their live store on a phone: Home → Orion → Orion (the three screens of the deck's second page)</div><div class="sb-say">“I really liked your Orion line: citrus, lavender and early wins. On Home, your four parfums show no price. On Orion, the reviews sit far below the price. And it never says when it arrives.”</div></div><div><div class="sb-pic"><div class="sb-stack"><div class="browser"><img src="img/card-home.jpg" alt=""></div><div class="browser"><img src="img/card-collection.jpg" alt=""></div><div class="browser"><img src="img/card-product.jpg" alt=""></div></div></div><div class="sb-tag">Written for this brand</div><div class="sb-t"><span>3 · The new store</span><small>32–50 s · 41 words</small></div><div class="sb-on">The walkthrough film: Home → Shop All → Orion of the working preview</div><div class="sb-say">“Here is the working preview. This is the new home page. All four parfums are on the first screen, each with its price. And this is Orion. The rating sits beside the price, and dispatch time is on the first screen.”</div></div><div><div class="sb-pic"><div class="sb-face"><b>RK</b><span>Rohit Khatri, then the end card</span></div></div><div class="sb-tag all">Same for every brand</div><div class="sb-t"><span>4 · Ending</span><small>50–60 s · 26 words</small></div><div class="sb-on">Rohit Khatri, to camera; end card with the preview link</div><div class="sb-say">“The preview is live, and the link is below. I would love to walk you through it. If it feels right, we can build it together.”</div></div></div>
+</div><div class="foot"><span>The AiPreneurs × Sarkar · video plan · voice: ElevenLabs “Rohit PVC”</span><span><img src="assets/logo-icon-green.svg" alt=""></span></div></section><script>addEventListener('resize',fit);function fit(){document.body.style.zoom=Math.min(1,innerWidth/1920)}fit()</script></body></html>

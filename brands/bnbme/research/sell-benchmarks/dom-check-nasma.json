@@ -1,0 +1,886 @@
+{
+ "home": {
+  "pageH": 4603,
+  "H": 868,
+  "W": 401,
+  "cards": [
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/elite-design-sky-high-full-sea-and-marina-view-4090",
+    "top": 452,
+    "bottom": 874,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Elite Design sky-high Full sea and ... Dubai 1 2 2 74.45 M2 Book Now"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/sophisticated-studio-apt-with-stunning-marina-view-1343",
+    "top": 874,
+    "bottom": 1339,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Sophisticated Studio Apt with Stunn... Jumeirah Bay Tower X1 - JLT - Dubai - Unit, ... Dubai Stu"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/stylish-designer-studio-in-azizi-riviera-2373",
+    "top": 1339,
+    "bottom": 1777,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Stylish Designer Studio in Azizi Ri... Azizi Riviera 43 - United Arab Emirates - , ... Dubai Stu"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/dreamy-getaway-unwind-in-a-modern-dubai-studio-2372",
+    "top": 1777,
+    "bottom": 2242,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Dreamy Getaway Unwind in a Modern D... Azizi Riviera 47 - United Arab Emirates - , ... Dubai Stu"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/iconic-stu-in-boulevard-central-920",
+    "top": 2242,
+    "bottom": 2680,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Iconic STU in Boulevard Central Boulevard Central Tower - Downtown Dubai -, ... Dubai Studio 1 2"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/full-burj-khalifa-view-high-floor-deluxe-design-930",
+    "top": 2680,
+    "bottom": 3118,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Full Burj Khalifa View | High Floor... Bellevue Tower 1 - Downtown Dubai - Dubai , ... Dubai 2 4"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/sophisticated-interior-near-hayat-beach-3484",
+    "top": 3118,
+    "bottom": 3540,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Sophisticated Interior near Hayat B... Bay Residence 1, Ras al Khaimah 2 3 5 127.00 M2 Book Now"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/fantastic-burj-khalifa-view-from-this-fancy-condo-923",
+    "top": 3540,
+    "bottom": 4005,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Fantastic Burj Khalifa View From Th... South Ridge Tower 6 - Downtown Dubai - Dub, ... Dubai 2 3"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/charming-apartment-with-jaw-dropping-creek-views-952",
+    "top": 4005,
+    "bottom": 4470,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Charming Apartment With Jaw-Droppin... The Grand - Creek Harbour - Dubai - United, ... Dubai 1 1"
+   }
+  ],
+  "firstCardTop": 452,
+  "controls": {
+   "dates": {
+    "top": 248,
+    "text": "Check in date"
+   },
+   "guests": {
+    "top": 300,
+    "text": "Number of Guests"
+   },
+   "bedrooms": null,
+   "price": null,
+   "area": {
+    "top": 92,
+    "text": "Select City"
+   },
+   "map": null,
+   "sort": null,
+   "filter": {
+    "top": 70,
+    "text": "- Filters Search"
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 629,
+      "vtop": 629,
+      "fixed": false,
+      "text": "4.5/5"
+     },
+     {
+      "top": 1051,
+      "vtop": 1051,
+      "fixed": false,
+      "text": "4.5/5"
+     },
+     {
+      "top": 1516,
+      "vtop": 1516,
+      "fixed": false,
+      "text": "4.5/5"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 806,
+      "vtop": 806,
+      "fixed": false,
+      "text": "Book Now"
+     },
+     {
+      "top": 1271,
+      "vtop": 1271,
+      "fixed": false,
+      "text": "Book Now"
+     },
+     {
+      "top": 1709,
+      "vtop": 1709,
+      "fixed": false,
+      "text": "Book Now"
+     }
+    ],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://book.nasmaluxurystays.com/en"
+ },
+ "res": {
+  "pageH": 4587,
+  "H": 868,
+  "W": 401,
+  "cards": [
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/sophisticated-interior-near-hayat-beach-3484",
+    "top": 452,
+    "bottom": 874,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Sophisticated Interior near Hayat B... Bay Residence 1, Ras al Khaimah 2 3 5 127.00 M2 Book Now"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/upscale-beachside-villa-with-private-pool-973",
+    "top": 874,
+    "bottom": 1312,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Villa Upscale Beachside Villa with privat... Villa 122, Marbella Villas, Hayat Island, , ... Ras al Khaima"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/chic-designed-studio-retreat-2374",
+    "top": 1312,
+    "bottom": 1750,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Chic Designed Studio Retreat Azizi Riviera 46 - United Arab Emirates - , ... Dubai Studio 1 2 35"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/jacuzzi-dreams-1-br-in-jumeirah-3102",
+    "top": 1750,
+    "bottom": 2172,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Jacuzzi Dreams 1 BR in Jumeirah Dubai 1 2 4 112.56 M2 Book Now"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/elegant-high-floor-elite-residence-dubai-marina-4095",
+    "top": 2172,
+    "bottom": 2594,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Elegant High floor| Elite Residence... Dubai 1 2 2 89.12 M2 Book Now"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/elegant-1br-with-stunning-view-of-park-avenue-1335",
+    "top": 2594,
+    "bottom": 3059,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Elegant 1BR With Stunning View of P... Sky Gardens - DIFC - Dubai - United Arab E, ... Dubai 1 2"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/charming-apartment-with-jaw-dropping-creek-views-952",
+    "top": 3059,
+    "bottom": 3524,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Charming Apartment With Jaw-Droppin... The Grand - Creek Harbour - Dubai - United, ... Dubai 1 1"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/pastel-colored-apt-with-jaw-dropping-marina-views-957",
+    "top": 3524,
+    "bottom": 3989,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment Pastel-Colored Apt With Jaw-Droppin... Blakley Tower - Dubai Marina - Dubai - Uni, ... Dubai 2 3"
+   },
+   {
+    "h": "https://book.nasmaluxurystays.com/en/properties/white-haven-studio-with-charming-cityscape-views-971",
+    "top": 3989,
+    "bottom": 4454,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": "Item 1 of 3 Show all photos 4.5/5 Apartment White Haven Studio With Charming Ci... Liberty House - DIFC - United Arab Emirate, ... Dubai Stu"
+   }
+  ],
+  "firstCardTop": 452,
+  "controls": {
+   "dates": {
+    "top": 248,
+    "text": "Check in date"
+   },
+   "guests": {
+    "top": 300,
+    "text": "Number of Guests"
+   },
+   "bedrooms": null,
+   "price": null,
+   "area": {
+    "top": 92,
+    "text": "Select City"
+   },
+   "map": null,
+   "sort": null,
+   "filter": {
+    "top": 70,
+    "text": "- Filters Search"
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 629,
+      "vtop": 629,
+      "fixed": false,
+      "text": "4.5/5"
+     },
+     {
+      "top": 1051,
+      "vtop": 1051,
+      "fixed": false,
+      "text": "4.5/5"
+     },
+     {
+      "top": 1489,
+      "vtop": 1489,
+      "fixed": false,
+      "text": "4.5/5"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 1092,
+      "vtop": 1092,
+      "fixed": false,
+      "text": "Upscale Beachside Villa with privat..."
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 806,
+      "vtop": 806,
+      "fixed": false,
+      "text": "Book Now"
+     },
+     {
+      "top": 1244,
+      "vtop": 1244,
+      "fixed": false,
+      "text": "Book Now"
+     },
+     {
+      "top": 1682,
+      "vtop": 1682,
+      "fixed": false,
+      "text": "Book Now"
+     }
+    ],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://book.nasmaluxurystays.com/en/properties"
+ },
+ "list": {
+  "pageH": 7985,
+  "H": 868,
+  "W": 401,
+  "cards": [
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/8lw6w113ig-1748948715.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/hllfzzupsh-1748948755.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/mj8uiiurap-1748948708.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/d9hru3qjx9-1748948716.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/zx6mpunnd4-1748948715.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/jgjbrfjff8-1791446829.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/exxrxfhcmk-1748948760.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/cgghdmjwrt-1748948709.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/d4rmfehbvx-1748948761.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/blpl7y0luj-1748948713.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/lgsnpligvm-1748948716.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/pv9qyzoyzy-1748948746.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/vm5jyubwun-1748948753.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/z5heguqavl-1748948755.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/hdgwbpjwbk-1748948759.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/e9s8nbv4ml-1791447540.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/0axal39eqz-1748948872.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/w5ejx6suwp-1748948872.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/cczs51mzqy-1748948874.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/zafpyhcfdz-1748948876.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/6zwexopazc-1748948877.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/uliwkkgq6t-1748948935.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/6ojjxknu1f-1748948938.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/60xcgcnvio-1748948939.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/14yq9aoqz3-1748948940.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/xpeztqaiym-1748948942.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/ghc1yx3nmx-1748948943.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/aezwwhmjop-1748948949.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/pgew1d7itz-1748948950.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/5ra1cjhuty-1791446829.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/daz8rwojiw-1791446829.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/3afj6kzvjf-1791446829.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/uge0nqbctb-1791446831.png",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/adfwcc3qat-1791447540.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   },
+   {
+    "h": "https://mralfred-media-prod-public.s3.me-central-1.amazonaws.com/properties/mrxknz4hqy-1791447541.jpg",
+    "top": 326,
+    "bottom": 554,
+    "w": 342,
+    "priced": false,
+    "price": null,
+    "txt": ""
+   }
+  ],
+  "f": {
+   "dates": {
+    "inflow": [],
+    "fixed": [
+     {
+      "top": 7509,
+      "vtop": 7509,
+      "fixed": true,
+      "text": "Stay Dates"
+     },
+     {
+      "top": 7538,
+      "vtop": 7538,
+      "fixed": true,
+      "text": "Check in date"
+     }
+    ]
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 6726,
+      "vtop": 6726,
+      "fixed": false,
+      "text": "Booking is non refundable when cancelling up until 30 days before arrival"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 817,
+      "vtop": 817,
+      "fixed": true,
+      "text": "Book Now"
+     },
+     {
+      "top": 7439,
+      "vtop": 7439,
+      "fixed": true,
+      "text": "Book"
+     }
+    ]
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 278,
+      "vtop": 278,
+      "fixed": false,
+      "text": "4.5/5"
+     }
+    ],
+    "fixed": []
+   },
+   "cancel": {
+    "inflow": [
+     {
+      "top": 6682,
+      "vtop": 6682,
+      "fixed": false,
+      "text": "Cancellation Policy"
+     },
+     {
+      "top": 6726,
+      "vtop": 6726,
+      "fixed": false,
+      "text": "Booking is non refundable when cancelling up until 30 days before arrival"
+     }
+    ],
+    "fixed": []
+   },
+   "price": {
+    "inflow": [],
+    "fixed": []
+   },
+   "night": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 6682,
+      "vtop": 6682,
+      "fixed": false,
+      "text": "Cancellation Policy"
+     },
+     {
+      "top": 6727,
+      "vtop": 6727,
+      "fixed": false,
+      "text": "Booking is non refundable when cancelling up until 30 days before arri"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 279,
+      "vtop": 279,
+      "fixed": false,
+      "text": "4.5/5"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 3480,
+      "vtop": 3480,
+      "fixed": false,
+      "text": "Elevator"
+     },
+     {
+      "top": 5634,
+      "vtop": 5634,
+      "fixed": false,
+      "text": "Booking extension – Guests must inform the host at least 4 hours prior"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 5394,
+      "vtop": 5394,
+      "fixed": false,
+      "text": "Any delayed check-out will incur additional charges. Strictly 15-minut"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 4513,
+      "vtop": 4513,
+      "fixed": false,
+      "text": "Check in"
+     },
+     {
+      "top": 5754,
+      "vtop": 5754,
+      "fixed": false,
+      "text": "Check-in: 15:00 PM"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": [
+     {
+      "top": 826,
+      "vtop": 826,
+      "fixed": true,
+      "text": "Book Now"
+     },
+     {
+      "top": 7453,
+      "vtop": 7453,
+      "fixed": true,
+      "text": "Book"
+     }
+    ]
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 5106,
+      "vtop": 5106,
+      "fixed": false,
+      "text": "Baby cot available for hire 200 AED per duration of stay."
+     },
+     {
+      "top": 5154,
+      "vtop": 5154,
+      "fixed": false,
+      "text": "High Chair available for hire 200 AED per duration of stay."
+     },
+     {
+      "top": 5202,
+      "vtop": 5202,
+      "fixed": false,
+      "text": "Extra bed available upon request for AED450 per stay."
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://book.nasmaluxurystays.com/en/properties/chic-high-rise-1-br-in-the-heart-of-dubai-3044"
+ }
+}

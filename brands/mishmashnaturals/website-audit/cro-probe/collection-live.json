@@ -1,0 +1,197 @@
+{
+  "name": "collection-live",
+  "type": "collection",
+  "url": "https://www.mishmashnaturals.com/collections/shop-all",
+  "mode": "live",
+  "date": "2026-11-21T16:25:26.655Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Shop by category\" at 206 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Get Free Gift worth ₹699 free on all orders above ₹1499\" at 5 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "4 tap targets under 44 px, e.g. \"Open menu\" 24x24, \"0\" 24x24, \"expert-slider__btn expert-slider__btn--p\" 40x40"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 6759,
+    "screens": 8,
+    "overflow": false,
+    "h1": {
+      "text": "Shop by category",
+      "y": 206,
+      "h": 16,
+      "w": 358
+    },
+    "price": {
+      "text": "₹ 2,499.00",
+      "y": 701,
+      "h": 22,
+      "w": 79
+    },
+    "buyCta": {
+      "text": "Add to bag",
+      "tracked": false,
+      "y": 737,
+      "h": 50,
+      "w": 145
+    },
+    "anyCta": {
+      "text": "Get Free Gift worth ₹699 free on all orders above ₹1499",
+      "y": 5,
+      "h": 48,
+      "w": 358
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 4,
+      "worst": [
+        {
+          "text": "Open menu",
+          "y": 74,
+          "h": 24,
+          "w": 24
+        },
+        {
+          "text": "0",
+          "y": 74,
+          "h": 24,
+          "w": 24
+        },
+        {
+          "text": "expert-slider__btn expert-slider__btn--p",
+          "y": 5644,
+          "h": 40,
+          "w": 40
+        },
+        {
+          "text": "expert-slider__btn expert-slider__btn--n",
+          "y": 5644,
+          "h": 40,
+          "w": 40
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 7539,
+    "screens": 8.4,
+    "overflow": false,
+    "h1": {
+      "text": "Shop by category",
+      "y": 407,
+      "h": 24,
+      "w": 1200
+    },
+    "price": {
+      "text": "₹ 2,499.00",
+      "y": 1188,
+      "h": 26,
+      "w": 91
+    },
+    "buyCta": {
+      "text": "Add to bag",
+      "tracked": false,
+      "y": 1247,
+      "h": 60,
+      "w": 347
+    },
+    "anyCta": {
+      "text": "Add to bag",
+      "y": 1247,
+      "h": 60,
+      "w": 347
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.4,
+    "smallTargets": {
+      "count": 3,
+      "worst": [
+        {
+          "text": "Account",
+          "y": 68,
+          "h": 24,
+          "w": 20
+        },
+        {
+          "text": "Search",
+          "y": 68,
+          "h": 24,
+          "w": 24
+        },
+        {
+          "text": "0",
+          "y": 68,
+          "h": 24,
+          "w": 24
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

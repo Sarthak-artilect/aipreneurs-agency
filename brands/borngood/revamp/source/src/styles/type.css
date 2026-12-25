@@ -1,0 +1,30 @@
+/* Type scale (DESIGN-DIRECTION §2 rules). Two families only:
+   - Young Serif (--display, weight 400): lower-case headings, set as the brand writes them.
+   - Bricolage Grotesque (--body / --kinetic, variable opsz 12–96, wdth 75–100, wght 300–800): body, UI, and the four
+     job words + "have a clean day!" in the kinetic style.
+   - --mono is the system monospace: computed figures (₹/litre, loads, "computed" tags) only.
+   14 px floor everywhere; body 16 px. Never put --leaf or a label colour on text under 24 px. */
+.t-display, .t-h1, .t-h2, .t-h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+.t-h1 { font-size: var(--fs-h1); line-height: 1.04; }
+.t-h2 { font-size: var(--fs-h2); line-height: 1.04; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.1; }
+.t-h4 { font: 650 var(--fs-h4)/1.2 var(--body); font-variation-settings: "opsz" 32; letter-spacing: -0.01em; }
+.t-lead { font: 400 var(--fs-lg)/1.5 var(--body); font-variation-settings: "opsz" 18; text-wrap: pretty; }
+.t-body { font: 400 var(--fs-base)/1.55 var(--body); font-variation-settings: "opsz" 14; }
+.t-small { font: 500 var(--fs-sm)/1.4 var(--body); font-variation-settings: "opsz" 14; }
+.t-label { font: 650 var(--fs-sm)/1.2 var(--body); letter-spacing: 0.02em; }
+.t-mono { font-family: var(--mono); font-size: var(--fs-sm); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.t-price { font: 700 var(--fs-base)/1.2 var(--body); font-variant-numeric: tabular-nums; }
+.t-mrp { font: 400 var(--fs-sm)/1.2 var(--body); color: var(--ink-soft); }
+.t-mrp s { text-decoration-thickness: 1px; }
+
+/* Kinetic job words (laundry, floors, kitchen, hands) and the sign-off. Animate wdth/wght on ONE word at a time,
+   inside contain: layout paint (motion.js breatheType with `axes`). */
+.t-kinetic {
+  font-family: var(--kinetic); font-size: var(--fs-kinetic); line-height: 0.86; letter-spacing: -0.03em;
+  font-weight: 700; font-variation-settings: "wdth" 100, "opsz" 96;
+}
+.t-kinetic--still { contain: layout paint; }
+
+/* "computed" tag beside a figure derived from listed prices (never presented as the brand's claim) */
+.computed { font: 400 var(--fs-xs)/1.2 var(--mono); color: var(--ink-soft); }

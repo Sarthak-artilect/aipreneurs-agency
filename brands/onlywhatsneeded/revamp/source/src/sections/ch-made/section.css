@@ -1,0 +1,29 @@
+.chmade { background: var(--paper); } /* V2-PLAN §6: ch-05 on paper */
+/* 05 Made: full-bleed poster (tap to play), then the partner facility with its attribution in mono. */
+.tour { margin: 0; max-width: 480px; } /* the poster crop is 670 px wide: never shown much above 1.4x of its pixels */
+.chmade__media { display: grid; gap: var(--s-5); align-content: start; }
+.tour__play { position: relative; display: block; width: 100%; border: var(--rule); text-align: left; }
+.tour__poster img { aspect-ratio: 670 / 486; object-fit: cover; transition: transform var(--t-slow) var(--ease-out); }
+.tour__play:hover .tour__poster img { transform: scale(1.02); }
+.tour__btn {
+  position: absolute; left: var(--s-3); bottom: var(--s-3); display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 var(--s-4); background: var(--label-ink); color: var(--paper); font-size: var(--fs-sm); font-weight: 600;
+}
+.tour__tri { width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.tour__video { width: 100%; aspect-ratio: 16 / 9; background: var(--label-ink); border: var(--rule); }
+.tour__note { margin-top: var(--s-2); font-size: var(--fs-xs); color: var(--ink-2); }
+.chmade__grid { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+.chmade__img { border: var(--rule); background-color: var(--paper); }
+.chmade__badge { display: inline-block; padding: 6px 10px; background: var(--label-ink); color: var(--paper); font-weight: 600; font-size: var(--fs-sm); }
+.chmade__h { margin-top: var(--s-5); font: 800 var(--fs-h3)/1 var(--display); font-stretch: 80%; letter-spacing: -0.015em; }
+.chmade__line { margin-top: var(--s-3); max-width: 38rem; }
+.chmade__list { margin: var(--s-5) 0 0; padding: 0; border-top: var(--rule); font-size: var(--fs-sm); }
+.chmade__list li { padding: var(--s-3) 0; border-bottom: var(--rule); }
+.chmade__list li::before { content: "— "; }
+@media (min-width: 768px) {
+  .chmade__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
+  .chmade__facts { position: sticky; top: 96px; }
+  .tour__btn { left: var(--s-5); bottom: var(--s-5); font-size: var(--fs-base); min-height: 56px; padding: 0 var(--s-5); }
+}
+@media (prefers-reduced-motion: reduce) { .tour__poster img { transition: none; } }
+.chmade__hide { margin-top: var(--s-4); font-size: var(--fs-lg); font-weight: 600; }

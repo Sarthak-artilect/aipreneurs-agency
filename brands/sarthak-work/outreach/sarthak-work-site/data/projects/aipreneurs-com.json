@@ -1,0 +1,90 @@
+{
+  "name": "AIpreneurs.com website",
+  "kind": "Website",
+  "status": "active",
+  "summary": "V1 concept dropped. A new, futuristic V2 is being researched for Rohit's review.",
+  "eta": "2026-11-01",
+  "etaNote": "V2 ready to present",
+  "steps": [
+    {
+      "label": "V1 built",
+      "state": "done"
+    },
+    {
+      "label": "V1 concept dropped",
+      "state": "done"
+    },
+    {
+      "label": "Research brands + sites",
+      "state": "now"
+    },
+    {
+      "label": "Futuristic direction",
+      "state": "next"
+    },
+    {
+      "label": "V2 built",
+      "state": "next"
+    },
+    {
+      "label": "Presented to Rohit",
+      "state": "next"
+    }
+  ],
+  "lastDone": [
+    "V1 reviewed and dropped on 31 Oct. The concept did not land."
+  ],
+  "pending": [
+    "Research brands and sites Sarthak likes",
+    "Build a new version to present"
+  ],
+  "plan": {
+    "title": "V2 plan: no client work yet, so we win on these",
+    "items": [
+      {
+        "head": "Futuristic design",
+        "text": "The site itself is the showcase"
+      },
+      {
+        "head": "Team credibility",
+        "text": "Team from a ₹200 Cr+ D2C brand. Rohit: Senior PM at Microsoft (Xbox)"
+      },
+      {
+        "head": "Demo work",
+        "text": "Brand demo builds shown in a demo section"
+      }
+    ]
+  },
+  "pillars": {
+    "title": "Services we offer",
+    "items": [
+      {
+        "head": "Automate",
+        "text": "Workflow automation, custom builds, support flows"
+      },
+      {
+        "head": "Converse",
+        "text": "WhatsApp, chatbots, AI calling agents"
+      },
+      {
+        "head": "Build",
+        "text": "Shopify and websites, apps on request"
+      },
+      {
+        "head": "Grow",
+        "text": "Analytics, email + SMS, SEO + AI search, performance marketing"
+      },
+      {
+        "head": "Create",
+        "text": "AI content, AI video ads"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "repo": "the-aipreneurs-site"
+    }
+  ],
+  "health": "At risk",
+  "waitingOn": "Sarthak"
+}

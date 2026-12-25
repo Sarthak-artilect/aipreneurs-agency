@@ -1,0 +1,86 @@
+/* Details (plan row details, 1 screen; phone ≤ 844 px). Headed blocks with hairlines; the layout-sheet crop is the sleep block itself. */
+.pdp-details { padding-top: 4px; padding-bottom: 4px; display: grid; }
+/* the two columns exist for desktop only; on phones their children flow in the plan's order (sum, about, sleep, offers, map) */
+.pdp-det__l, .pdp-det__r { display: contents; }
+.pdp-sum { order: 1; } .pdp-blk--about { order: 2; } .pdp-blk--sleep { order: 3; } .pdp-blk--am { order: 4; } .pdp-blk--map { order: 5; }
+.pdp-sum { font: 520 14px/20px var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; color: var(--black-2); padding-block: 8px; }
+.pdp-blk { padding-block: 8px; border-top: 1px solid var(--line); }
+.pdp-h3 { font: 600 18px/24px var(--display); font-stretch: 100%; letter-spacing: -.005em; margin-bottom: 4px; }
+.pdp-about { position: relative; max-height: 60px; overflow: hidden; font: 400 14px/20px var(--body); }
+.pdp-about p + p { margin-top: 8px; }
+.pdp-about:not(.is-open)::after { content: ""; position: absolute; inset: auto 0 0 0; height: 20px; background: linear-gradient(to bottom, transparent, var(--bg)); }
+.pdp-about.is-open { max-height: none; }
+.pdp-more { margin-top: -2px; margin-bottom: -10px; }
+.pdp-sleep { position: relative; display: block; width: 100%; height: 150px; border-radius: 12px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.pdp-sleep .ph, .pdp-sleep picture, .pdp-sleep__img { width: 100%; height: 100%; }
+.pdp-sleep__img { object-fit: cover; object-position: 50% 42%; }
+.pdp-sleep__pill { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--black); color: var(--linen); font: 600 14px/1 var(--body); font-stretch: 94%; }
+.pdp-sleep:hover .pdp-sleep__pill { background: var(--gold); color: var(--black); }
+.pdp-sleepw__t { display: contents; }
+.pdp-sleep__btn { display: none; }
+.pdp-sleep__c { margin-top: 6px; font: 520 14px/20px var(--mono); font-stretch: 87%; }
+.pdp-details .pdp-am { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin: 0; padding: 0; list-style: none; font: 400 14px/24px var(--body); }
+.pdp-all { margin-top: 0; }
+.pdp-all summary { cursor: pointer; list-style: none; }
+.pdp-all summary::-webkit-details-marker { display: none; }
+.pdp-all[open] summary { margin-bottom: 4px; }
+.pdp-all .pdp-sub { margin-top: 4px; }
+.pdp-where { font: 400 14px/20px var(--body); }
+.pdp-map { position: relative; max-width: 768px; height: 112px; margin-top: 6px; overflow: hidden; border-radius: 12px; background: var(--shade); box-shadow: 0 0 0 1px var(--line); }
+.pdp-map__t { position: absolute; left: 50%; top: 50%; }
+.pdp-map__t img { position: absolute; width: 256px; height: 256px; max-width: none; filter: saturate(.7); }
+.pdp-map__c { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--black); background: color-mix(in oklab, var(--gold) 28%, transparent); }
+.pdp-map__a { position: absolute; right: 0; bottom: 0; padding: 0 6px; background: var(--sheer); font: 400 14px/20px var(--body); color: var(--black); }
+.pdp-map__a::before { content: ""; position: absolute; inset: -12px -6px -12px -6px; }
+
+/* The layout dialog: full screen on phones (100svh), 86vh centred on desktop. The drawing's own paper is the sheet. */
+.pdp-layout { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--black); overflow: hidden; transition: transform 220ms var(--ease-out); }
+.pdp-layout[open] { display: grid; grid-template-rows: auto 1fr auto; height: 100svh; }
+.pdp-layout::backdrop { background: color-mix(in oklab, var(--black) 55%, transparent); }
+.pdp-layout__bar { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 8px var(--s-2) 0 var(--gutter); touch-action: none; }
+.pdp-layout__rod { position: absolute; left: 50%; top: 6px; width: 44px; height: 2px; translate: -50% 0; background: var(--gold); border-radius: 2px; }
+.pdp-layout__t { font: 600 18px/24px var(--display); }
+.pdp-layout__scroll { overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y pinch-zoom; background: var(--paper); }
+.pdp-layout__draw { overflow: hidden; padding-inline: 25px; } /* phones: the plan is about 340 px wide at 390 */
+.pdp-layout__draw picture { display: block; }
+.pdp-layout__full { padding: 0 0 8px; border-top: 1px solid var(--line); }
+.pdp-layout__full img { display: block; width: 100%; height: auto; }
+.pdp-layout__draw img { display: block; width: 100%; min-width: 100%; height: auto; transition: transform 320ms var(--ease-out); }
+.pdp-layout .pdp-layout__n { display: grid; gap: 4px; margin: 0; padding: 8px var(--gutter) 16px; list-style: none; }
+.pdp-layout__n li { font: 300 20px/26px var(--hand); color: var(--gold-ink); }
+.pdp-layout__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
+.pdp-layout__p { font-size: 15px; line-height: 1.25; }
+.pdp-layout__foot .btn { min-width: 120px; }
+@media (min-width: 768px) {
+  .pdp-details { padding-block: var(--s-6); }
+  .pdp-about { max-height: 60px; }
+  .pdp-am { grid-template-columns: repeat(3, 1fr); }
+  .pdp-layout { inset: 7vh 7vw; width: 86vw; height: 86vh; border-radius: var(--radius-window); box-shadow: 0 0 0 1px var(--line); }
+  .pdp-layout[open] { height: 86vh; }
+  .pdp-layout__full { display: none; }
+  .pdp-layout__draw { padding-inline: 0; }
+  .pdp-layout__draw img { cursor: zoom-in; }
+  .pdp-layout__draw img.is-zoom { transform: scale(2); cursor: zoom-out; }
+}
+@media (min-width: 1024px) {
+  /* 7/5: summary, About (68ch) and the amenities on the left; the layout crop and the map on the right */
+  .pdp-details { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .pdp-det__l, .pdp-det__r { display: block; min-width: 0; }
+  .pdp-sum, .pdp-blk { order: 0; }
+  .pdp-sum { font-size: 15px; line-height: 24px; padding-block: 0 var(--s-3); }
+  .pdp-blk { padding-block: var(--s-4); }
+  .pdp-h3 { font: 600 24px/1.2 var(--display); font-stretch: 100%; margin-bottom: var(--s-2); }
+  .pdp-about { max-width: 68ch; max-height: 78px; font-size: 16px; line-height: 26px; }
+  .pdp-about:not(.is-open)::after { height: 26px; }
+  .pdp-details .pdp-am { grid-template-columns: repeat(2, minmax(0, 300px)); font-size: 16px; line-height: 32px; }
+  .pdp-map { height: 260px; max-width: none; }
+  .pdp-sleepw { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .pdp-sleep { width: 100%; height: 300px; }
+  .pdp-sleep__img { object-position: 56% 40%; }
+  .pdp-sleep__pill { display: none; }
+  .pdp-sleepw__t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; }
+  .pdp-sleepw__t .pdp-sleep__c { margin: 0; font-size: 16px; }
+  .pdp-sleep__btn { display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) { .pdp-layout, .pdp-layout__draw img { transition: none; } }
+.pdp-sleep__l { display: grid; gap: 2px; margin: 6px 0 0; padding: 0; list-style: none; font: 520 14px/20px var(--mono); font-stretch: 87%; }

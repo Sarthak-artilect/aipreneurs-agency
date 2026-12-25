@@ -1,0 +1,5 @@
+/* One line for owners (plan row `owner`, 0.3 screen): a navy hairline band, one marked link. */
+.owner { margin-top: 20px; border-block: 1px solid var(--black); }
+.owner__in { max-width: var(--max); margin: 0 auto; padding: 12px var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; }
+.owner__t { font: 600 17px/24px var(--display); }
+.owner__a { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1.2 var(--body); font-stretch: 94%; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }

@@ -1,0 +1,413 @@
+{
+  "page": "collection",
+  "url": "http://localhost:4327/collections/frontpage/",
+  "date": "2026-11-15T23:11:46.269Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.96,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.96"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.006, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "line-up",
+      "desktop": 118,
+      "phone": 361,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "next-step",
+      "desktop": 84,
+      "phone": 56,
+      "desktopVisual": 0.0058,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 53,
+      "phone": 8,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "collection-grid",
+      "desktop": 21,
+      "phone": 21,
+      "desktopVisual": 0.3141,
+      "phoneVisual": 0.4774
+    },
+    {
+      "section": "bundles",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.434,
+      "phoneVisual": 0.3969
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "collection-head": 0,
+          "collection-grid": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 356,
+        "visual": 0.3141,
+        "perSection": {
+          "collection-grid": 0.3141
+        },
+        "hits": {
+          "page": 8,
+          "collection-grid": 9
+        }
+      },
+      {
+        "step": 2,
+        "y": 712,
+        "visual": 0,
+        "perSection": {
+          "collection-grid": 0
+        },
+        "hits": {
+          "page": 4,
+          "line-up": 18
+        }
+      },
+      {
+        "step": 3,
+        "y": 1068,
+        "visual": 0,
+        "perSection": {
+          "collection-grid": 0
+        },
+        "hits": {
+          "page": 4,
+          "line-up": 80
+        }
+      },
+      {
+        "step": 4,
+        "y": 1423,
+        "visual": 0,
+        "perSection": {
+          "collection-grid": 0
+        },
+        "hits": {
+          "page": 4,
+          "line-up": 20
+        }
+      },
+      {
+        "step": 5,
+        "y": 1779,
+        "visual": 0.2372,
+        "perSection": {
+          "collection-grid": 0.2372
+        },
+        "hits": {
+          "page": 4,
+          "collection-grid": 12
+        }
+      },
+      {
+        "step": 6,
+        "y": 2135,
+        "visual": 0,
+        "perSection": {
+          "collection-grid": 0,
+          "bundles": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 2491,
+        "visual": 0.3038,
+        "perSection": {
+          "collection-grid": 0,
+          "bundles": 0.434
+        },
+        "hits": {
+          "page": 4,
+          "bundles": 6
+        }
+      },
+      {
+        "step": 8,
+        "y": 2847,
+        "visual": 0,
+        "perSection": {
+          "bundles": 0
+        },
+        "hits": {
+          "page": 5
+        }
+      },
+      {
+        "step": 9,
+        "y": 3203,
+        "visual": 0,
+        "perSection": {
+          "bundles": 0,
+          "next-step": 0
+        },
+        "hits": {
+          "page": 4,
+          "next-step": 32
+        }
+      },
+      {
+        "step": 10,
+        "y": 3558,
+        "visual": 0.0042,
+        "perSection": {
+          "bundles": 0,
+          "next-step": 0.0058
+        },
+        "hits": {
+          "page": 4,
+          "next-step": 36
+        }
+      },
+      {
+        "step": 11,
+        "y": 3914,
+        "visual": 0,
+        "perSection": {
+          "next-step": 0,
+          "site-footer": 0,
+          "foot__col": 0
+        },
+        "hits": {
+          "page": 4,
+          "next-step": 16
+        }
+      },
+      {
+        "step": 12,
+        "y": 4270,
+        "visual": 0,
+        "perSection": {
+          "next-step": 0,
+          "site-footer": 0,
+          "foot__col": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      }
+    ],
+    "run": {
+      "n": 112,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0.005746514214409723
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "collection-head": 0,
+          "collection-grid": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 561,
+        "visual": 0.4774,
+        "perSection": {
+          "collection-grid": 0.4774
+        },
+        "hits": {
+          "page": 5,
+          "collection-grid": 6
+        }
+      },
+      {
+        "step": 2,
+        "y": 1122,
+        "visual": 0,
+        "perSection": {
+          "collection-grid": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 3,
+        "y": 1682,
+        "visual": 0.257,
+        "perSection": {
+          "collection-grid": 0.257
+        },
+        "hits": {
+          "line-up": 359
+        }
+      },
+      {
+        "step": 4,
+        "y": 2243,
+        "visual": 0.0837,
+        "perSection": {
+          "collection-grid": 0.0837
+        },
+        "hits": {
+          "line-up": 2,
+          "collection-grid": 6
+        }
+      },
+      {
+        "step": 5,
+        "y": 2804,
+        "visual": 0.2033,
+        "perSection": {
+          "collection-grid": 0.2033
+        },
+        "hits": {
+          "collection-grid": 6
+        }
+      },
+      {
+        "step": 6,
+        "y": 3365,
+        "visual": 0.1194,
+        "perSection": {
+          "collection-grid": 0.1301,
+          "bundles": 0
+        },
+        "hits": {
+          "collection-grid": 3
+        }
+      },
+      {
+        "step": 7,
+        "y": 3925,
+        "visual": 0.2977,
+        "perSection": {
+          "collection-grid": 0,
+          "bundles": 0.3969
+        },
+        "hits": {
+          "bundles": 3,
+          "page": 3
+        }
+      },
+      {
+        "step": 8,
+        "y": 4486,
+        "visual": 0.2479,
+        "perSection": {
+          "bundles": 0.2479
+        },
+        "hits": {
+          "bundles": 3
+        }
+      },
+      {
+        "step": 9,
+        "y": 5047,
+        "visual": 0,
+        "perSection": {
+          "bundles": 0,
+          "next-step": 0
+        },
+        "hits": {
+          "next-step": 31
+        }
+      },
+      {
+        "step": 10,
+        "y": 5608,
+        "visual": 0,
+        "perSection": {
+          "next-step": 0,
+          "site-footer": 0
+        },
+        "hits": {
+          "next-step": 25
+        }
+      },
+      {
+        "step": 11,
+        "y": 6168,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0,
+          "foot__col": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 12,
+        "y": 6729,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0,
+          "foot__col": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 164,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 4,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "handle": "ai-foundations",
+    "title": "AI Foundations",
+    "source_url": "https://www.theaipreneurs.school/products/ai-foundations",
+    "collections": [
+      "courses"
+    ],
+    "category": null,
+    "vendor": "The AIPreneurs School",
+    "price_min": 1999,
+    "price_max": 1999,
+    "compare_at_max": 4999,
+    "on_sale": true,
+    "available": true,
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": 51747158360280,
+        "title": "Default Title",
+        "price": 1999,
+        "compare_at_price": 4999,
+        "available": true,
+        "sku": null
+      }
+    ],
+    "description_text": "Get genuinely fluent with the everyday AI toolkit — ChatGPT, Claude, Gemini and more — in two weeks. AI Foundations is a hands-on, live-anchored hybrid masterclass built for complete beginners. Five self-paced core lessons release over the ~10 days before a live weekend of four 90-minute sessions, led by Rohit Khatri, a Senior Product Manager at Microsoft. You leave with a personal AI workflow you keep using — plus the judgement to know which tool to reach for, how to prompt for reliable results, and where AI's limits are. Pay once. Every live session is recorded, and if you can't attend a weekend you can defer to the next cohort. 14-day refund.",
+    "description_html": "<p><meta charset=\"utf-8\"><span>Get genuinely fluent with the everyday AI toolkit — ChatGPT, Claude, Gemini and more — in two weeks. AI Foundations is a hands-on, live-anchored hybrid masterclass built for complete beginners. Five self-paced core lessons release over the ~10 days before a live weekend of four 90-minute sessions, led by Rohit Khatri, a Senior Product Manager at Microsoft. You leave with a personal AI workflow you keep using — plus the judgement to know which tool to reach for, how to prompt for reliable results, and where AI's limits are. Pay once. Every live session is recorded, and if you can't attend a weekend you can defer to the next cohort. 14-day refund.</span></p>",
+    "tags": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0734/1313/2504/files/hf_20260503_035307_54283aa4-b3d4-403d-b0ed-10568e4dd969.jpg?v=1780134511",
+        "width": 2048,
+        "height": 2048,
+        "alt": null
+      }
+    ],
+    "published_at": "2026-05-30T11:21:30+05:30",
+    "updated_at": "2026-11-05T20:45:48+05:30"
+  }
+]

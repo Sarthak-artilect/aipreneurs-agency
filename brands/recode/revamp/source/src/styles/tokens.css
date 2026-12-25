@@ -1,0 +1,90 @@
+/* Recode Studios · Seven Swipes tokens (design/DESIGN-DIRECTION.md §2, approved 2026-11-15).
+   Starter names (--bg, --ink, --metal, --haze, --accent-line, --focus, type, motion, space) are kept: base.css and
+   every section use only these variables. Bright white stage, one ink, one brand pink, product colour everywhere else. */
+
+/* The live shade transitions as a colour (shade takeover, sticky bar, CTA under-swipe). */
+@property --shade {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c76b66;
+}
+
+:root {
+  /* Stage (bright, never dark: owner rule) */
+  --paper:      #ffffff;  /* swatch-photo white: product shots sit on it seamlessly */
+  --blush:      #fdf1f2;  /* soft surface, a light tint of Sunday */
+  --ink-0:      #1f1719;  /* logo black #212020, warmed a touch */
+  --ink-2:      #5c5053;  /* secondary text, about 7.6:1 on white */
+  --pink:       #f92a79;  /* favicon monogram: display accents, fills. Large type only (3.9:1) */
+  --pink-deep:  #c8125b;  /* text-safe pink (5.4:1): links, sale price, small labels */
+
+  /* The Week (Velvet Vibes 09–15, stroke samples) */
+  --sun: #c76b66; --mon: #a75849; --tue: #e0535d; --wed: #a53a38;
+  --thu: #884740; --fri: #882d2c; --sat: #8f2c46;
+  /* The Moods (Velvet Vibes 01–08, stroke samples) */
+  --m01-cocoa-glaze: #7a4644;    --m02-cherry-chaos: #803155;
+  --m03-bubblegum-blur: #a15056; --m04-pink-era: #c65c66;
+  --m05-red-flag: #b92826;       --m06-berry-byte: #b35768;
+  --m07-vintage-crush: #c14554;  --m08-pastel-pulse: #985a68;
+  --shade: var(--sun);           /* the live shade; JS sets it on a root (product, hero, bag line) */
+
+  /* Starter surface mapping */
+  --bg: var(--paper);
+  --ink: var(--ink-0);
+  --metal: var(--pink);          /* signature accent */
+  --haze: var(--blush);
+  --accent-line: color-mix(in oklab, var(--ink-0) 18%, transparent);
+  --focus: var(--pink-deep);
+  --ink-soft: var(--ink-2);
+  --line: color-mix(in oklab, var(--ink-0) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink-0) 32%, transparent);
+  --glass: color-mix(in oklab, var(--paper) 90%, transparent);
+  --sale: var(--pink-deep);
+
+  /* Type: Google Fonts only, two families (Martian Mono dropped, §4.10) */
+  --display: "Bricolage Grotesque", "Arial Narrow", sans-serif; /* variable wdth 75–100, wght 200–800, opsz */
+  --body:    "Figtree", system-ui, sans-serif;
+  --mono:    "Figtree", system-ui, sans-serif; /* labels "09 · SUN", prices, counts: 600 + tabular-nums + .06em */
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);     /* reveals */
+  --ease-swipe: cubic-bezier(.7, 0, .2, 1);    /* stroke draw: fast attack, soft tail, like a hand */
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 200ms; --t-base: 480ms; --t-slow: 900ms;
+  --t-swipe: 600ms;
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(64px, 10vw, 144px);
+  --max: 1440px;
+  --radius-pill: 999px;
+  --radius-card: 14px;
+  --radius-sm: 8px;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+
+  /* Shell heights (the header section owns the layout; sections read these to size first screens) */
+  --offer-h: 44px;     /* phone: the shipping rule wraps to two lines, height reserved */
+  --hdr-row: 56px;
+  --hdr-h: calc(var(--offer-h) + var(--hdr-row));
+  --tabbar-h: 60px;    /* phone bottom tab bar; 0 from 768 px */
+
+  /* Type scale (14 px minimum for text; prices 16 px) */
+  --fs-xs: 14px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: clamp(18px, 0.9vw + 14px, 21px);
+  --fs-h4: clamp(22px, 1.2vw + 17px, 30px);
+  --fs-h3: clamp(28px, 2.2vw + 19px, 44px);
+  --fs-h2: clamp(36px, 4.4vw + 20px, 88px);
+  --fs-h1: clamp(42px, 7vw + 16px, 136px);
+  --fs-poster: clamp(64px, 16vw, 240px); /* kinetic shade names, day names */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --offer-h: 36px;
+    --hdr-row: 68px;
+    --tabbar-h: 0px;
+  }
+}

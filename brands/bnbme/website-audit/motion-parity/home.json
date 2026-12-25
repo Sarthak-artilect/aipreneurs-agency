@@ -1,0 +1,553 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-11-29T23:02:46.561Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 0.81,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 0.81"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.022, phone 0.010"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "the opening plays on the phone too",
+      "ok": true,
+      "detail": "opening pixel change over 2.4 s: desktop 30.3 %, phone 15.1 %"
+    }
+  ],
+  "sections": [
+    {
+      "section": "ask-for-dates",
+      "desktop": 164,
+      "phone": 164,
+      "desktopVisual": 0.0164,
+      "phoneVisual": 0.0508
+    },
+    {
+      "section": "marina-bay",
+      "desktop": 30,
+      "phone": 18,
+      "desktopVisual": 0.2404,
+      "phoneVisual": 0.2476
+    },
+    {
+      "section": "groups",
+      "desktop": 30,
+      "phone": 18,
+      "desktopVisual": 0.1797,
+      "phoneVisual": 0.2405
+    },
+    {
+      "section": "palm",
+      "desktop": 27,
+      "phone": 15,
+      "desktopVisual": 0.1789,
+      "phoneVisual": 0.2011
+    },
+    {
+      "section": "downtown",
+      "desktop": 27,
+      "phone": 15,
+      "desktopVisual": 0.1979,
+      "phoneVisual": 0.2612
+    },
+    {
+      "section": "why",
+      "desktop": 19,
+      "phone": 19,
+      "desktopVisual": 0.0912,
+      "phoneVisual": 0.1989
+    },
+    {
+      "section": "riyadh",
+      "desktop": 14,
+      "phone": 10,
+      "desktopVisual": 0.3059,
+      "phoneVisual": 0.0036
+    },
+    {
+      "section": "favourites",
+      "desktop": 12,
+      "phone": 8,
+      "desktopVisual": 0.2009,
+      "phoneVisual": 0.0685
+    },
+    {
+      "section": "reviews",
+      "desktop": 8,
+      "phone": 8,
+      "desktopVisual": 0.072,
+      "phoneVisual": 0.1255
+    },
+    {
+      "section": "dates-pill",
+      "desktop": 7,
+      "phone": 7,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "site-header",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "doors",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0009
+    },
+    {
+      "section": "faq",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hero",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    }
+  ],
+  "unseenMotion": [
+    "dates-pill"
+  ],
+  "opening": {
+    "desktop": {
+      "all": 0.303,
+      "perSection": {
+        "hero": 0.3989,
+        "favourites": 0.0229
+      }
+    },
+    "phone": {
+      "all": 0.1514,
+      "perSection": {
+        "hero": 0.2739,
+        "favourites": 0
+      }
+    }
+  },
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hero": 0,
+          "favourites": 0
+        },
+        "hits": {
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 1,
+        "y": 724,
+        "visual": 0.1977,
+        "perSection": {
+          "favourites": 0.2009
+        },
+        "hits": {
+          "site-header": 4,
+          "page": 1,
+          "hero": 1,
+          "dates-pill": 3,
+          "favourites": 12,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 2,
+        "y": 1449,
+        "visual": 0,
+        "perSection": {
+          "favourites": 0,
+          "trust": 0,
+          "doors": 0
+        },
+        "hits": {
+          "doors": 2,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 3,
+        "y": 2173,
+        "visual": 0.1342,
+        "perSection": {
+          "doors": 0,
+          "palm": 0.1789
+        },
+        "hits": {
+          "palm": 27,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 4,
+        "y": 2897,
+        "visual": 0.0396,
+        "perSection": {
+          "palm": 0,
+          "reviews": 0.072
+        },
+        "hits": {
+          "reviews": 8,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 5,
+        "y": 3622,
+        "visual": 0.155,
+        "perSection": {
+          "reviews": 0,
+          "downtown": 0.1979
+        },
+        "hits": {
+          "downtown": 27,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 6,
+        "y": 4346,
+        "visual": 0.0441,
+        "perSection": {
+          "downtown": 0,
+          "why": 0.0912,
+          "marina-bay": 0
+        },
+        "hits": {
+          "why": 19,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 7,
+        "y": 5070,
+        "visual": 0.2163,
+        "perSection": {
+          "why": 0,
+          "marina-bay": 0.2404
+        },
+        "hits": {
+          "marina-bay": 30,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 8,
+        "y": 5795,
+        "visual": 0,
+        "perSection": {
+          "marina-bay": 0,
+          "faq": 0,
+          "groups": 0
+        },
+        "hits": {
+          "faq": 2,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 9,
+        "y": 6519,
+        "visual": 0.1557,
+        "perSection": {
+          "faq": 0,
+          "groups": 0.1797
+        },
+        "hits": {
+          "groups": 30,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 10,
+        "y": 7243,
+        "visual": 0.0071,
+        "perSection": {
+          "groups": 0,
+          "ask-for-dates": 0.0164,
+          "riyadh": 0
+        },
+        "hits": {
+          "ask-for-dates": 20,
+          "riyadh": 2
+        }
+      },
+      {
+        "step": 11,
+        "y": 7968,
+        "visual": 0.1682,
+        "perSection": {
+          "ask-for-dates": 0,
+          "riyadh": 0.3059,
+          "owner": 0,
+          "closing": 0
+        },
+        "hits": {
+          "riyadh": 12,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 12,
+        "y": 8692,
+        "visual": 0,
+        "perSection": {
+          "closing": 0
+        },
+        "hits": {
+          "dates-pill": 4,
+          "ask-for-dates": 12
+        }
+      }
+    ],
+    "run": {
+      "n": 143,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0.02181926168433923
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hero": 0,
+          "favourites": 0
+        },
+        "hits": {
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 1,
+        "y": 556,
+        "visual": 0.0685,
+        "perSection": {
+          "favourites": 0.0685
+        },
+        "hits": {
+          "site-header": 4,
+          "page": 1,
+          "hero": 1,
+          "dates-pill": 3,
+          "favourites": 8,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 2,
+        "y": 1112,
+        "visual": 0.0004,
+        "perSection": {
+          "favourites": 0,
+          "trust": 0,
+          "doors": 0.0009
+        },
+        "hits": {
+          "doors": 2,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 3,
+        "y": 1668,
+        "visual": 0.1315,
+        "perSection": {
+          "doors": 0,
+          "palm": 0.2011
+        },
+        "hits": {
+          "palm": 15,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 4,
+        "y": 2224,
+        "visual": 0.0808,
+        "perSection": {
+          "palm": 0,
+          "reviews": 0.1255
+        },
+        "hits": {
+          "reviews": 8,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 5,
+        "y": 2780,
+        "visual": 0.1544,
+        "perSection": {
+          "reviews": 0,
+          "downtown": 0.2612
+        },
+        "hits": {
+          "downtown": 15,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 6,
+        "y": 3336,
+        "visual": 0.11,
+        "perSection": {
+          "downtown": 0,
+          "why": 0.1989
+        },
+        "hits": {
+          "why": 19,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 7,
+        "y": 3891,
+        "visual": 0.1678,
+        "perSection": {
+          "why": 0,
+          "marina-bay": 0.2476
+        },
+        "hits": {
+          "marina-bay": 18,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 8,
+        "y": 4447,
+        "visual": 0,
+        "perSection": {
+          "marina-bay": 0,
+          "faq": 0,
+          "groups": 0
+        },
+        "hits": {
+          "faq": 2,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 9,
+        "y": 5003,
+        "visual": 0.1654,
+        "perSection": {
+          "faq": 0,
+          "groups": 0.2405,
+          "ask-for-dates": 0
+        },
+        "hits": {
+          "groups": 18,
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 10,
+        "y": 5559,
+        "visual": 0.0312,
+        "perSection": {
+          "groups": 0,
+          "ask-for-dates": 0.0508,
+          "riyadh": 0.0036
+        },
+        "hits": {
+          "ask-for-dates": 20,
+          "riyadh": 10
+        }
+      },
+      {
+        "step": 11,
+        "y": 6115,
+        "visual": 0,
+        "perSection": {
+          "ask-for-dates": 0,
+          "riyadh": 0,
+          "owner": 0,
+          "closing": 0
+        },
+        "hits": {
+          "ask-for-dates": 12
+        }
+      },
+      {
+        "step": 12,
+        "y": 6671,
+        "visual": 0,
+        "perSection": {
+          "owner": 0,
+          "closing": 0
+        },
+        "hits": {
+          "dates-pill": 4,
+          "ask-for-dates": 12
+        }
+      }
+    ],
+    "run": {
+      "n": 145,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 5,
+      "overflow": 0,
+      "cls": 0.00992134476795744
+    }
+  },
+  "reducedMotionHidden": []
+}

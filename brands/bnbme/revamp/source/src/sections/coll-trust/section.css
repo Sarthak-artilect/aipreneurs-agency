@@ -1,0 +1,16 @@
+/* Gold band after the 8th card (plan row `trust`, 0.2 screen = 169 px at most): a 2-column grid on a phone (5 lines at 14/18, the qualifier inline), one row from 768 px. */
+.coll-trust { margin-top: 16px; }
+.trust--coll { gap: 4px 8px; padding: 6px var(--gutter); }
+.trust--coll .trust__i { min-height: 0; padding: 0; align-items: flex-start; font: 560 14px/18px var(--body); font-stretch: 90%; }
+.trust--coll .trust__i::before { margin-top: 2px; }
+.trust--coll .trust__i:first-child { grid-column: 1 / -1; }
+.trust--coll .trust__i small, .trust__i small { display: inline; font-size: 14px; line-height: 18px; font-weight: 400; }
+.coll-basis { max-width: var(--max); margin: 4px auto 0; padding-inline: var(--gutter); font: 400 14px/18px var(--body); color: var(--black-2); }
+@media (min-width: 768px) { .trust--coll { display: flex; gap: 0; } .coll-trust .trust--coll { padding: 0 var(--cx); } .trust--coll .trust__i { flex: 1 1 0; padding: 10px var(--s-4) 10px 0; align-items: center; justify-content: flex-start; text-align: left; } .trust--coll .trust__i:first-child { grid-column: auto; } }
+.coll-basis .needs-input { line-height: 18px; }
+@media (max-width: 767px) { .trust--coll { padding-block: 4px; } .coll-basis { margin-top: 2px; } }
+@media (max-width: 767px) { .trust--coll { row-gap: 1px; } }
+@media (max-width: 767px) { .coll-trust .trust--coll { padding: 10px var(--gutter); } } /* beats components.css; the checks line up with the card edges (x = 12) */
+
+.trust--coll .trust__i { text-wrap: balance; }
+@media (max-width: 559px) { .trust--coll { grid-template-columns: minmax(0, 1fr); } .trust--coll .trust__i:first-child { grid-column: auto; } }

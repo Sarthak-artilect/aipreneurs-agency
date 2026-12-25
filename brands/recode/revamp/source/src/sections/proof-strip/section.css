@@ -1,0 +1,20 @@
+/* Proof strip: one --blush band of 4 equal cells under the hero (reviews · press · shipping · COD). */
+.proof { padding: var(--s-6) 0 0; background: var(--paper); position: relative; z-index: 1; }
+.proof .proof__band {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0;
+  background: var(--blush); border-radius: var(--radius-card); overflow: hidden;
+}
+.proof__c { display: grid; align-content: start; gap: 4px; padding: var(--s-4); min-width: 0; }
+.proof__c:nth-child(n+3) { border-top: 1px solid var(--line); }
+.proof__c:nth-child(even) { border-left: 1px solid var(--line); }
+.proof__big { font: 700 32px/1 var(--display); font-variation-settings: "wdth" 86; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.proof__k { color: var(--ink-2); }
+.proof__v { font: 600 var(--fs-sm)/1.35 var(--body); color: var(--ink); text-wrap: pretty; }
+.proof__c--rev .proof__v { font-weight: 500; }
+.proof__s, .proof__s .src-tag { font: 500 14px/1.3 var(--body); color: var(--ink-2); white-space: normal; }
+@media (min-width: 768px) {
+  .proof .proof__band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .proof__c { padding: var(--s-5); }
+  .proof__c:nth-child(n+3) { border-top: 0; }
+  .proof__c + .proof__c { border-left: 1px solid var(--line); }
+}

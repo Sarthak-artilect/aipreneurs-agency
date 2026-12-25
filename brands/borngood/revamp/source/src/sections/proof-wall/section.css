@@ -1,0 +1,39 @@
+/* toxins out, goodness in (§4.3): stacked display type over a fact grid. Bright: paper, ink, the coral wave strike. */
+.proof { overflow-x: clip; }
+.proof__h { display: grid; gap: 0.02em; margin-bottom: var(--s-7); font: 400 clamp(46px, 10.5vw, 148px)/0.98 var(--display); letter-spacing: -0.02em; }
+.proof__l1 { position: relative; justify-self: start; color: color-mix(in oklab, var(--ink) 62%, var(--bg)); }
+.proof__l1-t { position: relative; }
+.proof__strike { position: absolute; left: -2%; top: 34%; width: 104%; height: 0.42em; overflow: visible; pointer-events: none; }
+.proof__strike path { fill: none; stroke: var(--label-coral); stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.proof__l2 { justify-self: start; color: var(--ink); }
+@media (min-width: 768px) { .proof__l2 { justify-self: end; } .proof__strike path { stroke-width: 9; } }
+/* motion start frame (the HTML end frame is the reduced-motion / no-JS state) */
+@media (prefers-reduced-motion: no-preference) { html.js .proof__strike path { stroke-dashoffset: 1; } }
+
+.proof__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; background: var(--accent-line); border-block: 1px solid var(--accent-line); }
+@media (min-width: 1024px) { .proof__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pfact { display: grid; align-content: start; gap: var(--s-1); padding: var(--s-4) var(--s-3) var(--s-3) 0; background: var(--bg); min-width: 0; }
+.pfact:nth-child(even) { padding-left: var(--s-3); }
+@media (min-width: 640px) { .pfact { gap: var(--s-2); padding: var(--s-6) var(--s-5) var(--s-5) 0; } .pfact:nth-child(even) { padding-left: var(--s-5); } }
+@media (min-width: 1024px) { .pfact, .pfact:nth-child(even) { padding: var(--s-6) var(--s-6) var(--s-7); } }
+.pfact__fig { font: 400 clamp(40px, 5vw, 72px)/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.pfact__k { font: 650 var(--fs-sm)/1.3 var(--body); }
+@media (min-width: 640px) { .pfact__k { font-size: var(--fs-base); } }
+/* the verbatim quote behind "source" (14 px); open on desktop (mount) */
+.pfact__sum { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; font: 600 14px/1 var(--body); color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 4px; }
+.pfact__sum::-webkit-details-marker { display: none; }
+.pfact__sum::after { content: "+"; font-weight: 500; }
+.pfact__d[open] .pfact__sum::after { content: "−"; }
+@media (min-width: 1024px) { .pfact__d[open] .pfact__sum { display: none; } }
+.pfact__q { margin: 0 0 var(--s-2); font: 400 14px/1.5 var(--body); color: var(--ink-soft); }
+.pfact__q .pfact__src { margin-top: 4px; font-weight: 600; color: var(--ink); }
+.pfact__c { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; }
+
+.proof__lists { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+@media (min-width: 768px) { .proof__lists { grid-template-columns: 1fr 1fr; gap: var(--s-6); } }
+.plist { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-3); align-items: baseline; padding: var(--s-4) var(--s-5); border-radius: var(--radius-card); background: var(--bottle); }
+.plist--in { background: color-mix(in oklab, var(--leaf) 16%, var(--paper)); }
+.plist__h { font: 400 var(--fs-h4)/1 var(--display); }
+.plist ul { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; font: 500 var(--fs-sm)/1.4 var(--body); }
+.plist--out li { text-decoration: line-through; text-decoration-color: var(--label-coral); text-decoration-thickness: 2px; }
+.proof__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-6); }

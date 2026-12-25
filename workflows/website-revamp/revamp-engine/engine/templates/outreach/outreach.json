@@ -1,0 +1,229 @@
+{
+  "_how": "The one file that changes per brand. Read library/pitch/ first (PITCH-MINDSET.md, SLIDE-PLAYBOOK.md) and write outreach/SPINE.md before filling this. Every claim comes from files inside clients/{{SLUG}}/ or from a measurement taken for this kit, and carries a source. A value that starts with [needs is a visible gap: the kit still builds, and the check says NOT READY. Mechanics: engine/templates/outreach/README.md.",
+  "status": "draft",
+  "_measuredOn": "The date the live store and the hosted preview were measured for this deck, written as it should print (\"29 Nov 2026\"). It is printed on the proof page and the last page. A build more than three days after it fails: measure again.",
+  "measuredOn": "",
+  "brand": {
+    "name": "{{NAME}}",
+    "site": "{{ORIGIN}}",
+    "_logo": "Path to the brand's own logo (svg, png or webp). Empty = no logo on the cover.",
+    "logo": "",
+    "_coverImages": "One or two strong pictures of their own product. They fill the lower part of the cover.",
+    "coverImages": [],
+    "_panel": "The ground colour behind the cover pictures: a light colour from the brand's own palette.",
+    "panel": "#F0F2EC"
+  },
+  "to": {
+    "founder": "[needs: founder's full name, from a public source]",
+    "firstName": "",
+    "source": "",
+    "email": "",
+    "_channel": "Where the founder will open it: whatsapp, email or linkedin. Empty = not known. The deck is built upright for a phone either way. The first touch is best an email or an introduction (library/pitch, L10).",
+    "channel": ""
+  },
+  "cover": {
+    "_headline": "Optional. Empty = 'Your <page>, <page> and <page> pages, rebuilt for mobile.' from the page labels below. Any replacement must name the brand or its pages.",
+    "headline": ""
+  },
+  "hook": {
+    "_line": "Completes 'I really liked …'. One specific thing from their own store: a product, a line of theirs, a habit. No full stop. Used in the email and the video.",
+    "line": "[needs: one specific thing we liked, from their own store]",
+    "_say": "The same thought for the video, 8 words at most.",
+    "say": "",
+    "source": ""
+  },
+  "concept": {
+    "name": "",
+    "_line": "One sentence a founder repeats to a co-founder, 24 words at most.",
+    "line": "",
+    "_say": "For the video, 14 words at most.",
+    "say": ""
+  },
+  "_deck": "The few lines that are not drawn from the problems. stake: REQUIRED, one line that ties the problems to lost sales as a direction, never an amount, about 'a shopper' and never 'your shoppers did' (library/pitch, claim ladder level C). proof: REQUIRED, the headline of the proof page: what the three have in common, naming the brand or its pages (a line that would fit any brand fails). hook: empty = '<N> things costing <Brand> sales on mobile'. wayOut: empty = 'All three are already fixed in your preview.' ask: empty = 'Open your new <ask page> page on your phone.' question: one question the founder can answer in a line.",
+  "deck": {
+    "hook": "",
+    "stake": "[needs: one line that ties the problems to lost sales, no figure]",
+    "wayOut": "",
+    "proof": "[needs: one line only true of this brand: what the three have in common]",
+    "ask": "",
+    "question": ""
+  },
+  "_problems": "THE THREAD. Exactly three problems on the LIVE store, on a phone, chosen by what they cost and each one fixed in the preview. Every page of the deck is drawn from this array, in this order. title = the consequence: what a shopper meets, in the founder's words, 9 words at most, no digit and no unit (L1). proof = the measured figure in plain units, 8 words at most ('screens', 'seconds'; never px or MB). measured = what we measured, 18 words at most (the proof page). means = the knock-on effect for the business, 13 words at most, a mechanism and never an amount, no may/might/could. shot = their phone screen SHOWING the consequence with the words covered (L4): a file in the brand folder, or img/live-<n>.jpg taken by `outreach-film.js shots` from `capture` ({ page, wait: seconds after the tap } or { page, scroll: screens | px | selector } on the live store). focus = which part of that screen the small picture on the hook page shows, 0 (top) to 100 (bottom). say = 8 words at most, for the video. fix = its answer in the preview: page (home, collection or product), line = what a shopper meets now, 9 words at most; was = the problem again in 6 words or fewer (the red tag); gain = the same measure today and in the preview, { label, was, now }, as a figure with its unit or a few plain words; shot / capture = the preview where the fix shows, when that is not the page's first screen. ZOOM: a fix a founder can see across a room (a banner against four bottles, a video against a headline and two buttons) is shown as two phones. A fix made of words (a rating, a policy line, a price) cannot be read on a whole screen at phone size: give BOTH `zoom` (on the today picture) and `fix.zoom` (on the preview picture) as { y, h } in px of the 390 px wide screen as photographed, the same place on both, h between 60 and 200, and the fix page shows the two strips large. Lay a ruler over the captures to choose them, and keep every placeholder tag out of the strip.",
+  "problems": [
+    {
+      "page": "home",
+      "label": "",
+      "title": "",
+      "proof": "",
+      "measured": "",
+      "means": "",
+      "shot": "",
+      "focus": 0,
+      "say": "",
+      "source": "",
+      "fix": {
+        "page": "home",
+        "line": "",
+        "was": "",
+        "gain": {
+          "label": "",
+          "was": "",
+          "now": ""
+        },
+        "source": ""
+      }
+    },
+    {
+      "page": "collection",
+      "label": "",
+      "title": "",
+      "proof": "",
+      "measured": "",
+      "means": "",
+      "shot": "",
+      "focus": 0,
+      "say": "",
+      "source": "",
+      "fix": {
+        "page": "collection",
+        "line": "",
+        "was": "",
+        "gain": {
+          "label": "",
+          "was": "",
+          "now": ""
+        },
+        "source": ""
+      }
+    },
+    {
+      "page": "product",
+      "label": "",
+      "title": "",
+      "proof": "",
+      "measured": "",
+      "means": "",
+      "shot": "",
+      "focus": 0,
+      "say": "",
+      "source": "",
+      "fix": {
+        "page": "product",
+        "line": "",
+        "was": "",
+        "gain": {
+          "label": "",
+          "was": "",
+          "now": ""
+        },
+        "source": ""
+      }
+    }
+  ],
+  "preview": {
+    "_url": "The hosted working preview.",
+    "url": "[needs: private preview link]",
+    "_needs": "What still needs the founder, in plain words, three at most (the placeholders left in the preview). The last page says: 'This is a concept, built from your public store. Two things need you: …' (L9).",
+    "needs": [],
+    "_also": "Pages we rebuilt that answer none of the three problems: listed as links on the last page, each { label, path }.",
+    "also": []
+  },
+  "_pages": "The three pages we built, in the order home, collection, product. label = the page's name as the founder says it ('Home', 'Luna', 'Medusa'): it is used in the cover headline and in every 'Open <label> →' link. at = where `outreach-film.js shots` photographs the page: 0 for the top, a number of screens, a CSS selector, or { desktop, phone }. also = other pages of the same kind, each { label, path }, linked beside it.",
+  "pages": [
+    {
+      "page": "home",
+      "label": "Home",
+      "at": 0
+    },
+    {
+      "page": "collection",
+      "label": "Collection",
+      "at": 0
+    },
+    {
+      "page": "product",
+      "label": "Product",
+      "at": 0
+    }
+  ],
+  "_ask": "Which built page the last page asks the founder to open: home, collection or product. Usually the page with the plainest fix.",
+  "ask": {
+    "page": "product"
+  },
+  "_audit": "The detailed audit page, linked from the proof page for a founder who wants to read more. This is where measurements, scores and technical detail belong. headline + intro = the finding in their words. screens = what a phone shopper sees today (3 to 5 live screenshots, each with a title and one line). problems = the problems that cost the most orders (5 to 10): problem, why it costs orders, fix = what the preview does about it. measured = the same measures on the live store and the preview, values written 'today → new'. method = how and when it was measured, and what the preview does not carry (apps, tracking).",
+  "audit": {
+    "headline": "",
+    "intro": "",
+    "screens": [
+      {
+        "shot": "",
+        "title": "",
+        "note": ""
+      }
+    ],
+    "problems": [
+      {
+        "problem": "",
+        "why": "",
+        "fix": ""
+      }
+    ],
+    "measured": {
+      "columns": [
+        "Today → preview"
+      ],
+      "rows": [
+        {
+          "measure": "",
+          "values": [
+            ""
+          ]
+        }
+      ]
+    },
+    "method": "",
+    "source": ""
+  },
+  "video": {
+    "_how": "A 60 s video in four beats. Beats 1 and 4 are the same for every brand and live in engine/templates/outreach/agency.json. Only the middle is written here, the way the speaker really talks (numbers as words, no contractions, 15 words a sentence at most), under the same laws as the deck: consequences, not measurements.",
+    "_situation": "Beat 2, 19 to 32 s, 35 words at most, over their live store on a phone. Start with the founder's first name, then the one thing we liked, then the three problems as spoken sentences.",
+    "situation": "",
+    "_newStore": "Beat 3, 32 to 50 s, 49 words at most, over the walkthrough film. One sentence per page: home, collection, product.",
+    "newStore": ""
+  },
+  "email": {
+    "_finding": "One finding as one plain sentence, the consequence and not the measurement. Empty = the title of the problem numbered in 'observation' (0, 1 or 2).",
+    "finding": "",
+    "observation": 1,
+    "_question": "The one question that ends the email. Empty = 'Worth a look?'",
+    "question": ""
+  },
+  "links": {
+    "_audit": "Where the audit page (outreach/audit.html) is hosted. Empty = the proof page carries no link yet.",
+    "audit": "",
+    "deck": "[needs: deck link]",
+    "video": "[needs: video link]"
+  },
+  "_film": "The 18 s middle of the video (beat 3). Each page: seconds on screen, and optionally from / to / stops (screens, px or a CSS selector).",
+  "film": [
+    {
+      "page": "home",
+      "seconds": 6
+    },
+    {
+      "page": "collection",
+      "seconds": 6
+    },
+    {
+      "page": "product",
+      "seconds": 6
+    }
+  ],
+  "_log": "Filled by hand after sending. Shown in outreach.js --status.",
+  "log": {
+    "sent": "",
+    "channel": "",
+    "reply": "",
+    "meeting": ""
+  }
+}

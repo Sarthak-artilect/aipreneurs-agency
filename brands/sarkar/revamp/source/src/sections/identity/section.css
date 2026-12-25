@@ -1,0 +1,15 @@
+/* The Identity: words only, on the ebony square. */
+.ident { padding-block: var(--section-y); border-top: 1px solid var(--line); }
+.ident__inner { display: grid; gap: var(--s-6); }
+.ident__side { display: grid; gap: var(--s-3); align-content: start; }
+.ident__label { color: var(--ink); }
+.ident__quote { display: grid; gap: var(--s-6); margin: 0; }
+.ident__intro { max-width: 46ch; color: var(--ink-soft); }
+.ident__line { max-width: 22ch; }
+.ident__line:last-of-type { font-weight: 500; }
+.ident__sig cite { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: .18em; color: var(--metal); transition: color var(--t-fast) linear; }
+.ident__more { justify-self: start; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding-block: 14px; }
+@media (min-width: 1024px) {
+  .ident__inner { grid-template-columns: 1fr 3fr; column-gap: clamp(48px, 6vw, 112px); }
+  .ident__more { grid-column: 2; }
+}

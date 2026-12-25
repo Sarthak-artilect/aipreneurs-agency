@@ -1,0 +1,316 @@
+{
+  "stylesheets": [
+    "http://localhost:3457/_next/static/chunks/0lddy2kkthvsq.css",
+    "http://localhost:3457/_next/static/chunks/33amv2n0p5t9g.css"
+  ],
+  "css_bytes": 77012,
+  "color_vars": {
+    "--tw-shadow-color": "initial",
+    "--tw-inset-shadow-color": "initial",
+    "--tw-ring-color": "initial",
+    "--tw-inset-ring-color": "initial",
+    "--tw-ring-offset-color": "#fff",
+    "--tw-drop-shadow-color": "initial",
+    "--color-red-300": "#ffa3a3",
+    "--color-neutral-200": "#e5e5e5",
+    "--color-neutral-400": "#a1a1a1",
+    "--color-neutral-500": "#737373",
+    "--color-neutral-600": "#525252",
+    "--color-neutral-700": "#404040",
+    "--color-neutral-800": "#262626",
+    "--color-neutral-950": "#0a0a0a",
+    "--color-black": "#000",
+    "--color-white": "#fff",
+    "--color-paper": "#fff",
+    "--color-paper-soft": "#f5f5f5",
+    "--color-ink": "#0a0a0a",
+    "--color-muted": "#737373",
+    "--color-line": "#e5e5e5",
+    "--color-brand-ink": "#0a0a0a",
+    "--color-brand": "#00c09f",
+    "--color-brand-cta": "#00806a",
+    "--color-brand-cta-hover": "#006a57",
+    "--color-ai-bg": "#0a0b0d",
+    "--color-ai-line": "#262626",
+    "--color-ai-glow": "#1fe0b8",
+    "--color-ai-text": "#e5e5e5",
+    "--color-ai-muted": "#a3a3a3",
+    "--color-sus-bg": "#0a0f0d",
+    "--color-sus-surface": "#101713",
+    "--color-sus-line": "#22302a",
+    "--color-sus-text": "#e4eae6",
+    "--color-sus-muted": "#93a09a",
+    "--color-sus-paper": "#f1f3ef",
+    "--background": "#fff",
+    "--foreground": "#0a0a0a",
+    "--color-ai-surface": "var(--color-sus-surface)",
+    "--color-ink-strong": "#fff",
+    "--color-brand-ink-hover": "#fff"
+  },
+  "font_vars": {
+    "--font-fraunces": "\"Fraunces\", \"Fraunces Fallback\"",
+    "--font-inter": "\"Inter\", \"Inter Fallback\"",
+    "--font-geist-mono": "\"Geist Mono\", \"Geist Mono Fallback\"",
+    "--tw-font-weight": "initial",
+    "--font-sans": "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
+    "--font-mono": "var(--font-geist-mono), ui-monospace, monospace",
+    "--font-weight-extralight": "200",
+    "--font-weight-light": "300",
+    "--font-weight-medium": "500",
+    "--font-weight-semibold": "600",
+    "--default-font-family": "var(--font-sans)",
+    "--default-mono-font-family": "var(--font-mono)"
+  },
+  "spacing_vars": {
+    "--tw-numeric-spacing": "initial",
+    "--spacing": ".25rem"
+  },
+  "radius_vars": {},
+  "button_vars": {},
+  "font_faces": [
+    "Fraunces",
+    "Fraunces Fallback",
+    "Inter",
+    "Inter Fallback",
+    "Geist Mono",
+    "Geist Mono Fallback"
+  ],
+  "font_families_used": [
+    [
+      "Inter",
+      7
+    ],
+    [
+      "Geist Mono",
+      6
+    ],
+    [
+      "Fraunces",
+      3
+    ],
+    [
+      "var(--font-sans)",
+      3
+    ],
+    [
+      "var(--font-mono)",
+      2
+    ],
+    [
+      "Fraunces Fallback",
+      1
+    ],
+    [
+      "Fraunces,Fraunces Fallback",
+      1
+    ],
+    [
+      "Inter Fallback",
+      1
+    ],
+    [
+      "Inter,Inter Fallback",
+      1
+    ],
+    [
+      "Geist Mono Fallback",
+      1
+    ],
+    [
+      "Geist Mono,Geist Mono Fallback",
+      1
+    ],
+    [
+      "var(--default-font-family,ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\")",
+      1
+    ],
+    [
+      "var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace)",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#fff",
+      7
+    ],
+    [
+      "#1fe0b8",
+      6
+    ],
+    [
+      "#0a0a0a",
+      4
+    ],
+    [
+      "#e5e5e5",
+      3
+    ],
+    [
+      "#737373",
+      2
+    ],
+    [
+      "#262626",
+      2
+    ],
+    [
+      "#000",
+      2
+    ],
+    [
+      "#0d0e10",
+      2
+    ],
+    [
+      "#ffa3a3",
+      1
+    ],
+    [
+      "#a1a1a1",
+      1
+    ],
+    [
+      "#525252",
+      1
+    ],
+    [
+      "#404040",
+      1
+    ],
+    [
+      "#f5f5f5",
+      1
+    ],
+    [
+      "#00c09f",
+      1
+    ],
+    [
+      "#00806a",
+      1
+    ],
+    [
+      "#006a57",
+      1
+    ],
+    [
+      "#0a0b0d",
+      1
+    ],
+    [
+      "#a3a3a3",
+      1
+    ],
+    [
+      "#0a0f0d",
+      1
+    ],
+    [
+      "#101713",
+      1
+    ],
+    [
+      "#22302a",
+      1
+    ],
+    [
+      "#e4eae6",
+      1
+    ],
+    [
+      "#93a09a",
+      1
+    ],
+    [
+      "#f1f3ef",
+      1
+    ],
+    [
+      "#e7ebe4",
+      1
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "var(--text-6xl)",
+      3
+    ],
+    [
+      "var(--text-sm)",
+      3
+    ],
+    [
+      "2.75rem",
+      3
+    ],
+    [
+      "var(--text-2xl)",
+      2
+    ],
+    [
+      "var(--text-3xl)",
+      2
+    ],
+    [
+      "var(--text-4xl)",
+      2
+    ],
+    [
+      "var(--text-5xl)",
+      2
+    ],
+    [
+      "var(--text-7xl)",
+      2
+    ],
+    [
+      "var(--text-base)",
+      2
+    ],
+    [
+      "var(--text-lg)",
+      2
+    ],
+    [
+      "var(--text-xl)",
+      2
+    ],
+    [
+      "12px",
+      2
+    ],
+    [
+      "inherit",
+      1
+    ],
+    [
+      "1em",
+      1
+    ],
+    [
+      "80%",
+      1
+    ],
+    [
+      "75%",
+      1
+    ],
+    [
+      "var(--text-xs)",
+      1
+    ],
+    [
+      "9px",
+      1
+    ],
+    [
+      "10px",
+      1
+    ],
+    [
+      "11px",
+      1
+    ]
+  ]
+}

@@ -1,0 +1,47 @@
+/* The sunset story (owner review 2026-10-31). Hue and dome are composited layers moved by transform only. */
+.statement { position: relative; background: var(--paper); color: var(--band-0); }
+.statement__runway { height: 400svh; position: relative; }
+.statement__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; isolation: isolate; background: #1a0207; } /* the gradient's own last colour: below the growing gradient is night, never white */
+.statement__hue {
+  position: absolute; inset: 0; transform-origin: 50% 0; z-index: -3; will-change: transform;
+  background: linear-gradient(to bottom, var(--band-0) 0, var(--band-0) 5%, var(--band-1) 16%, var(--band-2) 34%, var(--band-3) 56%, var(--band-4) 78%, #1a0207 100%);
+}
+.statement__dome {
+  position: absolute; left: -10%; right: -10%; bottom: 0; height: 130%; transform-origin: 50% 100%; z-index: -2; will-change: transform;
+  background: radial-gradient(120% 100% at 50% 100%, #000 62%, transparent 100%);
+}
+.statement__glow { position: absolute; left: -10%; right: -10%; bottom: -10svh; height: 45svh; opacity: 0;
+  background: radial-gradient(50% 100% at 50% 100%, var(--band-2), transparent 70%); z-index: -1; will-change: transform, opacity; }
+/* Owner review: the logo sits above the line, never behind it, so the text stays as clean as the payoff. */
+.statement__ms { position: absolute; top: calc(50% - 19svh); left: 50%; translate: -50% -50%; width: min(22svh, 46vw); aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4.6%; z-index: -1; }
+.statement__ms i { display: block; }
+.statement__chapter { position: absolute; top: calc(var(--header-h) + var(--s-5)); left: var(--gutter); color: #000; }
+.statement__chapter .chapter-tag__mark { color: currentColor; }
+.statement__col { display: grid; width: min(100% - 2 * var(--gutter), 19em); font: 600 clamp(38px, 5.6vw, 104px)/1 var(--display); letter-spacing: -.03em; text-align: center; }
+.statement__beat { grid-area: 1 / 1; align-self: center; text-wrap: balance; will-change: transform, opacity; }
+.statement__beat[data-beat="3"] { position: relative; top: 7svh; color: #fff; font-size: .72em; line-height: 1.12; letter-spacing: -.02em; }
+.statement__payoff {
+  position: absolute; left: var(--gutter); right: var(--gutter); top: 50%; translate: 0 -50%;
+  text-align: center; font: 600 var(--fs-h2)/.92 var(--display); letter-spacing: -.03em; text-wrap: balance; color: #fff;
+}
+@media (max-width: 767px) {
+  .statement__col { font-size: 11vw; }
+  .statement__payoff { font-size: 13vw; }
+}
+
+/* Reduced motion and no JS: every beat and the payoff in normal flow on the gradient. */
+@media (prefers-reduced-motion: reduce) {
+  .statement__runway { height: auto; }
+  .statement__stage { position: relative; height: auto; padding: calc(var(--section-y) + 80px) 0 var(--section-y); gap: var(--s-8); }
+  .statement__col { gap: var(--s-7); }
+  .statement__beat { grid-area: auto; }
+  .statement__chapter { position: absolute; }
+  .statement__payoff { position: relative; translate: none; top: auto; }
+  .statement__dome, .statement__ms, .statement__glow { display: none; }
+}
+html:not(.js) .statement__runway { height: auto; }
+html:not(.js) .statement__stage { position: relative; height: auto; padding: var(--section-y) 0; gap: var(--s-7); }
+html:not(.js) .statement__col { gap: var(--s-7); }
+html:not(.js) .statement__beat { grid-area: auto; }
+html:not(.js) .statement__payoff { position: relative; translate: none; top: auto; }
+html:not(.js) .statement__dome, html:not(.js) .statement__ms { display: none; }

@@ -1,0 +1,29 @@
+/* Find your home (plan row `doors`, 0.5 screen; phone 374 px): 24 · heading · 12 · five windows in a snap rail (132 x 176) · 12 · four group doors, 2 x 2 · 24.
+   A window = a view photo in a gold hairline frame with two sheers at its edges; on desktop one sheer slides 12 px on hover. No scroll motion. */
+.doors { max-width: var(--max); margin: 0 auto; padding: 24px 0; }
+.doors .sec-h { padding-inline: var(--gutter); margin-bottom: 12px; }
+.doors .wins { display: flex; gap: 10px; margin: 0; padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+.wins::-webkit-scrollbar { display: none; }
+.wins__i { flex: 0 0 132px; scroll-snap-align: start; }
+.win { position: relative; display: block; height: 176px; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1.5px var(--gold); background: var(--shade); transition: transform 120ms var(--ease-out); }
+.win:active { transform: scale(.97); }
+.win__ph { position: absolute; inset: 0; background: var(--lqip, var(--shade)) center / cover no-repeat; }
+.win__ph img { width: 100%; height: 100%; object-fit: cover; }
+.win::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(28 25 23 / .82), rgb(28 25 23 / 0) 62%); }
+.win__sheer { position: absolute; z-index: 2; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(90deg, var(--sheer) 0, rgb(231 224 211 / .88) 2.5px, var(--sheer) 5px); transition: translate var(--t-fast) var(--ease-out); }
+.win__sheer--l { left: 0; } .win__sheer--r { right: 0; }
+.win__t { position: absolute; z-index: 3; inset: auto 10px 10px 10px; /* inside the two 10 px sheers: 132 - 2 x 10 */ display: grid; gap: 2px; color: var(--linen); }
+.win .win__n { font-size: 15px; line-height: 16px; white-space: normal; letter-spacing: 0; font-stretch: 110%; overflow-wrap: anywhere; }
+.win__c { font: 520 14px/16px var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; }
+.doors .gdoors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 0; padding: 0 var(--gutter); }
+.gdoor { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--gold); border-radius: var(--radius-pill); background: var(--paper); font: 560 15px/1.15 var(--body); font-stretch: 87%; transition: transform 120ms var(--ease-out), border-color var(--t-fast); }
+.gdoor:hover { border-color: var(--black); }
+.gdoor:active { transform: scale(.97); }
+.gdoor__n { font-variant-numeric: tabular-nums; color: var(--gold-ink); }
+@media (min-width: 768px) {
+  .doors { padding-block: var(--s-7); }
+  .doors .wins { padding-left: var(--edge); padding-right: var(--edge); overflow: visible; }
+  .wins__i { flex: 1 1 0; } .win { height: clamp(220px, 22vw, 300px); } .win__n { font-size: 16px; line-height: 18px; }
+  .doors .gdoors { grid-template-columns: repeat(4, auto); justify-content: start; padding-left: var(--edge); margin-top: var(--s-5); }
+}
+@media (hover: hover) and (min-width: 1024px) { .win:hover .win__sheer--l { translate: -12px 0; } }

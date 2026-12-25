@@ -1,0 +1,365 @@
+{
+  "stylesheets": [
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/taps-ds.css?v=20373095225460203501786686112",
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/base.css?v=15917647182851548051786685995",
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/taps-theme.css?v=122473046790095373711786686148",
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/component-cart-items.css?v=13033300910818915211786686002",
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/component-predictive-search.css?v=118923337488134913561786686013",
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/taps-header-kinetic.css?v=101589211152277351786686116",
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/home-kinetic.css?v=142278163703925807411788298416",
+    "https://www.theaipreneurs.school/cdn/shop/t/20/assets/footer-kinetic.css?v=127040894404949283681786686026"
+  ],
+  "css_bytes": 215122,
+  "color_vars": {
+    "--color-background": "255,255,255",
+    "--gradient-background": "#ffffff",
+    "--color-foreground": "20,24,28",
+    "--color-background-contrast": "191,191,191",
+    "--color-shadow": "20,24,28",
+    "--color-button": "20,24,28",
+    "--color-button-text": "255,255,255",
+    "--color-secondary-button": "255,255,255",
+    "--color-secondary-button-text": "20,24,28",
+    "--color-link": "20,24,28",
+    "--color-badge-foreground": "20,24,28",
+    "--color-badge-background": "255,255,255",
+    "--color-badge-border": "20,24,28",
+    "--payment-terms-background-color": "rgb(255 255 255)",
+    "--alpha-button-background": "1",
+    "--taps-accent": "#007049",
+    "--taps-accent-text": "#007049",
+    "--taps-accent-bg": "#e8f5ee",
+    "--taps-accent-bright": "#12b86a",
+    "--accent-bar": "before"
+  },
+  "font_vars": {
+    "--font-body-family": "Inter, sans-serif",
+    "--font-body-style": "normal",
+    "--font-body-weight": "400",
+    "--font-body-weight-bold": "700",
+    "--font-heading-family": "Inter, sans-serif",
+    "--font-heading-style": "normal",
+    "--font-heading-weight": "700",
+    "--font-body-scale": "1.0",
+    "--font-heading-scale": "1.0",
+    "--font-display": "\"Clash Display\",\"Poppins\",system-ui,sans-serif",
+    "--font-body": "\"NHG Text\",\"Inter\",system-ui,-apple-system,sans-serif"
+  },
+  "spacing_vars": {
+    "--media-padding": "px",
+    "--page-width": "120rem",
+    "--page-width-margin": "0rem",
+    "--product-card-image-padding": "0.0rem",
+    "--collection-card-image-padding": "0.0rem",
+    "--blog-card-image-padding": "0.0rem",
+    "--spacing-sections-desktop": "0px",
+    "--spacing-sections-mobile": "0px",
+    "--grid-desktop-vertical-spacing": "8px",
+    "--grid-desktop-horizontal-spacing": "8px",
+    "--grid-mobile-vertical-spacing": "4px",
+    "--grid-mobile-horizontal-spacing": "4px",
+    "--inputs-margin-offset": "0px",
+    "--image-padding": "var(--product-card-image-padding)"
+  },
+  "radius_vars": {
+    "--media-radius": "12px",
+    "--media-shadow-blur-radius": "5px",
+    "--product-card-corner-radius": "1.2rem",
+    "--product-card-shadow-blur-radius": "0.5rem",
+    "--collection-card-corner-radius": "1.2rem",
+    "--collection-card-shadow-blur-radius": "0.5rem",
+    "--blog-card-corner-radius": "1.2rem",
+    "--blog-card-shadow-blur-radius": "0.5rem",
+    "--badge-corner-radius": "4.0rem",
+    "--popup-corner-radius": "14px",
+    "--popup-shadow-blur-radius": "5px",
+    "--drawer-shadow-blur-radius": "5px",
+    "--text-boxes-radius": "12px",
+    "--text-boxes-shadow-blur-radius": "5px",
+    "--buttons-radius": "10px",
+    "--buttons-radius-outset": "11px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--inputs-radius": "10px",
+    "--inputs-shadow-blur-radius": "5px",
+    "--inputs-radius-outset": "11px",
+    "--variant-pills-radius": "40px",
+    "--variant-pills-shadow-blur-radius": "5px",
+    "--border-radius": "var(--product-card-corner-radius)",
+    "--shadow-blur-radius": "var(--product-card-shadow-blur-radius)",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--buttons-radius-outset)",
+    "--taps-radius-lg": "18px",
+    "--taps-radius-md": "12px",
+    "--taps-radius-sm": "10px"
+  },
+  "button_vars": {
+    "--color-button": "20,24,28",
+    "--color-button-text": "255,255,255",
+    "--color-secondary-button": "255,255,255",
+    "--color-secondary-button-text": "20,24,28",
+    "--buttons-radius": "10px",
+    "--buttons-radius-outset": "11px",
+    "--buttons-border-width": "1px",
+    "--buttons-border-opacity": "1.0",
+    "--buttons-shadow-opacity": "0.0",
+    "--buttons-shadow-visible": "0",
+    "--buttons-shadow-horizontal-offset": "0px",
+    "--buttons-shadow-vertical-offset": "4px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--buttons-border-offset": "0.3px",
+    "--alpha-button-background": "1",
+    "--alpha-button-border": "1",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--buttons-radius-outset)",
+    "--shopify-accelerated-checkout-button-box-shadow": "var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius) rgba(var(--color-shadow), var(--shadow-opacity))"
+  },
+  "font_faces": [
+    "Inter",
+    "Clash Display",
+    "NHG Text"
+  ],
+  "font_families_used": [
+    [
+      "Clash Display,Poppins,sans-serif",
+      15
+    ],
+    [
+      "IBM Plex Mono,monospace",
+      14
+    ],
+    [
+      "var(--font-body-family)",
+      6
+    ],
+    [
+      "Inter",
+      5
+    ],
+    [
+      "NHG Text,Inter,sans-serif",
+      5
+    ],
+    [
+      "Clash Display",
+      4
+    ],
+    [
+      "Clash Display,Poppins,system-ui,sans-serif",
+      4
+    ],
+    [
+      "inherit",
+      3
+    ],
+    [
+      "Clash Display,Poppins,sans-serif!important",
+      3
+    ],
+    [
+      "IBM Plex Mono,monospace!important",
+      3
+    ],
+    [
+      "NHG Text",
+      2
+    ],
+    [
+      "var(--font-heading-family)",
+      2
+    ],
+    [
+      "NHG Text,Inter,system-ui,-apple-system,sans-serif",
+      2
+    ],
+    [
+      "NHG Text,Inter,system-ui,sans-serif",
+      2
+    ],
+    [
+      "Clash Display,Poppins,system-ui,sans-serif!important",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#fff",
+      53
+    ],
+    [
+      "#0c9a5f",
+      42
+    ],
+    [
+      "#007049",
+      36
+    ],
+    [
+      "#0c1411",
+      29
+    ],
+    [
+      "#b7e2c7",
+      22
+    ],
+    [
+      "#000",
+      22
+    ],
+    [
+      "#5a6a63",
+      19
+    ],
+    [
+      "#e2eae5",
+      16
+    ],
+    [
+      "#e8f5ee",
+      9
+    ],
+    [
+      "#f6f7f4",
+      8
+    ],
+    [
+      "#ffffff",
+      6
+    ],
+    [
+      "#00120c",
+      6
+    ],
+    [
+      "#3c4a44",
+      6
+    ],
+    [
+      "#063522",
+      4
+    ],
+    [
+      "#14181c",
+      2
+    ],
+    [
+      "#02150d",
+      2
+    ],
+    [
+      "#1f242b",
+      2
+    ],
+    [
+      "#e9eae5",
+      2
+    ],
+    [
+      "#f6f8f6",
+      2
+    ],
+    [
+      "#dfe0da",
+      2
+    ],
+    [
+      "#fbfcfa",
+      2
+    ],
+    [
+      "#eaf6ee",
+      2
+    ],
+    [
+      "#2f8f57",
+      1
+    ],
+    [
+      "#000000",
+      1
+    ],
+    [
+      "#2bd57e",
+      1
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "13px",
+      20
+    ],
+    [
+      "15px",
+      17
+    ],
+    [
+      "14px",
+      17
+    ],
+    [
+      "14.5px",
+      16
+    ],
+    [
+      "1.4rem",
+      10
+    ],
+    [
+      "13.5px",
+      10
+    ],
+    [
+      "1.6rem",
+      8
+    ],
+    [
+      "17px",
+      8
+    ],
+    [
+      "16px",
+      8
+    ],
+    [
+      "12.5px",
+      8
+    ],
+    [
+      "1.2rem",
+      7
+    ],
+    [
+      "11.5px",
+      7
+    ],
+    [
+      "12px",
+      5
+    ],
+    [
+      "1.5rem",
+      4
+    ],
+    [
+      "11px",
+      4
+    ],
+    [
+      "12.5px!important",
+      4
+    ],
+    [
+      "1rem",
+      3
+    ],
+    [
+      ".9rem",
+      3
+    ],
+    [
+      "16.5px",
+      3
+    ],
+    [
+      "19px",
+      3
+    ]
+  ]
+}

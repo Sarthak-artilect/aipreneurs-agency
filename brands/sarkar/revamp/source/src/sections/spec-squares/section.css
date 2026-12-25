@@ -1,0 +1,20 @@
+/* Spec squares: board cells with hairlines. Phones: one column of label / value rows; 3-up from 600. */
+.spec { padding-block: clamp(40px, 6vw, 88px); }
+.spec__grid { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0;
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.spec__cell { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; gap: 14px; padding: 16px 14px;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.spec__lab { display: flex; align-items: center; gap: 8px; font: 500 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.spec__lab .board-label { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--line); }
+.spec__val { margin: 0; display: grid; gap: 6px; font: 500 clamp(14px, 1vw + 10px, 19px)/1.25 var(--mono); letter-spacing: -.01em; }
+.spec__note { font: 400 10.5px/1.4 var(--body); letter-spacing: 0; color: var(--ink-soft); }
+.spec__cell--wide .spec__val { font-size: 13px; line-height: 1.35; }
+
+@media (min-width: 600px) {
+  .spec__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .spec__cell { grid-template-columns: none; align-items: stretch; align-content: space-between; gap: 18px; min-height: 150px; padding: 18px; }
+  .spec__cell--wide .spec__val { font-size: 15px; }
+}
+@media (min-width: 1024px) {
+  .spec__cell { min-height: 176px; }
+}

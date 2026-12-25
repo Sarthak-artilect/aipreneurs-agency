@@ -1,0 +1,159 @@
+{
+  "source": "https://www.sarkar.store/",
+  "header": [
+    {
+      "label": "Buy Now",
+      "href": "/collections/shop-all"
+    },
+    {
+      "label": "Cart",
+      "href": "/cart"
+    },
+    {
+      "label": "Black Friday Sale 20% OFF",
+      "href": "/collections/shop-all"
+    },
+    {
+      "label": "Perfume Gift Set",
+      "href": "/collections/perfume-gift-sets"
+    },
+    {
+      "label": "NEW LAUNCH",
+      "href": "/pages/face-to-face"
+    },
+    {
+      "label": "Shop All",
+      "href": "/collections/shop-all"
+    },
+    {
+      "label": "GAMBIT",
+      "href": "/products/gambit"
+    },
+    {
+      "label": "CREST",
+      "href": "/products/crest"
+    },
+    {
+      "label": "Throne",
+      "href": "/products/throne"
+    },
+    {
+      "label": "Regal",
+      "href": "/products/regal"
+    },
+    {
+      "label": "Noble",
+      "href": "/products/noble"
+    },
+    {
+      "label": "Orion",
+      "href": "/products/orion"
+    },
+    {
+      "label": "Legacy Gift Set",
+      "href": "/products/the-legacy-set-4-20ml"
+    },
+    {
+      "label": "Know Sarkar",
+      "href": "/pages/know-sarkar"
+    },
+    {
+      "label": "Account",
+      "href": "/pages/loyalty-account"
+    },
+    {
+      "label": "Track Order",
+      "href": "https://sarkar-store-track-order.shiprocket.co/"
+    },
+    {
+      "label": "X",
+      "href": "https://x.com/houseofsarkar"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/people/Houseofsarkar/61586511428837/"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/houseofsarkar"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@houseofsarkar"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Throne",
+      "href": "/products/throne"
+    },
+    {
+      "label": "Noble",
+      "href": "/products/noble"
+    },
+    {
+      "label": "Regal",
+      "href": "/products/regal"
+    },
+    {
+      "label": "Orion",
+      "href": "/products/orion"
+    },
+    {
+      "label": "Legacy Gift Set",
+      "href": "/products/the-legacy-set-4-20ml"
+    },
+    {
+      "label": "Know Sarkar",
+      "href": "/pages/know-sarkar"
+    },
+    {
+      "label": "Blog",
+      "href": "/blogs/parfum"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/pages/privacy-policy"
+    },
+    {
+      "label": "Terms & Conditions",
+      "href": "/pages/terms-conditions"
+    },
+    {
+      "label": "Orders & Shipping",
+      "href": "/pages/shipping-policy"
+    },
+    {
+      "label": "Cancellation Policy",
+      "href": "/pages/cancellation-policy"
+    },
+    {
+      "label": "Refund Policy",
+      "href": "/pages/refund-policy"
+    },
+    {
+      "label": "support@sarkar.store",
+      "href": "mailto:support@sarkar.store"
+    },
+    {
+      "label": "REACH US HERE",
+      "href": "https://wa.me/9217175575"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/houseofsarkar"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@houseofsarkar"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/people/Houseofsarkar/61586511428837/"
+    },
+    {
+      "label": "X",
+      "href": "https://x.com/houseofsarkar"
+    }
+  ]
+}

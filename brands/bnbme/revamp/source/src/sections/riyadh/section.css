@@ -1,0 +1,10 @@
+/* Also in Riyadh (plan row `riyadh`, 0.5 screen): three compact cards in a snap row, the third with no price ("Ask us for dates"). */
+.riy { max-width: var(--max); margin: 0 auto; padding: 20px 0 8px; }
+.riy__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 0 var(--gutter); }
+.riy .riy__rail { display: flex; gap: 10px; margin: 6px 0 0; padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.riy__rail::-webkit-scrollbar { display: none; }
+.riy__i { flex: 0 0 52%; scroll-snap-align: start; display: grid; }
+.riy .card__body { padding: 6px 10px 8px; gap: 0; }
+.riy .card__name { font-size: 15px; line-height: 1.2; min-height: 2.4em; font-stretch: 87%; }
+.riy .card__photo { aspect-ratio: 3 / 2; }
+@media (min-width: 768px) { .riy { padding-top: var(--s-7); } .riy .riy__top, .riy .riy__rail { padding-inline: var(--edge); } .riy .riy__rail { overflow: visible; } .riy__i { flex: 1 1 0; max-width: 360px; } }

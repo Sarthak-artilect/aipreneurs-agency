@@ -1,0 +1,49 @@
+/* Room tiles (§4.2): 2 columns on phones (all six visible), 3 × 2 from 768 px. The tile never widens (no layout shift). */
+.rooms__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.rooms__lede { font: 400 var(--fs-lg)/1.45 var(--body); color: var(--ink-soft); }
+.rooms__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; }
+@media (min-width: 768px) { .rooms__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); } }
+.rtile { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--bottle); border-radius: var(--radius-card); overflow: hidden; isolation: isolate; }
+.rtile:active { transform: scale(.97); transition: transform 120ms var(--ease-out); }
+.rtile__media { position: relative; display: block; aspect-ratio: 1 / 1; background: var(--ground); overflow: hidden; }
+.rtile__img { position: absolute; left: 0; right: 0; bottom: -4%; width: 100%; height: 108%; object-fit: cover; object-position: 50% 100%;
+  transition: transform var(--t-base) var(--ease-out); }
+.rtile__img--badge { clip-path: polygon(0 0, 77% 0, 77% 18.5%, 100% 18.5%, 100% 100%, 0 100%); }
+/* the label wave: a band in the room's label colour that rises to 48 % of its own height, the bottle set into it */
+.rtile__wave { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; overflow: hidden; }
+.rtile__wave-in { position: absolute; inset: 0; transform: translateY(100%); transition: transform var(--t-base) var(--ease-wave); transition-delay: var(--rt-delay, 0ms);
+  background: linear-gradient(transparent 22px, var(--metal) 22px); }
+.rtile__wave .rtile__wave-svg { max-width: none; position: absolute; top: 0; left: 0; width: 200%; height: 24px; }
+.rtile__n { position: absolute; left: 12px; top: 10px; font: 600 var(--fs-xs)/1 var(--mono); color: var(--ink); }
+.rtile__txt { display: grid; gap: 3px; align-content: start; padding: var(--s-1) var(--s-3) var(--s-4); }
+.rtile__link { display: flex; align-items: center; min-height: 44px; font: 650 var(--fs-base)/1.2 var(--body); }
+.rtile__link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.rtile__link:focus-visible { outline: none; }
+.rtile:has(.rtile__link:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+.rtile__count { font: 600 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); transition: color var(--t-base) var(--ease-out); }
+.rtile__why { font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* the photo at its own aspect, bottom-anchored with ~8 % headroom, so caps and triggers are never cut (phones: the
+   media is the tile's larger part, >= 55 %). The badge clip stays in photo coordinates. */
+.rtile__img { left: 0; right: 0; bottom: 0; margin-inline: auto; width: auto; max-width: 100%; height: 92%; aspect-ratio: 1125 / 1300; }
+@media (max-width: 767px) {
+  .rtile__media { aspect-ratio: 1125 / 1300; }
+  .rtile__why { -webkit-line-clamp: 2; }
+}
+@media (min-width: 768px) {
+  .rtile__txt { padding: var(--s-4) var(--s-5) var(--s-5); }
+  .rtile__link { font-size: var(--fs-h4); font-weight: 600; }
+  .rtile__media { aspect-ratio: 4 / 3; }
+}
+/* the moment: hover / keyboard focus (desktop), in view once (phones), always (reduced motion) */
+.rtile.is-in .rtile__wave-in { transform: translateY(48%); }
+.rtile.is-in .rtile__img { transform: translateY(-8px); }
+.rtile.is-in .rtile__count { color: var(--room-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .rtile:hover .rtile__wave-in, .rtile:focus-within .rtile__wave-in { transform: translateY(48%); }
+  .rtile:hover .rtile__img, .rtile:focus-within .rtile__img { transform: translateY(-8px); }
+  .rtile:hover .rtile__count, .rtile:focus-within .rtile__count { color: var(--room-ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rtile__wave-in { transform: translateY(48%); transition: none; }
+  .rtile__img { transform: translateY(-8px); transition: none; }
+}

@@ -1,0 +1,43 @@
+/* Selected work, v6 §5: stacking plates on Cream. Each plate: a bright photo, untouched, over a sand caption band. */
+.work { position: relative; z-index: 3; isolation: isolate; background: var(--bg); color: var(--ink); padding-block: 80px 64px; }
+.work__head { display: grid; gap: 16px; padding-bottom: 28px; }
+.work__meta { display: grid; gap: 6px; }
+.work__sectors { font: var(--w-head) var(--fs-meaning)/1.15 var(--sans); letter-spacing: var(--track); }
+.stack { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; gap: 28px; }
+.plate { position: sticky; top: min(calc(64px + 10px * var(--i)), calc(100svh - var(--h, 0px) - 84px)); /* a plate taller than the screen scrolls to its end above the dock (70 px + 14) before it sticks */ z-index: calc(1 + var(--i)); }
+.plate__in { display: grid; grid-template-rows: auto auto; background: var(--sand); color: var(--umber); transform-origin: 50% 0; will-change: transform; overflow: hidden; }
+.plate__img { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+.plate__img img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.plate__band { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 12px 14px 14px; }
+/* teal display figures: Inter at the display weight (--dw), ≥ 80 px (v6.2) */
+.plate__no { grid-row: 1 / span 2; font: var(--dw) 80px/.8 var(--sans); letter-spacing: -.04em; font-variation-settings: 'opsz' 32; font-variant-numeric: lining-nums; color: var(--teal); }
+.plate__txt { display: grid; gap: 3px; min-width: 0; }
+.plate__name { font: 500 17px/1.2 var(--body); }
+.plate__meta { font: 400 12px/1.5 var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--umber-70); }
+.plate__tag { grid-column: 2; justify-self: start; font: 400 11px/1 var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; padding: 7px 10px; border-radius: 999px; background: var(--cream); }
+.plate__go { grid-row: 1; grid-column: 3; }
+.plate__go .arrow { width: 22px; height: 16px; transition: transform var(--t-fast) var(--ease-out); }
+.plate__in:hover .plate__go .arrow { transform: translateX(6px); }
+.plate__in:hover .plate__name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.plate__in:focus-visible { outline-offset: 4px; }
+.work__ctrl { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; }
+@media (min-width: 768px) {
+  .work { padding-block: 136px 112px; }
+  .work__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; padding-bottom: 56px; }
+  .work__meta { justify-items: end; text-align: right; }
+  .stack { gap: 12vh; }
+  .plate { top: calc(9vh + 18px * var(--i)); }
+  .plate__in { height: min(76vh, calc(91vh - 18px * var(--i) - 24px)); grid-template-rows: minmax(0, 1fr) auto; } /* the band clears the dock */
+  .plate__img { aspect-ratio: auto; height: 100%; }
+  .plate__band { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 28px; padding: 14px 28px 16px 24px; }
+  .plate__no { grid-row: auto; font-size: 96px; }
+  .plate__txt { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 18px; }
+  .plate__name { font-size: 22px; }
+  .plate__meta { font-size: 12px; }
+  .plate__tag { grid-column: auto; justify-self: end; font-size: 11px; padding: 8px 14px; }
+  .plate__go { grid-row: auto; grid-column: auto; }
+  .work__ctrl { margin-top: 48px; }
+}
+@media (min-width: 768px) and (max-width: 1100px) { .plate__txt { grid-template-columns: 1fr; } }
+@media (min-width: 768px) and (max-height: 640px) { .plate { position: relative; top: auto; } .plate__in { height: auto; } .plate__img { aspect-ratio: 16 / 9; } }
+@media (prefers-reduced-motion: reduce) { .plate { position: relative; top: auto; } .plate__in { will-change: auto; } }

@@ -1,0 +1,52 @@
+{
+  "origin": "https://silwer.in",
+  "slug": "silwer",
+  "platform": "shopify",
+  "started": "2026-11-20T21:14:00.849Z",
+  "finished": "2026-11-20T21:15:44.342Z",
+  "requests": 148,
+  "pages": {
+    "discovered": 55,
+    "fetched": 48,
+    "failed": 1,
+    "by_type": {
+      "home": 1,
+      "page": 14,
+      "collection": 6,
+      "product": 5,
+      "blog": 1,
+      "other": 1,
+      "article": 20
+    }
+  },
+  "catalogue": {
+    "products": 5,
+    "collections": [
+      "Active (3)",
+      "Arrive (0)",
+      "Ease (2)",
+      "Everyday (0)",
+      "Silwer | Collections (5)"
+    ],
+    "price_range": [
+      4299,
+      5499
+    ],
+    "categories": [
+      "Men's Walking & Jogging Shoes",
+      "Men's Walking"
+    ]
+  },
+  "assets": {
+    "product_images": 68,
+    "brand_media": 11,
+    "failed": 0
+  },
+  "gaps": [
+    "High: 5 products state no material. Do not invent materials; ask the client.",
+    "Medium: 5 products state no dimensions or size.",
+    "Low: 68 product images have no alt text.",
+    "Medium: 1 pages failed to load.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

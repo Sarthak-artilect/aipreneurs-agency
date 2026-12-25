@@ -1,0 +1,182 @@
+/* Service blocks (§5 4–6). Name fit to the page width in logo teal on Cream / Sand (v6 §2; never on a room), media large and untouched. */
+.svc { position: relative; z-index: 3; background: var(--bg); color: var(--ink); padding-block: 64px 72px; --sy: 1.5; }
+.svc__head { padding-inline: var(--gutter); container-type: inline-size; }
+.svc__count { font: 400 12px/1.4 var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+.svc__name {
+  color: var(--teal); font: 800 calc(100cqw / var(--fp) * .99)/.74 var(--svc-display); font-stretch: 75%; letter-spacing: -.01em;
+  text-transform: uppercase; white-space: nowrap; font-variation-settings: 'opsz' 96; padding-top: calc(var(--n) * .74em * (var(--sy) - 1));
+}
+.svc__name a { display: block; }
+.svc__name a:hover { color: var(--teal-deep); }
+/* v6 §2 (restored v6.3): logo teal only at ≥ 80 px. At 390 Project Management is fitted to 80 px (a 16 px gutter); Sustainability cannot reach
+   80 px on one line under 396 px, so on phones it takes the deep teal (AA 5.57:1 on cream) instead */
+@media (max-width: 767px) {
+  .svc--pm .svc__head { padding-inline: clamp(8px, calc((100vw - 358.2px) / 2), var(--gutter)); }
+  .svc--pm .svc__name { font-size: max(80px, calc(100cqw / var(--fp) * .99)); }
+  .svc--sus .svc__name { color: var(--teal-deep); }
+}
+.svc__nm { display: block; transform-origin: 50% 100%; transform: scaleY(calc(var(--sy) * var(--k, 1))); }
+.nl { display: block; }
+.svc__grid { display: flex; flex-direction: column; margin-top: 22px; }
+.svc__copy { display: contents; }
+.svc__line { order: 1; }
+.svc__media { order: 2; }
+.svc__rest { order: 3; }
+.svc__line { padding-inline: var(--gutter); max-width: 22ch; box-sizing: content-box; }
+.svc__media { margin: 26px var(--gutter) 0; }
+.svc__frame { position: relative; overflow: hidden; aspect-ratio: 354 / 330; background: var(--sand); }
+.svc--pm .svc__frame { aspect-ratio: 2000 / 1493; background-color: var(--cream); } /* the photo's own ratio: pins sit in % */
+.svc__frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.svc--id .svc__frame > .svc__room { object-position: 25% 50%; }
+.svc__cap { margin-top: 10px; font-size: 12px; }
+.svc__rest { display: grid; gap: 14px; justify-items: start; padding: 22px var(--gutter) 0; }
+.svc__text { font-size: 16px; max-width: 46ch; }
+.svc__cta { margin-top: 6px; }
+
+/* Line to Room: the linework drawing sits over the render and is cut into opening louvres by scroll (live only).
+   The frame starts at full measure (it covers the copy column) and narrows into its column as it resolves. */
+.svc__drawing { display: none; z-index: 1; }
+html.live .svc__drawing { display: block; }
+.svc--id .svc__frame > .svc__drawing { object-position: 50% 50%; background: var(--cream); }
+.svc--id .svc__media { position: relative; z-index: 2; }
+
+@media (min-width: 768px) {
+  .svc { padding-block: 80px 128px; --sy: 1; }
+  .svc__count { margin-bottom: 20px; }
+  .svc__name { font-size: calc(100cqw / var(--fd) * .995); padding-top: 0; }
+  .nl { display: inline; }
+  .svc__grid {
+    display: grid; margin-top: 56px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-areas: "copy media";
+  }
+  /* the copy travels beside the media (fix round 2) */
+  .svc__copy { display: block; grid-area: copy; position: sticky; top: 120px; align-self: start; padding: 0 clamp(32px, 4vw, 80px) 0 var(--gutter); }
+  .svc__line { max-width: 14ch; font-size: var(--fs-meaning); padding: 0; }
+  .svc__media { grid-area: media; margin: 0; }
+  .svc__rest { align-content: start; padding: 32px 0 0; gap: 18px; }
+  .svc__text { font-size: var(--fs-lg); }
+  .svc__frame { aspect-ratio: 864 / 720; } /* 6:5 keeps the Key render at L ≥ .38 on screen (gate a) */
+  .svc--pm .svc__frame { aspect-ratio: 2000 / 1493; }
+  .svc--sus .svc__frame { aspect-ratio: 864 / 960; }
+  .svc__cap { margin: 12px var(--gutter) 0 0; font-size: 13px; }
+  /* Project Management mirrors: media left */
+  .svc--pm .svc__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-areas: "media copy"; }
+  .svc--pm .svc__copy { padding-left: clamp(32px, 4vw, 80px); padding-right: var(--gutter); }
+  .svc--pm .svc__cap { margin: 12px 0 0 var(--gutter); }
+}
+/* portrait tablets (fix round 3): the 40 % copy column is narrower than "Explore Project Management" on one line */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .svc__rest { grid-template-columns: minmax(0, 1fr); }
+  .svc__cta .btn { white-space: normal; text-align: left; min-height: 52px; padding: 12px 22px; }
+}
+
+/* ---------- Site walk (v6 §3): markup over the built photo, resolving to the clean handover photo ---------- */
+.walk { container-type: inline-size; }
+.walk.is-phone .walk__mk:not([data-phone]), .walk.is-phone .walk__pin:not([data-phone]) { display: none; } /* 3 pins up to 1100 px wide */
+.walk__svg, .walk__pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+.walk.is-live .walk__svg, .walk.is-live .walk__pins { display: block; }
+.walk__ln { fill: none; stroke-width: var(--walk-sw, 5); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.walk__ln--kiln { stroke: var(--kiln); }
+.walk__ln--teal { stroke: var(--teal); }
+.walk__mk { visibility: hidden; }
+.walk__pin { position: absolute; width: 0; height: 0; visibility: hidden; }
+.walk__dot {
+  position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--kiln); color: #fff; font: 500 12px/1 var(--mono); transform: scale(0); box-shadow: 0 0 0 2px #fff;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.walk__pin.is-ticked .walk__dot { background: var(--teal-deep); }
+.walk__n, .walk__tick { grid-area: 1 / 1; }
+.walk__tick { width: 16px; height: 16px; }
+.walk__tick path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.walk__label {
+  position: absolute; top: 0; translate: 0 -50%; width: max-content; max-width: 42cqw; min-height: 28px; display: flex; align-items: center; padding: 6px 11px;
+  border-radius: 14px; background: var(--cream); color: var(--umber); font: 400 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 1px 3px rgba(42, 26, 19, .18); opacity: 0; /* the frame is a size container: labels wrap inside it and never leave it */
+}
+.walk__pin--r .walk__label { left: 20px; }
+.walk__pin--l .walk__label { right: 20px; }
+.walk__cap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.walk__stage { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--umber); }
+.walk__stage::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kiln); }
+.walk__stage[data-state="done"]::before { background: var(--teal-deep); }
+@media (max-width: 767px) {
+  .walk { --walk-sw: 9; }
+  .walk__dot { left: -11px; top: -11px; width: 22px; height: 22px; font-size: 11px; }
+  .walk__tick { width: 13px; height: 13px; }
+  .walk__label { min-height: 22px; padding: 4px 8px; font-size: 10px; letter-spacing: .06em; border-radius: 11px; max-width: 46cqw; }
+  .walk__pin--r .walk__label { left: 15px; }
+  .walk__pin--l .walk__label { right: 15px; }
+}
+
+/* ---------- The Green Thread (v6 §4): the frame changes as the thread reaches each discipline ---------- */
+.gt { position: relative; container-type: inline-size; }
+html.live .gt:not(.is-still) { height: calc(100svh + 130svh); }
+.gt__stage { display: grid; gap: 14px; align-content: start; }
+html.live .gt:not(.is-still) .gt__stage { position: sticky; top: 0; height: 100svh; padding-top: 64px; }
+.gt__media { margin: 0; }
+.gt__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sand); }
+.gt__f { position: absolute; inset: 0; }
+.gt__f > img { width: 100%; height: 100%; object-fit: cover; }
+.gt__f[data-i]:not([data-i="0"]) { clip-path: inset(0% 100% 0% 0%); }
+.gt.is-still .gt__f[data-i]:not([data-i="0"]) { display: none; }
+.gt__cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 12px; }
+.gt__count { font-variant-numeric: tabular-nums; }
+.gt__count b { color: var(--teal-deep); font-weight: 700; }
+.gt__title { font: 300 20px/1.2 var(--sans); letter-spacing: var(--track); color: var(--teal-deep); margin-bottom: 10px; }
+.gt__track { position: relative; }
+.gt__list { display: grid; gap: 0; }
+.gt__item { position: relative; display: grid; grid-template-columns: 28px 30px 1fr; align-items: center; min-height: 32px; font: 500 15px/1.25 var(--body); color: var(--umber-70); transition: color var(--t-fast) var(--ease-out); }
+.gt__item.is-on, .gt__item.is-past { color: var(--umber); }
+.gt__item.is-on .gt__name { font-weight: 700; }
+.gt__no { font: 400 12px/1 var(--mono); letter-spacing: var(--track-mono); font-variant-numeric: tabular-nums; }
+.gt__dot { justify-self: center; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--teal-deep); position: relative; z-index: 1; transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.gt__item.is-past .gt__dot { background: var(--teal); box-shadow: inset 0 0 0 2px var(--teal); }
+.gt__item.is-on .gt__dot { background: var(--teal); box-shadow: 0 0 0 4px color-mix(in oklab, var(--teal) 30%, transparent); transform: scale(1.25); }
+/* the thread: vertical on phones, through the dots' centres */
+.gt__line { position: absolute; left: 13px; top: 16px; bottom: 16px; width: 2px; background: color-mix(in oklab, var(--teal-deep) 22%, transparent); }
+.gt__fill { position: absolute; inset: 0; background: var(--teal); transform-origin: 50% 0; transform: scaleY(1); }
+html.live .gt:not(.is-still) .gt__fill { transform: scaleY(0); }
+@media (max-width: 767px) {
+  .svc--sus .gt { margin-inline: 0; }
+  .gt__stage { padding-inline: var(--gutter); }
+  html.live .gt:not(.is-still) .gt__stage { align-content: center; padding-top: 52px; padding-bottom: 84px; } /* balanced between the pill and the dock */
+  .gt__f[data-i]:not([data-i="0"]) { clip-path: inset(0% 0% 100% 0%); }
+  .svc--sus .svc__rest { padding-top: 8px; }
+}
+@media (max-width: 767px) and (max-height: 760px) { .gt__item { min-height: 26px; font-size: 14px; } .gt__stage { gap: 8px; } .gt__title { margin-bottom: 6px; } html.live .gt:not(.is-still) .gt__stage { padding-top: 8px; padding-bottom: 80px; } }
+@media (min-width: 768px) {
+  /* the pinned stage is at most 960 px tall and sits in the middle of the screen: on a 1366 px tablet the thread no longer pins at the top of a mostly empty screen */
+  html.live .gt:not(.is-still) { height: calc(min(100vh, 960px) + 140vh); }
+  html.live .gt:not(.is-still) .gt__stage { height: min(100vh, 960px); top: calc((100vh - min(100vh, 960px)) / 2); padding-top: 72px; padding-bottom: 84px; align-content: center; }
+  .gt__stage { gap: 22px; padding-right: var(--gutter); }
+  .gt__frame { aspect-ratio: auto; height: min(75cqw, calc(min(100vh, 960px) - 350px)); } /* the thread clears the dock (top 70 px above the fold) */
+  .gt__cap { margin: 12px 0 0; font-size: 13px; }
+  .gt__title { font-size: 20px; margin-bottom: 16px; }
+}
+/* horizontal thread under the frame, seven stops: landscape widths only (≥ 1024); portrait tablets keep the vertical thread */
+@media (min-width: 1024px) {
+  /* horizontal thread under the frame: seven stops */
+  .gt__list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 10px; }
+  .gt__item { grid-template-columns: 1fr; grid-template-rows: 12px auto auto; align-items: start; justify-items: start; gap: 8px; min-height: 0; font-size: 14px; }
+  .gt__dot { justify-self: start; }
+  .gt__line { left: 5px; right: 0; top: 5px; bottom: auto; width: auto; height: 2px; }
+  .gt__fill { transform-origin: 0 50%; transform: scaleX(1); }
+  html.live .gt:not(.is-still) .gt__fill { transform: scaleX(0); }
+}
+.gt__now { display: none; }
+/* 1024–1279: seven names don't fit across the column, so the stops show numbers and the active discipline reads above them */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .gt__now { display: block; margin: -6px 0 14px; font: 500 16px/1.2 var(--body); color: var(--umber); }
+  .gt__now b { color: var(--teal-deep); margin-right: 6px; }
+  .gt__name { display: none; }
+  .gt__title { margin-bottom: 10px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .gt__stage { gap: 16px; } .gt__item { min-height: 30px; } }
+/* per-frame captions differ in length: the counter keeps its place, and phones reserve two lines so the thread never jumps */
+.gt__cap { align-items: start; }
+.gt__cap-t { min-width: 0; }
+.gt__count { flex: none; }
+@media (max-width: 767px) { .gt__cap { min-height: calc(2 * 1.4em); font-size: 12.5px; } }
+
+/* v6.3: under 380 px the 80 px floor made PROJECT MANAGEMENT 11 px wider than its column (360 overflowed); fit it to the column there */
+@media (max-width: 379px) { .svc--pm .svc__name { font-size: calc(100cqw / var(--fp) * .99); } }

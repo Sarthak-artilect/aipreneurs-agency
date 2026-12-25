@@ -1,0 +1,472 @@
+{
+  "page": "product",
+  "url": "http://localhost:4327/products/pretty-gangsta-tshirt-pjs-by-pc/",
+  "date": "2026-11-15T19:36:03.952Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.04,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.04"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "pdp-match",
+      "desktop": 450,
+      "phone": 462,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 97,
+      "phone": 42,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "pdp-details",
+      "desktop": 6,
+      "phone": 6,
+      "desktopVisual": 0.1218,
+      "phoneVisual": 0.2147
+    },
+    {
+      "section": "pdp-highlights",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.1107,
+      "phoneVisual": 0.1277
+    },
+    {
+      "section": "reviews",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0.053,
+      "phoneVisual": 0.0696
+    },
+    {
+      "section": "sbar",
+      "desktop": 2,
+      "phone": 10,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "pdp-main",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0.6258,
+      "phoneVisual": 0.599
+    },
+    {
+      "section": "pdp-more",
+      "desktop": 0,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "site-header",
+      "desktop": 0,
+      "phone": 0,
+      "desktopVisual": 0.5382,
+      "phoneVisual": 0.321
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "pdp-main": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 357,
+        "visual": 0,
+        "perSection": {
+          "pdp-main": 0
+        },
+        "hits": {
+          "page": 7
+        }
+      },
+      {
+        "step": 2,
+        "y": 714,
+        "visual": 0.0148,
+        "perSection": {
+          "pdp-main": 0.0002,
+          "pdp-highlights": 0.1107
+        },
+        "hits": {
+          "page": 4,
+          "pdp-highlights": 3
+        }
+      },
+      {
+        "step": 3,
+        "y": 1072,
+        "visual": 0.0528,
+        "perSection": {
+          "pdp-main": 0,
+          "pdp-highlights": 0,
+          "pdp-details": 0.1218
+        },
+        "hits": {
+          "page": 4,
+          "pdp-details": 6
+        }
+      },
+      {
+        "step": 4,
+        "y": 1429,
+        "visual": 0,
+        "perSection": {
+          "pdp-main": 0,
+          "pdp-highlights": 0,
+          "pdp-details": 0
+        },
+        "hits": {
+          "page": 4,
+          "sbar": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 1786,
+        "visual": 0,
+        "perSection": {
+          "pdp-details": 0,
+          "pdp-delivery": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 2143,
+        "visual": 0,
+        "perSection": {
+          "pdp-details": 0,
+          "pdp-delivery": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 2500,
+        "visual": 0.0203,
+        "perSection": {
+          "pdp-delivery": 0,
+          "reviews": 0.053
+        },
+        "hits": {
+          "page": 4,
+          "reviews": 3
+        }
+      },
+      {
+        "step": 8,
+        "y": 2857,
+        "visual": 0,
+        "perSection": {
+          "pdp-delivery": 0,
+          "reviews": 0,
+          "pdp-faq": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 9,
+        "y": 3215,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "pdp-faq": 0,
+          "pdp-more": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 10,
+        "y": 3572,
+        "visual": 0,
+        "perSection": {
+          "pdp-faq": 0,
+          "pdp-more": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 3929,
+        "visual": 0,
+        "perSection": {
+          "pdp-more": 0,
+          "site-footer": 0
+        },
+        "hits": {
+          "page": 4,
+          "sbar": 1
+        }
+      },
+      {
+        "step": 12,
+        "y": 4286,
+        "visual": 0,
+        "perSection": {
+          "pdp-more": 0,
+          "site-footer": 0
+        },
+        "hits": {
+          "page": 4
+        }
+      },
+      {
+        "step": "tap",
+        "y": 0,
+        "tap": "[data-who=\"mini\"]",
+        "visual": 0.6203,
+        "perSection": {
+          "site-header": 0.5382,
+          "pdp-main": 0.6258
+        },
+        "hits": {
+          "page": 46,
+          "pdp-match": 450,
+          "pdp-main": 2
+        }
+      }
+    ],
+    "run": {
+      "n": 110,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "site-header": 0,
+          "pdp-main": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 465,
+        "visual": 0.0001,
+        "perSection": {
+          "pdp-main": 0.0001
+        },
+        "hits": {
+          "page": 3
+        }
+      },
+      {
+        "step": 2,
+        "y": 930,
+        "visual": 0.0776,
+        "perSection": {
+          "pdp-main": 0,
+          "pdp-highlights": 0.1277,
+          "pdp-details": 0.2147
+        },
+        "hits": {
+          "pdp-highlights": 3,
+          "pdp-details": 3
+        }
+      },
+      {
+        "step": 3,
+        "y": 1395,
+        "visual": 0.0109,
+        "perSection": {
+          "pdp-highlights": 0,
+          "pdp-details": 0.0136
+        },
+        "hits": {
+          "sbar": 2
+        }
+      },
+      {
+        "step": 4,
+        "y": 1860,
+        "visual": 0.0374,
+        "perSection": {
+          "pdp-details": 0.0374
+        },
+        "hits": {
+          "pdp-details": 3
+        }
+      },
+      {
+        "step": 5,
+        "y": 2325,
+        "visual": 0,
+        "perSection": {
+          "pdp-details": 0,
+          "pdp-delivery": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 6,
+        "y": 2790,
+        "visual": 0,
+        "perSection": {
+          "pdp-details": 0,
+          "pdp-delivery": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 7,
+        "y": 3255,
+        "visual": 0,
+        "perSection": {
+          "pdp-delivery": 0,
+          "reviews": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 8,
+        "y": 3720,
+        "visual": 0.0402,
+        "perSection": {
+          "pdp-delivery": 0,
+          "reviews": 0.0696,
+          "pdp-faq": 0
+        },
+        "hits": {
+          "reviews": 3,
+          "pdp-more": 1
+        }
+      },
+      {
+        "step": 9,
+        "y": 4185,
+        "visual": 0,
+        "perSection": {
+          "reviews": 0,
+          "pdp-faq": 0,
+          "pdp-more": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 10,
+        "y": 4650,
+        "visual": 0,
+        "perSection": {
+          "pdp-faq": 0,
+          "pdp-more": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 11,
+        "y": 5115,
+        "visual": 0,
+        "perSection": {
+          "pdp-more": 0,
+          "site-footer": 0
+        },
+        "hits": {
+          "sbar": 3
+        }
+      },
+      {
+        "step": 12,
+        "y": 5580,
+        "visual": 0,
+        "perSection": {
+          "site-footer": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": "tap",
+        "y": 0,
+        "tap": "[data-who=\"mini\"]",
+        "visual": 0.5712,
+        "perSection": {
+          "site-header": 0.321,
+          "pdp-main": 0.599
+        },
+        "hits": {
+          "page": 39,
+          "sbar": 5,
+          "pdp-match": 462,
+          "pdp-main": 2
+        }
+      }
+    ],
+    "run": {
+      "n": 124,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

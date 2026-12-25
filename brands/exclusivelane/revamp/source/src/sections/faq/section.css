@@ -1,0 +1,13 @@
+/* FAQ: a plain accordion (styles/components.css .acc), the heading beside it on desktop. */
+.fq__in { display: grid; gap: var(--s-6); }
+.fq__head { display: grid; gap: var(--s-3); align-content: start; }
+.fq__head h2 { font-size: var(--fs-h3); max-width: 16em; }
+.fq__help { font-size: var(--fs-sm); color: var(--ink-soft); }
+.fq__wa { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap); font-weight: 600; }
+.fq__wa svg { flex: none; width: 20px; height: 20px; }
+.fq .acc__a { display: grid; gap: var(--s-2); }
+.fq .acc__a p { font-size: var(--fs-base); line-height: 1.5; }
+@media (min-width: 900px) {
+  .fq__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); }
+  .fq__head { position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+}

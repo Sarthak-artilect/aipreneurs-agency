@@ -1,0 +1,51 @@
+/* Home 7 · Real walks · Real words: the head and rating chips, the brand's badminton photo, then a ruled head and one
+   rail of reviews and experts (the photo never sits next to a buyer's name). */
+.wd__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+.wd__photo { display: block; justify-self: stretch; margin: var(--s-1) calc(-1 * var(--gutter)) 0; aspect-ratio: 390 / 234; overflow: hidden; background: #8c7965; } /* sampled: the crop's mean colour */
+.wd__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.wd__rhead { margin-top: var(--s-6); }
+.wd__rh { padding-top: var(--s-4); border-top: 1px solid var(--line); font: 700 var(--fs-h4)/1.1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; }
+.wd__h { margin-top: var(--s-2); max-width: 20ch; }
+.wd__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+@media (max-width: 1023px) {
+  .wd .wd__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; }
+  .wd__chips::-webkit-scrollbar { display: none; }
+  .wd__chip { flex: none; }
+}
+.wd__chip { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4); border-radius: var(--radius-pill); background: var(--world); font: 600 var(--fs-sm)/1.2 var(--body); }
+.wd__chip[data-series="ease"] { background: var(--stone); box-shadow: inset 4px 0 0 var(--ember); }
+.wd .wd__rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(86vw, 360px); gap: var(--s-3); align-items: stretch; margin: var(--s-3) 0 0;
+  padding: 0 var(--gutter) var(--s-2); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.wd__rail::-webkit-scrollbar { display: none; }
+.wd__rev, .wd__ex { scroll-snap-align: start; display: grid; align-content: start; gap: var(--s-3); padding: var(--s-4) var(--s-5) var(--s-5); border-radius: var(--radius-card); }
+.wd__rev { grid-template-rows: auto 1fr auto; background: var(--paper); }
+.wd__kind { font: 700 var(--fs-xs)/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--moss); }
+.wd__q { margin: 0; }
+.wd__q p { font: 400 var(--fs-base)/1.5 var(--body); }
+.wd__who { display: grid; gap: 2px; }
+.wd__name { font: 700 var(--fs-base)/1.3 var(--body); }
+.wd__on { font: 400 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); }
+.wd__ex { border: 1px solid var(--line); background: var(--cream); }
+.wd__exhead { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-3); align-items: center; }
+.wd__init { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--sage); font: 700 var(--fs-base)/1 var(--display); font-stretch: 112%; }
+.wd__exname { display: block; font: 700 var(--fs-base)/1.3 var(--body); }
+.wd__exrole { display: block; font: 400 var(--fs-sm)/1.35 var(--body); color: var(--ink-soft); }
+.wd__exq { margin: 0; }
+.wd__exq p { font: 400 var(--fs-base)/1.5 var(--body); }
+.wd__ph { margin-top: var(--s-2); }
+@media (min-width: 1024px) {
+  .wd__top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-7); align-items: center; }
+  .wd__photo { grid-column: 2; grid-row: 1; margin: 0; aspect-ratio: 1595 / 900; border-radius: var(--radius-card); }
+  .wd__head { grid-column: 1; grid-row: 1; }
+  .wd__h { font-size: clamp(36px, 3.6vw, 56px); max-width: 16ch; }
+  .wd__q p, .wd__exq p { font-size: var(--fs-lg); line-height: 1.45; }
+  .wd__rhead { margin-top: var(--s-7); }
+  .wd .wd__rail { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; max-width: var(--max); margin: var(--s-4) auto 0; gap: var(--s-4); }
+  .wd__ph { margin-top: var(--s-3); }
+}
+
+/* Home chapters run tighter on phones (target length, DESIGN-DIRECTION §5 Home) */
+@media (max-width: 767px) { #words.section { padding-block: 40px; } } /* home-section-y */
+@media (min-width: 1024px) { #words.section { padding-block: 80px; } } /* home-section-y: ~160 px between chapters on desktop */

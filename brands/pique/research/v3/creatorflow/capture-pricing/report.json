@@ -1,0 +1,1084 @@
+{
+  "url": "https://creatorflow.so/pricing",
+  "captured": "2026-11-15T12:48:24.759Z",
+  "stack": {
+    "jquery": true,
+    "gsapVersion": null,
+    "threeRevision": null
+  },
+  "weight": {
+    "js": {
+      "n": 5,
+      "kb": 563
+    },
+    "css": {
+      "n": 6,
+      "kb": 219
+    },
+    "font": {
+      "n": 2,
+      "kb": 77
+    },
+    "image": {
+      "n": 2,
+      "kb": 16
+    },
+    "video": {
+      "n": 0,
+      "kb": 0
+    },
+    "3d": {
+      "n": 0,
+      "kb": 0
+    }
+  },
+  "desktop": {
+    "title": "CreatorFlow Pricing: Free Plan, Pro $15/mo, Growth $30/mo",
+    "description": "CreatorFlow pricing: Free with 500 DMs a month, Pro $15/month and Growth $30/month. Paid plans start with a 14-day free trial. No fees per contact.",
+    "htmlLang": "en",
+    "scrollH": 6354,
+    "bodyClass": "ik ikp",
+    "htmlClass": "ik-js",
+    "globals": {
+      "gsap": null,
+      "ScrollTrigger": false,
+      "Lenis": false,
+      "THREE": null,
+      "Webflow": false,
+      "jQuery": null,
+      "Swiper": false,
+      "next": false,
+      "nuxt": false,
+      "barba": false
+    },
+    "triggers": null,
+    "sections": [
+      {
+        "el": "section.ikp-hero",
+        "top": 40,
+        "h": 505,
+        "head": "Flat monthly price. No fees per contact."
+      },
+      {
+        "el": "section#plans.ik-sheet.ikp-plans",
+        "top": 557,
+        "h": 849,
+        "head": "Free"
+      },
+      {
+        "el": "section#plan-picker.ik-band.ikp-pick",
+        "top": 1406,
+        "h": 585,
+        "head": "Your plan in 3 clicks"
+      },
+      {
+        "el": "section#compare-plans.ik-sheet.ikp-cmp",
+        "top": 2003,
+        "h": 1247,
+        "head": "Compare plans, feature by feature"
+      },
+      {
+        "el": "section#reviews.ik-band.ikp-why",
+        "top": 3251,
+        "h": 876,
+        "head": "What creators say"
+      },
+      {
+        "el": "section#faq.ik-sheet",
+        "top": 4139,
+        "h": 452,
+        "head": "Pricing FAQ"
+      },
+      {
+        "el": "section.ik-close",
+        "top": 4591,
+        "h": 404,
+        "head": "Turn your next post into sales"
+      }
+    ],
+    "sticky": [
+      {
+        "el": "div.ik-faqw__side.rv.is-in",
+        "top": "96px",
+        "h": 92,
+        "parentH": 331
+      }
+    ],
+    "fixed": [
+      {
+        "el": "div.cky-modal.cky-sidebar-left",
+        "z": "999999999",
+        "w": 480,
+        "h": 900
+      }
+    ],
+    "canvases": [],
+    "videos": [],
+    "iframes": [],
+    "svgs": 186,
+    "fonts": [
+      {
+        "k": "Geist 400",
+        "n": 8060
+      },
+      {
+        "k": "Geist 500",
+        "n": 1348
+      },
+      {
+        "k": "Geist 600",
+        "n": 337
+      },
+      {
+        "k": "General Sans Headline 500",
+        "n": 302
+      },
+      {
+        "k": "Geist 700",
+        "n": 177
+      },
+      {
+        "k": "General Sans Headline 600",
+        "n": 70
+      },
+      {
+        "k": "General Sans Headline 700",
+        "n": 33
+      }
+    ],
+    "textColors": [
+      {
+        "k": "rgb(82, 82, 91)",
+        "n": 2568
+      },
+      {
+        "k": "rgb(156, 163, 175)",
+        "n": 1787
+      },
+      {
+        "k": "rgb(33, 33, 33)",
+        "n": 1467
+      },
+      {
+        "k": "rgb(24, 24, 27)",
+        "n": 1393
+      },
+      {
+        "k": "rgb(99, 99, 107)",
+        "n": 986
+      },
+      {
+        "k": "rgb(168, 168, 173)",
+        "n": 716
+      },
+      {
+        "k": "rgb(245, 245, 245)",
+        "n": 507
+      },
+      {
+        "k": "rgb(255, 255, 255)",
+        "n": 294
+      },
+      {
+        "k": "rgb(46, 51, 0)",
+        "n": 186
+      },
+      {
+        "k": "rgb(20, 20, 20)",
+        "n": 123
+      },
+      {
+        "k": "rgb(189, 189, 194)",
+        "n": 92
+      },
+      {
+        "k": "rgb(107, 114, 128)",
+        "n": 66
+      }
+    ],
+    "backgrounds": [
+      {
+        "k": "rgb(244, 244, 245)",
+        "n": 4497409
+      },
+      {
+        "k": "rgb(255, 255, 255)",
+        "n": 4295082
+      },
+      {
+        "k": "rgb(20, 20, 20)",
+        "n": 1941067
+      },
+      {
+        "k": "rgb(30, 30, 30)",
+        "n": 867274
+      },
+      {
+        "k": "rgb(209, 254, 23)",
+        "n": 559257
+      },
+      {
+        "k": "rgb(250, 250, 250)",
+        "n": 264814
+      },
+      {
+        "k": "rgb(38, 38, 38)",
+        "n": 65965
+      },
+      {
+        "k": "rgb(33, 33, 33)",
+        "n": 38016
+      },
+      {
+        "k": "rgb(24, 99, 220)",
+        "n": 22176
+      },
+      {
+        "k": "rgba(255, 255, 255, 0)",
+        "n": 16567
+      },
+      {
+        "k": "rgb(0, 182, 122)",
+        "n": 11204
+      },
+      {
+        "k": "rgba(255, 255, 255, 0.05)",
+        "n": 10937
+      }
+    ],
+    "gradients": [
+      {
+        "k": "linear-gradient(rgb(224, 255, 102) 0%, rgb(209, 254, 23) 55%, rgb(191, 232, 10) 100%)",
+        "n": 3
+      },
+      {
+        "k": "linear-gradient(rgba(255, 255, 255, 0) 0%, rgb(255, 255, 255) 100%)",
+        "n": 1
+      },
+      {
+        "k": "linear-gradient(rgb(46, 46, 46) 0%, rgb(20, 20, 20) 100%)",
+        "n": 1
+      }
+    ],
+    "willChange": [],
+    "blendModes": [],
+    "clipPaths": [],
+    "transitions": [
+      {
+        "k": "0.3s ease",
+        "n": 82
+      },
+      {
+        "k": "0.15s ease",
+        "n": 60
+      },
+      {
+        "k": "0.8s, 1s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+        "n": 19
+      },
+      {
+        "k": "0.2s ease",
+        "n": 15
+      },
+      {
+        "k": "0.15s, 0.15s, 0.15s cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+        "n": 10
+      },
+      {
+        "k": "0.15s, 0.15s, 0.15s, 0.15s cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+        "n": 8
+      },
+      {
+        "k": "0.15s cubic-bezier(0.32, 0.72, 0, 1)",
+        "n": 6
+      },
+      {
+        "k": "0.25s, 0.25s cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+        "n": 6
+      },
+      {
+        "k": "0.25s, 0.25s cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1)",
+        "n": 3
+      },
+      {
+        "k": "0.2s, 0.2s, 0.2s cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+        "n": 3
+      },
+      {
+        "k": "0.2s, 0.2s cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.32, 0.72, 0, 1)",
+        "n": 2
+      },
+      {
+        "k": "0.2s, 0.2s, 0.1s ease, ease, ease",
+        "n": 1
+      }
+    ],
+    "cssAnimations": [],
+    "rootVars": {
+      "--primary-gradient": "linear-gradient(135deg, #000000 0%, #000000 100%)",
+      "--primary-color": "#000000",
+      "--primary-dark": "#000000",
+      "--secondary-color": "#f6f9fc",
+      "--text-primary": "#000000",
+      "--text-secondary": "#4a5568",
+      "--text-light": "#718096",
+      "--border-color": "#e2e8f0",
+      "--success-color": "#48bb78",
+      "--danger-color": "#f56565",
+      "--warning-color": "#ed8936",
+      "--white": "#ffffff",
+      "--shadow-sm": "none",
+      "--shadow-md": "none",
+      "--shadow-lg": "none",
+      "--shadow-xl": "none",
+      "--radius-sm": "0.375rem",
+      "--radius-md": "0.5rem",
+      "--radius-lg": "0.75rem",
+      "--radius-xl": "1rem",
+      "--radius-full": "9999px",
+      "--transition": "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+      "--announcement-banner-height": "70px",
+      "--navbar-height": "76px",
+      "--lk-black": "#141414",
+      "--lk-lime": "#d1fe17",
+      "--lk-paper": "#ffffff",
+      "--lk-frame": "#f4f4f5",
+      "--lk-text-2": "#6b7280",
+      "--lk-on-black-2": "#a8a8ad",
+      "--lk-h1": "58px",
+      "--lk-h2": "44px",
+      "--lk-h3": "24px",
+      "--lk-lead": "19px",
+      "--lk-sub": "18px",
+      "--lk-section-y": "36px",
+      "--lk-hero-pad": "128px 24px 56px",
+      "--lk-frame-pad": "16px",
+      "--lk-gap": "12px",
+      "--lk-width": "1288px",
+      "--cf-ink": "#141414",
+      "--cf-ink-2": "#1e1e1e",
+      "--cf-ink-3": "#262626",
+      "--cf-ink-line": "#2e2e2e",
+      "--cf-on-ink": "#f5f5f5",
+      "--cf-on-ink-2": "#a8a8ad",
+      "--cf-mist": "#f4f4f5",
+      "--cf-line": "#e4e4e7",
+      "--cf-field": "#d4d4d8",
+      "--cf-text": "#18181b",
+      "--cf-text-2": "#52525b",
+      "--cf-text-3": "#63636b",
+      "--cf-lime": "#d1fe17",
+      "--cf-lime-lo": "#bfe80a",
+      "--cf-ig": "#3797f0",
+      "--cf-ink-mark": "#262626",
+      "--cf-grad-lime": "linear-gradient(180deg, #e0ff66 0%, #d1fe17 55%, #bfe80a 100%)",
+      "--cf-grad-ink": "linear-gradient(180deg, #2e2e2e 0%, #141414 100%)",
+      "--art-lime": "var(--cf-mist)",
+      "--art-sky": "var(--cf-mist)",
+      "--art-mint": "var(--cf-mist)",
+      "--art-peach": "var(--cf-mist)",
+      "--art-lilac": "var(--cf-mist)",
+      "--ease": "cubic-bezier(.32, .72, 0, 1)",
+      "--ease-out": "cubic-bezier(.16, 1, .3, 1)"
+    },
+    "jsonLd": [
+      "{\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"WebSite\",\n    \"@id\": \"https://creatorflow.so/#website\",\n    \"name\": \"CreatorFlow\",\n    \"url\": \"https://creatorflow.so\",\n    \"description\": \"Instagram DM automation platform for creators, coaches, and businesses\",\n    \"publisher\": {\n        \"@id\": \"https://creatorflow.so/#organization\"\n    }\n}",
+      "{\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Organization\",\n    \"@id\": \"https://creatorflow.so/#organization\",\n    \"name\": \"CreatorFlow\",\n    \"alternateName\": \"Creator Flow\",\n    \"legalName\": \"CreatorFlow Labs S.L.\",\n    \"url\": \"https://creatorflow.so\",\n    \"logo\": {\n        \"@type\": \"ImageObject\",\n        \"url\": \"https://creatorflow.so/images/creatorflow-favicon-v4.png\",\n        \"width\": 1024,\n        \"height\": 1024\n    },\n    \"description\": \"Instagram DM automation platform built for creators, coaches, and businesses. Meta Tech Provider.\",\n    \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"streetAddress\": \"C/ Hermosilla 48, 1º D\",\n        \"postalCode\": \"28001\",\n        \"addressLocality\": \"Madrid\",\n        \"addressCountry\": \"ES\"\n    },\n    \"contactPoint\": {\n        \"@type\": \"ContactPoint\",\n        \"contactType\": \"customer support\",\n        \"url\": \"https://creatorflow.so/contact\",\n        \"availableLanguage\": [\"English\", \"Portuguese\", \"Spanish\", \"Italian\", \"German\", \"French\", \"Turkish\", \"Indonesian\", \"Russian\", \"Czech\"]\n    },\n    \"sameAs\": [\n        \"https://www.instagram.com/creatorflow.so/\",\n        \"https://www.threads.com/@creatorflow.so\",\n        \"https://www.linkedin.com/company/creatorflow-so\",\n        \"https://www.youtube.com/@creatorflow-ig-dm\",\n        \"https://www.trustpilot.com/review/creatorflow.so\",\n        \"https://www.g2.com/products/creator-flow-ig-automation-for-creators/reviews\",\n        \"https://www.saashub.com/creatorflow\"\n    ]\n}",
+      "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://creatorflow.so/pricing#webpage\",\"url\":\"https://creatorflow.so/pricing\",\"name\":\"CreatorFlow Pricing: Free Plan + $15/mo Pro\",\"dateModified\":\"2026-10-31\",\"isPartOf\":{\"@id\":\"https://creatorflow.so/#website\"},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\".hero-subtitle\"]}},{\"@type\":\"SoftwareApplication\",\"name\":\"CreatorFlow\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web\",\"description\":\"Instagram DM automation platform with flexible pricing plans\",\"url\":\"https://creatorflow.so\",\"image\":\"https://creatorflow.so/images/creatorflow-og-image.png\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Free Plan\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"priceValidUntil\":\"2026-12-31\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://creatorflow.so/pricing\",\"description\":\"500 DMs per month (~15 DMs/day), one workspace, unlimited automations\",\"usageContext\":\"For creators getting started (up to ~15 DMs/day)\"},{\"@type\":\"Offer\",\"name\":\"Pro Plan\",\"price\":\"15\",\"priceCurrency\":\"USD\",\"priceValidUntil\":\"2026-12-31\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://creatorflow.so/pricing\",\"description\":\"2 workspaces, 5,000 DMs per workspace/month (~160 DMs/day), unlimited automations, email collection. Starts with a 14-day free trial.\"},{\"@type\":\"Offer\",\"name\":\"Growth Plan\",\"price\":\"30\",\"priceCurrency\":\"USD\",\"priceValidUntil\":\"2026-12-31\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://creatorflow.so/pricing\",\"description\":\"5 Instagram accounts, 10,000 DMs per month for each account.\",\"usageContext\":\"For creators and brands with several accounts.\"}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://creatorflow.so/pricing#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://creatorflow.so/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Pricing\",\"item\":\"https://creatorflow.so/pricing\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How does the 14-day free trial work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Every paid plan (Pro and Growth) starts with a 14-day free trial. Nothing is charged during the trial, and the first payment is taken when it ends unless you cancel first. Cancelling before the trial ends costs nothing.\"}},{\"@type\":\"Question\",\"name\":\"How much does CreatorFlow cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CreatorFlow offers three plans: Free ($0/mo), Pro ($15/mo or $12/mo billed annually), and Growth ($30/mo or $24/mo billed annually). Every plan includes unlimited automations. Pricing is flat-rate with no per-contact fees, so your cost stays the same whether you have 500 followers or 500,000.\"}},{\"@type\":\"Question\",\"name\":\"What's included in the free plan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The Free plan includes 1 Instagram account, 500 DMs per month, comment-to-DM, story replies, keyword DM replies, a contact list, basic analytics and unlimited automations.\"}},{\"@type\":\"Question\",\"name\":\"What's the difference between Pro and Growth?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pro ($15/mo) gives you 2 Instagram accounts and 5,000 DMs per month for each account. It adds public replies, Rewind, Follow Gate, Email Gate, link tracking, CSV export and advanced analytics. Growth ($30/mo) gives you 5 accounts and 10,000 DMs per month for each account.\"}},{\"@type\":\"Question\",\"name\":\"What happens when I hit my monthly DM limit?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"When you reach your monthly DM limit, sending pauses. It starts again when your limit resets next month, when you upgrade, or when you buy a DM pack. On Pro and Growth, you can buy extra DM packs. They never expire.\"}},{\"@type\":\"Question\",\"name\":\"Can I cancel or change plans anytime?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Downgrade or cancel from your dashboard with no contracts and no penalties. Monthly plans end at the current billing period. Every paid plan starts with a 14-day free tri",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://creatorflow.so/pricing#webpage\",\"name\":\"CreatorFlow Pricing: Free Plan, Pro $15/mo, 14-Day Trial\",\"url\":\"https://creatorflow.so/pricing\",\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\".hero-subtitle\",\".pricing-plan-who-its-for\"]}}"
+    ],
+    "links": [
+      "https://www.cookieyes.com/product/cookie-consent/?ref=cypbcyb&utm_source=cookie-banner&utm_medium=fl-branding",
+      "https://www.cookieyes.com/product/cookie-consent/?ref=cypbcyb&utm_source=cookie-banner&utm_medium=sl-branding",
+      "https://creatorflow.so/learn",
+      "https://creatorflow.so/",
+      "https://creatorflow.so/pricing#product",
+      "https://creatorflow.so/use-case/auto-respond-comments",
+      "https://creatorflow.so/use-case/story-replies",
+      "https://creatorflow.so/use-case/auto-reply-dms",
+      "https://creatorflow.so/use-case/grow-followers",
+      "https://creatorflow.so/use-case/collect-emails",
+      "https://creatorflow.so/product/rewind",
+      "https://creatorflow.so/product/templates",
+      "https://creatorflow.so/product/analytics",
+      "https://creatorflow.so/product/contacts",
+      "https://creatorflow.so/product/workspaces",
+      "https://creatorflow.so/pricing#solutions",
+      "https://creatorflow.so/use-case/send-links-dm",
+      "https://creatorflow.so/use-case/deliver-downloads",
+      "https://creatorflow.so/use-case/send-affiliate-links",
+      "https://creatorflow.so/use-case/send-discount-codes",
+      "https://creatorflow.so/use-case/run-giveaways",
+      "https://creatorflow.so/monetize-instagram-virality",
+      "https://creatorflow.so/for/business-coaches",
+      "https://creatorflow.so/for/content-creators",
+      "https://creatorflow.so/for/brands",
+      "https://creatorflow.so/for/affiliate-creators",
+      "https://creatorflow.so/for/agencies",
+      "https://creatorflow.so/pricing",
+      "https://creatorflow.so/pricing#resources",
+      "https://creatorflow.so/how-it-works",
+      "https://creatorflow.so/instagram-dm-automation-guides",
+      "https://creatorflow.so/help",
+      "https://creatorflow.so/blog/",
+      "https://creatorflow.so/tools",
+      "https://creatorflow.so/instagram-marketing-examples",
+      "https://creatorflow.so/creator-tools",
+      "https://creatorflow.so/glossary",
+      "https://creatorflow.so/affiliate-program",
+      "https://creatorflow.so/login",
+      "https://creatorflow.so/login?plan=pro",
+      "https://creatorflow.so/login?plan=growth",
+      "mailto:info@creatorflow.so?subject=Agency%20plan",
+      "https://creatorflow.so/reviews",
+      "https://www.instagram.com/creatorflow.so/",
+      "https://www.threads.com/@creatorflow.so",
+      "https://www.youtube.com/@creatorflow-ig-dm",
+      "https://www.linkedin.com/company/creatorflow-so/",
+      "https://www.trustpilot.com/review/creatorflow.so",
+      "https://www.g2.com/products/creator-flow-ig-automation-for-creators/reviews",
+      "https://creatorflow.so/instagram-dm-automation-free",
+      "https://creatorflow.so/for/amazon-affiliates",
+      "https://creatorflow.so/for/creative-professionals",
+      "https://creatorflow.so/for/service-businesses",
+      "https://creatorflow.so/for/ecommerce-sellers",
+      "https://creatorflow.so/for/social-media-marketers",
+      "https://creatorflow.so/instagram-dm-automation#uses",
+      "https://creatorflow.so/skills",
+      "https://more.you/",
+      "https://postnext.io/",
+      "https://creatorflow.so/tools/instagram-engagement-calculator",
+      "https://creatorflow.so/tools/instagram-hashtag-generator",
+      "https://creatorflow.so/tools/instagram-caption-generator",
+      "https://creatorflow.so/tools/instagram-fonts-generator",
+      "https://creatorflow.so/tools/instagram-chat-link-generator",
+      "https://creatorflow.so/tools/instagram-handle-checker",
+      "https://creatorflow.so/tools/instagram-money-calculator",
+      "https://creatorflow.so/vs/manychat",
+      "https://creatorflow.so/manychat-alternative",
+      "https://creatorflow.so/vs/linkdm",
+      "https://creatorflow.so/vs/superprofile",
+      "https://creatorflow.so/vs/wishlink",
+      "https://creatorflow.so/vs/stan-autodm",
+      "https://creatorflow.so/vs/linktree-autodm",
+      "https://creatorflow.so/alternatives",
+      "https://creatorflow.so/industries/healthcare-wellness",
+      "https://creatorflow.so/industries/real-estate",
+      "https://creatorflow.so/industries/education",
+      "https://creatorflow.so/industries/travel-hospitality",
+      "https://creatorflow.so/industries/offline-retail",
+      "https://creatorflow.so/industries/gyms",
+      "https://creatorflow.so/industries/music-entertainment",
+      "https://creatorflow.so/industries/wedding-events",
+      "https://creatorflow.so/industries",
+      "https://creatorflow.so/about",
+      "https://creatorflow.so/whats-new",
+      "https://creatorflow.so/contact",
+      "https://creatorflow.so/careers",
+      "https://creatorflow.so/agency-program",
+      "https://creatorflow.so/agency-directory",
+      "https://creatorflow.so/privacy",
+      "https://creatorflow.so/terms",
+      "https://creatorflow.so/cookies",
+      "https://creatorflow.so/dpa",
+      "https://creatorflow.so/security",
+      "https://creatorflow.so/refund-policy",
+      "https://creatorflow.so/affiliate-terms",
+      "https://creatorflow.so/sitemap",
+      "https://creatorflow.so/ai-info-page",
+      "https://creatorflow.so/es/pricing",
+      "https://creatorflow.so/ru/pricing",
+      "https://creatorflow.so/tr/pricing",
+      "https://creatorflow.so/de/pricing",
+      "https://creatorflow.so/id/pricing",
+      "https://creatorflow.so/pt/pricing",
+      "https://creatorflow.so/it/pricing",
+      "https://creatorflow.so/fr/pricing",
+      "https://creatorflow.so/pl/pricing",
+      "https://creatorflow.so/nl/pricing"
+    ],
+    "globalsAtLoad": {
+      "gsap": null,
+      "ScrollTrigger": false,
+      "Lenis": false,
+      "THREE": null,
+      "Webflow": false,
+      "jQuery": null,
+      "Swiper": false,
+      "next": false,
+      "nuxt": false,
+      "barba": false
+    },
+    "frames": [
+      {
+        "i": 0,
+        "y": 0,
+        "h": 6354,
+        "head": "Flat monthly price. No fees per contact."
+      },
+      {
+        "i": 1,
+        "y": 306,
+        "h": 6354,
+        "head": "Free"
+      },
+      {
+        "i": 2,
+        "y": 612,
+        "h": 6354,
+        "head": "Free"
+      },
+      {
+        "i": 3,
+        "y": 918,
+        "h": 6354,
+        "head": "DM add-ons"
+      },
+      {
+        "i": 4,
+        "y": 1224,
+        "h": 6354,
+        "head": "Your plan in 3 clicks"
+      },
+      {
+        "i": 5,
+        "y": 1530,
+        "h": 6354,
+        "head": "Compare plans, feature by feature"
+      },
+      {
+        "i": 6,
+        "y": 1836,
+        "h": 6354,
+        "head": "Compare plans, feature by feature"
+      },
+      {
+        "i": 7,
+        "y": 2142,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 8,
+        "y": 2448,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 9,
+        "y": 2754,
+        "h": 6354,
+        "head": "What creators say"
+      },
+      {
+        "i": 10,
+        "y": 3060,
+        "h": 6354,
+        "head": "What creators say"
+      },
+      {
+        "i": 11,
+        "y": 3366,
+        "h": 6354,
+        "head": "Massive time saver"
+      },
+      {
+        "i": 12,
+        "y": 3672,
+        "h": 6354,
+        "head": "Massive time saver"
+      },
+      {
+        "i": 13,
+        "y": 3978,
+        "h": 6354,
+        "head": "Pricing FAQ"
+      },
+      {
+        "i": 14,
+        "y": 4284,
+        "h": 6354,
+        "head": "Pricing FAQ"
+      },
+      {
+        "i": 15,
+        "y": 4590,
+        "h": 6354,
+        "head": "Turn your next post into sales"
+      },
+      {
+        "i": 16,
+        "y": 4896,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 17,
+        "y": 5202,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 18,
+        "y": 5454,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 19,
+        "y": 5454,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 20,
+        "y": 5454,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 21,
+        "y": 5454,
+        "h": 6354,
+        "head": null
+      },
+      {
+        "i": 22,
+        "y": 5454,
+        "h": 6354,
+        "head": null
+      }
+    ],
+    "loader": [
+      "load-400.jpg",
+      "load-900.jpg",
+      "load-1600.jpg",
+      "load-2600.jpg",
+      "load-4000.jpg",
+      "load-6000.jpg"
+    ]
+  },
+  "phone": {
+    "scrollH": 8281,
+    "triggers": null,
+    "sticky": [
+      {
+        "el": "th.ikp-table__corner",
+        "top": "auto",
+        "h": 160,
+        "parentH": 160
+      },
+      {
+        "el": "th",
+        "top": "auto",
+        "h": 48,
+        "parentH": 48
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 64,
+        "parentH": 64
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 64,
+        "parentH": 64
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 43,
+        "parentH": 43
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 64,
+        "parentH": 64
+      },
+      {
+        "el": "th",
+        "top": "auto",
+        "h": 48,
+        "parentH": 48
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 64,
+        "parentH": 64
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 43,
+        "parentH": 43
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 64,
+        "parentH": 64
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 86,
+        "parentH": 86
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 64,
+        "parentH": 64
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 43,
+        "parentH": 43
+      },
+      {
+        "el": "th",
+        "top": "auto",
+        "h": 48,
+        "parentH": 48
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 43,
+        "parentH": 43
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 43,
+        "parentH": 43
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 43,
+        "parentH": 43
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 43,
+        "parentH": 43
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 64,
+        "parentH": 64
+      },
+      {
+        "el": "th.ikp-table__feat",
+        "top": "auto",
+        "h": 42,
+        "parentH": 42
+      }
+    ],
+    "canvases": [],
+    "videos": [],
+    "frames": [
+      {
+        "i": 0,
+        "y": 0,
+        "h": 8281,
+        "head": "Flat monthly price. No fees per contact."
+      },
+      {
+        "i": 1,
+        "y": 287,
+        "h": 8281,
+        "head": "Free"
+      },
+      {
+        "i": 2,
+        "y": 574,
+        "h": 8281,
+        "head": "Pro"
+      },
+      {
+        "i": 3,
+        "y": 861,
+        "h": 8281,
+        "head": "Pro"
+      },
+      {
+        "i": 4,
+        "y": 1148,
+        "h": 8281,
+        "head": "Growth"
+      },
+      {
+        "i": 5,
+        "y": 1435,
+        "h": 8281,
+        "head": "Growth"
+      },
+      {
+        "i": 6,
+        "y": 1722,
+        "h": 8281,
+        "head": "DM add-ons"
+      },
+      {
+        "i": 7,
+        "y": 2009,
+        "h": 8281,
+        "head": "DM add-ons"
+      },
+      {
+        "i": 8,
+        "y": 2296,
+        "h": 8281,
+        "head": "Agency plan"
+      },
+      {
+        "i": 9,
+        "y": 2583,
+        "h": 8281,
+        "head": "Your plan in 3 clicks"
+      },
+      {
+        "i": 10,
+        "y": 2870,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 11,
+        "y": 3157,
+        "h": 8281,
+        "head": "Compare plans, feature by feature"
+      },
+      {
+        "i": 12,
+        "y": 3444,
+        "h": 8281,
+        "head": "Compare plans, feature by feature"
+      },
+      {
+        "i": 13,
+        "y": 3731,
+        "h": 8281,
+        "head": "Compare plans, feature by feature"
+      },
+      {
+        "i": 14,
+        "y": 4018,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 15,
+        "y": 4305,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 16,
+        "y": 4592,
+        "h": 8281,
+        "head": "What creators say"
+      },
+      {
+        "i": 17,
+        "y": 4879,
+        "h": 8281,
+        "head": "What creators say"
+      },
+      {
+        "i": 18,
+        "y": 5166,
+        "h": 8281,
+        "head": "What creators say"
+      },
+      {
+        "i": 19,
+        "y": 5453,
+        "h": 8281,
+        "head": "Massive time saver"
+      },
+      {
+        "i": 20,
+        "y": 5740,
+        "h": 8281,
+        "head": "Pricing FAQ"
+      },
+      {
+        "i": 21,
+        "y": 6027,
+        "h": 8281,
+        "head": "Turn your next post into sales"
+      },
+      {
+        "i": 22,
+        "y": 6314,
+        "h": 8281,
+        "head": "Turn your next post into sales"
+      },
+      {
+        "i": 23,
+        "y": 6601,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 24,
+        "y": 6888,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 25,
+        "y": 7175,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 26,
+        "y": 7437,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 27,
+        "y": 7437,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 28,
+        "y": 7437,
+        "h": 8281,
+        "head": null
+      },
+      {
+        "i": 29,
+        "y": 7437,
+        "h": 8281,
+        "head": null
+      }
+    ],
+    "fonts": [
+      {
+        "k": "Geist 400",
+        "n": 6421
+      },
+      {
+        "k": "Geist 500",
+        "n": 993
+      },
+      {
+        "k": "Geist 600",
+        "n": 305
+      },
+      {
+        "k": "General Sans Headline 500",
+        "n": 302
+      },
+      {
+        "k": "Geist 700",
+        "n": 177
+      },
+      {
+        "k": "General Sans Headline 600",
+        "n": 70
+      },
+      {
+        "k": "General Sans Headline 700",
+        "n": 33
+      }
+    ]
+  },
+  "assets": [
+    {
+      "kind": "css",
+      "url": "https://creatorflow.so/css/frontend/clash-grotesk-font.css?v=20261015c",
+      "bytes": 8211,
+      "file": "css/03387816-clash-grotesk-font.css.txt"
+    },
+    {
+      "kind": "css",
+      "url": "https://creatorflow.so/css/frontend/creatorflow-modern.css?v=20261015a",
+      "bytes": 0
+    },
+    {
+      "kind": "css",
+      "url": "https://creatorflow.so/css/frontend/pricing-redesign-2026-07.css?v=1793450048315",
+      "bytes": 0
+    },
+    {
+      "kind": "css",
+      "url": "https://creatorflow.so/css/frontend/look/base.css?v=to12sl",
+      "bytes": 0
+    },
+    {
+      "kind": "css",
+      "url": "https://creatorflow.so/css/frontend/ink/home.css?v=to9aao",
+      "bytes": 0
+    },
+    {
+      "kind": "css",
+      "url": "https://creatorflow.so/css/frontend/ink/pricing.css?v=to12sl",
+      "bytes": 216539,
+      "file": "css/869f9d7c-creatorflow-modern.css.txt"
+    },
+    {
+      "kind": "js",
+      "url": "https://cdn-cookieyes.com/client_data/1a23ed2aa2a34d6de128912c8754ec14/script.js",
+      "bytes": 25705,
+      "file": "js/1324959a-script.js.txt"
+    },
+    {
+      "kind": "js",
+      "url": "https://r.wdfl.co/rw.js",
+      "bytes": 0
+    },
+    {
+      "kind": "js",
+      "url": "https://cdn-cookieyes.com/client_data/1a23ed2aa2a34d6de128912c8754ec14/banner.js",
+      "bytes": 25183,
+      "file": "js/c41d762c-banner.js.txt"
+    },
+    {
+      "kind": "font",
+      "url": "https://creatorflow.so/font/GeneralSans-Variable.woff2",
+      "bytes": 38132
+    },
+    {
+      "kind": "js",
+      "url": "https://www.googletagmanager.com/gtm.js?id=GTM-MQ8CV3KQ",
+      "bytes": 407371,
+      "file": "js/34355c12-gtm.js.txt"
+    },
+    {
+      "kind": "image",
+      "url": "https://creatorflow.so/images/creatorflow-favicon-v4.png",
+      "bytes": 16585
+    },
+    {
+      "kind": "image",
+      "url": "https://cdn-cookieyes.com/assets/images/close.svg",
+      "bytes": 0
+    },
+    {
+      "kind": "font",
+      "url": "https://creatorflow.so/font/GeneralSans-VariableItalic.woff2",
+      "bytes": 40728
+    },
+    {
+      "kind": "js",
+      "url": "https://bzrcdn.openai.com/sdk/oaiq.min.js",
+      "bytes": 118449,
+      "file": "js/19ec33f4-oaiq.min.js.txt"
+    }
+  ]
+}

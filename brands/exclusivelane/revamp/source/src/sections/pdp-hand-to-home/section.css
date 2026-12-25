@@ -1,0 +1,180 @@
+/* §4.7 "Hand-made for home-made": a lane from the workshop to the kitchen, on a static haldi band. Fix round 2: near
+   stall, far stall (section.js). Default = the END frame (no JS, reduced motion): both photos upright at their layout
+   size, the line drawn and running under the kitchen photo, the cut-out box resting on that photo's lower-left corner,
+   the pool on, the phrase in full ink, in normal flow. With JS and motion allowed the section is a runway with a 100svh
+   sticky panel and frame 0 is drawn in CSS until the scene mounts (main.js phase 2), so nothing jumps when it takes over
+   (.is-live: render(p) writes the transforms).
+   Phones and tablets (< 1024): top → bottom (--axis y). Wide (≥ 1024): left → right (--axis x).
+   Sizes live in custom properties so CSS (frame 0, end frame) and the scene's measured geometry agree:
+   --bw / --bh the closed box (the cut-out's own 992 × 627) · --lx the line's x in the lane (phones) · --fh the workshop
+   photo's height · --kw the kitchen photo's side · --ph both photos' height (wide) · --gap the column gap (wide).
+   Layers (inside the stage's own stacking context): the pool (auto) < the line (1) < both photos (2) < the box and the
+   maker tag (3). The line runs under both photos, so it always leaves the workshop at its drawn edge and meets the
+   kitchen at its drawn edge, whatever their scale. */
+.h2h {
+  position: relative;
+  --bw: clamp(80px, 24vw, 96px);
+  --bh: calc(var(--bw) * .632);
+  --lx: calc(var(--bw) / 2 + 6px);
+  --kw: min(calc((100vw - 2 * var(--gutter)) * .56), 240px);
+  --pool: color-mix(in oklab, var(--haldi) 86%, var(--haldi-ink));
+}
+.h2h__stage { position: relative; overflow: clip; background: var(--haldi); } /* clip: the pool may reach past the gutter */
+.h2h__in {
+  position: relative;
+  display: grid; grid-template-columns: 56% minmax(0, 1fr); column-gap: 14px; grid-template-rows: auto auto auto auto;
+  padding-block: var(--s-7);
+}
+
+/* The workshop: the photo, its maker tag on it, bottom-left (collection membership only), like the gallery's tag. */
+.h2h__from { grid-column: 1; grid-row: 1; position: relative; margin: 0; }
+.h2h__frame { position: relative; z-index: 2; overflow: hidden; border-radius: var(--radius-card); background: var(--jute); }
+.h2h__frame--from { width: 100%; aspect-ratio: 4 / 5; transform-origin: 0 0; }   /* phones: the far end is up */
+.h2h__frame--to { transform-origin: 100% 100%; }
+.h2h__img { width: 100%; height: 100%; object-fit: cover; }
+.h2h__frame--from .h2h__img { object-position: 55% 20%; } /* Azaad Ji's face and hands stay in the crop */
+.h2h__cap { position: absolute; z-index: 3; left: 4px; bottom: 0; max-width: calc(100% - 8px); display: grid; }
+.h2h__tag { display: inline-flex; align-items: center; justify-self: start; min-height: var(--tap); }
+.h2h__tagin { padding: 3px 7px; background: var(--kraft); color: var(--ink); border-radius: 2px; font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .02em; text-transform: uppercase; transition: background-color var(--t-fast) var(--ease-out); }
+.h2h__tag:hover .h2h__tagin { background: var(--chuna); }
+@media (max-width: 1023px) { .h2h__tagin { display: inline-block; max-width: 9.2em; } } /* two lines, "In Azaad Ji's / collection ↗": it fits the far photo too */
+
+/* The description's own lines, each with its source directly under it (never in the karigar photo's caption). One
+   label per quote; the phrase carries none (it is the section's heading, in the description's words). */
+.h2h__quote { margin: 0; display: grid; gap: var(--s-1); align-content: start; }
+.h2h__q { margin: 0; }
+.h2h__q p { font: 400 16px/1.42 var(--body); color: var(--ink); quotes: "\201C" "\201D"; }
+.h2h__q p::before { content: open-quote; }
+.h2h__q p::after { content: close-quote; }
+.h2h__src { font: 400 var(--fs-xs)/1.35 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); }
+.h2h__quote--finish { grid-column: 1 / -1; grid-row: 2; margin-top: var(--s-3); }
+.h2h__quote--gift { display: none; } /* < 1024: the gift line lives in the FAQ's gift answer, labelled the same */
+
+/* The lane: the logo's dashed cyan line, and the closed box on it (a cut-out: no blend mode, so it never turns into a
+   see-through ghost over a photo). Phones: the lane spans the phrase's row and the kitchen's row; the line runs down at
+   --lx to the box's resting height, then steps right under the kitchen photo. */
+.h2h__lane { --axis: y; grid-column: 1 / -1; grid-row: 3 / span 2; position: relative; margin-top: var(--s-4); }
+.h2h__line { position: absolute; z-index: 1; overflow: hidden; }
+.h2h__line > i { display: block; width: 100%; height: 100%; }
+.h2h__line--run { left: calc(var(--lx) - 1px); top: 0; bottom: calc(.35 * var(--bh)); width: 2px; }
+.h2h__line--run > i { background: var(--lane-dash-y); }
+.h2h__line--step { left: var(--lx); right: calc(.5 * var(--kw)); bottom: calc(.35 * var(--bh) - 1px); height: 2px; }
+.h2h__line--step > i { background: var(--lane-dash-x); }
+.h2h__box {
+  position: absolute; z-index: 3; width: var(--bw); height: var(--bh); transform-origin: 50% 50%;
+  left: calc(100% - var(--kw) - .6 * var(--bw)); top: calc(100% - .85 * var(--bh)); /* the end frame: on the kitchen's corner */
+}
+
+/* The phrase: right of the line (and of the box travelling it); no word ever breaks inside. */
+.h2h__words { grid-column: 1 / -1; grid-row: 3; align-self: start; margin-top: var(--s-4); padding-left: calc(var(--lx) + var(--bw) / 2 + 12px); }
+.h2h__phrase { font: 600 clamp(30px, 8.6vw, 36px)/1.04 var(--display); letter-spacing: -.01em; color: var(--sheesham); }
+.h2h__ink { transition: opacity var(--t-fast) var(--ease-out); }
+.h2h__nw, .h2h__phrase .word { white-space: nowrap; } /* the static end frame's words, and splitWords' wrappers */
+
+/* The kitchen: right-aligned under the phrase, its pool of deeper haldi behind it (never reaching text). */
+.h2h__to { grid-column: 1 / -1; grid-row: 4; justify-self: end; align-self: end; position: relative; width: var(--kw); margin-top: var(--s-2); }
+.h2h__frame--to { width: 100%; aspect-ratio: 1; }
+.h2h__pool { position: absolute; left: -20%; right: -12%; top: 0; bottom: -14%; background: radial-gradient(closest-side, var(--pool) 50%, color-mix(in oklab, var(--pool) 0%, transparent)); pointer-events: none; }
+
+/* ---------- The runway (JS on, motion allowed) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Phones: both photos laid out at their near size (fix round 2): the workshop --fh tall, the kitchen --kw square. */
+  html.js .h2h { height: 200svh; --fh: clamp(200px, 36svh, 300px); --kw: clamp(180px, 31svh, 262px); }
+  html.js .h2h__stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  /* The sticky stage is its own stacking context. The header stays away while it is on screen (section.js), so the
+     panel starts at the top; its foot clears the sticky buy bar. */
+  html.js .h2h__in {
+    height: 100%; grid-template-rows: auto auto minmax(0, 1fr) auto;
+    padding-block: var(--s-4) calc(var(--bar-h) + env(safe-area-inset-bottom) + var(--s-4));
+  }
+  html.js .h2h__from { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
+  html.js .h2h__frame--from { width: auto; max-width: 100%; height: var(--fh); }
+  /* Frame 0 before the scene mounts (render(0) writes the same values): the workshop near, the kitchen far. */
+  html.js .h2h:not(.is-live) .h2h__line--run > i { transform: translate3d(0, -100%, 0); }
+  html.js .h2h:not(.is-live) .h2h__line--step > i { transform: translate3d(-100%, 0, 0); }
+  html.js .h2h:not(.is-live) .h2h__box { left: calc(var(--lx) - var(--bw) / 2); top: 4px; transform: rotate(-4deg) scale(.92); }
+  html.js .h2h:not(.is-live) .h2h__frame--to { transform: perspective(900px) rotateX(14deg) scale(.56); }
+  html.js .h2h:not(.is-live) .h2h__pool { opacity: 0; }
+  html.js .h2h:not(.is-live) .h2h__phrase { opacity: .55; } /* 55 %, not the plan's 15 %: large text keeps 3:1 on haldi at rest */
+  .h2h.is-live .h2h__box { left: 0; top: 0; }
+  .h2h.is-live .h2h__ink { opacity: .55; }
+  .h2h.is-live .h2h__ink.is-ink { opacity: 1; }
+}
+/* Phones under 840 px tall (most phones in Safari, with its bars): the near kitchen would reach the phrase, so the
+   finish quote moves into the column beside the workshop photo (free since the tag sits on the photo), and the photo is
+   held narrow enough to leave that column at least 120 px (fix round 2). Quote at the top of its column. */
+@media (max-width: 767px) and (max-height: 839px) and (prefers-reduced-motion: no-preference) {
+  html.js .h2h { --fh: clamp(200px, min(36svh, calc((100vw - 2 * var(--gutter) - 132px) * 1.25)), 300px); }
+  html.js .h2h__in { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); }
+  html.js .h2h__from { grid-column: 1; }
+  html.js .h2h__quote--finish { grid-column: 2; grid-row: 1; margin-top: 0; }
+  /* Beside Azaad Ji's photo a quote reads as his own words: the source comes first here (product fact check r2). */
+  html.js .h2h__quote--finish .h2h__src { order: -1; }
+}
+/* Narrow phones: the source label on two balanced lines, no orphan word (critic r2 LOW 4). */
+@media (max-width: 379px) {
+  .h2h__src { text-wrap: balance; letter-spacing: 0; }
+}
+/* Short phones (≤ 700 px tall): a 15 px quote. */
+@media (max-width: 1023px) and (max-height: 700px) {
+  .h2h__q p { font-size: 15px; line-height: 1.38; }
+}
+
+/* ---------- 768–1023 (tablets): the same vertical lane, larger ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .h2h { --bw: 120px; --kw: min(calc((100vw - 2 * var(--gutter)) * .5), 320px); }
+  .h2h__in { grid-template-columns: 50% minmax(0, 1fr); column-gap: var(--s-6); }
+  .h2h__phrase { font-size: 48px; }
+  .h2h__q p { font-size: 17px; }
+  .h2h__quote--finish { max-width: 62ch; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html.js .h2h { height: 220vh; }
+  html.js .h2h__stage { height: 100vh; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  html.js .h2h { --fh: clamp(220px, 36vh, 380px); --kw: clamp(200px, 31vh, 320px); }
+  html.js .h2h__in { padding-block: var(--s-6); }
+}
+
+/* ---------- ≥ 1024: left → right; the phrase under the line, each quote under its photo ---------- */
+@media (min-width: 1024px) {
+  /* Both photos at the near size (fix round 2): 490 at 1440 × 900, 600 at 1920 × 1080; the last term keeps the middle
+     column at 300 px or more on narrow laptops (1024–1100). */
+  .h2h {
+    --gap: clamp(24px, 3vw, 48px); --bw: clamp(120px, 9vw, 150px);
+    --ph: min(60vh, 34vw, 600px, calc((100vw - 2 * var(--gutter) - 300px - 2 * var(--gap)) / 1.8)); --kw: var(--ph);
+  }
+  /* Wider than the page's 1440 container: the lane between the photos stays long on wide screens (box travel). */
+  .h2h__in {
+    max-width: 1800px;
+    grid-template-columns: auto minmax(300px, 1fr) auto; grid-template-rows: auto auto auto; column-gap: var(--gap); row-gap: var(--s-2);
+    align-content: start; padding-block: var(--s-7);
+  }
+  .h2h__from { grid-column: 1; grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; align-items: start; justify-self: start; }
+  .h2h__frame--from { width: auto; height: var(--ph); margin-bottom: var(--s-5); transform-origin: 0 100%; } /* one ground line */
+  .h2h__cap { position: static; max-width: none; align-content: start; }
+  .h2h__quote--finish { grid-column: 1; grid-row: 3; width: calc(var(--ph) * .8); margin-top: 0; }
+  .h2h__quote--gift { display: grid; grid-column: 3; grid-row: 2 / span 2; width: var(--ph); }
+  /* The line: level with the box's resting centre on the kitchen's corner (35 % of the box above the photo's foot), from
+     under the workshop photo to under the kitchen photo (each covers at least its far-size share). */
+  .h2h__lane { --axis: x; grid-column: 2; grid-row: 1; align-self: end; height: 2px; margin: 0 0 calc(.35 * var(--bh) - 1px + var(--s-5)); }
+  .h2h__line--run { left: calc(-1 * var(--gap) - .4 * var(--ph)); right: calc(-1 * var(--gap) - .5 * var(--ph)); top: 0; bottom: auto; width: auto; height: 2px; }
+  .h2h__line--run > i { background: var(--lane-dash-x); }
+  .h2h__line--step { display: none; }
+  .h2h__box { left: calc(100% + var(--gap) - .6 * var(--bw)); top: calc(1px - var(--bh) / 2); }
+  .h2h__words { grid-column: 2; grid-row: 2 / span 2; justify-self: center; align-self: start; text-align: center; margin-top: 0; padding: var(--s-4) 0 0; }
+  .h2h__phrase { font-size: clamp(40px, 3vw, 56px); text-wrap: balance; }
+  .h2h__to { grid-column: 3; grid-row: 1; justify-self: start; align-self: start; width: var(--ph); margin: 0 0 var(--s-5); }
+  /* The pool: lighter and tight to the photo (fix round 2); a little above, barely below (the gift line is under it). */
+  .h2h__pool { left: -20%; right: -12%; top: -12%; bottom: -5%; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* Pinned: the content block sits in the middle of the panel (fix round 2, design B3), the phrase centred under the line. */
+  html.js .h2h__in { grid-template-rows: auto auto auto; align-content: center; padding-block: var(--s-6); }
+  html.js .h2h__words { align-self: center; padding-top: 0; }
+  html.js .h2h__frame--from { height: var(--ph); max-width: none; }
+  html.js .h2h:not(.is-live) .h2h__box { left: calc(-1 * var(--gap) - .35 * var(--bw)); top: calc(1px - var(--bh) / 2); }
+  html.js .h2h:not(.is-live) .h2h__line--run > i { transform: translate3d(-100%, 0, 0); }
+  .h2h.is-live .h2h__box { left: 0; top: 0; }
+}

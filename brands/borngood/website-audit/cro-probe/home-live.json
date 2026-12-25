@@ -1,0 +1,231 @@
+{
+  "name": "home-live",
+  "type": "home",
+  "url": "https://www.borngood.in/",
+  "mode": "live",
+  "date": "2026-11-15T13:17:59.349Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": false,
+      "text": "the <h1> at 71 px has no text (logo or image only)"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "first CTA \"ADD TO CART\" at 992 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "40 tap targets under 44 px, e.g. \"Previous\" 15x15, \"Next\" 15x15, \"Previous\" 15x15"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 4595,
+    "screens": 5.4,
+    "overflow": false,
+    "h1": {
+      "text": "",
+      "y": 71,
+      "h": 48,
+      "w": 180
+    },
+    "price": {
+      "text": "₹ 199",
+      "y": 969,
+      "h": 19,
+      "w": 55
+    },
+    "buyCta": {
+      "text": "ADD TO CART",
+      "tracked": false,
+      "y": 992,
+      "h": 35,
+      "w": 143
+    },
+    "anyCta": {
+      "text": "ADD TO CART",
+      "y": 992,
+      "h": 35,
+      "w": 143
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.2,
+    "smallTargets": {
+      "count": 40,
+      "worst": [
+        {
+          "text": "Previous",
+          "y": 168,
+          "h": 15,
+          "w": 15
+        },
+        {
+          "text": "Next",
+          "y": 168,
+          "h": 15,
+          "w": 15
+        },
+        {
+          "text": "Previous",
+          "y": 836,
+          "h": 15,
+          "w": 15
+        },
+        {
+          "text": "Next",
+          "y": 836,
+          "h": 15,
+          "w": 15
+        },
+        {
+          "text": "Previous",
+          "y": 1326,
+          "h": 15,
+          "w": 15
+        },
+        {
+          "text": "Next",
+          "y": 1326,
+          "h": 15,
+          "w": 15
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [
+      "Cannot read properties of undefined (reading 'top')",
+      "Cannot read properties of undefined (reading 'top')",
+      "m.processData is not a function"
+    ],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6018,
+    "screens": 6.7,
+    "overflow": false,
+    "h1": {
+      "text": "",
+      "y": 52,
+      "h": 55,
+      "w": 215
+    },
+    "price": {
+      "text": "₹ 199",
+      "y": 1319,
+      "h": 33,
+      "w": 84
+    },
+    "buyCta": {
+      "text": "ADD TO CART",
+      "tracked": false,
+      "y": 1396,
+      "h": 40,
+      "w": 253
+    },
+    "anyCta": {
+      "text": "ADD TO CART",
+      "y": 1396,
+      "h": 40,
+      "w": 253
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.6,
+    "smallTargets": {
+      "count": 43,
+      "worst": [
+        {
+          "text": "Previous",
+          "y": 143,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "Next",
+          "y": 143,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "1",
+          "y": 578,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "2",
+          "y": 578,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "3",
+          "y": 578,
+          "h": 20,
+          "w": 20
+        },
+        {
+          "text": "Previous",
+          "y": 1118,
+          "h": 37,
+          "w": 20
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,194 @@
+/* Shared components in The Lane's language: the stall card, signboards, rails, chips, the lane line, section heads,
+   the search overlay. Section CSS builds on these; it never restyles them per page. Tokens only. */
+
+/* ---------- The lane line: the logo's dashed cyan marking, drawn beside things (decoration only) ---------- */
+.lane-line { display: block; height: 2px; background: var(--lane-dash-x); }
+.lane-line--y { width: 2px; height: auto; background: var(--lane-dash-y); }
+
+/* ---------- Section head: eyebrow (mono) → heading → sub-line → action, with clear gaps (owner rule) ---------- */
+.shead { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+.shead__row { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+.shead__sub { max-width: 62ch; color: var(--ink-soft); }
+.shead__more { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+
+/* ---------- Signboard (lib/components/signboard.js; §4.3) ---------- */
+.board {
+  display: grid; place-items: center; min-height: clamp(96px, 14vw, 200px); padding: var(--s-4) var(--s-3);
+  border-radius: var(--radius-card); contain: layout paint; overflow: clip; text-align: center;
+}
+.board__word { margin: 0; color: inherit; font-family: var(--kinetic); font-weight: 750; }
+.board--haldi { background: var(--haldi); color: var(--haldi-ink); }
+.board--mitti { background: var(--mitti); color: var(--mitti-ink); }
+.board--neel { background: var(--neel); color: var(--neel-ink); }
+.board--patta { background: var(--patta); color: var(--patta-ink); }
+
+/* ---------- Stall card (lib/components/stall-card.js) ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); } }
+@media (min-width: 1100px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card { position: relative; display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; transition: transform var(--t-fast) var(--ease-out); }
+.card__pic { position: relative; }
+.card__media {
+  position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--jute) var(--lqip, none) center / cover no-repeat;
+}
+.card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* White-ground product shots: the white box melts into the jute well. Lifestyle photos are never blended. The well
+   drops its blurred placeholder here: a white photo multiplied onto its own white blur stayed a white tile with a grey
+   halo; onto plain jute it reads as the box on the lane's ground. */
+.card__media--white { background-image: none; }
+.card__media--white .card__img:not(.card__img--alt), .card__img--alt.is-white { mix-blend-mode: multiply; }
+.card__img--alt { opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card__img--alt { opacity: 1; }
+  .card:hover .card__tag { background: var(--haldi); }
+  /* A white-ground hover photo is multiplied, so the main photo under it would show through: it steps out meanwhile. */
+  .card__media:has(> .card__img--alt.is-white) > .card__img:not(.card__img--alt) { transition: opacity var(--t-fast) var(--ease-out); }
+  .card:hover .card__media:has(> .card__img--alt.is-white) > .card__img:not(.card__img--alt) { opacity: 0; }
+  .card:hover .card__media:has(> .card__img--alt.is-white) { background-image: none; }
+}
+@media (hover: none) { .card__img--alt { display: none; } .card:active { transform: scale(.97); } }
+.card__media--none { aspect-ratio: 1; background: var(--jute); border-radius: var(--radius-card); }
+.card__tag {
+  position: absolute; left: var(--s-2); bottom: var(--s-2); max-width: calc(100% - 16px); z-index: 1;
+  padding: 3px 7px; background: var(--kraft); color: var(--ink); border-radius: 2px;
+  font: 400 var(--fs-xs)/1.25 var(--mono); letter-spacing: 0.02em; text-transform: uppercase;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.card__tag--inline { position: static; justify-self: start; align-self: flex-start; }
+/* Phones: the tag's first part only (karigar or art type), one line ≤ 26 px tall, so it never covers the photo (it
+   wrapped to 41 px on 10 of 20 spice-box cards); both parts from 768 px. The material is in the spec line. */
+@media (max-width: 767px) {
+  .card--grid .card__tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card--grid .card__tag-b { display: none; }
+}
+.card__body { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-width: 0; }
+.card__name { font: 600 var(--fs-sm)/1.3 var(--body); color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 768px) { .card__name { font-size: var(--fs-base); } }
+.card__link::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: var(--radius-card); }
+.card__link:focus-visible { outline: none; }
+.card__link:focus-visible::before { outline: 2px solid var(--focus); outline-offset: 4px; }
+.card__spec { font: 400 var(--fs-xs)/1.35 var(--body); color: var(--ink-soft); }
+.card__foot { display: flex; align-items: end; justify-content: space-between; gap: var(--s-2); margin-top: auto; padding-top: var(--s-1); }
+.card__buy { display: grid; gap: 2px; min-width: 0; }
+.card__price { font: 600 var(--fs-price)/1.15 var(--body); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
+.card__rev { min-height: 1.4em; font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); } /* reserved even with no count */
+.card__add {
+  position: relative; z-index: 2; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 72px; min-height: var(--tap); padding: 0 var(--s-3); border-radius: var(--radius-card);
+  background: var(--lane); color: var(--sheesham); font: 600 var(--fs-sm)/1 var(--body);
+  transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.card__add:hover { background: color-mix(in oklab, var(--lane) 86%, var(--white)); }
+.card__add:active { transform: scale(.96); }
+.card__sold { position: relative; z-index: 2; font: 400 var(--fs-xs)/1.3 var(--mono); text-transform: uppercase; color: var(--ink-soft); }
+.card.is-sold .card__media { opacity: .75; }
+/* Row form (search results, recently viewed in lists): 72 px thumb, the same words and the same add. */
+.card--row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) 0; border-bottom: 1px solid var(--line-soft); }
+.card--row .card__media { width: 72px; border-radius: 4px; }
+.card--row .card__foot { padding-top: 0; align-items: center; }
+.card--row .card__body { gap: 4px; }
+.card--row .card__price { font-size: var(--fs-base); }
+
+/* ---------- Rails: scroll-snap on phones (1.6 cards per view), arrows from 768 px (lib/rail.js) ---------- */
+.rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--s-3)) / 1.6); gap: var(--s-3);
+  margin: 0; padding: 0 var(--gutter) var(--s-2); list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+@media (min-width: 768px) { .rail { grid-auto-columns: calc((100% - 3 * var(--s-5)) / 3.4); gap: var(--s-5); } }
+@media (min-width: 1100px) { .rail { grid-auto-columns: calc((100% - 3 * var(--s-5)) / 4); } }
+.rail-nav { display: none; gap: var(--s-2); }
+@media (min-width: 768px) { .rail-nav { display: inline-flex; } }
+.rail-nav__btn { display: grid; place-items: center; width: var(--tap); height: var(--tap); border: 1.5px solid var(--ink); border-radius: var(--radius-card); }
+.rail-nav__btn:disabled { opacity: .3; cursor: default; }
+
+/* ---------- Chips (collection chooser, search suggestions): pills are for chips only ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: 0 var(--s-4);
+  border: 1.5px solid var(--line); border-radius: var(--radius-pill); background: var(--white);
+  font: 600 var(--fs-sm)/1 var(--body); color: var(--ink); white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent; /* the pressed fill is the feedback (no grey flash over the pill) */
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"], .chip.is-on { background: var(--haldi); border-color: var(--haldi-ink); }
+.chip[disabled], .chip[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.chip__n { font: 400 var(--fs-xs)/1 var(--body); color: var(--ink-soft); }
+
+/* ---------- Header / bar bag count (the cyan badge, sheesham numeral) ---------- */
+.hdr__count {
+  position: absolute; top: 4px; right: 2px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center;
+  border-radius: var(--radius-pill); background: var(--lane); color: var(--sheesham); font: 600 14px/1 var(--body); font-variant-numeric: tabular-nums;
+}
+.hdr__count[hidden] { display: none; }
+.hdr__count.is-roll { animation: count-roll 240ms var(--ease-out); }
+
+/* ---------- Search overlay (lib/search.js) ---------- */
+.srch { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.srch[hidden] { display: none; }
+.srch__scrim { position: absolute; inset: 0; background: var(--scrim); }
+.srch__panel {
+  position: absolute; inset: 0 0 auto; max-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--chuna); border-bottom: 2px solid transparent; border-image: var(--lane-dash-x) 1;
+  transform: translateY(-8px); opacity: 0; transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+}
+.srch.is-open .srch__panel { transform: none; opacity: 1; }
+.srch__bar { display: flex; align-items: center; gap: var(--s-2); min-height: 64px; padding: var(--s-2) var(--s-2) var(--s-2) var(--gutter); border-bottom: 1px solid var(--line); width: 100%; max-width: 960px; margin-inline: auto; }
+.srch__icon { flex: none; color: var(--ink-soft); }
+.srch__in { flex: 1 1 auto; min-width: 0; min-height: var(--tap); border: 0; background: transparent; font: 400 var(--fs-lg)/1.2 var(--body); outline: none; }
+.srch__in::placeholder { color: var(--ink-soft); }
+.srch__in::-webkit-search-cancel-button { display: none; }
+.srch__bar:focus-within { box-shadow: inset 0 -2px 0 var(--focus); }
+.srch__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: var(--s-4) var(--gutter) 0; width: 100%; max-width: 960px; margin-inline: auto; }
+.srch__chips[hidden] { display: none; }
+.srch__chip { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-4); border: 1.5px solid var(--line); border-radius: var(--radius-pill); background: var(--white); font: 600 var(--fs-sm)/1 var(--body); }
+.srch__chip:hover { border-color: var(--ink); }
+.srch__status { padding: var(--s-3) var(--gutter) 0; width: 100%; max-width: 960px; margin-inline: auto; font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--ink-soft); }
+.srch__scroll { overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom)); }
+.srch__list { margin: 0 auto; padding: 0 var(--gutter); list-style: none; max-width: 960px; }
+@media (min-width: 768px) { .srch__panel { max-height: min(86vh, 820px); } }
+@media (prefers-reduced-motion: reduce) { .srch__panel { transition: none; transform: none; opacity: 1; } }
+
+/* ---------- Accordion (FAQ, details): input-driven, 240 ms grid-rows (§4.9) ---------- */
+.acc { border-top: 1px solid var(--line); }
+.acc__item { border-bottom: 1px solid var(--line); }
+.acc__q { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 56px; padding: var(--s-3) 0; text-align: left; font: 600 var(--fs-base)/1.35 var(--body); cursor: pointer; list-style: none; }
+.acc__q::-webkit-details-marker { display: none; }
+.acc__q::after { content: "+"; flex: none; font: 400 24px/1 var(--body); color: var(--ink-soft); transition: transform var(--t-fast) var(--ease-out); }
+details[open] > .acc__q::after { transform: rotate(45deg); }
+.acc__a { padding: 0 0 var(--s-4); color: var(--ink); max-width: 68ch; }
+
+/* ---------- Chapters (home lanes): a full-width signboard in the chapter's tint, then the lane itself, optionally on a
+   soft wash of the same tint (never a dark section). The board's word is sized so the longest ("ART FORMS") at
+   wdth 125 fills ≤ 92 % of the board at every width; it never wraps. ---------- */
+.chapter { padding-block: var(--section-y); position: relative; }
+.chapter--haldi { --tint: var(--haldi); --tint-ink: var(--haldi-ink); }
+.chapter--mitti { --tint: var(--mitti); --tint-ink: var(--mitti-ink); }
+.chapter--neel { --tint: var(--neel); --tint-ink: var(--neel-ink); }
+.chapter--patta { --tint: var(--patta); --tint-ink: var(--patta-ink); }
+.chapter--wash { background: color-mix(in oklab, var(--tint) 34%, var(--chuna)); }
+.chapter .board { min-height: clamp(104px, 16vw, 232px); margin-bottom: var(--s-5); }
+.chapter .board__word { font-size: clamp(40px, 11.8vw, 164px); }
+/* Phones: each board's word as big as it can be (≤ 64 px, ≤ 15vw) while the word at its widest (wdth 125) fills ≤ 92 % of
+   the board: --fit = 0.92 ÷ (the word's width at wdth 125 per px of font), measured on the built page (round 2). */
+@media (max-width: 767px) {
+  .chapter .board__word { font-size: min(64px, 15vw, calc(var(--fit, .135) * (100vw - 2 * var(--gutter)))); }
+  [data-section="kitchen-lane"] .board__word { --fit: .178; } /* KITCHEN */
+  [data-section="karigars"] .board__word { --fit: .150; }     /* KARIGARS */
+  [data-section="art-forms"] .board__word { --fit: .133; }    /* ART FORMS, the longest */
+  [data-section="gifts"] .board__word { --fit: .265; }        /* GIFTS */
+}
+.chapter__intro { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+.chapter__line { max-width: 34em; }
+.chapter__tools, .shead__tools { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+@media (min-width: 768px) {
+  .chapter .board { margin-bottom: var(--s-6); }
+  .chapter__intro { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-6); margin-bottom: var(--s-7); }
+}
+/* A rail inside a page section: full-bleed on phones, held to the page width on wide screens. */
+.rail--page { max-width: var(--max); margin-inline: auto; }
+.shead__more svg { flex: none; }

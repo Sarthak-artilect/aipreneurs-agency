@@ -1,0 +1,249 @@
+/* Collection 2–4 · sticky chips + Filters (sheet on phones, rail from 1024 px), the grid by series, the trust row. */
+.plp-shop { position: relative; padding-bottom: var(--s-7); }
+
+/* Sticky chips bar: under the header while it shows, at the very top while it is hidden (html.is-hdr-off, set by
+   pages/collection.js). It sticks only inside this section, so it never stacks on Side by Side's band. */
+.plp-bar {
+  position: sticky; top: var(--header-h); z-index: 20; background: var(--cream); border-bottom: 1px solid var(--line);
+  transition: top 300ms var(--ease-out);
+}
+html.is-hdr-off .plp-bar { top: 0; }
+.plp-bar__in { display: flex; align-items: center; gap: var(--s-2); min-height: 60px; }
+.plp-bar__chips { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 4px 3px; margin: -4px -3px; }
+.plp-bar__chips::-webkit-scrollbar { display: none; }
+.plp-chip { flex: none; gap: 5px; padding: 0 11px; font-size: 16px; }
+.plp-chip[data-series] { padding-left: 10px; }
+.plp-chip .num { font-weight: 700; }
+/* Unselected series chips are cream with the series swatch (as the series heads); only the selected chip is ink */
+.plp-bar .plp-chip[data-series] { background: var(--cream); border-color: var(--line-strong); }
+.plp-bar .plp-chip[aria-current="true"] { background: var(--char); border-color: var(--char); color: var(--cream); }
+.plp-chip__sw { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--world); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--char) 12%, transparent); }
+.plp-chip[aria-current="true"] .plp-chip__sw { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cream) 30%, transparent); }
+@media (hover: hover) and (pointer: fine) { .plp-bar .plp-chip[aria-current="false"]:not([aria-disabled]):hover { border-color: var(--char); } }
+.plp-chip[aria-disabled] { opacity: .45; border-style: dashed; cursor: not-allowed; }
+/* Pre-paint state from ?series= (pages/collection.js head) until mount() takes over */
+html[data-plp] .plp-chip[data-plp-chip="all"] { background: var(--cream); color: var(--char); border-color: var(--line-strong); }
+html[data-plp="active"] .plp-chip[data-plp-chip="active"], html[data-plp="ease"] .plp-chip[data-plp-chip="ease"] { background: var(--char); color: var(--cream); border-color: var(--char); }
+.plp-bar__btn {
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: var(--tap); min-height: var(--tap); padding: 0 12px;
+  border: 1.5px solid var(--char); border-radius: var(--radius-pill); background: var(--cream); color: var(--char);
+  font: 700 16px/1 var(--body); white-space: nowrap;
+}
+.plp-bar__btn:hover { background: color-mix(in oklab, var(--char) 6%, transparent); }
+/* Phones under 440 px: the button reads "Filter" with its icon ("& sort" kept for screen readers; a word, not an
+   icon alone, for a 40+ reader), and the chips lose 4 px of side padding, so All 5 · Active 3 · Ease 2 and the button
+   fit whole down to 360 px (measured at 360: chips 231 px in the 242 px left beside the 86 px button; at 390, 231 in
+   272). From 440 px the full label shows. */
+@media (max-width: 439px) {
+  .plp-bar__in { gap: 6px; }
+  .plp-bar__chips { gap: 4px; }
+  .plp-chip { gap: 4px; padding: 0 7px; }
+  .plp-chip[data-series] { padding-left: 6px; }
+  .plp-bar__btn { gap: 5px; padding: 0 11px 0 9px; }
+  .plp-bar__lbl2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .plp-bar__badge { position: absolute; top: -6px; right: -6px; }
+}
+.plp-bar__badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--lime); color: var(--char); font-size: var(--fs-xs); }
+.plp-bar__badge[hidden] { display: none; }
+.plp-bar__clear, .plp-sort { display: none; }
+/* Phones: the count is shown by the filter line below; here it stays the live region, visually hidden */
+.plp-bar__count { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Phones: what is showing while a sheet filter is on, each filter one tap away (44 px targets, 14 px text) */
+.plp-on { border-top: 1px solid var(--line); background: var(--cream); }
+.plp-on[hidden] { display: none; }
+.plp-on__in { display: flex; align-items: flex-start; gap: var(--s-2); min-height: var(--tap); }
+/* the count and Clear all stay level with the first row of tags (48 px line) when the tags wrap */
+.plp-on__n { flex: none; height: var(--tap); font: 400 var(--fs-xs)/var(--tap) var(--body); white-space: nowrap; color: var(--ink-soft); }
+.plp-on__n .num { color: var(--char); font-weight: 700; }
+/* the tags sit between the count and Clear all, which never leave the line, and wrap to a second row instead of
+   scrolling out of sight: every tag and its × stays on screen as a 48 px target (fix round 3; at 360 a scrolled line
+   cut "Size 11 ×" by 12 px and two colours by 55). Under 400 px the count reads "1 of 5" (the bar's live region still
+   says "Showing 1 of 5 styles"), so two tags fit one row down to 360 px */
+.plp-on__tags { display: flex; flex-wrap: wrap; column-gap: 4px; flex: 1 1 auto; min-width: 0; padding: 0 2px; }
+@media (max-width: 399px) {
+  .plp-on__w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.plp-on__tag:disabled { cursor: not-allowed; }
+/* held (removing it would empty the grid): dashed like its option in the sheet, no × */
+.plp-on__tag:disabled .plp-on__pill { background: var(--cream); outline: 1.5px dashed var(--char); outline-offset: -1.5px; }
+.plp-on__tag { flex: none; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; color: var(--char); }
+.plp-on__pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: var(--radius-pill); background: var(--stone); font: 700 var(--fs-xs)/1.2 var(--body); }
+.plp-on__tag:hover .plp-on__pill { background: color-mix(in oklab, var(--stone) 90%, var(--char)); }
+.plp-on__tag:focus-visible { outline: none; }
+.plp-on__tag:focus-visible .plp-on__pill { outline: 3px solid var(--focus); outline-offset: 2px; }
+.plp-on__clear { flex: none; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 2px; font: 700 var(--fs-xs)/1 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Empty state (a safety net: every tap that would empty the grid is disabled before it is made) */
+.plp-empty { display: grid; justify-items: start; gap: var(--s-3); margin-bottom: var(--s-5); padding: var(--s-5); border-radius: var(--radius-card); background: var(--stone); }
+.plp-empty__t { font: 700 var(--fs-lg)/1.3 var(--body); }
+
+/* Grid: 2 columns on phones, 3 from 768 px. Items carry an explicit `order` (featured or sorted). */
+.plp-body { padding-top: var(--s-3); }
+.plp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); margin: 0; padding: 0; list-style: none; }
+.plp-item { min-width: 0; }
+/* The card reads name, price, rating, then the type and differentiator (lib/card.js, the same order on every page;
+   CRO-SPEC §5 map): the price and the rating of the first two cards land inside the first phone screen. */
+.plp-item[hidden], .plp-sh[hidden], .plp-tile[hidden] { display: none; }
+html[data-plp="active"] .plp-grid > [data-group="ease"], html[data-plp="ease"] .plp-grid > [data-group="active"] { display: none; }
+
+/* Series heads (Featured view only) */
+.plp-sh { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-3); margin-bottom: calc(-1 * var(--s-3)); }
+.plp-sh__h { display: inline-flex; align-items: center; gap: var(--s-2); font: 700 22px/1.1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; }
+.plp-sh__h::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--world); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--char) 12%, transparent); }
+.plp-sh__m { font: 400 var(--fs-sm)/1.35 var(--body); color: var(--ink-soft); }
+.plp-sh__line { display: none; }
+.plp-sh[data-group="ease"] { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.plp-grid > .plp-sh.is-first, html[data-plp="ease"] .plp-sh[data-group="ease"] { padding-top: 0; border-top: 0; }
+
+/* Trust row: after the first row of whatever is showing (order set by mount; these are the pre-JS values) */
+.plp-trust { grid-column: 1 / -1; order: 35; margin-block: calc(-1 * var(--s-2)); }
+html[data-plp="ease"] .plp-trust { order: 85; }
+/* One button (opens "Our promises"): the strip itself is the target; text stays left-aligned body text */
+.plp-trust__l { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, .8fr); width: 100%; margin: 0; padding: 0; background: var(--stone); border-radius: var(--radius-card); overflow: hidden; color: var(--char); text-align: left; transition: background-color var(--t-fast) var(--ease-out); }
+.plp-trust__l:active { background: color-mix(in oklab, var(--stone) 88%, var(--char)); }
+@media (hover: hover) and (pointer: fine) { .plp-trust__l:hover { background: color-mix(in oklab, var(--stone) 94%, var(--char)); } }
+.plp-trust__i { display: grid; gap: 6px; align-content: start; padding: var(--s-3) 10px; }
+.plp-trust__more { display: inline-block; vertical-align: -3px; margin-left: 1px; color: var(--slate); }
+.plp-trust__more svg { width: 16px; height: 16px; }
+.plp-trust__i + .plp-trust__i { border-left: 1px solid var(--line); }
+.plp-trust__ic { width: 22px; height: 22px; color: var(--slate); }
+.plp-trust__ic svg { width: 22px; height: 22px; }
+.plp-trust__t { display: grid; gap: 1px; font: 700 var(--fs-sm)/1.25 var(--body); }
+.plp-trust__d { font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); }
+
+/* "Active or Ease?" tiles (a jump to Side by Side). Phones: card-sized, the two series grounds as halves. */
+.plp-tile { align-self: start; min-width: 0; }
+.plp-tile__a { display: block; color: var(--char); border-radius: var(--radius-card); transition: transform 120ms var(--ease-out); }
+.plp-tile__a:active { transform: scale(.98); }
+.plp-tile--phone .plp-tile__a { display: grid; grid-template-rows: 1fr auto 1fr; aspect-ratio: 4 / 5; overflow: hidden; }
+.plp-tile__half { display: grid; align-content: center; gap: 2px; padding: var(--s-3); background: var(--world); }
+.plp-tile__s { font: 700 22px/1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; }
+.plp-tile__f { font: 600 var(--fs-sm)/1.3 var(--body); }
+.plp-tile__f .num { font-weight: 700; }
+.plp-tile__q { display: grid; gap: 2px; padding: 10px var(--s-3); background: var(--cream); font: 700 var(--fs-base)/1.2 var(--body); }
+.plp-tile__go { font: 600 var(--fs-sm)/1.3 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: 0.2em; }
+.plp-tile__go .arrow { text-decoration: none; display: inline-block; }
+.plp-tile--wide { display: none; }
+/* Desktop and tablets: the Ease row's third cell, on ember (char text only, ≥ 17 px) */
+.plp-tile--wide .plp-tile__a { display: grid; align-content: end; gap: var(--s-2); aspect-ratio: 4 / 5; padding: var(--s-5); background: var(--world); }
+.plp-tile__name { font: 700 clamp(36px, 3.4vw, 52px)/1 var(--display); font-stretch: 112%; letter-spacing: -0.02em; }
+.plp-tile__line { font: 400 var(--fs-lg)/1.35 var(--body); }
+.plp-tile__meta { font: 600 var(--fs-base)/1.35 var(--body); }
+.plp-tile__cta { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); margin-top: var(--s-3); padding: 0 var(--s-5); border-radius: var(--radius-pill); background: var(--cream); font: 700 var(--fs-base)/1.1 var(--body); }
+@media (hover: hover) and (pointer: fine) { .plp-tile--wide .plp-tile__a:hover .plp-tile__cta { text-decoration: underline; text-underline-offset: 0.2em; } }
+
+/* Coming soon (never a shop link) */
+.plp-soon { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: var(--s-6); font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink-soft); }
+.plp-soon__b { min-height: var(--tap); padding: 0 var(--s-4); border-radius: var(--radius-pill); border: 1.5px solid var(--line-strong); font: 700 var(--fs-sm)/1 var(--body); color: var(--char); }
+.plp-soon__b:hover { border-color: var(--char); }
+
+/* ---------------- Filters: a bottom sheet on phones (components.css .sheet), the side rail from 1024 px ---------------- */
+.plp-sheet .sheet__panel { padding-bottom: 0; }
+.plp-f { display: grid; gap: var(--s-5); padding: var(--s-2) 0 var(--s-5); }
+.plp-f__g { border: 0; margin: 0; padding: 0; min-width: 0; }
+.plp-f__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); padding: 0; margin-bottom: var(--s-2); font: 700 var(--fs-base)/1.3 var(--body); }
+.plp-f__hint { font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); }
+.plp-f__opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.plp-opt {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 14px;
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--cream); color: var(--char);
+  font: 600 16px/1.15 var(--body); cursor: pointer; user-select: none;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.plp-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.plp-opt:hover { border-color: var(--char); }
+.plp-opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.plp-opt:has(input:checked) { background: var(--char); border-color: var(--char); color: var(--cream); }
+.plp-opt__n { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-soft); }
+.plp-opt:has(input:checked) .plp-opt__n, .plp-opt:has(input:checked) .plp-opt__s { color: color-mix(in oklab, var(--cream) 80%, transparent); }
+.plp-opt__s { font-weight: 400; color: var(--ink-soft); }
+.plp-opt.is-off { opacity: .45; border-style: dashed; cursor: not-allowed; }
+.plp-opt.is-off .plp-opt__t { text-decoration: line-through; }
+/* Ticked but held: unticking it would leave no style (untick another filter first). Still filled (it is ticked), a
+   shade softer, with a dashed char border whose gaps show the page (background-clip), so the dashes read; this rule
+   beats the ticked one. Its group says why in one 14 px line. */
+.plp-opt.is-held:has(input:checked) { cursor: not-allowed; border: 2px dashed var(--char); background: color-mix(in oklab, var(--char) 74%, var(--cream)); background-clip: padding-box; }
+/* A ticked option drops its count (it is already in the grid; a count says what a tap would add) */
+.plp-opt:has(input:checked) .plp-opt__n { display: none; }
+.plp-f__held { margin-top: var(--s-2); font: 400 var(--fs-xs)/1.3 var(--body); color: var(--ink-soft); }
+.plp-f__held[hidden] { display: none; }
+.plp-f__opts--col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plp-opt--sw { padding-left: 6px; }
+.plp-opt__sw { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: var(--world); }
+.plp-opt__sw img { position: absolute; left: 50%; top: 50%; width: 200%; max-width: none; height: auto; translate: -50% -56%; }
+.plp-f__opts--size { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.plp-f__opts--size .plp-opt { flex-direction: column; justify-content: center; gap: 0; min-height: 56px; padding: 4px 0; border-radius: var(--radius-sm); }
+.plp-f__opts--size .plp-opt__t { font-size: var(--fs-base); }
+.plp-f__foot {
+  position: sticky; bottom: 0; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2);
+  margin: 0 calc(-1 * var(--gutter)); padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
+  background: var(--cream); border-top: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .plp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
+  .plp-trust { order: 45; }
+  html[data-plp="ease"] .plp-trust { order: 95; }
+  .plp-tile--phone { display: none; }
+  .plp-tile--wide { display: block; }
+  .plp-sh__line { display: inline; }
+}
+
+@media (min-width: 1024px) {
+  .plp-shop { padding-bottom: var(--s-8); }
+  .plp-bar__in { min-height: 64px; gap: var(--s-4); }
+  .plp-chip { padding: 0 var(--s-4); font-size: var(--fs-base); }
+  .plp-bar__btn { display: none; }
+  .plp-bar__count { position: static; display: block; width: auto; height: auto; margin-left: auto; overflow: visible; clip: auto; font: 400 var(--fs-base)/1.3 var(--body); color: var(--ink-soft); }
+  .plp-on, .plp-on[hidden] { display: none; }
+  /* Sort: one capsule select beside the count ("Sort: Featured"), never a filled button (one filled chip: the series) */
+  .plp-sort { position: relative; display: inline-flex; align-items: center; flex: none; min-height: var(--tap); border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--cream); cursor: pointer; }
+  .plp-sort:hover { border-color: var(--char); }
+  .plp-sort:has(select:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .plp-sort__k { padding-left: var(--s-4); font: 400 var(--fs-base)/1 var(--body); color: var(--ink-soft); pointer-events: none; }
+  .plp-sort__sel { appearance: none; -webkit-appearance: none; min-height: 45px; margin: 0; padding: 0 40px 0 6px; border: 0; border-radius: var(--radius-pill); background: transparent; font: 700 var(--fs-base)/1 var(--body); color: var(--char); cursor: pointer; }
+  .plp-sort__sel:focus-visible { outline: none; box-shadow: none; }
+  .plp-sort__caret { position: absolute; right: 14px; top: 50%; translate: 0 -50%; pointer-events: none; }
+  .plp-f__g--sort { display: none; } /* the rail starts at Colour; sort lives in the bar */
+  .plp-bar__count .num { color: var(--char); font-weight: 700; }
+  .plp-bar__clear { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-2); font: 700 var(--fs-base)/1 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: 0.2em; }
+  .plp-bar__clear[hidden] { display: none; }
+  .plp-body { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: var(--s-7); align-items: start; padding-top: var(--s-5); }
+  .plp-main { grid-column: 2; min-width: 0; }
+  /* The rail: the same form, static (no dialog); it sticks under the chips bar */
+  /* Static (not sticky): the grid is taller than the rail, so the rail never needs an inner scroll */
+  .plp-sheet, .plp-sheet[hidden] { display: block !important; position: relative; inset: auto; z-index: 1; grid-column: 1; grid-row: 1; }
+  .plp-sheet .sheet__scrim, .plp-sheet .sheet__top, .plp-sheet .plp-f__foot { display: none; }
+  .plp-sheet .sheet__panel { position: static; transform: none; max-height: none; overflow: visible; padding: 0; background: none; border-radius: 0; }
+  .plp-f { padding: 0 4px 0 0; gap: var(--s-5); }
+  .plp-f__h { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .06em; }
+  .plp-f__hint { flex-basis: 100%; text-transform: none; letter-spacing: 0; }
+  .plp-f__dot { display: none; }
+  .plp-f__opts--col { grid-template-columns: 1fr; gap: 6px; }
+  .plp-f__opts--col .plp-opt { border-radius: var(--radius-pill); }
+  .plp-f__opts--size { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plp-grid { gap: var(--s-7) var(--s-5); }
+  /* Square photos on desktop (the pair sits in the middle 35–70 % of each 4:5 frame; only ground is cropped), so the
+     first row's names and prices sit inside a 1440 × 900 screen */
+  .plp-grid .card__media, .plp-tile--wide .plp-tile__a { aspect-ratio: 1 / 1; }
+  .plp-sh { gap: 4px; margin-bottom: calc(-1 * var(--s-4)); }
+  .plp-sh__h { font-size: clamp(28px, 2.4vw, 36px); }
+  .plp-sh__h::before { width: 18px; height: 18px; }
+  .plp-sh__m { font-size: var(--fs-base); }
+  .plp-sh[data-group="ease"] { padding-top: var(--s-6); }
+  .plp-trust { margin-block: calc(-1 * var(--s-3)); }
+  .plp-trust__l { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plp-trust__i { grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: center; padding: var(--s-4) var(--s-5); }
+  .plp-trust__t { font-size: var(--fs-base); }
+  .plp-trust__d { font-size: var(--fs-sm); }
+}
+/* Short laptop screens (1366 × 768, 1440 × 760): wider photos, so the first row's names and prices stay in the first screen */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .plp-grid .card__media, .plp-tile--wide .plp-tile__a { aspect-ratio: 5 / 4; }
+  .plp-tile--wide .plp-tile__a { padding: var(--s-4) var(--s-5); gap: var(--s-1); }
+  .plp-tile--wide .plp-tile__name { font-size: clamp(30px, 2.6vw, 40px); }
+  .plp-tile--wide .plp-tile__cta { margin-top: var(--s-1); }
+}
+@media (prefers-reduced-motion: reduce) { .plp-bar { transition: none !important; } }

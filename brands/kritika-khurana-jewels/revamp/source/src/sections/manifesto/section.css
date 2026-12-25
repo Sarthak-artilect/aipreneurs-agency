@@ -1,0 +1,14 @@
+/* Pinned to Luna; overlaps the end of the hero pin, fading in from transparent so the eclipse flows into it. */
+.manifesto { z-index: 1; margin-top: -28svh; padding-top: 15svh; color: var(--ink);
+  background: linear-gradient(to bottom, transparent, var(--bg) 14svh);
+  pointer-events: none; } /* the transparent top overlaps the hero CTAs; let taps through to them */
+.manifesto__inner { pointer-events: auto; }
+@media (min-width: 900px) { .manifesto { margin-top: -40svh; padding-top: 20svh; } }
+/* Reduced motion: the hero has no runway, so the manifesto must not be pulled up over the title. */
+.hero.is-static + .manifesto { margin-top: 0; padding-top: clamp(64px, 12vw, 120px); background: var(--bg); }
+.manifesto__inner { display: grid; justify-items: center; text-align: center; gap: var(--s-6); }
+.manifesto__mark { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #f6d58c, var(--sol-gold) 55%, var(--sol-ember)); box-shadow: inset -14px 0 0 0 var(--bg); transition: box-shadow var(--t-slow) var(--ease-out); }
+[data-sky="luna"] .manifesto__mark { background: var(--luna-silver); box-shadow: inset -30px 0 0 0 var(--bg), 0 0 18px -4px var(--luna-silver); }
+.manifesto__quote { max-width: 100%; }
+.manifesto__text { max-width: 19em; margin-inline: auto; font-family: var(--display); font-style: italic; font-weight: 400; font-variation-settings: "opsz" 72; font-size: clamp(28px, 3.4vw + 12px, 64px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.manifesto__by { margin-top: var(--s-6); font-size: var(--fs-mono-xs); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }

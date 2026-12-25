@@ -1,0 +1,70 @@
+/* Collection §1 header. Phone budget (CRO-SPEC §5): 88–248 px for breadcrumb + H1 + count + line.
+   The line word sits in a fixed box (two lines under 1024 px, one from 1024) sized to the widest line. */
+.colhead { padding: var(--s-2) 0 var(--s-2); }
+.colhead__in { display: grid; gap: 2px; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); }
+.crumbs li { display: flex; align-items: center; min-height: 24px; }
+.crumbs li + li::before { content: "/"; margin: 0 8px; color: var(--ink-soft); }
+.crumbs a { color: var(--ink); }
+.crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+
+/* The title block: "For Her:" then the line word, big (DESIGN-DIRECTION §4.5, the Wardrobe Switch is the first screen's
+   event). --w-fs = the line word's size: 56 px at 390 (clamp(44px, 14.36vw, 120px)) in a fixed two-line box under
+   1024 px ("T-shirt / PJs" at wdth 150 is 6.2 em, fits 358 px); one line from 1024 px ("T-shirt PJs" is 9.8 em). */
+.colhead__title { position: relative; --pre-fs: 22px; --w-fs: clamp(44px, 14.36vw, 120px); --w-lines: 2; --w-lh: .96; }
+.colhead__h1 { position: relative; z-index: 1; display: grid; font-family: var(--display); color: var(--ink); margin-top: 2px; }
+.colhead__pre {
+  justify-self: start; font-size: var(--pre-fs); line-height: 1.1; font-variation-settings: "wdth" 92, "wght" 640; color: var(--angel-deep);
+}
+.colhead__word {
+  display: block; height: calc(var(--w-fs) * var(--w-lh) * var(--w-lines) + .12em); overflow: hidden; contain: layout paint;
+  font-size: var(--w-fs); line-height: var(--w-lh); letter-spacing: -0.015em; perspective: 600px;
+  font-variation-settings: "wdth" 92, "wght" 760;
+}
+.colhead__word .lm { display: grid; }
+.colhead__word .lm > * { grid-area: 1 / 1; }
+.colhead__word .lw { display: inline-block; white-space: nowrap; }
+.colhead__word .k-l { display: inline-block; transform-origin: 50% 100%; }
+/* SLEEP / SLAY behind the H1: decorative (aria-hidden), the line word's size, Angel pink at low contrast, at the right of
+   the word box (last line; first line beside "All" / "Printed" under 1024 px); it follows the line's mode (lineMorph on a
+   tap / the first-visit preview). Its layout box never moves (left: 100%, fixed top): the right alignment and the row
+   are transforms on the inner span, so the SLEEP ↔ SLAY width change and the row change are not layout shifts (CLS). */
+.colhead__ghost {
+  position: absolute; z-index: 0; left: 100%; width: 0; bottom: .06em; pointer-events: none; user-select: none;
+  font-family: var(--display); font-size: var(--w-fs); line-height: var(--w-lh); letter-spacing: .02em;
+  color: color-mix(in oklab, var(--angel) 22%, transparent); perspective: 600px; --gy: 0px;
+}
+.colhead__ghost-in { display: block; width: max-content; transform: translate(-100%, var(--gy)); }
+.colhead__ghost-w { display: block; white-space: nowrap; }
+.colhead__ghost-w .k-l { display: inline-block; transform-origin: 50% 100%; }
+.colhead__ghost-w .lm { display: grid; }
+.colhead__ghost-w .lm > * { grid-area: 1 / 1; white-space: nowrap; }
+.colhead__ghost-w .lw { display: inline-block; }
+.colhead__more { font-weight: 700; color: var(--angel-deep); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; display: inline-block; min-height: 24px; }
+.colhead__facts { display: grid; gap: 2px; margin-top: 2px; }
+.colhead__count { font: 700 var(--fs-base)/1.3 var(--body); }
+.colhead__note { color: var(--ink); max-width: 62ch; min-height: 2.9em; }
+
+@media (min-width: 768px) {
+  .colhead { padding: var(--s-5) 0 var(--s-3); }
+  .colhead__in { gap: var(--s-1); }
+  .colhead__title { --pre-fs: clamp(26px, 2.4vw, 36px); }
+  .colhead__facts { grid-template-columns: minmax(14em, auto) minmax(0, 1fr); align-items: baseline; column-gap: var(--s-5); margin-top: var(--s-1); }
+  .colhead__note { min-height: 0; }
+}
+/* Fix round 3: the ghost never overlaps the line word. Under 1024 px it is smaller (right-aligned on its row, so it clears
+   "PJs" / "Satin" / "Velvet" on the free second line); from 1024 px the title is two lanes: the word in column 1 (capped
+   at wdth 120 in col-head's mount), the ghost alone in column 2, a fixed width so the SLEEP ↔ SLAY change never moves
+   the word (no layout shift). */
+@media (max-width: 1023px) {
+  .colhead__ghost { font-size: clamp(36px, 10vw, 64px); }
+  .colhead__title[data-gr="top"] .colhead__ghost { --gy: calc(var(--w-fs) * (var(--w-lh) + .2) * -1); }
+}
+@media (min-width: 1024px) {
+  .colhead__title { --w-fs: clamp(56px, 8.6vw, 112px); --w-lines: 1; --w-lh: 1; --lane: calc(var(--w-fs) * 2.75);
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--lane); align-items: end; }
+  .colhead__h1 { grid-column: 1; grid-row: 1; }
+  .colhead__ghost { position: relative; grid-column: 2; grid-row: 1; left: auto; bottom: auto; width: 100%; align-self: end; margin-bottom: .06em; font-size: calc(var(--w-fs) * .62); }
+  .colhead__ghost-in { margin-left: auto; transform: none; }
+}
+.nowrap { white-space: nowrap; }

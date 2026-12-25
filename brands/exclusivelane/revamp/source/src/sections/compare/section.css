@@ -1,0 +1,31 @@
+/* Side by side: a real table. Phone: the six columns swipe under a sticky row-label column; wide: the whole table. */
+.cmp { background: color-mix(in oklab, var(--haldi) 22%, var(--chuna)); }
+.cmp.section { padding-bottom: var(--s-8); } /* 64 px: the band ends close under the + Add row */
+.cmp__wrap { position: relative; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline-start: calc(var(--gutter) + 108px); padding: 0 var(--gutter) var(--s-2) 0; scrollbar-width: thin; }
+.cmp__wrap:focus-visible { outline-offset: -2px; }
+.cmp__t { border-collapse: separate; border-spacing: 0; font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink); }
+.cmp__t th, .cmp__t td { padding: var(--s-3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cmp__t tbody th, .cmp__t tfoot th, .cmp__corner {
+  position: sticky; left: 0; z-index: 1; width: calc(var(--gutter) + 108px); min-width: calc(var(--gutter) + 108px); padding-left: var(--gutter);
+  background: color-mix(in oklab, var(--haldi) 22%, var(--chuna)); font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft);
+}
+.cmp__col, .cmp__t td { min-width: 158px; width: 158px; scroll-snap-align: start; }
+.cmp__t thead th, .cmp__t thead td { border-bottom: 1px solid var(--ink); }
+.cmp__t tfoot th, .cmp__t tfoot td { border-bottom: 0; }
+.cmp__prod { display: grid; gap: var(--s-2); color: var(--ink); font: 600 var(--fs-sm)/1.3 var(--body); }
+.cmp__prod:hover .cmp__name { text-decoration: underline; text-underline-offset: .2em; }
+.cmp__nw { white-space: nowrap; }
+.cmp__pic { display: block; width: 88px; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-card); background: var(--jute); }
+.cmp__pic img { width: 100%; height: 100%; object-fit: cover; }
+.cmp__pic.is-white img { mix-blend-mode: multiply; }
+.cmp__price { font: 600 var(--fs-price)/1.2 var(--body); font-variant-numeric: tabular-nums lining-nums; }
+.cmp__add { width: 100%; padding-inline: var(--s-2); }
+.cmp__hint { font: 400 var(--fs-xs)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .03em; color: var(--ink-soft); }
+@media (min-width: 1100px) {
+  .cmp__wrap { max-width: var(--max); margin-inline: auto; padding: 0 var(--gutter) var(--s-2); overflow: visible; }
+  .cmp__t { width: 100%; table-layout: fixed; }
+  .cmp__t tbody th, .cmp__t tfoot th, .cmp__corner { position: static; width: 150px; min-width: 0; padding-left: 0; }
+  .cmp__col, .cmp__t td { width: auto; min-width: 0; }
+  .cmp__pic { width: 120px; }
+  .cmp__hint { display: none; }
+}

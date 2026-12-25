@@ -1,0 +1,285 @@
+{
+  "stylesheets": [
+    "https://kritikakhuranajewels.in/cdn/shop/t/2/assets/theme.css?v=159064326163571637561783418135"
+  ],
+  "css_bytes": 169799,
+  "color_vars": {
+    "--page-background": "",
+    "--on-sale-badge-background": "227 44 43",
+    "--sold-out-badge-background": "239 239 239",
+    "--custom-badge-background": "28 28 28",
+    "--star-color": "28 28 28",
+    "--success-background": "212 227 203",
+    "--warning-background": "253 241 224",
+    "--error-background": "243 204 204",
+    "--modal-scheme-background": "232 224 213",
+    "--modal-scheme-background-gradient": "",
+    "--modal-scheme-text-color": "28 28 28",
+    "--accent": "28 28 28",
+    "--text-color": "28 28 28",
+    "--background": "232 224 213 / 1.0",
+    "--background-without-opacity": "232 224 213",
+    "--background-gradient": "",
+    "--border-color": "201 195 185",
+    "--button-background": "28 28 28",
+    "--button-text-color": "255 255 255",
+    "--circle-button-background": "255 255 255",
+    "--circle-button-text-color": "28 28 28",
+    "--header-transparent-header-text-color": "255 255 255",
+    "--header-separation-border-color": "28 28 28 / 0.15",
+    "--initial-background-position": "var(--transform-origin-end)",
+    "--hover-background-position": "var(--transform-origin-start)",
+    "--banner-background": "var(--error-background)",
+    "--banner-color": "var(--error-text)",
+    "--branding-background": "24 119 242",
+    "--branding-color": "255 255 255",
+    "--swatch-disabled-strike-color": "rgb(var(--border-color))",
+    "--tooltip-text-color": "var(--text-color)",
+    "--tooltip-background": "var(--background)",
+    "--shopify-account-color-background": "rgb(var(--modal-scheme-background))",
+    "--shopify-account-color-text": "rgb(var(--modal-scheme-text-color))",
+    "--shopify-account-signed-in-avatar-color-background": "rgb(var(--text-color))",
+    "--shopify-account-signed-in-avatar-color-text": "rgb(from rgb(var(--text-color)) calc(255 - r) calc(255 - g) calc(255 - b) )"
+  },
+  "font_vars": {
+    "--heading-font-family": "\"Instrument Sans\", sans-serif",
+    "--heading-font-weight": "400",
+    "--heading-font-style": "normal",
+    "--text-font-family": "Nunito, sans-serif",
+    "--text-font-weight": "400",
+    "--text-font-style": "normal",
+    "--button-font": "var(--text-font-style) var(--text-font-weight) var(--text-sm) / 1.65 var(--text-font-family)",
+    "--announcement-bar-font-size": "0.625rem",
+    "--shopify-account-font-heading": "var(--heading-font-family)",
+    "--shopify-account-font-heading-weight": "var(--heading-font-weight)",
+    "--shopify-account-font-body": "var(--text-font-family)",
+    "--shopify-account-font-body-weight": "var(--text-font-weight)"
+  },
+  "spacing_vars": {
+    "--section-vertical-spacing": "2.5rem",
+    "--section-vertical-spacing-tight": "2.5rem",
+    "--section-stack-gap": "2.25rem",
+    "--section-stack-gap-tight": "2.25rem",
+    "--form-gap": "1.25rem",
+    "--fieldset-gap": "1rem",
+    "--form-control-gap": "0.625rem",
+    "--checkbox-control-gap": "0.75rem",
+    "--input-padding-block": "0.65rem",
+    "--input-padding-inline": "0.8rem",
+    "--heading-letter-spacing": "0.18em",
+    "--text-letter-spacing": "0.0em",
+    "--button-letter-spacing": "0.18em",
+    "--header-padding-block": "1rem",
+    "--product-list-horizontal-spacing-factor": "1",
+    "--product-list-vertical-spacing-factor": "1",
+    "--collection-list-gap": "1.5rem",
+    "--blog-post-list-column-gap": "1.875rem",
+    "--blog-post-list-row-gap": "var(--section-stack-gap)",
+    "--content-over-media-gap": "1.25rem",
+    "--content-over-media-calculated-row-gap": "var(--content-over-media-row-gap, var(--content-over-media-gap))",
+    "--content-over-media-calculated-column-gap": "var(--content-over-media-column-gap, var(--content-over-media-gap))",
+    "--modal-header-padding-block": ".875rem",
+    "--modal-header-padding-inline": "1.25rem",
+    "--modal-body-padding-block": "1.25rem",
+    "--modal-body-padding-inline": "1.25rem",
+    "--drawer-header-padding-block": "1rem",
+    "--drawer-header-padding-inline": "1.25rem",
+    "--drawer-body-padding-block": "1.25rem",
+    "--drawer-body-padding-inline": "1.25rem",
+    "--drawer-footer-padding-block": "1rem",
+    "--drawer-footer-padding-inline": "1.25rem",
+    "--popover-header-padding-block": ".875rem",
+    "--popover-header-padding-inline": "1.25rem",
+    "--popover-body-padding-block": "1.25rem",
+    "--popover-body-padding-inline": "1.25rem",
+    "--switch-padding": ".1875rem",
+    "--product-list-default-row-gap": "2.1875rem",
+    "--product-list-default-column-gap": ".625rem",
+    "--product-list-calculated-row-gap": "clamp(var(--section-vertical-spacing) / 4, var(--product-list-default-row-gap) * var(--product-list-vertical-spacing-factor, 1), var(--section-vertical-spacing) * 2)",
+    "--product-list-calculated-column-gap": "clamp(var(--container-gutter) / 4, var(--product-list-default-column-gap) * var(--product-list-horizontal-spacing-factor, 1), var(--container-gutter) * 2)",
+    "--product-info-gap": "1.25rem",
+    "--table-cell-padding-block": ".75rem",
+    "--table-cell-padding-inline": ".5rem",
+    "--table-foot-cell-padding-block": ".75rem",
+    "--table-foot-cell-padding-inline": ".5rem",
+    "--swatch-disabled-margin": "0",
+    "--swatch-padding": "calc(var(--input-padding-block) - var(--swatch-border-size) * 2) .875rem",
+    "--social-media-list-gap": ".75rem",
+    "--article-wrapper-padding-inline": "0px",
+    "--collection-gap": "2rem",
+    "--mega-menu-gap": "2.5rem",
+    "--mega-menu-linklist-gap": "2.5rem",
+    "--mega-menu-promo-gap": "2rem",
+    "--header-linklist-padding-block": "1rem",
+    "--image-with-text-gap": "2.5rem",
+    "--content-padding": "calc((100vh - var(--image-height) - var(--sticky-area-height)) / 2)",
+    "--multiple-media-with-text-gap": "2rem",
+    "--product-gap": "0px",
+    "--product-gallery-gap": "1.5rem",
+    "--product-gallery-thumbnail-list-gap": "1rem .5rem",
+    "--slideshow-controls-spacing": "var(--container-gutter)",
+    "--content-over-media-row-gap": "4rem",
+    "--section-vertical-spacing-block-start-compensation": "1.5625rem",
+    "--section-vertical-spacing-override": "calc(var(--section-vertical-spacing) + 20px)",
+    "--text-with-icons-column-gap": "1.5rem",
+    "--text-with-icons-row-gap": "2rem"
+  },
+  "radius_vars": {
+    "--button-border-radius": "0.0rem",
+    "--input-border-radius": "0.0rem",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--button-border-radius)",
+    "--shopify-account-radius-button": "var(--button-border-radius)",
+    "--shopify-account-radius-input": "var(--input-border-radius)",
+    "--shopify-account-radius-dialog": "0"
+  },
+  "button_vars": {
+    "--button-font": "var(--text-font-style) var(--text-font-weight) var(--text-sm) / 1.65 var(--text-font-family)",
+    "--button-text-transform": "uppercase",
+    "--button-letter-spacing": "0.18em",
+    "--button-border-radius": "0.0rem",
+    "--button-background": "28 28 28",
+    "--button-text-color": "255 255 255",
+    "--circle-button-background": "255 255 255",
+    "--circle-button-text-color": "28 28 28",
+    "--button-transition": "is(.button,.shopify-challenge__button,.shopify-payment-button__button--unbranded):not([disabled]):hover",
+    "--shopify-accelerated-checkout-button-block-size": "44px",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--button-border-radius)",
+    "--shopify-accelerated-checkout-button-box-shadow": "none",
+    "--circle-button-size": "2.75rem",
+    "--shopify-account-radius-button": "var(--button-border-radius)"
+  },
+  "font_faces": [
+    "Instrument Sans",
+    "Nunito"
+  ],
+  "font_families_used": [
+    [
+      "Nunito",
+      4
+    ],
+    [
+      "var(--heading-font-family)",
+      4
+    ],
+    [
+      "\"Instrument Sans\"",
+      2
+    ],
+    [
+      "\"Instrument Sans\", sans-serif",
+      1
+    ],
+    [
+      "Nunito, sans-serif",
+      1
+    ],
+    [
+      "ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace",
+      1
+    ],
+    [
+      "inherit",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#000",
+      7
+    ],
+    [
+      "#fff",
+      6
+    ],
+    [
+      "#e9eef3",
+      1
+    ],
+    [
+      "#25d366",
+      1
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      ".625rem",
+      6
+    ],
+    [
+      ".6875rem",
+      5
+    ],
+    [
+      "var(--text-sm)",
+      5
+    ],
+    [
+      "var(--text-xs)",
+      4
+    ],
+    [
+      "var(--text-base)",
+      4
+    ],
+    [
+      "var(--text-h6)",
+      3
+    ],
+    [
+      "var(--text-h4)",
+      3
+    ],
+    [
+      "16px",
+      2
+    ],
+    [
+      "var(--text-lg)",
+      2
+    ],
+    [
+      "var(--text-h1)",
+      2
+    ],
+    [
+      "var(--text-h2)",
+      2
+    ],
+    [
+      "var(--text-h3)",
+      2
+    ],
+    [
+      "var(--text-h5)",
+      2
+    ],
+    [
+      "0.625rem",
+      1
+    ],
+    [
+      "0.6875rem",
+      1
+    ],
+    [
+      "32px",
+      1
+    ],
+    [
+      "18px",
+      1
+    ],
+    [
+      "26px",
+      1
+    ],
+    [
+      "14px",
+      1
+    ],
+    [
+      "1em",
+      1
+    ]
+  ]
+}

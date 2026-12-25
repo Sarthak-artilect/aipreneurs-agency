@@ -1,0 +1,29 @@
+/* have a clean day! (§4.8): kinetic words, then four label-foot bands resting stacked, the CTA and trust line on them,
+   and the footer wave straight after (no gap: the wave's ground is the last band's lilac). */
+.close.section { padding-bottom: 0; overflow: hidden; }
+.close__in { display: grid; justify-items: start; }
+.close__h { font-size: clamp(60px, 16.5vw, 190px); line-height: 0.9; margin: 0; }
+.close__w {
+  display: inline-block; contain: layout paint; padding: 0.04em 0.04em 0.12em;
+  font-family: var(--kinetic); letter-spacing: -0.035em; color: var(--ink);
+  font-variation-settings: "wdth" 100, "wght" 800, "opsz" 96;
+}
+.close__w > span { display: block; }
+@media (min-width: 768px) { .close__h { font-size: clamp(64px, 9.6vw, 190px); } .close__w > span { display: inline; } }
+
+/* bands: stacked 18 px apart (26 px from 768 px); the CTA block sits on the last (lilac) band */
+.close__foot { --step: 18px; --wave: 30px; position: relative; margin-top: var(--s-6); padding: calc(3 * var(--step) + var(--wave) + var(--s-5)) 0 var(--s-6); }
+.close__bands { position: absolute; inset: 0; }
+.close__band { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--i) * var(--step)); background: linear-gradient(transparent var(--wave), var(--haze) var(--wave)); }
+.close__band .close__wave { position: absolute; top: 0; left: 0; width: 100%; height: calc(var(--wave) + 2px); }
+.close__cta { position: relative; z-index: 1; display: grid; gap: var(--s-3); justify-items: start; }
+.close__cta .close__btn { min-width: 240px; }
+.close__trust { color: var(--ink); }
+@media (min-width: 768px) { .close__foot { --step: 26px; --wave: 46px; padding-bottom: var(--s-7); } .close__cta { grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--s-5); } }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .close__w { font-variation-settings: "wdth" 75, "wght" 300, "opsz" 96; }
+}
+
+/* the footer follows the bands with no gap (home only: this file ships with the home page) */
+body[data-page="home"] .ftr { margin-top: 0; }
+body[data-page="home"] .ftr__wave { background: var(--lilac); }

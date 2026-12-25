@@ -1,0 +1,34 @@
+{
+  "origin": "http://localhost:3457",
+  "slug": "artilect",
+  "platform": "generic",
+  "started": "2026-10-31T02:28:15.697Z",
+  "finished": "2026-10-31T02:28:18.987Z",
+  "requests": 26,
+  "pages": {
+    "discovered": 12,
+    "fetched": 12,
+    "failed": 0,
+    "by_type": {
+      "home": 1,
+      "other": 11
+    }
+  },
+  "catalogue": {
+    "products": 0,
+    "collections": [],
+    "price_range": null,
+    "categories": []
+  },
+  "assets": {
+    "product_images": 0,
+    "brand_media": 0,
+    "failed": 0
+  },
+  "gaps": [
+    "Medium: No shipping policy page found.",
+    "Medium: No refund or returns policy page found.",
+    "Low: No Product structured data seen on fetched pages.",
+    "Info: Reviews, ratings, stock levels, Instagram content and analytics are not in public storefront data. Testimonials must come from the client."
+  ]
+}

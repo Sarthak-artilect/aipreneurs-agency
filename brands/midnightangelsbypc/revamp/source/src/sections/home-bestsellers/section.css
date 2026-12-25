@@ -1,0 +1,14 @@
+/* Home §2 Best sellers: a head row and the shared rail. Phone: about 0.6 screen under the hero. */
+.bests { padding-block: var(--s-1) var(--s-1); }
+.bests__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-2); }
+.bests__h { margin: 0; }
+.bests__all { display: inline-flex; align-items: center; min-height: 44px; font: 700 var(--fs-base)/1.2 var(--body); color: var(--ink); white-space: nowrap; }
+@media (max-width: 767px) { .bests__h { font-size: 24px; line-height: 28px; } }
+@media (min-width: 768px) {
+  .bests__head { padding-right: 120px; }
+  .bests { padding-block: var(--s-5); }
+  .bests .rail-nav { top: -64px; }
+}
+/* End tile: finished, like the trust labels */
+.bests .hrail__endlink { background: var(--sheet); box-shadow: none; border: 1.5px dashed var(--accent-line); }
+.bests .hrail__endlink:hover { background: var(--ink); }

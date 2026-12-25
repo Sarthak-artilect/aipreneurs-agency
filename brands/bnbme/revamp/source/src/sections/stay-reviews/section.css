@@ -1,0 +1,16 @@
+/* Reviews: stacked paper cards; the host's reply indented on a gold hairline; no sign-off (bnbme must confirm the name first). Phone: 0.9 screen. */
+.pdp-reviews { padding-top: 20px; padding-bottom: 12px; }
+.pdp-reviews__l { display: grid; gap: 10px; margin: 10px 0 2px; }
+.pdp-rv { padding: 12px; background: var(--paper); border-radius: var(--radius-card); box-shadow: 0 0 0 1px var(--line); }
+.pdp-rv__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.pdp-rv__av { display: none; }
+.pdp-rv__n { font: 600 16px/20px var(--body); }
+.pdp-rv__m { font: 520 14px/18px var(--mono); font-stretch: 87%; color: var(--black-2); }
+.pdp-rv__q { margin: 6px 0 0; }
+.pdp-rv__q p { font: 400 14px/20px var(--body); }
+.pdp-rv__more[hidden] { display: none; }
+.pdp-rv__btn { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px -8px; font: 600 14px/1 var(--body); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.pdp-rv__r { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--gold); }
+.pdp-rv__r p { font: 400 14px/20px var(--body); color: var(--black-2); }
+.pdp-rv__r strong { font-weight: 600; color: var(--black); }
+@media (min-width: 768px) { .pdp-reviews__l { grid-template-columns: repeat(3, 1fr); align-items: start; } .pdp-reviews { padding-top: var(--s-7); } }

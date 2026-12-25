@@ -1,0 +1,104 @@
+/* Product 4 · Measured. Phone: heading, then the photo in a sticky panel (≤ 40 % of the screen; the photo's own ground
+   fills the panel, so a narrower photo on a short screen has no seam), the readout under it, the rows scrolling under
+   it. Desktop: the photo sticky in 7 columns, the rows in 5. Lines: slate on a cream casing (they read on sage, ember
+   and the dark sole); the line being drawn is char, 3 px. Markers: value capsules (desktop), numbered discs (phones),
+   keyed to the same numbers on the rows. */
+.ms { padding: var(--s-7) 0 calc(var(--bar-h) + env(safe-area-inset-bottom) + var(--s-5)); }
+.ms__grid { display: flex; flex-direction: column; }
+.ms__copy { display: contents; }
+.ms__eyebrow { order: 1; }
+.ms__h { order: 2; margin-top: var(--s-2); font-size: clamp(30px, 8vw, 56px); max-width: 14ch; }
+/* phones, still (reduced motion, no JS): the photo full width at its own ratio; live: the fixed sticky panel (below) */
+.ms__stage { order: 3; position: sticky; top: 0; z-index: 2; margin: var(--s-4) calc(-1 * var(--gutter)) 0; background: var(--band, var(--sage)); }
+.ms__rows { order: 4; }
+.ms__note { order: 5; margin-top: var(--s-3); font: 400 var(--fs-xs)/1.45 var(--body); color: var(--ink-soft); }
+
+/* The figure: frame (photo + the 60 px band under it for the meter) and, while the lines draw (phones), the readout */
+.ms__fig { display: grid; justify-items: center; margin: 0; background: var(--band); }
+.ms__frame { position: relative; width: 100%; aspect-ratio: 1200 / 820; }
+/* the photo fades into the band under it (Kohl Black's ground and the ember band differ by a few steps) */
+/* …and its left and right edges fade into the band too (fix round 2: Ease's photo is narrower than the phone panel,
+   and its ground met the band in a seam) */
+.ms__img {
+  position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 1200 / 760;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent), linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent), linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-composite: intersect;
+}
+.ms__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ms__case, .ms__ln { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.ms__case { stroke: var(--cream); stroke-width: 5; }
+.ms__ln { stroke: var(--slate); stroke-width: 2; }
+.ms__ext .ms__case { stroke-width: 3.5; }
+.ms__ext .ms__ln { stroke-width: 1.25; }
+.ms__dash .ms__ln { stroke-dasharray: 7 5; stroke-linecap: butt; }
+.ms__dash .ms__case { stroke-width: 4; }
+.ms__lead { fill: none; stroke: var(--char); stroke-width: 1.5; stroke-dasharray: 1 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ms__track { fill: var(--cream); stroke: var(--char); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ms__fill { fill: var(--lime); }
+/* the line being drawn: char, 3 px (its casing widens with it); finished lines go back to slate */
+.ms__g.is-now .ms__ln { stroke: var(--char); stroke-width: 3; }
+.ms__g.is-now .ms__case { stroke-width: 6.5; }
+.ms__g.is-now .ms__ext .ms__ln { stroke-width: 2; }
+.ms__g.is-now .ms__track { stroke-width: 2.5; }
+
+.ms__caps { position: absolute; inset: 0; pointer-events: none; }
+.ms__cap { position: absolute; left: var(--cx); top: var(--cy); translate: -50% -50%; } /* GSAP never touches the outer span */
+.ms__mark { display: block; }
+.ms__capin { display: none; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--cream); border: 1.5px solid var(--char); font: 700 17px/1.2 var(--mono); font-stretch: 100%; white-space: nowrap; }
+/* the number disc: on the photo (phones), on each length row and in the readout */
+.ms__disc { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--cream); background: var(--char); color: var(--cream); font: 700 14px/1 var(--mono); font-stretch: 100%; }
+.ms__disc[hidden] { display: none; }
+
+/* readout (phones, motion on only): the line being drawn, then "6 measures drawn"; wraps rather than clips */
+.ms__readout { display: none; align-self: center; align-items: center; gap: 8px; min-width: 0; max-width: calc(100% - 24px); padding: 4px 14px 4px 8px; border-radius: var(--radius-pill); background: var(--cream); border: 1.5px solid var(--char); white-space: normal; }
+.ms__rl { min-width: 0; font: 400 var(--fs-sm)/1.25 var(--body); }
+.ms__rv { flex: none; font: 700 19px/1.2 var(--mono); font-stretch: 100%; }
+.ms__rv:empty { display: none; }
+
+.ms__rows { position: relative; z-index: 1; margin: var(--s-2) 0 0; padding: 0; }
+.ms__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 56px; padding: 6px var(--s-3); border-bottom: 1px solid var(--line); background: var(--cream); transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out); }
+.ms__row dt { display: flex; align-items: center; gap: 10px; font: 400 var(--fs-base)/1.3 var(--body); }
+.ms__row dd { margin: 0; font: 700 var(--fs-lg)/1.2 var(--mono); font-stretch: 100%; text-align: right; }
+.ms__row--text dd { max-width: 58%; font: 700 var(--fs-base)/1.35 var(--body); }
+.ms__row.is-on { background: var(--stone); box-shadow: inset 4px 0 0 var(--lime); }
+
+/* Motion on: undrawn until the row reaches its line (no JS or reduced motion: every line and marker drawn) */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .ms:not(.is-still) :is(.ms__solid, .ms__ext) path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  html.js .ms:not(.is-still) :is(.ms__dash, .ms__lead, .ms__track, .ms__fill, .ms__mark) { opacity: 0; }
+  html.js .ms.is-live .ms__dash { opacity: 1; }
+}
+.ms.is-still .ms__stage { position: relative; }
+
+@media (max-width: 1023px) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the readout's slot is reserved from the first paint (html.js is set in <head>), so mounting shifts nothing */
+    html.js .ms:not(.is-still) .ms__stage { height: min(300px, 40svh); }
+    html.js .ms:not(.is-still) .ms__fig { height: 100%; grid-template-rows: minmax(0, 1fr) 44px; }
+    html.js .ms:not(.is-still) .ms__frame { width: auto; height: 100%; max-width: 100%; }
+    html.js .ms:not(.is-still) .ms__readout { display: inline-flex; }
+    /* under the header while it shows, at the very top while it is away (html.is-hdr-off, the header's mount()), as
+       Side by Side does: a returning header never covers a disc, a line or the collar (fix round 2) */
+    html.js .ms:not(.is-still) .ms__stage { top: var(--header-h); transition: top 300ms var(--ease-out); }
+    html.is-hdr-off .ms:not(.is-still) .ms__stage { top: 0; }
+  }
+}
+
+@media (min-width: 1024px) {
+  .ms { padding: var(--s-9) 0 var(--s-6); }
+  .ms__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; }
+  .ms__copy { display: block; grid-column: 2; padding: var(--s-6) 0 160px; }
+  .ms__stage { grid-column: 1; grid-row: 1; position: sticky; top: 96px; height: auto; margin: 0; border-radius: var(--radius-card); overflow: hidden; background: var(--band); }
+  .ms__fig { display: block; height: auto; }
+  .ms__frame { height: auto; width: 100%; }
+  .ms__capin { display: block; font-size: 18px; padding: 4px 12px; }
+  .ms__cap .ms__disc { display: none; }
+  .ms__num { display: none; }
+  .ms__h { font-size: var(--fs-h3); max-width: 16ch; }
+  .ms__rows { margin-top: var(--s-5); border-top: 1px solid var(--line); }
+  .ms__row { min-height: 88px; padding: 8px var(--s-4); }
+  .ms__row dt { font-size: var(--fs-base); }
+}
+@media (prefers-reduced-motion: reduce) { .ms__stage { position: relative !important; } .ms__row { transition: none; } }

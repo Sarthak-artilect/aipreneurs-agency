@@ -1,0 +1,4 @@
+.irl { padding-block: var(--s-7); border-top: 1px solid var(--line); }
+.irl__in { display: grid; gap: var(--s-3); justify-items: start; }
+.irl__list { color: var(--ink-soft); font-size: var(--fs-base); max-width: 80ch; }
+@media (min-width: 1024px) { .irl__in { grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-6); } }

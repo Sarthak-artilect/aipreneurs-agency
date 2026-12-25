@@ -1,0 +1,2 @@
+.htrust { padding: 0 var(--gutter) var(--s-6); max-width: var(--max); margin-inline: auto; }
+@media (min-width: 768px) { .htrust { padding-bottom: var(--s-7); } }

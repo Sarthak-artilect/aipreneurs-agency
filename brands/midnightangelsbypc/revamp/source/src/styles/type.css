@@ -1,0 +1,45 @@
+/* Type scale (DESIGN-DIRECTION §2 "Type use"). Anybody only for kinetic words and H1/H2; Figtree for everything else.
+   Phone floor: 14 px for every readable line. Kinetic words sit in their own fixed line box (.kinetic). */
+h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; line-height: inherit; }
+
+.t-h1 {
+  font-family: var(--display);
+  font-size: var(--fs-h1); line-height: 1.12; letter-spacing: -0.005em;
+  font-weight: 760; font-stretch: 92%;
+  font-variation-settings: "wdth" 92, "wght" 760;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-family: var(--display);
+  font-size: var(--fs-h2); line-height: 1.08; letter-spacing: -0.01em;
+  font-weight: 760; font-stretch: 92%;
+  font-variation-settings: "wdth" 92, "wght" 760;
+  text-wrap: balance;
+}
+.t-h3 { font: 700 var(--fs-h3)/1.15 var(--body); letter-spacing: -0.01em; text-wrap: balance; }
+.t-h4 { font: 700 var(--fs-h4)/1.25 var(--body); }
+.t-lede { font: 400 var(--fs-lg)/1.5 var(--body); color: var(--ink); max-width: 60ch; }
+.t-body { font: 400 var(--fs-base)/1.55 var(--body); max-width: 68ch; }
+.t-small { font: 400 var(--fs-sm)/1.45 var(--body); color: var(--ink-soft); }
+.t-eyebrow {
+  font: 600 var(--fs-sm)/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--chapter, var(--metal));
+}
+/* Numbers, sizes, counts, chart values: tabular Figtree (replaces Martian Mono, owner decision 5). */
+.t-num { font-family: var(--body); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.t-price { font: 700 var(--fs-base)/1.2 var(--body); font-variant-numeric: tabular-nums; }
+.t-strike { font: 400 var(--fs-sm)/1.2 var(--body); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.t-sale { color: var(--gingham); }
+
+/* Kinetic words (SLEEP / SLAY / MATCH; §4.2): decorative, aria-hidden, sized to the widest state (wdth 150 / wght 900).
+   The box never resizes: contain keeps the axis tweens from reflowing anything around it. */
+.kinetic {
+  display: block; contain: layout paint; overflow: hidden;
+  font-family: var(--display); font-size: var(--fs-kinetic); line-height: 0.92;
+  height: 1.02em; white-space: nowrap; color: var(--chapter, var(--angel));
+  font-variation-settings: "wdth" var(--wdth, 100), "wght" var(--wght, 700);
+}
+.kinetic .k-l { display: inline-block; transform-origin: 50% 100%; }
+
+@media (min-width: 768px) {
+  .t-h1 { line-height: 1.04; }
+}

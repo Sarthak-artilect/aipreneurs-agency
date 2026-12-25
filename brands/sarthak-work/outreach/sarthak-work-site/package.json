@@ -1,0 +1,16 @@
+{
+  "name": "sarthak-work-site",
+  "private": true,
+  "type": "module",
+  "description": "Sarthak.Work: private project dashboards, one link per viewer.",
+  "scripts": {
+    "refresh": "node tools/refresh.js",
+    "build": "node tools/build.js",
+    "test": "node tools/test-isolation.js",
+    "ship": "node tools/ship.js",
+    "view": "node tools/view.js"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

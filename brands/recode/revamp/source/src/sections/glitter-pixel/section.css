@@ -1,0 +1,41 @@
+/* Glitter & Pixel: three tiles (shared card + display name). Phone: a snap rail; desktop: three columns. */
+.gp__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.gp__grid {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 72%); gap: var(--s-4);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) var(--s-3); scroll-padding-inline: var(--gutter);
+}
+.gp__grid::-webkit-scrollbar { display: none; }
+.gp__grid > * { scroll-snap-align: start; }
+.gp__tile .card__media { aspect-ratio: 3 / 4; }
+.gp__tile .card__img { padding: 4% 4% 22%; }
+.gp__tile .card__big { pointer-events: auto; z-index: 2; cursor: default; }
+@media (min-width: 768px) {
+  .gp__grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; gap: var(--s-5); }
+  .gp__tile .card__big { pointer-events: none; }
+}
+
+/* Pixel: the name resolves from 8 px blocks (stepped mask), then the mask is removed. */
+.fx { position: relative; display: inline-block; }
+.fx--pixel.is-fx {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath d='M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM3 1h1v1H3zM0 2h1v1H0zM2 2h2v1H2zM1 3h1v1H1zM3 3h1v1H3zM0 1h1v1H0z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath d='M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM3 1h1v1H3zM0 2h1v1H0zM2 2h2v1H2zM1 3h1v1H1zM3 3h1v1H3zM0 1h1v1H0z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat; mask-repeat: repeat;
+  animation: fx-pixel 420ms steps(5) both;
+}
+@keyframes fx-pixel {
+  0% { -webkit-mask-size: 32px 32px; mask-size: 32px 32px; opacity: 0.4; }
+  80% { -webkit-mask-size: 4px 4px; mask-size: 4px 4px; opacity: 1; }
+  100% { -webkit-mask-size: 1px 1px; mask-size: 1px 1px; opacity: 1; }
+}
+/* Glitch: two aria-hidden copies (pseudo-elements) slice and shift, then the clean name. */
+.fx--glitch::before, .fx--glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.fx--glitch::before { color: var(--pink); }
+.fx--glitch::after { color: var(--m02-cherry-chaos); }
+.fx--glitch.is-fx { animation: fx-glitch-base 360ms steps(6) both; }
+.fx--glitch.is-fx::before { animation: fx-glitch-a 360ms steps(6) both; }
+.fx--glitch.is-fx::after { animation: fx-glitch-b 360ms steps(6) both; }
+@keyframes fx-glitch-base { 0%, 100% { clip-path: inset(0 0 0 0); } 30% { clip-path: inset(0 0 55% 0); } 60% { clip-path: inset(40% 0 0 0); } }
+@keyframes fx-glitch-a { 0% { opacity: 1; clip-path: inset(0 0 66% 0); transform: translateX(-6px); } 50% { opacity: 1; clip-path: inset(66% 0 0 0); transform: translateX(6px); } 99% { opacity: 1; clip-path: inset(33% 0 33% 0); transform: translateX(-3px); } 100% { opacity: 0; } }
+@keyframes fx-glitch-b { 0% { opacity: 1; clip-path: inset(33% 0 33% 0); transform: translateX(6px); } 50% { opacity: 1; clip-path: inset(0 0 66% 0); transform: translateX(-6px); } 99% { opacity: 1; clip-path: inset(66% 0 0 0); transform: translateX(3px); } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx.is-fx, .fx.is-fx::before, .fx.is-fx::after { animation: none !important; -webkit-mask-image: none; mask-image: none; } }

@@ -1,0 +1,16 @@
+/* Collection gifting band: one ruled row, box glyph, count, CTA. */
+.cgift { position: relative; background: var(--bg); color: var(--ink); margin-top: calc(var(--section-y) * -0.5); padding-bottom: var(--s-7); }
+.cgift__in { display: grid; gap: var(--s-4); align-items: center; padding-block: var(--s-6); border-top: 1px solid var(--line); }
+.cgift__glyph { position: relative; width: 28px; height: 22px; border: 1.3px solid var(--metal); border-radius: 2px; }
+.cgift__glyph::before { content: ""; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 1.3px; background: var(--metal); }
+.cgift__glyph::after { content: ""; position: absolute; left: -1px; right: -1px; top: 6px; height: 1.3px; background: var(--metal); }
+.cgift__text { display: grid; gap: var(--s-2); }
+.cgift__title { font: 400 var(--fs-h3)/1.02 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.cgift__box { color: var(--ink-soft); max-width: 52ch; }
+.cgift__note { font-size: var(--fs-mono-xs); letter-spacing: .06em; color: var(--ink-soft); }
+.cgift__cta { justify-self: start; }
+.cgift__n { font: 400 .82em/1 var(--mono); letter-spacing: -0.02em; color: var(--metal-text); }
+@media (min-width: 900px) {
+  .cgift__in { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-6); }
+  .cgift__cta { justify-self: end; }
+}

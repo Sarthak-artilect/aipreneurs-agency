@@ -1,0 +1,25 @@
+{
+  "slug": "borngood",
+  "name": "Born Good",
+  "liveOrigin": "https://www.borngood.in",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/borngood/research/home-care-eco-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/clothing-care-laundry-products/index.html",
+      "route": "/collections/clothing-care-laundry-products/",
+      "live": "/collections/clothing-care-laundry-products"
+    },
+    "product": {
+      "html": "products/fragrance-detergents/index.html",
+      "route": "/products/fragrance-detergents/",
+      "live": "/products/fragrance-detergents"
+    }
+  }
+}

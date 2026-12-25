@@ -1,0 +1,228 @@
+{
+  "name": "product-complete-beauty-kit",
+  "type": "product",
+  "url": "http://localhost:4327/products/complete-beauty-kit/",
+  "mode": "preview",
+  "date": "2026-11-23T04:38:14.780Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Complete Beauty Kit\" at 136 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹2,999 at 483 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Add to bag · ₹2,999\" at 611 px = 0.7 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "35 tracked elements, 23 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 9704,
+    "screens": 11.5,
+    "overflow": false,
+    "h1": {
+      "text": "Complete Beauty Kit",
+      "y": 136,
+      "h": 29,
+      "w": 358
+    },
+    "price": {
+      "text": "₹2,999",
+      "y": 483,
+      "h": 30,
+      "w": 85
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹2,999",
+      "tracked": true,
+      "y": 611,
+      "h": 52,
+      "w": 228
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹2,999",
+      "y": 611,
+      "h": 52,
+      "w": 228
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 35,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_call",
+        "pdp_share_copy",
+        "pdp_share_whatsapp",
+        "pdp_pincode_check",
+        "pdp_bar_add_to_bag",
+        "pdp_pouch_add",
+        "pdp_details_add",
+        "pdp_review_write",
+        "pdp_pairs_add",
+        "pdp_giftwrap_add",
+        "pdp_other_add",
+        "pdp_next",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 16,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag",
+      "h": 64
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 8594,
+    "screens": 9.5,
+    "overflow": false,
+    "h1": {
+      "text": "Complete Beauty Kit",
+      "y": 144,
+      "h": 39,
+      "w": 498
+    },
+    "price": {
+      "text": "₹2,999",
+      "y": 233,
+      "h": 35,
+      "w": 98
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹2,999",
+      "tracked": true,
+      "y": 326,
+      "h": 52,
+      "w": 368
+    },
+    "anyCta": {
+      "text": "Free gift worth ₹699 on orders above ₹1,499* · Free shipping within In",
+      "y": 0,
+      "h": 48,
+      "w": 1440
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.4,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 35,
+      "events": [
+        "promise_open",
+        "header_search",
+        "header_bag",
+        "promises_call",
+        "menu_call",
+        "menu_email",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_call",
+        "pdp_share_copy",
+        "pdp_share_whatsapp",
+        "pdp_pincode_check",
+        "pdp_bar_add_to_bag",
+        "pdp_pouch_add",
+        "pdp_details_add",
+        "pdp_review_write",
+        "pdp_pairs_add",
+        "pdp_giftwrap_add",
+        "pdp_other_add",
+        "pdp_next",
+        "footer_call",
+        "footer_email",
+        "footer_social"
+      ]
+    },
+    "addButtons": 16,
+    "errors": []
+  }
+}

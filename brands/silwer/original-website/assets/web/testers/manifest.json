@@ -1,0 +1,10 @@
+{
+  "note": "Tester photos on the collection's tester notes (preview sections/plp-testers, lib/curation.js PLP_TESTERS). The brand's own published images, from the live catalogue's \"Real walks · Real words\" block, matched to each tester by the live markup (each <figure> holds the photo, alt \"<name>, Silwer wearer from <city>\", and the caption with the same name). Fetched 2026-11-21 (preview/scripts/testers.mjs); originals in source/assets/originals/testers/ (gitignored, 941 × 1672 JPEG). Use is pending the client's OK (footer open question: \"May we show the three testers' photos from your catalogue page?\").",
+  "page": "https://silwer.in/collections/all",
+  "seen_in": "audit/lighthouse/live-collection-desktop.json (the live page's image requests)",
+  "files": [
+    { "web": "manoj-srivastava.webp", "original": "manoj-srivastava.jpg", "live": "https://silwer.in/cdn/shop/files/sri_n.webp?v=1787744192&width=1080", "live_alt": "Manoj Srivastava, Silwer wearer from Noida", "preview": ["preview/public/img/manoj-srivastava-480.webp", "preview/public/img/manoj-srivastava-720.webp"] },
+    { "web": "rohit-rajkumar.webp", "original": "rohit-rajkumar.jpg", "live": "https://silwer.in/cdn/shop/files/rohit_n.webp?v=1787744192&width=1080", "live_alt": "Rohit Rajkumar, Silwer wearer from Pune", "preview": ["preview/public/img/rohit-rajkumar-480.webp", "preview/public/img/rohit-rajkumar-720.webp"] },
+    { "web": "sanjeev-chopra.webp", "original": "sanjeev-chopra.jpg", "live": "https://silwer.in/cdn/shop/files/Chopra_n.webp?v=1787744192&width=1080", "live_alt": "Sanjeev Chopra, Silwer wearer from Delhi", "preview": ["preview/public/img/sanjeev-chopra-480.webp", "preview/public/img/sanjeev-chopra-720.webp"] }
+  ]
+}

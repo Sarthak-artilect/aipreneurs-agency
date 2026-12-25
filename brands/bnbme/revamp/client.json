@@ -1,0 +1,27 @@
+{
+  "slug": "bnbme",
+  "name": "bnbme",
+  "mode": "revamp",
+  "liveOrigin": "https://bnbmehomes.com",
+  "currency": "AED",
+  "locale": "en-AE",
+  "category": "gifting-home-decor",
+  "research": "clients/bnbme/research/holiday-homes-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "stays/dubai/index.html",
+      "route": "/stays/dubai/",
+      "live": "/stays/dubai"
+    },
+    "product": {
+      "html": "properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb/index.html",
+      "route": "/properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb/",
+      "live": "/properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb"
+    }
+  }
+}

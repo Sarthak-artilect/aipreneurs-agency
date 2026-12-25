@@ -1,0 +1,36 @@
+/* 03 Tested: 7 ruled rows (native <details>), image + headline beside on desktop. */
+.chtest__grid { display: grid; gap: var(--s-7); }
+.chtest__img { margin-top: var(--s-5); border: var(--rule); }
+.chtest__band {
+  display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4); min-height: 80px;
+  background: var(--label-ink); color: var(--paper); font-size: var(--fs-base); font-weight: 600;
+}
+.chtest__band .stamp { color: var(--label-ink); }
+.chtest__count { margin-left: auto; font: 800 clamp(32px, 3vw + 18px, 56px)/1 var(--display); font-stretch: 75%; }
+@media (max-width: 767px) { .chtest__band { gap: var(--s-3); padding: var(--s-3); font-size: var(--fs-sm); } }
+.chtest__rows { margin: 0; padding: 0; border: var(--rule); border-top: 0; background: var(--haze); }
+.chtest__rows li + li { border-top: var(--rule); }
+.trow { interpolate-size: allow-keywords; }
+.trow summary {
+  display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: var(--s-2);
+  min-height: 56px; padding: var(--s-2) var(--s-4); cursor: pointer; list-style: none; font-family: var(--mono);
+}
+.trow summary::-webkit-details-marker { display: none; }
+.trow__n { font-size: var(--fs-xs); }
+.trow__name { font-size: var(--fs-sm); font-weight: 600; }
+.trow__pass { display: inline-flex; align-items: center; }
+.trow summary:focus-visible { outline-offset: -3px; }
+.trow[open] summary { border-bottom: 1px dashed color-mix(in oklab, var(--label-ink) 40%, transparent); }
+.trow__text { padding: var(--s-3) var(--s-4) var(--s-4) calc(2.2rem + var(--s-4) + var(--s-2)); font-size: var(--fs-sm); line-height: 1.5; }
+.trow::details-content { transition: height var(--t-base) var(--ease-inout), content-visibility var(--t-base) allow-discrete; height: 0; overflow: clip; }
+.trow[open]::details-content { height: auto; }
+.chtest__faq { margin-top: var(--s-6); padding: var(--s-4); border: var(--rule); background: var(--paper); }
+.chtest__q { font-weight: 600; font-size: var(--fs-sm); }
+.chtest__a { margin-top: var(--s-2); font-size: var(--fs-base); }
+.chtest__nabl { margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-2); max-width: 36rem; }
+@media (min-width: 768px) {
+  .chtest__grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+  .chtest__intro { position: sticky; top: 80px; }
+  .trow__name { font-size: var(--fs-base); }
+}
+@media (prefers-reduced-motion: reduce) { .trow::details-content { transition: none; } }

@@ -1,0 +1,11 @@
+/* Product, page level: section rhythm and the product sticky bar (meta on the left, the one solid button). */
+#app { --gap-y: clamp(56px, 6vw, 96px); }
+#app > .pfaq { padding-block: var(--gap-y); }
+#app > .rview { padding-block: 0 var(--gap-y); }
+#app > .rview[hidden] { padding: 0; }
+#app .link-arrow[data-unbuilt]::after { content: none; } /* a marked live-site link already ends in "↗" */
+
+.sbar--pdp .sbar__in { grid-template-columns: minmax(0, 1fr) auto; } /* the button keeps its full label; the meta truncates */
+.sbar--pdp .sbar__meta { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-sm); color: var(--ink); }
+.sbar--pdp .sbar__meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar--pdp .sbar__meta span + span { color: var(--ink-2); }

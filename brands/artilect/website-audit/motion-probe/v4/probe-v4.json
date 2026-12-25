@@ -1,0 +1,164 @@
+[
+ {
+  "n": "P1",
+  "name": "Film playing, desktop",
+  "pass": true,
+  "detail": "load 224 ms; t +1 s 1.01 → +3 s 3.02 (Δ 2.01); paused false; readyState 4; opacity 1; v4/hero-reel.mp4; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film playing, phone",
+  "pass": true,
+  "detail": "load 91 ms; t +1 s 1.01 → +3 s 3.01 (Δ 2.01); paused false; readyState 4; opacity 1; v4/hero-phone-full.mp4; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film playing, desktop, JS off",
+  "pass": true,
+  "detail": "load 100 ms; t +1 s 1.00 → +3 s 3.01 (Δ 2.01); paused false; readyState 4; opacity 1; v4/hero-reel.mp4; errors 0"
+ },
+ {
+  "n": "P1",
+  "name": "Film playing, phone, JS off",
+  "pass": true,
+  "detail": "load 105 ms; t +1 s 1.00 → +3 s 3.01 (Δ 2.00); paused false; readyState 4; opacity 1; v4/hero-phone-full.mp4; errors 0"
+ },
+ {
+  "n": "P2",
+  "name": "Dock rects, desktop",
+  "pass": true,
+  "detail": "p0 (0,0,1440,900) → p1 (744,72,672,768); clip inset(72px 24px 60px 744px); radius 0px; masks 0; video translate3d(397.3px, 72px, 0px) scale(0.8533)"
+ },
+ {
+  "n": "P2b",
+  "name": "Area change, desktop",
+  "pass": true,
+  "detail": "p0→.5 73 %, p0→1 79 %"
+ },
+ {
+  "n": "P2",
+  "name": "Dock rects, phone",
+  "pass": true,
+  "detail": "p0 (0,0,390,844) → p1 (0,0,390,336); clip inset(0px 0px 508px); radius 0px; masks 0; video translate3d(0px, -178.7px, 0px) scale(0.8215)"
+ },
+ {
+  "n": "P2b",
+  "name": "Area change, phone",
+  "pass": true,
+  "detail": "p0→.5 79 %, p0→1 87 %"
+ },
+ {
+  "n": "P3",
+  "name": "Stop 1, desktop",
+  "pass": true,
+  "detail": "world paper; Interior Design 96.0 px 125% 650; others 40/92%/320 40/92%/320; top layer paper; caption \"Gharnata · Walkthrough · F&B\"; detail 255/0/0; button 52 px at 573–625"
+ },
+ {
+  "n": "P3",
+  "name": "Stop 2, desktop",
+  "pass": true,
+  "detail": "world stone; Project Management 96.0 px 125% 650; others 40/92%/320 40/92%/320; top layer stone; caption \"Joe & The Juice, Manchester · Built\"; detail 0/281/0; button 52 px at 645–697"
+ },
+ {
+  "n": "P3",
+  "name": "Stop 3, desktop",
+  "pass": true,
+  "detail": "world sage; Sustainability 96.0 px 125% 650; others 40/92%/320 40/92%/320; top layer sage; caption \"Saars Green · Walkthrough · Concept\"; detail 0/0/281; button 52 px at 659–711"
+ },
+ {
+  "n": "P5",
+  "name": "Room gate on the panel, desktop",
+  "pass": true,
+  "detail": "Gharnata L 0.515 p95 0.955 · Manchester L 0.507 p95 0.875 · Saars L 0.513 p95 0.880"
+ },
+ {
+  "n": "P4",
+  "name": "One film at a time, desktop",
+  "pass": true,
+  "detail": "y0 1(hero) · half 1(hero) · T 1(hero) · s1 1(paper) · s2 0 · s3 1(sage) · after 0 · inset 1(deliver) · films 1(work) · contact 0; 10 jumps max 1"
+ },
+ {
+  "n": "P3",
+  "name": "Stop 1, phone",
+  "pass": true,
+  "detail": "world paper; Interior Design 46.0 px 118% 650; others 26/92%/320 26/92%/320; top layer paper; caption \"Gharnata · Walkthrough · F&B\"; detail 162/156/156; button 52 px at 490–542"
+ },
+ {
+  "n": "P3",
+  "name": "Stop 2, phone",
+  "pass": true,
+  "detail": "world stone; Project Management 46.0 px 118% 650; others 26/92%/320 26/92%/320; top layer stone; caption \"Joe & The Juice, Manchester · Built\"; detail 156/162/156; button 52 px at 576–628"
+ },
+ {
+  "n": "P3",
+  "name": "Stop 3, phone",
+  "pass": true,
+  "detail": "world sage; Sustainability 46.0 px 118% 650; others 26/92%/320 26/92%/320; top layer sage; caption \"Saars Green · Walkthrough · Concept\"; detail 156/156/162; button 52 px at 661–713"
+ },
+ {
+  "n": "P5",
+  "name": "Room gate on the panel, phone",
+  "pass": true,
+  "detail": "Gharnata L 0.563 p95 0.957 · Manchester L 0.495 p95 0.903 · Saars L 0.563 p95 0.930"
+ },
+ {
+  "n": "P4",
+  "name": "One film at a time, phone",
+  "pass": true,
+  "detail": "y0 1(hero) · half 1(hero) · T 1(hero) · s1 1(paper) · s2 0 · s3 1(sage) · after 0 · inset 1(deliver) · films 1(work) · contact 0; 10 jumps max 1"
+ },
+ {
+  "n": "P6",
+  "name": "reduced, desktop",
+  "pass": true,
+  "detail": "film paused true (t 0.0), play chip true, poster true; 16 service items visible true; invisible 0; 7 loops paused true controls true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "reduced, phone",
+  "pass": true,
+  "detail": "film paused true (t 0.0), play chip true, poster true; 16 service items visible true; invisible 0; 7 loops paused true controls true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "save-data, desktop",
+  "pass": true,
+  "detail": "film paused true (t 0.0), play chip true, poster true; 16 service items visible true; invisible 0; 7 loops paused true controls true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "save-data, phone",
+  "pass": true,
+  "detail": "film paused true (t 0.0), play chip true, poster true; 16 service items visible true; invisible 0; 7 loops paused true controls true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "no-js, desktop",
+  "pass": true,
+  "detail": "film paused false (t 3.2), play chip false, poster true; 16 service items visible true; invisible 0; 7 loops paused true controls true; live false; overflow 0"
+ },
+ {
+  "n": "P6",
+  "name": "no-js, phone",
+  "pass": true,
+  "detail": "film paused false (t 3.1), play chip false, poster true; 16 service items visible true; invisible 0; 7 loops paused true controls true; live false; overflow 0"
+ },
+ {
+  "n": "P8",
+  "name": "Weight at load, desktop",
+  "pass": true,
+  "detail": "before the film 335 KB (html 8 KB, css 7 KB, js 65 KB, font 96 KB, posters 156 KB, other img 3 KB); mp4 requests "
+ },
+ {
+  "n": "P8",
+  "name": "Weight at load, phone",
+  "pass": true,
+  "detail": "before the film 222 KB (html 8 KB, css 7 KB, js 61 KB, font 96 KB, posters 48 KB, other img 3 KB); mp4 requests hero-phone-full.mp4"
+ },
+ {
+  "n": "P8",
+  "name": "Media files",
+  "pass": true,
+  "detail": "band-delice-7-d.mp4 1.11 MB · band-delice-7-p.mp4 0.37 MB · card-delice-7-d.mp4 0.49 MB · card-delice-7-p.mp4 0.21 MB · card-gharnata-21-d.mp4 0.45 MB · card-gharnata-21-p.mp4 0.21 MB · card-marina-21-d.mp4 0.44 MB · card-marina-21-p.mp4 0.21 MB · card-saars-10-d.mp4 0.74 MB · card-saars-10-p.mp4 0.34 MB · hero-1280.mp4 3.67 MB · hero-phone-full.mp4 2.83 MB · hero-reel.mp4 16.98 MB · loop-gharnata-3-d.mp4 0.97 MB · loop-gharnata-3-p.mp4 0.48 MB · loop-saars-10-d.mp4 1.08 MB · loop-saars-10-p.mp4 0.55 MB"
+ }
+]

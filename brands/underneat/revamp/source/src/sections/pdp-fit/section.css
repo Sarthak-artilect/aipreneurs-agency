@@ -1,0 +1,38 @@
+/* PDP compression + size (§5 rows 4–5). Tokens only. Table styles shared with the size sheet (.sheet__table). */
+.pfit { border-top: 1px solid var(--line); }
+.pfit__inner { display: grid; gap: var(--s-8); }
+.pfit__comp, .pfit__size { display: grid; gap: var(--s-4); align-content: start; min-width: 0; }
+.pfit__h { max-width: 14ch; }
+.pfit__meter { padding-block: var(--s-3); }
+.pfit__meter .cmeter--lg { display: grid; width: min(100%, 440px); gap: var(--s-2); }
+.pfit__meter .cmeter--lg .cmeter__track { width: 100%; gap: 6px; }
+.pfit__meter .cmeter--lg .cmeter__seg { height: 12px; }
+.pfit__meter .cmeter__labels { width: 100%; font-size: var(--fs-sm); }
+.pfit__meter .cmeter.is-filled .cmeter__labels .is-current { color: var(--accent-text); transition: color var(--t-base) var(--ease-out) 400ms; }
+.pfit__great { font-size: var(--fs-lg); line-height: 1.45; max-width: 44ch; }
+.pfit__great strong { font-weight: 500; }
+.pfit__levels { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+.pfit__level {
+  display: grid; gap: var(--s-1); padding: var(--s-4); border-radius: var(--radius-sm);
+  border: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.5;
+}
+.pfit__level.is-current { background: var(--haze); border-color: var(--line-strong); }
+.pfit__lname { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.pfit__lname .t-count { font-weight: 500; letter-spacing: 0.1em; }
+.pfit__this { font: 500 var(--fs-xs)/1 var(--body); padding: 5px 10px; border-radius: var(--radius-pill); background: var(--btn-bg); color: var(--btn-ink); }
+.pfit__best { color: var(--ink-soft); }
+
+.pfit__sizehead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3); }
+.pfit__h3 { margin-top: var(--s-2); }
+.pfit__tablewrap { overflow-x: auto; border-radius: var(--radius-sm); }
+.pfit__tablewrap:focus-visible { outline-offset: 2px; }
+.pfit__tip, .pfit__assist { font-size: var(--fs-sm); line-height: 1.5; }
+.pfit__assist a { overflow-wrap: anywhere; }
+.pfit__links { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+@media (min-width: 1024px) {
+  .pfit__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 112px); }
+  .pfit__levels { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .pfit__meter .cmeter__labels .is-current { transition: none; } }
+.pfit__xxl { margin-top: calc(var(--s-2) * -1); }

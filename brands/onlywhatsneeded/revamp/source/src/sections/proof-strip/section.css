@@ -1,0 +1,8 @@
+/* Proof strip: one ruled line between the grid and the promise band. */
+.proof { border-top: var(--rule); background: var(--paper); }
+.proof__in { display: grid; gap: var(--s-3); padding-block: var(--s-5); }
+.proof__l { display: flex; align-items: center; gap: 10px; font-size: var(--fs-lg); font-weight: 600; }
+.proof__tick { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; background: var(--pass); border: var(--rule); font-size: 13px; }
+.proof__nabl { font-size: var(--fs-sm); color: var(--ink-2); max-width: 60ch; }
+.proof__cta { justify-self: start; }
+@media (min-width: 768px) { .proof__in { grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--s-6); } }

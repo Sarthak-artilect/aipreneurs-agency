@@ -1,0 +1,64 @@
+/* Home 6 · Version 8. Phone: the side profile sticks at the top (390 × 247) while the two pinned tester notes scroll
+   under it; the two unpinned notes follow in a snap rail. Desktop: the profile in the middle (≤ 440 px), Manoj in the
+   left column at the toe, Rohit in the right column at the heel, short horizontal leaders; Vimal and Ashok in a row
+   below. Notes are cards on paper; only the two pinned notes carry the part they name. */
+.v8__head { max-width: 960px; display: grid; gap: var(--s-3); }
+.v8__lede { font: 400 var(--fs-base)/1.5 var(--body); max-width: 52ch; }
+.v8__founders { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); font: 400 var(--fs-sm)/1.55 var(--body); }
+.v8__flabel { display: inline-block; margin-right: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--moss); }
+.v8__f { white-space: nowrap; }
+.v8__fname { font-weight: 700; }
+.v8__frole { color: var(--ink-soft); }
+.v8__ph { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); margin-top: var(--s-1); }
+.v8__ph .link { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+
+.v8__fig { position: relative; margin-top: var(--s-4); }
+.v8__panel { position: sticky; top: 0; z-index: 2; aspect-ratio: 1200 / 760; margin-inline: calc(-1 * var(--gutter)); background: #b6c8bb; overflow: hidden; }
+.v8__img { width: 100%; height: 100%; object-fit: cover; }
+.v8__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.v8__lead, .v8__ring { fill: none; stroke: var(--slate); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 600ms var(--ease-out); }
+.v8__ring { stroke: var(--char); stroke-width: 2; }
+.v8__dot { fill: var(--lime); stroke: var(--char); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity 300ms var(--ease-out), transform 400ms var(--ease-out); }
+.v8__panel.is-toe .v8__pin--toe :is(.v8__lead, .v8__ring), .v8__panel.is-heel .v8__pin--heel :is(.v8__lead, .v8__ring) { stroke-dashoffset: 0; }
+.v8__panel.is-toe .v8__pin--toe .v8__dot, .v8__panel.is-heel .v8__pin--heel .v8__dot { opacity: 1; transform: none; }
+.v8__notes, .v8__more { margin: 0; padding: 0; list-style: none; }
+.v8__notes { position: relative; z-index: 1; display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+.v8__note { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4); border-radius: var(--radius-card); background: var(--paper); }
+.v8__tag { font: 700 var(--fs-xs)/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--moss); }
+.v8__part { color: var(--char); }
+.v8__q { margin: 0; }
+.v8__q p { font: 400 var(--fs-base)/1.5 var(--body); }
+.v8__who { font: 700 var(--fs-sm)/1.3 var(--body); }
+.v8__leaders { display: none; }
+/* The two unpinned notes: a snap rail on phones */
+.v8 .v8__more {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(86vw, 360px); gap: var(--s-3); align-items: start; margin: var(--s-3) calc(-1 * var(--gutter)) 0;
+  padding: 0 var(--gutter) var(--s-2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.v8__more::-webkit-scrollbar { display: none; }
+.v8__more > * { scroll-snap-align: start; }
+
+@media (min-width: 1024px) {
+  .v8__q p { font-size: var(--fs-lg); line-height: 1.45; }
+  .v8__lede { font-size: var(--fs-lg); line-height: 1.45; }
+  .v8__founders { font-size: var(--fs-base); }
+  .v8__fig {
+    display: grid; grid-template-columns: minmax(0, 1fr) min(440px, 34vw) minmax(0, 1fr); column-gap: var(--s-7);
+    grid-template-areas: "a p b"; align-items: center; margin-top: var(--s-7);
+  }
+  .v8__notes { display: contents; }
+  .v8__note--toe { grid-area: a; }
+  .v8__note--heel { grid-area: b; }
+  .v8__panel { grid-area: p; position: relative; top: auto; margin: 0; width: 100%; border-radius: var(--radius-card); }
+  .v8__leaders { display: block; position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .v8__leaders path { fill: none; stroke: var(--slate); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 600ms var(--ease-out); }
+  .v8__fig.is-drawn .v8__leaders path { stroke-dashoffset: 0; }
+  .v8__panel .v8__lead { display: none; }
+  .v8 .v8__more { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; gap: var(--s-4); margin: var(--s-6) 0 0; padding: 0; overflow: visible; }
+}
+.v8.is-still .v8__leaders path, .v8.is-still .v8__lead, .v8.is-still .v8__ring { stroke-dashoffset: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .v8__lead, .v8__ring, .v8__dot, .v8__leaders path { transition: none !important; } }
+
+/* Home chapters run tighter on phones (target length, DESIGN-DIRECTION §5 Home) */
+@media (max-width: 767px) { #version-8.section { padding-block: 40px; } } /* home-section-y */
+@media (min-width: 1024px) { #version-8.section { padding-block: 80px; } } /* home-section-y: ~160 px between chapters on desktop */

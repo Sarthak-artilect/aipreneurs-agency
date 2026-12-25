@@ -1,0 +1,14 @@
+[
+ {
+  "n": 1,
+  "name": "Area per moment, desktop",
+  "pass": true,
+  "detail": "p0→47 73% · p47→73 83% · p73→96 89% · Arch Rise 100% · Drawn 31% · Vault 99% · Courses 30% · Arcade 95%"
+ },
+ {
+  "n": 1,
+  "name": "Area per moment, phone",
+  "pass": true,
+  "detail": "p0→47 80% · p47→73 78% · p73→96 87% · Arch Rise 100% · Drawn 94% · Vault 99% · Courses 18% · Arcade 79%"
+ }
+]

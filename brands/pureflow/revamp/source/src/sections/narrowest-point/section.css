@@ -1,0 +1,101 @@
+/* "The narrowest point" (§4.4): a mist card holding a full-width cyan passage band. Two wall halves (wall white, tide
+   edge) close the band to a channel as tall as the baseline outline and part as the disc grows. Their CSS rest state is
+   OPEN (the final frame for reduced motion and before JS); GSAP sets the closed frame when it mounts.
+   Phones: head, the band (key · drawing · dots, stacked), the diagram caption, the limits, the readouts.
+   ≥ 768 px with motion: the card is sticky under the header inside a track one card + 0.8 screen tall, so it holds 0.8
+   screen and the next section follows straight after it (no empty stage). */
+.np { position: relative; z-index: 1; padding-block: var(--s-7); overflow-x: clip; --np-d: min(300px, calc(100vw - 2 * var(--gutter) - 16px)); }
+.np__card { display: grid; gap: var(--s-5); padding: var(--s-6) var(--s-4); background: var(--mist); border-radius: var(--radius-card); border-top: 3px solid var(--flow); }
+.np__head { display: grid; gap: var(--s-3); }
+.np__head .t-eyebrow { margin-bottom: var(--s-2); }
+.np__intro { display: grid; gap: var(--s-2); justify-items: start; }
+.np__lead { font: 400 var(--fs-base)/1.55 var(--body); color: var(--ink-2); max-width: 60ch; }
+
+/* The passage band: bleeds to the card's edges. */
+.np__band {
+  position: relative; overflow: hidden; isolation: isolate; display: grid; justify-items: center; gap: var(--s-5);
+  margin-inline: calc(-1 * var(--s-4)); padding: var(--s-5) var(--s-4); background: var(--flow);
+}
+.np__wall { position: absolute; left: 0; right: 0; z-index: -1; background: var(--wall); will-change: transform; }
+.np__wall--top { top: 0; height: var(--np-cy, 50%); transform: translateY(-100%); box-shadow: inset 0 -2px 0 var(--tide); }
+.np__wall--bot { top: var(--np-cy, 50%); bottom: 0; transform: translateY(100%); box-shadow: inset 0 2px 0 var(--tide); }
+
+.np__key { display: grid; gap: var(--s-2); justify-self: stretch; margin: 0; padding: 0; list-style: none; font: 400 var(--fs-sm)/1.4 var(--body); color: var(--ink); }
+.np__key li { display: flex; align-items: center; gap: var(--s-2); }
+.np__key .t-mono { font-weight: 600; white-space: nowrap; }
+.np__sw { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+.np__sw--base { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); border: 1.5px dashed var(--ink); box-shadow: none; }
+.np__sw--after { background: repeating-linear-gradient(45deg, var(--tide) 0 2px, var(--flow) 2px 6px); box-shadow: inset 0 0 0 2px var(--ink); }
+.np__pct { font-weight: 600; }
+.np__pv { min-width: 6ch; font-variant-numeric: tabular-nums; }
+
+.np__fig { margin: 0; }
+.np__draw { position: relative; width: var(--np-d); aspect-ratio: 1; }
+.np__rings { display: block; width: 100%; height: 100%; overflow: visible; }
+.np__ring { fill: none; stroke: var(--ink); stroke-width: 1; stroke-opacity: .35; vector-effect: non-scaling-stroke; }
+.np__disc { fill: url(#np-hatch); stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.np__hb { fill: var(--flow); }
+.np__hl { fill: var(--tide); }
+.np__base { fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.np__area { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--ink); }
+.np__ar { display: grid; justify-items: center; line-height: 1; }
+.np__num { font: 600 calc(var(--np-d) * .2)/1 var(--mono); font-stretch: 87.5%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.np__unit { margin-top: 4px; font: 500 var(--fs-base)/1 var(--mono); font-stretch: 87.5%; }
+/* The gained ring's label sits outside the drawing, top right, with a leader to the ring. */
+.np__gain { position: absolute; right: -4px; top: 2%; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); font: 500 var(--fs-sm)/1.2 var(--body); white-space: nowrap; transform: translateX(10%); }
+.np__gain .t-mono { color: var(--flow-logo); font-weight: 600; }
+.np__gl { display: none; }
+
+.np__people { display: grid; gap: var(--s-2); justify-self: stretch; }
+.np__dots { width: min(100%, 300px); height: auto; }
+.np__dot { fill: var(--ink); }
+.np__cap { font: 400 var(--fs-sm)/1.45 var(--body); color: var(--ink); }
+.np__cap--fig { color: var(--ink-2); margin-top: calc(-1 * var(--s-3)); }
+
+.np__side { display: grid; gap: var(--s-5); align-content: start; }
+.np__limits { display: grid; gap: var(--s-2); padding: var(--s-4); border-left: 3px solid var(--tide); background: var(--paper); font: 400 var(--fs-sm)/1.55 var(--body); color: var(--ink); }
+.np__reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.np__read { position: relative; display: grid; align-content: start; gap: var(--s-1); }
+.np__v { position: relative; justify-self: start; font: 600 clamp(28px, 2.6vw, 40px)/1.1 var(--mono); font-stretch: 87.5%; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--ink); }
+/* §4.7's confirm: values are final from the first byte; a 200 ms tide underline lands under each when the scrub reaches it. */
+.np__v::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--tide); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out) calc(var(--i, 0) * 60ms); }
+.np.is-landed .np__v::after { transform: scaleX(1); }
+.np__l { font: 500 var(--fs-sm)/1.4 var(--body); color: var(--ink-2); }
+
+@media (min-width: 768px) {
+  .np { --np-d: clamp(320px, min(38vw, 46vh), 540px); }
+  .np__card { padding: var(--s-6) var(--s-7); gap: var(--s-4); }
+  .np__head { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--s-8); align-items: end; }
+  .np__head .t-h2 { font-size: clamp(32px, 2.4vw + 12px, 52px); }
+  /* The passage band breaks out of the card to the full viewport width; its columns stay on the page's grid. */
+  .np__band { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--s-7); margin-inline: calc(50% - 50vw); padding: var(--s-4) calc(50vw - 50%); }
+  .np__key { justify-self: start; max-width: 300px; font-size: var(--fs-base); }
+  .np__people { justify-self: end; max-width: 300px; }
+  .np__gain { right: auto; left: 100%; top: 6%; transform: translateX(-28%); }
+  .np__cap--fig { margin-top: 0; }
+  .np__side { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-7); row-gap: var(--s-3); align-items: start; }
+  .np__reads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* The hold: desktop and tablets with motion (PIN_MQ). */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .np__card { position: sticky; top: calc(var(--header-h) + 12px); transition: top 320ms var(--ease-out); }
+  /* The header hides on scroll down: the held card rises with it to 12 px (same 320 ms as the header's slide). */
+  body:has(#header-root.is-hidden) .np__card { top: 12px; }
+  .np__room { height: 80vh; }
+}
+@media (min-width: 768px) and (max-height: 820px) {
+  .np { --np-d: clamp(260px, min(34vw, 37vh), 480px); }
+  .np__lead { display: none; } /* short laptop screens: the card fits under the header */
+  .np__head { align-items: center; }
+  .np__card { padding-block: var(--s-5); }
+  .np__limits { padding: var(--s-3); }
+}
+/* Short phones (390 × 664, 360 × 640): the band is ≤ 470 px, so at its payoff (centred) it sits between the header and
+   the sticky bar with no text under either. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .np { --np-d: min(240px, calc(100vw - 2 * var(--gutter) - 16px)); }
+  .np__band { gap: var(--s-3); padding-block: var(--s-4); }
+  .np__dots { width: 220px; }
+  .np__num { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .np__v::after { transition: none; } }

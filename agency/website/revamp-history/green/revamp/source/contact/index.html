@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-IN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<!-- Concept preview: stays noindex until launch (IMPLEMENTATION.md §4). -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="view-transition" content="same-origin">
+<!-- Title, description, canonical, Open Graph and JSON-LD (ContactPage + Organization): written here at build time from lib/seo.js. -->
+<!--ssr:head-->
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/logo-mark-green.svg" type="image/svg+xml">
+<!-- Fonts: self-hosted kit faces (DESIGN-DIRECTION §2.2, §4.16). No Google Fonts: the mono (Martian Mono) is dropped
+     for the two-family budget, so --mono uses the system mono. Preload the two faces the first view needs. -->
+<link rel="preload" href="../fonts/clash-display-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- LCP: the F3 ember-sunset still behind "Contact us" (§4.13 Cost, §4.16). Phone frame on phones, 16:9 above. No preloader on this page. -->
+<link rel="preload" as="image" href="../media/hero-f3-phone-828.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="../media/hero-f3-828.webp 828w, ../media/hero-f3-1600.webp 1600w, ../media/hero-f3-2400.webp 2400w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="contact">
+<a class="skip-link" href="#app">Skip to content</a>
+<div id="header-root"><!--ssr:header--></div>
+<main id="app" tabindex="-1"><!--ssr:app--></main>
+<div id="footer-root"><!--ssr:footer--></div>
+<script type="module" src="/src/entry-contact.js"></script>
+</body>
+</html>

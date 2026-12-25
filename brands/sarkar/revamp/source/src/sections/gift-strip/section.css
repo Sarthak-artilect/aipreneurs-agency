@@ -1,0 +1,37 @@
+/* Gift strip: a gift-gold edge on the strip and on each tile (the only place --gift-gold appears, §2).
+   Two equal cards, 4:5 images (>= 320 px wide at every breakpoint), solid Add to Cart. */
+.gifts { border-top: 4px solid var(--gift-gold); padding-block: var(--s-8); }
+.gifts__inner { display: grid; gap: var(--s-6); }
+.gifts__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3) var(--s-5); }
+.gifts__all { font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding-block: 8px; }
+.gifts__list { display: grid; grid-template-columns: 1fr; gap: var(--s-5); list-style: none; padding: 0; margin: 0; }
+.gift { display: grid; grid-template-rows: auto 1fr; background: var(--stone); border-bottom: 3px solid var(--gift-gold); min-width: 0; }
+.gift__media { display: block; aspect-ratio: 4 / 5; }
+.gift__media img { transition: transform 900ms var(--ease-out); }
+.gift:hover .gift__media img { transform: scale(1.03); }
+.gift__body { display: grid; grid-template-columns: 1fr; gap: var(--s-3); align-content: start; padding: var(--s-5) var(--s-4); }
+.gift__name { font: 600 var(--fs-h4)/1.15 var(--display); text-transform: uppercase; }
+.gift__name a:hover, .gift__name a:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.gift__atc { width: 100%; margin-top: var(--s-2); }
+
+@media (min-width: 768px) {
+  .gifts__list { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .gifts__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: start; gap: var(--s-7); }
+  .gifts__head { flex-direction: column; align-items: flex-start; }
+  .gift__body { grid-template-columns: 1fr auto; align-items: end; padding: var(--s-5); }
+  .gift__name { grid-column: 1 / -1; }
+  .gift__atc { width: auto; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gift__media img { transition: none; } .gift:hover .gift__media img { transform: none; } }
+
+/* Sell-plan pass: two cards side by side at every width, ≤ 1.1 screens at 390 px. */
+.gifts { padding-block: clamp(24px, 5vw, 80px); }
+.gifts__inner { gap: var(--s-4); }
+.gifts__list { grid-template-columns: 1fr 1fr; gap: 2px; }
+@media (max-width: 767px) {
+  .gift__body { padding: 10px; gap: 6px; }
+  .gift__name { font-size: 13px; }
+  .gift__atc { margin-top: 2px; padding-inline: 6px; font-size: 11px; letter-spacing: .08em; }
+}

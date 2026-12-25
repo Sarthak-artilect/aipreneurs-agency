@@ -1,0 +1,746 @@
+{
+  "page": "v2home",
+  "url": "http://localhost:4395/v2/",
+  "date": "2026-11-11T11:03:35.304Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 9.73,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 9.73"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "hero",
+      "desktop": 3352,
+      "phone": 3833,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "beliefs",
+      "desktop": 601,
+      "phone": 815,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "hello",
+      "desktop": 135,
+      "phone": 194,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "sys",
+      "desktop": 110,
+      "phone": 178,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "place",
+      "desktop": 110,
+      "phone": 267,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "work",
+      "desktop": 109,
+      "phone": 396,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "page",
+      "desktop": 95,
+      "phone": 116,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "about",
+      "desktop": 48,
+      "phone": 57,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "contact",
+      "desktop": 36,
+      "phone": 44,
+      "desktopVisual": 0.0092,
+      "phoneVisual": 0.0631
+    },
+    {
+      "section": "hdr",
+      "desktop": 9,
+      "phone": 0,
+      "desktopVisual": 0.006,
+      "phoneVisual": 0.1372
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0057,
+        "perSection": {
+          "hero": 0.0057,
+          "hello": 0.0057,
+          "sys": 0.0057,
+          "beliefs": 0.0057,
+          "place": 0.0057,
+          "work": 0.0057,
+          "about": 0.0057,
+          "contact": 0.0057,
+          "hdr": 0
+        },
+        "hits": {
+          "hdr": 3,
+          "hero": 880,
+          "sys": 2,
+          "place": 1
+        }
+      },
+      {
+        "step": 1,
+        "y": 1860,
+        "visual": 0.0009,
+        "perSection": {
+          "hero": 0.0009,
+          "hello": 0.0009,
+          "sys": 0.0009,
+          "beliefs": 0.0009,
+          "place": 0.0009,
+          "work": 0.0009,
+          "about": 0.0009,
+          "contact": 0.0009,
+          "hdr": 0
+        },
+        "hits": {
+          "hero": 189,
+          "page": 15,
+          "place": 1,
+          "sys": 1,
+          "beliefs": 5
+        }
+      },
+      {
+        "step": 2,
+        "y": 3720,
+        "visual": 0.0007,
+        "perSection": {
+          "hero": 0.0007,
+          "hello": 0.0007,
+          "sys": 0.0007,
+          "beliefs": 0.0007,
+          "place": 0.0007,
+          "work": 0.0007,
+          "about": 0.0007,
+          "contact": 0.0007,
+          "hdr": 0
+        },
+        "hits": {
+          "page": 11,
+          "hello": 130,
+          "hero": 71,
+          "hdr": 1,
+          "sys": 1,
+          "place": 1
+        }
+      },
+      {
+        "step": 3,
+        "y": 5580,
+        "visual": 0.0005,
+        "perSection": {
+          "hero": 0.0005,
+          "hello": 0.0005,
+          "sys": 0.0005,
+          "beliefs": 0.0005,
+          "place": 0.0005,
+          "work": 0.0005,
+          "about": 0.0005,
+          "contact": 0.0005,
+          "hdr": 0
+        },
+        "hits": {
+          "hello": 5,
+          "page": 6,
+          "sys": 82,
+          "hero": 69,
+          "place": 1
+        }
+      },
+      {
+        "step": 4,
+        "y": 7440,
+        "visual": 0.0009,
+        "perSection": {
+          "hero": 0.0009,
+          "hello": 0.0009,
+          "sys": 0.0009,
+          "beliefs": 0.0009,
+          "place": 0.0009,
+          "work": 0.0009,
+          "about": 0.0009,
+          "contact": 0.0009,
+          "hdr": 0.0015
+        },
+        "hits": {
+          "sys": 14,
+          "page": 6,
+          "beliefs": 37,
+          "hero": 71,
+          "hdr": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 9300,
+        "visual": 0.0009,
+        "perSection": {
+          "hero": 0.0009,
+          "hello": 0.0009,
+          "sys": 0.0009,
+          "beliefs": 0.0009,
+          "place": 0.0009,
+          "work": 0.0009,
+          "about": 0.0009,
+          "contact": 0.0009,
+          "hdr": 0.003
+        },
+        "hits": {
+          "beliefs": 189,
+          "page": 5,
+          "hero": 70,
+          "sys": 1
+        }
+      },
+      {
+        "step": 6,
+        "y": 11160,
+        "visual": 0.0012,
+        "perSection": {
+          "hero": 0.0012,
+          "hello": 0.0012,
+          "sys": 0.0012,
+          "beliefs": 0.0012,
+          "place": 0.0012,
+          "work": 0.0012,
+          "about": 0.0012,
+          "contact": 0.0012,
+          "hdr": 0.003
+        },
+        "hits": {
+          "beliefs": 211,
+          "page": 5,
+          "hero": 72,
+          "sys": 2,
+          "place": 1,
+          "hdr": 1
+        }
+      },
+      {
+        "step": 7,
+        "y": 13020,
+        "visual": 0.0071,
+        "perSection": {
+          "hero": 0.0071,
+          "hello": 0.0071,
+          "sys": 0.0071,
+          "beliefs": 0.0071,
+          "place": 0.0071,
+          "work": 0.0071,
+          "about": 0.0071,
+          "contact": 0.0071,
+          "hdr": 0.006
+        },
+        "hits": {
+          "beliefs": 137,
+          "page": 6,
+          "hero": 71,
+          "place": 1,
+          "sys": 1
+        }
+      },
+      {
+        "step": 8,
+        "y": 14880,
+        "visual": 0.0009,
+        "perSection": {
+          "hero": 0.0009,
+          "hello": 0.0009,
+          "sys": 0.0009,
+          "beliefs": 0.0009,
+          "place": 0.0009,
+          "work": 0.0009,
+          "about": 0.0009,
+          "contact": 0.0009,
+          "hdr": 0.0015
+        },
+        "hits": {
+          "page": 6,
+          "beliefs": 17,
+          "place": 79,
+          "hero": 71,
+          "sys": 1,
+          "hdr": 1
+        }
+      },
+      {
+        "step": 9,
+        "y": 16740,
+        "visual": 0.0007,
+        "perSection": {
+          "hero": 0.0007,
+          "hello": 0.0007,
+          "sys": 0.0007,
+          "beliefs": 0.0007,
+          "place": 0.0007,
+          "work": 0.0007,
+          "about": 0.0007,
+          "contact": 0.0007,
+          "hdr": 0.003
+        },
+        "hits": {
+          "place": 22,
+          "page": 6,
+          "work": 81,
+          "hero": 71,
+          "sys": 1
+        }
+      },
+      {
+        "step": 10,
+        "y": 18600,
+        "visual": 0.0003,
+        "perSection": {
+          "hero": 0.0003,
+          "hello": 0.0003,
+          "sys": 0.0003,
+          "beliefs": 0.0003,
+          "place": 0.0003,
+          "work": 0.0003,
+          "about": 0.0003,
+          "contact": 0.0003,
+          "hdr": 0.0015
+        },
+        "hits": {
+          "work": 1,
+          "page": 6,
+          "hero": 72,
+          "sys": 1,
+          "place": 1,
+          "hdr": 1
+        }
+      },
+      {
+        "step": 11,
+        "y": 20460,
+        "visual": 0.0012,
+        "perSection": {
+          "hero": 0.0012,
+          "hello": 0.0012,
+          "sys": 0.0012,
+          "beliefs": 0.0012,
+          "place": 0.0012,
+          "work": 0.0012,
+          "about": 0.0012,
+          "contact": 0.0012,
+          "hdr": 0.0045
+        },
+        "hits": {
+          "work": 7,
+          "page": 11,
+          "about": 48,
+          "hero": 786,
+          "sys": 2,
+          "place": 1,
+          "beliefs": 5
+        }
+      },
+      {
+        "step": 12,
+        "y": 22320,
+        "visual": 0.0092,
+        "perSection": {
+          "hero": 0.0092,
+          "hello": 0.0092,
+          "sys": 0.0092,
+          "beliefs": 0.0092,
+          "place": 0.0092,
+          "work": 0.0092,
+          "about": 0.0092,
+          "contact": 0.0092,
+          "hdr": 0.0015
+        },
+        "hits": {
+          "page": 12,
+          "hero": 859,
+          "contact": 36,
+          "work": 20,
+          "hdr": 1,
+          "place": 1,
+          "sys": 1
+        }
+      }
+    ],
+    "run": {
+      "n": 201,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 2,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0.0245,
+        "perSection": {
+          "hero": 0.0247,
+          "hello": 0.0247,
+          "sys": 0.0247,
+          "beliefs": 0.0247,
+          "place": 0.0247,
+          "work": 0.0247,
+          "about": 0.0247,
+          "contact": 0.0247,
+          "hdr": 0
+        },
+        "hits": {
+          "hero": 1123,
+          "place": 1,
+          "work": 120,
+          "sys": 1
+        }
+      },
+      {
+        "step": 1,
+        "y": 1533,
+        "visual": 0.0477,
+        "perSection": {
+          "hero": 0.0482,
+          "hello": 0.0482,
+          "sys": 0.0482,
+          "beliefs": 0.0482,
+          "place": 0.0482,
+          "work": 0.0482,
+          "about": 0.0482,
+          "contact": 0.0482,
+          "hdr": 0.1372
+        },
+        "hits": {
+          "hero": 202,
+          "page": 33,
+          "place": 1,
+          "sys": 1,
+          "beliefs": 5
+        }
+      },
+      {
+        "step": 2,
+        "y": 3067,
+        "visual": 0.0249,
+        "perSection": {
+          "hero": 0.0252,
+          "hello": 0.0252,
+          "sys": 0.0252,
+          "beliefs": 0.0252,
+          "place": 0.0252,
+          "work": 0.0252,
+          "about": 0.0252,
+          "contact": 0.0252,
+          "hdr": 0
+        },
+        "hits": {
+          "page": 11,
+          "hero": 68,
+          "hello": 189,
+          "sys": 1,
+          "place": 1
+        }
+      },
+      {
+        "step": 3,
+        "y": 4600,
+        "visual": 0.0078,
+        "perSection": {
+          "hero": 0.0079,
+          "hello": 0.0079,
+          "sys": 0.0079,
+          "beliefs": 0.0079,
+          "place": 0.0079,
+          "work": 0.0079,
+          "about": 0.0079,
+          "contact": 0.0079,
+          "hdr": 0.0009
+        },
+        "hits": {
+          "page": 3,
+          "hero": 68,
+          "hello": 5,
+          "sys": 148,
+          "place": 1
+        }
+      },
+      {
+        "step": 4,
+        "y": 6133,
+        "visual": 0.0106,
+        "perSection": {
+          "hero": 0.0107,
+          "hello": 0.0107,
+          "sys": 0.0107,
+          "beliefs": 0.0107,
+          "place": 0.0107,
+          "work": 0.0107,
+          "about": 0.0107,
+          "contact": 0.0107,
+          "hdr": 0
+        },
+        "hits": {
+          "page": 3,
+          "hero": 67,
+          "sys": 18,
+          "beliefs": 93,
+          "place": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 7666,
+        "visual": 0.0017,
+        "perSection": {
+          "hero": 0.0017,
+          "hello": 0.0017,
+          "sys": 0.0017,
+          "beliefs": 0.0017,
+          "place": 0.0017,
+          "work": 0.0017,
+          "about": 0.0017,
+          "contact": 0.0017,
+          "hdr": 0.0017
+        },
+        "hits": {
+          "page": 1,
+          "hero": 68,
+          "beliefs": 236,
+          "sys": 1,
+          "place": 1
+        }
+      },
+      {
+        "step": 6,
+        "y": 9200,
+        "visual": 0.01,
+        "perSection": {
+          "hero": 0.0101,
+          "hello": 0.0101,
+          "sys": 0.0101,
+          "beliefs": 0.0101,
+          "place": 0.0101,
+          "work": 0.0101,
+          "about": 0.0101,
+          "contact": 0.0101,
+          "hdr": 0
+        },
+        "hits": {
+          "page": 1,
+          "hero": 67,
+          "beliefs": 261,
+          "sys": 1
+        }
+      },
+      {
+        "step": 7,
+        "y": 10733,
+        "visual": 0.0149,
+        "perSection": {
+          "hero": 0.015,
+          "hello": 0.015,
+          "sys": 0.015,
+          "beliefs": 0.015,
+          "place": 0.015,
+          "work": 0.015,
+          "about": 0.015,
+          "contact": 0.015,
+          "hdr": 0
+        },
+        "hits": {
+          "page": 10,
+          "hero": 69,
+          "beliefs": 198,
+          "sys": 1
+        }
+      },
+      {
+        "step": 8,
+        "y": 12266,
+        "visual": 0.0021,
+        "perSection": {
+          "hero": 0.0021,
+          "hello": 0.0021,
+          "sys": 0.0021,
+          "beliefs": 0.0021,
+          "place": 0.0021,
+          "work": 0.0021,
+          "about": 0.0021,
+          "contact": 0.0021,
+          "hdr": 0
+        },
+        "hits": {
+          "page": 2,
+          "hero": 68,
+          "beliefs": 17,
+          "place": 236,
+          "sys": 1
+        }
+      },
+      {
+        "step": 9,
+        "y": 13799,
+        "visual": 0.0505,
+        "perSection": {
+          "hero": 0.051,
+          "hello": 0.051,
+          "sys": 0.051,
+          "beliefs": 0.051,
+          "place": 0.051,
+          "work": 0.051,
+          "about": 0.051,
+          "contact": 0.051,
+          "hdr": 0.0017
+        },
+        "hits": {
+          "page": 2,
+          "hero": 67,
+          "place": 22,
+          "work": 111,
+          "sys": 1
+        }
+      },
+      {
+        "step": 10,
+        "y": 15333,
+        "visual": 0.0193,
+        "perSection": {
+          "hero": 0.0195,
+          "hello": 0.0195,
+          "sys": 0.0195,
+          "beliefs": 0.0195,
+          "place": 0.0195,
+          "work": 0.0195,
+          "about": 0.0195,
+          "contact": 0.0195,
+          "hdr": 0
+        },
+        "hits": {
+          "page": 8,
+          "hero": 68,
+          "work": 18,
+          "sys": 2,
+          "place": 1
+        }
+      },
+      {
+        "step": 11,
+        "y": 16866,
+        "visual": 0.0624,
+        "perSection": {
+          "hero": 0.0631,
+          "hello": 0.0631,
+          "sys": 0.0631,
+          "beliefs": 0.0631,
+          "place": 0.0631,
+          "work": 0.0631,
+          "about": 0.0631,
+          "contact": 0.0631,
+          "hdr": 0.112
+        },
+        "hits": {
+          "page": 31,
+          "hero": 776,
+          "work": 7,
+          "about": 57,
+          "place": 1,
+          "sys": 1,
+          "beliefs": 5
+        }
+      },
+      {
+        "step": 12,
+        "y": 18399,
+        "visual": 0.0174,
+        "perSection": {
+          "hero": 0.0176,
+          "hello": 0.0176,
+          "sys": 0.0176,
+          "beliefs": 0.0176,
+          "place": 0.0176,
+          "work": 0.0176,
+          "about": 0.0176,
+          "contact": 0.0176,
+          "hdr": 0.0009
+        },
+        "hits": {
+          "page": 11,
+          "hero": 1122,
+          "contact": 44,
+          "work": 140,
+          "place": 1,
+          "sys": 1
+        }
+      }
+    ],
+    "run": {
+      "n": 246,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

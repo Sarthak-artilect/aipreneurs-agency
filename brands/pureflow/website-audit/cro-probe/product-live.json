@@ -1,0 +1,190 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://www.pureflowtape.com/products/pureflow-nasal-strips",
+  "mode": "live",
+  "date": "2026-11-15T13:03:47.864Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"PUREFLOW PRO NASAL STRIPS\" at 729 px"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "price Rs.999 at 875 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "buy button \"Add to cart\" at 1443 px = 1.7 screens down"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "2 tap targets under 44 px, e.g. \"Previous\" 30x30, \"Next\" 30x30"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 16713,
+    "screens": 19.8,
+    "overflow": false,
+    "h1": {
+      "text": "PUREFLOW PRO NASAL STRIPS",
+      "y": 729,
+      "h": 85,
+      "w": 359
+    },
+    "price": {
+      "text": "Rs.999",
+      "y": 875,
+      "h": 31,
+      "w": 359
+    },
+    "buyCta": {
+      "text": "Add to cart",
+      "tracked": false,
+      "y": 1443,
+      "h": 49,
+      "w": 359
+    },
+    "anyCta": {
+      "text": "Add to cart",
+      "y": 1443,
+      "h": 49,
+      "w": 359
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.7,
+    "smallTargets": {
+      "count": 2,
+      "worst": [
+        {
+          "text": "Previous",
+          "y": 8172,
+          "h": 30,
+          "w": 30
+        },
+        {
+          "text": "Next",
+          "y": 8172,
+          "h": 30,
+          "w": 30
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 13932,
+    "screens": 15.5,
+    "overflow": false,
+    "h1": {
+      "text": "PUREFLOW PRO NASAL STRIPS",
+      "y": 365,
+      "h": 113,
+      "w": 583
+    },
+    "price": {
+      "text": "Rs.999",
+      "y": 540,
+      "h": 33,
+      "w": 583
+    },
+    "buyCta": {
+      "text": "Add to cart",
+      "tracked": false,
+      "y": 969,
+      "h": 49,
+      "w": 462
+    },
+    "anyCta": {
+      "text": "Add to cart",
+      "y": 969,
+      "h": 49,
+      "w": 462
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.1,
+    "smallTargets": {
+      "count": 3,
+      "worst": [
+        {
+          "text": "Previous",
+          "y": 8168,
+          "h": 30,
+          "w": 30
+        },
+        {
+          "text": "Next",
+          "y": 8168,
+          "h": 30,
+          "w": 30
+        },
+        {
+          "text": "Scroll thumbnails right",
+          "y": 842,
+          "h": 40,
+          "w": 40
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

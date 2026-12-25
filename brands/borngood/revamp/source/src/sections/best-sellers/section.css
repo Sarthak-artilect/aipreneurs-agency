@@ -1,0 +1,24 @@
+/* Best sellers rail: scroll-snap on every device (no scroll-jacking), arrows from 768 px. Cards: components.css. */
+.bs__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-5); }
+.bs__lede { font: 400 var(--fs-lg)/1.45 var(--body); color: var(--ink-soft); margin-top: var(--s-2); }
+.bs__tools { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.bs .bs__rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--s-3);
+  margin: 0; padding: 4px var(--gutter) var(--s-4); list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.bs__rail::-webkit-scrollbar { display: none; }
+.bs__rail > .card { scroll-snap-align: start; }
+.rail-nav { display: none; gap: var(--s-2); }
+.rail-nav__btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-pill); border: 1.5px solid var(--ink); font-size: 18px; transition: background-color var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out); }
+.rail-nav__btn:hover:not(:disabled) { background: var(--bottle); }
+.rail-nav__btn:disabled { opacity: .3; cursor: default; }
+@media (min-width: 768px) {
+  .bs__head { grid-template-columns: 1fr auto; align-items: end; }
+  .bs .bs__rail { grid-auto-columns: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 3 * var(--s-4)) / 3.4); gap: var(--s-4); padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+  .rail-nav { display: flex; }
+}
+@media (min-width: 1280px) {
+  .bs .bs__rail { grid-auto-columns: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 3 * var(--s-5)) / 4.3); gap: var(--s-5); }
+}

@@ -1,0 +1,41 @@
+const { chromium } = require('<workspace>/01_Projects/Revamp-Engine/node_modules/playwright');
+(async()=>{
+ const b=await chromium.launch({channel:'chrome'});
+ const out={};
+ for(const [name,vw,vh,mobile] of [['d',1440,900,false],['m',390,844,true],['t',820,1180,true]]){
+  const c=await b.newContext({viewport:{width:vw,height:vh},reducedMotion:'reduce',hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1});
+  const p=await c.newPage();
+  await p.goto('http://localhost:3457/',{waitUntil:'load'});
+  await p.waitForTimeout(800);
+  const r=await p.evaluate(()=>{
+    const H=document.documentElement.scrollHeight;
+    const sy=window.scrollY;
+    const abs=e=>{const r=e.getBoundingClientRect();return {top:Math.round(r.top+sy),h:Math.round(r.height)}};
+    const secs=[...document.querySelectorAll('main > *, footer')].map(e=>{
+      const a=abs(e);const t=(e.querySelector('h1,h2,blockquote,p')?.innerText||'').slice(0,50).replace(/\n/g,' ');
+      return {tag:e.tagName,top:a.top,h:a.h,pct:+(a.h/H*100).toFixed(1),startPct:+(a.top/H*100).toFixed(1),vh:+(a.top/innerHeight).toFixed(2),t}});
+    const find=(sel,txt)=>[...document.querySelectorAll(sel)].filter(e=>e.innerText&&e.innerText.includes(txt)&&e.offsetParent!==null||false);
+    // first visible occurrences in main/footer
+    const occ={};
+    for(const k of ['Interior Design','interior design','Project Management','project management','Sustainability','sustainability','Sustainab','AI','Three capabilities']){
+      const w=document.createTreeWalker(document.querySelector('main').parentElement.querySelector('main'),NodeFilter.SHOW_TEXT);
+      let n;const hits=[];
+      while(n=w.nextNode()){ if(k==='AI'? /\bAI\b/.test(n.textContent): n.textContent.includes(k)){const p=n.parentElement;const rr=p.getBoundingClientRect();if(rr.height>0) hits.push({top:Math.round(rr.top+sy),s:n.textContent.slice(0,70)})}}
+      occ[k]=hits.slice(0,6);
+    }
+    const cards=[...document.querySelectorAll('main .editorial-grid')][0];
+    const hero=document.querySelector('main section');
+    const heroBits=[...hero.querySelectorAll('h1,p,a')].map(e=>({t:e.innerText.slice(0,40),...abs(e),fs:getComputedStyle(e).fontSize,fw:getComputedStyle(e).fontWeight}));
+    const allLinks=[...document.querySelectorAll('main a')].map(a=>({t:a.innerText.trim().slice(0,30),h:a.getAttribute('href')}));
+    const imgs=[...document.querySelectorAll('main img')].map(i=>({alt:i.alt.slice(0,30),src:(i.currentSrc||'').slice(0,80)}));
+    const hs=[...document.querySelectorAll('h1,h2,h3,h4')].map(e=>e.tagName+': '+e.innerText.slice(0,40).replace(/\n/g,' '));
+    return {H,secs,occ,cards:cards?abs(cards):null,cardItems:[...cards.children].map(abs),heroBits,allLinks,hs,noAlt:imgs.filter(i=>!i.alt).length,imgCount:imgs.length,overflow:document.documentElement.scrollWidth-innerWidth};
+  });
+  out[name]=r;
+  await c.close();
+ }
+ require('fs').writeFileSync('measure.json',JSON.stringify(out,null,1));
+ for(const k in out){const r=out[k];console.log('==',k,'H',r.H,'cards',r.cards,r.cardItems);console.table(r.secs);console.log(JSON.stringify(r.occ));console.table(r.heroBits);}
+ console.log(out.d.allLinks.map(l=>l.t+' -> '+l.h).join('\n'));console.log(out.d.hs.join('\n'));
+ await b.close();
+})();

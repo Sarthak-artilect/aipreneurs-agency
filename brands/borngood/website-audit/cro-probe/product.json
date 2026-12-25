@@ -1,0 +1,214 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "http://localhost:4327/products/fragrance-detergents/",
+  "mode": "preview",
+  "date": "2026-11-15T20:29:24.246Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Fragrance Liquid Laundry Detergent\" at 415 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹199 at 524 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Add to bag · ₹199\" at 737 px = 0.9 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add Rosewood 1 L · ₹199\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "32 tracked elements, 16 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 11423,
+    "screens": 13.5,
+    "overflow": false,
+    "h1": {
+      "text": "Fragrance Liquid Laundry Detergent",
+      "y": 415,
+      "h": 51,
+      "w": 358
+    },
+    "price": {
+      "text": "₹199",
+      "y": 524,
+      "h": 24,
+      "w": 59
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹199",
+      "tracked": true,
+      "y": 737,
+      "h": 52,
+      "w": 213
+    },
+    "anyCta": {
+      "text": "Menu: shop by room",
+      "y": 51,
+      "h": 44,
+      "w": 44
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 38,
+    "tracked": {
+      "count": 32,
+      "events": [
+        "pdp_rating",
+        "pdp_fragrance",
+        "pdp_pack",
+        "pdp_refill",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_bar_add_to_bag",
+        "pdp_bar_buy_now",
+        "pdp_once_step",
+        "pdp_ladder_add",
+        "pdp_pairs_pack_open",
+        "pdp_pairs_add",
+        "pdp_next_room",
+        "pdp_next_shop",
+        "pdp_share"
+      ]
+    },
+    "addButtons": 9,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add Rosewood 1 L · ₹199",
+      "h": 68
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 11713,
+    "screens": 13,
+    "overflow": false,
+    "h1": {
+      "text": "Fragrance Liquid Laundry Detergent",
+      "y": 163,
+      "h": 82,
+      "w": 527
+    },
+    "price": {
+      "text": "₹199",
+      "y": 293,
+      "h": 30,
+      "w": 74
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹199",
+      "tracked": true,
+      "y": 570,
+      "h": 52,
+      "w": 315
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹199",
+      "y": 570,
+      "h": 52,
+      "w": 315
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.6,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 38,
+    "tracked": {
+      "count": 32,
+      "events": [
+        "pdp_rating",
+        "pdp_fragrance",
+        "pdp_pack",
+        "pdp_refill",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_bar_add_to_bag",
+        "pdp_bar_buy_now",
+        "pdp_once_step",
+        "pdp_ladder_add",
+        "pdp_pairs_pack_open",
+        "pdp_pairs_add",
+        "pdp_next_room",
+        "pdp_next_shop",
+        "pdp_share"
+      ]
+    },
+    "addButtons": 9,
+    "errors": []
+  }
+}

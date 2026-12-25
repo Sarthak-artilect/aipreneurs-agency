@@ -1,0 +1,14 @@
+/* Scroll cursor disc (§4.3). backdrop blur 12 px (Exo uses 20, costly while moving). */
+.cursor-disc {
+  position: fixed; left: 0; top: 0; z-index: var(--z-cursor);
+  display: grid; place-items: center; border-radius: 50%;
+  pointer-events: none; will-change: transform;
+  background: rgb(0 0 0 / .18); color: #fff;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / .22);
+  transition: width var(--t-fast) var(--ease-out), height var(--t-fast) var(--ease-out);
+}
+.cursor-disc[data-scheme="paper"] { background: rgb(255 255 255 / .3); color: #000; border-color: rgb(0 0 0 / .16); }
+.cursor-disc__label { font: 500 14px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.cursor-disc.is-aside { width: 18px !important; height: 18px !important; }
+.cursor-disc.is-aside .cursor-disc__label { opacity: 0 !important; }

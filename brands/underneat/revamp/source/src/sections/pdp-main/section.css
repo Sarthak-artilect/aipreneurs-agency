@@ -1,0 +1,211 @@
+/* PDP main: gallery + buy panel (§5 rows 2–3). Tokens only. Phone first: full-bleed swipe gallery, then the panel.
+   Tablet: gallery peeks the next photo. Desktop (>= 1024): two-column photo scroll left, sticky buy panel right. */
+.pdp { padding-block: var(--s-2) var(--s-8); }
+.pdp__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.pdp__crumbs { min-width: 0; }
+
+.pdp__crumbs ol { display: flex; flex-wrap: wrap; gap: var(--s-2); font: 400 var(--fs-xs)/1.4 var(--mono); letter-spacing: 0.02em; }
+.pdp__crumbs li + li::before { content: "/"; margin-right: var(--s-2); color: var(--ink-soft); }
+.pdp__crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -14px; }
+.pdp__crumbs [aria-current] { color: var(--ink-soft); }
+@media (max-width: 767.98px) {
+  .pdp__crumbs ol { flex-wrap: nowrap; }
+  .pdp__crumbs li { flex: none; }
+  .pdp__crumbs [aria-current] { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* ---------- Gallery ---------- */
+.pdp__gallery { position: relative; min-width: 0; margin-inline: calc(var(--gutter) * -1); }
+.pdp__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 2px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.pdp__track::-webkit-scrollbar { display: none; }
+.pdp__track:focus-visible { outline-offset: -3px; }
+.pdp__shot {
+  scroll-snap-align: start; aspect-ratio: 3 / 4; overflow: hidden;
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+}
+.pdp__shot.is-loaded { background: var(--haze); }
+.pdp__img { width: 100%; height: 100%; object-fit: cover; }
+.pdp__count, .pdp__showing {
+  position: absolute; right: calc(var(--gutter)); bottom: var(--s-4);
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--cream) 90%, transparent); color: var(--cocoa);
+}
+/* "Showing Beige · 10 photos": a pill beside the counter on phones/tablets, a caption above the grid on desktop. */
+.pdp__showing { right: auto; left: var(--gutter); z-index: 1; white-space: nowrap; }
+@media (max-width: 767.98px) {
+  /* Phone gallery: a rail of 4:5 slides at 78vw (the next one peeks to invite the swipe); faces kept in frame by
+     object-position. Title, price, rating, size and "Add to bag" still sit on the 390 x 844 first screen. */
+  .pdp__gallery .pdp__track { /* .pdp__gallery beats the base ul[role="list"] padding reset */
+    grid-auto-columns: 78vw; gap: 6px;
+    padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .pdp__shot { aspect-ratio: 4 / 5; border-radius: var(--radius-sm); }
+  .pdp__img { object-position: 50% 15%; }
+  .pdp__showing { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .pdp__count { right: auto; left: calc(var(--gutter) + 8px); bottom: 8px; padding: 4px 10px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .pdp__gallery .pdp__track { grid-auto-columns: 62%; gap: var(--s-2); scroll-padding-inline: var(--gutter); padding-inline: var(--gutter); }
+  .pdp__shot { border-radius: var(--radius-card); }
+}
+
+/* ---------- Buy panel ---------- */
+.pdp__buy { min-width: 0; }
+.pdp__buyin { display: grid; gap: var(--s-4); }
+.pdp__kicker { display: flex; align-items: center; gap: var(--s-3); }
+.pdp__title {
+  font-family: var(--display); font-variation-settings: var(--display-vs); font-weight: 400;
+  font-size: clamp(36px, 4vw, 60px); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance;
+}
+/* Product page type order: the H1 (product name) is the largest type on the page; section H2s stay below it. */
+body[data-page="product"] .t-h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.1; }
+.pdp__kicker a.tag { position: relative; text-decoration: none; transition: border-color var(--t-fast) var(--ease-out); }
+.pdp__kicker a.tag::before { content: ""; position: absolute; inset: -11px -6px; }
+.pdp__kicker a.tag:hover { border-color: var(--ink); }
+.pdp__line { font-size: var(--fs-lg); line-height: 1.45; max-width: 44ch; }
+.pdp__pricerow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+.pdp__price .t-price { font-size: clamp(22px, 0.6vw + 18px, 26px); }
+.pdp__tax { font-size: var(--fs-sm); color: var(--ink-soft); margin-left: var(--s-2); }
+.pdp__rating {
+  display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -10px;
+  font: 400 var(--fs-sm)/1 var(--mono); letter-spacing: 0.02em; text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: var(--line-strong);
+}
+.pdp__rating:hover { color: var(--accent-text); }
+
+.pdp__form { display: grid; gap: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.pdp__field { border: 0; padding: 0; min-width: 0; display: grid; gap: var(--s-3); }
+.pdp__legend { padding: 0; font-size: var(--fs-sm); color: var(--ink-soft); }
+.pdp__legend strong { color: var(--ink); font-weight: 500; }
+.pdp__field[data-size-field] { position: relative; }
+.pdp__guide {
+  position: absolute; right: 0; top: -33px; min-height: var(--tap); padding-inline: 4px;
+  font: 500 var(--fs-sm)/1 var(--body); text-decoration: underline; text-underline-offset: 3px;
+}
+.pdp__guide:hover { color: var(--accent-text); }
+
+/* Colour swatches: 44 px targets, a ring that glides to the chosen one. */
+.pdp__swatches { position: relative; display: flex; gap: var(--s-2); }
+.pdp__sw { position: relative; display: grid; place-items: center; width: var(--tap); height: var(--tap); cursor: pointer; }
+.pdp__sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pdp__swdot {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--sw);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.pdp__sw:hover .pdp__swdot { transform: scale(1.06); }
+.pdp__sw input:focus-visible + .pdp__swdot { outline: 2px solid var(--focus); outline-offset: 6px; }
+.pdp__swring {
+  position: absolute; left: 0; top: 0; width: var(--tap); height: var(--tap); border-radius: 50%;
+  border: 1.5px solid var(--ink); opacity: 0; pointer-events: none;
+  transition: transform var(--t-base) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+}
+.pdp__swring.is-ready { opacity: 1; }
+html:not(.js) .pdp__sw input:checked + .pdp__swdot { outline: 1.5px solid var(--ink); outline-offset: 5px; }
+
+.pdp__sizes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 420px; }
+.pdp__sizes .sheet__chip span { min-width: 0; width: 100%; padding: 0 4px; }
+/* Sold out for the chosen colour: size on top, a small mono "Sold out" under it. */
+.pdp__sizes .sheet__chip.is-sold span { display: grid; align-content: center; gap: 3px; text-decoration: none; }
+.pdp__sizes .sheet__chip.is-sold small { display: block; margin: 0; font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+.pdp__field.is-error .sheet__chip span { border-color: var(--accent-text); }
+.pdp__err { font-size: var(--fs-sm); color: var(--accent-text); font-weight: 500; }
+.pdp__err[hidden] { display: none; }
+
+/* Compression row (§4.6/§4.7): a readable meter, LOW · MID · HIGH, then the verbatim "Great for" line spanning
+   9 AM to 9 PM (Nine to Nine). The coral sweep runs on enter (lib/motion.js meterFill). */
+.pdp__cm { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--radius-sm); background: var(--haze); }
+.pdp__cmhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+.pdp__cmhead .t-count { color: var(--cocoa); letter-spacing: 0.06em; }
+.pdp__cm .cmeter { gap: 8px; }
+.pdp__cm .cmeter__track { width: 160px; gap: 4px; }
+.pdp__cm .cmeter__seg { height: 6px; }
+.pdp__cm .cmeter__labels { width: 160px; }
+.pdp__cmlink { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: -10px;
+  font-size: var(--fs-sm); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.pdp__cmlink:hover { color: var(--accent-text); }
+.pdp__day { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-3);
+  padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.pdp__daymark { color: var(--ink-soft); white-space: nowrap; }
+.pdp__great { font-size: var(--fs-sm); line-height: 1.45; text-align: center; }
+.pdp__great strong { font-weight: 500; }
+
+.pdp__actions { display: grid; gap: var(--s-3); }
+.pdp__actions .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.pdp__soldtag { color: var(--accent-text); font-weight: 500; }
+.pdp__soldtag[hidden] { display: none; }
+/* A colour with no size in stock: struck-through swatch (still selectable, to see its photos). */
+.pdp__sw.is-sold .pdp__swdot { position: relative; }
+.pdp__sw.is-sold .pdp__swdot::after {
+  content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--cream);
+  box-shadow: 0 0 0 1px var(--ink-soft); transform: translateX(-50%) rotate(45deg);
+}
+.pdp__actions .btn { min-height: 52px; font-size: var(--fs-base); letter-spacing: 0.02em; }
+
+.pdp__notes { display: grid; gap: var(--s-2); font-size: var(--fs-sm); line-height: 1.45; padding-top: var(--s-2); }
+.pdp__notes li { position: relative; padding-left: 18px; }
+.pdp__notes li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--metal); }
+.pdp__help { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); font-size: var(--fs-sm); font-weight: 500; }
+.pdp__help a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* Phone first screen: tighter rhythm; price with the tax line under it and the rating on the right, one row. */
+@media (max-width: 767.98px) {
+  .pdp { padding-top: 0; }
+  .pdp__inner { row-gap: var(--s-3); }
+  .pdp__buyin { gap: 10px var(--s-3); }
+  .pdp__title { font-size: clamp(28px, 6vw + 6px, 34px); line-height: 1.05; }
+  /* Rating moves up beside the kicker (pricerow becomes transparent to the buy grid), so price and "Inclusive of
+     all taxes" share one line. */
+  .pdp__buyin { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-3); }
+  .pdp__buyin > * { grid-column: 1 / -1; }
+  .pdp__pricerow { display: contents; }
+  .pdp__buyin > .pdp__kicker { grid-column: 1; grid-row: 1; }
+  .pdp__pricerow > .pdp__rating { grid-column: 2; grid-row: 1; align-self: center; flex: none; }
+  .pdp__pricerow > .pdp__price { grid-column: 1 / -1; }
+  .pdp__tax { font-size: var(--fs-xs); margin-left: 6px; }
+  /* Order for the first screen: buy essentials first; the highlight line and notes follow "Add to bag". */
+  .pdp__line { order: 1; font-size: var(--fs-base); }
+  .pdp__notes, .pdp__help { order: 2; }
+  .pdp__form { gap: var(--s-4); padding-top: var(--s-2); }
+  .pdp__actions { order: 1; }
+  .pdp__cm { order: 2; }
+  /* The full compression section follows right after; the compact meter drops its 9 AM / 9 PM row here. */
+  .pdp__day { display: none; }
+  /* Colour on one row: legend left, swatches right. A floated legend becomes a normal grid item. */
+  .pdp__field--colour { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .pdp__field--colour .pdp__legend { float: left; }
+  .pdp__field--colour .pdp__swatches { justify-self: end; }
+  .pdp__field { gap: var(--s-2); }
+  .pdp__guide { top: -30px; }
+  .pdp__sizes { gap: 6px; max-width: none; }
+  .pdp__sizes .sheet__chip span { padding: 0 2px; }
+  .pdp__sizes .sheet__chip.is-sold small { font-size: 9px; }
+}
+
+@media (min-width: 768px) {
+  .pdp__count { right: calc(var(--gutter) + var(--s-3)); }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .pdp { padding-top: var(--s-3); }
+  .pdp__inner { grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr); column-gap: clamp(32px, 4vw, 72px); row-gap: var(--s-4); }
+  .pdp__crumbs { grid-column: 1 / -1; }
+  .pdp__gallery { margin-inline: 0; }
+  .pdp__track { grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-auto-columns: auto; gap: var(--s-2); overflow: visible; scroll-snap-type: none; }
+  .pdp__shot { border-radius: var(--radius-sm); }
+  .pdp__shot--wide { grid-column: 1 / -1; }
+  .pdp__count { display: none; }
+  .pdp__showing { position: static; display: block; padding: 0 0 var(--s-3); background: none; color: var(--ink-soft); letter-spacing: 0.06em; }
+  .pdp__buy { position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  .pdp__buyin { gap: var(--s-5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp__swring, .pdp__swdot { transition: none; }
+  .pdp__track { scroll-behavior: auto; }
+}

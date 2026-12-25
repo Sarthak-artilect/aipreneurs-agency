@@ -1,0 +1,592 @@
+{
+  "_doc": "The PM's plan for how this site sells. Written by revamp-pm, checked by `node engine/tools/pm-check.js <slug>` (which also renders SELL-PLAN.md for the owner). The art director designs inside it, the builder builds it, sell-probe.js measures the result against it. This plan is a FIX pass (stage 8) on an approved, built preview: re-order, resize, unpin, never redesign. Section ids are the ids in preview/src/pages/<page>.js; screens are measured at 390 x 844 on the hosted preview on 2026-11-26.",
+  "version": 1,
+  "brand": "Sarkar",
+  "mode": "revamp",
+  "category": "fragrance",
+  "subtype": "",
+  "storeType": "small-range",
+  "confidence": "medium",
+  "shopper": {
+    "who": "Men and women of 18 to 35, many from Bhuvan Bam's own audience, buying a 100 ml unisex parfum at ₹1,399 to ₹2,399 for themselves, or a ₹1,799 set as a gift (prices: clients/sarkar/source/products.json; buyer: playbook fragrance §1 and clients/sarkar/research/founder-bhuvan-bam.md; the share that comes from his audience is assumed)",
+    "from": "Instagram (@houseofsarkar and the founder's own posts) and Meta ads. Assumed: there is no ad library data in source/. The live home now leads with a new launch, Gambit (clients/sarkar/audit/sell-probe/home-live.json), so current ads most likely show it",
+    "landsOn": "Today: home (bio link, brand search) and product pages (one-scent ads). Should: the product page for a one-scent ad, the collection with ?move= for a duo ad, home only for founder content and brand search (playbook fragrance §3.4)",
+    "decision": "impulse",
+    "job": "Wear one of the four kings Bhuvan Bam made, picked for my occasion (late dinners, boardrooms, weddings, workdays), without smelling it first (occasion lines: clients/sarkar/source/content/products__*.md)",
+    "awareness": "product",
+    "mustBelieve": [
+      "I will like the smell: three plain notes, a scent line and an occasion per piece (content/products__*.md)",
+      "It lasts on me: 25% oil concentration and 'up to 8 / up to 10 hours depending on your skin, the weather and how much you apply', with 967 Orion reviews shown including 'Smells good but doesn't last long' (content/products__orion.md)",
+      "I can start small or the price is fair: the Legacy Set, 4 x 20 ml at ₹1,799, and struck compare-at prices as on the live site (products.json; a review says 'quantity is too less felt very over priced')",
+      "It arrives whole: dispatched within 24-36 working hours, damaged or wrong items reported within 48 hours are replaced or given a gift code (content/pages__shipping-policy.md, content/pages__refund-policy.md; a review says 'Product bottle is broken from top')"
+    ],
+    "nextAction": "Add one of The Four to the cart"
+  },
+  "diagnosis": [
+    {
+      "id": "D1",
+      "problem": "Home: the One & Only holds the scroll before any product, and screen 1 has no price and no buy button",
+      "measured": "2.5 screens of held scroll before the first product (limit 0 before products); first product Throne ₹2,399 at 2.7 screens (limit 1.7); screen 1: price none, buy none. Hero section 3.6 screens tall (360svh track). Live site: 0 held, first product at 1.3",
+      "source": "clients/sarkar/audit/sell-probe/home.json",
+      "cost": "A visitor from the founder's post sees a chess board and 'Scroll to play' for 2.5 screens of thumb travel; one who came for a price meets none, taps Skip or leaves",
+      "fix": "The hero opens on its finished state (The Four with price and Add to Cart on screen 1); the One & Only plays on a tap, on a timer, holding no scroll, at every width",
+      "pxl": [1, 2, 2, 1, 0, 1, 0, 1, 1, 3, 1],
+      "_pxl": "13: do now. Q8 yes: the October audit logged the scroll sequence as black screens; the motion plan itself listed '260svh may feel slow'. Ease 1: the finished state exists (it is the reduced-motion state), the timeline exists; driving it by time instead of scroll is about a day."
+    },
+    {
+      "id": "D2",
+      "problem": "Collection: the header band and the Make a Move builder sit above every product card",
+      "measured": "board-header 0.95 + make-a-move 0.83 screens before The Four; first parfum card top at 1,837 px (2.2 screens). Probe: first product 4.7 screens and 0 products in the first 3 screens (limits 0.8 and 6). Picture check: the filmstrip shows Throne and Regal with price and Add to Cart at screen 3; the probe misses The Four and the duo cards because their bottle pictures are 71-74 px wide, under its 80 px floor. Live: first product 0.6, 12 in 3 screens",
+      "source": "clients/sarkar/audit/sell-probe/collection.json",
+      "cost": "A shopper who taps Shop All meets a dark band and a puzzle before a single parfum card; one who came to compare the four scrolls two screens or leaves",
+      "fix": "Header cut to eyebrow, count, H1 and chips (0.25 screen); The Four first with the card top at 480 px or less; Make a Move moves below the shelf and opens on The King's Move",
+      "pxl": [1, 2, 2, 1, 1, 1, 0, 0, 1, 3, 2],
+      "_pxl": "14: do now. Q5 yes: a range or duo ad lands here. Re-scored from the audit's 12: the fix now removes the band from screen 1 (Q3)."
+    },
+    {
+      "id": "D3",
+      "problem": "Home: the four parfums are never side by side before the held scroll ends, and the probe counts the four tiles as one product",
+      "measured": "4th different product 6.4 screens down (limit 3); 1 product in the first 3 screens (limit 4). Picture check: the four tiles appear together at screen 4 of the filmstrip, but each bottle picture is 59-61 px wide, so the probe merges them into one card",
+      "source": "clients/sarkar/audit/sell-probe/home.json",
+      "cost": "A visitor cannot compare the four prices (₹1,399 to ₹2,399) or the review counts until after 2.5 screens of story",
+      "fix": "The Four 2 x 2 with price and Add to Cart at first paint; every product card's picture box at least 80 x 80 px (object-fit: contain, the bottle looks the same)",
+      "pxl": [1, 2, 0, 1, 0, 1, 0, 1, 1, 3, 2],
+      "_pxl": "12: do now. Rides on D1."
+    },
+    {
+      "id": "D4",
+      "problem": "Home: three blocks with nothing to buy run back to back near the end",
+      "measured": "3.5 screens with no product, no buy button and no sticky buy bar, screens 11.5 to 15: piece-finder 1.04 + identity 0.78 + review-board 1.65 (limit 1.5). Page 18.7 screens (guide 10). Live: 4.5 screens",
+      "source": "clients/sarkar/audit/sell-probe/home.json",
+      "cost": "A scroller who reaches the reviews, the point of most trust, has nothing to tap for three and a half screens and must scroll back up to buy",
+      "fix": "Re-order so every non-selling block sits between two selling ones; review-board to 1.2 screens or less, promise-band to 0.6, gift-strip two-up at 1.1",
+      "pxl": [0, 0, 0, 0, 0, 1, 0, 0, 1, 3, 3],
+      "_pxl": "8: next round by score. Done in this pass anyway: the accept gate checks the stretch, and the re-order is under an hour."
+    },
+    {
+      "id": "D5",
+      "problem": "Collection headline and first button paint late; on home the first product picture is blank when it arrives",
+      "measured": "Collection: headline 1.2 s, first button 1.7 s (limit 1.5 s; the live site is 1.7 s too). Home: 1 of 3 product pictures still blank 1.5 s after reaching the screen, Throne at 2.7 screens (limit 0)",
+      "source": "clients/sarkar/audit/sell-probe/collection.json",
+      "cost": "On a phone network the shelf looks empty for almost 2 seconds; a blank bottle on the first product reads as broken",
+      "fix": "Prerender the first row of the-four on the collection; paint the hero tile pictures eagerly on home; no opacity hold on the H1 or on any card",
+      "pxl": [1, 2, 0, 1, 1, 1, 0, 0, 0, 3, 2],
+      "_pxl": "12: do now."
+    },
+    {
+      "id": "D6",
+      "problem": "Home: the brand's new launch (Gambit, Crest and their duo The Alter Ego) is missing, so the home shows 4 of the 6 parfums the brand now sells",
+      "measured": "Preview home (re-crawl prices): 16 products on the page, 0 of the 3 launch products; 5 products in the first 3 screens (gate 4, playbook fragrance §9 asks 6). Live home: Gambit ₹2,399 and Crest ₹1,199 cards at 1.4 screens, The Alter Ego ₹3,599 at about 3, the launch about 2 of 8.6 screens; live menu adds NEW LAUNCH, GAMBIT, CREST; live shop-all holds 15 products against the preview's 12. Reviews: Gambit 6, Crest 8 (Throne 877, Regal 703, Noble 821, Orion 1,186)",
+      "source": "clients/sarkar/source/RECRAWL-2026-11-26.md",
+      "cost": "A visitor from the founder's launch posts or a brand search meets four other bottles and never the two he came for; a small range's home no longer shows its whole range (PM-MINDSET §4c rule 10)",
+      "fix": "A 'Just Arrived' row directly under The Four: Gambit and Crest two-up on The Four's tile card, The Alter Ego as one slim row, prices and Add to Cart, about 0.9 screen; hero untouched",
+      "pxl": [0, 0, 2, 1, 0, 1, 0, 0, 1, 0, 2],
+      "_pxl": "7: park as a conversion fix (below screen 1, home does not take the paid launch click, no gate fails). Planned anyway because the home of a small range must show the whole range (§4c rule 10, PAGE-ESSENTIALS H4 'New arrivals or the brand's own label') and the founder's two newest products would be missing from his own pitch. Built in the post-sale price pass the owner already set, not before."
+    }
+  ],
+  "heroProducts": [
+    { "handle": "orion", "why": "Most reviewed: '4.0 · 967 reviews' verbatim (content/products__orion.md); ₹1,499; in stock; the product page the preview builds and the landing partner of single-scent ads" },
+    { "handle": "throne", "why": "622 reviews (sum of its distribution); the top single at ₹2,399 (was ₹2,599); first seat of the One & Only and first tile of The Four; in stock" },
+    { "handle": "the-legacy-set-4-20ml", "why": "The only try-first path: all four pieces at 20 ml, ₹1,799 (was ₹1,999); playbook lever 1 (a way to try before the big bottle); in stock" },
+    { "handle": "the-king-gambit-throne-regal-2-100ml", "why": "The King's Move, Throne and Regal, ₹2,999 (was ₹3,998): the opening move of Make a Move and the order-value lever; in stock" }
+  ],
+  "pages": {
+    "home": {
+      "type": "home",
+      "job": "Show a visitor from the founder's audience or a brand search all four parfums with price and Add to Cart on the first phone screen, the two new parfums and their duo right under them, and keep the One & Only as a tap beside them",
+      "primaryAction": "Add to Cart on a tile of The Four",
+      "firstScreen": {
+        "headline": "Power isn't inherited. It's built.",
+        "shows": ["eyebrow with the category noun 'parfums' in live text", "The Four: 4 products in a 2 x 2", "price with the struck compare-at as live", "Add to Cart on each tile", "review line on each tile", "'Tap to play' control for the One & Only"],
+        "cta": "Add to Cart",
+        "proof": "Orion '4.0 · 967 reviews'; Throne 622, Regal 466, Noble 595 reviews (clients/sarkar/source/content/products__orion.md and its siblings)"
+      },
+      "sections": [
+        {
+          "id": "service-bar + header (main.js)",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "Keep: the policy line and the header as built",
+          "source": "clients/sarkar/source/navigation.json",
+          "mustHaves": ["S1", "S2"],
+          "acceptance": "Unchanged; H1 top edge 200 px or less below the top of the page at 390 x 844"
+        },
+        {
+          "id": "hero-one-and-only",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.1,
+          "pinScreens": 0,
+          "motion": "signature",
+          "content": "UNPIN + RESIZE, every width. The page is never scroll-armed: no 360svh/360vh track, no sticky stage. First paint is the finished state: eyebrow 'SARKAR parfums · by Bhuvan Bam', H1, The Four (2 x 2 on phones, 4 x 1 on desktop: bottle, name, 100ml, review line, price with struck compare-at, Add to Cart), then 'The One & Only. - BHUVAN BAM' with a 'Tap to play' control (was 'Scroll to play'). The static persona strip is not shown before the tap. A tap plays the existing seats (light, open, speak, close, hand-off, land, the line, the fold) on a timer inside the hero's own box, with the approved phone and desktop layouts, and ends on the same finished state. Same trigger on desktop and phone, so motion-parity.js sees the same motion on both",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["H1", "H4"],
+          "acceptance": "At 390 x 844, no scroll, no tap: all four tile tops at 844 px or less, Throne and Regal name, price and Add to Cart fully inside 844 px; 'parfum' in live text on screen 1. sell-probe: first product 1.0 screen or less (limit 1.7), 4 products in the first screen, 4th product 1.2 or less (limit 3), held scroll 0 (limit 0), 0 tile pictures blank at 1.5 s, headline and button 1.5 s or less (0.2 s today). Each tile's picture element measures at least 80 x 80 px (object-fit: contain) so the probe counts four products. Tap 'Tap to play': all four seats play on a timer in 9 s ± 2 s and end on the finished state; a scroll, a tap on Skip or on a tile ends it at once; page scroll is never held or locked; starting or ending the play moves nothing below the hero (CLS under 0.05). Reduced motion: the tap shows the four persona squares, no motion. At 1440 x 900 the four tiles with price and Add to Cart are inside the first screen. motion-parity.js passes for the hero"
+        },
+        {
+          "id": "just-arrived",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.9,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "NEW (launch amendment, 2026-11-26; build only after the owner approves, the Black Friday sale ends and the three product pages and images are fetched: PM-PASS-BRIEF.md addendum). Eyebrow, headline and line chosen by the art director from the brand's own launch words only: 'Just Arrived', 'Bold move. Calm finish.', 'Introducing Gambit & Crest' (content/home.md) or 'Two kings. One board.' (content/pages__face-to-face.md). Gambit and Crest two-up on the same tile card as The Four (bottle, name, 100ml, family line 'AROMATIC · WOODY · SPICY' / 'CITRUS · AROMATIC · WOODY' verbatim from content/home.md, review count, price with struck compare-at, Add to Cart). Under them one slim row: 'The Alter Ego · Crest & Gambit · 2 × 100ml', 'The two new signatures, together.', price with struck compare-at, Add to Cart. The two new kings join the board here, not in The One & Only: no seat, no persona, no square label, no chess lore beyond the brand's own words",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["H4", "H7", "S10"],
+          "acceptance": "Directly under hero-one-and-only and above full-board; section top 1.25 screens or less and height 0.95 screen or less at 390 x 844. 3 products, each with picture, name, price (struck compare-at only when products.json at build time has a higher one) and Add to Cart; Gambit and Crest side by side. Review line = the count printed on content/products__gambit.md and products__crest.md once fetched (6 and 8 on 26 Nov), no average, no stars; The Alter Ego shows none (none printed). No '% off', 'Save ₹', 'Combo save', sale or countdown wording. Pictures are the brand's own files in source/assets (not hotlinked), each 6,400 px² or more with no side under 48 px, painted when the card enters the screen (0 blank at 1.5 s, late share 0.25 or less). Card links to the three product pages are marked as outside the preview (data-unbuilt). sell-probe: 7 or more products in the first 3 screens (5 today), first product 0.6 or less and 4th product 0.9 or less (unchanged), held scroll 0, longest stretch 1.5 or less; CLS under 0.05"
+        },
+        {
+          "id": "full-board",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.05,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "MOVE one place down (launch amendment): The Legacy Set (4 x 20ml), price with struck compare-at as products.json, Add to Cart, framed as the try-first entry; tester slot stays a visible placeholder. Its eyebrow 'The full board · All four pieces, 20 ml each' stops being true once six parfums are on the page: the art director rewords it from source facts only (the box reads 'REGAL · NOBLE · ORION · THRONE')",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["H7"],
+          "acceptance": "Directly under just-arrived (directly under the hero until just-arrived is built); card top 2.3 screens or less; 1.1 screens or less; picture, '4 × 20ml', price with struck compare-at and Add to Cart in one card; picture painted when the card enters the screen (0 blank at 1.5 s). Once just-arrived is built: no line in the card says or implies the range is four pieces (fact-checker)"
+        },
+        {
+          "id": "piece-finder",
+          "job": "choose",
+          "sells": false,
+          "screens": 1.0,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "MOVE up from after the moves: 'Which piece are you?', four answers are the verbatim occasion lines; the result card shows the piece, its price and Add to Cart, then its moves",
+          "source": "clients/sarkar/source/content/products__throne.md",
+          "mustHaves": ["H3"],
+          "acceptance": "Sits between full-board and make-a-move-teaser; 1.05 screens or less; each answer opens a result card with price and Add to Cart, height reserved (no jump); the stretch with nothing to buy around it is 1.5 screens or less (sell-probe). Once just-arrived is built: the eyebrow 'Four pieces · four kinds of day' no longer reads as the whole range (art director rewords from source; fact-checker passes); answers stay the four verbatim occasion lines"
+        },
+        {
+          "id": "make-a-move-teaser",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.85,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "MOVE up from after the four chapters: the five named moves in a swipe rail, each with its pair, price with struck compare-at as live, Add to Cart; 'Make your own move' to the collection builder",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["H7"],
+          "acceptance": "Directly after piece-finder; 0.9 screen or less; 5 cards with price and Add to Cart; each card's picture element at least 80 x 80 px so sell-probe counts all 5; pictures painted when the card enters the screen"
+        },
+        {
+          "id": "piece-chapter · throne",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.5,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP as built: scene, triplet, occasion line, scent line, top/heart/base notes, wear time verbatim, price, Add to Cart",
+          "source": "clients/sarkar/source/content/products__throne.md",
+          "mustHaves": ["H5"],
+          "acceptance": "Unchanged content and look; price and Add to Cart inside the chapter; scene picture painted when it enters the screen (0 blank at 1.5 s); no sticky or pinned scroll at 390 px"
+        },
+        {
+          "id": "piece-chapter · regal",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.5,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP as built (Regal)",
+          "source": "clients/sarkar/source/content/products__regal.md",
+          "mustHaves": ["H5"],
+          "acceptance": "Unchanged; price and Add to Cart inside the chapter; scene painted on entry (0 blank at 1.5 s)"
+        },
+        {
+          "id": "piece-chapter · noble",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.5,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP as built (Noble)",
+          "source": "clients/sarkar/source/content/products__noble.md",
+          "mustHaves": ["H5"],
+          "acceptance": "Unchanged; price and Add to Cart inside the chapter; scene painted on entry (0 blank at 1.5 s)"
+        },
+        {
+          "id": "piece-chapter · orion",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.5,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP as built (Orion)",
+          "source": "clients/sarkar/source/content/products__orion.md",
+          "mustHaves": ["H5"],
+          "acceptance": "Unchanged; price and Add to Cart inside the chapter; scene painted on entry (0 blank at 1.5 s)"
+        },
+        {
+          "id": "review-board",
+          "job": "prove",
+          "sells": false,
+          "screens": 1.2,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "MOVE to directly after the Orion chapter + RESIZE from 1.65 to 1.2 screens: the four star distributions and the three verbatim reviews (the critical one kept), same board cells and bar fill, laid out tighter",
+          "source": "clients/sarkar/source/content/products__orion.md",
+          "mustHaves": ["H6"],
+          "acceptance": "1.2 screens or less at 390 px; every count and quote word for word from products__*.md, Regal's 1-star share visible; the stretch from the Orion chapter's Add to Cart to the first gift card is 1.5 screens or less (sell-probe). Once just-arrived is built: the heading 'Every star, counted.' sits over four boards while six parfums are on the page, so either the heading is reworded or Gambit's and Crest's printed star counts are added inside the same 1.2 screens (art director's pick; fact-checker passes)"
+        },
+        {
+          "id": "gift-strip",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.1,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "MOVE to after review-board + RESIZE from 1.78 to 1.1 screens: Pataka Red and Golden Glow side by side, using the two-up gift card the collection's full-board-grid already has",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["H7"],
+          "acceptance": "1.1 screens or less; two cards side by side at 390 px, each with picture, ₹1,799 struck ₹1,999 and Add to Cart; pictures painted on entry"
+        },
+        {
+          "id": "identity",
+          "job": "story",
+          "sells": false,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP: THE IDENTITY text verbatim, words only, signed '- BHUVAN BAM', client-to-confirm tag",
+          "source": "clients/sarkar/source/content/pages__know-sarkar.md",
+          "mustHaves": ["H8"],
+          "acceptance": "After gift-strip; 0.8 screen or less; text word for word"
+        },
+        {
+          "id": "promise-band",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.6,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "KEEP content + RESIZE from 0.81 to 0.6 screen: dispatch and delivery lines, the refund rule stated plainly, the 48-hour damage claim, support e-mail",
+          "source": "clients/sarkar/source/content/pages__refund-policy.md",
+          "mustHaves": ["H2"],
+          "acceptance": "0.6 screen or less; identity + promise-band 1.4 screens or less, so the stretch before the footer is 1.5 or less (sell-probe); policy lines word for word from the refund and shipping pages"
+        }
+      ]
+    },
+    "collection": {
+      "type": "collection",
+      "job": "Let a shopper compare the four parfums, the five duos and the sets, with the first parfum card on the first phone screen",
+      "primaryAction": "Add to Cart on a card",
+      "firstScreen": {
+        "headline": "Shop all",
+        "shows": ["count 12 with its breakdown", "jump chips", "sticky filter chips", "first-card row: Throne and Regal (picture, name, label)", "their prices just below the fold at about 1.05 screens"],
+        "cta": "Add to Cart",
+        "proof": "Review line on every card (Orion '4.0 · 967 reviews'; counts for the other three)"
+      },
+      "sections": [
+        {
+          "id": "service-bar + header (main.js)",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "Keep as built",
+          "source": "clients/sarkar/source/navigation.json",
+          "mustHaves": ["S1", "S2"],
+          "acceptance": "Unchanged; the header button paints from the HTML, not after JS (counts toward the 1.5 s headline-and-button check)"
+        },
+        {
+          "id": "board-header",
+          "job": "navigate",
+          "sells": false,
+          "screens": 0.25,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "RESIZE + CUT: keep the eyebrow 'SARKAR parfums · Sarkar by Bhuvan Bam', count 12 with its breakdown, H1 'Shop all' with pitch note ①, and the jump chips in the new page order (The Four · The Moves · The Full Board & Gifts · Make a Move) in one row. Cut the ebony four-kings band and the opening-move card from the header on every width; their move now plays inside make-a-move",
+          "source": "clients/sarkar/source/collections.json",
+          "mustHaves": ["C1"],
+          "acceptance": "0.25 screen or less below the site header at 390 px; prerendered in collections/shop-all/index.html; H1 and a 44 px button readable in 1.5 s or less (1.7 s today); no animation holds the H1"
+        },
+        {
+          "id": "filter-bar",
+          "job": "choose",
+          "sells": false,
+          "screens": 0.08,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "MOVE up to sit right under board-header: the existing family and price chips, sticky. The sticky shelf spans the-four, returns-note, the-moves and full-board-grid, and ends before make-a-move",
+          "source": "clients/sarkar/source/content/collections__shop-all.md",
+          "mustHaves": ["C2"],
+          "acceptance": "Directly under board-header; sticky while the shelf scrolls, released before make-a-move; chips filter every card in the-four, the-moves and full-board-grid with no empty state"
+        },
+        {
+          "id": "the-four-grid",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.45,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "MOVE up to be the first shelf: the four parfum cards as built (piece, name, label, triplet, wear, review line, price with struck compare-at, Add to Cart); section head on one line if needed for the 480 px target",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["C3", "C4"],
+          "acceptance": "First card top edge 480 px or less at 390 x 844 (sell-probe first product 0.8 or less; 2.4 today counted by eye); 4 cards with price and Add to Cart; each card's picture element at least 80 x 80 px (object-fit: contain) so the probe counts them; first row prerendered; pictures painted on entry (0 blank at 1.5 s)"
+        },
+        {
+          "id": "returns-note",
+          "job": "reassure",
+          "sells": false,
+          "screens": 0.5,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "MOVE up to after the-four + RESIZE from 1.27 to 0.5 screen: the refund rule and the 48-hour damaged, defective or incorrect rule verbatim; 'What you need' in a closed details element",
+          "source": "clients/sarkar/source/content/pages__refund-policy.md",
+          "mustHaves": ["C5"],
+          "acceptance": "0.5 screen or less; lines word for word; the stretch with nothing to buy around it is 1.0 screen or less (sell-probe)"
+        },
+        {
+          "id": "the-moves-grid",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP: the five duo cards in the snap rail, pair, price with struck compare-at, Add to Cart",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["C7"],
+          "acceptance": "5 cards with price and Add to Cart; each card's picture element at least 80 x 80 px so all 5 count; sell-probe: 6 or more products in the first 3 screens (0 today)"
+        },
+        {
+          "id": "full-board-grid",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.6,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP: the Legacy Set first and larger (the try-first card), then Pataka Red and Golden Glow",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["C3", "C7"],
+          "acceptance": "3 cards with picture, price with struck compare-at and Add to Cart; Legacy Set card top within 3.5 screens; pictures painted on entry"
+        },
+        {
+          "id": "make-a-move",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.0,
+          "pinScreens": 0,
+          "motion": "signature",
+          "content": "MOVE below full-board-grid. Opens in its existing ?move=throne-regal state: Throne and Regal marked, The King's Move result card with ₹2,999 struck ₹3,998 and Add to Cart shown from first paint; the arrow draws once when the section is half in view (the opening move the header band used to play). Tapping any piece starts a new move as today",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["C6", "C7"],
+          "acceptance": "1.0 screen or less; The King's Move price and Add to Cart visible whenever the result card is on screen, with no wait for the animation; no scroll held; ?move= deep links and the header chip land here; reduced motion shows the arrow drawn"
+        },
+        {
+          "id": "collection-copy",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.2,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "KEEP last, collapsed (copy still needs client approval)",
+          "source": "clients/sarkar/source/content/collections__shop-all.md",
+          "mustHaves": [],
+          "acceptance": "Collapsed, 0.25 screen or less; from make-a-move's Add to Cart to the footer is 1.0 screen or less (sell-probe)"
+        }
+      ]
+    },
+    "product": {
+      "type": "product",
+      "job": "Turn an Orion click into Add to Cart on the first phone screen. Passes today; unchanged in this pass",
+      "primaryAction": "Add to Cart · Orion (100ml)",
+      "firstScreen": {
+        "headline": "Orion 100ml",
+        "shows": ["name", "price ₹1,499 at 684 px", "choice: the other three pieces", "buy: Add to Cart at 741 px", "rating 4.0 · 967 reviews", "policy line under the button"],
+        "cta": "Add to Cart",
+        "proof": "'4.0 · 967 reviews' verbatim, linked to the star counts (clients/sarkar/source/content/products__orion.md)"
+      },
+      "sections": [
+        {
+          "id": "pdp-main",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.46,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "KEEP: gallery, title, rating, scent line, price, piece switch, quantity, Add to Cart, service line",
+          "source": "clients/sarkar/source/content/products__orion.md",
+          "mustHaves": ["P1", "P2", "P3", "P4", "P5", "P7", "P8", "P9", "P10"],
+          "acceptance": "Unchanged: price top 684 px and Add to Cart top 741 px (844 or less), rating on screen 1, headline 0.2 s (sell-probe product all ✓)"
+        },
+        {
+          "id": "rank-by-rank",
+          "job": "explain",
+          "sells": false,
+          "screens": 1.91,
+          "pinScreens": 0,
+          "motion": "signature",
+          "content": "KEEP: the light band scans the bottle, the three ranks light, the verbatim wear sentence",
+          "source": "clients/sarkar/source/content/products__orion.md",
+          "mustHaves": ["P13"],
+          "acceptance": "Unchanged; sell-probe held scroll 0 (the piece is sticky inside the section, the screen keeps moving)"
+        },
+        {
+          "id": "spec-squares",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.32,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "KEEP: 25% oil concentration, up to 8 hours, 100 ml, Made in India, best before",
+          "source": "clients/sarkar/source/content/products__orion.md",
+          "mustHaves": ["P13"],
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "pdp-details",
+          "job": "explain",
+          "sells": false,
+          "screens": 0.96,
+          "pinScreens": 0,
+          "motion": "none",
+          "content": "KEEP: description, how to use, the five FAQs, shipping, refunds and claims, legal information, all verbatim",
+          "source": "clients/sarkar/source/content/products__orion.md",
+          "mustHaves": ["P14", "P16"],
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "layer-with",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.8,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP: The Absolute Shift and The Clean Slate, then the other three pieces",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["P17"],
+          "acceptance": "Unchanged; price and Add to Cart on each card"
+        },
+        {
+          "id": "pdp-reviews",
+          "job": "prove",
+          "sells": false,
+          "screens": 1.35,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP: 4.0 · 967 reviews, the star counts, review texts verbatim with the critical ones",
+          "source": "clients/sarkar/source/content/products__orion.md",
+          "mustHaves": ["P15"],
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "full-board",
+          "job": "sell",
+          "sells": true,
+          "screens": 1.06,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP: 'Not sure yet? Try all four': The Legacy Set, ₹1,799 struck ₹1,999",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["P17"],
+          "acceptance": "Unchanged"
+        },
+        {
+          "id": "sticky-move-bar",
+          "job": "sell",
+          "sells": true,
+          "screens": 0.1,
+          "pinScreens": 0,
+          "motion": "reveal",
+          "content": "KEEP: 'Add to Cart : Orion (100ml)' bar once the main button leaves the screen",
+          "source": "clients/sarkar/source/products.json",
+          "mustHaves": ["P18", "S7"],
+          "acceptance": "Unchanged; sell-probe sticky buy bar reads 'ADD TO CART : ORION (100ML)'"
+        }
+      ]
+    }
+  },
+  "landing": [
+    { "ad": "A reel or ad on one parfum (Throne, Regal, Noble or Orion)", "landOn": "product", "why": "That parfum's page with price and Add to Cart on screen 1 (Orion: 684 px and 741 px). Playbook fragrance §3.4; PM-MINDSET §4c rule 1" },
+    { "ad": "A duo ad (The King's Move, The Endgame and the other moves)", "landOn": "collection", "why": "shop-all?move=<pair> opens Make a Move on that duo with price and Add to Cart; the duo product pages are not in the preview" },
+    { "ad": "Try all four / the Legacy Set", "landOn": "product", "why": "The Legacy Set product page (not built in the preview; until it is, home, where it is the second section at about 1.2 screens). Lowest-risk ask for a cold visitor (playbook §3.4)" },
+    { "ad": "Founder content, Instagram bio link, brand search", "landOn": "home", "why": "The Four with prices on screen 1, the One & Only on a tap; never an About page" },
+    { "ad": "A festive gift ad", "landOn": "collection", "why": "shop-all#the-full-board: the Legacy Set and the two gift sets with price" },
+    { "ad": "A launch reel or ad on Gambit, Crest or The Alter Ego", "landOn": "product", "why": "That product's own page (live /products/gambit, /products/crest, /products/the-alter-ego-crest-gambit-2-100ml; not built in the preview) with price and Add to Cart on screen 1. PM-MINDSET §4c rules 1 and 5, playbook fragrance §3.4. Home is not this ad's landing: its just-arrived row starts about 1.2 screens down" }
+  ],
+  "gates": {
+    "_doc": "Only the numbers that differ from library/pm/gates.json for this category. A tighter number needs a reason. A looser number needs the senior's answer recorded below.",
+    "home": {
+      "maxPinnedScreens": 0,
+      "_why": "Tighter than the small-range 1.5. Nothing can be bought during the One & Only hold (2.5 screens held, price and buy none on screen 1: clients/sarkar/audit/sell-probe/home.json), and this plan moves the moment to a tap on phones, so any held scroll at 390 px is a regression. gates.json small-range _why: tighten per brand when nothing sells during the hold."
+    }
+  },
+  "team": [
+    {
+      "role": "revamp-builder",
+      "task": "Rebuild home and collection to this plan's section rows: order, screens, motion and acceptance per row. Product page untouched. The home hero is never scroll-armed at any width and the One & Only plays on a tap, with the approved phone and desktop layouts. Re-order, resize, unpin, cut: no new look, palette, type or copy beyond the UI labels 'Tap to play' and the eyebrow 'SARKAR parfums' already used on the collection",
+      "deliverable": "clients/sarkar/preview/src/pages/home.js, clients/sarkar/preview/src/pages/collection.js and the sections the rows name (hero-one-and-only, board-header, make-a-move, review-board, gift-strip, promise-band, returns-note, card picture CSS)",
+      "acceptance": [
+        "node engine/tools/sell-probe.js sarkar home prints no ✗: first product 1.7 or less, 4 or more products in 3 screens, 4th product 3 or less, stretch 1.5 or less, held scroll 0, 0 pictures blank at 1.5 s, late share 0.25 or less, headline and button 1.5 s or less",
+        "node engine/tools/sell-probe.js sarkar collection prints no ✗: first product 0.8 or less, 6 or more products in 3 screens, stretch 1.0 or less, held scroll 0, headline and button 1.5 s or less",
+        "node engine/tools/sell-compare.js sarkar shows no 'FAILS (live passes)' and no 'behind live' line",
+        "Every row's acceptance in design/SELL-PLAN.md met with its measured number in the build note; sell-probe product still all ✓; motion-parity.js passes for home and collection",
+        "Launch amendment (design/PM-PASS-BRIEF.md, addendum), only after owner approval and the post-sale re-crawl: content/products__gambit.md, products__crest.md and products__the-alter-ego-crest-gambit-2-100ml.md exist and the three products' images are in source/assets before any just-arrived markup is written; just-arrived row acceptance met with measured numbers"
+      ]
+    },
+    {
+      "role": "revamp-critic",
+      "task": "Score the rebuilt home and collection on design/RUBRIC.md at 390 and 1440 px; confirm the palette, type and signature moments are unchanged and that the One & Only still lands as the hero moment when tapped",
+      "deliverable": "Scores and fixes returned to the lead; shots in clients/sarkar/audit/preview-shots/ and clients/sarkar/audit/motion-parity/",
+      "acceptance": [
+        "Home 33/40 or more and collection 32/40 or more (the last accepted scores), no dimension below 3",
+        "mobileParity: pass for home and collection",
+        "No fix asks to bring back held scroll or to place a section above The Four (the order is the plan's)"
+      ]
+    },
+    {
+      "role": "revamp-cro-reviewer",
+      "task": "Measure home and collection with sell-probe and cro-probe and check every row's acceptance in the plan. This folder has no design/CRO-SPEC.md: score the sell-path items only and list the missing conversion pieces (openQuestions) without gating on them",
+      "deliverable": "clients/sarkar/audit/sell-probe/home.json and collection.json, clients/sarkar/audit/cro-probe/home.json and collection.json, verdict returned to the lead",
+      "acceptance": [
+        "sell: pass on home and collection (no ✗ in the sell probe)",
+        "Home at 390 x 844: Throne and Regal price and Add to Cart fully inside 844 px and uncovered (cro-probe)",
+        "Collection: first card top edge 480 px or less",
+        "Each failed acceptance line returned as {section, check, measured, fix}"
+      ]
+    },
+    {
+      "role": "revamp-fact-checker",
+      "task": "Check every visible fact on the rebuilt home and collection against source/: prices and struck compare-at (products.json), review lines (Orion 4.0 · 967; Throne 622, Regal 466, Noble 595), occasion lines, policy lines, the eyebrow wording",
+      "deliverable": "Verdict and violations returned to the lead",
+      "acceptance": [
+        "Verdict pass on home and collection",
+        "Refund and 48-hour claim lines word for word from content/pages__refund-policy.md; dispatch and delivery from content/pages__shipping-policy.md",
+        "No copy added beyond 'Tap to play' and the reused eyebrow; no '% off' or 'Save ₹' anywhere",
+        "Launch amendment: every word in just-arrived traces to content/home.md, content/pages__face-to-face.md, products.json or the fetched product pages; review counts equal the printed distributions; no line on home still says or implies the range is four pieces"
+      ]
+    }
+  ],
+  "senior": { "asked": false, "question": "", "answer": "" },
+  "openQuestions": [
+    "Hero: owner decision 2 (2026-10-26: all four seats in full, 260svh of scroll on phones) and the as-built 360vh desktop track are replaced by a tap that plays the same seats on a timer, at every width. The owner's go-ahead on the PM audit (fix 1) covers the phone; desktop changes too because motion-parity.js fails a section that moves on desktop and stands still on the phone, and PM-MINDSET §4c rule 21 allows a desktop hold only below screen 1, 1 screen at most. Please confirm the desktop part.",
+    "Motion taste: the owner prefers openings that play on a timer rather than on scroll. Here an opening that plays by itself would hide The Four's prices and buttons for about 9 s on screen 1 (PM-MINDSET anti-pattern 13, rule 22), so the plan uses a tap. Options: A tap (planned) · B play once by itself, which needs the senior because it breaks the first-screen rule.",
+    "Collection: as-built change D-1 (the ebony band of four kings that plays The King's Move on load) is cut from the header; the same move now plays inside Make a Move, which opens on The King's Move. Please confirm.",
+    "Prices: the re-crawl of 2026-11-26 (commit 5919e47, source/RECRAWL-2026-11-26.md) brought the preview's prices, review counts and quotes in line with live. They are Black Friday sale prices; the owner waits for the sale to end before the public preview link changes, and the just-arrived row is built in that same post-sale pass with prices read fresh from products.json.",
+    "Launch decision (PM, 2026-11-26, owner asked 'does the new launch belong on home?'): yes, as a small row (just-arrived, 0.9 screen) directly under The Four; not in the hero, not as chapters. Why: screen 1 stays with the four best-reviewed parfums (877 to 1,186 reviews against Gambit 6 and Crest 8); a small range's home must show its whole range, now six parfums (PM-MINDSET §4c rule 10); the brand leads with the launch on its own home and menu, so the founder's newest products cannot be missing from his pitch; two parfum chapters would add about 3 screens on facts we do not have yet (no product page fetched, no per-scent wear time, no scene photos). Revamp PXL 7 (D6): not urgent as a conversion fix, so it waits for the post-sale pass. Playbook fragrance §3.1 puts a 6 to 8 card grid straight after the hero and the try-first band after it; this order matches (six parfums by about 2 screens, Legacy Set at about 2.1).",
+    "Concept fit (for the art director): the two new pieces fit the board honestly as two more kings, in the brand's own words: 'Two kings. One board.' (content/pages__face-to-face.md) and 'Its range includes Orion, Noble, Throne, Regal, Crest, and Gambit, all crafted as unisex parfums in collectible chess-piece-style bottles' (collections.json, perfume-gift-sets). Both bottles read as king silhouettes in audit/sell-probe/home-live.jpg (screen 2); confirm on the downloaded images. They do not enter The One & Only: its four seats are four brand photos of Bhuvan Bam as the four personas ({piece}-3.webp), and none of the 28 image files listed for the three launch products is named as a photo of him, so a fifth or sixth seat would need a likeness the brand has not supplied. DESIGN-DIRECTION is locked: the art director adds the just-arrived row to §5 Home after the owner approves this amendment.",
+    "Fact conflict on The Alter Ego: products.json and the live home say ₹3,599 struck ₹4,498 ('Combo save ₹899'); /pages/face-to-face, the gift-sets copy and the launch blog say ₹3,999 ('SAVE ₹499'). Most likely ₹3,999 is the regular price and ₹3,599 the sale price. The build uses products.json on the day it runs and never shows a saving.",
+    "The 7 ml gift now has a source line: collections.json (perfume-gift-sets) says 'Every order includes a free 7 ml parfum mini, added automatically at checkout', and the Orion page says 'Get a 7ml Parfum with your order. APPLIED AT CHECKOUT'. Pitch note 4 and the full-board tester placeholder can use it after the owner agrees; not used in this pass.",
+    "Not in this amendment: Shop All still lists 12 products against 15 on live, so a visitor who meets Gambit on home and taps Shop All will not find it (owner question); the finder keeps four answers (Crest's 'Built for workdays, travel and clean starts' overlaps Orion's 'Workdays · Morning runs · The everyday'; a six-answer finder is a next-round option once the launch product pages are fetched); the preview menu stays without the live NEW LAUNCH, GAMBIT and CREST links (an earlier design decision).",
+    "For the engine: sell-probe only counts a product picture of 80 x 80 px or more. Sarkar's bottle cut-outs are 48-74 px wide in cards, so the four hero tiles read as one product and the collection's parfum and duo cards as none, although the filmstrips show them with price and Add to Cart. This plan asks for picture boxes of at least 80 x 80 (no visible change); the probe should also accept tall, narrow product pictures (for example 48 x 120).",
+    "Home runs about 13.8 screens plus a 1.1-screen footer (guide 10), 14.7 with just-arrived; the built page measures 14 with its footer (audit/sell-probe/home.json), so about 14.9 is expected. The launch row spends its 0.9 screen inside the first three, where it lifts products met from 5 to 8. The four chapters take 6 screens; each one sells (price and Add to Cart) and carries the scent line, notes and wear time the playbook ranks as levers 2 and 3, so they stay as built. Next round, if the owner wants it shorter: chapters at about 1.0 screen each (scene 4:5 to 1:1 on phones), Revamp PXL 9.",
+    "Collection cards are about 525 px tall, so the first row's prices land at about 1.05 screens; the playbook wants the first row complete on screen 1. Next round: a shorter collection card (wear and triplet lines folded).",
+    "Product page, next round: the fragrance playbook wants a trial path inside screen 1 ('Not sure? Try all four · ₹1,799'); today the Legacy Set sits at the bottom of the page (about 6 screens down).",
+    "Conversion layer missing (this folder predates it), not planned in this pass: no design/CRO-SPEC.md; Add to Cart shows a toast, no bag drawer (S3); no data-track events (S9); no sticky phone bar on home or collection (S7); no search (S4); delivery date, COD and payment marks not established (P11, P12).",
+    "Playbook rows dropped because the brand has nothing to put in them: home chip row (all four scents are unisex, no note shelves), home trust strip under the hero (the service bar already carries dispatch, delivery and the 48-hour claim), home FAQ and capture (no FAQ page or consent wording in source/).",
+    "The service bar becomes a moving ticker on narrow screens, so each policy line is visible only part of the time (PM-MINDSET anti-pattern 3). A static single line is worth a look in the next round.",
+    "Carried from the audit: the ₹0 7 ml testers (free gift? on what order value?), the three support numbers, and the average ratings for Throne, Regal and Noble.",
+    "PM accept, 2026-11-26 (round 3): sell-compare marks the collection 'behind live' on products in the first 3 screens (9 against live 12; gate 6). Kept: live is a bare 12-card grid; this plan keeps full parfum cards (triplet, wear, review line) and the 0.48-screen refunds note before the duos. The shorter card above is the next-round lever.",
+    "Next round, speed (measured 2026-11-26, Lighthouse 12.8.2 mobile, median of 3, audit/lighthouse/pm-accept-2026-11-26/ and pm-round3-2026-11-26/): collection 94, LCP 2.515 s on the Regal cut-out, 15 ms over the 2.5 s fix target (3.42 s before round 3; 2.1 s before this pass). Lighthouse lists two small render-blocking stylesheets that came with the prerendered shelf (section and shelf CSS, about 3.7 KB, estimated 300 ms): inline them. Home 96, LCP 2.74 s on the H1 (2.59 s before round 3): the prerendered header's logo request and the 92 KB main bundle share the first window.",
+    "PM accepted the built home and collection against this plan on 2026-11-26 (round 3). Status stays 'draft' until the owner approves, as for every brand.",
+    "Owner (Sarthak), 2026-11-27, on the launch amendment: (1) approved the 'just-arrived' row, built in the price pass after Black Friday; (2) Shop All adds Gambit, Crest and The Alter Ego in the same pass, so all 15 live products are listed; (3) The Alter Ego's price comes from products.json on build day, and the ₹3,599 vs ₹3,999 mismatch on the live site becomes a question for the founder."
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,20 @@
+/* Sticky move bar (phones). Fixed, so it never shifts layout; <body> gets bottom padding only while it shows. */
+.smb {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-sheet) - 1);
+  padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); box-shadow: 0 -14px 32px -14px rgb(0 0 0 / .5);
+  transform: translateY(100%); visibility: hidden;
+  transition: transform 260ms var(--ease-out), visibility 0s linear 260ms;
+}
+.smb.is-on { transform: none; visibility: visible; transition: transform 260ms var(--ease-out), visibility 0s; }
+.smb__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.smb__id { display: flex; align-items: center; gap: 8px; min-width: 0; font: 500 12px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.smb__nm { font: 600 14px/1 var(--display); letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; }
+.smb__sep { color: var(--accent-line); }
+.smb__pr { font-variant-numeric: tabular-nums; }
+.smb__pr s { color: var(--accent-line); font-size: 11px; margin-left: 4px; }
+.smb__atc { min-height: 48px; padding-inline: 20px; }
+html.smb-on body { padding-bottom: 72px; }
+html.smb-on .pnotes__chip { bottom: 84px; }
+@media (min-width: 768px) { .smb { display: none; } }
+@media (prefers-reduced-motion: reduce) { .smb, .smb.is-on { transition: none; } }

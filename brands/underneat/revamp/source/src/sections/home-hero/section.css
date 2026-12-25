@@ -1,0 +1,60 @@
+/* Hero (9 AM). Mobile first: copy, then photo. Desktop: two columns, swirl wipes in behind the headline. */
+.hero { position: relative; padding-block: var(--s-6) var(--s-8); overflow: clip; }
+.hero__inner { display: grid; gap: var(--s-7); align-items: center; }
+.hero__copy { position: relative; display: grid; gap: var(--s-5); justify-items: start; isolation: isolate; }
+.hero__swirl {
+  position: absolute; z-index: -1; pointer-events: none;
+  width: 150%; max-width: none; height: auto; left: -30%; top: 6%;
+  opacity: 0.95;
+}
+.hero__title { max-width: 14ch; }
+.hero__title .word { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.hero__sub { max-width: 38ch; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+.hero__media { position: relative; margin: 0; padding-bottom: var(--s-6); }
+.hero__photo {
+  display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+  margin-left: 18%;
+}
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.14); transform-origin: 50% 100%; }
+.hero__inset {
+  position: absolute; left: 0; bottom: 0; width: 38%; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: var(--radius-card); border: 6px solid var(--bg);
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+  transition: border-color var(--t-slow) var(--ease-inout);
+}
+.hero__inset img { width: 100%; height: 100%; object-fit: cover; }
+.hero__cap {
+  position: absolute; right: 0; bottom: 0; max-width: 60%; text-align: right;
+  font-size: 14px; line-height: 1.3; color: var(--cocoa);
+}
+.hero__cap-link {
+  display: inline-flex; align-items: center; min-height: var(--tap); gap: 6px;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color var(--t-fast) var(--ease-out);
+}
+.hero__cap-link:hover { text-decoration-color: currentColor; }
+
+@media (min-width: 900px) {
+  .hero { padding-block: var(--s-7) var(--s-9); }
+  .hero__inner { grid-template-columns: 1.1fr 0.9fr; gap: var(--s-8); }
+  .hero__swirl { width: 135%; left: -12%; top: 18%; }
+  .hero__photo { margin-left: 22%; }
+  .hero__inset { width: 36%; bottom: 0; }
+}
+@media (min-width: 1280px) {
+  .hero__inner { min-height: calc(100svh - var(--header-h) - var(--announce-h) - 96px); }
+}
+/* Phone: photo first (4:5, about 45svh tall, so the product is in view on arrival), then the copy. The caption gets
+   its own line under the photo (one line, never over the image). */
+@media (max-width: 899px) {
+  .hero { padding-top: var(--s-4); }
+  .hero__inner { gap: var(--s-6); }
+  .hero__media { order: -1; padding-bottom: 0; }
+  .hero__photo { width: min(82%, calc(48svh * 0.8)); margin-left: auto; }
+  .hero__inset { bottom: calc(var(--tap) - 12px); }
+  .hero__cap { position: static; max-width: none; margin-top: var(--s-2); white-space: nowrap; font-size: 13px; }
+}

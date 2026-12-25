@@ -1,0 +1,88 @@
+{
+  "what": "Hand measurements on the live site that the cro-probe cannot see. Read-only Playwright runs (load, wait, scroll, read the DOM, viewport screenshots); no cart, checkout, account or form actions. iPhone UA, 390 x 844 (and 360 x 844 where noted), deviceScaleFactor 2.",
+  "date": "2026-11-21",
+  "files": {
+    "positions": "live-positions-390.json",
+    "dom": "live-dom-390.json",
+    "screens": ["home-live-first-screen-390.jpg", "collection-live-first-screen-390.jpg", "product-live-first-screen-390.jpg", "product-live-picker-390.jpg", "product-live-picker-360.jpg"]
+  },
+  "horizontalOverflow": {
+    "home": {
+      "documentElement.scrollWidth": 390,
+      "body.scrollWidth": 637,
+      "html overflow-x": "hidden",
+      "body overflow-x": "hidden",
+      "window.scrollX after scrollTo(300,0)": 0,
+      "body.scrollLeft after setting 300": 247,
+      "cause": "expert-quotes carousel: the next card (.eq-...__expert_quotes-item.is-near) sits at x 372-637",
+      "verdict": "No sideways scroll for a touch visitor (the window cannot scroll sideways). The body is still a sideways-scrollable box, so a focus or scrollIntoView on the hidden card can shift the page by up to 247 px. The 637 px wide before shot is Playwright's full-page capture reading body.scrollWidth, not a visible overflow."
+    },
+    "collection": { "documentElement.scrollWidth": 390, "body.scrollWidth": 390, "verdict": "No overflow. The 780 px before shot is 390 x deviceScaleFactor 2." },
+    "product": {
+      "documentElement.scrollWidth": 390, "body.scrollWidth": 390,
+      "realClip": "Size picker <fieldset> is 396 px wide (x 16-412) inside a wrapper with overflow-x: clip. At 390: size 11 button x 356-412 (34 of 56 px visible), SIZE GUIDE button x 339-412 (reads 'SIZE GU'). At 360: size 11 almost fully hidden, link reads 'SIZ'. Cause: fieldset default min-inline-size: min-content."
+    }
+  },
+  "productPhone390": {
+    "pageHeight": 8760,
+    "fixedBuyBar": { "class": "floating-atc-bar", "top": 771, "bottom": 844, "height": 73, "buttons": ["ADD TO CART (outline, 11 px label)", "BUY NOW (lime, GoKwik)"], "visibleAt": ["scroll 0", "15 %", "35 %", "70 %"] },
+    "breadcrumb_y": 116, "typeLine_y": 166, "h1_y": 196,
+    "gallery": { "top": 237, "bottom": 682, "images": 14 },
+    "price": { "text": "₹5,499", "top": 771, "bottom": 808, "fontSize": "28px", "elementFromPoint(100,790)": "pdp-atc-button (the fixed bar covers the price at scroll 0)" },
+    "rating": { "text": "5.0 · 6 reviews", "top": 836, "bottom": 860, "href": "#reviews" },
+    "colourPicker_top": 888,
+    "sizeButtons": { "top": 1074, "bottom": 1118, "screens": 1.3 },
+    "scrollNeeded": { "toSeePrice": 37, "toSeeWholeSizeRow": 347 },
+    "trustRow": { "text": "FREE DELIVERY · 10-DAY EASY RETURNS · COD* & UPI AVAILABLE · SECURE CHECKOUT", "top": 1646, "fontSize": "9px" },
+    "codFootnote": { "text": "*COD on eligible orders. ₹199 convenience charge applies.", "top": 8712, "fontSize": "12px" },
+    "accordions_y": [1731, 1788, 1845, 1902], "accordionHeaderHeight": 16,
+    "reviewsBlock_y": 5201, "crossSell_y": 7406,
+    "inFlowBuyButtonsOnPhone": "display:none (only the fixed bar shows)",
+    "quantityStepper": false, "pincodeCheck": false,
+    "sizeGuideModalText": "Silwer shoes fit true to size. If you are between sizes or have a wider foot, we recommend sizing up.",
+    "stockCounts": "'13 left' ... '8 left' exist in the DOM per size but are hidden",
+    "jsonLd": "Two Product entities: theme (sku, offers 5499 INR InStock, MerchantReturnPolicy 10 days FreeReturn, shippingDetails) + a second one with aggregateRating 5.00 / 6 and no offers; plus BreadcrumbList",
+    "reviewButtonText": "Share you Experience!"
+  },
+  "homePhone390": {
+    "pageHeight": 12236, "screens": 14.5,
+    "h1": { "top": 171, "domText": "For the Seasoned.MentorsParentsGuardiansAnchorsGen XBoomers (6 rotating words at opacity 0)" },
+    "heroSlides": 4,
+    "shopMen": { "top": 632, "w": 130, "h": 45 },
+    "shopWomen": { "top": 632, "href": "/pages/bodyscience", "aria-disabled": "true", "data-coming-soon": "true", "comingSoonLabelOpacity": 0 },
+    "seriesTiles_y": { "Active": 791, "Ease": 1051, "Everyday": "about 1311", "Arrive": "about 1571" },
+    "launchingSoonLabels": { "y": [1424, 1684], "opacity": 0 },
+    "shopCtas_y": [632, 791, 1051, 7334, 11243],
+    "gapWithoutShopCta_px": "1831 to 7334 (about 5,500 px, 6.5 screens)",
+    "prices": 0, "productCards": 0, "stickyBar": false, "overlayWithin8s": false,
+    "audio": { "file": "Silwer_On_My_Feet.mp3", "preload": "auto", "bytes": 2017480 },
+    "ticker": { "animation": "ticker 42s infinite", "runsUnderReducedMotion": true },
+    "instagramReels": "hotlinked from scontent.cdninstagram.com (signed URLs), preload none"
+  },
+  "collectionPhone390": {
+    "pageHeight": 6974, "screens": 8.3,
+    "heroVideo": { "top": 100, "bottom": 319, "autoplay": true, "stream": "HLS, renditions up to HD-1080p 7.2 Mbps" },
+    "hiddenSecondVideo": { "size": "0 x 0 on a 390 px screen", "autoplay": true, "stillStreams": true },
+    "h1": { "text": "Every mile deserves better feet.", "top": 339 },
+    "seriesTabs": { "top": 482, "height": 31, "items": ["All Series", "Active", "Ease", "Everyday (Coming Soon)", "Arrive (Coming Soon)"] },
+    "filterBar": { "top": 534, "sticky": true, "FILTERS button": "113 x 33" },
+    "firstCard": { "imageTop": 687, "nameAndPriceTop": 1151, "ratingTop": 1216 },
+    "productCount": "not shown",
+    "priceFilterRange": { "crawl_2026-11-20": "₹0 – ₹5,499", "probe_2026-11-21": "₹2,750 – ₹5,499", "cheapestProduct": "₹4,299" },
+    "firstCtaButton": "'Shop' footer accordion at 6457 (cards are links; no buttons)",
+    "stickyBar": false, "overlayWithin8s": false
+  },
+  "searchEntry": "Search overlay (#sso-input, placeholder 'Search for shoes, styles, foot care…') exists on every page, but no visible button opens it at 390 or 1440; the only search control found is a hidden 'Close search' button.",
+  "smallTextShare": {
+    "method": "visible leaf text nodes (p, li, span, a, button, label) at load, by computed font size",
+    "home": "99 of 150 under 14 px (10 px x9, 11 px x21, 12 px x69)",
+    "collection": "49 of 81 under 14 px (10 px x8, 11 px x13, 12 px x18, 13 px x10)",
+    "product": "52 of 111 under 14 px (9 px x4, 10 px x7, 11 px x25, 12 px x16)"
+  },
+  "benchmarks_390": {
+    "method": "one product page load per site, 2026-11-21, read-only; screenshots kept out of the repo (other brands' pages)",
+    "neemans.com/products/adaptis-sneakers-for-men-beige": "rating 4.0 (1) under the title; offer price 'Get it at ₹4,749' about 760 px; sticky Add to cart / Buy Now bar from the first screen (top 781); SIZE CHART link 1,064 px; pincode check; 'Free size exchange within 7 days'; two countdown timers and an app banner above the fold",
+    "kurufootwear.com/products/mens-atom-2-x-wide-jetblack-brightwhite": "rating (653) at 108 px and price $169.00 at 137 px, above the gallery; '91-Day Feel Better Promise' pill; bar 'Free Shipping • 91-day Returns & Exchanges'; width options Medium (D) / Wide (2E) / X-Wide and 'Find Your Size & Fit' at 862 px; sticky Add To Cart after scroll; 'Selling fast' badge; cookie panel over the lower half",
+    "orthofeet.com/products/declan-black": "rating (11) and price at 191-215 px, above the gallery; 'Fit: True to size' line above the sizes and a 'Size & Fit Chart' link (about 803 px); bar 'Free Shipping, Returns & 60-Day Wear Test*'; a $15-off email pop-up covers the first screen within 5 s; sticky bar after scroll"
+  }
+}

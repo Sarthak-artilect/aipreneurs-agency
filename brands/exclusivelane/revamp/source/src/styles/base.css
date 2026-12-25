@@ -1,0 +1,229 @@
+/* Base: reset, surfaces, focus, utilities shared by every section, and the store shell (trust strip, sticky phone bar,
+   bag drawer, quantity stepper) in The Lane's language: lime-wash ground, kraft tags in Courier Prime, signboard
+   corners (6 px, never pills on buttons), the logo's dashed cyan lane line as decoration. Uses only tokens.css names.
+   Class names are the starter's (.trust .sbar .bag .qty .btn .toast): keep them, the tools look for them. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:where(ul, ol)[role="list"] { list-style: none; padding: 0; } /* zero specificity: component padding wins */
+h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+::selection { background: var(--haldi); color: var(--ink); }
+
+/* Focus: always visible for keyboard users (lane-deep, 5.1:1). */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.skip-link {
+  position: fixed; left: var(--s-4); top: var(--s-4); z-index: calc(var(--z-toast) + 1);
+  padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--chuna);
+  font: 600 var(--fs-sm)/1 var(--body); border-radius: var(--radius-card);
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Missing facts render visibly, never invented: a plaster-dashed kraft note in mono. */
+.needs-input {
+  display: inline-block;
+  font: 400 var(--fs-xs)/1.35 var(--mono); letter-spacing: 0.02em;
+  padding: 0.15em 0.5em; border: 1px dashed var(--ink-soft); border-radius: 3px;
+  color: var(--ink-soft); background: color-mix(in oklab, var(--kraft) 35%, transparent);
+  white-space: normal;
+}
+
+/* ---------- Buttons: signboards, not pills. One primary per view (cyan fill, sheesham text 6.5:1). ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--btn-h); padding: 0 var(--s-5);
+  border-radius: var(--radius-card); border: 1.5px solid transparent;
+  font: 600 var(--fs-base)/1.1 var(--body); letter-spacing: 0.005em; text-align: center;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn--solid, .btn--primary { background: var(--lane); color: var(--sheesham); }
+.btn--solid:hover, .btn--primary:hover { background: color-mix(in oklab, var(--lane) 86%, var(--white)); }
+.btn--ghost, .btn--secondary { border-color: var(--sheesham); color: var(--sheesham); background: transparent; }
+.btn--ghost:hover, .btn--secondary:hover { background: var(--jute); }
+.btn--quiet { min-height: var(--tap); padding: 0 var(--s-3); color: var(--ink); text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.btn:active { transform: scale(.98); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.btn--block { width: 100%; }
+.btn__price { font-variant-numeric: tabular-nums lining-nums; }
+.link-underline { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size var(--t-base) var(--ease-out); }
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+
+/* Reveal states: only hidden when JS + motion are available, so content never disappears. */
+html.motion-ok [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); }
+html.motion-ok [data-reveal].is-in { opacity: 1; transform: none; transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word > span { display: inline-block; will-change: transform; }
+
+/* Toast ("not in this preview", account, Buy now, Checkout). Pinned 16 px from both edges and as wide as its words
+   (never a 195 px column of five lines over a card row): one or two lines on a phone. Above the sticky bar while it
+   shows, 12 px off the bottom when it does not; while the bag is open, lib/ui.js lifts it above the bag's foot. */
+.toast {
+  position: fixed; left: 16px; right: 16px; bottom: calc(var(--bar-h) + 16px + env(safe-area-inset-bottom)); z-index: var(--z-toast);
+  margin-inline: auto; width: fit-content; max-width: min(560px, calc(100vw - 32px)); translate: none;
+  padding: var(--s-3) var(--s-4); border-radius: var(--radius-card);
+  background: var(--sheesham); color: var(--chuna); font: 400 var(--fs-xs)/1.35 var(--mono); letter-spacing: 0.02em; text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
+@media (max-width: 767px) { html:not(:has(.sbar.is-on)) .toast { bottom: calc(12px + env(safe-area-inset-bottom)); } }
+@media (min-width: 768px) { .toast { bottom: var(--s-6); } }
+
+/* Page stub (removed once a page's sections are built) */
+.page-stub { min-height: 40svh; display: grid; place-content: center; gap: var(--s-4); text-align: center; padding: var(--s-9) var(--gutter); }
+
+/* ---- Page transitions: cross-document View Transitions (≤ 400 ms; card photo → gallery: view-transition-name pdp-photo) ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 260ms var(--ease-inout) both vt-out; }
+::view-transition-new(root) { animation: 260ms var(--ease-out) both vt-in; }
+::view-transition-group(pdp-photo) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 1ms !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation: none !important; }
+}
+
+/* ================= Conversion shell (library/conversion/PAGE-ESSENTIALS.md "Every page") ================= */
+.icon-btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--radius-card); color: var(--ink); position: relative; }
+.icon-btn:hover { background: var(--jute); }
+html.dialog-open { overflow: hidden; }
+
+/* Trust strip: 4 verbatim facts next to every ask. 2 × 2 on phones and in narrow columns (the desktop hero), one row
+   where there is room (the footer). Mono 14 px, each item led by a short dashed cyan stroke (the lane line as a bullet). */
+.trust {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-4); margin: 0; padding: var(--s-1) 0; list-style: none;
+  border-block: 1px solid var(--line);
+}
+@media (min-width: 768px) { .trust { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
+.trust__i {
+  display: flex; align-items: center; gap: var(--s-2); min-height: 48px; padding: var(--s-1) 0;
+  font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: 0; color: var(--ink);
+}
+.trust__mark { flex: none; width: 14px; height: 2px; background: var(--lane-dash-x); background-size: 14px 2px; }
+/* One-line trust (collection, under the chips) and the policy line (under every buy button). */
+.trust-line { font: 400 var(--fs-xs)/1.5 var(--mono); color: var(--ink); }
+.trust-line__dot { margin: 0 .4em; color: var(--lane-deep); }
+.policy-line { font: 400 var(--fs-xs)/1.45 var(--body); color: var(--ink-soft); }
+.pay-marks { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.pay-marks li { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: 4px; background: var(--white); font: 600 var(--fs-xs)/1 var(--body); color: var(--ink-soft); }
+
+/* Sticky phone bar (lib/sticky-bar.js): phones only, hidden until JS shows it. A dashed cyan lane edge on top.
+   Nothing floats over it (no chat bubble anywhere); the toast sits above it. */
+.sbar {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-bar);
+  background: var(--chuna); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform 240ms var(--ease-out), visibility 0s;
+}
+.sbar::before { content: ""; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--lane-dash-x); }
+html.js .sbar:not(.is-on) { transform: translateY(110%); visibility: hidden; transition: transform 240ms var(--ease-out), visibility 0s 240ms; }
+.sbar__in { display: flex; gap: var(--s-2); align-items: center; min-height: var(--bar-h); padding: var(--s-3) var(--s-4); }
+.sbar .btn { min-height: var(--btn-h); padding: 0 var(--s-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar__main { flex: 1 1 auto; min-width: 0; }
+.sbar__side { flex: none; }
+.sbar .icon-btn { flex: none; width: var(--btn-h); height: var(--btn-h); border: 1.5px solid var(--line); }
+/* Narrow phones (360): the label keeps breathing room inside its button. */
+@media (max-width: 379px) {
+  .sbar__in { padding-inline: var(--s-3); gap: 6px; }
+  .sbar .btn { padding-inline: var(--s-2); font-size: 16px; }
+}
+@media (min-width: 768px) { .sbar { display: none; } }
+
+/* ---------- Bag drawer (lib/bag.js): a kraft "Your bag" tag, a dashed cyan lane edge, line items with stall tags. ---------- */
+.bag { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.bag[hidden] { display: none; }
+.bag__scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity 300ms var(--ease-out); }
+.bag__panel {
+  position: absolute; inset: 0 0 0 auto; width: min(440px, 100vw); display: flex; flex-direction: column;
+  background: var(--chuna); color: var(--ink); outline: none;
+  transform: translateX(100%); transition: transform 300ms var(--ease-out);
+}
+.bag__panel::before { /* the lane: a dashed cyan line along the drawer's open edge; new line items slide in along it */
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--lane-dash-y);
+}
+.bag.is-open .bag__scrim { opacity: 1; }
+.bag.is-open .bag__panel { transform: none; }
+.bag__top { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 64px; padding: var(--s-2) var(--s-3) var(--s-2) var(--gutter); border-bottom: 1px solid var(--line); }
+.bag__h { display: inline-flex; align-items: center; gap: var(--s-2); padding: 6px 10px; background: var(--kraft); border-radius: 3px; font: 400 var(--fs-sm)/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.bag__n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--lane); color: var(--sheesham); font: 600 var(--fs-xs)/1 var(--body); font-variant-numeric: tabular-nums; }
+.bag .bag__list { flex: 1 1 auto; margin: 0; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain; }
+.bag__item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: var(--s-4) 0; border-bottom: 1px solid var(--line-soft); }
+.bag__item.is-new { animation: bag-in 320ms var(--ease-out) 80ms both; }
+@keyframes bag-in { from { opacity: 0; transform: translateX(24px); } }
+.bag__thumb { display: block; width: 76px; aspect-ratio: 1; background: var(--jute); overflow: hidden; border-radius: 4px; }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bag__thumb--white img { mix-blend-mode: multiply; }
+.bag__body { display: grid; gap: 6px; min-width: 0; }
+.bag__tag { justify-self: start; padding: 2px 6px; background: var(--kraft); border-radius: 2px; font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: 0.03em; text-transform: uppercase; }
+.bag__name { font: 600 var(--fs-sm)/1.3 var(--body); }
+.bag__var { font-size: var(--fs-xs); color: var(--ink-soft); }
+.bag__end { display: grid; gap: var(--s-2); justify-items: end; text-align: right; }
+.bag__price { font: 600 var(--fs-sm)/1.3 var(--body); font-variant-numeric: tabular-nums; }
+.bag__rm { min-height: var(--tap); padding: 0 2px; font-size: var(--fs-xs); color: var(--ink-soft); text-decoration: underline; text-underline-offset: .2em; }
+.bag__empty { padding: var(--s-6) var(--gutter); font-size: var(--fs-sm); display: grid; gap: var(--s-4); justify-items: start; }
+.bag__empty[hidden] { display: none; }
+.bag__foot { flex: none; display: grid; gap: var(--s-3); padding: var(--s-4) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom)); border-top: 1px solid var(--ink); background: var(--chuna); }
+.bag__gift { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--tap); font-size: var(--fs-sm); cursor: pointer; }
+.bag__gift input { width: 22px; height: 22px; margin: 0 var(--s-2) 0 0; accent-color: var(--lane-deep); flex: none; }
+.bag__gift span:first-child { display: inline-flex; align-items: center; }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 600 var(--fs-lg)/1.3 var(--body); font-variant-numeric: tabular-nums; }
+.bag__policy { font: 400 var(--fs-xs)/1.45 var(--body); color: var(--ink); }
+.bag__cod, .bag__note { font: 400 var(--fs-xs)/1.45 var(--body); color: var(--ink-soft); }
+.bag__pay { display: flex; align-items: center; gap: var(--s-2); font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .02em; color: var(--ink); }
+.bag__pay::before { content: ""; flex: none; width: 14px; height: 2px; background: var(--lane-dash-x); background-size: 14px 2px; }
+.bag__checkout { width: 100%; min-height: 52px; }
+.bag__checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+.bag__n.is-roll { animation: count-roll 240ms var(--ease-out); }
+@keyframes count-roll { from { transform: translateY(60%); opacity: 0; } }
+
+/* Quantity stepper (bag lines and the product page): 44 px buttons on a jute track. */
+.qty { display: inline-flex; align-items: center; justify-self: start; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--white); }
+.qty__b { display: grid; place-items: center; width: var(--tap); height: var(--tap); font: 400 20px/1 var(--body); color: var(--ink); border-radius: var(--radius-card); }
+.qty__b:hover:not(:disabled) { background: var(--jute); }
+.qty__b:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty__n { min-width: 32px; text-align: center; font: 600 var(--fs-sm)/44px var(--body); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .bag__panel, .bag__scrim, .sbar, .bag__item.is-new, .bag__n.is-roll { transition: none !important; animation: none !important; } }
+
+/* Links to pages outside the preview (data.js linkAttrs): marked before the tap with a small "↗" (S10), and a toast. */
+a[data-unbuilt]:not(.no-mark)::after, a[data-unbuilt] .live-mark::after { content: "\2197"; display: inline-block; margin-left: 0.25em; font: 400 0.8em/1 var(--body); color: var(--ink-soft); text-decoration: none; }
+/* Block links (tiles, grid cells): put class="live-mark" on the label inside; the mark then sits after the label. */
+a[data-unbuilt]:has(.live-mark)::after { content: none; }
+.live-note { font: 400 var(--fs-xs)/1.4 var(--body); color: var(--ink-soft); }

@@ -1,0 +1,21 @@
+/* Collection grid (grid-a and grid-b share it): 2 columns, 12 px gaps, the card from components.css. Cards never move, fade or stagger.
+   Phone budget: 8 cards in about 1.4 screens, so the card is compact: photo 4:3, then area, name (2 lines), spec, rating, price. */
+.coll-grid { max-width: var(--max); margin-inline: auto; padding: 0 var(--gutter); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cards__i { min-width: 0; display: grid; }
+.coll-grid .card__body { padding: 6px 10px 8px; gap: 0; }
+.coll-grid .card__name { line-height: 1.2; min-height: 2.4em; }
+.coll-grid .card__price { margin-top: 2px; line-height: 1.25; }
+/* Card order: area, name (2 lines reserved), price, "Refundable rate" line, spec, rating. The price sits at the same offset on every card, so a row's price lines line up. */
+.coll-grid .card__area { min-height: 1.25em; }
+.coll-grid .card__free { display: block; margin-top: 1px; font: 560 14px/18px var(--body); font-stretch: 90%; color: var(--gold-ink); }
+.coll-grid .card__spec { margin-top: 3px; }
+.coll-grid .card__tag { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 22px; padding: 0 8px; font-size: 14px; line-height: 1; white-space: nowrap; }
+.coll-grid .card__out { display: grid; place-items: center; position: absolute; right: 6px; bottom: 6px; z-index: 2; width: 28px; height: 28px; border-radius: 8px; background: var(--linen); color: var(--black); font: 600 15px/1 var(--body); box-shadow: 0 0 0 1px var(--line); pointer-events: none; } /* a home whose page is outside the preview keeps its marker */
+.card[data-differs] .card__price::after { content: "Price for your dates on the next step"; display: block; margin-top: 2px; font: 400 14px/1.3 var(--body); font-stretch: 100%; color: var(--gold-ink); }
+@media (min-width: 768px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1100px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.coll-empty { display: grid; justify-items: start; gap: var(--s-3); padding: var(--s-5) 0; }
+.coll-empty[hidden] { display: none; }
+.coll-empty__t { font: 560 16px/1.4 var(--body); }
+@media (max-width: 767px) { .coll-grid .card__name { font-size: 16px; line-height: 1.2; font-stretch: 87%; min-height: 2.4em; } }

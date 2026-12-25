@@ -1,0 +1,12 @@
+/* Press: two wordmarks set in the display face, a hairline between, the India.com headline as a quiet quote. */
+.press { border-block: 1px solid var(--line); padding-block: var(--s-7); }
+.press__inner { display: grid; gap: var(--s-5); justify-items: center; text-align: center; }
+.press__list { display: grid; gap: var(--s-5); }
+.press__item { display: grid; gap: var(--s-2); justify-items: center; }
+.press__name { font: 400 clamp(34px, 3vw + 22px, 60px)/1 var(--display); letter-spacing: -0.02em; }
+.press__line { max-width: 34ch; font: italic 400 var(--fs-lg)/1.35 var(--display); color: var(--ink-soft); quotes: "“" "”"; }
+@media (min-width: 900px) {
+  .press__inner { grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; gap: var(--s-8); }
+  .press__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; width: 100%; }
+  .press__item { justify-items: start; padding-inline: var(--s-7); border-left: 1px solid var(--line); }
+}

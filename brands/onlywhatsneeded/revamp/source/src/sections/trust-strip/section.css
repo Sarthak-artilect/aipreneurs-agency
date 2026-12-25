@@ -1,0 +1,17 @@
+/* Trust strip section: a quiet band on paper; the strip itself is styles/components.css .trust. */
+.tstrip { background: var(--paper); padding-block: 0; }
+.tstrip .trust { border-top: 0; }
+.tstrip--home { border-top: var(--rule); }
+.tstrip--product .trust { border-bottom: 0; }
+/* Shop All (W2): on phones the strip sits under the grid (the band's copy is hidden there), so the first card row is in
+   the first screen; from 768 px the band carries it and this copy is hidden. */
+.tstrip--collection { padding-block: 0 var(--s-6); }
+@media (min-width: 768px) { .tstrip--collection { display: none; } }
+.tstrip--collection .trust { border-top: var(--rule); }
+/* W3 r2 phones, home: a compact 2 x 2 (smaller cells, the stamp inline after its line), so the longer phone Unfold
+   runway costs less distance to the first product card. Same four facts, same order. */
+@media (max-width: 767px) {
+  .tstrip--home .trust__i { min-height: 0; padding: 8px 10px; gap: 4px 6px; }
+  .tstrip--home .trust__i:nth-child(odd) { padding-left: 0; }
+  .tstrip--home .trust__k, .tstrip--home .trust__i--tests .trust__k { font-size: 12px; line-height: 1.25; letter-spacing: -0.02em; }
+}

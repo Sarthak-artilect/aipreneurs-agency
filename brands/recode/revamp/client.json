@@ -1,0 +1,26 @@
+{
+  "slug": "recode",
+  "name": "Recode Studios",
+  "liveOrigin": "https://shop.recodestudios.com",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/recode/research/beauty-cosmetics-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/best-lipsticks/index.html",
+      "route": "/collections/best-lipsticks/",
+      "live": "/collections/best-lipsticks"
+    },
+    "product": {
+      "html": "products/recode-velvet-vibes-lip-crayon-1-5-g/index.html",
+      "route": "/products/recode-velvet-vibes-lip-crayon-1-5-g/",
+      "live": "/products/recode-velvet-vibes-lip-crayon-1-5-g"
+    }
+  },
+  "category": "beauty-cosmetics"
+}

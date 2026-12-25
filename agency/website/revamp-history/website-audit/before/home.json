@@ -1,0 +1,565 @@
+{
+  "page": "home",
+  "url": "http://localhost:4327/",
+  "date": "2026-10-28T12:14:14.673Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.26,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.26"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "services",
+      "desktop": 3124,
+      "phone": 2734,
+      "desktopVisual": 0.0174,
+      "phoneVisual": 0.1026
+    },
+    {
+      "section": "three-lanes",
+      "desktop": 2098,
+      "phone": 2878,
+      "desktopVisual": 0.0332,
+      "phoneVisual": 0.1272
+    },
+    {
+      "section": "final-return",
+      "desktop": 176,
+      "phone": 54,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0052
+    },
+    {
+      "section": "page",
+      "desktop": 53,
+      "phone": 15,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "human-node",
+      "desktop": 35,
+      "phone": 35,
+      "desktopVisual": 0.0607,
+      "phoneVisual": 0.0017
+    },
+    {
+      "section": "sealed-slots",
+      "desktop": 28,
+      "phone": 13,
+      "desktopVisual": 0.242,
+      "phoneVisual": 0.1159
+    },
+    {
+      "section": "faq",
+      "desktop": 19,
+      "phone": 19,
+      "desktopVisual": 0.0407,
+      "phoneVisual": 0.1319
+    },
+    {
+      "section": "credential-strip",
+      "desktop": 13,
+      "phone": 13,
+      "desktopVisual": 0.0719,
+      "phoneVisual": 0.1085
+    },
+    {
+      "section": "how-it-works",
+      "desktop": 13,
+      "phone": 10,
+      "desktopVisual": 0.0353,
+      "phoneVisual": 0.0428
+    },
+    {
+      "section": "team",
+      "desktop": 12,
+      "phone": 18,
+      "desktopVisual": 0.3418,
+      "phoneVisual": 0.448
+    },
+    {
+      "section": "nav",
+      "desktop": 7,
+      "phone": 5,
+      "desktopVisual": 0.1,
+      "phoneVisual": 0
+    },
+    {
+      "section": "how__head",
+      "desktop": 3,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "pillars__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "work__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "team__head",
+      "desktop": 3,
+      "phone": 3,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hnode__head",
+      "desktop": 3,
+      "phone": 0,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "sticky-ask",
+      "desktop": 0,
+      "phone": 12,
+      "desktopVisual": 0,
+      "phoneVisual": 0.1302
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "nav": 0,
+          "hero": 0,
+          "three-lanes": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 1047,
+        "visual": 0.0332,
+        "perSection": {
+          "nav": 0,
+          "three-lanes": 0.0332
+        },
+        "hits": {
+          "page": 6,
+          "three-lanes": 339,
+          "nav": 3
+        }
+      },
+      {
+        "step": 2,
+        "y": 2095,
+        "visual": 0.0215,
+        "perSection": {
+          "nav": 0.0104,
+          "three-lanes": 0.0112,
+          "credential-strip": 0.0719
+        },
+        "hits": {
+          "three-lanes": 1624,
+          "page": 5,
+          "credential-strip": 13,
+          "nav": 2
+        }
+      },
+      {
+        "step": 3,
+        "y": 3142,
+        "visual": 0.0306,
+        "perSection": {
+          "nav": 0.0875,
+          "how-it-works": 0.0353,
+          "services": 0
+        },
+        "hits": {
+          "page": 5,
+          "services": 1,
+          "how-it-works": 13,
+          "three-lanes": 135,
+          "how__head": 3,
+          "nav": 2
+        }
+      },
+      {
+        "step": 4,
+        "y": 4189,
+        "visual": 0.0146,
+        "perSection": {
+          "nav": 0.0021,
+          "services": 0.0146
+        },
+        "hits": {
+          "services": 442,
+          "page": 4,
+          "pillars__head": 3
+        }
+      },
+      {
+        "step": 5,
+        "y": 5237,
+        "visual": 0.004,
+        "perSection": {
+          "nav": 0.0437,
+          "services": 0.004
+        },
+        "hits": {
+          "services": 896,
+          "page": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 6284,
+        "visual": 0.0106,
+        "perSection": {
+          "nav": 0,
+          "services": 0.0106
+        },
+        "hits": {
+          "services": 680,
+          "page": 4
+        }
+      },
+      {
+        "step": 7,
+        "y": 7331,
+        "visual": 0.0174,
+        "perSection": {
+          "nav": 0,
+          "services": 0.0174
+        },
+        "hits": {
+          "services": 651,
+          "page": 4
+        }
+      },
+      {
+        "step": 8,
+        "y": 8379,
+        "visual": 0.242,
+        "perSection": {
+          "nav": 0.0021,
+          "sealed-slots": 0.242
+        },
+        "hits": {
+          "page": 4,
+          "sealed-slots": 24,
+          "work__head": 3,
+          "services": 282
+        }
+      },
+      {
+        "step": 9,
+        "y": 9426,
+        "visual": 0.3418,
+        "perSection": {
+          "nav": 0.1,
+          "team": 0.3418
+        },
+        "hits": {
+          "page": 4,
+          "team": 12,
+          "team__head": 3,
+          "sealed-slots": 4,
+          "services": 172
+        }
+      },
+      {
+        "step": 10,
+        "y": 10473,
+        "visual": 0.0405,
+        "perSection": {
+          "nav": 0,
+          "team": 0,
+          "human-node": 0.0607,
+          "faq": 0
+        },
+        "hits": {
+          "page": 4,
+          "faq": 1,
+          "human-node": 35,
+          "hnode__head": 3
+        }
+      },
+      {
+        "step": 11,
+        "y": 11521,
+        "visual": 0.0231,
+        "perSection": {
+          "nav": 0.0833,
+          "faq": 0.0407,
+          "final-return": 0
+        },
+        "hits": {
+          "page": 5,
+          "final-return": 128,
+          "faq": 18
+        }
+      },
+      {
+        "step": 12,
+        "y": 12568,
+        "visual": 0,
+        "perSection": {
+          "nav": 0,
+          "final-return": 0,
+          "footer": 0,
+          "footer__group": 0
+        },
+        "hits": {
+          "page": 4,
+          "final-return": 48
+        }
+      }
+    ],
+    "run": {
+      "n": 201,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "nav": 0,
+          "hero": 0,
+          "three-lanes": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 1089,
+        "visual": 0.1272,
+        "perSection": {
+          "three-lanes": 0.1272,
+          "sticky-ask": 0.1302
+        },
+        "hits": {
+          "page": 3,
+          "three-lanes": 387,
+          "nav": 3,
+          "sticky-ask": 2
+        }
+      },
+      {
+        "step": 2,
+        "y": 2179,
+        "visual": 0.053,
+        "perSection": {
+          "three-lanes": 0.0262,
+          "credential-strip": 0.1085,
+          "how-it-works": 0
+        },
+        "hits": {
+          "three-lanes": 2115,
+          "credential-strip": 13,
+          "page": 2,
+          "sticky-ask": 2
+        }
+      },
+      {
+        "step": 3,
+        "y": 3268,
+        "visual": 0.0764,
+        "perSection": {
+          "how-it-works": 0.0428,
+          "services": 0.1026,
+          "sticky-ask": 0.1007
+        },
+        "hits": {
+          "three-lanes": 376,
+          "how-it-works": 10,
+          "services": 4,
+          "page": 2,
+          "sticky-ask": 2,
+          "pillars__head": 3
+        }
+      },
+      {
+        "step": 4,
+        "y": 4358,
+        "visual": 0.0006,
+        "perSection": {
+          "services": 0.0006,
+          "sticky-ask": 0
+        },
+        "hits": {
+          "services": 438
+        }
+      },
+      {
+        "step": 5,
+        "y": 5447,
+        "visual": 0.0012,
+        "perSection": {
+          "services": 0.0012,
+          "sticky-ask": 0
+        },
+        "hits": {
+          "services": 776
+        }
+      },
+      {
+        "step": 6,
+        "y": 6537,
+        "visual": 0.0134,
+        "perSection": {
+          "services": 0.0134,
+          "sticky-ask": 0
+        },
+        "hits": {
+          "services": 590
+        }
+      },
+      {
+        "step": 7,
+        "y": 7626,
+        "visual": 0.0151,
+        "perSection": {
+          "services": 0.0151,
+          "sticky-ask": 0
+        },
+        "hits": {
+          "services": 558
+        }
+      },
+      {
+        "step": 8,
+        "y": 8715,
+        "visual": 0.1778,
+        "perSection": {
+          "sealed-slots": 0.1159,
+          "team": 0.2489,
+          "sticky-ask": 0
+        },
+        "hits": {
+          "sealed-slots": 12,
+          "team": 8,
+          "work__head": 3,
+          "team__head": 3,
+          "services": 196
+        }
+      },
+      {
+        "step": 9,
+        "y": 9805,
+        "visual": 0.4264,
+        "perSection": {
+          "team": 0.448,
+          "human-node": 0
+        },
+        "hits": {
+          "page": 2,
+          "sticky-ask": 2,
+          "sealed-slots": 1,
+          "team": 10,
+          "services": 172
+        }
+      },
+      {
+        "step": 10,
+        "y": 10894,
+        "visual": 0.0868,
+        "perSection": {
+          "human-node": 0.0017,
+          "faq": 0.1319,
+          "sticky-ask": 0.0324
+        },
+        "hits": {
+          "faq": 19,
+          "page": 2,
+          "sticky-ask": 2,
+          "human-node": 35
+        }
+      },
+      {
+        "step": 11,
+        "y": 11984,
+        "visual": 0.0047,
+        "perSection": {
+          "final-return": 0.0052,
+          "footer": 0
+        },
+        "hits": {
+          "final-return": 54,
+          "page": 3,
+          "sticky-ask": 2
+        }
+      },
+      {
+        "step": 12,
+        "y": 13073,
+        "visual": 0,
+        "perSection": {
+          "footer": 0,
+          "footer__group": 0
+        },
+        "hits": {
+          "page": 1,
+          "nav": 2
+        }
+      }
+    ],
+    "run": {
+      "n": 243,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 2,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

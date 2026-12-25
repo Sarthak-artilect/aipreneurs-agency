@@ -1,0 +1,1572 @@
+{
+ "v13-390": {
+  "screens": 12.23,
+  "docH": 10322,
+  "h1": {
+   "text": "Go viral. Grow faster.",
+   "size": "46.8px",
+   "weight": "730",
+   "ls": "-3.042px",
+   "lsEm": -0.065,
+   "lh": "47.736px",
+   "words": 4,
+   "top": 134
+  },
+  "h2": {
+   "n": 9,
+   "maxSize": 37,
+   "minSize": 31,
+   "weight": "700",
+   "lsEm": -0.065,
+   "words": [
+    8,
+    4,
+    6,
+    5,
+    6,
+    10,
+    5,
+    3,
+    6
+   ],
+   "maxWords": 10,
+   "avgWords": 5.9,
+   "texts": [
+    "Don’t follow the feed. Stand out in it.",
+    "Better ideas. Stronger videos.",
+    "Never start from a blank page.",
+    "Built for how you create.",
+    "Connect Viralfind to ChatGPT and Claude.",
+    "Don't just find viral content. Learn how to create it.",
+    "Invest in your creative advantage.",
+    "Frequently asked questions.",
+    "Your next viral video starts here."
+   ]
+  },
+  "bodyFont": "Inter, -apple-system, \"system-ui\", \"Segoe UI\", Arial, sans-s",
+  "h1Font": "Inter, -apple-system, \"system-ui\", \"Segoe UI\", Arial, sans-s",
+  "lead": {
+   "size": "16px",
+   "weight": "400",
+   "words": 14
+  },
+  "eyebrow": {
+   "n": 11,
+   "sizes": [
+    10,
+    11,
+    12
+   ],
+   "first": {
+    "text": "CONTENT INTELLIGENCE FOR SHORT",
+    "size": "10px",
+    "ls": "0.65px",
+    "weight": "700"
+   }
+  },
+  "text": {
+   "nodes": 270,
+   "min": 7,
+   "under12": 95,
+   "under14": 149,
+   "weights": [
+    "400",
+    "600",
+    "650",
+    "700",
+    "730"
+   ]
+  },
+  "fixed": [
+   {
+    "tag": "HEADER",
+    "cls": "nav",
+    "top": 8,
+    "left": 12,
+    "w": 366,
+    "h": 60,
+    "radius": "17px",
+    "bg": "rgba(255, 255, 255, 0.94)",
+    "sh": "rgba(16, 27, 54, 0.035) 0px 5px 20px 0px",
+    "bdf": "blur(18px)",
+    "links": 2,
+    "btns": 1
+   }
+  ],
+  "header": {
+   "tag": "HEADER",
+   "cls": "nav",
+   "pos": "sticky",
+   "x": 12,
+   "top": 8,
+   "w": 366,
+   "h": 60,
+   "radius": "17px",
+   "bg": "rgba(255, 255, 255, 0.94)",
+   "sh": "rgba(16, 27, 54, 0.035) 0px 5px 20px 0px",
+   "border": "1px rgb(223, 229, 240)",
+   "links": [
+    "Get early access →"
+   ],
+   "btns": [
+    {
+     "t": "Get early access →",
+     "bg": "rgb(49, 94, 234)",
+     "h": 42,
+     "radius": "999px"
+    },
+    {
+     "t": "",
+     "bg": "rgb(255, 255, 255)",
+     "h": 42,
+     "radius": "12px"
+    }
+   ]
+  },
+  "scrollers": [],
+  "snapAny": 0,
+  "railsX": 0,
+  "nestedY": 0,
+  "htmlOverflowX": false,
+  "smoothScroll": "smooth",
+  "bands": [
+   {
+    "cls": "hero",
+    "h": 1066,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "radial-gradient(at 50% 75%, rgb(216, 227, 255) 0%,"
+   },
+   {
+    "cls": "manifest launch-manifest",
+    "h": 349,
+    "bg": "rgb(255, 255, 255)",
+    "grad": null
+   },
+   {
+    "cls": "section tight",
+    "h": 3097,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section mutedbg",
+    "h": 594,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "section",
+    "h": 618,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section tight",
+    "h": 946,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section",
+    "h": 706,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section mutedbg",
+    "h": 1528,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "section tight",
+    "h": 806,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "closing",
+    "h": 400,
+    "bg": "rgb(11, 16, 32)",
+    "grad": "radial-gradient(at 65% 100%, rgba(36, 76, 156, 0.3"
+   }
+  ],
+  "depth": {
+   "radialGradients": 2,
+   "linearGradients": 1,
+   "shadows": 4,
+   "bigShadows": 0,
+   "backdrop": 1,
+   "svgs": 24,
+   "imgs": 16,
+   "canvas": 0,
+   "pseudoArcs": 3
+  },
+  "cardStyles": [
+   [
+    "14px | 1px | rgb(225, 231, 243) | rgb(255, 255, 255) | none",
+    4
+   ],
+   [
+    "20px | 1px | rgb(219, 229, 247) | rgb(232, 239, 255) | none",
+    1
+   ],
+   [
+    "14px | 1px | rgb(215, 224, 241) | rgb(255, 255, 255) | none",
+    1
+   ],
+   [
+    "14px | 1px | rgb(220, 229, 246) | rgb(243, 246, 252) | none",
+    1
+   ]
+  ],
+  "cardCount": 9,
+  "chips": 8,
+  "circles": 3,
+  "has": {
+   "flagship": true,
+   "plus": false,
+   "mcpConnector": true,
+   "faqDetails": 9
+  },
+  "btnStyles": [
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 42,
+    "w": 141,
+    "fs": "12px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 48,
+    "w": 342,
+    "fs": "14px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "▷ See it in action",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(56, 76, 121)",
+    "radius": "999px",
+    "h": 38,
+    "w": 342,
+    "fs": "14px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 44,
+    "w": 304,
+    "fs": "14px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Register interest →",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(16, 21, 29)",
+    "radius": "999px",
+    "h": 46,
+    "w": 296,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgb(217, 225, 239)"
+   },
+   {
+    "t": "Register interest →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 46,
+    "w": 294,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "8px",
+    "h": 50,
+    "w": 187,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   }
+  ],
+  "reveal": {
+   "opacity0": 0,
+   "transformedBelow": 6
+  },
+  "io": "function",
+  "bodyBg": "rgb(255, 255, 255)",
+  "firstScreen": {
+   "h1Top": 134,
+   "h1InScreen": true
+  },
+  "errors": [],
+  "headerTop": {
+   "top": 8,
+   "w": 366,
+   "h": 60,
+   "bg": "rgba(255, 255, 255, 0.94)",
+   "sh": "rgba(16, 27, 54, 0.035) 0px 5px 20px 0px",
+   "radius": "17px",
+   "cls": "nav"
+  },
+  "headerScrolled": {
+   "top": 8,
+   "w": 366,
+   "h": 60,
+   "bg": "rgba(255, 255, 255, 0.97)",
+   "sh": "rgba(16, 27, 54, 0.11) 0px 8px 32px 0px",
+   "radius": "17px",
+   "cls": "nav is-scrolled"
+  }
+ },
+ "v13-1440": {
+  "screens": 10.13,
+  "docH": 9113,
+  "h1": {
+   "text": "Go viral. Grow faster.",
+   "size": "108px",
+   "weight": "730",
+   "ls": "-5.94px",
+   "lsEm": -0.055,
+   "lh": "105.84px",
+   "words": 4,
+   "top": 153
+  },
+  "h2": {
+   "n": 9,
+   "maxSize": 74,
+   "minSize": 45,
+   "weight": "700",
+   "lsEm": -0.065,
+   "words": [
+    8,
+    4,
+    6,
+    4,
+    6,
+    10,
+    5,
+    3,
+    6
+   ],
+   "maxWords": 10,
+   "avgWords": 5.8,
+   "texts": [
+    "Don’t follow the feed. Stand out in it.",
+    "Better ideas. Stronger videos.",
+    "Never start from a blank page.",
+    "Find your creative advantage.",
+    "Connect Viralfind to ChatGPT and Claude.",
+    "Don't just find viral content. Learn how to create it.",
+    "Invest in your creative advantage.",
+    "Frequently asked questions.",
+    "Your next viral video starts here."
+   ]
+  },
+  "bodyFont": "Inter, -apple-system, \"system-ui\", \"Segoe UI\", Arial, sans-s",
+  "h1Font": "Inter, -apple-system, \"system-ui\", \"Segoe UI\", Arial, sans-s",
+  "lead": {
+   "size": "20px",
+   "weight": "400",
+   "words": 20
+  },
+  "eyebrow": {
+   "n": 11,
+   "sizes": [
+    12,
+    10
+   ],
+   "first": {
+    "text": "CONTENT INTELLIGENCE FOR SHORT",
+    "size": "12px",
+    "ls": "1.08px",
+    "weight": "700"
+   }
+  },
+  "text": {
+   "nodes": 373,
+   "min": 7,
+   "under12": 149,
+   "under14": 229,
+   "weights": [
+    "400",
+    "550",
+    "600",
+    "650",
+    "700",
+    "730"
+   ]
+  },
+  "fixed": [
+   {
+    "tag": "HEADER",
+    "cls": "nav",
+    "top": 12,
+    "left": 136,
+    "w": 1168,
+    "h": 66,
+    "radius": "22px",
+    "bg": "rgba(255, 255, 255, 0.94)",
+    "sh": "rgba(16, 27, 54, 0.035) 0px 5px 20px 0px",
+    "bdf": "blur(18px)",
+    "links": 7,
+    "btns": 0
+   }
+  ],
+  "header": {
+   "tag": "HEADER",
+   "cls": "nav",
+   "pos": "sticky",
+   "x": 136,
+   "top": 12,
+   "w": 1168,
+   "h": 66,
+   "radius": "22px",
+   "bg": "rgba(255, 255, 255, 0.94)",
+   "sh": "rgba(16, 27, 54, 0.035) 0px 5px 20px 0px",
+   "border": "1px rgb(223, 229, 240)",
+   "links": [
+    "How it works",
+    "Product",
+    "Integrations",
+    "Learn",
+    "Pricing",
+    "Get early access →"
+   ],
+   "btns": [
+    {
+     "t": "Get early access →",
+     "bg": "rgb(49, 94, 234)",
+     "h": 40,
+     "radius": "999px"
+    }
+   ]
+  },
+  "scrollers": [],
+  "snapAny": 0,
+  "railsX": 0,
+  "nestedY": 0,
+  "htmlOverflowX": false,
+  "smoothScroll": "smooth",
+  "bands": [
+   {
+    "cls": "hero",
+    "h": 1058,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "radial-gradient(at 50% 75%, rgb(216, 227, 255) 0%,"
+   },
+   {
+    "cls": "manifest launch-manifest",
+    "h": 331,
+    "bg": "rgb(255, 255, 255)",
+    "grad": null
+   },
+   {
+    "cls": "section tight",
+    "h": 2364,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section mutedbg",
+    "h": 1023,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "section",
+    "h": 729,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section tight",
+    "h": 718,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section",
+    "h": 623,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "section mutedbg",
+    "h": 1006,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "section tight",
+    "h": 619,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "closing",
+    "h": 486,
+    "bg": "rgb(11, 16, 32)",
+    "grad": "radial-gradient(at 65% 100%, rgba(36, 76, 156, 0.3"
+   }
+  ],
+  "depth": {
+   "radialGradients": 2,
+   "linearGradients": 8,
+   "shadows": 12,
+   "bigShadows": 1,
+   "backdrop": 1,
+   "svgs": 24,
+   "imgs": 16,
+   "canvas": 0,
+   "pseudoArcs": 3
+  },
+  "cardStyles": [
+   [
+    "13px | 1px | rgb(220, 229, 246) | rgb(243, 246, 252) | none",
+    2
+   ],
+   [
+    "14px | 1px | rgb(223, 229, 240) | rgb(255, 255, 255) | rgba(21, 46, 104, 0.063) 0px 8px 26px 0px",
+    2
+   ],
+   [
+    "19px | 1px | rgb(223, 229, 240) | rgb(255, 255, 255) | none",
+    2
+   ],
+   [
+    "10px | 1px | rgb(219, 227, 244) | rgb(255, 255, 255) | rgba(16, 27, 54, 0.063) 0px 7px 18px 0px",
+    2
+   ]
+  ],
+  "cardCount": 11,
+  "chips": 8,
+  "circles": 3,
+  "has": {
+   "flagship": true,
+   "plus": false,
+   "mcpConnector": true,
+   "faqDetails": 9
+  },
+  "btnStyles": [
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 40,
+    "w": 161,
+    "fs": "13px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 46,
+    "w": 185,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "▷ See it in action",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(16, 21, 29)",
+    "radius": "999px",
+    "h": 46,
+    "w": 170,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgb(217, 225, 239)"
+   },
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 42,
+    "w": 157,
+    "fs": "13px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Register interest →",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(16, 21, 29)",
+    "radius": "999px",
+    "h": 46,
+    "w": 361,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgb(217, 225, 239)"
+   },
+   {
+    "t": "Register interest →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 46,
+    "w": 359,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "Get early access →",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "8px",
+    "h": 50,
+    "w": 187,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "transform, background",
+    "bd": "1px rgba(0, 0, 0, 0)"
+   }
+  ],
+  "reveal": {
+   "opacity0": 0,
+   "transformedBelow": 7
+  },
+  "io": "function",
+  "bodyBg": "rgb(255, 255, 255)",
+  "firstScreen": {
+   "h1Top": 153,
+   "h1InScreen": true
+  },
+  "errors": [],
+  "headerTop": {
+   "top": 12,
+   "w": 1168,
+   "h": 66,
+   "bg": "rgba(255, 255, 255, 0.94)",
+   "sh": "rgba(16, 27, 54, 0.035) 0px 5px 20px 0px",
+   "radius": "22px",
+   "cls": "nav"
+  },
+  "headerScrolled": {
+   "top": 12,
+   "w": 1168,
+   "h": 66,
+   "bg": "rgba(255, 255, 255, 0.97)",
+   "sh": "rgba(16, 27, 54, 0.11) 0px 8px 32px 0px",
+   "radius": "22px",
+   "cls": "nav is-scrolled"
+  }
+ },
+ "v2-390": {
+  "screens": 10.37,
+  "docH": 8756,
+  "h1": {
+   "text": "Go viral. Grow faster.",
+   "size": "46px",
+   "weight": "730",
+   "ls": "-2.53px",
+   "lsEm": -0.055,
+   "lh": "45.08px",
+   "words": 4,
+   "top": 132
+  },
+  "h2": {
+   "n": 10,
+   "maxSize": 36,
+   "minSize": 17,
+   "weight": "700",
+   "lsEm": -0.01,
+   "words": [
+    2,
+    8,
+    2,
+    6,
+    4,
+    4,
+    5,
+    6,
+    3,
+    6
+   ],
+   "maxWords": 8,
+   "avgWords": 4.6,
+   "texts": [
+    "Standout Reels",
+    "Don’t follow the feed. Stand out in it.",
+    "Rohit Khatri",
+    "Never start from a blank page.",
+    "Better ideas. Stronger videos.",
+    "Find your creative advantage.",
+    "Invest in your creative advantage.",
+    "Connect Viralfind to ChatGPT and Claude.",
+    "Frequently asked questions.",
+    "Your next viral video starts here."
+   ]
+  },
+  "bodyFont": "Inter, \"Inter Fallback\", -apple-system, \"system-ui\", \"Segoe ",
+  "h1Font": "Inter, \"Inter Fallback\", -apple-system, \"system-ui\", \"Segoe ",
+  "lead": {
+   "size": "17px",
+   "weight": "400",
+   "words": 20
+  },
+  "eyebrow": {
+   "n": 5,
+   "sizes": [
+    12
+   ],
+   "first": {
+    "text": "CONTENT INTELLIGENCE FOR SHORT",
+    "size": "12px",
+    "ls": "1.08px",
+    "weight": "700"
+   }
+  },
+  "text": {
+   "nodes": 326,
+   "min": 12,
+   "under12": 0,
+   "under14": 132,
+   "weights": [
+    "400",
+    "600",
+    "650",
+    "700",
+    "730"
+   ]
+  },
+  "fixed": [
+   {
+    "tag": "A",
+    "cls": "skip-link",
+    "top": -46,
+    "left": 16,
+    "w": 141,
+    "h": 39,
+    "radius": "999px",
+    "bg": "rgb(16, 21, 29)",
+    "sh": "none",
+    "bdf": "none",
+    "links": 0,
+    "btns": 0
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "top": 0,
+    "left": 0,
+    "w": 390,
+    "h": 72,
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "bdf": "none",
+    "links": 1,
+    "btns": 2
+   }
+  ],
+  "header": {
+   "tag": "HEADER",
+   "cls": "hd",
+   "pos": "static",
+   "x": 0,
+   "top": 0,
+   "w": 390,
+   "h": 72,
+   "radius": "0px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "sh": "none",
+   "border": "0px rgb(16, 21, 29)",
+   "links": [],
+   "btns": [
+    {
+     "t": "Get early access",
+     "bg": "rgb(49, 94, 234)",
+     "h": 44,
+     "radius": "999px"
+    },
+    {
+     "t": "",
+     "bg": "rgb(255, 255, 255)",
+     "h": 44,
+     "radius": "12px"
+    }
+   ]
+  },
+  "scrollers": [],
+  "snapAny": 0,
+  "railsX": 0,
+  "nestedY": 0,
+  "htmlOverflowX": false,
+  "smoothScroll": "smooth",
+  "bands": [
+   {
+    "cls": "hero",
+    "h": 423,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "radial-gradient(at 50% 72%, rgb(216, 227, 255), rg"
+   },
+   {
+    "cls": "demo",
+    "h": 835,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "rank",
+    "h": 1075,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "radial-gradient(rgba(142, 171, 255, 0.07) 1px, rgb"
+   },
+   {
+    "cls": "fo",
+    "h": 616,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "fe",
+    "h": 1050,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "how",
+    "h": 934,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "aud",
+    "h": 354,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "pr",
+    "h": 1240,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "mc",
+    "h": 713,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "linear-gradient(rgb(10, 21, 56) 0%, rgb(14, 26, 69"
+   },
+   {
+    "cls": "faq",
+    "h": 590,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "cl",
+    "h": 361,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "linear-gradient(rgb(10, 21, 56) 0%, rgb(14, 26, 69"
+   }
+  ],
+  "depth": {
+   "radialGradients": 2,
+   "linearGradients": 10,
+   "shadows": 27,
+   "bigShadows": 1,
+   "backdrop": 1,
+   "svgs": 27,
+   "imgs": 45,
+   "canvas": 0,
+   "pseudoArcs": 1
+  },
+  "cardStyles": [
+   [
+    "14px | 1px | rgb(223, 229, 240) | rgb(255, 255, 255) | rgba(21, 46, 104, 0.06) 0px 8px 26px 0px",
+    16
+   ],
+   [
+    "14px | 1px | rgb(223, 229, 240) | rgb(255, 255, 255) | none",
+    1
+   ]
+  ],
+  "cardCount": 17,
+  "chips": 1,
+  "circles": 4,
+  "has": {
+   "flagship": true,
+   "plus": false,
+   "mcpConnector": true,
+   "faqDetails": 11
+  },
+  "btnStyles": [
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 44,
+    "w": 165,
+    "fs": "14px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "See it in action",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 44,
+    "w": 139,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(16, 27, 54)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(16, 27, 54)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Register interest in the pla",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 44,
+    "w": 264,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "See it in action",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 44,
+    "w": 128,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Register interest",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 52,
+    "w": 320,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "rgb(49, 94, 234) 0px 0px 0px 2px inset",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Register interest",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 320,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(16, 27, 54)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(16, 27, 54)"
+   }
+  ],
+  "reveal": {
+   "opacity0": 0,
+   "transformedBelow": 8
+  },
+  "io": "function",
+  "bodyBg": "rgb(255, 255, 255)",
+  "firstScreen": {
+   "h1Top": 132,
+   "h1InScreen": true
+  },
+  "errors": [],
+  "headerTop": {
+   "top": 0,
+   "w": 390,
+   "h": 72,
+   "bg": "rgba(0, 0, 0, 0)",
+   "sh": "none",
+   "radius": "0px",
+   "cls": "hd"
+  },
+  "headerScrolled": {
+   "top": 0,
+   "w": 390,
+   "h": 72,
+   "bg": "rgba(0, 0, 0, 0)",
+   "sh": "none",
+   "radius": "0px",
+   "cls": "hd is-scrolled"
+  }
+ },
+ "v2-1440": {
+  "screens": 8.08,
+  "docH": 7275,
+  "h1": {
+   "text": "Go viral. Grow faster.",
+   "size": "108px",
+   "weight": "730",
+   "ls": "-5.94px",
+   "lsEm": -0.055,
+   "lh": "105.84px",
+   "words": 4,
+   "top": 162
+  },
+  "h2": {
+   "n": 10,
+   "maxSize": 74,
+   "minSize": 17,
+   "weight": "700",
+   "lsEm": -0.01,
+   "words": [
+    2,
+    8,
+    2,
+    6,
+    4,
+    4,
+    5,
+    6,
+    3,
+    6
+   ],
+   "maxWords": 8,
+   "avgWords": 4.6,
+   "texts": [
+    "Standout Reels",
+    "Don’t follow the feed. Stand out in it.",
+    "Rohit Khatri",
+    "Never start from a blank page.",
+    "Better ideas. Stronger videos.",
+    "Find your creative advantage.",
+    "Invest in your creative advantage.",
+    "Connect Viralfind to ChatGPT and Claude.",
+    "Frequently asked questions.",
+    "Your next viral video starts here."
+   ]
+  },
+  "bodyFont": "Inter, \"Inter Fallback\", -apple-system, \"system-ui\", \"Segoe ",
+  "h1Font": "Inter, \"Inter Fallback\", -apple-system, \"system-ui\", \"Segoe ",
+  "lead": {
+   "size": "20px",
+   "weight": "400",
+   "words": 20
+  },
+  "eyebrow": {
+   "n": 6,
+   "sizes": [
+    12
+   ],
+   "first": {
+    "text": "CONTENT INTELLIGENCE FOR SHORT",
+    "size": "12px",
+    "ls": "1.08px",
+    "weight": "700"
+   }
+  },
+  "text": {
+   "nodes": 363,
+   "min": 12,
+   "under12": 0,
+   "under14": 146,
+   "weights": [
+    "400",
+    "550",
+    "600",
+    "650",
+    "700",
+    "730"
+   ]
+  },
+  "fixed": [
+   {
+    "tag": "A",
+    "cls": "skip-link",
+    "top": -46,
+    "left": 16,
+    "w": 141,
+    "h": 39,
+    "radius": "999px",
+    "bg": "rgb(16, 21, 29)",
+    "sh": "none",
+    "bdf": "none",
+    "links": 0,
+    "btns": 0
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "top": 0,
+    "left": 0,
+    "w": 1440,
+    "h": 88,
+    "radius": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "bdf": "none",
+    "links": 6,
+    "btns": 1
+   }
+  ],
+  "header": {
+   "tag": "HEADER",
+   "cls": "hd",
+   "pos": "static",
+   "x": 0,
+   "top": 0,
+   "w": 1440,
+   "h": 88,
+   "radius": "0px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "sh": "none",
+   "border": "0px rgb(16, 21, 29)",
+   "links": [
+    "How it works",
+    "Product",
+    "Integrations",
+    "Learn",
+    "Pricing"
+   ],
+   "btns": [
+    {
+     "t": "Get early access",
+     "bg": "rgb(49, 94, 234)",
+     "h": 44,
+     "radius": "999px"
+    }
+   ]
+  },
+  "scrollers": [],
+  "snapAny": 0,
+  "railsX": 0,
+  "nestedY": 0,
+  "htmlOverflowX": false,
+  "smoothScroll": "smooth",
+  "bands": [
+   {
+    "cls": "hero",
+    "h": 456,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "radial-gradient(at 50% 72%, rgb(216, 227, 255), rg"
+   },
+   {
+    "cls": "demo",
+    "h": 802,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "rank",
+    "h": 716,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "radial-gradient(rgba(142, 171, 255, 0.07) 1px, rgb"
+   },
+   {
+    "cls": "fo",
+    "h": 481,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "fe",
+    "h": 897,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "how",
+    "h": 844,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "aud",
+    "h": 259,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "pr",
+    "h": 833,
+    "bg": "rgb(243, 246, 252)",
+    "grad": null
+   },
+   {
+    "cls": "mc",
+    "h": 557,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "linear-gradient(rgb(10, 21, 56) 0%, rgb(14, 26, 69"
+   },
+   {
+    "cls": "faq",
+    "h": 537,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": null
+   },
+   {
+    "cls": "cl",
+    "h": 451,
+    "bg": "rgba(0, 0, 0, 0)",
+    "grad": "linear-gradient(rgb(10, 21, 56) 0%, rgb(14, 26, 69"
+   }
+  ],
+  "depth": {
+   "radialGradients": 2,
+   "linearGradients": 11,
+   "shadows": 29,
+   "bigShadows": 2,
+   "backdrop": 1,
+   "svgs": 29,
+   "imgs": 46,
+   "canvas": 0,
+   "pseudoArcs": 1
+  },
+  "cardStyles": [
+   [
+    "14px | 1px | rgb(223, 229, 240) | rgb(255, 255, 255) | rgba(21, 46, 104, 0.06) 0px 8px 26px 0px",
+    12
+   ],
+   [
+    "10px | 1px | rgb(223, 229, 240) | rgb(243, 246, 252) | none",
+    8
+   ],
+   [
+    "12px | 1px | rgb(223, 229, 240) | rgb(255, 255, 255) | none",
+    6
+   ],
+   [
+    "14px | 1px | rgb(223, 229, 240) | rgb(255, 255, 255) | none",
+    1
+   ]
+  ],
+  "cardCount": 27,
+  "chips": 1,
+  "circles": 4,
+  "has": {
+   "flagship": true,
+   "plus": false,
+   "mcpConnector": true,
+   "faqDetails": 11
+  },
+  "btnStyles": [
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 44,
+    "w": 185,
+    "fs": "15px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "See it in action",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 44,
+    "w": 140,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(16, 27, 54)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(16, 27, 54)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Register interest in the pla",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 44,
+    "w": 264,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "See it in action",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 44,
+    "w": 128,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Register interest",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(49, 94, 234)",
+    "radius": "999px",
+    "h": 52,
+    "w": 390,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "rgb(49, 94, 234) 0px 0px 0px 2px inset",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(49, 94, 234)"
+   },
+   {
+    "t": "Register interest",
+    "bg": "rgb(49, 94, 234)",
+    "color": "rgb(255, 255, 255)",
+    "radius": "999px",
+    "h": 52,
+    "w": 390,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(255, 255, 255)"
+   },
+   {
+    "t": "Get early access",
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(16, 27, 54)",
+    "radius": "999px",
+    "h": 52,
+    "w": 211,
+    "fs": "16px",
+    "fw": "650",
+    "sh": "none",
+    "trans": "background-color, color, trans",
+    "bd": "0px rgb(16, 27, 54)"
+   }
+  ],
+  "reveal": {
+   "opacity0": 0,
+   "transformedBelow": 8
+  },
+  "io": "function",
+  "bodyBg": "rgb(255, 255, 255)",
+  "firstScreen": {
+   "h1Top": 162,
+   "h1InScreen": true
+  },
+  "errors": [],
+  "headerTop": {
+   "top": 0,
+   "w": 1440,
+   "h": 88,
+   "bg": "rgba(0, 0, 0, 0)",
+   "sh": "none",
+   "radius": "0px",
+   "cls": "hd"
+  },
+  "headerScrolled": {
+   "top": 0,
+   "w": 1440,
+   "h": 88,
+   "bg": "rgba(0, 0, 0, 0)",
+   "sh": "none",
+   "radius": "0px",
+   "cls": "hd is-scrolled"
+  }
+ }
+}

@@ -1,0 +1,381 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "https://onlywhatsneeded-revamp-preview.vercel.app/products/whey-protein-2/",
+  "mode": "hosted",
+  "category": "default",
+  "storeType": null,
+  "date": "2026-12-04T09:24:47.790Z",
+  "gates": {
+    "buyInFirstScreen": true,
+    "priceInFirstScreen": true,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.5 s (limit 1.5 s): \"24g Whey Protein Concentrate 1Kg Pack · Cocoa\"",
+      "value": 478,
+      "limit": 1500
+    },
+    {
+      "id": "price in the first screen",
+      "ok": true,
+      "text": "price ₹3,899 at 541 px",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "buy button in the first screen",
+      "ok": true,
+      "text": "\"ADD TO BAG\" at 793 px",
+      "value": 1,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "4 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 11.4,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 478,
+      "ctaMs": 478,
+      "imageMs": 478,
+      "headline": "24g Whey Protein Concentrate 1Kg Pack · Cocoa",
+      "cta": "Use OWN Wallet and save 5% (opens the app download page)"
+    },
+    "firstProduct": {
+      "screens": 0.3,
+      "name": "24g Whey Protein Concentrate",
+      "price": "₹3,899",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 1,
+      "text": "ADD TO BAG"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 1,
+      "first5": 1,
+      "total": 5,
+      "withQuickAdd": 5
+    },
+    "choice": {
+      "second": 9.2,
+      "fourth": 9.7
+    },
+    "images": {
+      "judged": 4,
+      "onTime": 4,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 30,
+    "readyMs": 478,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0,
+      "from": 0,
+      "to": 0,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 7,
+      "from": 1.5,
+      "to": 8.5,
+      "bar": "ADD TO BAG · ₹3,899",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": true,
+    "pinnedScreens": 0,
+    "stickyBar": "ADD TO BAG · ₹3,899",
+    "firstScreen": {
+      "h1": {
+        "text": "24g Whey Protein Concentrate 1Kg Pack · Cocoa",
+        "top": 419
+      },
+      "price": {
+        "text": "₹3,899",
+        "top": 541,
+        "h": 46
+      },
+      "buy": {
+        "text": "ADD TO BAG",
+        "top": 793,
+        "docY": 793,
+        "h": 56,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 1,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "ADD TO BAG · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 8018,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8440,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 21,
+      "scrollY": 8758,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

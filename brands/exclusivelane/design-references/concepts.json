@@ -1,0 +1,72 @@
+[
+  {
+    "id": "A",
+    "name": "The Lane",
+    "oneLine": "ExclusiveLane is the lane between India's craft workshops and your home; the store is that lane, and your scroll walks it.",
+    "hinge": "The brand's own name and mark: the logo's wordmark sits on a dashed cyan line like a lane marking, and the home copy invites you to \"take a stroll along the lanes of culture and tradition\" and says the platform \"connects you to the artisans of India\". The home page already sorts the store into three rows of doors a visitor can walk: Shop By Category, Shop By Karigars (six named makers with photos) and Indian Art Forms (Warli, Madhubani, Dhokra, Pyrography, Hand-Carved, Hand-Etched).",
+    "hingeSources": [
+      "clients/exclusivelane/source/assets/web/brand/logo-1.webp",
+      "clients/exclusivelane/source/assets/web/brand/favicon-1.webp",
+      "clients/exclusivelane/source/content/home.md",
+      "clients/exclusivelane/source/collections.json",
+      "clients/exclusivelane/source/contact-sheet.jpg"
+    ],
+    "signatureMoment": "Into the Lane (home hero): the flat hero (the best-seller spice box with its price tag) tilts back into a street of stalls built from the store's own product photos, with the logo's dashed cyan line running down the middle to a soft horizon. Scrolling walks you down it: painted signboards for the page's chapters (KITCHEN, KARIGARS, ART FORMS, GIFTS) stand up and pass overhead, each widening as you reach it. At the end of the lane the last six stalls flatten into the \"Pick a lane\" grid of categories with counts, and the page carries on. Nothing moves until you scroll.",
+    "phoneVersion": "Drawn for 390 px first. Frame 0: headline, two buttons, proof, trust strip, then the best-seller photo with its tag (name, ₹999, 67 reviews, + Add). When the photo reaches the top it pins for about 1.4 screens: the plane tilts back into a two-stall-wide lane, signboards span it like market gateway boards, and it ends on the same 2 × 3 \"Pick a lane\" grid. On a laptop it starts from a split hero and walks a four-stall-wide lane.",
+    "home": "Chapters are lanes with signboards in bright tints sampled from the products: Kitchen (spice boxes rail, 'Which box is mine?' teaser), Karigars (six painted shutters roll up to reveal the makers at work, names and photos only), Art forms (a giant type index with the Warli and Madhubani origin lines), Where's it from? (the reviews' own question as the proof headline, 'from 1342 reviews'), Gifts (gift wrap ₹30, wedding, housewarming, corporate, bulk), then the story, FAQ and 'End of the lane' with the buy button.",
+    "catalogue": "Which box is mine?: three chip questions (how many spices 6 · 7 · 9 · 12, material swatches cut from the boxes' own photos, budget). On a tap the matching boxes step forward and the rest step back down the lane before the grid reflows. Every card carries a stall tag (karigar, art type or material), the spec line and real review counts; the first card row is in the first phone screen.",
+    "product": "Name, '67 reviews · 34 five-star, 33 four-star', ₹999, quantity, Add to bag, Buy now and the honest policy line all in the first phone screen. Below the highlights, Hand-made for home-made: the closed box travels its own short lane from Azaad Ji's workshop (its karigar collection) to a kitchen, as the description's own words \"hand-made for home-made\" complete.",
+    "risk": "A CSS 3D plane of photos must stay smooth on mid-range Android and must not look like a 2012 '3D gallery' (budget: ≤ 12 stalls on phones, transforms only, no blur filters). The 'lane' metaphor sits near PureFlow's 'passage', so the mechanism stays its own (a street seen in perspective that you walk, nothing widens) and the cyan is ExclusiveLane's own logo and button colour.",
+    "recommended": true,
+    "heroImage": "clients/exclusivelane/source/assets/web/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058-2.webp",
+    "approved": true,
+    "ownerDecisions": {
+      "date": "2026-11-23",
+      "concept": "A",
+      "homeH1": "We bring India's craft lanes to your home.",
+      "mrp": "hidden until the client confirms it is a real former price"
+    }
+  },
+  {
+    "id": "B",
+    "name": "Hand-made, Home-made",
+    "oneLine": "Every piece crosses from a karigar's hands to someone's home; the store shows both ends and the crossing.",
+    "hinge": "The best-seller's own description: \"This simple, ethnic hand-made for home-made spice box\", \"finished to detail by hand\". All six karigar photos show hands at work on a piece, the catalogue is named for what the hand did (Hand-Carved 45, Hand-Etched 45, Hand-Engraved, Hand-Enameled, Hand-Painted), and buyers write about homes and gifts (\"a gift for my mother\", \"my sister's new home\").",
+    "hingeSources": [
+      "clients/exclusivelane/source/content/products__sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058.md",
+      "clients/exclusivelane/source/collections.json",
+      "clients/exclusivelane/source/content/collections__spice-boxes.md",
+      "clients/exclusivelane/source/content/pages__reviews.md"
+    ],
+    "signatureMoment": "The Turn (home hero): a 3 × 2 wall of the six karigars' hands at work turns tile by tile as you scroll, like a split-flap board, into a product from each maker's own collection photographed in a home; the six then gather into one shelf with prices.",
+    "phoneVersion": "A 2 × 3 wall at full width; the same tile-by-tile turn over about 1.2 screens of scroll; the same priced shelf at the end.",
+    "home": "Alternates 'hand' chapters (the karigars, the techniques) with 'home' chapters (kitchen, table, walls, gifting).",
+    "catalogue": "Cards carry the hand (technique) and the home (where it goes).",
+    "product": "The same crossing at product scale, below a first-screen buy block.",
+    "risk": "The first screen would be makers, not a product and a price. A maker-led hero edges toward Sarkar's 'One Man. Every Piece.' even with six, and 'one object, two lives' echoes MidNight's Sleep → Slay. The maker photos are 1080 px square phone photos, soft at full desktop width. Kept in A as the product page moment and the stall tags.",
+    "recommended": false,
+    "heroImage": "clients/exclusivelane/source/assets/web/brand/karigar-<suman-ji|pragati-ji|geeta-ji|azaad-ji|abdul-ji|anwar-ji>.webp (1080 px)",
+    "approved": false
+  },
+  {
+    "id": "C",
+    "name": "A World in One Box",
+    "oneLine": "The best-seller is a masala dabba; open it and the whole store is inside.",
+    "hinge": "The live home slide's own line \"A World Of Flavours in one Box\", the spice box as the only category with its own home rail (20 boxes, all in stock), and three of five product reviews praising the glass lid (\"the glass lid makes it easy to identify spices\").",
+    "hingeSources": [
+      "clients/exclusivelane/source/content/home.md",
+      "clients/exclusivelane/source/content/products__sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058.md",
+      "clients/exclusivelane/source/content/collections__spice-boxes.md",
+      "clients/exclusivelane/source/assets/web/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058-2.webp"
+    ],
+    "signatureMoment": "Lift the Lid (home hero): the top-down spice box fills the screen under its glass lid; scrolling hinges the lid up toward you, the box sinks back into a tile, and the other 19 boxes rise around it into the shelf.",
+    "phoneVersion": "The lid swings up out of the top of the screen over about one screen of scroll; the same shelf at the end.",
+    "home": "Chapters are what else lives in the kitchen, then the rest of the house.",
+    "catalogue": "The 20 boxes as the inside of the big box.",
+    "product": "The lid opens on the gallery.",
+    "risk": "Shrinks a 1,444-product homeware store (lamps, decor, garden) to one kitchen object. A lid reveal sits near MidNight's window; the compartments tempt a 'nine' device (Underneat) and the spice colours a wash (Born Good). A convincing glass lid over a photo wants a render. Its 'Which box is mine?' idea lives in A's collection page.",
+    "recommended": false,
+    "heroImage": "clients/exclusivelane/source/assets/web/products/sheesham-wood-square-spice-box-with-spoon-9-compartments-el-005-058-2.webp",
+    "approved": false
+  }
+]

@@ -1,0 +1,52 @@
+/* Product 3 · Highlights: heading + line, a 2 × 2 icon grid (phone) / 4-up row (desktop), the story, how to put it on. */
+.hl { padding-block: var(--s-7); }
+.hl__h { max-width: 18ch; }
+.hl__line { margin-top: var(--s-3); max-width: 52ch; font: 400 var(--fs-base)/1.5 var(--body); }
+.hl__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+.hl__i { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-4) var(--s-3); border-radius: var(--radius-card); background: var(--stone); }
+.hl__ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-sm); background: color-mix(in oklab, var(--cream) 70%, var(--stone)); color: var(--char); }
+.hl__ic img, .hl__svg { width: 56px; height: 56px; }
+.hl__t { font: 700 var(--fs-base)/1.35 var(--body); }
+@media (max-width: 1023px) {
+  .hl__list { margin-top: var(--s-4); }
+  .hl__i { gap: var(--s-2); padding: var(--s-3); }
+  .hl__ic { width: 48px; height: 48px; }
+  .hl__ic img, .hl__svg { width: 44px; height: 44px; }
+  .hl__story { margin-top: var(--s-5); padding-top: var(--s-4); }
+  .hl__on { margin-top: var(--s-5); }
+}
+.hl__story { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); max-width: 760px; }
+.hl__sp { margin-top: var(--s-3); font: 400 var(--fs-base)/1.6 var(--body); }
+/* how to put it on. Phones: the photo in a 40 % column beside its heading, the text under both */
+.hl__on { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); grid-template-areas: "media head" "copy copy"; gap: var(--s-3) var(--s-4); align-items: center; margin-top: var(--s-6); }
+.hl__onmedia { grid-area: media; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); overflow: hidden; background: var(--g, var(--paper)); }
+.hl__onmedia img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; } /* Active: the collar card without its baked-in header (top 32 %) */
+.hl[data-series="ease"] .hl__onmedia img { object-position: 50% 45%; } /* Ease: the whole shoe, lifted */
+.hl__onhead { grid-area: head; }
+.hl__oncopy { grid-area: copy; }
+.hl__onh { margin-top: var(--s-1); font-size: clamp(22px, 5.6vw, 26px); }
+/* the story on phones: 3 lines and "Read more", from the first paint (html.js is set in <head>), so nothing moves at mount */
+.hl__more { display: none; min-height: var(--tap); margin: -4px 0 -10px; padding: 0 2px; font: 700 var(--fs-base)/1 var(--body); color: var(--slate); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 1023px) {
+  html.js .hl [data-hl-clamp]:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  html.js .hl__more { display: inline-flex; align-items: center; }
+}
+.hl__more:hover { color: var(--char); }
+.hl__closure { margin-top: var(--s-2); font: 700 var(--fs-base)/1.45 var(--body); }
+.hl__op { margin-top: var(--s-2); font: 400 var(--fs-base)/1.5 var(--body); }
+.hl__feat { margin-top: var(--s-3); font: 400 var(--fs-base)/1.6 var(--body); max-width: 46ch; }
+.hl__feat strong { display: block; font-weight: 700; }
+
+@media (min-width: 1024px) {
+  .hl { padding-block: var(--s-9); }
+  .hl__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: end; }
+  .hl__line { margin: 0; font-size: var(--fs-lg); }
+  .hl__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); }
+  .hl__i { padding: var(--s-5); }
+  .hl__story { margin-top: var(--s-8); }
+  .hl__sp { font-size: var(--fs-lg); }
+  .hl__on { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "media head" "media copy"; gap: var(--s-3) var(--s-8); align-items: start; margin-top: var(--s-8); }
+  .hl__onhead { align-self: end; }
+  .hl__onmedia { aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+  .hl__onh { font-size: var(--fs-h3); }
+}

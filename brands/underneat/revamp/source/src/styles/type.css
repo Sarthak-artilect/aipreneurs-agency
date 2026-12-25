@@ -1,0 +1,54 @@
+/* Type scale: Fraunces (display, H1/H2 + 9 AM / 9 PM markers only), DM Sans (body), DM Mono (sizes, measurements,
+   compression labels). Display weight 400–500 with the SOFT axis (DESIGN-DIRECTION §2). Body text is always --ink. */
+h1, h2, h3, h4 { font-weight: 500; line-height: 1.12; color: var(--ink); }
+
+.t-h1, h1.t-display {
+  font-family: var(--display); font-variation-settings: var(--display-vs);
+  font-size: var(--fs-h1); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-family: var(--display); font-variation-settings: var(--display-vs);
+  font-size: var(--fs-h2); font-weight: 400; line-height: 1.06; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.t-h3 { font-family: var(--body); font-size: var(--fs-h3); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.t-h4 { font-family: var(--body); font-size: var(--fs-h4); font-weight: 500; line-height: 1.25; }
+.t-lead { font-size: var(--fs-lg); line-height: 1.5; max-width: 60ch; text-wrap: pretty; }
+.t-body { font-size: var(--fs-base); line-height: 1.6; max-width: 66ch; }
+.t-small { font-size: var(--fs-sm); line-height: 1.5; }
+.t-italic { font-style: italic; }
+
+/* Eyebrow / label: small caps-ish sans, never coral on cream (uses --accent-text, which is clay by day) */
+.t-eyebrow {
+  font: 500 var(--fs-xs)/1.3 var(--body); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+/* Mono for sizes, measurements, compression labels, counts */
+.t-mono { font-family: var(--mono); font-size: 0.92em; letter-spacing: 0.01em; font-feature-settings: "tnum" 1; }
+.t-count { font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.04em; }
+
+/* 9 AM / 9 PM time marker */
+.t-marker {
+  display: inline-flex; align-items: center; gap: 0.55em;
+  font-family: var(--display); font-variation-settings: var(--display-vs);
+  font-size: var(--fs-marker); font-weight: 500; letter-spacing: 0.04em;
+  color: var(--accent-text);
+}
+.t-marker::before {
+  content: ""; width: 0.6em; height: 0.6em; border-radius: 50%;
+  background: var(--metal); flex: none;
+}
+
+/* Large pull-quote in the display face (brand promise, hinge line) */
+.t-quote {
+  font-family: var(--display); font-variation-settings: var(--display-vs);
+  font-size: var(--fs-h2); font-weight: 400; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance;
+}
+.t-quote--md { font-size: var(--fs-h3); line-height: 1.18; }
+
+/* Prices: tabular, never wrapping mid-amount */
+.t-price { font-family: var(--body); font-weight: 500; font-feature-settings: "tnum" 1; white-space: nowrap; }
+
+/* Source attribution under a quote */
+.t-cite { font: 400 var(--fs-xs)/1.4 var(--mono); letter-spacing: 0.02em; color: var(--ink-soft); font-style: normal; }

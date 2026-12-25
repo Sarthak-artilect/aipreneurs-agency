@@ -1,0 +1,56 @@
+/* PDP Nine to Nine hinge. Tokens only. The band paints evening itself (data-scheme="evening") with a dusk lead-in
+   from the page colour, so a static or full-page view also reads 9 AM -> 9 PM; the scroll trigger flips the page. */
+@property --pnine-page { syntax: "<color>"; inherits: true; initial-value: #fff9ee; }
+:root { --pnine-page: var(--cream); transition: --pnine-page var(--t-slow) var(--ease-inout); }
+:root[data-scheme="evening"] { --pnine-page: var(--night); }
+
+.pnine {
+  padding-block: clamp(104px, 11vw, 160px) clamp(72px, 9vw, 128px);
+  background-image: linear-gradient(to bottom, var(--pnine-page) 0, var(--bg) clamp(110px, 13vw, 190px));
+}
+.pnine__inner { display: grid; gap: clamp(40px, 6vw, 88px); }
+
+/* Clock: 9 AM ———— 9 PM, the coral rule drawn by scroll. */
+.pnine__head { display: grid; gap: var(--s-4); }
+.pnine__clock {
+  display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-4);
+  font-family: var(--display); font-variation-settings: var(--display-vs); font-weight: 400;
+  font-size: clamp(28px, 3vw + 12px, 52px); line-height: 1; letter-spacing: 0.01em;
+}
+.pnine__am { opacity: 0.6; }
+.pnine__pm { color: var(--accent-text); }
+.pnine__rule { position: relative; flex: 1 1 auto; height: 1px; align-self: center; background: var(--line-strong); max-width: 640px; }
+.pnine__fill { position: absolute; inset: -1px 0; height: 3px; background: var(--metal); transform-origin: left center; }
+.pnine__h {
+  font-family: var(--display); font-variation-settings: var(--display-vs); font-weight: 400;
+  font-size: clamp(26px, 2.6vw + 14px, 48px); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance;
+}
+
+/* The two hours: a cream 9 AM card and a cocoa 9 PM card on the night surface. */
+.pnine__pair { display: grid; gap: var(--s-5); }
+.pnine__card {
+  display: grid; overflow: hidden; border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+}
+.pnine__card--pm { background-color: var(--haze); }
+.pnine__media {
+  aspect-ratio: 4 / 5; overflow: hidden;
+  background: var(--lqip, none) center / cover no-repeat, var(--haze);
+}
+.pnine__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.pnine__copy { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5) var(--s-5) var(--s-6); }
+.pnine__ch { font: 500 var(--fs-h4)/1.2 var(--body); }
+.pnine__q { font-size: var(--fs-lg); line-height: 1.5; max-width: 40ch; }
+
+
+@media (min-width: 768px) {
+  .pnine__pair { grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: start; }
+  /* The evening card sits lower: the day moves on. */
+  .pnine__card--pm { margin-top: clamp(48px, 8vw, 120px); }
+}
+@media (min-width: 1024px) {
+  .pnine__head, .pnine__pair { width: min(100%, 1040px); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+}

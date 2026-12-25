@@ -1,0 +1,52 @@
+/* #4 Use-case recipes (New Leaf): three cards (desktop row / phone swipe rail with dots). */
+.rcs__h { max-width: 14em; }
+.rcs__rail {
+  display: flex; gap: 12px; margin: 24px calc(var(--gutter) * -1) 0; padding: 4px var(--gutter) 24px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.rcs__rail::-webkit-scrollbar { display: none; }
+/* 6b fix H1: base.css ul[role="list"] { padding: 0 } outranks .rcs__rail; card 1 snaps at the gutter, the last ends 16 px in. */
+.rcs__rail[role="list"] { padding: 4px var(--gutter) 24px; }
+.rc {
+  flex: 0 0 min(304px, calc(100% - 52px)); scroll-snap-align: start; display: flex; flex-direction: column;
+  padding: 18px 16px 8px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .rc { transition: border-color var(--t-state) var(--ease); } .rc:hover { border-color: var(--ink-soft); } }
+.rc__feat { font: 400 14px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--fern); }
+.rc__h { margin-top: 8px; min-height: calc(3 * 1.2em); font: 650 21px/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.rc__kw { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.rc__chip {
+  display: inline-grid; place-items: center; height: 36px; padding: 0 14px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink-soft); font: 400 15px/1 var(--mono); letter-spacing: .06em; color: var(--ink);
+}
+.rc__demo { position: relative; margin-top: 14px; padding: 12px 10px 12px; border-radius: 16px; background: var(--mist); }
+.rc__tag { position: absolute; top: 10px; right: 10px; z-index: 1; padding: 2px 6px; background: var(--page); }
+.rc__thread { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rc .cmt { margin-right: 74px; grid-template-columns: auto minmax(0, 1fr); padding: 6px 10px 6px 7px; }
+.rc .cmt__av { width: 24px; height: 24px; }
+.rc .cmt__t { color: var(--ink); }
+.rc__dm { display: flex; align-items: flex-start; gap: 6px; transform-origin: 0 0; }
+.rc__dm .av { margin-top: 2px; }
+.rc__bub { padding: 7px 11px; border-radius: 14px 14px 14px 5px; background: var(--page); font: 400 14px/1.35 var(--body); color: var(--ink); }
+.rc__link { display: flex; align-items: baseline; gap: 6px; margin-left: 30px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--page); font: 400 14px/1.2 var(--body); color: var(--ink-soft); transform-origin: 0 0; }
+.rc__link b { font-weight: 600; color: var(--ink); }
+.rc__out { justify-self: end; padding: 7px 11px; border-radius: 14px 14px 5px 14px; background: var(--ink); color: var(--page); font: 400 14px/1.2 var(--mono); transform-origin: 100% 0; }
+.rc__res { margin-left: 30px; }
+.rc__res .cmt__ok { opacity: 1; transform: none; transition: none; }
+.rc__try { margin-top: auto; padding-top: 8px; align-self: flex-start; }
+.rcs__dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.rcs__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color var(--t-state) var(--ease), transform var(--t-state) var(--ease); }
+.rcs__dots i.is-on { background: var(--fern); transform: scale(1.25); }
+/* Armed (motion): the finished frame waits until the card plays. */
+.rcs.is-armed .rc__dm, .rcs.is-armed .rc__link, .rcs.is-armed .rc__out, .rcs.is-armed .rc__res { opacity: 0; }
+
+@media (min-width: 768px) {
+  .rc { flex-basis: 340px; padding: 22px 20px 10px; }
+}
+@media (min-width: 1024px) {
+  .rcs__rail, .rcs__rail[role="list"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 40px 0 0; padding: 0; overflow: visible; }
+  .rc { padding: 24px 22px 12px; }
+  .rc__h { font-size: 23px; }
+  .rcs__dots { display: none; }
+}

@@ -1,0 +1,11 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { launchBrowser } from '../../../../engine/tools/launch.js';
+const dist = path.resolve('clients/viralfind/preview/dist');
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const srv = http.createServer((q, r) => { let p = path.join(dist, q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': mime[path.extname(p)] || 'application/octet-stream' }); r.end(d); } }); }).listen(0);
+const b = await launchBrowser(); const pg = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await pg.goto(`http://localhost:${srv.address().port}/index.html`); await pg.waitForTimeout(1500);
+await pg.screenshot({ path: 'clients/viralfind/audit/measure/hero.png' });
+await pg.evaluate(() => document.querySelector('#how').scrollIntoView()); await pg.waitForTimeout(800);
+await pg.screenshot({ path: 'clients/viralfind/audit/measure/how.png' });
+await b.close(); srv.close();

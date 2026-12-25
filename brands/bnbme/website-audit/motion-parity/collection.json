@@ -1,0 +1,482 @@
+{
+  "page": "collection",
+  "url": "http://localhost:4327/stays/dubai/",
+  "date": "2026-11-29T23:03:31.836Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.57,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.57"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 17 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "the opening plays on the phone too",
+      "ok": true,
+      "detail": "opening pixel change over 2.4 s: desktop 7.1 %, phone 8.0 %"
+    }
+  ],
+  "sections": [
+    {
+      "section": "grid-b",
+      "desktop": 64,
+      "phone": 64,
+      "desktopVisual": 0.4902,
+      "phoneVisual": 0.2849
+    },
+    {
+      "section": "ask-for-dates",
+      "desktop": 18,
+      "phone": 18,
+      "desktopVisual": 0.0192,
+      "phoneVisual": 0.0447
+    },
+    {
+      "section": "coll-next",
+      "desktop": 10,
+      "phone": 10,
+      "desktopVisual": 0.1208,
+      "phoneVisual": 0.1921
+    },
+    {
+      "section": "site-header",
+      "desktop": 4,
+      "phone": 4,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "coll-header",
+      "desktop": 2,
+      "phone": 2,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "page",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "dates-bar",
+      "desktop": 1,
+      "phone": 1,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "grid-a",
+      "desktop": 0,
+      "phone": 16,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0681
+    }
+  ],
+  "unseenMotion": [],
+  "opening": {
+    "desktop": {
+      "all": 0.0715,
+      "perSection": {
+        "coll-header": 0.2861,
+        "dates-bar": 0.1745,
+        "filters": 0,
+        "grid-a": 0
+      }
+    },
+    "phone": {
+      "all": 0.0802,
+      "perSection": {
+        "coll-header": 0.4389,
+        "dates-bar": 0.0144,
+        "filters": 0,
+        "grid-a": 0
+      }
+    }
+  },
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "coll-header": 0,
+          "dates-bar": 0,
+          "filters": 0,
+          "grid-a": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 296,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "filters": 0,
+          "grid-a": 0
+        },
+        "hits": {
+          "site-header": 4,
+          "page": 1,
+          "coll-header": 2,
+          "dates-bar": 1
+        }
+      },
+      {
+        "step": 2,
+        "y": 593,
+        "visual": 0.147,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-a": 0,
+          "coll-trust": 0,
+          "grid-b": 0.4902
+        },
+        "hits": {
+          "grid-b": 16
+        }
+      },
+      {
+        "step": 3,
+        "y": 889,
+        "visual": 0.0682,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-a": 0,
+          "coll-trust": 0,
+          "grid-b": 0.1106
+        },
+        "hits": {
+          "grid-b": 16
+        }
+      },
+      {
+        "step": 4,
+        "y": 1186,
+        "visual": 0.0174,
+        "perSection": {
+          "dates-bar": 0,
+          "coll-trust": 0,
+          "grid-b": 0.0183
+        },
+        "hits": {
+          "grid-b": 16
+        }
+      },
+      {
+        "step": 5,
+        "y": 1482,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 6,
+        "y": 1779,
+        "visual": 0.1641,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0.1641
+        },
+        "hits": {
+          "grid-b": 16
+        }
+      },
+      {
+        "step": 7,
+        "y": 2075,
+        "visual": 0.0031,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0,
+          "ask-for-dates": 0.0187
+        },
+        "hits": {
+          "ask-for-dates": 10
+        }
+      },
+      {
+        "step": 8,
+        "y": 2371,
+        "visual": 0.008,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0,
+          "ask-for-dates": 0.0192,
+          "coll-next": 0
+        },
+        "hits": {
+          "coll-next": 2,
+          "ask-for-dates": 8
+        }
+      },
+      {
+        "step": 9,
+        "y": 2668,
+        "visual": 0.0503,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0,
+          "ask-for-dates": 0,
+          "coll-next": 0.1208
+        },
+        "hits": {
+          "coll-next": 8
+        }
+      },
+      {
+        "step": 10,
+        "y": 2964,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "ask-for-dates": 0,
+          "coll-next": 0,
+          "coll-areas": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 11,
+        "y": 3261,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "coll-next": 0,
+          "coll-areas": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 12,
+        "y": 3557,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "coll-next": 0,
+          "coll-areas": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 81,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 0,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "coll-header": 0,
+          "dates-bar": 0,
+          "filters": 0,
+          "grid-a": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 445,
+        "visual": 0.0681,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-a": 0.0681
+        },
+        "hits": {
+          "site-header": 4,
+          "page": 1,
+          "coll-header": 2,
+          "dates-bar": 1,
+          "grid-a": 16
+        }
+      },
+      {
+        "step": 2,
+        "y": 889,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-a": 0,
+          "coll-trust": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 3,
+        "y": 1334,
+        "visual": 0.1493,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-a": 0,
+          "coll-trust": 0,
+          "grid-b": 0.2849
+        },
+        "hits": {
+          "grid-b": 16
+        }
+      },
+      {
+        "step": 4,
+        "y": 1778,
+        "visual": 0.0751,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0.0751
+        },
+        "hits": {
+          "grid-b": 8
+        }
+      },
+      {
+        "step": 5,
+        "y": 2223,
+        "visual": 0.0916,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0.0916
+        },
+        "hits": {
+          "grid-b": 16
+        }
+      },
+      {
+        "step": 6,
+        "y": 2668,
+        "visual": 0.0691,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0.0691
+        },
+        "hits": {
+          "grid-b": 8
+        }
+      },
+      {
+        "step": 7,
+        "y": 3112,
+        "visual": 0.1375,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0.1375
+        },
+        "hits": {
+          "grid-b": 16
+        }
+      },
+      {
+        "step": 8,
+        "y": 3557,
+        "visual": 0.009,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0,
+          "ask-for-dates": 0.0339
+        },
+        "hits": {
+          "ask-for-dates": 10
+        }
+      },
+      {
+        "step": 9,
+        "y": 4001,
+        "visual": 0.0352,
+        "perSection": {
+          "dates-bar": 0,
+          "grid-b": 0,
+          "ask-for-dates": 0.0447
+        },
+        "hits": {
+          "ask-for-dates": 8
+        }
+      },
+      {
+        "step": 10,
+        "y": 4446,
+        "visual": 0.0863,
+        "perSection": {
+          "dates-bar": 0,
+          "ask-for-dates": 0,
+          "coll-next": 0.1921
+        },
+        "hits": {
+          "coll-next": 10
+        }
+      },
+      {
+        "step": 11,
+        "y": 4890,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "coll-next": 0,
+          "coll-areas": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 12,
+        "y": 5335,
+        "visual": 0,
+        "perSection": {
+          "dates-bar": 0,
+          "coll-areas": 0
+        },
+        "hits": {}
+      }
+    ],
+    "run": {
+      "n": 121,
+      "long": 0,
+      "p95": 16.799999999999272,
+      "longTasks": 3,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

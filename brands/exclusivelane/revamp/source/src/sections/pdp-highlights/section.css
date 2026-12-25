@@ -1,0 +1,29 @@
+/* Highlights, open: six kraft-edged chips. Phone 2 × 3, desktop one row. */
+.phl { padding-block: var(--s-6) var(--s-7); }
+.phl__h { margin-bottom: var(--s-3); }
+.phl__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.phl__i {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s-2); row-gap: 2px; align-items: center;
+  position: relative; padding: var(--s-3); border-radius: var(--radius-card); background: var(--jute);
+}
+.phl__i::before { content: ""; position: absolute; inset: 0 var(--s-3) auto; height: 2px; background: var(--lane-dash-x); } /* the lane line along each chip's top */
+.phl__ico { grid-row: 1 / span 2; color: var(--sheesham-mid); width: 26px; height: 26px; }
+.phl__l { font: 400 var(--fs-xs)/1.25 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); }
+.phl__v { font: 600 var(--fs-sm)/1.3 var(--body); color: var(--ink); }
+.phl__s { display: block; font-weight: 400; color: var(--ink-soft); }
+/* Below 380 px (fix round 2, design B4): the stacked chip, icon above the label, as from 1180 px, so "COMPARTMENTS"
+   never breaks inside the word on a 360 px phone. */
+@media (max-width: 379px) {
+  .phl__i { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: var(--s-1); align-content: start; }
+  .phl__ico { grid-row: auto; }
+}
+@media (min-width: 768px) {
+  .phl { padding-block: var(--s-7) var(--s-8); }
+  .phl__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+  .phl__v { font-size: var(--fs-base); }
+}
+@media (min-width: 1180px) {
+  .phl__list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .phl__i { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: var(--s-2); align-content: start; padding: var(--s-4); }
+  .phl__ico { grid-row: auto; }
+}

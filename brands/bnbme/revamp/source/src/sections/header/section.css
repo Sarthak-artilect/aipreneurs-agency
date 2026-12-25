@@ -1,0 +1,51 @@
+/* Shell header: announcement (40 px) + header (48 px) + menu. Linen on navy for the bar; navy on linen for the header.
+   #header-root and .shell-top are display:contents so the header sticks against the page, not its wrapper. */
+#header-root, .shell-top { display: contents; }
+.announce { background: var(--black); color: var(--linen); }
+.announce__in { display: grid; align-content: center; min-height: 44px; padding-block: 0; font: 500 14px/20px "Archivo", "Archivo Fallback", var(--body); font-stretch: 94%; text-align: center; } /* Archivo on purpose: two lines at 390 (type.css) */
+.announce__in:hover .announce__l:last-of-type { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+.announce__in .ext { display: none; }
+.announce__l { display: block; }
+.announce__dot { display: none; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+@media (min-width: 768px) {
+  .announce__in { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; }
+}
+.site-header { position: sticky; top: 0; z-index: var(--z-nav); height: var(--header-h); background: var(--linen); transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast); }
+.site-header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+.site-header.is-hidden { transform: translateY(-100%); }
+html.menu-open .site-header { transform: none; }
+.site-header__in { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: var(--s-2); }
+.logo { display: block; flex: none; padding-block: 7px; }
+.logo img { width: 90px; height: auto; }
+.site-header__tools { display: flex; align-items: center; margin-right: -8px; }
+.cur { padding: 0 8px; font: 660 14px/1 var(--body); font-stretch: 100%; letter-spacing: .04em; }
+.stay-btn { position: relative; }
+.stay-btn[hidden] { display: none; }
+.stay-btn__n { position: absolute; right: 4px; top: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--black); color: var(--linen); font: 660 14px/18px var(--body); text-align: center; font-variant-numeric: tabular-nums; }
+.menu-btn .i-close { display: none; }
+.menu-btn[aria-expanded="true"] .i-open { display: none; }
+.menu-btn[aria-expanded="true"] .i-close { display: block; }
+
+/* Menu: a panel under the header on phones; inline at 1024 px and up. */
+.menu { position: fixed; inset: var(--menu-top, var(--header-h)) 0 auto 0; z-index: calc(var(--z-nav) - 1); max-height: calc(100svh - var(--menu-top, var(--header-h))); overflow-y: auto; background: var(--paper); border-top: 2px solid var(--gold); padding: var(--s-2) var(--gutter) var(--s-4); }
+html.js .menu:not(.is-open) { display: none; }
+.menu__list { margin: 0; padding: 0; list-style: none; }
+.menu__a { display: flex; align-items: center; min-height: 48px; font: 560 18px/1.2 var(--body); font-stretch: 94%; border-bottom: 1px solid var(--line); }
+.menu__more { display: grid; margin-top: var(--s-2); }
+.menu__wa { color: var(--black-2); font-size: 16px; }
+@media (min-width: 1024px) {
+  .menu-btn { display: none; }
+  .menu, html.js .menu:not(.is-open) { display: flex; position: static; flex: 1; align-items: center; justify-content: flex-end; gap: var(--s-5); max-height: none; overflow: visible; background: none; border: 0; padding: 0; }
+  .menu__list { display: flex; gap: var(--s-4); }
+  .menu__a { min-height: 44px; min-width: 44px; justify-content: center; font-size: 16px; border: 0; }
+  .menu__more { margin: 0; }
+  .menu__more .menu__wa { display: none; }
+  .menu__more .menu__a { padding-inline: var(--s-4); border: 1px solid var(--black); border-radius: var(--radius-pill); font-size: 14px; }
+  .site-header__tools { margin-right: 0; }
+}
+/* the dates pill follows the header: top 0 while it is hidden, top 48 while it shows (220 ms) */
+.dates-pill { transition: top var(--t-fast) var(--ease-out); }
+html.header-hidden .dates-pill { top: 0; }
+/* the refundable-rate note keeps the promise whole; condensed so the line stays on one row at 390 px */
+.announce__n { font-stretch: 80%; }
+@media (max-width: 767px) { .announce__in { font-stretch: 80%; } }

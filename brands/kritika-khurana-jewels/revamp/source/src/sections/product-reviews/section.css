@@ -1,0 +1,12 @@
+/* Product reviews: structure only, honest empty state (no stars, no counts). Follows the page sky. */
+.revs { border-top: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.revs__inner { display: grid; gap: var(--s-6); }
+.revs__head .h2 { margin-top: var(--s-3); }
+.revs__empty { display: grid; gap: var(--s-3); padding: var(--s-6); border: 1px dashed var(--line); border-radius: var(--radius-card); }
+.revs__lead { font: 400 var(--fs-h4)/1.2 var(--display); }
+.revs__ask { color: var(--ink-soft); }
+.revs__ask a { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; }
+.revs__list:empty { display: none; }
+@media (min-width: 900px) {
+  .revs__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s-9); align-items: start; }
+}

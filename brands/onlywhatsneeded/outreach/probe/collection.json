@@ -1,0 +1,369 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "https://onlywhatsneeded-revamp-preview.vercel.app/collections/shop-all/",
+  "mode": "hosted",
+  "category": "default",
+  "storeType": null,
+  "date": "2026-12-04T09:24:29.016Z",
+  "gates": {
+    "firstProductMaxScreens": 0.8,
+    "minCardsFirst3Screens": 6,
+    "maxLeadInScreens": 0.5,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.4 s (limit 1.5 s): \"Shop all\"",
+      "value": 414,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Whey Protein Concentrate (24g Whey Protein Concentrate | 1Kg\", ₹3,899) 0.8 screens down (limit 0.8)",
+      "value": 0.8,
+      "limit": 0.8
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "8 products in the first 3 screens (need 6); 18 on the whole page, 17 with quick add",
+      "value": 8,
+      "limit": 6
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "0.5 screens with no product, no buy button and no sticky buy bar (screens 7.8 to 8.3; limit 1)",
+      "value": 0.5,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "16 product pictures painted (1 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "rail pictures ready before the swipe",
+      "ok": false,
+      "text": "1 of 2 cards waiting in a swipe rail have their picture hidden until they are swiped in (a guide, not a gate yet)",
+      "value": 1,
+      "limit": 0,
+      "soft": true
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "1 of 16 product pictures needed more than half a second on screen",
+      "value": 0.06,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 9.5,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 414,
+      "ctaMs": 414,
+      "imageMs": 616,
+      "headline": "Shop all",
+      "cta": "Download App to save 5% (opens the app download page)"
+    },
+    "firstProduct": {
+      "screens": 0.8,
+      "name": "Whey Protein Concentrate (24g Whey Protein Concentrate | 1Kg",
+      "price": "₹3,899",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.9,
+      "text": "+"
+    },
+    "cards": {
+      "first1": 2,
+      "first3": 8,
+      "first5": 14,
+      "total": 18,
+      "withQuickAdd": 17
+    },
+    "choice": {
+      "second": 0.8,
+      "fourth": 1.3
+    },
+    "images": {
+      "judged": 16,
+      "onTime": 15,
+      "late": 1,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 2,
+      "railHidden": 1
+    },
+    "sellingShare": 82,
+    "readyMs": 414,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 0.5,
+      "from": 7.8,
+      "to": 8.3,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 1,
+      "from": 4.8,
+      "to": 5.8,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "shopButtons": 0
+    },
+    "stickyBuyBar": true,
+    "pinnedScreens": 0,
+    "stickyBar": "+ ADD 1 KG WHEY · ₹3,899",
+    "firstScreen": {
+      "h1": {
+        "text": "Shop all",
+        "top": 167
+      },
+      "price": null,
+      "buy": {
+        "text": "+",
+        "top": 702,
+        "docY": 702,
+        "h": 44,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 4,
+      "buys": 4,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 5,
+      "buys": 4,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1066,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1488,
+      "cards": 4,
+      "buys": 3,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 1910,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2332,
+      "cards": 4,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2754,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3176,
+      "cards": 3,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3598,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4020,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4442,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 4864,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5286,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5708,
+      "cards": 2,
+      "buys": 2,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6130,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": "+ ADD 1 KG WHEY · ₹3,899",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6552,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 6974,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 18,
+      "scrollY": 7162,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

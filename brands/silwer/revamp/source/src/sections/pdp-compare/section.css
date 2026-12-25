@@ -1,0 +1,9 @@
+/* Product 7 · Compare: home's compare styles (sections/compare/section.css), with the product page's own spacing. */
+.cp--pdp { padding-block: var(--s-7); background: var(--paper); }
+.cp--pdp .cp__t .cp__si { background: var(--sage); }
+@media (min-width: 1024px) { .cp--pdp { padding-block: var(--s-8); } .cp--pdp .cp__h { font-size: var(--fs-h3); } }
+.cp--pdp .cp__all { display: none; margin-top: var(--s-3); margin-right: var(--s-4); }
+@media (max-width: 1023px) {
+  html.js .cp--pdp:not(.is-all) [data-cp-more] { display: none; }
+  html.js .cp--pdp .cp__all:not([hidden]) { display: inline-flex; }
+}

@@ -1,0 +1,46 @@
+/* Shop by door: 2 × 3 on phones, one row of six from 1024 px. Packshot on white; the label sits on a hand swipe. */
+.doors__h { margin-bottom: var(--s-6); }
+.doors__grid > li { min-width: 0; }
+.doors__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); }
+.door { display: grid; gap: var(--s-2); color: var(--ink); }
+.door__media {
+  display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-card);
+  background: var(--paper); box-shadow: inset 0 0 0 1px var(--line);
+}
+.door__media img { width: 100%; height: 100%; object-fit: contain; padding: 8%; transition: transform var(--t-slow) var(--ease-out); }
+.door:hover .door__media img { transform: scale(1.04); }
+.door__label { position: relative; display: block; min-height: 66px; padding: 2px 0 24px 0; isolation: isolate; }
+/* The swipe underlines the label: below the baseline, behind the letters, so the name reads whole on white */
+.door__swipe { position: absolute; left: 0; bottom: 2px; /* under the last line, so two-line names read whole */ z-index: 0; width: min(150px, 92%); height: 30px; opacity: 0.7; }
+.door__swipe .swipe { width: 100%; height: 100%; }
+.door__name { position: relative; z-index: 1; font: 800 clamp(26px, 6.6vw, 36px)/1 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.025em; color: var(--ink); text-shadow: 0 0 1px var(--paper); }
+.door__count { font-size: var(--fs-sm); color: var(--ink-soft); }
+/* Aflairza: its own artwork on a neutral card, no week colours, no swipe */
+.door--pro { padding: 8px; border-radius: calc(var(--radius-card) + 6px); background: color-mix(in oklab, var(--ink) 5%, var(--paper)); }
+.door__media--pro { background: var(--paper) var(--lqip, none) center / cover no-repeat; } /* cover artwork: LQIP fills edge to edge */
+.door__media--pro img { width: 100%; object-fit: cover; padding: 0; }
+.door__name--pro { font: 700 clamp(22px, 5.4vw, 28px)/1.05 var(--display); font-variation-settings: "wdth" 80; letter-spacing: -0.02em; }
+.door__label--pro { min-height: 0; padding-bottom: 4px; }
+a.door[data-unbuilt] { text-decoration: none; }
+@media (min-width: 1024px) {
+  /* Six equal columns; Aflairza's divider is a border on its own column, so every card stops at the gutter. */
+  .doors__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
+  .doors__pro { padding-left: var(--s-3); border-left: 1px solid var(--line); margin-left: calc(-1 * var(--s-3) - 1px); }
+  .door__name, .door__name--pro { font-size: clamp(24px, 2vw, 32px); }
+}
+
+/* Phones (PM pass 2026-11-26): shorter picture boxes so the six doors fit in about one screen */
+@media (max-width: 1023px) {
+  .doors__h { margin-bottom: var(--s-3); }
+  .doors__grid { gap: var(--s-3); }
+  .door { gap: 4px; }
+  .door__media { aspect-ratio: 8 / 5; }
+  .door__media img { padding: 4%; }
+  .door__label { min-height: 40px; padding: 0 0 16px; }
+  .door__name { font-size: clamp(22px, 5.6vw, 28px); }
+  .door__name--pro { font-size: clamp(18px, 4.6vw, 22px); }
+  .door__swipe { height: 22px; bottom: 0; }
+  .door--pro { padding: 6px; }
+}
+
+.door--pro .door__media img { object-position: 50% 0; }

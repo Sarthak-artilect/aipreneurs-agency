@@ -1,0 +1,795 @@
+{
+ "home": {
+  "pageH": 9397,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-palm-jumeirah-dubai-17219",
+    "top": 1090,
+    "bottom": 1446,
+    "w": 304,
+    "priced": true,
+    "price": "AED 1,433",
+    "txt": "Recently booked PALM JUMEIRAH Palm Tower 1BR | Burj Al Arab & Palm Views 1 bedroom · sleeps 2 · gym AED 1,433 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-umm-suqeim-3-dubai-6e782",
+    "top": 1090,
+    "bottom": 1446,
+    "w": 304,
+    "priced": true,
+    "price": "AED 1,830",
+    "txt": "Recently booked UMM SUQEIM 3 Balcony Facing Burj Al Arab | 2BR by Souk Madinat 2 bedrooms · sleeps 4 · balcony AED 1,830 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-downtown-dubai-5f300",
+    "top": 1090,
+    "bottom": 1446,
+    "w": 304,
+    "priced": true,
+    "price": "AED 1,118",
+    "txt": "Last guest rated this five stars 5 DOWNTOWN 1 reviews Downtown Dubai Pool View Apartment | Walk to Burj Khalifa 1 bedroom · sleeps 3 · balco"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-palm-jumeirah-dubai-54403",
+    "top": 1090,
+    "bottom": 1446,
+    "w": 304,
+    "priced": true,
+    "price": "AED 1,598",
+    "txt": "Guest favourite 4.8 PALM JUMEIRAH 52 reviews 2 bedroom apartment in Palm Jumeirah 2 bedrooms · sleeps 6 · beach access AED 1,598 for 3 night"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-al-olaya-riyadh-b2578",
+    "top": 1712,
+    "bottom": 2068,
+    "w": 304,
+    "priced": true,
+    "price": "AED 484",
+    "txt": "AL OLAYA Chic 1BR Apartment w/ Outdoor Pool Access 1 bedroom · sleeps 2 · gym AED 484 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/3-bedroom-apartment-riyadh-0dde8",
+    "top": 1712,
+    "bottom": 2068,
+    "w": 304,
+    "priced": true,
+    "price": "AED 923",
+    "txt": "Last guest rated this five stars 5 RIYADH 3 reviews Najdi Heritage Meets Modern Riyadh near KAFD 3 bedrooms · sleeps 6 · gym AED 923 for 3 n"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-al-olaya-riyadh-10aa3",
+    "top": 1712,
+    "bottom": 2068,
+    "w": 304,
+    "priced": false,
+    "price": null,
+    "txt": "4.5 AL OLAYA 4 reviews 2 bedroom apartment in Al Olaya 2 bedrooms · sleeps 4 · gym Ask us for dates"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-bad-kissingen-c1fdf",
+    "top": 2334,
+    "bottom": 2686,
+    "w": 304,
+    "priced": false,
+    "price": null,
+    "txt": "BAD KISSINGEN Apartment with Balcony in Bad Kissingen 1 bedroom · sleeps 4 · balcony Price on request"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-bayrischzell-4e975",
+    "top": 2334,
+    "bottom": 2686,
+    "w": 304,
+    "priced": false,
+    "price": null,
+    "txt": "BAYRISCHZELL Panoramic Alpine Views | Private Sauna | Sun-Deck 1 bedroom · sleeps 2 · balcony Price on request"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-munich-3b151",
+    "top": 2334,
+    "bottom": 2686,
+    "w": 304,
+    "priced": false,
+    "price": null,
+    "txt": "MUNICH Munich Garden Hideaway | Cosy Retreat for Two 1 bedroom · sleeps 2 Price on request"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-munich-5046f",
+    "top": 2334,
+    "bottom": 2686,
+    "w": 304,
+    "priced": false,
+    "price": null,
+    "txt": "MUNICH Munich Hideaway | 1 Bedroom & Private Terrace 1 bedroom · sleeps 4 Price on request"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/4-bedroom-apartment-downtown-dubai-b999b",
+    "top": 5737,
+    "bottom": 6116,
+    "w": 350,
+    "priced": false,
+    "price": null,
+    "txt": "“ The location is good, the host is good, but the wifi throughout our stay from day 1 was not functioning properly till we left. There was w"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-the-greens-dubai-9b526",
+    "top": 6132,
+    "bottom": 6420,
+    "w": 350,
+    "priced": false,
+    "price": null,
+    "txt": "“ Loved stating in the Greens neighbour, the apartment is perfectly placed for access to all amenities and great for dog walking. The apartm"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/3-bedroom-apartment-al-badia-hillside-dubai-cdc99",
+    "top": 6436,
+    "bottom": 6678,
+    "w": 350,
+    "priced": false,
+    "price": null,
+    "txt": "“ Its was wonderful stay. Beautiful serene morning and sunset viewsss. So privacy and surround with nature. A Ashwini Al Badia Hillside · Ai"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/3-bedroom-apartment-marina-dubai-1cf4b",
+    "top": 6694,
+    "bottom": 7027,
+    "w": 350,
+    "priced": false,
+    "price": null,
+    "txt": "“ Had a great stay at this Airbnb in Dubai! The apartment was comfortable and had everything we needed for our trip. It was a great place to"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-jumeirah-lake-towers-dubai-d3253",
+    "top": 7043,
+    "bottom": 7376,
+    "w": 350,
+    "priced": false,
+    "price": null,
+    "txt": "“ Great little apartment, matched the description, flexible with check in and check out, right next to Mcgettigans, great neighbourhood Iris"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/3-bedroom-apartment-downtown-dubai-57dfc",
+    "top": 7392,
+    "bottom": 7657,
+    "w": 350,
+    "priced": false,
+    "price": null,
+    "txt": "“ We really enjoyed our stay. So peaceful and feels like home. Place is cleaning and very nice. Host are good and friendly too. Highly recom"
+   }
+  ],
+  "firstCardTop": 1090,
+  "controls": {
+   "dates": {
+    "top": 436,
+    "text": "WHEN Any dates"
+   },
+   "guests": {
+    "top": 666,
+    "text": "4.8 from 1,270 guest reviews"
+   },
+   "bedrooms": {
+    "top": 505,
+    "text": "BEDROOMS Any"
+   },
+   "price": null,
+   "area": {
+    "top": 366,
+    "text": "WHERE Anywhere"
+   },
+   "map": null,
+   "sort": null,
+   "filter": null
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 8803,
+      "vtop": 8803,
+      "fixed": false,
+      "text": "Cancellation policy"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 5659,
+      "vtop": 5659,
+      "fixed": false,
+      "text": "4.8 out of 5 across 1,270 reviews on Airbnb and Booking.com."
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 2595,
+      "vtop": 2595,
+      "fixed": false,
+      "text": "Panoramic Alpine Views | Private Sauna | Sun-Deck"
+     },
+     {
+      "top": 2595,
+      "vtop": 2595,
+      "fixed": false,
+      "text": "Munich Hideaway | 1 Bedroom & Private Terrace"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 7120,
+      "vtop": 7120,
+      "fixed": false,
+      "text": "Great little apartment, matched the description, flexible with check i"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 1424,
+      "vtop": 1424,
+      "fixed": false,
+      "text": "AED 1,433"
+     },
+     {
+      "top": 1424,
+      "vtop": 1424,
+      "fixed": false,
+      "text": "AED 1,830"
+     },
+     {
+      "top": 1424,
+      "vtop": 1424,
+      "fixed": false,
+      "text": "AED 1,118"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://bnbmehomes.com/"
+ },
+ "res": {
+  "pageH": 6889,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-palm-jumeirah-dubai-17219",
+    "top": 384,
+    "bottom": 754,
+    "w": 350,
+    "priced": true,
+    "price": "AED 1,433",
+    "txt": "Recently booked PALM JUMEIRAH Palm Tower 1BR | Burj Al Arab & Palm Views 1 bedroom · sleeps 2 · gym AED 1,433 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-umm-suqeim-3-dubai-6e782",
+    "top": 786,
+    "bottom": 1176,
+    "w": 350,
+    "priced": true,
+    "price": "AED 1,830",
+    "txt": "Recently booked UMM SUQEIM 3 Balcony Facing Burj Al Arab | 2BR by Souk Madinat 2 bedrooms · sleeps 4 · balcony AED 1,830 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-downtown-dubai-5f300",
+    "top": 1208,
+    "bottom": 1598,
+    "w": 350,
+    "priced": true,
+    "price": "AED 1,118",
+    "txt": "Last guest rated this five stars 5 DOWNTOWN 1 reviews Downtown Dubai Pool View Apartment | Walk to Burj Khalifa 1 bedroom · sleeps 3 · balco"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-palm-jumeirah-dubai-54403",
+    "top": 1630,
+    "bottom": 2000,
+    "w": 350,
+    "priced": true,
+    "price": "AED 1,598",
+    "txt": "Guest favourite 4.8 PALM JUMEIRAH 52 reviews 2 bedroom apartment in Palm Jumeirah 2 bedrooms · sleeps 6 · beach access AED 1,598 for 3 night"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-dubai-fdc42",
+    "top": 2032,
+    "bottom": 2401,
+    "w": 350,
+    "priced": true,
+    "price": "AED 1,651",
+    "txt": "Recently booked 4.65 DUBAI 27 reviews 1 bedroom apartment in Dubai 1 bedroom · sleeps 4 · beach access AED 1,651 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-business-bay-dubai-0ea91",
+    "top": 2433,
+    "bottom": 2824,
+    "w": 350,
+    "priced": true,
+    "price": "AED 2,071",
+    "txt": "Recently booked 4.53 BUSINESS BAY 19 reviews Charming 2BR Apartment with Burj Khalifa View 2 bedrooms · sleeps 4 · balcony AED 2,071 for 3 n"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-downtown-dubai-d7231",
+    "top": 2856,
+    "bottom": 3246,
+    "w": 350,
+    "priced": true,
+    "price": "AED 1,447",
+    "txt": "Last guest rated this five stars 5 DOWNTOWN 1 reviews Modern Downtown Dubai Apartment Near Burj Khalifa 2 bedrooms · sleeps 4 · balcony AED "
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-palm-jumeirah-dubai-180bc",
+    "top": 3278,
+    "bottom": 3668,
+    "w": 350,
+    "priced": true,
+    "price": "AED 1,302",
+    "txt": "Guest favourite 4.78 PALM JUMEIRAH 9 reviews Sea View Apartment in Palm Jumeirah with Private Beach Access 2 bedrooms · sleeps 4 · pool AED "
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/studio-dubai-c96c3",
+    "top": 3700,
+    "bottom": 4070,
+    "w": 350,
+    "priced": true,
+    "price": "AED 740",
+    "txt": "Last guest rated this five stars 5 DUBAI 3 reviews Resort-Style Living near Miracle Garden Studio · sleeps 3 · balcony AED 740 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/studio-palm-jumeirah-dubai-e8b42",
+    "top": 4102,
+    "bottom": 4471,
+    "w": 350,
+    "priced": true,
+    "price": "AED 2,241",
+    "txt": "PALM JUMEIRAH Burj Al Arab & Yacht Bay Views | Palm Studio Studio · sleeps 2 · gym AED 2,241 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/3-bedroom-apartment-marina-dubai-1cf4b",
+    "top": 4503,
+    "bottom": 4894,
+    "w": 350,
+    "priced": true,
+    "price": "AED 2,368",
+    "txt": "Guest favourite 4.77 DUBAI MARINA 24 reviews Spacious 3BR with Canal View & Pool | Dubai Marina 3 bedrooms · sleeps 7 · balcony AED 2,368 fo"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/studio-palm-jumeirah-dubai-c6ad9",
+    "top": 4926,
+    "bottom": 5316,
+    "w": 350,
+    "priced": true,
+    "price": "AED 2,429",
+    "txt": "PALM JUMEIRAH Palm Tower Studio | Ain Dubai & Marina Views Studio · sleeps 2 · gym AED 2,429 for 3 nights"
+   }
+  ],
+  "firstCardTop": 384,
+  "controls": {
+   "dates": null,
+   "guests": null,
+   "bedrooms": null,
+   "price": null,
+   "area": {
+    "top": 233,
+    "text": "Dubai Maritime City"
+   },
+   "map": {
+    "top": 309,
+    "text": "Map"
+   },
+   "sort": null,
+   "filter": null
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 6294,
+      "vtop": 6294,
+      "fixed": false,
+      "text": "Cancellation policy"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 3574,
+      "vtop": 3574,
+      "fixed": false,
+      "text": "Sea View Apartment in Palm Jumeirah with Private Beach Access"
+     },
+     {
+      "top": 5430,
+      "vtop": 5430,
+      "fixed": false,
+      "text": ". Cleaning, VAT and the tourism fee are added before you pay."
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 732,
+      "vtop": 732,
+      "fixed": false,
+      "text": "AED 1,433"
+     },
+     {
+      "top": 1154,
+      "vtop": 1154,
+      "fixed": false,
+      "text": "AED 1,830"
+     },
+     {
+      "top": 1577,
+      "vtop": 1577,
+      "fixed": false,
+      "text": "AED 1,118"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://bnbmehomes.com/stays/dubai"
+ },
+ "list": {
+  "pageH": 9018,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://bnbmehomes.com/properties/1-bedroom-apartment-palm-jumeirah-dubai-17219",
+    "top": 7180,
+    "bottom": 7433,
+    "w": 167,
+    "priced": true,
+    "price": "AED 1,433",
+    "txt": "Recently booked PALM JUMEIRAH Palm Tower 1BR | Burj Al Arab & Palm Views 1 bedroom · sleeps 2 · gym AED 1,433 for 3 nights"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-palm-jumeirah-dubai-54403",
+    "top": 7180,
+    "bottom": 7433,
+    "w": 167,
+    "priced": true,
+    "price": "AED 1,598",
+    "txt": "Guest favourite 4.8 PALM JUMEIRAH 52 reviews 2 bedroom apartment in Palm Jumeirah 2 bedrooms · sleeps 6 · beach access AED 1,598 for 3 night"
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/2-bedroom-apartment-palm-jumeirah-dubai-180bc",
+    "top": 7449,
+    "bottom": 7702,
+    "w": 167,
+    "priced": true,
+    "price": "AED 1,302",
+    "txt": "Guest favourite 4.78 PALM JUMEIRAH 9 reviews Sea View Apartment in Palm Jumeirah with Private Beach Access 2 bedrooms · sleeps 4 · pool AED "
+   },
+   {
+    "h": "https://bnbmehomes.com/properties/studio-palm-jumeirah-dubai-e8b42",
+    "top": 7449,
+    "bottom": 7702,
+    "w": 167,
+    "priced": true,
+    "price": "AED 2,241",
+    "txt": "PALM JUMEIRAH Burj Al Arab & Yacht Bay Views | Palm Studio Studio · sleeps 2 · gym AED 2,241 for 3 nights"
+   }
+  ],
+  "f": {
+   "dates": {
+    "inflow": [
+     {
+      "top": 724,
+      "vtop": 724,
+      "fixed": false,
+      "text": "Self check-in"
+     },
+     {
+      "top": 2961,
+      "vtop": 2961,
+      "fixed": false,
+      "text": "Check in"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 816,
+      "vtop": 816,
+      "fixed": true,
+      "text": "for 3 nights · add dates"
+     }
+    ]
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 3095,
+      "vtop": 3095,
+      "fixed": false,
+      "text": "Check availability"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 792,
+      "vtop": 792,
+      "fixed": true,
+      "text": "Reserve"
+     }
+    ]
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 235,
+      "vtop": 235,
+      "fixed": false,
+      "text": "· 69 reviews"
+     },
+     {
+      "top": 2910,
+      "vtop": 2910,
+      "fixed": false,
+      "text": "4.71 · 69 reviews"
+     }
+    ],
+    "fixed": []
+   },
+   "cancel": {
+    "inflow": [
+     {
+      "top": 5643,
+      "vtop": 5643,
+      "fixed": false,
+      "text": "Cancellation"
+     },
+     {
+      "top": 8423,
+      "vtop": 8423,
+      "fixed": false,
+      "text": "Cancellation policy"
+     }
+    ],
+    "fixed": []
+   },
+   "price": {
+    "inflow": [
+     {
+      "top": 2847,
+      "vtop": 2847,
+      "fixed": false,
+      "text": "AED 1,688"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 792,
+      "vtop": 792,
+      "fixed": true,
+      "text": "AED 1,688"
+     }
+    ]
+   },
+   "night": {
+    "inflow": [
+     {
+      "top": 2860,
+      "vtop": 2860,
+      "fixed": false,
+      "text": "for 3 nights"
+     },
+     {
+      "top": 7413,
+      "vtop": 7413,
+      "fixed": false,
+      "text": "for 3 nights"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 816,
+      "vtop": 816,
+      "fixed": true,
+      "text": "for 3 nights · add dates"
+     }
+    ]
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 5644,
+      "vtop": 5644,
+      "fixed": false,
+      "text": "Cancellation"
+     },
+     {
+      "top": 5675,
+      "vtop": 5675,
+      "fixed": false,
+      "text": "Free to cancel until five days before check-in on the refundable rate."
+     },
+     {
+      "top": 8423,
+      "vtop": 8423,
+      "fixed": false,
+      "text": "Cancellation policy"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [
+     {
+      "top": 237,
+      "vtop": 237,
+      "fixed": false,
+      "text": "69 reviews"
+     },
+     {
+      "top": 2911,
+      "vtop": 2911,
+      "fixed": false,
+      "text": "4.71 · 69 reviews"
+     },
+     {
+      "top": 3445,
+      "vtop": 3445,
+      "fixed": false,
+      "text": "4.71 · 69 reviews on Airbnb and Booking.com"
+     }
+    ],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 1310,
+      "vtop": 1310,
+      "fixed": false,
+      "text": "Private Balcony with Scenic Views:"
+     },
+     {
+      "top": 1310,
+      "vtop": 1310,
+      "fixed": false,
+      "text": "Step onto your private balcony and admire the beautiful surroundings a"
+     },
+     {
+      "top": 1317,
+      "vtop": 1317,
+      "fixed": false,
+      "text": "reservations@bnbme.me"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 6358,
+      "vtop": 6358,
+      "fixed": false,
+      "text": "- Strictly No Smoking and No parties - As per the Dubai laws, an addit"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 725,
+      "vtop": 725,
+      "fixed": false,
+      "text": "Self check-in"
+     },
+     {
+      "top": 2962,
+      "vtop": 2962,
+      "fixed": false,
+      "text": "Check in"
+     },
+     {
+      "top": 5675,
+      "vtop": 5675,
+      "fixed": false,
+      "text": "Free to cancel until five days before check-in on the refundable rate."
+     }
+    ],
+    "fixed": [
+     {
+      "top": 817,
+      "vtop": 817,
+      "fixed": true,
+      "text": "add dates"
+     }
+    ]
+   },
+   "reserve": {
+    "inflow": [
+     {
+      "top": 3110,
+      "vtop": 3110,
+      "fixed": false,
+      "text": "Check availability"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 803,
+      "vtop": 803,
+      "fixed": true,
+      "text": "Reserve"
+     }
+    ]
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 2842,
+      "vtop": 2842,
+      "fixed": false,
+      "text": "AED 1,688"
+     },
+     {
+      "top": 6358,
+      "vtop": 6358,
+      "fixed": false,
+      "text": "- Strictly No Smoking and No parties - As per the Dubai laws, an addit"
+     },
+     {
+      "top": 7411,
+      "vtop": 7411,
+      "fixed": false,
+      "text": "AED 1,433"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 794,
+      "vtop": 794,
+      "fixed": true,
+      "text": "AED 1,688"
+     }
+    ]
+   }
+  },
+  "url": "https://bnbmehomes.com/properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb"
+ }
+}

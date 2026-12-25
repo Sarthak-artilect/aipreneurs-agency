@@ -1,0 +1,237 @@
+{
+  "products": [],
+  "brand": [
+    {
+      "kind": "brand",
+      "file": "originals/brand/brand-gradient-bg-01.jpg",
+      "bytes": 3264929,
+      "source_url": "intake/brand/gradient-bg-01.jpg",
+      "origin": "brief",
+      "web": "web/brand/brand-gradient-bg-01.webp",
+      "web_width": 2000,
+      "web_height": 1314,
+      "original_width": 3500,
+      "original_height": 2300
+    },
+    {
+      "kind": "brand",
+      "file": "originals/brand/brand-gradient-bg-02.jpg",
+      "bytes": 265701,
+      "source_url": "intake/brand/gradient-bg-02.jpg",
+      "origin": "brief",
+      "web": "web/brand/brand-gradient-bg-02.webp",
+      "web_width": 2000,
+      "web_height": 1333,
+      "original_width": 4500,
+      "original_height": 3000
+    },
+    {
+      "kind": "brand",
+      "file": "originals/brand/brand-gradient-bg-03.jpg",
+      "bytes": 1147142,
+      "source_url": "intake/brand/gradient-bg-03.jpg",
+      "origin": "brief",
+      "web": "web/brand/brand-gradient-bg-03.webp",
+      "web_width": 2000,
+      "web_height": 1124,
+      "original_width": 5692,
+      "original_height": 3200
+    },
+    {
+      "kind": "brand",
+      "file": "originals/brand/brand-gradient-bg-04.jpg",
+      "bytes": 30328611,
+      "source_url": "intake/brand/gradient-bg-04.jpg",
+      "origin": "brief",
+      "web": "web/brand/brand-gradient-bg-04.webp",
+      "web_width": 2000,
+      "web_height": 1125,
+      "original_width": 5692,
+      "original_height": 3201
+    },
+    {
+      "kind": "brand",
+      "file": "originals/brand/brand-gradient-bg-05.jpg",
+      "bytes": 10098128,
+      "source_url": "intake/brand/gradient-bg-05.jpg",
+      "origin": "brief",
+      "web": "web/brand/brand-gradient-bg-05.webp",
+      "web_width": 2000,
+      "web_height": 1125,
+      "original_width": 5692,
+      "original_height": 3201
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-1.svg",
+      "bytes": 57383,
+      "source_url": "intake/brand/logo-all-variations-overview.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-1.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-2.svg",
+      "bytes": 653,
+      "source_url": "intake/brand/logo-icon-black.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-2.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-3.svg",
+      "bytes": 785,
+      "source_url": "intake/brand/logo-icon-green.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-3.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-4.svg",
+      "bytes": 785,
+      "source_url": "intake/brand/logo-icon-mint.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-4.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-5.svg",
+      "bytes": 782,
+      "source_url": "intake/brand/logo-icon-white.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-5.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-6.svg",
+      "bytes": 3291,
+      "source_url": "intake/brand/logo-primary-horizontal-black.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-6.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-7.svg",
+      "bytes": 3624,
+      "source_url": "intake/brand/logo-primary-horizontal-green-mint.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-7.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-8.svg",
+      "bytes": 3577,
+      "source_url": "intake/brand/logo-primary-horizontal-green.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-8.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-9.svg",
+      "bytes": 3624,
+      "source_url": "intake/brand/logo-primary-horizontal-mint-green.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-9.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-10.svg",
+      "bytes": 3577,
+      "source_url": "intake/brand/logo-primary-horizontal-mint.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-10.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-11.svg",
+      "bytes": 3574,
+      "source_url": "intake/brand/logo-primary-horizontal-white.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-11.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-12.svg",
+      "bytes": 5011,
+      "source_url": "intake/brand/logo-secondary-lockup-black.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-12.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-13.svg",
+      "bytes": 5456,
+      "source_url": "intake/brand/logo-secondary-lockup-green-mint.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-13.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-14.svg",
+      "bytes": 5409,
+      "source_url": "intake/brand/logo-secondary-lockup-green.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-14.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-15.svg",
+      "bytes": 5456,
+      "source_url": "intake/brand/logo-secondary-lockup-mint-green.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-15.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-16.svg",
+      "bytes": 5409,
+      "source_url": "intake/brand/logo-secondary-lockup-mint.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-16.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-17.svg",
+      "bytes": 5406,
+      "source_url": "intake/brand/logo-secondary-lockup-white.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-17.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-18.svg",
+      "bytes": 5349,
+      "source_url": "intake/brand/logo-vertical-01.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-18.svg",
+      "web_note": "svg copied as-is"
+    },
+    {
+      "kind": "logo",
+      "file": "originals/brand/logo-19.svg",
+      "bytes": 5438,
+      "source_url": "intake/brand/logo-vertical-02.svg",
+      "origin": "brief",
+      "web": "web/brand/logo-19.svg",
+      "web_note": "svg copied as-is"
+    }
+  ],
+  "failed": []
+}

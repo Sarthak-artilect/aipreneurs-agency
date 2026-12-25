@@ -1,0 +1,445 @@
+{
+  "stylesheets": [
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/base.css?v=159841507637079171801787523794",
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/component-cart-items.css?v=13033300910818915211787523799",
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/component-cart-drawer.css?v=39223250576183958541787523799",
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/component-cart.css?v=164708765130180853531787523800",
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/component-totals.css?v=15906652033866631521787523816",
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/component-price.css?v=47596247576480123001787523811",
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/component-discounts.css?v=152760482443307489271787523803",
+    "https://www.pureflowtape.com/cdn/shop/t/13/assets/component-predictive-search.css?v=118923337488134913561787523810",
+    "https://cdn.shopify.com/extensions/01a1c354-cd45-7a4e-8415-473a6063d26f/mega-menu-builder-423/assets/globo.menu.submenu-styles.min.css",
+    "https://cdn.shopify.com/extensions/01a1c354-cd45-7a4e-8415-473a6063d26f/mega-menu-builder-423/assets/globo.menu.refresh.bundle.min.css",
+    "https://cdn.shopify.com/extensions/01a1d501-ae97-7c41-ba2b-c79df01d64be/reelfy-633/assets/reelfy.css",
+    "https://cdn.shopify.com/extensions/01a1d501-ae97-7c41-ba2b-c79df01d64be/reelfy-633/assets/reelfy.css"
+  ],
+  "css_bytes": 322837,
+  "color_vars": {
+    "--color-background": "0,0,0",
+    "--gradient-background": "#000000",
+    "--color-foreground": "255,255,255",
+    "--color-background-contrast": "128,128,128",
+    "--color-shadow": "0,0,0",
+    "--color-button": "0,0,0",
+    "--color-button-text": "255,255,255",
+    "--color-secondary-button": "0,0,0",
+    "--color-secondary-button-text": "255,255,255",
+    "--color-link": "255,255,255",
+    "--color-badge-foreground": "255,255,255",
+    "--color-badge-background": "0,0,0",
+    "--color-badge-border": "255,255,255",
+    "--payment-terms-background-color": "rgb(0 0 0)",
+    "--rf-color-primary": "#00D1FF",
+    "--rf-color-secondary": "#FF465D",
+    "--rf-color-accent": "#079BDB",
+    "--rf-color-text": "#9e9e9e",
+    "--rf-color-light": "#FFFFFF",
+    "--rf-color-dark": "#000000",
+    "--rf-popup-regular-color": "var(--rf-color-text)",
+    "--rf-popup-sale-color": "var(--rf-color-dark)",
+    "--rf-popup-btn-color": "var(--rf-color-light)",
+    "--rf-popup-info-color": "var(--rf-color-dark)",
+    "--rf-popup-card-color": "var(--rf-color-text)",
+    "--rf-cta-h-color": "#FFFFFF",
+    "--rf-cta-s-color": "#FFFFFF",
+    "--rf-cta-b-color": "#FFF",
+    "--rf-quiz-h-color": "#000",
+    "--rf-quiz-s-color": "#000",
+    "--rf-quiz-a-color": "#000",
+    "--rf-title-color": "var(--rf-color-light)",
+    "--rf-story-border-color": "var(--rf-color-primary)",
+    "--rf-story-title-color": "var(--rf-color-text)",
+    "--pf-launch-accent-deep": "#00B8B8",
+    "--alpha-button-background": "1",
+    "--rf-border-color": "rgb(252, 209, 47)",
+    "--rf-inner-border-color": "white",
+    "--rf-button-color": "#FFF",
+    "--rf-button-background": "#161616",
+    "--dot-background": "#000",
+    "--pn-background": "#000",
+    "--pn-color": "#FFF",
+    "--pswp-preloader-color": "rgba(79, 79, 79, .4)",
+    "--pswp-preloader-color-secondary": "rgba(255, 255, 255, .9)",
+    "--pswp-icon-color": "#fff",
+    "--pswp-icon-color-secondary": "#4f4f4f",
+    "--pswp-icon-stroke-color": "#4f4f4f",
+    "--pswp-error-text-color": "var(--pswp-icon-color)",
+    "--rf-product-color": "white",
+    "--rf-player-background": "rgba(255, 255, 255, .5)",
+    "--rf-accordion-foreground": "0 0 0"
+  },
+  "font_vars": {
+    "--font-body-family": "Questrial, sans-serif",
+    "--font-body-style": "normal",
+    "--font-body-weight": "400",
+    "--font-body-weight-bold": "700",
+    "--font-heading-family": "Archivo, sans-serif",
+    "--font-heading-style": "normal",
+    "--font-heading-weight": "700",
+    "--font-body-scale": "1.05",
+    "--font-heading-scale": "1.0476190476190477",
+    "--rf-popup-btn-font-size": "13px",
+    "--rf-popup-btn-font-weight": "500",
+    "--rf-popup-card-font-size": "13px",
+    "--rf-popup-card-font-weight": "500",
+    "--rf-cta-h-font-size": "18px",
+    "--rf-cta-h-font-weight": "700",
+    "--rf-cta-s-font-size": "14px",
+    "--rf-cta-s-font-weight": "400",
+    "--rf-cta-b-font-size": "14px",
+    "--rf-cta-b-font-weight": "600",
+    "--rf-quiz-h-font-size": "18px",
+    "--rf-quiz-h-font-weight": "700",
+    "--rf-quiz-s-font-size": "14px",
+    "--rf-quiz-s-font-weight": "400",
+    "--rf-story-title-font-size": "13px",
+    "--rf-story-title-font-weight": "500",
+    "--rf-title-font-size": "13px",
+    "--rf-title-font-weight": "500"
+  },
+  "spacing_vars": {
+    "--media-padding": "px",
+    "--page-width": "120rem",
+    "--page-width-margin": "0rem",
+    "--product-card-image-padding": "1.6rem",
+    "--collection-card-image-padding": "1.6rem",
+    "--blog-card-image-padding": "1.6rem",
+    "--spacing-sections-desktop": "0px",
+    "--spacing-sections-mobile": "0px",
+    "--grid-desktop-vertical-spacing": "28px",
+    "--grid-desktop-horizontal-spacing": "28px",
+    "--grid-mobile-vertical-spacing": "14px",
+    "--grid-mobile-horizontal-spacing": "14px",
+    "--inputs-margin-offset": "0px",
+    "--rf-desktop-spacing": "16px",
+    "--rf-mobile-spacing": "8px",
+    "--rf-story-gap": "16px",
+    "--rf-story-gap-m": "8px",
+    "--rf-pw-gap": "16px",
+    "--rf-pw-gap-m": "8px",
+    "--pflc-logo-spacing": "20px",
+    "--pflc-bar-padding": "10px",
+    "--pf-symptoms-gap": "14px",
+    "--pf-experts-gap": "12px",
+    "--image-padding": "var(--product-card-image-padding)",
+    "--dots-spacing": "25px",
+    "--rf-card-gap": "10px"
+  },
+  "radius_vars": {
+    "--media-radius": "20px",
+    "--media-shadow-blur-radius": "5px",
+    "--product-card-corner-radius": "1.8rem",
+    "--product-card-shadow-blur-radius": "0.5rem",
+    "--collection-card-corner-radius": "1.8rem",
+    "--collection-card-shadow-blur-radius": "0.5rem",
+    "--blog-card-corner-radius": "1.8rem",
+    "--blog-card-shadow-blur-radius": "0.5rem",
+    "--badge-corner-radius": "0.0rem",
+    "--popup-corner-radius": "18px",
+    "--popup-shadow-blur-radius": "5px",
+    "--drawer-shadow-blur-radius": "5px",
+    "--text-boxes-radius": "20px",
+    "--text-boxes-shadow-blur-radius": "5px",
+    "--buttons-radius": "40px",
+    "--buttons-radius-outset": "41px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--inputs-radius": "26px",
+    "--inputs-shadow-blur-radius": "5px",
+    "--inputs-radius-outset": "27px",
+    "--variant-pills-radius": "40px",
+    "--variant-pills-shadow-blur-radius": "5px",
+    "--rf-card-border-radius": "10px",
+    "--rf-pw-border-radius": "0px",
+    "--border-radius": "var(--product-card-corner-radius)",
+    "--shadow-blur-radius": "var(--product-card-shadow-blur-radius)",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--buttons-radius-outset)",
+    "--rf-button-radius": "5px",
+    "--dot-radius": "50%",
+    "--pn-radius": "50%"
+  },
+  "button_vars": {
+    "--color-button": "0,0,0",
+    "--color-button-text": "255,255,255",
+    "--color-secondary-button": "0,0,0",
+    "--color-secondary-button-text": "255,255,255",
+    "--buttons-radius": "40px",
+    "--buttons-radius-outset": "41px",
+    "--buttons-border-width": "1px",
+    "--buttons-border-opacity": "1.0",
+    "--buttons-shadow-opacity": "0.0",
+    "--buttons-shadow-visible": "0",
+    "--buttons-shadow-horizontal-offset": "0px",
+    "--buttons-shadow-vertical-offset": "4px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--buttons-border-offset": "0.3px",
+    "--rf-popup-btn-bg": "var(--rf-color-dark)",
+    "--rf-popup-btn-color": "var(--rf-color-light)",
+    "--rf-popup-btn-font-size": "13px",
+    "--rf-popup-btn-font-weight": "500",
+    "--alpha-button-background": "1",
+    "--alpha-button-border": "1",
+    "--shopify-accelerated-checkout-button-border-radius": "var(--buttons-radius-outset)",
+    "--shopify-accelerated-checkout-button-box-shadow": "var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius) rgba(var(--color-shadow), var(--shadow-opacity))",
+    "--rf-button-height": "48px",
+    "--rf-button-color": "#FFF",
+    "--rf-button-radius": "5px",
+    "--rf-button-background": "#161616",
+    "--rf-button-border": "#161616",
+    "--rf--video-button-width": "40px",
+    "--rf--video-button-bg-rgb": "0, 0, 0",
+    "--rf--video-button-bg-opacity": ".12"
+  },
+  "font_faces": [
+    "Questrial",
+    "Archivo",
+    "Montserrat",
+    "Work Sans",
+    "GloboMenuBaseIcon"
+  ],
+  "font_families_used": [
+    [
+      "'Work Sans'",
+      9
+    ],
+    [
+      "var(--font-body-family)",
+      6
+    ],
+    [
+      "Archivo",
+      5
+    ],
+    [
+      "'Montserrat'",
+      5
+    ],
+    [
+      "\"Work Sans\", sans-serif !important",
+      4
+    ],
+    [
+      "inherit",
+      4
+    ],
+    [
+      "Questrial",
+      3
+    ],
+    [
+      "\"Montserrat\", sans-serif !important",
+      3
+    ],
+    [
+      "\"Work Sans\", sans-serif",
+      2
+    ],
+    [
+      "var(--pf-symptoms-body-font, inherit)",
+      2
+    ],
+    [
+      "var(--pf-symptoms-heading-font, inherit)",
+      2
+    ],
+    [
+      "var(--pf-experts-heading-font, inherit)",
+      2
+    ],
+    [
+      "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif",
+      2
+    ],
+    [
+      "var(--font-heading-family)",
+      2
+    ],
+    [
+      "var(--gm-submenu-family,inherit)",
+      2
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#fff",
+      82
+    ],
+    [
+      "#000",
+      57
+    ],
+    [
+      "#ffffff",
+      14
+    ],
+    [
+      "#00e0e6",
+      13
+    ],
+    [
+      "#0b0f14",
+      10
+    ],
+    [
+      "#111827",
+      9
+    ],
+    [
+      "#333",
+      8
+    ],
+    [
+      "#111",
+      7
+    ],
+    [
+      "#000000",
+      6
+    ],
+    [
+      "#e11d48",
+      6
+    ],
+    [
+      "#161616",
+      6
+    ],
+    [
+      "#d1d1d1",
+      5
+    ],
+    [
+      "#00d1ff",
+      5
+    ],
+    [
+      "#ebebeb",
+      4
+    ],
+    [
+      "#4f4f4f",
+      4
+    ],
+    [
+      "#d2d2d2",
+      4
+    ],
+    [
+      "#ddd",
+      4
+    ],
+    [
+      "#f4fbfc",
+      3
+    ],
+    [
+      "#ae2828",
+      2
+    ],
+    [
+      "#969696",
+      2
+    ],
+    [
+      "#ec523e",
+      2
+    ],
+    [
+      "#757575",
+      2
+    ],
+    [
+      "#d5d5d5",
+      2
+    ],
+    [
+      "#f1fcfd",
+      2
+    ],
+    [
+      "#dff6f8",
+      2
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "14px",
+      20
+    ],
+    [
+      "13px",
+      18
+    ],
+    [
+      "16px",
+      16
+    ],
+    [
+      "1.6rem",
+      12
+    ],
+    [
+      "1.2rem",
+      10
+    ],
+    [
+      "1.4rem",
+      10
+    ],
+    [
+      "12px",
+      7
+    ],
+    [
+      "inherit",
+      5
+    ],
+    [
+      "1.5rem",
+      4
+    ],
+    [
+      "18px",
+      4
+    ],
+    [
+      "1.8rem",
+      4
+    ],
+    [
+      "calc(var(--rf-title-size) * .9)",
+      4
+    ],
+    [
+      "0",
+      3
+    ],
+    [
+      "15px",
+      3
+    ],
+    [
+      "calc(var(--font-heading-scale) * 2.4rem)",
+      3
+    ],
+    [
+      "1rem",
+      3
+    ],
+    [
+      "1.3rem",
+      3
+    ],
+    [
+      "15px !important",
+      2
+    ],
+    [
+      "13px !important",
+      2
+    ],
+    [
+      "32px",
+      2
+    ]
+  ]
+}

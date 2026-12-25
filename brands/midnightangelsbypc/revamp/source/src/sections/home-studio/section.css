@@ -1,0 +1,44 @@
+.studio__in { display: grid; gap: var(--s-5); }
+.studio__head { display: grid; gap: var(--s-2); }
+.studio__stage { position: relative; display: grid; gap: var(--s-4); }
+.studio__fig { margin: 0; }
+.studio__media { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--radius-card); background: var(--haze) var(--lqip, none) center / cover no-repeat; }
+.studio__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; } /* the "pretty gangsta" print, centred */
+.studio__tags { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: 0; padding: var(--s-3) 0 0; list-style: none; position: relative; }
+.studio__tags::before { /* the stitch the tags hang from */
+  content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: repeating-linear-gradient(90deg, var(--angel) 0 6px, transparent 6px 11px); opacity: .6;
+}
+.studio__tag { display: flex; min-width: 0; }
+.studio__label {
+  position: relative; display: grid; gap: 2px; align-content: start; width: 100%; min-height: 56px; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-4); text-align: left;
+  background: var(--haze); border-radius: var(--radius-label); box-shadow: inset 0 0 0 1px var(--accent-line), 0 10px 20px -16px rgb(31 20 32 / .5);
+  cursor: default;
+}
+.studio__label::before { content: ""; position: absolute; inset: 5px auto 5px 5px; width: 1px; background: repeating-linear-gradient(180deg, var(--angel) 0 4px, transparent 4px 7px); }
+.studio__label::after { content: ""; position: absolute; top: 0; right: 0; width: 14px; height: 14px; background: linear-gradient(225deg, var(--bg) 50%, var(--accent-line) 50%); border-top-right-radius: var(--radius-label); }
+.studio__t { font: 700 var(--fs-base)/1.3 var(--body); overflow-wrap: anywhere; }
+.studio__s { color: var(--ink-soft); }
+.studio__size { font: 500 var(--fs-lg)/1.4 var(--body); }
+.studio__size strong { font-variant-numeric: tabular-nums; }
+
+/* Desktop: photo centred, tags pinned around it, each tied to it by a stitched hairline */
+@media (min-width: 900px) {
+  .studio__head, .studio__size { justify-items: center; text-align: center; }
+  .studio__stage { display: block; height: clamp(560px, 46vw, 680px); }
+  .studio__fig { position: absolute; inset: 0 27.5%; }
+  .studio__media { aspect-ratio: auto; height: 100%; }
+  .studio__tags { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; }
+  .studio__tags::before { content: none; }
+  .studio__tag { position: absolute; width: 27.5%; align-items: center; pointer-events: auto; }
+  .studio__tag:nth-child(1) { left: 0; top: 14%; }
+  .studio__tag:nth-child(2) { right: 0; top: 24%; flex-direction: row-reverse; }
+  .studio__tag:nth-child(3) { left: 0; top: 56%; }
+  .studio__tag:nth-child(4) { right: 0; top: 64%; flex-direction: row-reverse; }
+  .studio__tag::after { /* the hairline from the tag to the photo */
+    content: ""; flex: 1 1 auto; min-width: 24px; height: 2px; margin-inline: 6px -8px;
+    background: repeating-linear-gradient(90deg, var(--angel) 0 6px, transparent 6px 11px); opacity: .7;
+  }
+  .studio__tag--r::after { margin-inline: -8px 6px; }
+  .studio__label { flex: 0 1 auto; width: auto; max-width: calc(100% - 36px); }
+  .studio__t { font-size: var(--fs-lg); }
+}

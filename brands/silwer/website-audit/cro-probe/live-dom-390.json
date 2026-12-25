@@ -1,0 +1,675 @@
+{
+ "home": {
+  "ldTypes": [
+   [
+    "Organization",
+    "WebSite"
+   ]
+  ],
+  "product": null,
+  "women": [
+   {
+    "text": "SHOP WOMEN Coming Soon",
+    "href": "/pages/bodyscience"
+   }
+  ],
+  "soon": [
+   {
+    "text": "SHOP WOMEN Coming Soon",
+    "href": "/pages/bodyscience"
+   }
+  ],
+  "everyday": [
+   {
+    "text": "Everyday",
+    "href": "/collections/everyday"
+   },
+   {
+    "text": "Arrive",
+    "href": "/collections/arrive"
+   },
+   {
+    "text": "Arrive",
+    "href": "/collections/arrive"
+   },
+   {
+    "text": "Everyday",
+    "href": "/collections/everyday"
+   }
+  ],
+  "drawer": [
+   {
+    "id": "cart-drawer",
+    "cls": "silwer-drawer",
+    "text": "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__panel",
+    "text": "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__head",
+    "text": "Your Cart (0)"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__title",
+    "text": "Your Cart (0)"
+   }
+  ],
+  "search": [
+   "<form action=\"/search\" method=\"get\" role=\"search\" class=\"sso__form\">\n        <svg class=\"sso__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" strok",
+   "<input type=\"search\" name=\"q\" id=\"sso-input\" class=\"sso__input\" placeholder=\"Search for shoes, styles, foot care…\" autocomplete=\"off\" aria-label=\"Search\" aria-c"
+  ],
+  "menu": [
+   "Collections Body Science Our Story Blog",
+   "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart",
+   "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+  ],
+  "sizeGuide": [],
+  "tables": [
+   "Feature Silwer Orthopedic Branded Sports Designed for the Seasoned Yes No No No Easy on/off — no bending Yes No Partial No Spacious toe box Yes No Partial No Optimal stack & heel-to-toe drop Yes Partial No No Premium material & construction Yes No Yes Partial Breathable, cushioned upper Yes Partial Yes Yes Complete cushioning system Yes No Partial No Lightweight Yes Yes Yes Yes"
+  ],
+  "forms": [
+   {
+    "action": "/contact#waitlist-form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:Enter your email address"
+    ],
+    "text": "Sign Up for Pre-Orders"
+   },
+   {
+    "action": "/contact#womens-waitlist-form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:Enter your email address"
+    ],
+    "text": "Notify Me"
+   },
+   {
+    "action": "/contact#contact_form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:your@email.com"
+    ],
+    "text": ""
+   },
+   {
+    "action": "/search",
+    "inputs": [
+     "search:q:Search for shoes, styles, foot care…"
+    ],
+    "text": ""
+   }
+  ],
+  "atc": [],
+  "qty": [],
+  "pin": [],
+  "pay": [],
+  "footerText": "Join the walk. New arrivals, expert tips and exclusive offers for the seasoned. Shop Everyday Active Ease Arrive Silwer Collections Body Science Our Story Blogs Help Return & Refund Warranty FAQs Contact Us Social Facebook Instagram LinkedIn © 2026 | All Rights Reserved by Mymoai Care Private Limited. Shipping Privacy Terms",
+  "coverAtPrice": [
+   "relative flex w-full overflow-hidden bg-secondary ",
+   "shopify-section",
+   "flex flex-col min-h-screen pt-[60px] md:pt-[72px]",
+   "bg-background text-foreground antialiased selectio",
+   ""
+  ],
+  "music": [
+   {
+    "tag": "AUDIO",
+    "src": "https://cdn.shopify.com/s/files/1/0641/1098/5334/files/Silwer_On_My_Feet.mp3?v=1781070016",
+    "preload": "auto",
+    "cls": ""
+   }
+  ],
+  "videos": [
+   {
+    "autoplay": false,
+    "muted": true,
+    "preload": "none",
+    "src": "https://scontent.cdninstagram.com/o1/v/t2/f2/m86/AQOSu6g6UkheJdMELY7kPOOedTKAPsE6ejrvA4yALu5ovtbvPDes4Aq2AYf_zWrHgyVX2Af",
+    "poster": false,
+    "w": 174.515625,
+    "h": 218.140625,
+    "y": 9686
+   },
+   {
+    "autoplay": false,
+    "muted": true,
+    "preload": "none",
+    "src": "https://scontent.cdninstagram.com/o1/v/t2/f2/m86/AQMVO0mK74AKDNgoAqNxDwHk5pJz9RcoKtsVb6_9m9XIU7oZERIlrsPg5kBgccqvs2MCUiH",
+    "poster": false,
+    "w": 174.515625,
+    "h": 218.140625,
+    "y": 9686
+   }
+  ],
+  "metaDesc": "Silwer shoes: Body-Science led footwear for how feet change after 40 – wide toe box, firm heel, adaptive midsole and quick entry. Shop Silwer Ease & Active.",
+  "ogImg": "https://cdn.shopify.com/s/files/1/0641/1098/5334/files/Finalimageseo.png?v=1784194025",
+  "canon": "https://silwer.in/",
+  "imgsNoAlt": 32,
+  "imgs": 91,
+  "h1s": [
+   "For the Seasoned.MentorsParentsGuardiansAnchorsGen XBoomers"
+  ],
+  "reviewsWidget": 5,
+  "writeReview": [],
+  "media": [
+   {
+    "u": "https://cdn.shopify.com/s/files/1/0641/1098/5334/files/Silwer_On_My_Feet.mp3?v=1781070016",
+    "ct": "audio/mpeg",
+    "len": "2017480"
+   }
+  ]
+ },
+ "collection": {
+  "ldTypes": [
+   [
+    "BreadcrumbList"
+   ]
+  ],
+  "product": null,
+  "women": [],
+  "soon": [],
+  "everyday": [
+   {
+    "text": "Everyday",
+    "href": "/collections/everyday"
+   },
+   {
+    "text": "Arrive",
+    "href": "/collections/arrive"
+   },
+   {
+    "text": "Arrive",
+    "href": "/collections/arrive"
+   },
+   {
+    "text": "Everyday",
+    "href": "/collections/everyday"
+   }
+  ],
+  "drawer": [
+   {
+    "id": "cart-drawer",
+    "cls": "silwer-drawer",
+    "text": "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__panel",
+    "text": "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__head",
+    "text": "Your Cart (0)"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__title",
+    "text": "Your Cart (0)"
+   }
+  ],
+  "search": [
+   "<form action=\"/search\" method=\"get\" role=\"search\" class=\"sso__form\">\n        <svg class=\"sso__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" strok",
+   "<input type=\"search\" name=\"q\" id=\"sso-input\" class=\"sso__input\" placeholder=\"Search for shoes, styles, foot care…\" autocomplete=\"off\" aria-label=\"Search\" aria-c"
+  ],
+  "menu": [
+   "Collections Body Science Our Story Blog",
+   "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart",
+   "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+  ],
+  "sizeGuide": [],
+  "tables": [],
+  "forms": [
+   {
+    "action": "/contact#waitlist-form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:Enter your email address"
+    ],
+    "text": "Sign Up for Pre-Orders"
+   },
+   {
+    "action": "/contact#womens-waitlist-form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:Enter your email address"
+    ],
+    "text": "Notify Me"
+   },
+   {
+    "action": null,
+    "inputs": [
+     "checkbox:filter.p.m.custom.color_name:",
+     "checkbox:filter.p.m.custom.color_name:",
+     "checkbox:filter.p.m.custom.color_name:",
+     "checkbox:filter.p.m.custom.color_name:",
+     "checkbox:filter.p.m.custom.color_name:",
+     "checkbox:filter.v.option.size:",
+     "checkbox:filter.v.option.size:",
+     "checkbox:filter.v.option.size:"
+    ],
+    "text": "Filters All Colors All Colors Castle Grey Ice Blue Ink Blue Kohl Black Lime White Size Select Sizes 6 7 8 9 10 11 Price Price Range₹2,750 – ₹5,499 In Stock Sort by: FeaturedBestsellingNewest ArrivalsP"
+   },
+   {
+    "action": "/contact#contact_form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:your@email.com"
+    ],
+    "text": ""
+   },
+   {
+    "action": "/search",
+    "inputs": [
+     "search:q:Search for shoes, styles, foot care…"
+    ],
+    "text": ""
+   }
+  ],
+  "atc": [],
+  "qty": [],
+  "pin": [],
+  "pay": [],
+  "footerText": "Join the walk. New arrivals, expert tips and exclusive offers for the seasoned. Shop Everyday Active Ease Arrive Silwer Collections Body Science Our Story Blogs Help Return & Refund Warranty FAQs Contact Us Social Facebook Instagram LinkedIn © 2026 | All Rights Reserved by Mymoai Care Private Limited. Shipping Privacy Terms",
+  "coverAtPrice": [
+   "absolute inset-0 h-full w-full object-cover opacit",
+   "aspect-[4/5] overflow-hidden bg-cream relative rou",
+   "group block ",
+   "grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-",
+   "mx-auto max-w-7xl px-4",
+   "bg-background py-24 sm:py-32 min-h-[50vh]"
+  ],
+  "music": [],
+  "videos": [
+   {
+    "autoplay": true,
+    "muted": true,
+    "preload": "metadata",
+    "src": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.m3u8?v=0",
+    "poster": true,
+    "w": 0,
+    "h": 0,
+    "y": 0
+   },
+   {
+    "autoplay": true,
+    "muted": true,
+    "preload": "metadata",
+    "src": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.m3u8?v=0",
+    "poster": true,
+    "w": 390,
+    "h": 219.375,
+    "y": 100
+   }
+  ],
+  "ogImg": "https://cdn.shopify.com/s/files/1/0641/1098/5334/files/Finalimageseo.png?v=1784194025",
+  "canon": "https://silwer.in/collections/all",
+  "imgsNoAlt": 0,
+  "imgs": 19,
+  "h1s": [
+   "Every mile deserves better feet."
+  ],
+  "reviewsWidget": 5,
+  "writeReview": [],
+  "media": [
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.m3u8?v=0",
+    "ct": "application/vnd.apple.mpegurl",
+    "len": "554"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.m3u8?v=0",
+    "ct": "application/vnd.apple.mpegurl",
+    "len": "555"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.SD-480p.1.5Mbps.hls.92443967_.m3u8",
+    "ct": "application/vnd.apple.mpegurl",
+    "len": "477"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.SD-480p.1.5Mbps.hls.92449866_.m3u8",
+    "ct": "application/vnd.apple.mpegurl",
+    "len": "477"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.SD-480p.1.5Mbps.hls.92443967_000000",
+    "ct": "video/mp2t",
+    "len": "1219932"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.SD-480p.1.5Mbps.hls.92449866_000000",
+    "ct": "video/mp2t",
+    "len": "1215608"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.HD-1080p.7.2Mbps.hls.92443967_.m3u8",
+    "ct": "application/vnd.apple.mpegurl",
+    "len": "481"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.HD-1080p.7.2Mbps.hls.92449866_.m3u8",
+    "ct": "application/vnd.apple.mpegurl",
+    "len": "481"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.HD-1080p.7.2Mbps.hls.92443967_00000",
+    "ct": "video/mp2t",
+    "len": "3236984"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.HD-1080p.7.2Mbps.hls.92449866_00000",
+    "ct": "video/mp2t",
+    "len": "3262364"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.HD-1080p.7.2Mbps.hls.92443967_00000",
+    "ct": "video/mp2t",
+    "len": "4212704"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.HD-1080p.7.2Mbps.hls.92449866_00000",
+    "ct": "video/mp2t",
+    "len": "3975260"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/1731fefc674f41ec867ee6546de52390/1731fefc674f41ec867ee6546de52390.HD-1080p.7.2Mbps.hls.92443967_00000",
+    "ct": "video/mp2t",
+    "len": "3283420"
+   },
+   {
+    "u": "https://silwer.in/cdn/shop/videos/c/vp/9a5e115f62bf4b64b640615088e54211/9a5e115f62bf4b64b640615088e54211.HD-1080p.7.2Mbps.hls.92449866_00000",
+    "ct": "video/mp2t",
+    "len": "3219500"
+   }
+  ]
+ },
+ "product": {
+  "ldTypes": [
+   [
+    "Product",
+    "BreadcrumbList"
+   ],
+   "Product"
+  ],
+  "product": {
+   "name": "SILWER ACTIVE — INK BLUE",
+   "brand": {
+    "@type": "Brand",
+    "name": "Silwer"
+   },
+   "sku": "SHAC01-DBB-06",
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5.00",
+    "reviewCount": 6,
+    "bestRating": "5",
+    "worstRating": "1"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://silwer.in/products/silwer-active-ink-blue",
+    "priceCurrency": "INR",
+    "price": "5499.00",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "IN",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+     "merchantReturnDays": 10,
+     "returnMethod": "https://schema.org/ReturnByMail",
+     "returnFees": "https://schema.org/FreeReturn",
+     "merchantReturnLink": "https://silwer.in/policies/refund-policy"
+    },
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": 0,
+      "currency": "INR"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "IN"
+     },
+     "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 1,
+       "maxValue": 3,
+       "unitCode": "DAY"
+      },
+      "transitTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 2,
+       "maxValue": 4,
+       "unitCode": "DAY"
+      }
+     }
+    }
+   },
+   "image": [
+    "https://silwer.in/cdn/shop/files/w-ice_2_copy.jpg?v=1788785167&width=1200",
+    "https://silwer.in/cdn/shop/files/Inke_7.jpg?v=1787937960&width=1200"
+   ],
+   "review": 0
+  },
+  "women": [],
+  "soon": [],
+  "everyday": [
+   {
+    "text": "Everyday",
+    "href": "/collections/everyday"
+   },
+   {
+    "text": "Arrive",
+    "href": "/collections/arrive"
+   },
+   {
+    "text": "Arrive",
+    "href": "/collections/arrive"
+   },
+   {
+    "text": "Everyday",
+    "href": "/collections/everyday"
+   }
+  ],
+  "drawer": [
+   {
+    "id": "shopify-accelerated-checkout-cart",
+    "cls": "",
+    "text": "#shopify-buyer-consent { margin-top: 1em; display: inline-block; width: 100%; } #shopify-buyer-consent.hidden { display: none; } #shopify-subscription-policy-button { background: none; border: none; padding: 0; text-decoration: underline; font-size: inherit; cursor: pointer; } #shopify-subscription-policy-button::before { box-shadow: none; }"
+   },
+   {
+    "id": "cart-drawer",
+    "cls": "silwer-drawer",
+    "text": "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__panel",
+    "text": "Your Cart (0) Your cart is empty. Continue shopping Subtotal ₹0 Taxes & shipping calculated at checkout. Checkout View full cart"
+   },
+   {
+    "id": "",
+    "cls": "silwer-drawer__head",
+    "text": "Your Cart (0)"
+   }
+  ],
+  "search": [
+   "<form action=\"/search\" method=\"get\" role=\"search\" class=\"sso__form\">\n        <svg class=\"sso__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" strok",
+   "<input type=\"search\" name=\"q\" id=\"sso-input\" class=\"sso__input\" placeholder=\"Search for shoes, styles, foot care…\" autocomplete=\"off\" aria-label=\"Search\" aria-c"
+  ],
+  "menu": [
+   "Collections Body Science Our Story Blog",
+   "Copy link WhatsApp Facebook X Pinterest Email",
+   "Copy link WhatsApp Facebook X Pinterest Email"
+  ],
+  "sizeGuide": [
+   {
+    "id": "size-guide-modal",
+    "cls": "sizeguide",
+    "text": "Size GuideSilwer shoes fit true to size. If you are between sizes or have a wider foot, we recommend sizing up."
+   },
+   {
+    "id": "",
+    "cls": "sizeguide__panel",
+    "text": "Size GuideSilwer shoes fit true to size. If you are between sizes or have a wider foot, we recommend sizing up."
+   },
+   {
+    "id": "",
+    "cls": "sizeguide__title",
+    "text": "Size Guide"
+   },
+   {
+    "id": "",
+    "cls": "sizeguide__content rte",
+    "text": "Silwer shoes fit true to size. If you are between sizes or have a wider foot, we recommend sizing up."
+   }
+  ],
+  "tables": [
+   "Feature Silwer Orthopedic Branded Sports Designed for the Seasoned Yes No No No Easy on/off — no bending Yes No Yes No Spacious toe box Yes No No No Optimal stack & heel-to-toe drop Yes Partial No No Breathable, cushioned upper Yes Partial Yes Yes Complete cushioning system Yes No No No Lightweight Yes Yes Yes Yes"
+  ],
+  "forms": [
+   {
+    "action": "/contact#waitlist-form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:Enter your email address"
+    ],
+    "text": "Sign Up for Pre-Orders"
+   },
+   {
+    "action": "/contact#womens-waitlist-form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:Enter your email address"
+    ],
+    "text": "Notify Me"
+   },
+   {
+    "action": "/cart/add",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:id:",
+     "hidden:product-id:",
+     "hidden:section-id:"
+    ],
+    "text": "Add to Cart Buy Now"
+   },
+   {
+    "action": "/cart/add",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:id:",
+     "hidden:product-id:",
+     "hidden:section-id:"
+    ],
+    "text": "Add to Cart Buy Now"
+   },
+   {
+    "action": "/contact#contact_form",
+    "inputs": [
+     "hidden:form_type:",
+     "hidden:utf8:",
+     "hidden:contact[tags]:",
+     "email:contact[email]:your@email.com"
+    ],
+    "text": ""
+   },
+   {
+    "action": "/search",
+    "inputs": [
+     "search:q:Search for shoes, styles, foot care…"
+    ],
+    "text": ""
+   }
+  ],
+  "atc": [
+   {
+    "text": "Add to Cart",
+    "disabled": false,
+    "ariaDisabled": null,
+    "cls": "pdp-atc-button flex-1 flex items-center justify-center rounded-full border borde",
+    "visible": false
+   },
+   {
+    "text": "Buy Now",
+    "disabled": false,
+    "ariaDisabled": "true",
+    "cls": "shopify-payment-button__button shopify-payment-button__button--unbranded",
+    "visible": false
+   },
+   {
+    "text": "Add to Cart",
+    "disabled": false,
+    "ariaDisabled": null,
+    "cls": "pdp-atc-button flex-1 flex items-center justify-center rounded-full border borde",
+    "visible": true
+   },
+   {
+    "text": "Buy Now",
+    "disabled": false,
+    "ariaDisabled": "false",
+    "cls": "shopify-payment-button__button shopify-payment-button__button--unbranded gokwik-",
+    "visible": true
+   }
+  ],
+  "qty": [],
+  "pin": [],
+  "pay": [
+   "shopify-payment-button",
+   "shopify-payment-button__button shopify-p",
+   "shopify-payment-button",
+   "shopify-payment-button__button shopify-p"
+  ],
+  "footerText": "Join the walk. New arrivals, expert tips and exclusive offers for the seasoned. Shop Everyday Active Ease Arrive Silwer Collections Body Science Our Story Blogs Help Return & Refund Warranty FAQs Contact Us Social Facebook Instagram LinkedIn © 2026 | All Rights Reserved by Mymoai Care Private Limited. Shipping Privacy Terms *COD on eligible orders. ₹199 convenience charge applies.",
+  "coverAtPrice": [
+   "pdp-atc-button flex-1 flex items-center justify-ce",
+   "w-full flex items-stretch gap-3",
+   "fixed bottom-0 left-0 right-0 z-[100] floating-atc",
+   "min-h-screen bg-background text-foreground relativ",
+   "shopify-section",
+   "flex flex-col min-h-screen pt-[60px] md:pt-[72px]"
+  ],
+  "music": [],
+  "videos": [],
+  "metaDesc": "Designed specifically for an active life after 45, with a foot-shaped fit, stable cushioning, easy entry and breathable mesh for walking and easy jogs.",
+  "ogImg": "https://cdn.shopify.com/s/files/1/0641/1098/5334/files/w-ice_2_copy.jpg?v=1788785167",
+  "canon": "https://silwer.in/products/silwer-active-ink-blue",
+  "imgsNoAlt": 0,
+  "imgs": 77,
+  "h1s": [
+   "SILWER ACTIVE — INK BLUE"
+  ],
+  "reviewsWidget": 208,
+  "writeReview": [],
+  "media": []
+ }
+}

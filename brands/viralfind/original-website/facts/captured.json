@@ -1,0 +1,268 @@
+{
+ "captured_on": "2026-11-30",
+ "method": "Play counts read from each creator's public Reels tab on Instagram (logged-in view) on 30 Nov 2026; usual views = median play count of the creator's recent non-pinned Reels on that tab (sample size n); covers are the Reels' own cover images.",
+ "creators": {
+  "thevarunmayya": {
+   "name": "Varun Mayya",
+   "followers": "1.2m",
+   "usual_views": 306000,
+   "recent_reels_sampled": 25,
+   "profile": "https://www.instagram.com/thevarunmayya/reels/"
+  },
+  "rourke": {
+   "name": "Rourke Sefton-Minns",
+   "followers": "1m",
+   "usual_views": 142000,
+   "recent_reels_sampled": 25,
+   "profile": "https://www.instagram.com/rourke/reels/"
+  },
+  "chrisheria": {
+   "name": "Chris Heria",
+   "followers": "1.6m",
+   "usual_views": 1050000,
+   "recent_reels_sampled": 28,
+   "profile": "https://www.instagram.com/chrisheria/reels/"
+  },
+  "sahilkhan": {
+   "name": "Sahil Khan",
+   "followers": "8.7m",
+   "usual_views": 1300000,
+   "recent_reels_sampled": 25,
+   "profile": "https://www.instagram.com/sahilkhan/reels/"
+  },
+  "jeffnippard": {
+   "name": "Jeff Nippard",
+   "followers": "4.1m",
+   "usual_views": 4350000,
+   "recent_reels_sampled": 26,
+   "profile": "https://www.instagram.com/jeffnippard/reels/"
+  },
+  "hormozi": {
+   "name": "Alex Hormozi",
+   "followers": "5.2m",
+   "usual_views": 271000,
+   "recent_reels_sampled": 13,
+   "profile": "https://www.instagram.com/hormozi/reels/"
+  },
+  "rajshamani": {
+   "name": "Raj Shamani",
+   "followers": "13m",
+   "usual_views": 3250000,
+   "recent_reels_sampled": 28,
+   "profile": "https://www.instagram.com/rajshamani/reels/"
+  },
+  "humphreytalks": {
+   "name": "Humphrey Yang",
+   "followers": "907k",
+   "usual_views": 97000,
+   "recent_reels_sampled": 27,
+   "profile": "https://www.instagram.com/humphreytalks/reels/"
+  },
+  "ankurwarikoo": {
+   "name": "Ankur Warikoo",
+   "followers": "4m",
+   "usual_views": 226000,
+   "recent_reels_sampled": 25,
+   "profile": "https://www.instagram.com/ankurwarikoo/reels/"
+  },
+  "financewithsharan": {
+   "name": "Sharan Hegde",
+   "followers": "2.9m",
+   "usual_views": 310000,
+   "recent_reels_sampled": 25,
+   "profile": "https://www.instagram.com/financewithsharan/reels/"
+  },
+  "mrunu": {
+   "name": "Mrunal Panchal Sharma",
+   "followers": "5.8m",
+   "usual_views": 636000,
+   "recent_reels_sampled": 25,
+   "profile": "https://www.instagram.com/mrunu/reels/"
+  },
+  "hudabeauty": {
+   "name": "Huda Beauty",
+   "followers": "56.1m",
+   "usual_views": 1100000,
+   "recent_reels_sampled": 25,
+   "profile": "https://www.instagram.com/hudabeauty/reels/"
+  },
+  "komalpandeyofficial": {
+   "name": "Komal Pandey",
+   "followers": "2m",
+   "usual_views": 2150000,
+   "recent_reels_sampled": 26,
+   "profile": "https://www.instagram.com/komalpandeyofficial/reels/"
+  },
+  "masoomminawala": {
+   "name": "Masoom Minawala Mehta",
+   "followers": "1.3m",
+   "usual_views": 259000,
+   "recent_reels_sampled": 27,
+   "profile": "https://www.instagram.com/masoomminawala/reels/"
+  }
+ },
+ "reels": [
+  {
+   "id": "ai-0",
+   "handle": "thevarunmayya",
+   "url": "https://www.instagram.com/reel/DfpfGwJhtN6/",
+   "play_count": 1500000,
+   "posted": "12 Nov 2026",
+   "caption_first_line": "Jensen huang just resigned as ceo of nvidia, effective immediately, after 33 years running the company",
+   "multiple": 4.9
+  },
+  {
+   "id": "ai-1",
+   "handle": "rourke",
+   "url": "https://www.instagram.com/reel/DgLJpBOJ_Nx/",
+   "play_count": 616000,
+   "posted": "25 Nov 2026",
+   "caption_first_line": "AI video just became basically free 😳",
+   "multiple": 4.3
+  },
+  {
+   "id": "ai-2",
+   "handle": "rourke",
+   "url": "https://www.instagram.com/reel/DgIxw2UBj_v/",
+   "play_count": 496000,
+   "posted": "24 Nov 2026",
+   "caption_first_line": "Comment “AI” for my prompts! 🔥",
+   "multiple": 3.5
+  },
+  {
+   "id": "fit-0",
+   "handle": "chrisheria",
+   "url": "https://www.instagram.com/reel/DRNAiNrDnZb/",
+   "play_count": 7600000,
+   "posted": "18 Nov 2025",
+   "caption_first_line": "Did that count? 👀",
+   "multiple": 7.2
+  },
+  {
+   "id": "fit-1",
+   "handle": "sahilkhan",
+   "url": "https://www.instagram.com/reel/DeuC2j-p8Ft/",
+   "play_count": 5400000,
+   "posted": "20 Oct 2026",
+   "caption_first_line": "💫 ✌🏻 ",
+   "multiple": 4.2
+  },
+  {
+   "id": "fit-2",
+   "handle": "jeffnippard",
+   "url": "https://www.instagram.com/reel/DVRRZehjIa7/",
+   "play_count": 10700000,
+   "posted": "27 Feb 2026",
+   "caption_first_line": "How I got over my body dysmorphia",
+   "multiple": 2.5
+  },
+  {
+   "id": "biz-0",
+   "handle": "hormozi",
+   "url": "https://www.instagram.com/reel/DgRP1VLoWoa/",
+   "play_count": 1400000,
+   "posted": "28 Nov 2026",
+   "caption_first_line": "If you find a girl who believes in your dreams more than you do, who makes you want to be a better man, who’s willing to",
+   "multiple": 5.2
+  },
+  {
+   "id": "biz-1",
+   "handle": "rajshamani",
+   "url": "https://www.instagram.com/reel/DfhV8oVJNAc/",
+   "play_count": 15700000,
+   "posted": "09 Nov 2026",
+   "caption_first_line": "Comment “TRUE” if this feels real 👇",
+   "multiple": 4.8
+  },
+  {
+   "id": "biz-2",
+   "handle": "rajshamani",
+   "url": "https://www.instagram.com/reel/Dfzc6GoAujh/",
+   "play_count": 12700000,
+   "posted": "16 Nov 2026",
+   "caption_first_line": "Comment “HAPPENED” if this has happened to you 👇",
+   "multiple": 3.9
+  },
+  {
+   "id": "fin-0",
+   "handle": "humphreytalks",
+   "url": "https://www.instagram.com/reel/Df5Na8EBlhG/",
+   "play_count": 555000,
+   "posted": "18 Nov 2026",
+   "caption_first_line": "The Costco executive membership costs $65 more per year than the Gold Star membership. Do you think it is worth it? Let ",
+   "multiple": 5.7
+  },
+  {
+   "id": "fin-1",
+   "handle": "ankurwarikoo",
+   "url": "https://www.instagram.com/reel/Df_YGx_hHh7/",
+   "play_count": 1600000,
+   "posted": "21 Nov 2026",
+   "caption_first_line": "3 money rules we follow for our kids:",
+   "multiple": 7.1
+  },
+  {
+   "id": "fin-2",
+   "handle": "financewithsharan",
+   "url": "https://www.instagram.com/reel/Dfz1ySqM0CL/",
+   "play_count": 1200000,
+   "posted": "16 Nov 2026",
+   "caption_first_line": "You can pay for a property and STILL lose ownership of it. Here's why!",
+   "multiple": 3.9
+  },
+  {
+   "id": "bty-0",
+   "handle": "mrunu",
+   "url": "https://www.instagram.com/reel/DfUTdNGMDpV/",
+   "play_count": 3300000,
+   "posted": "04 Nov 2026",
+   "caption_first_line": "@anirudhh_sharma aapko hi dekhna hoga ab toh 🤭🫣",
+   "multiple": 5.2
+  },
+  {
+   "id": "bty-1",
+   "handle": "hudabeauty",
+   "url": "https://www.instagram.com/reel/DfE_7hlARpS/",
+   "play_count": 3600000,
+   "posted": "29 Oct 2026",
+   "caption_first_line": "Your bronzer placement makes ALL the difference 🤎 @makeup.by.asta shares her updated bronzer routine. Save this for your",
+   "multiple": 3.3
+  },
+  {
+   "id": "bty-2",
+   "handle": "mrunu",
+   "url": "https://www.instagram.com/reel/DgCJOJLs-_F/",
+   "play_count": 2500000,
+   "posted": "22 Nov 2026",
+   "caption_first_line": "Your next makeup inspo for wedding season 🩷",
+   "multiple": 3.9
+  },
+  {
+   "id": "life-0",
+   "handle": "komalpandeyofficial",
+   "url": "https://www.instagram.com/reel/DgK2FeLMt6V/",
+   "play_count": 14400000,
+   "posted": "25 Nov 2026",
+   "caption_first_line": "it’s a love language🎀",
+   "multiple": 6.7
+  },
+  {
+   "id": "life-1",
+   "handle": "masoomminawala",
+   "url": "https://www.instagram.com/reel/DfAGSV5i7C3/",
+   "play_count": 1500000,
+   "posted": "27 Oct 2026",
+   "caption_first_line": "Comment ‘PROFIT’ and I’ll personally send you the link to our full conversation. 🤍",
+   "multiple": 5.8
+  },
+  {
+   "id": "life-2",
+   "handle": "komalpandeyofficial",
+   "url": "https://www.instagram.com/reel/DgFcOBpt87b/",
+   "play_count": 5600000,
+   "posted": "23 Nov 2026",
+   "caption_first_line": "facts",
+   "multiple": 2.6
+  }
+ ]
+}

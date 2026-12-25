@@ -1,0 +1,43 @@
+/* KARIGARS lane: six equal shopfronts, 2 × 3 on phones, 3 × 2 from 768 px (≈ 420 px wide on a 1440 screen: the six
+   faces are no longer the smallest photos on the page). Default (no JS,
+   reduced motion) is the FINISHED frame: shutters rolled into their 12 px drum, photos and tags shown. */
+.kg__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); margin: 0; padding: 0; list-style: none; }
+.kg__shop { display: grid; gap: var(--s-2); }
+.kg__pic { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; border-radius: var(--radius-card); background: var(--jute); }
+.kg__ph { position: absolute; inset: 0; display: block; }
+.kg__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-base) var(--ease-out); }
+/* The shutter: painted ribs in a chapter tint, the name lettered on it, a darker bottom rail that becomes the drum. */
+.kg__shutter {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-3);
+  background:
+    linear-gradient(to top, var(--sh-ink) 0 12px, transparent 12px),
+    repeating-linear-gradient(to bottom, var(--sh) 0 13px, color-mix(in oklab, var(--sh) 82%, var(--sh-ink)) 13px 15px);
+  color: var(--sh-ink); transform: translateY(calc(-100% + 12px));
+}
+.kg__shutter--haldi { --sh: var(--haldi); --sh-ink: var(--haldi-ink); }
+.kg__shutter--mitti { --sh: var(--mitti); --sh-ink: var(--mitti-ink); }
+.kg__shutter--neel { --sh: var(--neel); --sh-ink: var(--neel-ink); }
+.kg__shutter--patta { --sh: var(--patta); --sh-ink: var(--patta-ink); }
+.kg__sname { font: 600 clamp(22px, 6.4vw, 30px)/1.05 var(--display); text-align: center; text-wrap: balance; }
+.kg__tag {
+  justify-self: start; padding: 4px 8px; background: var(--kraft); border-radius: 2px;
+  font: 400 var(--fs-xs)/1.3 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink);
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.kg__note { margin-top: var(--s-5); max-width: 60ch; }
+.kg__shop:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-card); }
+@media (hover: hover) and (pointer: fine) {
+  .kg__shop:hover .kg__ph img { transform: scale(1.03); }
+  .kg__shop:hover .kg__tag { background: var(--haldi); }
+}
+@media (hover: none) { .kg__shop:active .kg__pic { transform: scale(.98); } }
+@media (min-width: 768px) {
+  .kg__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
+  .kg__sname { font-size: clamp(22px, 2.3vw, 34px); }
+}
+@media (min-width: 1024px) {
+  .kg__grid { gap: var(--s-6) var(--s-5); }
+  .kg__sname { font-size: clamp(30px, 2.6vw, 44px); }
+}
+/* While the scene is armed (JS + motion), the timeline owns the shutter, photo and tag transforms. */
+.kg__grid.is-armed .kg__shutter, .kg__grid.is-armed .kg__ph, .kg__grid.is-armed .kg__tag { will-change: transform; }

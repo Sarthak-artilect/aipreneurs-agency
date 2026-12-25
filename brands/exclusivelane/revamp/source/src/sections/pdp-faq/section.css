@@ -1,0 +1,21 @@
+/* Product FAQ: six questions, accordion (styles/components.css .acc), a WhatsApp line beside them, and from 768 px a
+   compact Add to bag under it (phones have the sticky bar). */
+.pfq__in { display: grid; gap: var(--s-5); }
+.pfq__head { display: grid; gap: var(--s-3); align-content: start; }
+.pfq__help { color: var(--ink-soft); }
+.pfq__wa { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); color: var(--lane-deep); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.pfq__wa svg { width: 20px; height: 20px; flex: none; }
+.pfq__a { display: grid; gap: var(--s-2); }
+.pfq__quote { margin: 0; display: grid; gap: var(--s-1); }
+.pfq__quote blockquote { margin: 0; }
+.pfq__quote p { quotes: "\201C" "\201D"; }
+.pfq__quote p::before { content: open-quote; }
+.pfq__quote p::after { content: close-quote; }
+.pfq__src { font: 400 var(--fs-xs)/1.35 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); }
+.pfq__add { display: none; }
+@media (min-width: 768px) {
+  .pfq__add { display: inline-flex; justify-self: start; min-height: var(--btn-h); padding-inline: var(--s-5); white-space: nowrap; }
+}
+@media (min-width: 1024px) {
+  .pfq__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); }
+}

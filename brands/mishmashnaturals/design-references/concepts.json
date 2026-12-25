@@ -1,0 +1,72 @@
+[
+  {
+    "id": "A",
+    "name": "Happiness Inside",
+    "oneLine": "Mishmash is named after a child and prints every child's name on a pouch: scroll opens the pouch, its rainbow rises over the whole screen, the five pieces climb out onto it, and the name the visitor types prints on the pouch.",
+    "hinge": "Four parts of the brand's own data show the same picture, a little one carried safely with their name on it. The logo mark is a big marigold animal carrying a little one in its pouch. The Personalized Pouch is printed \"Your Kid's Name\" under a rainbow arching over that mark, and the brand's own product photo captions it \"Keep your little one's happiness inside\" (\"A pouch as unique as your little one!\"). The brand itself carries a child's name: \"The 'Mish' in Mishmash is Mishka.\" The pouch's four rainbow bands (red, yellow, green, blue) are the same four hues, in the same order, as the logo's letters. The pouch set is the second most-reviewed product (Kids Makeup Set with Personalised Pouch, 4.7 (137), ₹2,499, \"made for dress-up moments & creative play\"), and none of the 8 category leaders in the research offers personalisation.",
+    "hingeSources": [
+      "clients/mishmashnaturals/source/assets/originals/brand/logo-1.svg",
+      "clients/mishmashnaturals/source/assets/originals/brand/favicon-1.svg",
+      "clients/mishmashnaturals/source/assets/web/products/personalized-pouch-1.webp",
+      "clients/mishmashnaturals/source/assets/web/products/personalized-pouch-4.webp",
+      "clients/mishmashnaturals/source/content/products__personalized-pouch.md",
+      "clients/mishmashnaturals/source/content/products__mishmash-playsafe-makeup-combo-copy.md",
+      "clients/mishmashnaturals/source/content/pages__about-us.md",
+      "clients/mishmashnaturals/source/content/home.md",
+      "clients/mishmashnaturals/research/kids-beauty-care-references.md"
+    ],
+    "signatureMoment": "Out of the Pouch (home hero): under the H1 \"Kids Want To Play. Parents Want Safety.\" and the sub-line \"We make play-safe makeup for kids 3–14.\", the cream rainbow pouch sits on the brand's pastel staging sky with \"Your Kid's Name\" printed on it (the name prints itself once on a timer, letters puffing up like the pouch's own print, then nothing moves). Scroll runs the zip along the top seam, the four rainbow bands lift off the print and grow into an arch over the whole screen, and the five pieces (Strawberry and Vanilla Lip Gloss, Rosy Cheeks Blush, Golden Glow Eyeshadow, Coral Red Lip Balm) climb out of the pouch and land along the arch, each with a sticker naming its ingredients verbatim. The arch then folds down into a buy card that leads with the set the pouch belongs to: the Kids Makeup Set with Personalised Pouch ₹2,499 · ★ 4.7 (137) first, then Natural Radiance, the 5-piece kit without a pouch, ₹1,998 · ★ 4.9 (310), then \"Type their name ›\", which opens a sheet where the name prints live on the pouch. The two priced buttons, \"Shop the set with their name · ₹2,499\" and \"Or just the 5-piece kit · ₹1,998 ›\", stay docked through the whole moment. On desktop the arch spans the full 1440 width behind the text column, with stickers in the side spaces.",
+    "phoneVersion": "Built for 390 px first. The pouch is 300 px wide in the lower half of the first screen under the H1; the arch grows upwards, taller than wide (about 360 × 560 px), the phone's own axis; the pieces land bottom-left → up → crown → down → bottom-right with labels alternating sides at 17 px on cream capsules; a counter reads 1 / 5 to 5 / 5; the CTA pair stays docked at the bottom; about 140 svh of scroll, then the page carries on. Reduced motion shows the end frame: pieces lined up in front of the pouch, buy card open.",
+    "home": "Hero (owner decisions, 2026-11-21): the brand's line as the H1, \"Kids Want To Play. Parents Want Safety.\", the sub-line \"We make play-safe makeup for kids 3–14.\", the pouch, and the pouch set as the primary ask (\"Shop the set with their name · ₹2,499\", ★ 4.7 (137)) with Natural Radiance second (\"Or just the 5-piece kit · ₹1,998\", ★ 4.9 (310)). Then chapters are the pouch's four rainbow bands: 01 Play (red: pick what they'll play with + the kits rail), 02 Colour (yellow: where each colour comes from, ingredients verbatim, the swatch photo), 03 Safe (green: the brand's Problem / Real Need / Mishmash Way, Ayush, the three consultants), 04 Their name (blue: the pouch offers, gifting, Mishka and Kanika's story). Each chapter word inflates with scroll in Nunito \"Puff type\"; the page closes on \"Join 5,000+ Moms who chose gentle care for their kids\" and the pouch set's button, with the 5-piece kit as a text link.",
+    "catalogue": "Block by Block: the kits stack up on pastel blocks by piece count, 2 pieces ₹999 → 3 ₹1,399 → 4 ₹1,699 (Sunshine Glow vs Shimmery Glam: vanilla vs strawberry gloss) → 5 ₹1,998 / ₹1,999 (Natural Radiance vs Kids Magical) → 5 + their name pouch ₹2,499 → 6 ₹2,999, each rung with its verbatim contents, rating and Add. The H1, count, chip rail and the first two priced cards sit in the first phone screen.",
+    "product": "Name, verbatim rating, \"Made for Kids 3–12 yrs\", price, what's inside (2 lip glosses · blush · eyeshadow · lip balm), quantity, Add to bag · ₹1,998, Buy now and the policy line all inside the first phone screen, uncovered. Below it, Into the Pouch: the Natural Radiance pieces drop into the pouch, the zip closes and the name prints: \"Make it theirs\" with the pouch set ₹2,499 (₹501 more than the kit, ₹48 less than adding the ₹549 pouch separately) and the single pouch.",
+    "palette": "Cream #FFF7E6 page (logo cream) and canvas #F1E9D7 cards (the pouch fabric); the pouch rainbow #E25028 / #FAC91A / #5E8C38 / #1F308E as the chapter system; marigold #FFC64D bands (logo, live theme); cocoa #331414 text and buttons (logo outline, 15.8:1 on cream); navy #1F308E for the name and links; the pedestal pastels (pink #F4C6E8, lilac #E8CFEF, mint #C5E9D7, peach #F6D8BF, sky #AEE5FE, periwinkle #C6CFFE) as product grounds and the hero sky. Caprasimo (the live heading face) + Nunito variable.",
+    "risk": "The pouch and the five pieces must be cut out locally from six photos shot in different light (the printed placeholder name painted out, the zip pull separated); the cloud cannot see the gitignored originals, so they are committed first. The rainbow arcs must be traced exactly over the printed ones or the lift-off frame breaks. The hero object is the ₹2,499 pouch set while the strongest proof is the ₹1,998 kit, so the page must never imply that Natural Radiance comes with a pouch. Personalisation is UI only in the preview (the live store confirms the name by phone); the name stays in the session and never enters analytics.",
+    "recommended": true,
+    "heroImage": "clients/mishmashnaturals/source/assets/web/products/personalized-pouch-1.webp"
+  },
+  {
+    "id": "B",
+    "name": "Pantry to Palette",
+    "oneLine": "Every Mishmash colour starts in the kitchen: scroll drops each real ingredient into its piece and the piece fills with its colour, so a parent sees what goes on their child's face before they buy.",
+    "hinge": "The product FAQ: \"We use only natural and food-grade colors! Just like colorful cakes, we use edible tints, food-grade mica, and natural powders. For example, our beetroot shade comes from real dehydrated beetroot powder. Our eyeshadows use the same food-grade mica used for cupcake decorations.\" Every piece has its own ingredient list (Blush: Beetroot Extract…; Lip Gloss: Cocoa Butter, Tomato Seed Oil, Strawberry Oil…), the glosses are shaped like ice lollies, the home page has \"Produced with Natural Ingredients & Food-grade Colors\", and the brand's own \"What's Inside\" photos stage each piece with its fruit.",
+    "hingeSources": [
+      "clients/mishmashnaturals/source/content/products__natural-radiance-ritual-complete-kids-face-care-combo.md",
+      "clients/mishmashnaturals/source/content/home.md",
+      "clients/mishmashnaturals/source/assets/web/products/natural-radiance-ritual-complete-kids-face-care-combo-11.webp",
+      "clients/mishmashnaturals/source/assets/web/products/natural-radiance-ritual-complete-kids-face-care-combo-19.webp",
+      "clients/mishmashnaturals/source/assets/web/products/strawberry-lip-gloss-1.webp"
+    ],
+    "signatureMoment": "The Fill (home hero): five real ingredients (beetroot, strawberry, tomato, cocoa butter, sunflower) hover large over the five pieces on a cream \"kitchen\" ground. Scroll drops each ingredient into its piece in turn; the piece fills with its colour from the bottom up while a recipe line sets beside it (\"Beetroot Extract → Rosy Cheeks Blush\"). It ends on the five full pieces in a row, \"Just like colorful cakes, we use edible tints.\" and the price. On desktop the ingredients sit in a wide arc above a row of pedestals.",
+    "phoneVersion": "Ingredients in a two-row cluster in the top half, the pieces on pastel blocks in a row at the bottom; one drop per ~25 svh (about 130 svh in all); the recipe line in the middle band at 17 px; the buy pair docked at the bottom.",
+    "home": "Chapters by ingredient (Beetroot · Strawberry · Cocoa · Gold mica), each with the pieces it colours and their prices; the safety chapter quotes the ingestion FAQ verbatim.",
+    "catalogue": "Filter by colour source, with each card showing its main ingredient.",
+    "product": "The same first-screen buy block as A; below it, each piece beside its ingredient photo.",
+    "palette": "Cream kitchen ground, cocoa type, each ingredient's colour as its chapter accent (beetroot pink, strawberry red, cocoa brown, gold), marigold for buttons and bands.",
+    "risk": "About ten ingredient cut-outs from composite photos with baked-in text and mixed light; \"filling\" a piece means drawing colour over a photo, which can look fake. A food frame can be misread as \"kids may eat it\" (only the verbatim \"Edible-safe ingredients\" may carry it), and mica and iron oxides are not food, so \"every colour comes from nature\" (printed only inside one image) must not be said. Ingredient chapters are the category's most common move (Truekind, Hungry Tiger, Palmo), so it is less ownable.",
+    "recommended": false,
+    "heroImage": "clients/mishmashnaturals/source/assets/web/products/natural-radiance-ritual-complete-kids-face-care-combo-11.webp"
+  },
+  {
+    "id": "C",
+    "name": "Play Side, Safe Side",
+    "oneLine": "Every piece has two faces, the play side kids reach for and the label side parents read: scroll turns the whole kit over so both get their answer.",
+    "hinge": "The brand's own two-sentence frame on home, \"Kids Want To Play. Parents Want Safety.\", with \"Kids Don't Need 'Performance Makeup.' They Need Play-Safe Makeup.\" (5 Reasons Why), the products' play faces (ice-lolly glosses, compacts printed with the mark and sparkles) against their verbatim ingredient lists, and the parent questions the brand prints on its own photos (\"Is this actually safe for my child?\", \"Will it wash off easily?\").",
+    "hingeSources": [
+      "clients/mishmashnaturals/source/content/home.md",
+      "clients/mishmashnaturals/source/content/pages__5-reasons-why.md",
+      "clients/mishmashnaturals/source/content/products__natural-radiance-ritual-complete-kids-face-care-combo.md",
+      "clients/mishmashnaturals/source/assets/web/products/natural-radiance-ritual-complete-kids-face-care-combo-1.webp",
+      "clients/mishmashnaturals/source/assets/web/products/natural-radiance-ritual-complete-kids-face-care-combo-6.webp"
+    ],
+    "signatureMoment": "Turn It Over (home hero): the five pieces stand large on pastel blocks, play faces forward, under \"Kids Want To Play.\" Scroll turns them over one after another like cards; each back is a cream label card with the piece's ingredients verbatim and one safety line. As the last one turns, \"Parents Want Safety.\" sets in, then the kit turns halfway back so both faces show above the buy card. On desktop the five stand in one row across the screen.",
+    "phoneVersion": "Five pieces in a 2-3 grid filling the screen; each turn takes ~20 svh; label text at 17 px; the buy pair docked at the bottom.",
+    "home": "Alternating Play and Safe bands: kits and colours, then ingredients, Ayush and the consultants.",
+    "catalogue": "A \"label view\" toggle that turns every card over to its ingredients.",
+    "product": "The same first-screen buy block as A; the four verbatim tiles turn over to their detail.",
+    "palette": "Marigold play side, cream and mint label side, cocoa text, rainbow accents.",
+    "risk": "A two-sided binary sits in the family of concepts already taken (KK's two skies, Underneat's nine to nine, MidNight Angels' sleep to slay). Five small cards turning is a modest area and can read as a gimmick. No back-of-pack photos exist, so every back is a designed text card. It sets play against safety when the brand's point is one kit that gives both, and turning cards are hard to read in motion.",
+    "recommended": false,
+    "heroImage": "clients/mishmashnaturals/source/assets/web/products/natural-radiance-ritual-complete-kids-face-care-combo-1.webp"
+  }
+]

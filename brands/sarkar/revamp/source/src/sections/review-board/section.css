@@ -1,0 +1,68 @@
+/* Review board: four distributions in board cells, then three verbatim reviews. */
+.rev { padding-block: var(--section-y); }
+.rev__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+.rev__grid { display: grid; grid-template-columns: 1fr; list-style: none; padding: 0; border: 1px solid var(--line); }
+.rev__cell { padding: var(--s-5) var(--s-4); display: grid; gap: var(--s-4); border-top: 1px solid var(--line); }
+.rev__cell:first-child { border-top: 0; }
+.rev__cell:nth-child(even) { background: var(--stone); }
+.rev__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); min-height: 20px; }
+.rev__count { white-space: nowrap; line-height: 20px; }
+.rev__avg { margin-left: .6em; padding-left: .6em; border-left: 1px solid var(--line); font-size: 10px; line-height: 1; color: var(--rule-ink); }
+.rev__name { font: 600 18px/1.1 var(--display); text-transform: uppercase; }
+.rev__name a:hover, .rev__name a:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.rev__bars { display: grid; gap: 6px; margin: 0; }
+.rev__row { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: var(--s-2); }
+.rev__row dt { font: 400 11px/1 var(--mono); color: var(--ink-soft); }
+.rev__row dd { margin: 0; display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: var(--s-3); }
+.rev__n { font: 400 11px/1 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.rev__pct { color: var(--rule-ink); }
+.cmeter { display: block; height: 8px; background: color-mix(in oklab, var(--ink) 9%, transparent); overflow: hidden; }
+.cmeter i { display: block; height: 100%; width: 100%; background: var(--piece); transform-origin: 0 50%; transform: scaleX(0); }
+.cmeter.is-filled i { transform: scaleX(var(--v)); transition: transform 1100ms var(--ease-out); }
+.cmeter.no-anim i { transition: none; }
+
+.rev__quotes { display: grid; gap: 2px; list-style: none; padding: 0; margin-top: var(--s-6); }
+.rev__quotes li { background: var(--ebony); color: var(--ivory); padding: var(--s-5); }
+.rev__quotes blockquote { margin: 0; font: 400 var(--fs-lg)/1.45 var(--body); }
+.rev__quotes figcaption { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); font: 400 11px/1.3 var(--mono); letter-spacing: .06em; color: #B9B2AD; }
+.rev__on { display: inline-flex; align-items: center; gap: 6px; }
+.rev__on .pdot { background: var(--piece-lit); }
+
+@media (min-width: 768px) {
+  .rev__grid { grid-template-columns: 1fr 1fr; }
+  .rev__cell:nth-child(2) { border-top: 0; }
+  .rev__cell:nth-child(even) { border-left: 1px solid var(--line); }
+  .rev__cell:nth-child(2), .rev__cell:nth-child(3) { background: var(--stone); }
+  .rev__cell:nth-child(4) { background: none; }
+  .rev__quotes { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1200px) {
+  .rev__grid { grid-template-columns: repeat(4, 1fr); }
+  .rev__cell { border-top: 0; border-left: 1px solid var(--line); }
+  .rev__cell:first-child { border-left: 0; }
+  .rev__cell:nth-child(n) { background: none; }
+  .rev__cell:nth-child(even) { background: var(--stone); }
+}
+
+/* Sell-plan pass: ≤ 1.2 screens at 390 px. Same cells and bars, 2 × 2 on phones, quotes tighter. */
+.rev { padding-block: clamp(28px, 5vw, 80px); }
+.rev__head { gap: var(--s-2); margin-bottom: var(--s-4); }
+@media (max-width: 767px) {
+  .rev__grid { grid-template-columns: 1fr 1fr; }
+  .rev__cell { padding: 12px 10px; gap: 8px; border-top: 0; border-left: 1px solid var(--line); }
+  .rev__cell:nth-child(odd) { border-left: 0; }
+  .rev__cell:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .rev__cell:nth-child(2), .rev__cell:nth-child(3) { background: var(--stone); }
+  .rev__cell:nth-child(4) { background: none; }
+  .rev__top { flex-wrap: wrap; gap: 2px 6px; }
+  .rev__name { font-size: 14px; }
+  .rev__count { font-size: 10px; }
+  .rev__bars { gap: 4px; }
+  .rev__row { grid-template-columns: 22px 1fr; gap: 4px; }
+  .rev__row dd { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  .rev__row dt, .rev__n { font-size: 10px; }
+  .rev__quotes { margin-top: var(--s-4); }
+  .rev__quotes li { padding: 12px var(--s-4); }
+  .rev__quotes blockquote { font-size: 14px; line-height: 1.4; }
+  .rev__quotes figcaption { margin-top: 8px; }
+}

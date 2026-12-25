@@ -1,0 +1,526 @@
+{
+  "page": "/?scrub=raw",
+  "url": "http://localhost:4327/?scrub=raw",
+  "date": "2026-11-05T22:45:26.571Z",
+  "throttle": 4,
+  "pass": true,
+  "ratio": 1.71,
+  "checks": [
+    {
+      "check": "no section loses its motion on the phone",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "phone motion ≥ 60 % of desktop",
+      "ok": true,
+      "detail": "ratio 1.71"
+    },
+    {
+      "check": "smooth on a 4× slower phone (≤ 10 % frames > 50 ms)",
+      "ok": true,
+      "detail": "0 % long frames, p95 33 ms"
+    },
+    {
+      "check": "layout stable on load (CLS ≤ 0.1, both widths)",
+      "ok": true,
+      "detail": "desktop 0.000, phone 0.000"
+    },
+    {
+      "check": "no horizontal scroll",
+      "ok": true,
+      "detail": "desktop 0px, phone 0px"
+    },
+    {
+      "check": "reduced motion: nothing left invisible",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "sections": [
+    {
+      "section": "think",
+      "desktop": 1391,
+      "phone": 1521,
+      "desktopVisual": 0.0118,
+      "phoneVisual": 0.0069
+    },
+    {
+      "section": "share",
+      "desktop": 1181,
+      "phone": 1164,
+      "desktopVisual": 0.2444,
+      "phoneVisual": 0.4138
+    },
+    {
+      "section": "learn",
+      "desktop": 582,
+      "phone": 472,
+      "desktopVisual": 0.0002,
+      "phoneVisual": 0.0098
+    },
+    {
+      "section": "build",
+      "desktop": 414,
+      "phone": 789,
+      "desktopVisual": 0.0625,
+      "phoneVisual": 0.1571
+    },
+    {
+      "section": "contact",
+      "desktop": 406,
+      "phone": 406,
+      "desktopVisual": 0.0502,
+      "phoneVisual": 0.0792
+    },
+    {
+      "section": "open",
+      "desktop": 335,
+      "phone": 212,
+      "desktopVisual": 0.0888,
+      "phoneVisual": 0.1002
+    },
+    {
+      "section": "beyond",
+      "desktop": 300,
+      "phone": 226,
+      "desktopVisual": 0,
+      "phoneVisual": 0.0037
+    },
+    {
+      "section": "page",
+      "desktop": 56,
+      "phone": 17,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "crail",
+      "desktop": 30,
+      "phone": 292,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "hdr",
+      "desktop": 17,
+      "phone": 18,
+      "desktopVisual": 0,
+      "phoneVisual": 0
+    },
+    {
+      "section": "proof",
+      "desktop": 15,
+      "phone": 9,
+      "desktopVisual": 0.061,
+      "phoneVisual": 0.0988
+    }
+  ],
+  "desktop": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "think": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 978,
+        "visual": 0,
+        "perSection": {
+          "think": 0
+        },
+        "hits": {
+          "think": 74,
+          "crail": 1,
+          "hdr": 5,
+          "page": 4
+        }
+      },
+      {
+        "step": 2,
+        "y": 1956,
+        "visual": 0.0075,
+        "perSection": {
+          "think": 0.0118,
+          "build": 0
+        },
+        "hits": {
+          "think": 846,
+          "page": 5,
+          "crail": 1,
+          "hdr": 2,
+          "learn": 83
+        }
+      },
+      {
+        "step": 3,
+        "y": 2933,
+        "visual": 0.0385,
+        "perSection": {
+          "build": 0.0625,
+          "learn": 0
+        },
+        "hits": {
+          "page": 4,
+          "crail": 4,
+          "hdr": 2,
+          "think": 20,
+          "build": 401
+        }
+      },
+      {
+        "step": 4,
+        "y": 3911,
+        "visual": 0.0002,
+        "perSection": {
+          "learn": 0.0002
+        },
+        "hits": {
+          "build": 13,
+          "page": 5,
+          "crail": 4,
+          "learn": 88,
+          "hdr": 1
+        }
+      },
+      {
+        "step": 5,
+        "y": 4889,
+        "visual": 0,
+        "perSection": {
+          "learn": 0
+        },
+        "hits": {
+          "crail": 1,
+          "learn": 192,
+          "page": 4
+        }
+      },
+      {
+        "step": 6,
+        "y": 5867,
+        "visual": 0.2444,
+        "perSection": {
+          "share": 0.2444
+        },
+        "hits": {
+          "page": 5,
+          "crail": 4,
+          "learn": 33,
+          "hdr": 1,
+          "share": 436
+        }
+      },
+      {
+        "step": 7,
+        "y": 6844,
+        "visual": 0.1962,
+        "perSection": {
+          "share": 0.1962
+        },
+        "hits": {
+          "crail": 1,
+          "page": 8,
+          "beyond": 36,
+          "think": 451,
+          "learn": 186,
+          "hdr": 3,
+          "share": 745
+        }
+      },
+      {
+        "step": 8,
+        "y": 7822,
+        "visual": 0.0785,
+        "perSection": {
+          "share": 0,
+          "open": 0.0888
+        },
+        "hits": {
+          "page": 3,
+          "crail": 4,
+          "hdr": 1,
+          "open": 335
+        }
+      },
+      {
+        "step": 9,
+        "y": 8800,
+        "visual": 0,
+        "perSection": {
+          "open": 0,
+          "beyond": 0
+        },
+        "hits": {
+          "page": 5,
+          "crail": 4,
+          "hdr": 1,
+          "beyond": 73
+        }
+      },
+      {
+        "step": 10,
+        "y": 9778,
+        "visual": 0,
+        "perSection": {
+          "beyond": 0
+        },
+        "hits": {
+          "crail": 1,
+          "beyond": 118,
+          "page": 4
+        }
+      },
+      {
+        "step": 11,
+        "y": 10755,
+        "visual": 0.055,
+        "perSection": {
+          "proof": 0.061,
+          "contact": 0.0502
+        },
+        "hits": {
+          "page": 5,
+          "crail": 4,
+          "beyond": 72,
+          "hdr": 1,
+          "proof": 15,
+          "contact": 389
+        }
+      },
+      {
+        "step": 12,
+        "y": 11733,
+        "visual": 0,
+        "perSection": {
+          "contact": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "crail": 1,
+          "page": 4,
+          "contact": 17,
+          "beyond": 1
+        }
+      }
+    ],
+    "run": {
+      "n": 200,
+      "long": 0,
+      "p95": 16.700000000000728,
+      "longTasks": 1,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "phone": {
+    "stops": [
+      {
+        "step": 0,
+        "y": 0,
+        "visual": 0,
+        "perSection": {
+          "hdr": 0,
+          "think": 0
+        },
+        "hits": {}
+      },
+      {
+        "step": 1,
+        "y": 938,
+        "visual": 0.0005,
+        "perSection": {
+          "think": 0.0005
+        },
+        "hits": {
+          "think": 74,
+          "crail": 1,
+          "hdr": 5
+        }
+      },
+      {
+        "step": 2,
+        "y": 1877,
+        "visual": 0.0054,
+        "perSection": {
+          "think": 0.0069,
+          "build": 0
+        },
+        "hits": {
+          "think": 933,
+          "page": 3,
+          "crail": 1,
+          "hdr": 2,
+          "learn": 10
+        }
+      },
+      {
+        "step": 3,
+        "y": 2815,
+        "visual": 0.1533,
+        "perSection": {
+          "build": 0.1571
+        },
+        "hits": {
+          "page": 2,
+          "crail": 42,
+          "hdr": 2,
+          "think": 13,
+          "build": 765
+        }
+      },
+      {
+        "step": 4,
+        "y": 3753,
+        "visual": 0.0095,
+        "perSection": {
+          "learn": 0.0098
+        },
+        "hits": {
+          "learn": 332,
+          "page": 2,
+          "crail": 46,
+          "hdr": 2,
+          "build": 24
+        }
+      },
+      {
+        "step": 5,
+        "y": 4691,
+        "visual": 0.4138,
+        "perSection": {
+          "share": 0.4138
+        },
+        "hits": {
+          "page": 1,
+          "crail": 50,
+          "hdr": 1,
+          "learn": 116,
+          "share": 430
+        }
+      },
+      {
+        "step": 6,
+        "y": 5630,
+        "visual": 0.2969,
+        "perSection": {
+          "share": 0.2969
+        },
+        "hits": {
+          "crail": 1,
+          "learn": 14,
+          "beyond": 36,
+          "think": 501,
+          "page": 6,
+          "hdr": 3,
+          "share": 424
+        }
+      },
+      {
+        "step": 7,
+        "y": 6568,
+        "visual": 0.0914,
+        "perSection": {
+          "share": 0.0694,
+          "open": 0.1002
+        },
+        "hits": {
+          "page": 1,
+          "crail": 46,
+          "hdr": 1,
+          "share": 310,
+          "open": 212
+        }
+      },
+      {
+        "step": 8,
+        "y": 7506,
+        "visual": 0.0035,
+        "perSection": {
+          "open": 0,
+          "beyond": 0.0037
+        },
+        "hits": {
+          "page": 1,
+          "crail": 52,
+          "hdr": 1,
+          "beyond": 72
+        }
+      },
+      {
+        "step": 9,
+        "y": 8444,
+        "visual": 0.0001,
+        "perSection": {
+          "beyond": 0.0001,
+          "proof": 0
+        },
+        "hits": {
+          "crail": 1,
+          "beyond": 117
+        }
+      },
+      {
+        "step": 10,
+        "y": 9383,
+        "visual": 0.0847,
+        "perSection": {
+          "proof": 0.0988,
+          "contact": 0.0792
+        },
+        "hits": {
+          "page": 1,
+          "crail": 50,
+          "hdr": 1,
+          "beyond": 1,
+          "proof": 9,
+          "contact": 389
+        }
+      },
+      {
+        "step": 11,
+        "y": 10321,
+        "visual": 0,
+        "perSection": {
+          "contact": 0,
+          "ftr": 0
+        },
+        "hits": {
+          "contact": 17,
+          "crail": 1
+        }
+      },
+      {
+        "step": 12,
+        "y": 11259,
+        "visual": 0,
+        "perSection": {
+          "ftr": 0
+        },
+        "hits": {
+          "crail": 1
+        }
+      }
+    ],
+    "run": {
+      "n": 226,
+      "long": 0,
+      "p95": 33.29999999999927,
+      "longTasks": 9,
+      "overflow": 0,
+      "cls": 0
+    }
+  },
+  "reducedMotionHidden": []
+}

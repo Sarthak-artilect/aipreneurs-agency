@@ -1,0 +1,434 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://midnightangelsbypc.com/products/pretty-gangsta-tshirt-pjs-by-pc",
+  "mode": "live",
+  "category": "apparel-fashion",
+  "storeType": "wide-catalogue",
+  "date": "2026-11-26T13:57:38.576Z",
+  "gates": {
+    "buyInFirstScreen": true,
+    "priceInFirstScreen": true,
+    "maxPinnedScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.9 s (limit 1.5 s): \"Pretty Gangsta - Tshirt PJs by PC\"",
+      "value": 852,
+      "limit": 1500
+    },
+    {
+      "id": "price in the first screen",
+      "ok": true,
+      "text": "price Rs.1,799 at 782 px",
+      "value": null,
+      "limit": null
+    },
+    {
+      "id": "buy button in the first screen",
+      "ok": false,
+      "text": "first buy button 1.4 screens down",
+      "value": 1.4,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "16 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 12.8,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 852,
+      "ctaMs": 852,
+      "imageMs": 852,
+      "headline": "Pretty Gangsta - Tshirt PJs by PC",
+      "cta": "SKIP TO CONTENT"
+    },
+    "firstProduct": {
+      "screens": 1,
+      "name": "Pretty Gangsta - Tshirt PJs by PC",
+      "price": "Rs.1,799",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 1.4,
+      "text": "Add to cart"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 1,
+      "first5": 7,
+      "total": 16,
+      "withQuickAdd": 1
+    },
+    "choice": {
+      "second": 3.4,
+      "fourth": 3.8
+    },
+    "images": {
+      "judged": 16,
+      "onTime": 16,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 0,
+      "railHidden": 0
+    },
+    "sellingShare": 64,
+    "readyMs": 852,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 2,
+      "from": 9,
+      "to": 11,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 2,
+      "from": 9,
+      "to": 11,
+      "bar": null,
+      "shopButtons": 0
+    },
+    "stickyBuyBar": false,
+    "pinnedScreens": 0,
+    "stickyBar": null,
+    "firstScreen": {
+      "h1": null,
+      "price": {
+        "text": "Rs.1,799",
+        "top": 782,
+        "h": 29
+      },
+      "buy": null,
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": [
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')",
+      "Failed to fetch",
+      "Cannot set properties of null (setting 'innerText')",
+      "Cannot set properties of null (setting 'innerText')"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 1,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 0,
+      "buys": 2,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 3,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 1,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 3,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 4,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 2,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 19,
+      "scrollY": 8018,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 20,
+      "scrollY": 8440,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 21,
+      "scrollY": 8862,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 22,
+      "scrollY": 9284,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 23,
+      "scrollY": 9706,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 24,
+      "scrollY": 9966,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

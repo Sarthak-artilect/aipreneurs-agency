@@ -1,0 +1,45 @@
+{
+  "slug": "silwer",
+  "name": "Silwer",
+  "liveOrigin": "https://silwer.in",
+  "currency": "INR",
+  "locale": "en-IN",
+  "research": "clients/silwer/research/footwear-walking-references.md",
+  "pages": {
+    "home": {
+      "html": "index.html",
+      "route": "/",
+      "live": "/"
+    },
+    "collection": {
+      "html": "collections/all/index.html",
+      "route": "/collections/all/",
+      "live": "/collections/all"
+    },
+    "product": {
+      "html": "products/silwer-active-ink-blue/index.html",
+      "route": "/products/silwer-active-ink-blue/",
+      "live": "/products/silwer-active-ink-blue"
+    },
+    "product-ice-blue": {
+      "html": "products/silwer-active-ice-blue/index.html",
+      "route": "/products/silwer-active-ice-blue/",
+      "live": "/products/silwer-active-ice-blue"
+    },
+    "product-lime-white": {
+      "html": "products/silwer-active-lime-white/index.html",
+      "route": "/products/silwer-active-lime-white/",
+      "live": "/products/silwer-active-lime-white"
+    },
+    "product-castle-grey": {
+      "html": "products/silwer-ease-castle-grey/index.html",
+      "route": "/products/silwer-ease-castle-grey/",
+      "live": "/products/silwer-ease-castle-grey"
+    },
+    "product-kohl-black": {
+      "html": "products/silwer-ease-kohl-black/index.html",
+      "route": "/products/silwer-ease-kohl-black/",
+      "live": "/products/silwer-ease-kohl-black"
+    }
+  }
+}

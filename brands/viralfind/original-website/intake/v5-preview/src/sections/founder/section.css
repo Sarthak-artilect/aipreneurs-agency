@@ -1,0 +1,38 @@
+.fo { padding: 56px 0; overflow: clip; }
+.fo__in { display: grid; gap: 24px; }
+.fo__copy { display: grid; gap: 14px; }
+.pb__index { display: grid; gap: 8px; margin: 4px 0 0; padding: 0; }
+.pb__index details { border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--shadow-card); }
+.pb__index summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; }
+.pb__index summary::-webkit-details-marker { display: none; }
+.pb__n { font-size: 12px; font-weight: 700; color: var(--brand); }
+.pb__index summary i { margin-left: auto; width: 10px; height: 10px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg); transition: transform var(--t-fast); }
+.pb__index details[open] summary i { transform: rotate(-135deg); }
+.pb__index details ol { margin: 0; padding: 0 16px 14px 46px; display: grid; gap: 5px; font-size: 14px; color: var(--ink-soft); }
+.pb__status { font-size: 13px; color: var(--ink-soft); }
+/* The navy playbook card */
+.desk { position: relative; align-self: start; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-float); }
+.desk[data-ground="stage"] { background: var(--frame); }
+.desk__in { position: relative; z-index: 1; display: grid; gap: 10px; padding: 24px; }
+.desk__h { font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; letter-spacing: -.045em; line-height: 1.06; text-wrap: balance; }
+.desk__h b { color: var(--brand-lit); font-weight: inherit; }
+.desk__with { font-size: 13px; color: var(--dark-soft); }
+.desk__who { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; margin-top: 8px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .14); }
+.desk__cover { width: 84px; height: 84px; object-fit: cover; border-radius: 14px; }
+.desk__name { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.desk__role { font-size: 13px; color: var(--dark-soft); }
+.desk__bio { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--dark-soft); }
+.desk__quote { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.desk__quote span { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-lit); }
+.desk__act { margin-top: 6px; }
+.desk__act .btn { width: 100%; }
+@media (min-width: 600px) { .desk__act .btn { width: auto; } }
+html.motion-ok .desk { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+html.motion-ok .desk.is-on { opacity: 1; transform: none; }
+@media (min-width: 900px) {
+  .fo { padding: var(--section-y) 0; }
+  .fo__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .desk__in { padding: 32px; gap: 12px; }
+  .desk__who { grid-template-columns: 110px minmax(0, 1fr); gap: 18px; }
+  .desk__cover { width: 110px; height: 110px; }
+}

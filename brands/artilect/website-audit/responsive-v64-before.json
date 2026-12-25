@@ -1,0 +1,4403 @@
+[
+ {
+  "size": "360×780",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12659,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 466,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 11232,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 11232,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "324×16",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 11700,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 11879,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "360×780",
+  "group": "phone",
+  "mode": "live",
+  "docH": 14881,
+  "stops": 32,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 466,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 11232,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 11232,
+    "n": 1
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "324×16",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 14040,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 14101,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 14101,
+    "n": 5
+   }
+  ]
+ },
+ {
+  "size": "375×667",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12541,
+  "stops": 31,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 384,
+   "copyBottom": 267,
+   "filmTop": 283
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 11200,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 11200,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "339×16",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 11600,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 11874,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 11874,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 11874,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "375×667",
+  "group": "phone",
+  "mode": "live",
+  "docH": 14371,
+  "stops": 36,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 384,
+   "copyBottom": 267,
+   "filmTop": 283
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 10800,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 10800,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "339×16",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 13600,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 13704,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 13704,
+    "n": 5
+   },
+   {
+    "type": "pinned-under-dock",
+    "key": "gt list",
+    "detail": "list bottom 598 vs dock 597 (254px frame)",
+    "at": "thread p0.62",
+    "n": 2
+   },
+   {
+    "type": "pinned-under-dock",
+    "key": "span.plate__no “02”",
+    "detail": "text 513…610 vs dock 597",
+    "at": "plate 2",
+    "n": 1
+   },
+   {
+    "type": "pinned-under-dock",
+    "key": "span.plate__tag “Built”",
+    "detail": "text 596…609 vs dock 597",
+    "at": "plate 2",
+    "n": 2
+   },
+   {
+    "type": "pinned-under-dock",
+    "key": "span.plate__no “03”",
+    "detail": "text 514…611 vs dock 597",
+    "at": "plate 3",
+    "n": 1
+   },
+   {
+    "type": "pinned-under-dock",
+    "key": "span.plate__no “04”",
+    "detail": "text 511…608 vs dock 597",
+    "at": "plate 4",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "390×844",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12825,
+  "stops": 25,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 530,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 11638,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 11638,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "354×16",
+    "at": 11638,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11638,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11638,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 11981,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 11981,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 11981,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 11981,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 11981,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 11981,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 11981,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 11981,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "390×844",
+  "group": "phone",
+  "mode": "live",
+  "docH": 15255,
+  "stops": 30,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 530,
+   "copyBottom": 298,
+   "filmTop": 314
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 11638,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 11638,
+    "n": 1
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "354×16",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 14168,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 14411,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 14411,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 14411,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 14411,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 14411,
+    "n": 5
+   }
+  ]
+ },
+ {
+  "size": "414×896",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12838,
+  "stops": 24,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 604,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 11298,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 11298,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "378×16",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 11836,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 11942,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "414×896",
+  "group": "phone",
+  "mode": "live",
+  "docH": 15438,
+  "stops": 29,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 604,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 11836,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 11836,
+    "n": 1
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "378×16",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 14526,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 14542,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 14542,
+    "n": 5
+   }
+  ]
+ },
+ {
+  "size": "430×932",
+  "group": "phone",
+  "mode": "reduced",
+  "docH": 12916,
+  "stops": 23,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 640,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "394×16",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 11739,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 11984,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 11984,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 11984,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "430×932",
+  "group": "phone",
+  "mode": "live",
+  "docH": 15633,
+  "stops": 28,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 640,
+   "copyBottom": 276,
+   "filmTop": 292
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 11739,
+    "n": 2
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 11739,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a.footer__logo “”",
+    "detail": "394×16",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 14534,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "211×40",
+    "at": 14701,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "211×40",
+    "at": 14701,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 14701,
+    "n": 5
+   }
+  ]
+ },
+ {
+  "size": "768×1024",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 13547,
+  "stops": 22,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 716,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 5526,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 6140,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 7368,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 7982,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 9210,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 12523,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 12523,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 12523,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 12523,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "768×1024",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 16695,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 716,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 8596,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 9210,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 10438,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 11052,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 12280,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 12894,
+    "n": 2
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 12894,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 15350,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 15350,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 15350,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 15671,
+    "n": 5
+   },
+   {
+    "type": "walk-label-overlap",
+    "key": "Submittal Review × Live snag register",
+    "detail": "at progress 0.56",
+    "at": "walk p0.56",
+    "n": 2
+   },
+   {
+    "type": "walk-label-outside",
+    "key": "Live snag register",
+    "detail": "at progress 0.56",
+    "at": "walk p0.56",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "820×1180",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 14443,
+  "stops": 20,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 872,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 5664,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 6372,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 7788,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 8496,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 9912,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 13263,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 13263,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "820×1180",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 18146,
+  "stops": 25,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 872,
+   "copyBottom": 292,
+   "filmTop": 308
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 9204,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 11328,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 13452,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 14160,
+    "n": 2
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 14160,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 16966,
+    "n": 5
+   },
+   {
+    "type": "walk-label-outside",
+    "key": "Live snag register",
+    "detail": "at progress 0.56",
+    "at": "walk p0.56",
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": "plate 2",
+    "n": 1
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": "plate 4",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "1024×768",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 12302,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 423,
+   "copyBottom": 311,
+   "filmTop": 345
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 5071,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 5993,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 6454,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 7376,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 7837,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "119×40",
+    "at": 11064,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 11064,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 11525,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 11525,
+    "n": 3
+   }
+  ]
+ },
+ {
+  "size": "1024×768",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 14647,
+  "stops": 32,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 423,
+   "copyBottom": 311,
+   "filmTop": 345
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 7376,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 8298,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 8759,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 9681,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 10142,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 11064,
+    "n": 2
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 11064,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 13830,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 13830,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 13830,
+    "n": 6
+   },
+   {
+    "type": "walk-label-outside",
+    "key": "Live snag register",
+    "detail": "at progress 0.56",
+    "at": "walk p0.56",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "1024×1366",
+  "group": "tablet",
+  "mode": "reduced",
+  "docH": 15503,
+  "stops": 19,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 1057,
+   "copyBottom": 293,
+   "filmTop": 309
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 5740,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 7380,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 8200,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 9840,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 10660,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "119×40",
+    "at": 13940,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 13940,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 13940,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 13940,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 13940,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 13940,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 13940,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 13940,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 13940,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 14137,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 14137,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 14137,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "1024×1366",
+  "group": "tablet",
+  "mode": "live",
+  "docH": 19944,
+  "stops": 24,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 1057,
+   "copyBottom": 293,
+   "filmTop": 309
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 11480,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 13940,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 15580,
+    "n": 2
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 16400,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 16400,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 18578,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 18578,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 18578,
+    "n": 5
+   },
+   {
+    "type": "walk-label-outside",
+    "key": "Live snag register",
+    "detail": "at progress 0.56",
+    "at": "walk p0.56",
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": "plate 1",
+    "n": 1
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": "plate 3",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "1280×720",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 12536,
+  "stops": 29,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 370,
+   "copyBottom": 316,
+   "filmTop": 350
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 5616,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 6048,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 6912,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 7344,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 8208,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "119×40",
+    "at": 11232,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 11232,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 11664,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 11816,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 11816,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "1280×720",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 14733,
+  "stops": 34,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 370,
+   "copyBottom": 316,
+   "filmTop": 350
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 7776,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 8208,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 9072,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 9504,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 10368,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 11232,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 11232,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 13824,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 13824,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 13824,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 13824,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 13824,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 13824,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 13824,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 13824,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 13824,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 14013,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 14013,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 14013,
+    "n": 5
+   }
+  ]
+ },
+ {
+  "size": "1366×768",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 13053,
+  "stops": 28,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 421,
+   "copyBottom": 313,
+   "filmTop": 347
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 5993,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 6454,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 6915,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 7837,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 8298,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "119×40",
+    "at": 11986,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 11986,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 11986,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 11986,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 12285,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 12285,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 12285,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 12285,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 12285,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 12285,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 12285,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 12285,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "1366×768",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 15383,
+  "stops": 33,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 421,
+   "copyBottom": 313,
+   "filmTop": 347
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 8759,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 10142,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 10603,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 11986,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 11986,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 14291,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 14291,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 14291,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 14615,
+    "n": 10
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 14615,
+    "n": 5
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": "plate 1",
+    "n": 1
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": "plate 3",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "1440×900",
+  "group": "desktop",
+  "mode": "reduced",
+  "findings": [
+   {
+    "type": "script-error",
+    "key": "page.screenshot: Timeout 30000ms exceeded.",
+    "detail": "",
+    "at": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "1440×900",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 16771,
+  "stops": 31,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 527,
+   "copyBottom": 339,
+   "filmTop": 373
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 8640,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 9720,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 10260,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 11880,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 12960,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 12960,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 15660,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 15660,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 15660,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 15660,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 15660,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 15660,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 15660,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 15660,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 15660,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 15871,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 15871,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 15871,
+    "n": 5
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": "plate 4",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "1536×864",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 14057,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 484,
+   "copyBottom": 347,
+   "filmTop": 380
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 6216,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 7252,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 7770,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 8288,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 9324,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "119×40",
+    "at": 12950,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 12950,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 12950,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 12950,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 12950,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 12950,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 12950,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 12950,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 13193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 13193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 13193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 13193,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "1536×864",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 16656,
+  "stops": 32,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.43
+  },
+  "hero": {
+   "strip": 483,
+   "copyBottom": 347,
+   "filmTop": 381
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 8806,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 10360,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 10878,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 11914,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 12950,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 12950,
+    "n": 7
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 15540,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 15540,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 15540,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 15540,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 15540,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 15540,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 15540,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 15540,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 15792,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 15792,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 15792,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 15792,
+    "n": 5
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": "plate 2",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "1920×1080",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 16273,
+  "stops": 25,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 612,
+   "copyBottom": 434,
+   "filmTop": 468
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 7128,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 8424,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 9072,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 10368,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 11016,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "119×40",
+    "at": 14904,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 14904,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 14904,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 14904,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 14904,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 14904,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 15193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 15193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 15193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 15193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 15193,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 15193,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "1920×1080",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 19478,
+  "stops": 30,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 612,
+   "copyBottom": 434,
+   "filmTop": 468
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 10368,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 12312,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 14256,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 15552,
+    "n": 1
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 15552,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 18144,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 18144,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 18144,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 18144,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 18144,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 18144,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 18144,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 18144,
+    "n": 11
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 18398,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 18398,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 18398,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 18398,
+    "n": 5
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": "plate 2",
+    "n": 1
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": "plate 4",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "size": "2560×1440",
+  "group": "desktop",
+  "mode": "reduced",
+  "docH": 19563,
+  "stops": 22,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.3
+  },
+  "hero": {
+   "strip": 852,
+   "copyBottom": 554,
+   "filmTop": 588
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 8640,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": 10368,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 11232,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": 12960,
+    "n": 3
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 13824,
+    "n": 3
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "119×40",
+    "at": 18123,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "140×40",
+    "at": 18123,
+    "n": 4
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 18123,
+    "n": 2
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 18123,
+    "n": 2
+   }
+  ]
+ },
+ {
+  "size": "2560×1440",
+  "group": "desktop",
+  "mode": "live",
+  "docH": 23793,
+  "stops": 27,
+  "overflowEnd": 0,
+  "film": {
+   "playing": true,
+   "dt": 2.31
+  },
+  "hero": {
+   "strip": 852,
+   "copyBottom": 554,
+   "filmTop": 588
+  },
+  "findings": [
+   {
+    "type": "small-text",
+    "key": "span.plink__go “Explore”",
+    "detail": "13px",
+    "at": 0,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.film__chip “Film playing · sound off”",
+    "detail": "13px",
+    "at": 0,
+    "n": 4
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “01”",
+    "detail": "by a.plate__in",
+    "at": 12960,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “03”",
+    "detail": "by a.plate__in",
+    "at": 15552,
+    "n": 2
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “05”",
+    "detail": "by a.plate__in",
+    "at": 18144,
+    "n": 3
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Pause”",
+    "detail": "13px",
+    "at": 19008,
+    "n": 2
+   },
+   {
+    "type": "small-text",
+    "key": "button.chip.frame__chip “Play”",
+    "detail": "13px",
+    "at": 19008,
+    "n": 6
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Interior Design”",
+    "detail": "103×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Project Management”",
+    "detail": "146×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Sustainability”",
+    "detail": "94×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “About Us”",
+    "detail": "65×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Work”",
+    "detail": "37×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Press”",
+    "detail": "39×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Our Process”",
+    "detail": "87×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Industries”",
+    "detail": "70×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “FAQ”",
+    "detail": "29×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "tap-target",
+    "key": "a “info@artilect.ai”",
+    "detail": "106×32",
+    "at": 22353,
+    "n": 9
+   },
+   {
+    "type": "tap-target",
+    "key": "a “+971 58 560 9718”",
+    "detail": "124×32",
+    "at": 22353,
+    "n": 9
+   },
+   {
+    "type": "tap-target",
+    "key": "a “Privacy”",
+    "detail": "49×32",
+    "at": 22353,
+    "n": 5
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “02”",
+    "detail": "by a.plate__in",
+    "at": "plate 2",
+    "n": 1
+   },
+   {
+    "type": "text-clipped",
+    "key": "span.plate__no “04”",
+    "detail": "by a.plate__in",
+    "at": "plate 4",
+    "n": 1
+   }
+  ]
+ }
+]

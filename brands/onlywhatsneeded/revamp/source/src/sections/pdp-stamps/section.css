@@ -1,0 +1,117 @@
+/* Seven Stamps (§4.7): whey-blue world, ruled batch report. Server HTML = all stamped (end state). Mobile first.
+   V2: rows at full contrast from the first frame; the stamp is the shared component (64 x 28 on phones, 96 x 40 from
+   768 px); the phone reading line carries its own n/7 readout. */
+.stamps {
+  position: relative; background: var(--metal); color: var(--label-ink);
+  padding-block: var(--s-8) var(--s-8); border-block: var(--rule); scroll-margin-top: 40px;
+}
+.stamps:focus { outline: none; }
+.stamps__in { display: grid; gap: var(--s-5); }
+.stamps__head { position: relative; display: grid; gap: var(--s-3); align-content: start; }
+.stamps__eye .t-num { padding: 2px 6px; background: var(--label-ink); color: var(--paper); }
+.stamps__h { font-size: clamp(48px, 5.4vw + 10px, 88px); } /* 4 lines; fits its column at every width (nowrap kinetic lines) */
+.stamps__count { display: flex; align-items: baseline; gap: 10px; font-size: clamp(56px, 4vw + 24px, 112px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
+.stamps__countl { font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+
+/* The report: the pouch's top band, then 7 ruled rows */
+.sreport { position: relative; background: var(--paper); border: var(--rule); }
+.sreport__band {
+  display: flex; align-items: center; gap: 6px; padding: 12px var(--s-4); border-bottom: var(--rule);
+  background: var(--paper); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.01em; line-height: 1.2;
+}
+.sreport__seven { font-size: 1.9em; line-height: 0.9; margin-right: 2px; }
+.sreport__band .fn { font-size: 13px; }
+.sreport__tick { margin-left: auto; display: grid; place-items: center; width: 24px; height: 24px; background: var(--pass); border: var(--rule); font-size: 13px; }
+.sreport__rows { position: relative; margin: 0; padding: 0; } /* the sticky reading line's containing block: it stops at row 07 */
+.srow { border-bottom: var(--rule); }
+.srow__s {
+  display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto 2rem; align-items: center; gap: 10px;
+  min-height: 96px; padding: 8px var(--s-4); cursor: pointer; list-style: none;
+}
+.srow__s::-webkit-details-marker { display: none; }
+.srow__s:focus-visible { outline-offset: -3px; }
+.srow__n { font-size: var(--fs-xs); font-weight: 600; color: var(--ink); }
+.srow__name { font: 600 var(--fs-base)/1.25 var(--mono); color: var(--ink); }
+.srow__plus { position: relative; justify-self: end; width: 14px; height: 14px; }
+/* Phones: the small stamp (64 x 28) so the name keeps its width; desktop: the full 96 x 40. */
+.srow__res { --stamp-w: var(--stamp-s-w); --stamp-h: var(--stamp-s-h); --stamp-fs: var(--stamp-s-fs); display: inline-flex; }
+.srow__res .stamp__tick { display: none; }
+.srow__plus::before, .srow__plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: var(--rule); }
+.srow__plus::after { transform: rotate(90deg); transition: transform var(--t-fast) var(--ease-out); }
+.srow__d[open] .srow__plus::after { transform: rotate(0deg); }
+.srow__body { display: grid; gap: 8px; padding: 0 var(--s-4) var(--s-4) calc(var(--s-4) + 2.2rem + 10px); }
+.srow__text { font-size: var(--fs-sm); line-height: 1.5; max-width: 60ch; }
+/* W2: 44 px tap height with no layout change (12 px padding, -8 px margin = the old 4 px; line 20 px). */
+.srow__link { justify-self: start; font-size: var(--fs-xs); line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 12px 0; margin-block: -8px; }
+@supports (interpolate-size: allow-keywords) {
+  .srow__d { interpolate-size: allow-keywords; }
+  .srow__d::details-content { height: 0; overflow: clip; transition: height var(--t-base) var(--ease-inout), content-visibility var(--t-base) allow-discrete; }
+  .srow__d[open]::details-content { height: auto; }
+}
+/* On impact the ink bleeds 2 px and settles (the press itself: styles/moments.css [data-stamps] rules). */
+.stamps.is-armed .srow.is-pressed [data-stamp] { animation: sstamp-ink 520ms var(--ease-out) both; }
+@keyframes sstamp-ink {
+  0%, 30% { box-shadow: 0 0 0 0 transparent; }
+  48% { box-shadow: 0 0 2px 2px color-mix(in oklab, var(--label-ink) 70%, transparent); }
+  100% { box-shadow: 0 0 1px 2px color-mix(in oklab, var(--label-ink) 18%, transparent); }
+}
+
+/* Reading line (JS only, under .is-armed): 1 px ink rule, first child of the rows list (sticky within it). Its tag
+   hangs in the LEFT gutter on desktop ("READING"), inside the box on phones (the live n/7). Fades once all 7 are stamped. */
+.sreport__line { z-index: 3; top: 0; list-style: none; transition: opacity var(--t-base) var(--ease-out); }
+.sreport__tag {
+  position: absolute; left: 0; top: 0; translate: 0 -50%;
+  padding: 6px 7px; background: var(--label-ink); color: var(--paper);
+  font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap;
+}
+.sreport__tag b { font-weight: 600; }
+.sreport__tag--d { display: none; }
+.stamps.is-sticky-line .sreport__line { z-index: 3; }
+.stamps.is-armed.is-done [data-reading-line] { opacity: 0; } /* outranks moments.css's armed rule (the bundle orders section CSS first) */
+.stamps.is-flight .sreport { z-index: 2; will-change: transform; } /* desktop: the report itself flies; nothing else is drawn in its place */
+.stamps.is-flight:not(.is-landed) [data-reading-line] { opacity: 0; } /* the line reads only the landed report (no rule across a flying row) */
+/* Phone dock (lib/stamps.js dockPhone): until the printed strip has docked, the head is unprinted and the rows are
+   folded under it; the flier is a fixed crop of the gallery cut-out. */
+.stamps.is-dock-wait [data-stamp-head] { opacity: 0; }
+.stamps.is-dock-wait .sreport__rows { clip-path: inset(0 0 100% 0); }
+.stamps.is-dock-wait.is-docking [data-stamp-head] { opacity: 1; transition: opacity 180ms var(--ease-out); }
+.sfly { position: fixed; left: 0; top: 0; z-index: 40; overflow: hidden; transform-origin: 0 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.sfly img { position: absolute; max-width: none; }
+
+.sreport__foot { display: grid; gap: var(--s-3); padding: var(--s-4); }
+.sreport__all { justify-self: stretch; text-align: center; line-height: 1.3; padding-block: 12px; }
+.sreport__nabl { font-size: var(--fs-sm); line-height: 1.5; }
+.sreport__note { padding: 0 var(--s-4) var(--s-4); font-size: 13px; line-height: 1.5; color: var(--ink); }
+.stamps__fail { font-size: var(--fs-sm); line-height: 1.5; }
+.stamps__fail b { font-weight: 600; }
+
+@media (min-width: 768px) {
+  .stamps { padding-block: var(--s-7); }
+  .stamps__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-4) var(--s-7); align-items: start; }
+  /* The H1 and the n/7 counter stay in view (sticky) beside the report as it scrolls; the fail line sits under it. */
+  .stamps__head { gap: var(--s-4); grid-row: 1 / span 2; position: sticky; top: calc(var(--header-h, 72px) + 32px); }
+  .stamps__fail { grid-column: 2; grid-row: 3; }
+  .sreport { grid-column: 2; grid-row: 1 / span 2; }
+  .srow { position: relative; }
+  .srow__d { display: flow-root; }
+  .srow__s { float: left; width: 16rem; grid-template-columns: 28px minmax(0, 1fr); min-height: 0; padding: 10px 0 10px var(--s-4); }
+  .srow__name { font-size: var(--fs-sm); }
+  .srow__plus { display: none; }
+  .srow__res { --stamp-w: 96px; --stamp-h: 40px; --stamp-fs: 20px; position: absolute; right: var(--s-4); top: 50%; translate: 0 -50%; }
+  .srow__res .stamp__tick { display: inline; }
+  .srow__body { margin-left: 16rem; padding: 10px 150px 10px 0; gap: 2px; }
+  .sreport__tag--d { display: block; left: auto; right: 100%; writing-mode: vertical-rl; rotate: 180deg; margin-right: 6px; padding: 8px 3px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .sreport__tag--m { display: none; }
+  .srow__text { font-size: 13px; line-height: 1.4; }
+  .sreport__band { padding-block: 9px; }
+  .srow__link { padding: 12px 0; margin-block: -12px; font-size: 13px; }
+  .sreport__foot { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-5); padding-block: var(--s-3) var(--s-2); }
+  .sreport__all { justify-self: start; }
+  .sreport__nabl { font-size: 13px; }
+  .sreport__note { padding-bottom: var(--s-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .srow__plus::after, .stamps .srow, .sreport__line { transition: none; }
+  .stamps [data-stamp] { animation: none; }
+  .srow__d::details-content { transition: none; }
+}

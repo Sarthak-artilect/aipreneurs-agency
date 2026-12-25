@@ -1,0 +1,200 @@
+/* The Teardown (home hero, DESIGN-DIRECTION §4.1). Default = the static page (no JS or reduced motion): the load frame,
+   then the "Made to last, part by part." figure. Motion page = html.js + no reduced-motion preference: the section
+   becomes the runway (230 svh phone, 280 vh desktop) and the stage sticks for one screen. Phone first (< 1024 px,
+   portrait tablets included); the desktop choreography from 1024 px. Only transform, opacity, stroke-dashoffset and
+   the ground's clip-path move. */
+.tear { position: relative; background: var(--bg); }
+.tear__stage {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  min-height: min(100svh, 860px); padding: 16px var(--gutter) 24px;
+}
+.tear__copy { position: relative; z-index: 2; display: grid; gap: 8px; }
+.tear__eyebrow { margin: 0; }
+.tear__h1 { font-size: clamp(44px, 12.8vw, 60px); line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; max-width: 9ch; }
+.tear__sub { font: 400 var(--fs-base)/1.45 var(--body); max-width: 30ch; }
+
+/* The sage panel (the LCP box): the still and the four layers share one box */
+.tear__panel {
+  position: relative; z-index: 3; display: grid; place-items: center; margin-top: 14px;
+  height: clamp(200px, 36svh, 300px); border-radius: var(--radius-card); background: var(--sage);
+}
+.tear__box { position: relative; width: min(210px, calc((clamp(200px, 36svh, 300px) - 40px) * 0.8065)); }
+.tear__box .stack__still { object-fit: contain; }
+
+.tear__ctas { position: relative; z-index: 6; display: grid; grid-template-columns: auto auto; gap: var(--s-2); margin-top: 16px; }
+.tear__ctas .btn { padding: 0 10px; font-size: 16px; white-space: nowrap; }
+@media (max-width: 374px) { .tear__ctas .btn, .tf__ctas .btn { padding: 0 8px; font-size: 15px; } }
+.tear__proof { position: relative; z-index: 2; margin-top: 12px; font: 400 var(--fs-sm)/1.4 var(--body); color: var(--char); }
+.tear__proof .rating { font-size: var(--fs-sm); vertical-align: -1px; }
+.tear__hint { display: none; position: relative; z-index: 2; margin-top: 8px; font: 600 var(--fs-xs)/1.4 var(--body); color: var(--ink-soft); }
+
+/* Static page on phones (reduced motion, no JS): the load frame is as tall as its content, then the figure follows
+   (no blank screen-height under the proof line) */
+@media (max-width: 1023px) { html:not(.js) .tear__stage { min-height: auto; padding-bottom: 32px; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 1023px) { .tear__stage { min-height: auto; padding-bottom: 32px; } }
+
+/* Live-only overlays: hidden on the static page */
+.tear__ground, .tear__tray, .tear__lbls, .tear__leaders, .tear__count, .tear__ruler, .tear__cardwrap, .tear__end { display: none; }
+
+/* ---------------- Static figure (reduced motion, no JS): four rows, then the buy card ---------------- */
+.tf { padding: 0 var(--gutter) var(--s-7); display: grid; gap: var(--s-4); }
+.tf__panel { border-radius: var(--radius-card); background: var(--sage); padding: var(--s-6) var(--s-4) var(--s-5); }
+.tf__h { margin-bottom: var(--s-5); }
+.tf__rows { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.tf__row { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: var(--s-3); align-items: center; }
+.tf__row--R .tf__media { order: 2; }
+.tf__media { display: grid; place-items: center; }
+.tf__img { width: 100%; height: auto; }
+.tf__card, .tear__card { display: grid; gap: var(--s-2); }
+.tf__card { padding: var(--s-5) var(--s-4); border-radius: var(--radius-card); background: var(--cream); border: 1px solid var(--line); }
+.tf__ctas { display: grid; gap: var(--s-2); margin-top: var(--s-2); }
+.tf__ctas .btn { padding: 0 10px; font-size: 16px; white-space: nowrap; }
+
+/* Labels (shared by the live stage and the static figure) */
+.lbl__name { font-size: min(24px, 6.4vw); }
+.lbl__mat { margin-top: 6px; font: 600 17px/1.3 var(--body); }
+.lbl__spec { margin-top: 2px; font: 400 17px/1.3 var(--body); }
+.lbl__spec .num { font-weight: 700; white-space: nowrap; }
+.lbl__spec--short { display: none; }
+
+/* Buy card text (live end frame and static card) */
+.tear__seven { font: 400 17px/1.45 var(--body); max-width: 34ch; }
+.tear__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.tear__price-l { font: 700 var(--fs-sm)/1 var(--body); text-transform: uppercase; letter-spacing: .06em; }
+.tear__parts { justify-self: start; font-weight: 700; }
+.tear__card-h { display: none; }
+.tear__promise { font: 400 var(--fs-sm)/1.4 var(--body); color: var(--char); }
+.tf__card .tear__promise { margin-top: 2px; }
+
+/* ======================= Motion page ======================= */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .tear { height: 230svh; }
+  html.js .tear__stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; contain: layout paint; }
+  html.js .tf { display: none; }
+  html.js .tear__hint { display: block; }
+  html.js .tear__end { display: block; position: absolute; left: 0; width: 1px; height: 1px; bottom: calc(100svh - 1px); pointer-events: none; }
+
+  html.js .tear__ground { display: block; position: absolute; inset: 0; z-index: 1; background: var(--sage); visibility: hidden; contain: strict; will-change: clip-path; }
+  /* Phones: the docked tray IS the sticky bar's slot (same strip, same hairline, the pair 32 px above the safe area),
+     so the hand-over to the bar in the frame the hold ends shows no jump */
+  html.js .tear__tray {
+    display: block; position: absolute; z-index: 5; left: 0; right: 0; bottom: 0;
+    height: calc(var(--bar-h) + env(safe-area-inset-bottom)); border-radius: 0;
+    background: var(--cream); box-shadow: inset 0 1px 0 var(--line); opacity: 0; visibility: hidden;
+  }
+  html.js .tear__lbls { display: block; position: absolute; inset: 0; z-index: 4; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+  html.js .tear__count {
+    display: block; position: absolute; z-index: 4; top: 64px; right: var(--gutter); opacity: 0; visibility: hidden;
+    font: 600 var(--fs-sm)/1 var(--body); color: var(--char);
+  }
+  html.js .tear__ruler {
+    display: block; position: absolute; z-index: 4; top: 104px; bottom: 100px; right: 8px; width: 2px;
+    background: color-mix(in oklab, var(--char) 22%, transparent); opacity: 0; visibility: hidden;
+  }
+  html.js .tear__fill { position: absolute; top: 0; bottom: 0; left: -1px; width: 4px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 0 1px color-mix(in oklab, var(--char) 55%, transparent); transform-origin: 50% 0; transform: scaleY(0); }
+  html.js .tear__cardwrap {
+    display: block; position: absolute; z-index: 5; left: calc(var(--gutter) - 8px); right: calc(var(--gutter) - 8px);
+    bottom: env(safe-area-inset-bottom); pointer-events: none;
+  }
+  html.js .tear__card { position: relative; padding: 16px 16px 8px; }
+  html.js .tear__cardbg {
+    position: absolute; inset: 0 0 calc(-1 * env(safe-area-inset-bottom)); border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--cream); box-shadow: inset 0 0 0 1px var(--line);
+    transform-origin: 50% 100%; opacity: 0; visibility: hidden;
+  }
+  html.js .tear__cardin { position: relative; display: grid; gap: 6px; opacity: 0; visibility: hidden; pointer-events: auto; }
+  html.js .tear__slot { display: block; height: var(--tap); }
+  /* Phones: the pair stays docked in the tray slot (the card's last row); the promise line sits just above it */
+  html.js .tear__promise { order: 4; }
+  html.js .tear__slot { order: 5; }
+  html.js .tear__leaders { display: none; }
+
+  /* Phone labels: four rows from --r0, --pitch apart; the label column sits opposite its part */
+  html.js .lbl { position: absolute; top: calc(var(--r0, 104px) + var(--pitch, 160px) * var(--k)); height: var(--pitch, 160px); width: var(--lblw, 46%); display: flex; align-items: center; }
+  html.js .lbl--L { left: var(--gutter); }
+  html.js .lbl--R { right: var(--gutter); }
+  html.js .lbl__in { position: relative; opacity: 0; visibility: hidden; }
+  html.js .lbl__tick { position: absolute; top: 11px; width: 24px; height: 2px; background: var(--slate); transform: scaleX(0); }
+  html.js .lbl--L .lbl__tick { left: calc(100% + 2px); transform-origin: 100% 50%; }
+  html.js .lbl--R .lbl__tick { right: calc(100% + 4px); transform-origin: 0 50%; }
+  html.js .tear.is-near .stack__part { will-change: transform; }
+  html.js .tear__box { will-change: transform; }
+  html.js .tear__ctas { will-change: transform; }
+}
+/* The bar takes the docked pair's slot in the frame the hold ends (lib/sticky-bar.js toggles html.sbar-on) */
+@media (max-width: 1023px) { html.sbar-on .tear__ctas { visibility: hidden; } }
+
+/* Short phone stages: one number line per part */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) and (max-height: 719px) {
+  html.js .lbl__spec--full { display: none; }
+  html.js .lbl__spec--short { display: block; }
+  html.js .lbl__mat { margin-top: 2px; }
+}
+
+/* ======================= Desktop (≥ 1024 px) ======================= */
+@media (min-width: 1024px) {
+  .tear__stage {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px;
+    grid-template-rows: 1fr auto auto auto auto 1fr; align-items: start;
+    min-height: min(100vh, 1000px); padding: 24px var(--gutter);
+  }
+  .tear__copy { grid-column: 1; grid-row: 2; gap: 14px; }
+  .tear__h1 { font-size: min(var(--fs-h1), 6.4vw); max-width: none; }
+  .tear__sub { font-size: var(--fs-lg); }
+  /* At load the stage sits under the promise bar and the header: the panel fits the first screen (its bottom 24 px
+     above the fold), then the sage ground takes over the whole stage once it sticks */
+  .tear__panel { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; min-height: 520px; height: calc(100svh - var(--promise-h) - var(--header-h) - 48px); }
+  .tear__box { width: min(560px, calc((100vh - 230px) * 0.736), calc(100vw - 2 * (48px + min(360px, 26vw) + 16px))); }
+  .tear__ctas { grid-column: 1; grid-row: 3; justify-self: start; display: flex; margin-top: 32px; }
+  .tear__ctas .btn, .tf__ctas .btn { padding: 0 var(--s-5); font-size: var(--fs-base); min-height: 52px; }
+  .tear__proof { grid-column: 1; grid-row: 4; margin-top: 20px; font-size: var(--fs-base); }
+  .tear__proof .rating { font-size: var(--fs-base); }
+  .tear__hint { grid-column: 1; grid-row: 5; margin-top: 12px; }
+  .lbl__name { font-size: clamp(40px, 3.6vw, 64px); }
+  .lbl__mat { margin-top: 10px; font-size: 18px; }
+  .lbl__spec { font-size: 18px; }
+  .tear__seven { font-size: 22px; line-height: 1.35; }
+
+  /* Static figure: the four parts down the diagonal, labels in the side columns with a slate rule toward their part */
+  .tf { grid-template-columns: minmax(0, 1fr); padding-bottom: var(--s-9); }
+  .tf__panel { padding: var(--s-8) var(--s-6); }
+  .tf__h { text-align: center; }
+  .tf__rows { grid-template-columns: minmax(0, 1fr) 340px minmax(0, 1fr); gap: var(--s-2) var(--s-5); }
+  .tf .lbl__name { font-size: clamp(34px, 3vw, 48px); white-space: nowrap; }
+  .tf__row { display: contents; }
+  .tf__media { grid-column: 2; grid-row: calc(var(--k) + 1); transform: translateX(calc((var(--k) - 1.5) * 1.4vw)); }
+  .tf__lbl { grid-row: calc(var(--k) + 1); align-self: center; position: relative; }
+  .tf__row--L .tf__lbl { grid-column: 1; text-align: right; padding-right: 64px; }
+  .tf__row--R .tf__lbl { grid-column: 3; padding-left: 64px; }
+  .tf__row--L .tf__lbl::after, .tf__row--R .tf__lbl::before { content: ""; position: absolute; top: 24px; width: 48px; height: 2px; background: var(--slate); }
+  .tf__row--L .tf__lbl::after { right: 0; }
+  .tf__row--R .tf__lbl::before { left: 0; }
+  .tf__card { justify-self: center; width: min(640px, 100%); padding: var(--s-6); }
+  .tf__ctas { display: flex; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  html.js .tear { height: 280vh; }
+  html.js .tear__stage { height: 100vh; min-height: 0; }
+  html.js .tear__end { bottom: calc(100vh - 1px); }
+  html.js .tear__tray { left: var(--tray-x, 0); top: var(--tray-y, 0); right: auto; bottom: auto; width: var(--tray-w, 300px); height: 76px; border-radius: var(--radius-pill); }
+  html.js .tear__count { top: 96px; right: var(--gutter); font-size: var(--fs-base); }
+  html.js .tear__ruler { top: 140px; bottom: 140px; right: var(--gutter); }
+  html.js .tear__leaders { display: block; position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  html.js .tear__leaders path { fill: none; stroke: var(--slate); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  html.js .tear__leaders circle { fill: var(--slate); opacity: 0; visibility: hidden; }
+  /* End frame: the text straight on the sage (no card ground), the pair under the text's left edge */
+  html.js .tear__cardwrap { left: 50%; right: auto; width: min(44%, 640px); top: 0; bottom: 0; display: flex; align-items: center; }
+  html.js .tear__card { width: 100%; padding: 0; }
+  html.js .tear__cardbg { display: none; }
+  html.js .tear__cardin { gap: 14px; }
+  html.js .tear__card-h { display: block; margin-bottom: 4px; font-size: clamp(48px, 5vw, 72px); line-height: 1; letter-spacing: -0.025em; }
+  html.js .tear__price .t-price--lg { font: 700 40px/1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; }
+  html.js .tear__promise, html.js .tear__slot { order: 0; }
+  html.js .tear__slot { height: 52px; margin-top: 8px; }
+  html.js .tear__promise { font-size: var(--fs-base); }
+  html.js .lbl { top: 0; transform: translateY(var(--ly, 0px)); height: auto; width: min(360px, 26vw); display: block; } /* transform, not top: placing them is not a layout shift */
+  html.js .lbl--L { left: var(--gutter); }
+  html.js .lbl--R { right: auto; left: calc(100% - var(--gutter) - min(360px, 26vw)); }
+  html.js .lbl__in > p { width: fit-content; }
+  html.js .lbl--L .lbl__in, html.js .lbl--R .lbl__in { padding: 0; }
+  html.js .lbl__tick { display: none; }
+}

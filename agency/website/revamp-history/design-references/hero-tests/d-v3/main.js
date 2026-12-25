@@ -1,0 +1,272 @@
+// Test D choreography. One loop drives everything.
+// The cover runs on a clock: logo top-left, the first line arrives in the middle one beat at a time (each new beat
+// moves the earlier ones up), then on its own the cover closes into a ticker band (the logo travels to the middle) and
+// the band docks as the header, while the mark assembles behind it.
+// From there scroll takes over: the shell drifts off the logo, then the film frame grows.
+// The loop never reads layout: sizes are measured once (and on resize), and every frame only writes transforms and opacity.
+import { clamp, smooth, lerp, PHONE, film } from '../shared.js';
+import { createFx } from './fx.js';
+
+const $ = (s) => document.querySelector(s);
+const norm = (x, a, b) => clamp((x - a) / (b - a));
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = PHONE.matches;
+// stacked: phones, and tablets held upright. The words sit on top, the mark in the middle, the button at the bottom.
+const stackedMQ = matchMedia('(max-width: 767px), (max-width: 1100px) and (orientation: portrait)'), stacked = stackedMQ.matches;
+stackedMQ.addEventListener('change', () => location.reload()); // the 3D framing is set up for one layout
+const query = new URLSearchParams(location.search); // switches: ?stress=3 draws each 3D frame three times, ?q=3 starts at the lowest quality level, ?lines=0 leaves the three long lines out, ?headline=swap shows the first line one beat at a time instead of stacking it
+
+const cover = $('#cover'), bg = $('#coverBg'), wm = $('#bigWm'), meta = $('#meta'), h1 = $('#h1'), beats = [...h1.children], band = $('#band'), track = $('#track');
+const hero = $('#hero'), stage = $('#stage'), s2 = $('#s2'), words = [...$('#s2t').children], sub = $('#s2sub'), tips = $('#s2tips'), fixes = $('#s2fixes'), cells = [...fixes.children], glc = $('#gl'), fxc = $('#fx'), hintEl = $('#s2hint');
+const grow = $('#grow'), frame = $('#frame'), end = $('#end');
+if (stacked) $('#touchWord').textContent = 'Tap';
+
+// ---- the cover's clock (seconds)
+const BEATS = [0.2, 0.95, 1.7];                // when each beat of the first line comes in
+const HOLD = 3.3;                              // the cover stands this long in all, then closes on its own
+const CLOSE = 1.05, WAIT = 0.4, DOCK = 0.8;    // it closes to the band, the band waits in the middle, then rides up and docks
+const BUILD = 2.3;                             // the mark assembles from the moment the cover starts to close
+const UI_AT = CLOSE + WAIT + 0.35;             // the stage's words come in as the band leaves the middle
+const SETTLED = Math.max(CLOSE + WAIT + DOCK, 0.1 + BUILD, UI_AT + 1.2) + 0.2;
+// ---- scroll (share of the stage's runway)
+const OUT0 = 0.06, OUT1 = 0.8;                 // the shell drifts off between these
+// ---- hold to blast (seconds): charge before the blast, blast ramp, reassembly
+const CHARGE = 0.5, RAMP = 0.83, BACK = 0.67;
+// ---- film frame: start scale, start lift, lead-in (share of the viewport)
+const S0 = phone ? 0.5 : 0.4, TY0 = phone ? -60 : -100, LEAD = 0.55;
+const COPIES = 9;
+
+track.innerHTML = ('<span class="tk tk--wm"><svg viewBox="0 0 558.67 71.66"><use href="#wm"/></svg></span>'
+  + '<span class="tk">AI services agency for D2C brands<br>Build, automate, grow</span>'
+  + '<span class="tk">Everyone’s selling you AI.<br>Nobody’s shown you where it fits your brand.</span>'
+  + '<span class="tk">Free 30-minute call<br>Your store, ads or workflows</span>').repeat(COPIES);
+
+// the ticker runs while the band floats; once docked it glides to rest with a wordmark on the left gutter
+let run = 0, rest0 = -1, restTo = 0, restT = 0, tickerDone = false;
+const alignedRun = () => (((x0 - (gutter - wmLeft)) % setW) + setW) % setW;
+const placeTicker = () => { track.style.transform = `translate3d(${(x0 - (run % setW)).toFixed(1)}px,0,0)`; };
+
+// ---- measures: read once, and again on resize
+let vw = innerWidth, vh = innerHeight, ch = innerHeight, STRIP = 48, BAND = 64, heroTop = 0, heroH = 1, growTop = 0, growH = 1;
+let setW = 600, x0 = 0, gutter = 16, wmLeft = 0, wmTx = 0, wmTy = 0, wmS = 1;
+function measure() {
+  vw = innerWidth; vh = stage.clientHeight;
+  const cs = getComputedStyle(document.documentElement); STRIP = parseFloat(cs.getPropertyValue('--strip-h')) || 48; BAND = parseFloat(cs.getPropertyValue('--band-h')) || 64;
+  const y = scrollY; heroTop = hero.getBoundingClientRect().top + y; heroH = hero.offsetHeight; growTop = grow.getBoundingClientRect().top + y; growH = grow.offsetHeight;
+  const first = track.firstElementChild; setW = track.scrollWidth / COPIES; wmLeft = first.offsetLeft; gutter = Math.min(56, Math.max(16, vw * 0.04));
+  x0 = vw / 2 - 3 * setW - (first.offsetLeft + first.offsetWidth / 2); // a wordmark sits dead centre when the band forms
+  if (!docked) { // the logo's road from the top-left corner to that spot, at the ticker's size
+    ch = cover.clientHeight; const w = wm.offsetWidth, h = wm.offsetHeight || 1;
+    wmS = first.firstElementChild.getBoundingClientRect().height / h; wmTx = vw / 2 - (w * wmS) / 2 - wm.offsetLeft; wmTy = ch / 2 - (h * wmS) / 2 - wm.offsetTop;
+  }
+  if (tickerDone) run = alignedRun();
+  placeTicker();
+  const em = parseFloat(getComputedStyle(h1).fontSize);
+  adv = beats.map((el, i) => (i < beats.length - 1 ? beats[i + 1].offsetTop - el.offsetTop : el.offsetHeight - 0.14 * em)); // the height each beat adds to the block
+  if (!docked && shown >= 0) setBeats(shown);
+}
+/** The first line, n beats in. Stack: the beats so far sit together in the middle, so each arrival moves the earlier ones up. Swap: only the newest shows. */
+const swap = query.get('headline') === 'swap'; if (swap) h1.dataset.mode = 'swap';
+let adv = [0, 0, 0], shown = -1;
+function setBeats(n) {
+  shown = n;
+  beats.forEach((el, i) => {
+    let rest = 0; for (let j = Math.max(n, i + 1); j < beats.length; j++) rest += adv[j]; // the room still held for the beats to come
+    el.style.setProperty('--o', `${(rest / 2).toFixed(1)}px`); el.classList.toggle('is-on', swap ? i === n - 1 : i < n); el.classList.toggle('is-gone', swap && i < n - 1);
+  });
+}
+/** Where the words are (stage px). The long lines fade out before they reach these. */
+function wordRooms() {
+  const W = stage.clientWidth, H = stage.clientHeight, foot = { x: 0, r: W, y: (stacked ? fixes : tips).offsetTop - 6, b: H };
+  if (stacked) return [{ x: 0, r: W, y: 0, b: sub.offsetTop + sub.offsetHeight + 6 }, foot];
+  const cta = $('#s2cta');
+  return [{ x: 0, r: Math.max(...words.map((el) => el.offsetLeft + el.offsetWidth), cta.offsetLeft + cta.offsetWidth) + 8, y: $('.s2__eyebrow').offsetTop - 10, b: cta.offsetTop + cta.offsetHeight + 10 }, foot];
+}
+/** The room the words leave free on the stage: the mark is framed inside it. */
+function markRoom() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (stacked) { const top = sub.offsetTop + sub.offsetHeight + 14, bottom = fixes.offsetTop - 14; return { cx: W / 2, cy: (top + bottom) / 2, w: W * 0.72, h: Math.min(H * 0.4, bottom - top) }; }
+  const left = Math.max(...words.map((el) => el.offsetLeft + el.offsetWidth)) + Math.max(36, W * 0.03), right = W - gutter;
+  const top = STRIP + H * 0.05, bottom = tips.offsetTop - 12;
+  return { cx: (left + right) / 2, cy: (top + bottom) / 2, w: right - left, h: Math.min(H * 0.5, bottom - top) };
+}
+
+// ---- scroll
+let pT = 0, p = -1, gT = 0, g = -1, sy = 0;
+function read() { sy = scrollY; pT = clamp((sy - heroTop) / Math.max(1, heroH - vh)); gT = clamp((vh * LEAD - (growTop - sy)) / (vh * LEAD)); }
+addEventListener('scroll', read, { passive: true });
+addEventListener('resize', () => { measure(); read(); last.g = -1; sizeStage(); if (S >= 0 && !docked) coverFrame(); }, { passive: true });
+
+// ---- the cover
+let started = false, T = 0, S = -1, hurry = false, docked = false, settled = false;
+const last = { g: -1, a: -1, act: -2, rx: '', ry: '', j: 0 };
+function coverFrame() {
+  const o = ease(norm(S, 0, CLOSE)), d = ease(norm(S, CLOSE + WAIT, CLOSE + WAIT + DOCK));
+  const bh = lerp(BAND, STRIP, d), ty = (-d * (ch / 2 - bh / 2)).toFixed(1);
+  bg.style.transform = `translate3d(0,${ty}px,0) scaleY(${lerp(1, bh / ch, o).toFixed(5)})`;
+  band.style.transform = `translate3d(0,${ty}px,0)`; band.style.opacity = norm(o, 0.9, 0.99); // the ticker shows only once the logo has landed in it
+  const out = norm(o, 0, 0.3); h1.style.opacity = 1 - out; h1.style.transform = `translate3d(0,${(-30 * out).toFixed(1)}px,0)`; meta.style.opacity = 1 - norm(o, 0, 0.1); // the small lines clear first: on a phone the logo passes over them
+  const w = ease(norm(S, 0, CLOSE * 0.7)); // the logo leaves its corner for the middle and lands as the ticker's wordmark
+  wm.style.transform = `translate3d(${(wmTx * w).toFixed(1)}px,${(wmTy * w).toFixed(1)}px,0) scale(${lerp(1, wmS, w).toFixed(4)})`; wm.style.opacity = 1 - norm(o, 0.93, 0.995);
+  if (d >= 1) dock();
+}
+function dock() { if (docked) return; docked = true; cover.classList.add('is-docked'); for (const el of [bg, band, wm, h1, meta]) el.removeAttribute('style'); }
+function ticker(dt) {
+  if (!docked) run += dt * (phone ? 38 : 52) * smooth(norm(S, CLOSE, CLOSE + 0.5)); // it starts to run once the logo has landed in it
+  else {
+    if (rest0 < 0) { rest0 = run; const cur = x0 - (run % setW); const aligned = gutter - wmLeft; let stop = aligned - Math.ceil((aligned - cur) / setW) * setW; if (cur - stop < 40) stop -= setW; restTo = run + (cur - stop); restT = 0; }
+    restT = Math.min(1, restT + dt / 1.1); run = rest0 + (restTo - rest0) * (1 - Math.pow(1 - restT, 3)); if (restT >= 1) tickerDone = true;
+  }
+  placeTicker();
+}
+/** Straight to the docked page: reduced motion, or a page opened part-way down. */
+function skip() { started = true; S = SETTLED; settled = true; cover.classList.add('is-in'); setBeats(beats.length); dock(); tickerDone = true; run = alignedRun(); placeTicker(); s2.classList.add('is-in'); boot(); }
+document.fonts.ready.then(() => {
+  measure(); read();
+  if (reduced || sy > vh * 0.5) return skip();
+  setBeats(0); cover.classList.add('is-in'); started = true;
+  requestAnimationFrame(() => requestAnimationFrame(boot)); // the entrance is on screen and running before the 3D scene starts loading
+});
+addEventListener('load', () => { measure(); read(); });
+
+// ---- stage: the 3D scene loads behind the cover; the 2D layer carries the lines and the electricity
+const fx = createFx(fxc, { phone: stacked });
+let scene = null, sceneUp = false, noScene = false, booting = false;
+const pace = []; // frame times seen before the 3D scene draws: they tell the display's own rhythm (60, 120 or a 30 Hz monitor)
+/** Tells the scene how long a frame may take before it should draw fewer pixels: a little over the display's own beat. */
+function setBeat() { const s = [...pace].sort((a, b) => a - b); scene?.setBudget(s.length >= 4 ? Math.max(s[Math.floor(s.length * 0.25)] * 1.45, 1 / 48) : null); }
+function sizeStage() {
+  const w = stage.clientWidth, h = stage.clientHeight; fx.resize(w, h); if (!scene) return;
+  scene.resize(w, h); const m = scene.setFrame(markRoom()); fx.setKeepOut(wordRooms());
+  // for the audit and recording tools: the box the mark rests in, and one point on each line to aim a pointer at
+  stage.dataset.mark = [m.x, m.y, m.w, m.h].map(Math.round).join(','); stage.dataset.aim = fx.lines.filter((L) => L.ok).map((L) => { let i = 20; while (i < 100 && (L.w[i] < 1 || Math.abs(i - 54.5) < 14)) i++; return `${Math.round(L.x[i])},${Math.round(L.y[i])}`; }).join(';');
+}
+sizeStage();
+async function boot() {
+  if (booting) return; booting = true;
+  try {
+    const m = await import('./scene.js');
+    scene = m.createScene(glc, { phone: stacked, reduced, stress: +query.get('stress') || 1, level: +query.get('q') || 0 });
+    sizeStage(); // sized and framed before anything asks it where the mark is
+    // three lines, one through the knee of each chevron: [from x, y] -> [to x, y] as shares of the stage. They keep clear of the words.
+    const routes = query.get('lines') === '0' ? [] : stacked ? [[[-0.1, 0.8], [1.1, 0.3]], [[-0.1, 0.33], [1.1, 0.76]], [[0.93, 0.28], [0.46, 0.9]]] : [[[-0.03, 0.95], [1.03, 0.1]], [[-0.03, 0.1], [1.03, 0.9]], [[0.42, -0.05], [0.97, 1.05]]];
+    fx.setLines(routes.map(([a, b], k) => ({ a, b, anchor: () => scene.restAnchor(k) }))); sizeStage();
+    if (!routes.length) $('#tipTouch').hidden = true;
+    fx.onZap = (power, x, y) => scene.zap(power, (x / vw) * 2 - 1, (y / vh) * 2 - 1);
+    fx.onArrive = (li, power) => { scene.kick(li, power); if (power >= 1) scene.zap(1.2); struck = li; struckT = 1.1; }; // line k lands on chevron k
+    await scene.ready();
+    scene.setExplode(1, 0); scene.setFlat(1); scene.update(0, 0); // one frame behind the cover: nothing is left to set up when it opens
+    sceneUp = true; setBeat();
+  } catch (err) { console.warn('3D stage off:', err); scene = null; noScene = true; $('#fallback').hidden = false; glc.hidden = true; hintEl.hidden = true; }
+}
+
+// ---- pointer: touch a line, hold to blast
+let interactive = false, holding = false, holdT = 0, blast = 0, charge = 0, hx = 0, hy = 0, touchTimer = 0, touchAt = null, wasBlast = false, crawl = 0, hoverChev = -1, hoverCell = -1, struck = -1, struckT = 0;
+// the three cells under the hero answer the three lines of the title: pointing at one lights its chevron
+cells.slice(0, 3).forEach((li, k) => { li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hoverCell = k; }); li.addEventListener('pointerleave', () => { hoverCell = -1; }); li.addEventListener('click', () => { struck = k; struckT = 2.8; }); });
+const local = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function probe(x, y, click, coarse) {
+  const h = fx.hit(x, y); if (!h) return;
+  const L = fx.lines[h.li];
+  if (click) { if (h.d < (coarse ? 38 : 26)) { fx.touch(h.li, h.idx, 1.4); L.armed = false; } return; }
+  if (h.d < 46) L.glow = Math.max(L.glow, (1 - h.d / 46) * 0.55);
+  if (h.d < 14 && L.armed) { L.armed = false; fx.touch(h.li, h.idx, 1); }
+  for (const o of fx.lines) if (!o.armed && (o !== L || h.d > 24)) o.armed = true; // re-arm once the pointer has left a line
+  stage.style.cursor = h.d < 18 ? 'pointer' : '';
+}
+stage.addEventListener('pointermove', (e) => {
+  const [x, y] = local(e); hx = x; hy = y; scene?.setPointer((x / vw) * 2 - 1, (y / vh) * 2 - 1);
+  if (touchAt && Math.hypot(x - touchAt[0], y - touchAt[1]) > 12) release();
+  if (e.pointerType === 'mouse' && interactive) { probe(x, y, false, false); const n = scene.nearestPiece(x, y); hoverChev = n.d < 64 ? n.chev : -1; }
+});
+stage.addEventListener('pointerdown', (e) => {
+  if (!interactive || e.target.closest('a,button,li') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const [x, y] = local(e); hx = x; hy = y; const coarse = e.pointerType !== 'mouse';
+  probe(x, y, true, coarse);
+  if (coarse) { const n = scene.nearestPiece(x, y); if (n.d < 70) { struck = n.chev; struckT = 2.8; } } // a finger on a chevron: its line of the title and its answer light up
+  if (!coarse) { holding = true; holdT = 0; } else { touchAt = [x, y]; touchTimer = setTimeout(() => { holding = true; holdT = 0.2; }, 200); } // a finger that stays put, not a scroll
+});
+function release() { holding = false; clearTimeout(touchTimer); touchAt = null; }
+for (const n of ['pointerup', 'pointercancel', 'pointerleave']) stage.addEventListener(n, release);
+stage.addEventListener('pointerleave', () => { hoverChev = -1; });
+stage.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ---- film
+const reel = film($('#film'), { desk: 'media/hero-1080.mp4', phone: 'media/hero-720.mp4' });
+
+// ---- the loop
+const tilt = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
+let then = performance.now(), t = 0, wordsIn = false;
+function tick(now) {
+  const real = (now - then) / 1000, dt = Math.min(0.05, real); then = now; t += dt;
+  if ((!sceneUp || S < 0) && real > 0.003 && real < 0.1 && pace.length < 400) pace.push(real); // only frames in which the 3D scene is not drawing
+  const k = 1 - Math.exp(-dt * 11);
+  p = p < 0 ? pT : Math.abs(pT - p) < 0.0003 ? pT : p + (pT - p) * k;
+  g = g < 0 ? gT : Math.abs(gT - g) < 0.0003 ? gT : g + (gT - g) * k;
+
+  // 1 · the cover, on its clock. Scrolling during the opening hurries it along instead of fighting it.
+  if (started && !settled) {
+    if (pT > 0.002) hurry = true;
+    if (S < 0) {
+      T += dt; const n = hurry ? beats.length : BEATS.filter((b) => T >= b).length; if (n !== shown) setBeats(n);
+      if ((T >= HOLD || hurry) && (sceneUp || noScene || hurry || T >= HOLD + 2.5)) { S = 0; cover.classList.add('is-live'); setBeat(); }
+    }
+    else S += dt * (hurry ? (pT > 0.3 ? 3.2 : 1.6) : 1);
+    if (S >= 0 && !docked) coverFrame();
+    if (S >= SETTLED) settled = true;
+  }
+  if (S >= CLOSE && !tickerDone) ticker(dt);
+
+  // 2 · the stage: assembles on the clock, comes apart on the scroll
+  const eIn = settled ? 0 : S < 0 ? 1 : Math.pow(1 - smooth(norm(S, 0.1, 0.1 + BUILD)), 1.8), eOut = Math.pow(norm(p, OUT0, OUT1), 1.35);
+  const a = (settled ? 1 : smooth(norm(S, UI_AT, UI_AT + 0.5))) * (1 - smooth(norm(p, 0.08, 0.3)));
+  if (a !== last.a) { last.a = a; s2.style.opacity = a; s2.style.visibility = a <= 0 ? 'hidden' : ''; }
+  if (!wordsIn && S >= UI_AT) { wordsIn = true; s2.classList.add('is-in'); }
+  interactive = sceneUp && S > UI_AT + 0.7 && p < OUT0;
+  if (!interactive && holding) release();
+  if (sceneUp && S >= 0 && sy < heroTop + heroH) {
+    scene.setExplode(Math.max(eIn, eOut * 0.9), eOut);
+    scene.setFlat(Math.max(smooth(norm(eIn, 0.03, 0.55)), smooth(norm(p, OUT0 + 0.02, 0.5))), smooth(norm(p, 0.4, 1))); // open shell: the logo faces the visitor, and the view moves in on it
+    // hold: half a second of charge, then the blast ramps and stays open until release
+    if (holding) holdT += dt;
+    const charging = holding && holdT < CHARGE;
+    charge = charging ? Math.min(1, holdT / CHARGE) : Math.max(0, charge - dt / 0.25);
+    if (holding && holdT >= CHARGE) blast = Math.min(1, blast + dt / RAMP); else blast = Math.max(0, blast - dt / BACK);
+    scene.setCharge(holding ? Math.max(charge, blast > 0 ? 1 : 0) : charge); scene.setBlast(blast);
+    if (holding && holdT >= CHARGE && !wasBlast) { // the moment it goes
+      wasBlast = true; const c = scene.centre(); fx.flash(c[0], c[1]); fx.shock(c[0], c[1], { r: Math.max(vw, vh) * 0.42 }); fx.sparks(c[0], c[1], stacked ? 30 : 60);
+      scene.zap(2); tilt.vx += rnd(50, 90) * (Math.random() < 0.5 ? -1 : 1); tilt.vy += rnd(70, 120) * (hx > vw / 2 ? -1 : 1); navigator.vibrate?.(18);
+    }
+    if (blast <= 0) wasBlast = false;
+    if (charging || (holding && blast < 1)) { // arcs crawl over the mark while it charges
+      crawl -= dt; if (crawl <= 0) { crawl = lerp(0.14, 0.045, charge); const i = Math.floor(Math.random() * scene.count), j = Math.floor(Math.random() * scene.count); const A = scene.pieceScreen(i), B = scene.pieceScreen(j); if (A && B && i !== j) fx.bolt(A, B, { life: rnd(0.06, 0.15), width: 1.1, rough: 0.34 }); if (A && Math.random() < 0.5) fx.bolt([hx, hy], A, { life: 0.1, width: 1, rough: 0.3 }); scene.zap(0.25); }
+    }
+    fx.setRing(charging ? { x: hx, y: hy, c: charge } : null);
+    // nothing glows on its own: a chevron and its line of the title light up only under the pointer, or when a touched line lands on it
+    if (struckT > 0) struckT -= dt;
+    const act = interactive && !holding && blast <= 0 ? (hoverCell >= 0 ? hoverCell : hoverChev >= 0 ? hoverChev : struckT > 0 ? struck : -1) : -1;
+    if (act !== last.act) { last.act = act; words.forEach((el, i) => el.classList.toggle('on', i === act)); cells.forEach((el, i) => el.classList.toggle('on', i === act)); fixes.classList.toggle('has-on', act >= 0); scene.setActive(act); }
+    // the words lean away while the blast is open, spring back on release, and tremble while it charges
+    tilt.tx = blast * (hy > vh / 2 ? 5 : -5); tilt.ty = blast * (hx > vw / 2 ? -8 : 8);
+    tilt.vx += ((tilt.tx - tilt.x) * 90 - tilt.vx * 11) * dt; tilt.vy += ((tilt.ty - tilt.y) * 90 - tilt.vy * 11) * dt; tilt.x += tilt.vx * dt; tilt.y += tilt.vy * dt;
+    const rx = tilt.x.toFixed(2), ry = tilt.y.toFixed(2);
+    if (rx !== last.rx || ry !== last.ry) { last.rx = rx; last.ry = ry; s2.style.setProperty('--rx', `${rx}deg`); s2.style.setProperty('--ry', `${ry}deg`); }
+    const j = charging && !reduced ? charge * 2.5 : 0;
+    if (j > 0 || last.j > 0) { last.j = j; s2.style.setProperty('--jx', `${((Math.random() - 0.5) * 2 * j).toFixed(1)}px`); s2.style.setProperty('--jy', `${((Math.random() - 0.5) * 1.5 * j).toFixed(1)}px`); }
+    fx.reveal = (settled ? 1 : smooth(norm(S, UI_AT + 0.1, UI_AT + 1.1))) * (1 - smooth(norm(p, 0.03, 0.2)));
+    scene.update(dt, t); fx.frame(dt);
+  }
+
+  // 3 · film frame: .4 -> 1 as its section comes up, then it holds for a screen
+  if (g !== last.g) {
+    last.g = g; const s = lerp(S0, 1, g);
+    frame.style.transform = `translate3d(0,${(lerp(TY0, 0, g) * (vh / 900)).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    frame.style.borderRadius = `${((1 - g) * 14 / s).toFixed(1)}px`;
+    end.style.opacity = norm(g, 0.9, 1);
+  }
+  const gt = growTop - sy; reel.set(gt < vh * 1.1 && gt + growH > 0);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);

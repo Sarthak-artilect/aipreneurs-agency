@@ -1,0 +1,63 @@
+/* Header: 56 px on phones (wordmark + RK button), 64 px from 768 (wordmark · links · status pill). Glass over the tint. */
+.hdr {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-nav);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.hdr.is-hidden { transform: translateY(-100%); }
+/* Bar colour = the chapter under it (--hdr-tint, set discretely by chapterTint's onTint on home; the page --bg elsewhere).
+   Touch / phones: opaque bar (a backdrop blur re-samples the moving page every frame). Desktop: 80 % glass + blur. */
+.hdr { --hdr-tint: var(--bg); }
+.hdr.is-scrolled .hdr__bar { background: var(--hdr-tint); border-bottom-color: var(--line); }
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .hdr.is-scrolled .hdr__bar { background: color-mix(in oklab, var(--hdr-tint) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+}
+.hdr__bar {
+  height: var(--header-h); max-width: var(--max); margin-inline: auto;
+  display: flex; align-items: center; gap: var(--s-5);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+/* Wordmark: brand-design-guide §1. DM Sans 700, lowercase, ink on light. Clear space >= 8 px (padding). */
+.hdr__mark { font: 700 18px/1 var(--body); text-transform: lowercase; letter-spacing: -0.01em; color: var(--ink); padding: var(--s-2) 0; margin-right: auto; }
+.hdr__nav { display: none; }
+.hdr__nav ul, .hdr__panel ul { display: flex; gap: var(--s-6); }
+.hdr__link { font: 500 var(--fs-sm)/1 var(--body); padding: var(--s-3) 0; display: inline-block; }
+.hdr__link[aria-current="page"] { background-size: 100% 2px; }
+.hdr__status {
+  display: none; align-items: center; gap: var(--s-2);
+  font: 700 var(--fs-xs)/1.2 var(--body); padding: 0 14px; min-height: 40px;
+  border: var(--border); border-radius: var(--radius-pill); background: var(--ink); color: var(--volt);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.hdr__status:hover { transform: translateY(-1px); }
+.hdr__status:active { transform: scale(.97); }
+/* RK initials circle (brand guide avatar): volt with ink. 48 px tap target. */
+.hdr__rk {
+  width: 48px; height: 48px; margin-right: -4px; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 700 14px/1 var(--body); color: var(--ink); background: var(--volt);
+  border: var(--border);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.hdr__rk:active { transform: scale(.97); }
+.hdr__sheet { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.hdr__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 40%, transparent); }
+.hdr__panel {
+  position: absolute; inset: auto 0 0; padding: var(--s-6) var(--gutter) max(var(--s-6), env(safe-area-inset-bottom));
+  background: var(--paper); border-top: var(--border); border-radius: 20px 20px 0 0;
+  display: grid; gap: var(--s-5);
+}
+.hdr__panel ul { flex-direction: column; gap: 0; }
+.hdr__panel .hdr__link { font: 700 var(--fs-h4)/1 var(--display); padding: var(--s-3) 0; min-height: 48px; }
+.hdr__status--sheet { display: inline-flex; justify-self: start; }
+.hdr__close { justify-self: stretch; }
+
+@media (min-width: 768px) {
+  .hdr__nav { display: block; }
+  .hdr__status { display: inline-flex; }
+  .hdr__rk, .hdr__sheet { display: none; }
+  .hdr__mark { font-size: 20px; margin-right: 0; }
+  .hdr__nav { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .hdr { transition: none; } }

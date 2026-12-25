@@ -1,0 +1,69 @@
+/* Shop All V2 header: the whey band (H1, count, intro, proof, trust strip), then the Colour Code shelf on paper. Mobile first. */
+.ccode { background: var(--paper); }
+.ccode__band { background: var(--whey); color: var(--label-ink); padding-top: var(--s-5); border-bottom: var(--rule); }
+.ccode__in { display: grid; gap: var(--s-3); padding-bottom: var(--s-4); }
+.ccode__head { display: grid; gap: var(--s-2); min-width: 0; }
+.ccode__eyebrow { max-width: 34ch; }
+.ccode__h { font-size: var(--fs-h1); line-height: 0.88; letter-spacing: -0.02em; }
+.ccode__side { display: grid; gap: 6px; min-width: 0; }
+.ccode__count { font-size: var(--fs-sm); font-weight: 600; }
+.ccode__count .t-num { font-weight: 600; }
+.ccode__line { font-size: var(--fs-lg); line-height: 1.3; }
+.ccode__proof { font-size: var(--fs-xs); line-height: 1.45; }
+/* 44 px tap height with no layout change (padding cancelled by negative margin). */
+.ccode__rep { display: inline-block; line-height: 20px; padding: 12px 0; margin-block: -12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Trust strip: a full-bleed paper rail on phones, a ruled box inside the container from 768 px. */
+.ccode__trust { padding-inline: 0; }
+.trust--band { border-bottom: 0; }
+
+/* The shelf: one row of six. Phones: 56 px pouches only (the chips below carry the names); desktop: 96-110 px pouches
+   with name + lowest price. Fixed slot height (no CLS). Once every pouch has landed in its chip and the shelf is off
+   screen, moments.js adds .is-collapsed and the shelf is gone for good (scroll position compensated). */
+.ccode__shelf { padding-block: var(--s-5) var(--s-4); }
+.ccode.is-collapsed .ccode__shelf { display: none; }
+.ccode__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; align-items: end; margin: 0; padding: 0; }
+.ccode__slot { position: relative; display: grid; gap: 6px; min-width: 0; }
+.ccode__btn { position: relative; display: block; width: 100%; height: 60px; border-radius: 0; }
+.ccode__btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--label-ink); }
+.ccode.is-live .ccode__btn::after { opacity: calc(1 - var(--gone, 0)); }
+.ccode__btn:focus-visible { outline-offset: 2px; }
+.ccode__img, .ccode__soon {
+  position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: 100%; translate: -50% 0;
+  object-fit: contain; object-position: 50% 100%; transform-origin: 50% 50%; backface-visibility: hidden;
+}
+.ccode__soon { display: block; aspect-ratio: 240 / 259; }
+.ccode__soon .soon { display: block; width: 100%; height: 100%; }
+/* The shaker is a tight crop on a white-balanced backdrop, not a cut-out: multiply it onto the paper. */
+.ccode__slot--crop img { mix-blend-mode: multiply; }
+.ccode.is-active .ccode__btn > * { will-change: transform, opacity; }
+.ccode__btn:active > * { transform: translateY(1px); }
+/* Phones: pouch only (6 x 56 px); the names are in the chips the pouches fly into. */
+.ccode__tag { display: none; }
+.ccode__name { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; }
+.ccode__from { font-size: 13px; line-height: 1.2; }
+.ccode__note { color: var(--ink-2); }
+
+@media (min-width: 768px) {
+  .ccode__band { padding-top: var(--s-7); }
+  .ccode__in { grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); column-gap: var(--s-7); align-items: end; padding-bottom: var(--s-6); }
+  .ccode__side { gap: var(--s-2); padding-bottom: 0.4em; }
+  .ccode__count { font-size: var(--fs-base); }
+  .ccode__trust { padding-inline: var(--gutter); padding-bottom: var(--s-6); }
+  .trust--band { border: var(--rule); }
+  .ccode__shelf { padding-block: var(--s-6) var(--s-5); }
+  .ccode__row { gap: var(--s-5); }
+  .ccode__slot { grid-template-columns: 96px minmax(0, 1fr); align-items: end; column-gap: 12px; }
+  .ccode__btn { height: 106px; }
+  /* Each tag fades as its own pouch leaves the shelf (--gone, written by moments.js), so no "from ₹" is left behind. */
+  .ccode__tag { display: grid; gap: 2px; justify-items: start; text-align: left; padding-bottom: 6px; opacity: calc(1 - var(--gone, 0)); }
+}
+@media (max-width: 767px) { .ccode__trust { display: none; } }
+@media (min-width: 1024px) { .ccode__name { letter-spacing: 0; } }
+@media (min-width: 1200px) { .ccode__slot { grid-template-columns: 100px minmax(0, 1fr); } .ccode__btn { height: 110px; } }
+@media (hover: hover) { .ccode__btn:hover + .ccode__tag .ccode__name { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* Reduced motion: no shelf row; the chips carry their pouches from the start (§4.6). */
+@media (prefers-reduced-motion: reduce) { .ccode__shelf { display: none; } }
+/* While the dock runs, the shelf paints above the sticky rail (z 40) and below the header (z 50), so a pouch stays
+   visible all the way into its chip swatch. */
+.ccode.is-live .ccode__shelf { position: relative; z-index: 45; }

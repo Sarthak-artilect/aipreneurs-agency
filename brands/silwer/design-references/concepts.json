@@ -1,0 +1,66 @@
+[
+  {
+    "id": "A",
+    "name": "Part by Part",
+    "oneLine": "Silwer shows you what you are paying for: scroll takes the shoe apart, every part lands with its material and its number, and the pair closes up again at its price.",
+    "hinge": "The brand's own sentence on every product page: \"Made to last, part by part. Seven parts, each made in a material we chose over a cheaper one. This is where the price of your pair goes.\" Every part already has a number (25 mm stack, 5 mm drop, 85 % contact, 18 mm toe spring), Body Science answers each change in the foot with a named part, and the brand photographs every pair taken apart.",
+    "hingeSources": [
+      "clients/silwer/source/content/products__silwer-active-ink-blue.md",
+      "clients/silwer/source/content/products__silwer-ease-castle-grey.md",
+      "clients/silwer/source/content/pages__our-story.md",
+      "clients/silwer/source/content/pages__bodyscience.md",
+      "clients/silwer/source/assets/web/products/silwer-active-ink-blue-8.webp",
+      "clients/silwer/source/assets/web/products/silwer-ease-castle-grey-11.webp"
+    ],
+    "signatureMoment": "The Teardown (home hero): the big assembled Active Ink Blue on its sage panel lifts apart, as you scroll, into four layers spread over the whole screen (upper, insole, midsole, outsole). Each layer lands with its name set huge, its material and its number; the headline \"For the Seasoned.\" slices into strips and parts with the shoe; then the layers close and drop into a buy card: \"Seven parts, each made in a material we chose over a cheaper one.\" · ₹5,499 · Shop Active. The two priced buttons stay docked the whole time.",
+    "phoneVersion": "Built for 390 px first. The layers separate vertically, the phone's own axis: the sage panel grows from 300 px to the full screen, the upper rises to the top, the outsole drops to the bottom, labels alternate left and right at 17 px or more, a counter reads 01/04 to 04/04. About 1.3 screens of scroll, then the page carries on. On a laptop the same layers part along the photo's own diagonal with labels in the side columns.",
+    "home": "Chapters are parts: The Teardown, then a trust strip, Choose your pair (Active on sage, Ease on orange, with prices), all five pairs with ratings and quick add, The Silwer Lining (five changes in the foot, each answered by a part, sources under every number), Version 8 (tester notes pinned to the parts they fixed), real reviews and experts, the honest comparison table, FAQ, and a closing pair of priced buttons.",
+    "catalogue": "Side by Side: Active and Ease lift apart in parallel as the comparison rows scroll (upper, closure, heel, midsole, outsole, weight 310 g vs 240 g, drop 5 vs 4 mm, contact 85 vs 90 %), ending on Shop Active · ₹5,499 and Shop Ease · ₹4,299. The first two product cards with price and rating sit in the first phone screen.",
+    "product": "Name, rating, price, colour, all six sizes in one row, quantity, Add to bag and the delivery and returns line all in the first phone screen. Below it, Measured: dimension lines are drawn onto the side view as the spec rows scroll (stack, drop, toe spring, heel spring, collar, contact). The live \"Tap a tile to look closer\" becomes physical: tapping a part lifts it out of the exploded Ink Blue.",
+    "risk": "The four layers come from one composite photo, so closed back together they may not form a perfect shoe: the fallback is a designed 8–12 px float gap between the layers (a one-image edit to render it fully assembled is an option, priced first). Taking a product apart is a known pattern (two footwear microsites did it, both now offline); Silwer's own twist is the price and the body-to-part story.",
+    "recommended": true,
+    "heroImage": "clients/silwer/source/assets/web/products/silwer-active-ink-blue-8.webp"
+  },
+  {
+    "id": "B",
+    "name": "Drawn to Measure",
+    "oneLine": "Every Silwer starts as a measured drawing; scroll develops it into the shoe you would want to be seen in: functional becomes fantastic.",
+    "hinge": "Our Story's own chapter title \"Make functional look fantastic.\", set against the market the brand rejects (\"hospital aesthetics or in-trend options designed for twenty-year-old bodies\"), testers who praise the looks (\"doesn't look like a typical functional shoe\"), an expert who says a wide toe box \"doesn't have to look clinical\", and the brand's own line-drawing icons.",
+    "hingeSources": [
+      "clients/silwer/source/content/pages__our-story.md",
+      "clients/silwer/source/content/home.md",
+      "clients/silwer/source/content/products__silwer-active-ink-blue.md",
+      "clients/silwer/source/assets/web/brand/home-image-5.webp",
+      "clients/silwer/source/assets/web/brand/home-image-8.webp"
+    ],
+    "signatureMoment": "The Develop (home hero): a measured line drawing of the Active on cream paper, with dimension lines for stack, drop, toe spring, heel spring and collar, develops heel to toe into the colour photograph as you scroll. Behind the moving front the paper floods to sage, the dimensions detach and dock as a row of specs, and the word \"Functional.\" re-sets as \"Fantastic.\" It ends on the photo with its price.",
+    "phoneVersion": "The drawing fills the width in the upper half of the screen; the develop front travels heel to toe over about 1.2 screens of scroll; the dimensions dock under the shoe as a 2 × 2 grid of specs; the same end frame with the price and the buy button.",
+    "home": "Alternates drawn chapters (Body Science, specs, the comparison as measured drawings) with photographed chapters (the brand's photos of men on balconies, in cafés, on the court), so every page shows both the function and the look.",
+    "catalogue": "Cards are photographs; the Active vs Ease comparison is two measured drawings side by side with their numbers and a buy button under each.",
+    "product": "A \"Show the measurements\" toggle draws the specs over the gallery photo; the same first-screen buy block as A.",
+    "risk": "The first frame is a pale line drawing, and a small pale hero has already scored 5/10 with the owner. It depends on an accurate hand-traced drawing of the shoe: a weak trace looks like clip-art and cheapens the product. If the develop front is soft it reads as a fancy crossfade.",
+    "recommended": false,
+    "heroImage": "clients/silwer/source/assets/web/products/silwer-active-ink-blue-4.webp"
+  },
+  {
+    "id": "C",
+    "name": "Roll Forward",
+    "oneLine": "Scrolling is walking: the shoe rolls heel to toe on its rocker, and each phase of the step shows the part doing the work.",
+    "hinge": "The product pages' \"Precision Rocker Geometry: A calibrated toe spring and heel bevel work together to smoothly roll your foot forward\", the numbers behind it (toe spring 18 mm, heel spring 12 mm, contact 85 %), Body Science on the gait (\"a curved sole becomes essential to assist the forward rolling motion your foot seeks\") and the brand's voice: \"Slowing down isn't part of the plan.\", \"Every mile deserves better feet.\"",
+    "hingeSources": [
+      "clients/silwer/source/content/products__silwer-active-ink-blue.md",
+      "clients/silwer/source/content/pages__bodyscience.md",
+      "clients/silwer/source/content/home.md",
+      "clients/silwer/source/assets/web/products/silwer-active-ink-blue-13.webp",
+      "clients/silwer/source/assets/web/brand/home-image-3.webp"
+    ],
+    "signatureMoment": "The Step (home hero): a full-width side view of the Active rocks on a ground line as you scroll: heel strike (tilted back, heel spring 12 mm, heel counter), midstance (flat, a lime contact bar fills to 85 %, stack 25 mm, drop 5 mm), toe-off (tilted forward, toe spring 18 mm). The ground line runs under the shoe with distance ticks and the headline steps forward word by word; at the end the shoe steps into the product rail.",
+    "phoneVersion": "The shoe fills the width in the upper half and the ground line runs edge to edge; three phases of about half a screen of scroll each; captions in the lower half; the same rotation and contact bar.",
+    "home": "Chapters are the phases of a step (Land · Roll · Push off), each with its part, its number and one sourced fact about the walking foot, then a \"miles ahead\" chapter with the brand's photos of men out and about.",
+    "catalogue": "Cards rock heel to toe once on hover or when they come into view; the Active vs Ease comparison reads how each one rolls (toe spring 18 vs 15 mm, drop 5 vs 4 mm).",
+    "product": "\"Watch it roll\": a slider the visitor drags rocks the side view of the shoe; the same first-screen buy block as A.",
+    "risk": "The core motion is a small rotation of one photo, so it may read as a gimmick rather than a large transformation. A rotated photo with its floor shadow baked in looks fake (needs a clean cut-out and a drawn shadow). \"Assists the rolling motion\" sits close to a biomechanics claim, so the words must stay the brand's own and never promise an outcome.",
+    "recommended": false,
+    "heroImage": "clients/silwer/source/assets/web/products/silwer-active-ink-blue-3.webp"
+  }
+]

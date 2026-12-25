@@ -1,0 +1,219 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "http://localhost:4327/products/pretty-gangsta-tshirt-pjs-by-pc/",
+  "mode": "preview",
+  "date": "2026-11-15T20:47:25.607Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Pretty Gangsta\" at 406 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹1,799 at 406 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Add to bag · ₹1,799\" at 562 px = 0.7 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag · ₹1,799\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "39 tracked elements, 18 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "1 placeholder tags above the footer (2 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 6424,
+    "screens": 7.6,
+    "overflow": false,
+    "h1": {
+      "text": "Pretty Gangsta",
+      "y": 406,
+      "h": 36,
+      "w": 278
+    },
+    "price": {
+      "text": "₹1,799",
+      "y": 406,
+      "h": 36,
+      "w": 76
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹1,799",
+      "tracked": true,
+      "y": 562,
+      "h": 52,
+      "w": 242
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹1,799",
+      "y": 562,
+      "h": 52,
+      "w": 242
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 2,
+      "aboveFooter": 1
+    },
+    "unbuiltLinks": 57,
+    "tracked": {
+      "count": 39,
+      "events": [
+        "menu_whatsapp",
+        "pdp_gallery_all",
+        "pdp_size_guide",
+        "pdp_pick_size",
+        "pdp_buy_now",
+        "pdp_whatsapp",
+        "pdp_share",
+        "pdp_match_mini",
+        "pdp_match_pick",
+        "pdp_policy_read",
+        "pdp_return_request",
+        "pdp_review_write",
+        "pdp_faq_more",
+        "pdp_pairs_quick",
+        "pdp_next",
+        "pdp_bar_size",
+        "pdp_bar_buy_now",
+        "footer_whatsapp"
+      ]
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag · ₹1,799",
+      "h": 64
+    },
+    "bag": {
+      "tried": true,
+      "via": "size sheet",
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 5185,
+    "screens": 5.8,
+    "overflow": false,
+    "h1": {
+      "text": "Pretty Gangsta",
+      "y": 140,
+      "h": 150,
+      "w": 405
+    },
+    "price": {
+      "text": "₹1,799",
+      "y": 298,
+      "h": 34,
+      "w": 96
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹1,799",
+      "tracked": true,
+      "y": 474,
+      "h": 52,
+      "w": 417
+    },
+    "anyCta": {
+      "text": "See all 12 photos",
+      "y": 1066,
+      "h": 48,
+      "w": 170
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.5,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 2,
+      "aboveFooter": 1
+    },
+    "unbuiltLinks": 57,
+    "tracked": {
+      "count": 39,
+      "events": [
+        "menu_whatsapp",
+        "pdp_gallery_all",
+        "pdp_size_guide",
+        "pdp_pick_size",
+        "pdp_buy_now",
+        "pdp_whatsapp",
+        "pdp_share",
+        "pdp_match_mini",
+        "pdp_match_pick",
+        "pdp_policy_read",
+        "pdp_return_request",
+        "pdp_review_write",
+        "pdp_faq_more",
+        "pdp_pairs_quick",
+        "pdp_next",
+        "pdp_bar_size",
+        "pdp_bar_buy_now",
+        "footer_whatsapp"
+      ]
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,48 @@
+/* Nav (New Leaf): white bar, hairline once scrolled. Phone 56 px, hides on scroll down; desktop 72 px -> 64 px, never hides. */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
+  padding-top: env(safe-area-inset-top);
+  background: rgb(255 255 255 / .94);
+  -webkit-backdrop-filter: saturate(1.2) blur(8px); backdrop-filter: saturate(1.2) blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: transform var(--t-row) var(--ease), border-color var(--t-state) var(--ease);
+}
+.nav.is-scrolled { border-bottom-color: var(--line); }
+.nav.is-hidden:not(.is-open) { transform: translateY(-110%); }
+.nav__bar {
+  max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto;
+  display: flex; align-items: center; gap: 12px;
+  height: var(--nav-h); padding: 0 var(--gutter);
+  transition: height var(--t-state) var(--ease);
+}
+.logo { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.logo .leaf { flex: none; }
+.logo__word { font: 750 23px/1 var(--display); letter-spacing: -0.03em; color: var(--ink); }
+.nav__brand { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border-radius: 8px; }
+.nav__links { display: none; margin-left: 28px; }
+.nav__links ul { display: flex; gap: 2px; }
+.nav__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-sm); font: 500 15px/1 var(--body); color: var(--ink-soft); transition: color var(--t-state) var(--ease), background-color var(--t-state) var(--ease); }
+@media (hover: hover) { .nav__link:hover { color: var(--ink); background: var(--mist); } }
+.nav__status { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font: 500 14px/1 var(--body); color: var(--ink-soft); white-space: nowrap; }
+.nav__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fern); }
+/* .nav prefix: section CSS loads before base.css (eager globs are hoisted), so overrides of .btn need 2 classes. */
+.nav .nav__cta { display: none; min-height: 48px; padding: 0 22px; font-size: 16px; }
+.nav__menu { flex: none; width: 44px; height: 44px; margin-right: -8px; border-radius: 50%; display: grid; place-content: center; gap: 6px; }
+.nav__menu span { display: block; width: 20px; height: 1.6px; background: var(--ink); border-radius: 2px; transition: transform var(--t-state) var(--ease); }
+.nav.is-open .nav__menu span:first-child { transform: translateY(3.8px) rotate(45deg); }
+.nav.is-open .nav__menu span:last-child { transform: translateY(-3.8px) rotate(-45deg); }
+.nav__sheet { padding: 4px var(--gutter) 20px; background: var(--page); border-bottom: 1px solid var(--line); }
+.nav__sheet ul { display: grid; }
+.nav__sheet ul a { display: flex; align-items: center; min-height: 52px; font: 650 22px/1.1 var(--display); border-bottom: 1px solid var(--line); }
+.nav .nav__sheet-cta { width: 100%; margin-top: 16px; }
+.nav__sheet-status { display: flex; align-items: center; gap: 8px; padding-top: 14px; font-size: 14px; color: var(--ink-soft); }
+@media (min-width: 1024px) {
+  .nav.is-scrolled .nav__bar { height: 64px; }
+  .nav__links { display: block; }
+  .nav__status { margin-left: auto; }
+  .nav .nav__cta { display: inline-flex; margin-left: 12px; transition: background-color var(--t-state) var(--ease), color var(--t-state) var(--ease), border-color var(--t-state) var(--ease); }
+  /* Round 2 (L2): outline while a section's own solid ask is in view (sticky-join sets .is-quiet). */
+  .nav.is-quiet .nav__cta { background: var(--page); color: var(--ink); border-color: var(--ink); }
+  .nav.is-quiet .nav__cta .btn__leaf path { fill: var(--fern); }
+  .nav__menu, .nav__sheet { display: none !important; }
+}

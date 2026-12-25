@@ -1,0 +1,154 @@
+[
+  {
+    "id": "A",
+    "name": "Piqued",
+    "oneLiner": "Every comment is somebody's interest, piqued. Pique finds every one that said the word.",
+    "premise": "The page is a creator's comment section at poster scale: a living wall of SAMPLE comments. Type the word and a lime highlighter swipes every match; the matches peel off the wall as DM toasts.",
+    "hinge": "Brand name 'Pique' (to pique = to stir interest) + headline 'Turn audience interest into growth.' + problem[0] 'Creators get attention, but miss conversion opportunities.' + the leaf mark's lime reused as highlighter ink (brand.json visual.logo).",
+    "heroMoment": "Full-bleed wall of ~40 SAMPLE comments (~14 on phone) drifting in mixed sizes. Typing GUIDE (or auto-typed after 3 s idle) sweeps a lime highlighter across every match in one wave (<1 s), dims the rest, and folds the matches into a 'DM sent' toast stack with 'Replied to n of n · SAMPLE'.",
+    "palette": [
+      {
+        "name": "Paper",
+        "hex": "#F6F4EE"
+      },
+      {
+        "name": "Ink",
+        "hex": "#121411"
+      },
+      {
+        "name": "Highlighter lime",
+        "hex": "#C6F36B"
+      },
+      {
+        "name": "Leaf deep",
+        "hex": "#3B6E1C"
+      },
+      {
+        "name": "Dim comment",
+        "hex": "#A9ADA5"
+      }
+    ],
+    "fonts": {
+      "display": "Bricolage Grotesque",
+      "body": "Instrument Sans"
+    },
+    "chapters": [
+      "01 Engage: one comment at poster size ('GUIDE 🙏'); tap it and the highlighter marks it",
+      "02 Capture: the comment turns over into its DM + freebie link card; tap to send",
+      "03 Convert: tap the DM and it drops into the lead list; Campaign Snapshot rolls 1,248 / 1,103 / 312 / 189 (SAMPLE)"
+    ],
+    "signatureMoment": "The highlighter sweep: one swipe of lime marks every matching comment on a wall that fills the screen.",
+    "refs": [
+      "Adaline",
+      "Wembi",
+      "Telescope",
+      "Linktree",
+      "Sonner",
+      "remove.bg"
+    ],
+    "cost": "M (~1.5 days): DOM wall + clip-path highlighter, no media",
+    "risk": "Text wall must stay legible at 390 px; lime is weak as text on paper so it is only ever a fill behind ink; must not read as quiet editorial.",
+    "recommended": true
+  },
+  {
+    "id": "B",
+    "name": "Say the Word",
+    "oneLiner": "One word is the password. Say it, and the whole page answers.",
+    "premise": "A colour-led poster world built around the keyword. The word you type grows to fill the screen, then bursts into DM stickers. Three cobalt posters, one sunflower accent.",
+    "hinge": "features[1] 'Keyword triggers' + how_it_works[0] 'A viewer comments on a post or Reel.' + how_it_works[1] '...instantly' + why_it_wins[1] 'Faster setup than complex flow builders' (one word, not a flow).",
+    "heroMoment": "The field sits inside a giant slot 'Comment ______'. Each typed letter lands at poster size and stretches on the variable width axis to fill the screen; on match the word stamps, SAMPLE comment stickers tumble in and each stamps 'SENT' into the toast stack.",
+    "palette": [
+      {
+        "name": "Cobalt",
+        "hex": "#2B3AF5"
+      },
+      {
+        "name": "Cream",
+        "hex": "#FFF8E7"
+      },
+      {
+        "name": "Sunflower",
+        "hex": "#FFC93C"
+      },
+      {
+        "name": "Ink",
+        "hex": "#0E0E12"
+      }
+    ],
+    "fonts": {
+      "display": "Archivo",
+      "body": "Schibsted Grotesk"
+    },
+    "chapters": [
+      "01 Engage: poster 'COMMENT.'; tap and a sticker comment slaps on with the keyword stamped",
+      "02 Capture: poster 'SENT.'; tap and the DM sticker + link card fly to the stack",
+      "03 Convert: poster 'COUNTED.'; tap and the counters roll as giant condensed numerals (SAMPLE)"
+    ],
+    "signatureMoment": "The word fills the screen: the visitor's keyword at billboard size, then it bursts into DMs.",
+    "refs": [
+      "Slush",
+      "Razorpay Sprint 26",
+      "Flim",
+      "Linktree",
+      "Sonner",
+      "Cal.com"
+    ],
+    "cost": "M-L (~2 days): variable-font tween + 2D sticker physics",
+    "risk": "Can read as a consumer toy rather than SaaS; a full cobalt page tires; nearest to Razorpay's blue and Slush's posters, so must not look borrowed; physics on low-end Android.",
+    "recommended": false
+  },
+  {
+    "id": "C",
+    "name": "The 7 PM Post",
+    "oneLiner": "Every creator knows the hour after posting. Pique replies to all of it.",
+    "premise": "A light editorial evening told in SAMPLE timestamps: 7:00 post, 7:01 comments flood, 7:02 everyone has the guide, then the 7-day Snapshot. A story every creator has lived.",
+    "hinge": "problem[1] 'Manual replies are slow and inconsistent.' + problem[2] 'Leads, freebies, and sales conversations get lost in DMs.' + ui_mock.panel 'Last 7 days' + audience 'Creators and educators'.",
+    "heroMoment": "A big SAMPLE post card (editorial front page, not a phone) with a comment counter climbing and a clock at 7:01 PM. Typing the word slides every match out of the thread into a 'Replied' column; the clock freezes: 'Replied to 9 of 9 · 7:01 PM · SAMPLE'.",
+    "palette": [
+      {
+        "name": "Cream",
+        "hex": "#FBF6EF"
+      },
+      {
+        "name": "Ink",
+        "hex": "#1C1714"
+      },
+      {
+        "name": "Tomato",
+        "hex": "#FF4A1C"
+      },
+      {
+        "name": "Tomato text",
+        "hex": "#C9300B"
+      },
+      {
+        "name": "Blush",
+        "hex": "#F6DCCB"
+      },
+      {
+        "name": "Stone",
+        "hex": "#6B5F57"
+      }
+    ],
+    "fonts": {
+      "display": "Fraunces",
+      "body": "Geist"
+    },
+    "chapters": [
+      "01 Engage: '7:01 PM' in giant serif numerals; tap and the thread floods with SAMPLE comments",
+      "02 Capture: '7:02 PM'; tap and every comment gets its DM, the Replied column fills",
+      "03 Convert: 'Last 7 days'; tap and the evening collapses into the Campaign Snapshot (SAMPLE)"
+    ],
+    "signatureMoment": "The clock stops: the timestamp freezes at 7:01 while every reply lands.",
+    "refs": [
+      "Topmate",
+      "Micro",
+      "Telescope",
+      "Sonner",
+      "Dub"
+    ],
+    "cost": "S-M (~1 day): thread + clock + timeline; least novel motion",
+    "risk": "Clearest story but softest wow; nearest to Topmate/CreatorFlow thread heroes; the post card can drift toward the banned phone mock; times are SAMPLE story beats, not claims.",
+    "recommended": false
+  }
+]

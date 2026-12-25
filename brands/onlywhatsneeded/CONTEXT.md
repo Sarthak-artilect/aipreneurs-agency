@@ -1,0 +1,20 @@
+# Only What's Needed: context map
+
+Built 2026-12-25. Read `README.md` first, then only the folder the task needs.
+
+| Folder | What is in it | Files |
+|---|---|---|
+| `research/` | brand research notes (text only) | 2 |
+| `competitors/` | competitor research (empty = missing) | 1 |
+| `website-audit/` | audit reports and pages of the current site and of the preview | 16 |
+| `original-website/` | crawl of the current site: pages, navigation, gaps (for prospects: no copy, products or collections) | 7 |
+| `revamp/source/` | preview source code (no media, fonts or dist) | 128 |
+| `revamp/repo-docs/` | the revamp repo's own README, HANDOFF, LEARNINGS, CLAUDE.md | 6 |
+| `design-references/` | design direction, rubric, measurement | 4 |
+| `deck/` | pitch deck PDFs, dated | 3 |
+| `pitch-deck/` | pitch pack sources | 2 |
+| `outreach/` | outreach kit: email, audit page, deck html, storyboard, video script | 19 |
+| `feedback/` | feedback received | 1 |
+| `decisions/` | dated decisions for this brand | 1 |
+
+Source of truth on the owner's machine: `../../../onlywhatsneeded-revamp/` (synced by `tools/sync-knowledge.py`; the local folders stay authoritative).

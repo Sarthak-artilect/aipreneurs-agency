@@ -1,0 +1,22 @@
+{
+ "_what": "Plans that are not on the page, and the notes, kept out of the built files (the plan bans the word Studio and its numbers in the bundle).",
+ "future": [
+  {
+   "name": "Studio",
+   "india": 4999,
+   "global": 99,
+   "credits": 160,
+   "creators": 150,
+   "brands": 5,
+   "users": 5,
+   "for": "Content teams operating across multiple brands.",
+   "open": false,
+   "future": true
+  }
+ ],
+ "notes": [
+  "Monitored creators are adaptive (not a fixed refresh interval).",
+  "Studio is a future plan (available: false in the owner's config); v11 leaves it out. The PM decides whether to show it."
+ ],
+ "_source": "intake/drafts-2026-11-30/viralfind_landing_page_v10_6.html (launchConfig.plans, futurePlans) and v11 (plans). Owner confirmed all facts in these files on 2026-11-30. Prices are monthly, before applicable taxes; tax is never shown (owner, 2026-11-29)."
+}

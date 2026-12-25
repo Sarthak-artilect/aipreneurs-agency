@@ -1,0 +1,31 @@
+/* Product details · About it (open) + facts accordions. White stage, ink type, each key feature ticked with a small
+   pink swipe (the brand's mark, never a stock icon). */
+.facts { padding-top: var(--s-8); }
+.facts__grid { display: grid; gap: var(--s-7); }
+.facts__k { color: var(--pink-deep); }
+.facts__h { margin-top: var(--s-2); max-width: 16ch; }
+.facts__lede { margin-top: var(--s-4); font: 400 var(--fs-base)/1.6 var(--body); color: var(--ink); max-width: 62ch; text-wrap: pretty; }
+.facts__sub { margin-top: var(--s-6); font: 650 var(--fs-lg)/1.2 var(--body); letter-spacing: 0; }
+.facts__feat { display: grid; gap: var(--s-3); margin: var(--s-4) 0 0; padding: 0; }
+.facts__feat li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: var(--s-3); align-items: center; font-size: var(--fs-base); }
+.facts__feat svg { width: 26px; height: 12px; overflow: visible; }
+.facts__feat path { stroke: var(--pink); stroke-width: 4px; stroke-linecap: round; }
+
+.facts__list { border-top: 1px solid var(--line); align-self: start; }
+.facts__i { border-bottom: 1px solid var(--line); }
+.facts__s {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 60px;
+  font: 650 var(--fs-lg)/1.25 var(--body); cursor: pointer; list-style: none;
+}
+.facts__s::-webkit-details-marker { display: none; }
+.facts__plus { position: relative; flex: none; width: 16px; height: 16px; }
+.facts__plus::before, .facts__plus::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform var(--t-fast) var(--ease-out); }
+.facts__plus::after { transform: rotate(90deg); }
+.facts__i[open] .facts__plus::after { transform: rotate(0deg); }
+.facts__b { display: grid; gap: var(--s-2); padding: 0 0 var(--s-5); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-soft); }
+.facts__ul { display: grid; gap: var(--s-2); margin: 0; padding-left: 1.1em; }
+.facts__ul li::marker { color: var(--pink-deep); }
+
+@media (min-width: 900px) {
+  .facts__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 112px); align-items: start; }
+}

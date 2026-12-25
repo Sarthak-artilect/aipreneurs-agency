@@ -1,0 +1,67 @@
+/* The illustrated Rohit (lib/rig.js). Colours: CHARACTER.md §4. Skin, hair, beard, brows, eyes are fixed;
+   tee, trousers, shades and the rim line mix with the chapter tint --bg. */
+.rk { display: block; width: 100%; height: auto; overflow: visible; --rk-fill: 1; }
+.rk .sk { fill: var(--skin); }
+.rk .sh, .rk .sh-ear { fill: var(--skin-shade); }
+.rk .dp { fill: var(--skin-deep); }
+.rk .lip { fill: #A8664F; }
+.rk .hr { fill: var(--hair); }
+.rk .hl { fill: #2A2624; }
+.rk .wh { fill: #FFFDF6; }
+.rk .pupil { fill: var(--ink); }
+.rk .te { fill: color-mix(in oklab, var(--tee) 94%, var(--bg)); } /* §4 says 88 %; on volt that read olive, 94 % stays charcoal */
+.rk .cs { fill: color-mix(in oklab, #000 32%, var(--tee-tint)); }
+.rk .tr-s { fill: color-mix(in oklab, #000 28%, color-mix(in oklab, #34343A 90%, var(--bg))); }
+.rk .tr { fill: color-mix(in oklab, #34343A 90%, var(--bg)); }
+.rk .sho { fill: var(--ink); }
+.rk .f-shadow { fill: color-mix(in oklab, var(--ink) 14%, transparent); }
+.rk .rim { fill: none; stroke: var(--rim); stroke-width: 2.6; stroke-linecap: round; }
+.rk .cs-line { fill: none; stroke: color-mix(in oklab, #000 32%, var(--tee-tint)); stroke-width: 6; stroke-linecap: round; }
+.rk .lens { fill: color-mix(in oklab, #fff 7%, transparent); }
+.rk .mo { fill: #3A1E17; }
+
+/* Ink: monoline, round caps; 4.8 units ≈ 3 px at desktop size, ≈ 2.5 px at 390 */
+.rk .i path, .rk .i-m, .rk .i-lash { fill: none; stroke: var(--ink); stroke-width: 4.8; stroke-linecap: round; stroke-linejoin: round; }
+.rk .i .t, .rk .i-m, .rk .i-lash, .rk .i .flow { stroke-width: 2.8; }
+.rk .i-m { stroke: #5A2E22; stroke-width: 2.2; }
+.rk .i .c { stroke: color-mix(in oklab, #000 40%, var(--tee-tint)); }
+
+.rk .brow path { stroke-width: 9.5; stroke: var(--hair); }
+.rk .frame { stroke-width: 2.6 !important; stroke: #1B1B1D; }
+.rk .glint { fill: none; stroke: var(--rk-glint, var(--volt)); stroke-width: 3.2; stroke-linecap: round; }
+
+/* Pencil layer: hidden in the finished drawing, visible in the sketch state */
+.rk .p path { fill: none; stroke: var(--pencil); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rk .p-fig path { stroke-width: 2.2; opacity: .85; }
+.rk .p { opacity: 0; }
+
+/* Fill wipe: one clip rect for every fill group; --rk-fill 0 → 1 wipes colour in from the left */
+.rk .rk-wipe { transform: translateX(calc((var(--rk-fill) - 1) * 470px)); }
+
+/* Eyes: the lid is the eye shape scaled from its top edge (no clip). --lid 0 = open, 1 = closed.
+   Driven by a custom property (not GSAP transforms) so the CSS sketch state and the timeline never fight. */
+.rk .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(var(--lid, 0)); }
+.rk .pupil { transform-box: fill-box; transform-origin: center; }
+
+/* Sketch state (first frame of The Inking). Only when JS runs and motion is allowed, so no-JS and reduced
+   motion always see the finished, inked drawing. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .rk--sketch { --rk-fill: 0; }
+  html.js .rk--sketch .p { opacity: 1; }
+  html.js .rk--sketch .i path, html.js .rk--sketch .i-m, html.js .rk--sketch .i-lash { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
+  html.js .rk--sketch .lid { --lid: 1; }
+  html.js .rk--sketch .glint { opacity: 0; }
+}
+
+/* Hair locks + beard (2026-11-06 redraw): front locks a lift above the dark back mass so ink separations read;
+   beard cheeks a touch lighter than the moustache and chin point. Still fixed colours (never re-tint). */
+.rk .hf { fill: #231C19; }
+.rk .bd { fill: #1F1916; }
+.rk .i .flow { stroke: #2A2624; stroke-width: 3; } /* r2: near-black sheen, never grey */
+.rk .i .tex { stroke: #0B0908; }
+.rk .i .lidl { stroke-width: 4; }
+.rk .pen { fill: #2B2B2E; }
+.rk .pen-tip { fill: #F1D9B5; }
+/* Un-inking (05 BEYOND): one variable fades every ink group at once. */
+.rk .i, .rk .i-m, .rk .i-lash, .rk .brow { opacity: var(--ink-o, 1); }
+.rk.rk--bust, .rk.rk--half { overflow: hidden; }

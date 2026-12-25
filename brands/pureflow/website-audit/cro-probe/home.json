@@ -1,0 +1,238 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-26T14:48:15.098Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Breathe better. Live better.\" at 146 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"Shop Pro Nasal Strips · from ₹749\" at 531 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag · ₹749\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "38 tracked elements, 21 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (4 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 13964,
+    "screens": 16.5,
+    "overflow": false,
+    "h1": {
+      "text": "Breathe better. Live better.",
+      "y": 146,
+      "h": 82,
+      "w": 350
+    },
+    "price": {
+      "text": "₹749",
+      "y": 548,
+      "h": 17,
+      "w": 87
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 964,
+      "h": 44,
+      "w": 44
+    },
+    "anyCta": {
+      "text": "Shop Pro Nasal Strips · from ₹749",
+      "y": 531,
+      "h": 52,
+      "w": 350
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": 1.1,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 44,
+    "tracked": {
+      "count": 38,
+      "events": [
+        "header_announce_step",
+        "menu_whatsapp",
+        "home_hero_shop",
+        "home_hero_finder",
+        "home_card_quick",
+        "home_finder_pick",
+        "home_card_add",
+        "home_finder_quiz",
+        "home_range_all",
+        "home_trust_whatsapp",
+        "home_measured_pdp",
+        "home_measured_article",
+        "home_proof_quick",
+        "home_capture_submit",
+        "home_offer_subscribe",
+        "home_combo_add",
+        "home_faq_whatsapp",
+        "home_closing_add",
+        "home_closing_shop",
+        "footer_whatsapp",
+        "home_bar_add_to_bag"
+      ]
+    },
+    "addButtons": 6,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag · ₹749",
+      "h": 80
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 12474,
+    "screens": 13.9,
+    "overflow": false,
+    "h1": {
+      "text": "Breathe better. Live better.",
+      "y": 152,
+      "h": 73,
+      "w": 868
+    },
+    "price": {
+      "text": "₹749",
+      "y": 729,
+      "h": 17,
+      "w": 87
+    },
+    "buyCta": {
+      "text": "+ Add",
+      "tracked": true,
+      "y": 1406,
+      "h": 44,
+      "w": 44
+    },
+    "anyCta": {
+      "text": "Shop Pro Nasal Strips · from ₹749",
+      "y": 711,
+      "h": 52,
+      "w": 322
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": true
+    },
+    "screensToBuy": 1.6,
+    "smallTargets": {
+      "count": 3,
+      "worst": [
+        {
+          "text": "PUREFLOW PRO NASAL STRIPS",
+          "y": 1557,
+          "h": 29,
+          "w": 241
+        },
+        {
+          "text": "PUREFLOW MOUTH TAPE↗ (live site, not in this preview)",
+          "y": 1557,
+          "h": 29,
+          "w": 206
+        },
+        {
+          "text": "Shark Sleep Bundle↗ (live site, not in this preview)",
+          "y": 1557,
+          "h": 29,
+          "w": 156
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 44,
+    "tracked": {
+      "count": 38,
+      "events": [
+        "header_announce_step",
+        "menu_whatsapp",
+        "home_hero_shop",
+        "home_hero_finder",
+        "home_card_quick",
+        "home_finder_pick",
+        "home_card_add",
+        "home_finder_quiz",
+        "home_range_all",
+        "home_trust_whatsapp",
+        "home_measured_pdp",
+        "home_measured_article",
+        "home_proof_quick",
+        "home_capture_submit",
+        "home_offer_subscribe",
+        "home_combo_add",
+        "home_faq_whatsapp",
+        "home_closing_add",
+        "home_closing_shop",
+        "footer_whatsapp",
+        "home_bar_add_to_bag"
+      ]
+    },
+    "addButtons": 6,
+    "errors": []
+  }
+}

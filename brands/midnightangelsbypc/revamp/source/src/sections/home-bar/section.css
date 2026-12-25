@@ -1,0 +1,5 @@
+/* Phone bar addendum: hidden while a field has focus; the closing band keeps room under its buttons for the bar. */
+html.js .sbar.is-typing { transform: translateY(110%); visibility: hidden; }
+@media (max-width: 767px) { .closing { padding-bottom: calc(var(--s-7) + 72px); } }
+.sbar .btn[hidden] { display: none; }
+@media (max-width: 399px) { .sbar [data-bar-add] { padding-inline: 10px; font-size: 15px; } }

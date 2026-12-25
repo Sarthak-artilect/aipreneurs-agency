@@ -1,0 +1,26 @@
+.svc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); row-gap: 0; border-top: 1px solid var(--line); }
+.svc__cell { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.svc__cell .t-label { color: var(--pink-deep); }
+.svc__h { font: 700 var(--fs-base)/1.25 var(--body); }
+.svc__cell--wide { grid-column: 1 / -1; }
+.svc__p { font-size: var(--fs-xs, 13px); line-height: 1.4; color: var(--ink-soft); }
+.svc__a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--fs-sm)/1 var(--body); text-decoration: underline; text-underline-offset: 0.25em; }
+.svc__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-8); }
+.svc__line { flex-basis: 100%; }
+@media (min-width: 768px) {
+  .svc__grid { column-gap: var(--s-6); }
+}
+@media (min-width: 1200px) {
+  .svc__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; }
+  .svc__cell { border-bottom: 0; border-top: 2px solid var(--ink); padding-right: var(--s-4); }
+  .svc__cell--wide { grid-column: auto; }
+}
+/* Phones (PM pass 2026-11-26): compact band, about 700 px */
+@media (max-width: 767px) {
+  .svc.section { padding-block: var(--s-3) var(--s-5); }
+  .svc__cell { gap: 2px; padding: var(--s-2) 0 0; }
+  .svc__a { margin-top: -6px; }
+  .svc__end { gap: var(--s-2); margin-top: var(--s-3); }
+  .svc__end .btn { min-height: 46px; padding-inline: var(--s-4); }
+  .svc__end .svc__line { font-size: 24px; line-height: 1.1; }
+}

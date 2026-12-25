@@ -1,0 +1,216 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "http://localhost:4328/products/pureflow-nasal-strips/",
+  "mode": "preview",
+  "date": "2026-11-26T16:48:15.761Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"PUREFLOW PRO NASAL STRIPS\" at 399 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹749 at 492 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Add to bag · ₹749\" at 733 px = 0.9 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag · ₹749\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "18 tracked elements, 17 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (4 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 11557,
+    "screens": 13.7,
+    "overflow": false,
+    "h1": {
+      "text": "PUREFLOW PRO NASAL STRIPS",
+      "y": 399,
+      "h": 23,
+      "w": 350
+    },
+    "price": {
+      "text": "₹749",
+      "y": 492,
+      "h": 51,
+      "w": 350
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹749",
+      "tracked": true,
+      "y": 733,
+      "h": 52,
+      "w": 216
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹749",
+      "y": 733,
+      "h": 52,
+      "w": 216
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 27,
+    "tracked": {
+      "count": 18,
+      "events": [
+        "header_announce_step",
+        "menu_whatsapp",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_whatsapp",
+        "pdp_share",
+        "pdp_test_article",
+        "pdp_reviews_live",
+        "pdp_review_write",
+        "pdp_faq_whatsapp",
+        "pdp_combo_add",
+        "pdp_pairs_quick",
+        "pdp_next_shop",
+        "pdp_next_quiz",
+        "footer_whatsapp",
+        "pdp_bar_add_to_bag"
+      ]
+    },
+    "addButtons": 2,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag · ₹749",
+      "h": 80
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 9041,
+    "screens": 10,
+    "overflow": false,
+    "h1": {
+      "text": "PUREFLOW PRO NASAL STRIPS",
+      "y": 136,
+      "h": 36,
+      "w": 575
+    },
+    "price": {
+      "text": "₹749",
+      "y": 228,
+      "h": 58,
+      "w": 575
+    },
+    "buyCta": {
+      "text": "Add to bag · ₹749",
+      "tracked": true,
+      "y": 506,
+      "h": 52,
+      "w": 441
+    },
+    "anyCta": {
+      "text": "Add to bag · ₹749",
+      "y": 506,
+      "h": 52,
+      "w": 441
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.6,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 4,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 27,
+    "tracked": {
+      "count": 18,
+      "events": [
+        "header_announce_step",
+        "menu_whatsapp",
+        "pdp_add_to_bag",
+        "pdp_buy_now",
+        "pdp_pincode_check",
+        "pdp_whatsapp",
+        "pdp_share",
+        "pdp_test_article",
+        "pdp_reviews_live",
+        "pdp_review_write",
+        "pdp_faq_whatsapp",
+        "pdp_combo_add",
+        "pdp_pairs_quick",
+        "pdp_next_shop",
+        "pdp_next_quiz",
+        "footer_whatsapp",
+        "pdp_bar_add_to_bag"
+      ]
+    },
+    "addButtons": 2,
+    "errors": []
+  }
+}

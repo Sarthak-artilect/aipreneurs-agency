@@ -1,0 +1,67 @@
+{
+ "schema": "gpt-import-ledger/1",
+ "briefs": {
+  "revamp-efficiency-4a1-20261208": {
+   "state": "rejected",
+   "received": "2026-12-08T15:39:50+05:30",
+   "sha256": "978fcf52712d97d0e02726ee7073b5a810b9bb31702f78cbb38aa3b2473ff9b9",
+   "body_sha256": "2e25dd4ddc2e47e7f097e209517f81c584063e809f9d93fa2d38e6a202ba47f2",
+   "references": "ctx-20261208T093203Z-8bed5b",
+   "file": "gpt/imports/revamp-efficiency-4a1-20261208.md",
+   "history": [
+    {
+     "state": "rejected",
+     "at": "2026-12-08T15:39:50+05:30"
+    }
+   ]
+  },
+  "brief-revamp-efficiency-4a1-20261208": {
+   "state": "applied",
+   "received": "2026-12-08T15:40:59+05:30",
+   "sha256": "a3c3bc1ce7990360c62720249681323555e267acb80a0c8bf0000bfd34344424",
+   "body_sha256": "2e25dd4ddc2e47e7f097e209517f81c584063e809f9d93fa2d38e6a202ba47f2",
+   "references": "ctx-20261208T093203Z-8bed5b",
+   "file": "gpt/imports/brief-revamp-efficiency-4a1-20261208.md",
+   "history": [
+    {
+     "state": "validated",
+     "at": "2026-12-08T15:40:59+05:30"
+    },
+    {
+     "state": "approved",
+     "at": "2026-12-08T16:01:19+05:30",
+     "note": "owner approved revised batch T1-T7 incl. global /revamp edit, 2026-12-08"
+    },
+    {
+     "state": "applied",
+     "at": "2026-12-08T16:15:37+05:30",
+     "note": "T1-T7 complete; 41/41 tests; context ctx-20261208T104335Z-ac7f46; report ~/Desktop/REVAMP_PHASE_4A1_RESULT.md"
+    }
+   ]
+  },
+  "brief-builder-4a2-20261208": {
+   "state": "applied",
+   "received": "2026-12-08T17:03:34+05:30",
+   "sha256": "31b49593ee77b5d6269837915fdc01a39ec89319d1acbaec22052f9a9abcd5f0",
+   "body_sha256": "19c37b7516c29460c593e09bd481283a7a230d3513f1d0c5b8bfae618ab93d85",
+   "references": "cons-20261208T111244Z-942552",
+   "file": "gpt/imports/brief-builder-4a2-20261208.md",
+   "history": [
+    {
+     "state": "validated",
+     "at": "2026-12-08T17:03:34+05:30"
+    },
+    {
+     "state": "approved",
+     "at": "2026-12-08T17:11:28+05:30",
+     "note": "owner approved 4A.2 with 4 revisions + safeguards, 2026-12-08"
+    },
+    {
+     "state": "applied",
+     "at": "2026-12-08T17:44:53+05:30",
+     "note": null
+    }
+   ]
+  }
+ }
+}

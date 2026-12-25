@@ -1,0 +1,10 @@
+/* Next step (plan row `next-step`, 0.5 screen): two Riyadh cards side by side, then the session rail when there is one. */
+.coll-next { max-width: var(--max); margin: 24px auto 0; padding: 0 var(--gutter); }
+.coll-next__h { margin-bottom: 12px; font: 500 clamp(20px, 1vw + 17px, 30px)/1.2 var(--display); }
+.coll-next .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.coll-next .card__body { padding: 8px 10px 10px; }
+.coll-next__viewed { margin-top: 20px; margin-inline: calc(var(--gutter) * -1); }
+.coll-next__viewed[hidden] { display: none; }
+.coll-next__viewed .coll-next__h { padding-inline: var(--gutter); }
+@media (min-width: 768px) { .coll-next .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.coll-next .cards { max-width: 760px; }

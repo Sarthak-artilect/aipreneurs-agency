@@ -1,0 +1,177 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4327/",
+  "mode": "preview",
+  "date": "2026-11-26T17:27:23.299Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Power isn't inherited. It’s built.\" at 137 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"ADD TO CART : THRONE (100ML)\" at 488 px"
+    },
+    {
+      "item": "3",
+      "ok": false,
+      "text": "no sticky CTA on the phone after the first screen"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "no [data-add] button on this page"
+    },
+    {
+      "item": "19★",
+      "ok": false,
+      "text": "1 tracked elements, 1 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (0 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 11753,
+    "screens": 13.9,
+    "overflow": false,
+    "h1": {
+      "text": "Power isn't inherited. It’s built.",
+      "y": 137,
+      "h": 61,
+      "w": 358
+    },
+    "price": {
+      "text": "₹2,399",
+      "y": 443,
+      "h": 39,
+      "w": 140
+    },
+    "buyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "tracked": false,
+      "y": 488,
+      "h": 44,
+      "w": 155
+    },
+    "anyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "y": 488,
+      "h": 44,
+      "w": 155
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.6,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 42,
+    "tracked": {
+      "count": 1,
+      "events": [
+        "hero_play"
+      ]
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": null,
+    "bag": {
+      "tried": false
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 10545,
+    "screens": 11.7,
+    "overflow": false,
+    "h1": {
+      "text": "Power isn't inherited. It’s built.",
+      "y": 149,
+      "h": 64,
+      "w": 1231
+    },
+    "price": {
+      "text": "₹2,399",
+      "y": 561,
+      "h": 45,
+      "w": 140
+    },
+    "buyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "tracked": false,
+      "y": 613,
+      "h": 48,
+      "w": 260
+    },
+    "anyCta": {
+      "text": "ADD TO CART : THRONE (100ML)",
+      "y": 613,
+      "h": 48,
+      "w": 260
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 1,
+      "worst": [
+        {
+          "text": "6",
+          "y": 844,
+          "h": 40,
+          "w": 40
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 42,
+    "tracked": {
+      "count": 1,
+      "events": [
+        "hero_play"
+      ]
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "source": "https://bnbmehomes.com/",
+  "header": [
+    {
+      "label": "List your property",
+      "href": "/list-your-property"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
+    },
+    {
+      "label": "Owner login",
+      "href": "https://nerve.bnbmehomes.com/portal"
+    },
+    {
+      "label": "WhatsApp",
+      "href": "https://wa.me/971521792212?text=Hello%20bnbme%2C%20I%20have%20a%20question%20about%20a%20stay."
+    }
+  ],
+  "footer": [
+    {
+      "label": "Homes in Dubai",
+      "href": "/stays/dubai"
+    },
+    {
+      "label": "Homes in Riyadh",
+      "href": "/stays/riyadh"
+    },
+    {
+      "label": "Homes in Munich",
+      "href": "/stays/munich"
+    },
+    {
+      "label": "WhatsApp +971 521 792 212",
+      "href": "https://wa.me/971521792212"
+    },
+    {
+      "label": "sales@bnbme.me",
+      "href": "mailto:sales@bnbme.me"
+    },
+    {
+      "label": "Help centre",
+      "href": "/help"
+    },
+    {
+      "label": "Manage my booking",
+      "href": "/booking"
+    },
+    {
+      "label": "Cancellation policy",
+      "href": "/cancellation-policy"
+    },
+    {
+      "label": "FAQ",
+      "href": "/faq"
+    },
+    {
+      "label": "List your property",
+      "href": "/list-your-property"
+    },
+    {
+      "label": "How the fee works",
+      "href": "/list-your-property#fee"
+    },
+    {
+      "label": "Owner login",
+      "href": "https://nerve.bnbmehomes.com/portal"
+    },
+    {
+      "label": "About us",
+      "href": "/about"
+    },
+    {
+      "label": "Careers",
+      "href": "/careers"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms"
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
+    }
+  ]
+}

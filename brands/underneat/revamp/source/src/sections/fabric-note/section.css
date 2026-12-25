@@ -1,0 +1,7 @@
+/* Fabric note (§5 row 8). Accordion look (.acc) lives in styles/components.css. Tokens only. */
+.fnote { border-top: 1px solid var(--line); }
+.fnote__inner { display: grid; gap: var(--s-6); }
+.fnote__head { display: grid; gap: var(--s-3); }
+.fnote__link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); font-weight: 500; }
+@media (min-width: 1024px) { .fnote__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s-8); align-items: start; } }
+

@@ -1,0 +1,409 @@
+{
+  "name": "home",
+  "type": "home",
+  "url": "http://localhost:4337/",
+  "mode": "preview",
+  "category": "apparel-fashion",
+  "storeType": "wide-catalogue",
+  "date": "2026-11-26T14:18:31.928Z",
+  "gates": {
+    "firstProductMaxScreens": 1.7,
+    "minCardsFirst3Screens": 8,
+    "maxScreensToFourProducts": 3,
+    "maxLeadInScreens": 1,
+    "maxLengthScreens": 10,
+    "maxNoSellStretchScreens": 1,
+    "maxPinnedScreens": 0,
+    "maxPinnedBeforeProductsScreens": 0,
+    "headlineByMs": 1500,
+    "maxNeverPainted": 0,
+    "maxLateShare": 0.25
+  },
+  "checks": [
+    {
+      "id": "first second",
+      "ok": true,
+      "text": "headline and a button readable at 0.1 s (limit 1.5 s): \"We make sleep, lounge & travel wear for her, and matching sets for the\"",
+      "value": 65,
+      "limit": 1500
+    },
+    {
+      "id": "first product",
+      "ok": true,
+      "text": "first product with a price (\"Pretty Gangsta · ₹1,799 · Add to bag\", ₹1,799) 0.3 screens down (limit 1.7)",
+      "value": 0.3,
+      "limit": 1.7
+    },
+    {
+      "id": "products in the first 3 screens",
+      "ok": true,
+      "text": "16 products in the first 3 screens (need 8); 38 on the whole page, 32 with quick add",
+      "value": 16,
+      "limit": 8
+    },
+    {
+      "id": "a choice of products",
+      "ok": true,
+      "text": "4th different product 1.1 screens down (limit 3); 2nd at 1.1",
+      "value": 1.1,
+      "limit": 3
+    },
+    {
+      "id": "page length",
+      "ok": false,
+      "text": "10.4 phone screens long (guide 10; a guide, not a gate)",
+      "value": 10.4,
+      "limit": 10,
+      "soft": true
+    },
+    {
+      "id": "longest stretch with nothing to buy",
+      "ok": true,
+      "text": "1 screens with no product, no buy button and no sticky buy bar (screens 1.5 to 2.5; limit 1); sticky bar \"Open bag\" is navigation, not a buy button",
+      "value": 1,
+      "limit": 1
+    },
+    {
+      "id": "scroll pinned before the products",
+      "ok": true,
+      "text": "0 screens of scroll held before the visitor has met a second product or a buy button (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "scroll pinned",
+      "ok": true,
+      "text": "0 screens of scroll where the screen does not move on (limit 0)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "product pictures arrive",
+      "ok": true,
+      "text": "9 product pictures painted (0 late)",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "id": "rail pictures ready before the swipe",
+      "ok": false,
+      "text": "19 of 27 cards waiting in a swipe rail have their picture hidden until they are swiped in (a guide, not a gate yet)",
+      "value": 19,
+      "limit": 0,
+      "soft": true
+    },
+    {
+      "id": "product pictures on time",
+      "ok": true,
+      "text": "0 of 9 product pictures needed more than half a second on screen",
+      "value": 0,
+      "limit": 0.25
+    }
+  ],
+  "metrics": {
+    "lengthScreens": 10.4,
+    "truncated": false,
+    "overflow": false,
+    "intro": {
+      "headlineMs": 65,
+      "ctaMs": 65,
+      "imageMs": 272,
+      "headline": "We make sleep, lounge & travel wear for her, and matching sets for the",
+      "cta": "Pretty Gangsta · ₹1,799 · Add to bag"
+    },
+    "firstProduct": {
+      "screens": 0.3,
+      "name": "Pretty Gangsta · ₹1,799 · Add to bag",
+      "price": "₹1,799",
+      "quickAdd": true
+    },
+    "firstBuy": {
+      "screens": 0.5,
+      "text": "Pretty Gangsta · ₹1,799 · Add to bag"
+    },
+    "cards": {
+      "first1": 1,
+      "first3": 16,
+      "first5": 32,
+      "total": 38,
+      "withQuickAdd": 32
+    },
+    "choice": {
+      "second": 1.1,
+      "fourth": 1.1
+    },
+    "images": {
+      "judged": 9,
+      "onTime": 9,
+      "late": 0,
+      "never": 0,
+      "neverList": [],
+      "railSeen": 27,
+      "railHidden": 19
+    },
+    "sellingShare": 50,
+    "readyMs": 65,
+    "pinnedBeforeProductsScreens": 0,
+    "longestNoSell": {
+      "screens": 1,
+      "from": 1.5,
+      "to": 2.5,
+      "bar": "Open bag",
+      "shopButtons": 0
+    },
+    "longestNoSellInFlow": {
+      "screens": 2.5,
+      "from": 6.5,
+      "to": 9,
+      "bar": null,
+      "shopButtons": 2
+    },
+    "stickyBuyBar": true,
+    "pinnedScreens": 0,
+    "stickyBar": "Open bag",
+    "firstScreen": {
+      "h1": {
+        "text": "We make sleep, lounge & travel wear for her, and matching se",
+        "top": 440
+      },
+      "price": {
+        "text": "₹1,799",
+        "top": 375,
+        "h": 17
+      },
+      "buy": {
+        "text": "Pretty Gangsta · ₹1,799 · Add to bag",
+        "top": 362,
+        "docY": 362,
+        "h": 44,
+        "sticky": false,
+        "covered": false
+      },
+      "buyCovered": false
+    },
+    "stuck": 0,
+    "errors": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "scrollY": 0,
+      "cards": 1,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 1,
+      "scrollY": 422,
+      "cards": 2,
+      "buys": 1,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 2,
+      "scrollY": 844,
+      "cards": 2,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 3,
+      "scrollY": 1266,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 4,
+      "scrollY": 1688,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 5,
+      "scrollY": 2110,
+      "cards": 2,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 6,
+      "scrollY": 2532,
+      "cards": 2,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 7,
+      "scrollY": 2954,
+      "cards": 2,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 8,
+      "scrollY": 3376,
+      "cards": 2,
+      "buys": 1,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 9,
+      "scrollY": 3798,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 10,
+      "scrollY": 4220,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Open bag",
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 11,
+      "scrollY": 4642,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Pretty Gangsta · Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 12,
+      "scrollY": 5064,
+      "cards": 4,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Pretty Gangsta · Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": true,
+      "inFooter": false
+    },
+    {
+      "i": 13,
+      "scrollY": 5486,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Pretty Gangsta · Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 14,
+      "scrollY": 5908,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Pretty Gangsta · Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 15,
+      "scrollY": 6330,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": "Pretty Gangsta · Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 16,
+      "scrollY": 6752,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": "Pretty Gangsta · Add to bag · ₹1,799",
+      "barBuy": true,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 17,
+      "scrollY": 7174,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": false
+    },
+    {
+      "i": 18,
+      "scrollY": 7596,
+      "cards": 0,
+      "buys": 0,
+      "shops": 1,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    },
+    {
+      "i": 19,
+      "scrollY": 7930,
+      "cards": 0,
+      "buys": 0,
+      "shops": 0,
+      "bar": null,
+      "barBuy": false,
+      "sells": false,
+      "inFooter": true
+    }
+  ]
+}

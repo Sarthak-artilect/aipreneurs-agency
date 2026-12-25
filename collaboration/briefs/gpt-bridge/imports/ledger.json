@@ -1,0 +1,43 @@
+{
+ "schema": "gpt-import-ledger/1",
+ "briefs": {
+  "unidentified-7dc08e21": {
+   "state": "rejected",
+   "received": "2026-12-10T15:40:20+05:30",
+   "sha256": "7dc08e21bf2f983ec2df31b778595b3ab5a9300f234ae099c21abc25cbb89394",
+   "body_sha256": "45aa51fcfc12be57ce1cb7c24bdf61647e0a8c428f7bcc97ce2cd52f16cecc47",
+   "references": null,
+   "file": "gpt/imports/unidentified-7dc08e21.md",
+   "history": [
+    {
+     "state": "rejected",
+     "at": "2026-12-10T15:40:20+05:30"
+    }
+   ]
+  },
+  "brief-today-workload-compression-20261223": {
+   "state": "applied",
+   "received": "2026-12-23T18:34:05+05:30",
+   "sha256": "b3e4e2cdf9adeae5e9b940caac8edf1c12e5f56524f69068b91206e1182e4694",
+   "body_sha256": "003b5ebb4f1f601da1bcedbc1888a84c9e9fb905e931b5dc067b719eb1170ba0",
+   "references": "cons-20261223T123622Z-3ce0a0",
+   "file": "gpt/imports/brief-today-workload-compression-20261223.md",
+   "history": [
+    {
+     "state": "validated",
+     "at": "2026-12-23T18:34:05+05:30"
+    },
+    {
+     "state": "approved",
+     "at": "2026-12-23T19:11:02+05:30",
+     "note": null
+    },
+    {
+     "state": "applied",
+     "at": "2026-12-23T19:22:12+05:30",
+     "note": null
+    }
+   ]
+  }
+ }
+}

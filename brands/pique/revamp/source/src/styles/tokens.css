@@ -1,0 +1,57 @@
+/* Tokens: V3 design system A. New Leaf (design/v3/design-options.json id "new-leaf", DESIGN-SYSTEM-OPTIONS.md §2).
+   White page, cool mist tint, pine ink. Sprout (#3BDE8E) means MATCH / DM SENT only: always a fill behind ink with a
+   check and words, never text on white, never a button or decoration. base.css and every section use only these names. */
+:root {
+  /* Palette */
+  --page: #FFFFFF;          /* page background (bright, not paper) */
+  --mist: #EDF6F0;          /* section tint, comment window, toggle track */
+  --ink: #0C2A20;           /* pine ink: all text, primary button, toasts, phone bezel (15.35:1) */
+  --ink-soft: #4A6158;      /* secondary copy, unmatched comments, input and chip borders (6.68:1) */
+  --line: #CFE0D6;          /* hairlines, card borders (decorative only) */
+  --sprout: #3BDE8E;        /* MATCH / DM SENT only, behind ink (8.79:1) */
+  --match: #DDF8EA;         /* matched comment tint (ink 13.67:1) */
+  --fern: #05683F;          /* links, numerals, focus ring, logo leaf base (6.87:1) */
+  --needs: #8A5300;         /* [needs client input] text on --needs-bg (5.81:1) */
+  --needs-bg: #FFF4E0;
+
+  /* Starter names (engine contract) mapped onto New Leaf */
+  --bg: var(--page);
+  --haze: var(--page);
+  --accent-line: var(--line);
+  --focus: var(--fern);
+
+  /* Type: Funnel Display / Funnel Sans / Fragment Mono, self-hosted (index.html @font-face) */
+  --display: "Funnel Display", "Funnel Display Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: "Funnel Sans", "Funnel Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale (phone first; >= 1024 in the media query below). Nothing under 14 px. */
+  --fs-h1: 40px; --lh-h1: 1;
+  --fs-h2: 34px; --fs-h3: 22px;
+  --fs-body: 16px; --lh-body: 1.5;
+  --fs-small: 14px;
+  --fs-mono: 14px;
+
+  /* Motion: grow, don't bounce */
+  --ease: cubic-bezier(.22, 1, .36, 1);   /* GSAP power4.out */
+  --t-state: 180ms; --t-row: 320ms; --t-entry: 600ms;
+  --wave: 280ms;
+
+  /* Shape */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(12 42 32 / .06), 0 12px 32px -16px rgb(12 42 32 / .22);
+  --shadow-raised: 0 18px 48px -20px rgb(12 42 32 / .35);
+  --shadow-toast: 0 10px 24px -10px rgb(12 42 32 / .45);
+  --ring: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--fern);
+
+  /* Space and layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --gutter: 16px;
+  --section-y: clamp(64px, 8vw, 128px);
+  --max: 1280px;
+  --nav-h: 56px;
+  --z-nav: 50; --z-sheet: 60; --z-toast: 70;
+}
+@media (min-width: 768px) { :root { --gutter: 32px; --fs-body: 18px; --lh-body: 1.55; --fs-small: 15px; --fs-mono: 15px; --nav-h: 72px; } }
+@media (min-width: 1024px) { :root { --fs-h2: 52px; --fs-h3: 26px; } }
+@media (min-width: 1360px) { :root { --gutter: 80px; } }

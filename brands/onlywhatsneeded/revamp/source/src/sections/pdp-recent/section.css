@@ -1,0 +1,4 @@
+/* Recently viewed: a quiet strip of store cards; hidden until the session has viewed another product. */
+.precent[hidden] { display: none; }
+.precent .phead__h { font-size: var(--fs-h3); }
+.precent .phead { margin-bottom: var(--s-4); }

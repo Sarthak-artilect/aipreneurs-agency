@@ -1,0 +1,428 @@
+{
+  "stylesheets": [
+    "https://www.borngood.in/cdn/shop/t/148/assets/base.css?v=47728626960556714321794497087",
+    "https://www.borngood.in/cdn/shop/t/148/assets/slick.css?v=98340474046176884051794497087",
+    "https://www.borngood.in/cdn/shop/t/148/assets/slick-theme.css?v=11302668631873464751794547032",
+    "https://www.borngood.in/cdn/shop/t/148/assets/manic.css?v=98688476386880032391794547032",
+    "https://www.borngood.in/cdn/shop/t/148/assets/component-predictive-search.css?v=165644661289088488651794497087",
+    "https://www.borngood.in/cdn/shop/t/148/assets/shopflo-styles.css?v=46519991114514861241794497087",
+    "https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_theme_leex.css",
+    "https://www.borngood.in/cdn/shop/t/148/assets/component-list-menu.css?v=151968516119678728991794497087",
+    "https://www.borngood.in/cdn/shop/t/148/assets/component-search.css?v=96455689198851321781794497087",
+    "https://www.borngood.in/cdn/shop/t/148/assets/component-menu-drawer.css?v=182311192829367774911794497087",
+    "https://www.borngood.in/cdn/shop/t/148/assets/component-cart-notification.css?v=119852831333870967341794497087",
+    "https://www.borngood.in/cdn/shop/t/148/assets/component-cart-items.css?v=23917223812499722491794497087"
+  ],
+  "css_bytes": 338547,
+  "color_vars": {
+    "--color-base-text": "0, 0, 0",
+    "--color-shadow": "0, 0, 0",
+    "--color-base-background-1": "255, 255, 255",
+    "--color-base-background-2": "243, 243, 243",
+    "--color-base-solid-button-labels": "255, 255, 255",
+    "--color-base-outline-button-labels": "18, 18, 18",
+    "--color-base-accent-1": "0, 177, 137",
+    "--color-base-accent-2": "51, 79, 180",
+    "--payment-terms-background-color": "#ffffff",
+    "--gradient-base-background-1": "#ffffff",
+    "--gradient-base-background-2": "#f3f3f3",
+    "--gradient-base-accent-1": "#00b189",
+    "--gradient-base-accent-2": "#334fb4",
+    "--shopflo-account-icon-color-primary": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+    "--shopflo-account-label-color-primary": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+    "--shopflo-account-icon-color-secondary": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+    "--shopflo-account-label-color-secondary": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+    "--shopflo-account-icon-color-tertiary": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+    "--shopflo-account-label-color-tertiary": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+    "--jdgm-primary-color": "#108474",
+    "--jdgm-secondary-color": "rgba(16,132,116,0.1)",
+    "--jdgm-star-color": "#00b189",
+    "--jdgm-write-review-text-color": "white",
+    "--jdgm-write-review-bg-color": "#108474",
+    "--jdgm-paginate-color": "#108474",
+    "--jdgm-reviewer-name-color": "#108474",
+    "--jdgm-snippet-card-color": "#fff",
+    "--jdgm-snippet-text-color": "#000",
+    "--jdgm-snippet-lighter-text-color": "#7B7B7B",
+    "--jdgm-snippet-star-color": "#108474",
+    "--jdgm-snippet-arrows-bg-color": "#fff",
+    "--jdgm-snippet-arrows-color": "#000",
+    "--color-foreground": "var(--color-base-text)",
+    "--color-background": "var(--color-base-background-1)",
+    "--gradient-background": "var(--gradient-base-background-1)",
+    "--color-link": "var(--color-base-outline-button-labels)",
+    "--color-button": "var(--color-base-accent-1)",
+    "--color-button-text": "var(--color-base-solid-button-labels)",
+    "--alpha-button-background": "1",
+    "--color-badge-background": "var(--color-background)",
+    "--color-badge-border": "var(--color-foreground)",
+    "--color-card-hover": "var(--color-base-text)",
+    "--color-icon": "rgb(var(--color-base-text))",
+    "--shopflo-account-icon-color": "var(--shopflo-account-icon-color-primary) !important",
+    "--shopflo-account-label-color": "var(--shopflo-account-label-color-primary) !important",
+    "--shopflo-account-drawer-item-color": "var(--shopflo-account-drawer-item-color-primary, #344054) !important"
+  },
+  "font_vars": {
+    "--font-body-family": "Assistant, sans-serif",
+    "--font-body-style": "normal",
+    "--font-body-weight": "400",
+    "--font-body-weight-bold": "700",
+    "--font-heading-family": "Assistant, sans-serif",
+    "--font-heading-style": "normal",
+    "--font-heading-weight": "400",
+    "--font-body-scale": "1.0",
+    "--font-heading-scale": "1.0",
+    "--shopflo-account-label-font-size-primary": "14px",
+    "--shopflo-account-label-font-size-secondary": "14px",
+    "--shopflo-account-label-font-size-tertiary": "14px",
+    "--shopflo-account-label-font-size": "var(--shopflo-account-label-font-size-primary) !important"
+  },
+  "spacing_vars": {
+    "--media-padding": "px",
+    "--page-width": "120rem",
+    "--page-width-margin": "0rem",
+    "--card-image-padding": "0.0rem",
+    "--spacing-sections-desktop": "0px",
+    "--spacing-sections-mobile": "0px",
+    "--grid-desktop-vertical-spacing": "8px",
+    "--grid-desktop-horizontal-spacing": "8px",
+    "--grid-mobile-vertical-spacing": "4px",
+    "--grid-mobile-horizontal-spacing": "4px",
+    "--inputs-margin-offset": "0px",
+    "--shopflo-account-icon-gap-primary": "6px",
+    "--shopflo-account-button-padding-inline-primary": "0px",
+    "--shopflo-account-button-padding-block-primary": "0px",
+    "--shopflo-account-icon-gap-secondary": "6px",
+    "--shopflo-account-button-padding-inline-secondary": "0px",
+    "--shopflo-account-button-padding-block-secondary": "0px",
+    "--shopflo-account-icon-gap-tertiary": "6px",
+    "--shopflo-account-button-padding-inline-tertiary": "0px",
+    "--shopflo-account-button-padding-block-tertiary": "0px",
+    "--shopflo-account-icon-gap": "var(--shopflo-account-icon-gap-primary) !important",
+    "--shopflo-account-button-padding-inline": "var(--shopflo-account-button-padding-inline-primary) !important",
+    "--shopflo-account-button-padding-block": "var(--shopflo-account-button-padding-block-primary) !important"
+  },
+  "radius_vars": {
+    "--media-radius": "0px",
+    "--media-shadow-blur-radius": "5px",
+    "--card-corner-radius": "0.0rem",
+    "--card-shadow-blur-radius": "0.5rem",
+    "--badge-corner-radius": "4.0rem",
+    "--popup-corner-radius": "0px",
+    "--popup-shadow-blur-radius": "5px",
+    "--drawer-shadow-blur-radius": "5px",
+    "--text-boxes-radius": "0px",
+    "--text-boxes-shadow-blur-radius": "5px",
+    "--buttons-radius": "0px",
+    "--buttons-radius-outset": "0px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--inputs-radius": "0px",
+    "--inputs-shadow-blur-radius": "5px",
+    "--inputs-radius-outset": "0px",
+    "--variant-pills-radius": "40px",
+    "--variant-pills-shadow-blur-radius": "5px",
+    "--shopflo-account-button-radius-primary": "8px",
+    "--shopflo-account-button-radius-secondary": "8px",
+    "--shopflo-account-button-radius-tertiary": "8px",
+    "--jdgm-border-radius": "0",
+    "--jdgm-snippet-border-radius": "8px",
+    "--border-radius": "var(--card-corner-radius)",
+    "--shadow-blur-radius": "var(--card-shadow-blur-radius)",
+    "--shopflo-account-button-radius": "var(--shopflo-account-button-radius-primary) !important",
+    "--shopflo-account-drawer-radius": "var(--shopflo-account-drawer-radius-primary, 8px) !important"
+  },
+  "button_vars": {
+    "--color-base-solid-button-labels": "255, 255, 255",
+    "--color-base-outline-button-labels": "18, 18, 18",
+    "--buttons-radius": "0px",
+    "--buttons-radius-outset": "0px",
+    "--buttons-border-width": "1px",
+    "--buttons-border-opacity": "1.0",
+    "--buttons-shadow-opacity": "0.0",
+    "--buttons-shadow-visible": "0",
+    "--buttons-shadow-horizontal-offset": "0px",
+    "--buttons-shadow-vertical-offset": "4px",
+    "--buttons-shadow-blur-radius": "5px",
+    "--buttons-border-offset": "0px",
+    "--shopflo-account-button-padding-inline-primary": "0px",
+    "--shopflo-account-button-padding-block-primary": "0px",
+    "--shopflo-account-button-bg-primary": "linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 100%)",
+    "--shopflo-account-button-radius-primary": "8px",
+    "--shopflo-account-button-shadow-primary": "none",
+    "--shopflo-account-button-padding-inline-secondary": "0px",
+    "--shopflo-account-button-padding-block-secondary": "0px",
+    "--shopflo-account-button-bg-secondary": "linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 100%)",
+    "--shopflo-account-button-radius-secondary": "8px",
+    "--shopflo-account-button-shadow-secondary": "none",
+    "--shopflo-account-button-padding-inline-tertiary": "0px",
+    "--shopflo-account-button-padding-block-tertiary": "0px",
+    "--shopflo-account-button-bg-tertiary": "linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 100%)",
+    "--shopflo-account-button-radius-tertiary": "8px",
+    "--shopflo-account-button-shadow-tertiary": "none",
+    "--color-button": "var(--color-base-accent-1)",
+    "--color-button-text": "var(--color-base-solid-button-labels)",
+    "--alpha-button-background": "1",
+    "--alpha-button-border": "1",
+    "--shopflo-account-button-padding-inline": "var(--shopflo-account-button-padding-inline-primary) !important",
+    "--shopflo-account-button-padding-block": "var(--shopflo-account-button-padding-block-primary) !important",
+    "--shopflo-account-button-bg": "var(--shopflo-account-button-bg-primary) !important",
+    "--shopflo-account-button-radius": "var(--shopflo-account-button-radius-primary) !important",
+    "--shopflo-account-button-shadow": "var(--shopflo-account-button-shadow-primary) !important"
+  },
+  "font_faces": [
+    "Assistant",
+    "JudgemeStar",
+    "slick",
+    "Aquino Demo",
+    "Playfair Display Regular",
+    "Playfair Display Bold",
+    "Barlow Medium",
+    "Barlow SemiBold"
+  ],
+  "font_families_used": [
+    [
+      "'Barlow Medium', sans-serif",
+      109
+    ],
+    [
+      "'Playfair Display Bold', serif",
+      41
+    ],
+    [
+      "'Barlow SemiBold', sans-serif",
+      33
+    ],
+    [
+      "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      9
+    ],
+    [
+      "'Aquino Demo', sans-serif",
+      6
+    ],
+    [
+      "var(--font-body-family)",
+      4
+    ],
+    [
+      "Assistant",
+      3
+    ],
+    [
+      "slick",
+      3
+    ],
+    [
+      "'JudgemeStar'",
+      2
+    ],
+    [
+      "'Playfair Display', serif",
+      2
+    ],
+    [
+      "var(--font-heading-family)",
+      2
+    ],
+    [
+      "'ecoicons'",
+      1
+    ],
+    [
+      "playfair display bold",
+      1
+    ],
+    [
+      "inherit",
+      1
+    ],
+    [
+      "'Aquino Demo'",
+      1
+    ]
+  ],
+  "hex_colors_used": [
+    [
+      "#fff",
+      66
+    ],
+    [
+      "#000",
+      61
+    ],
+    [
+      "#00b189",
+      21
+    ],
+    [
+      "#37ae8b",
+      21
+    ],
+    [
+      "#707070",
+      10
+    ],
+    [
+      "#111",
+      10
+    ],
+    [
+      "#ffffff",
+      9
+    ],
+    [
+      "#01b089",
+      9
+    ],
+    [
+      "#e0c09e",
+      8
+    ],
+    [
+      "#000000",
+      8
+    ],
+    [
+      "#2d6a4f",
+      7
+    ],
+    [
+      "#108474",
+      6
+    ],
+    [
+      "#eee",
+      5
+    ],
+    [
+      "#33ad8b",
+      5
+    ],
+    [
+      "#999",
+      5
+    ],
+    [
+      "#eaf3de",
+      5
+    ],
+    [
+      "#b7e0b0",
+      5
+    ],
+    [
+      "#344054",
+      5
+    ],
+    [
+      "#f9fafb",
+      5
+    ],
+    [
+      "#ffc505",
+      4
+    ],
+    [
+      "#36b192",
+      4
+    ],
+    [
+      "#f4e0cb",
+      4
+    ],
+    [
+      "#f5a623",
+      4
+    ],
+    [
+      "#dbc1a2",
+      3
+    ],
+    [
+      "#7e7e7e",
+      3
+    ]
+  ],
+  "font_sizes_used": [
+    [
+      "16px",
+      93
+    ],
+    [
+      "18px",
+      76
+    ],
+    [
+      "12px",
+      52
+    ],
+    [
+      "20px",
+      40
+    ],
+    [
+      "13px",
+      40
+    ],
+    [
+      "14px",
+      36
+    ],
+    [
+      "24px",
+      23
+    ],
+    [
+      "15px",
+      20
+    ],
+    [
+      "25px",
+      20
+    ],
+    [
+      "22px",
+      19
+    ],
+    [
+      "11px",
+      19
+    ],
+    [
+      "10px",
+      14
+    ],
+    [
+      "1.4rem",
+      13
+    ],
+    [
+      "28px",
+      10
+    ],
+    [
+      "30px",
+      9
+    ],
+    [
+      "1.6rem",
+      8
+    ],
+    [
+      "1.2rem",
+      8
+    ],
+    [
+      "19px",
+      8
+    ],
+    [
+      "40px",
+      7
+    ],
+    [
+      "44px",
+      7
+    ]
+  ]
+}

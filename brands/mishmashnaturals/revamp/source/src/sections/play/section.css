@@ -1,0 +1,52 @@
+/* Chapter headers (lib/chapter.js), shared by home 01–04: counter, Puff word with its band arc, Caprasimo heading */
+.ch { display: grid; gap: 6px; margin-bottom: var(--s-5); }
+.ch__n { display: flex; align-items: center; gap: 8px; font: 800 var(--fs-sm)/1.2 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cocoa-soft); }
+.ch__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--chapter); box-shadow: 0 0 0 2px var(--cream), 0 0 0 3px var(--line-strong); }
+.ch__puff { display: grid; justify-items: start; margin: 2px 0 4px; }
+.ch__arc { display: block; width: 100%; max-width: 100%; height: auto; overflow: visible; margin-bottom: -0.1em; }
+.ch__arc path { fill: none; stroke: var(--chapter); stroke-width: 7; stroke-linecap: round; }
+.ch__puff { width: fit-content; max-width: 100%; }
+.ch__word { display: block; white-space: nowrap; text-shadow: calc(var(--o, 5) * 1px) calc(var(--o, 5) * 1px) 0 var(--chapter); }
+.ch--wrap .ch__word { white-space: normal; }
+.ch__h { font-size: clamp(30px, 2.4vw + 16px, 52px); max-width: 22ch; }
+.ch__sub { max-width: 40ch; color: var(--cocoa); }
+@media (min-width: 1024px) {
+  .ch { grid-template-columns: minmax(0, auto) minmax(380px, 1fr); column-gap: var(--s-7); align-items: end; }
+  .ch__word { font-size: min(var(--fs-puff), 9.5vw); }
+  .ch__puff { max-width: min(52vw, 640px); }
+  .ch--wrap .ch__word { line-height: 0.86; }
+  .ch__h { overflow-wrap: normal; }
+  .ch__n { grid-column: 1 / -1; }
+  .ch__puff { grid-column: 1; grid-row: 2 / span 2; align-self: end; }
+  .ch__h, .ch__sub { grid-column: 2; }
+}
+
+/* Home 3 · 01 Play: six category tiles on their pastel grounds */
+.play { padding-bottom: var(--s-6); }
+.play__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tile { display: grid; gap: 0; padding: 6px 6px 10px; border-radius: var(--radius-card); background: var(--canvas); color: var(--cocoa); min-height: var(--tap); }
+.tile__art { position: relative; display: grid; place-items: end center; aspect-ratio: 5 / 4; margin-bottom: 6px; border-radius: 16px; overflow: hidden; background: var(--pink); }
+.tile__art[data-ground="peri"] { background: var(--peri); }
+.tile__art[data-ground="mint"] { background: var(--mint); }
+.tile__art[data-ground="peach"] { background: var(--peach); }
+.tile__art[data-ground="sky"] { background: var(--sky); }
+.tile__art[data-ground="lilac"] { background: var(--lilac); }
+.tile__cut { position: relative; height: 74%; width: auto; max-width: 86%; object-fit: contain; margin-bottom: 8%; transition: transform var(--t-fast) var(--ease-out); }
+.tile__art:has(.tile__cut--l) { grid-template-columns: 1fr auto 1fr; place-items: end center; }
+.tile__cut--l, .tile__cut--r { height: 46%; max-width: 100%; }
+.tile__cut--l { justify-self: end; margin-right: -14%; }
+.tile__cut--r { justify-self: start; margin-left: -14%; }
+.tile__cut--pouch { height: auto; width: 84%; max-width: none; margin-bottom: 12%; }
+.tile__photo { width: 100%; height: 100%; object-fit: cover; }
+.tile__name { padding: 0 4px; font: 800 var(--fs-sm)/1.2 var(--body); }
+.tile__n { padding: 0 4px; font: 600 var(--fs-xs)/1.3 var(--body); color: var(--cocoa-soft); }
+@media (hover: hover) { .tile:hover .tile__cut { transform: translateY(-6px); } .tile:hover { background: var(--marigold-soft); } }
+@media (min-width: 1024px) {
+  .play__tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .tile { padding: 8px 8px 12px; gap: 2px; }
+  .tile__name { font-size: var(--fs-base); padding: 0 6px; }
+  .tile__n { font-size: var(--fs-sm); padding: 0 6px; }
+}
+
+/* Home chapters on phones: a little less air between sections (the page is long; DESIGN-DIRECTION §5 Home target) */
+@media (max-width: 767px) { .play.section, .colour.section, .safe.section, .proof.section, .nm.section, .faq.section { padding-block: 44px; } .ch { margin-bottom: var(--s-4); } }

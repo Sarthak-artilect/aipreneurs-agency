@@ -1,0 +1,245 @@
+/* Base: reset, surfaces, focus, utilities, and the conversion shell restyled in the brand's language (Curtains Open).
+   Uses only the variables in tokens.css. Class names of the starter's shell are kept: .bag, .qty, .trust, .sbar. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  background: var(--bg); color: var(--ink);
+  scroll-padding-top: calc(var(--header-h) + 56px);
+}
+body {
+  min-height: 100svh; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: var(--fs-base); line-height: 1.5; font-weight: 400;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, picture, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+main { display: block; outline: none; }
+/* Selection and the solid button's hover: navy text on gold (the starter's --bg on --metal is 1.9:1). */
+::selection { background: var(--gold); color: var(--black); }
+
+/* Focus: always visible for keyboard users (sea, 2 px). */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 3px var(--linen); } /* a linen inner ring, so the gold-ink ring reads on the black bar, footer and chips too */
+.skip-link {
+  position: fixed; left: var(--s-4); top: var(--s-4); z-index: calc(var(--z-toast) + 1);
+  padding: 0 var(--s-4); min-height: 44px; display: inline-flex; align-items: center; background: var(--black); color: var(--linen);
+  font: 560 14px/1 var(--body); border-radius: var(--radius-pill);
+  transform: translateY(-160%); transition: transform var(--t-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Missing facts render visibly, never invented: gold-ink text on a dashed gold underline, sentence case. */
+.needs-input {
+  display: inline; font: 520 14px/1.4 var(--body); font-stretch: 87%;
+  color: var(--gold-ink); text-decoration: underline dashed 1.5px var(--gold); text-underline-offset: .22em;
+  white-space: normal;
+}
+
+/* Buttons: the action is the opposite of its surface: navy with linen text on light surfaces, gold with navy text on navy. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-5); border-radius: var(--radius-pill);
+  font: 600 16px/1 var(--body); font-stretch: 94%;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform 120ms var(--ease-out), border-color var(--t-fast);
+}
+.btn:active, .chip:active, .card__link:active { transform: scale(.97); }
+/* The site's own call to action: gold with black text (7.9:1), a gold-ink hairline on light surfaces so the edge reads (owner review 2026-11-30) */
+.btn--solid { background: var(--gold); color: var(--black); box-shadow: inset 0 0 0 1px rgb(118 96 58 / .35); }
+.btn--solid:hover { background: var(--gold-hi); }
+.btn--gold { background: var(--gold); color: var(--black); }
+.btn--gold:hover { background: var(--gold-hi); }
+.btn--ghost { border: 1px solid var(--black); color: var(--black); }
+.btn--ghost:hover { background: var(--black); color: var(--linen); }
+.link-underline { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size var(--t-base) var(--ease-out); }
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--paper); font: 560 14px/1 var(--body); font-stretch: 94%; transition: transform 120ms var(--ease-out), background-color var(--t-fast), border-color var(--t-fast); }
+.chip:hover { border-color: var(--black); }
+.chip[aria-pressed="true"], .chip.is-on { background: var(--black); color: var(--linen); border-color: var(--black); }
+.ext { margin-left: .25em; font-size: 14px; color: var(--gold-ink); }
+
+/* Quiet reveals (DESIGN-DIRECTION §4.9): a 12 px fade-up; "open" widens a word; "ink" wipes a hotelier's note.
+   Only hidden when JS + motion are available (html.motion-ok), so content never disappears. Never on a card, price, rail or buy block. */
+html.motion-ok [data-reveal=""]:not(.is-in), html.motion-ok [data-reveal="fade"]:not(.is-in) { opacity: 0; transform: translate3d(0, 12px, 0); }
+html.motion-ok [data-reveal=""].is-in, html.motion-ok [data-reveal="fade"].is-in { opacity: 1; transform: none; transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+html.motion-ok [data-reveal].is-instant { transition: none !important; }
+html.motion-ok [data-reveal="ink"]:not(.is-in) { clip-path: inset(0 100% 0 0); }
+html.motion-ok [data-reveal="ink"].is-in { clip-path: inset(0); transition: clip-path 700ms var(--ease-inout); }
+/* [data-reveal="open"] is styled where the word lives (a section's CSS reads .is-in): condensed outline -> expanded solid. */
+/* Section rods (owner review 2026-11-30, motion +2, lib/motion-core.js rods()): a 40 px gold rod draws above a section head once it is half in
+   view, once: the head hangs from its rod. It sits in the section's own gap above the head (under a home rail head there are only 2 px before
+   the cards, measured), so no height changes. Heads on screen at boot and reduced motion show it drawn. */
+.has-rod { position: relative; }
+.has-rod::after { content: ""; position: absolute; left: 0; top: -8px; width: 40px; height: 2px; border-radius: 1px; background: var(--gold); }
+html.motion-ok .has-rod:not(.is-rod)::after { transform: scaleX(0); transform-origin: left; }
+html.motion-ok .has-rod.is-rod::after { transform: scaleX(1); transform-origin: left; transition: transform 520ms var(--ease-out) 120ms; }
+html.motion-ok .has-rod.is-instant::after { transition: none; }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--consent-h) + 12px + env(safe-area-inset-bottom)); z-index: var(--z-toast);
+  translate: -50% 0; padding: var(--s-3) var(--s-5); border-radius: var(--radius-pill);
+  background: var(--black); color: var(--linen); font: 560 14px/1.3 var(--body); font-stretch: 94%;
+  max-width: calc(100vw - 24px); text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
+html.consent-done .toast { bottom: calc(12px + env(safe-area-inset-bottom)); }
+
+/* Page stub (removed once a page's sections are built) */
+.page-stub { min-height: 60svh; display: grid; place-content: center; gap: var(--s-4); text-align: center; padding: var(--s-8) var(--gutter); }
+
+/* A photo with its placeholder behind it (lib/data.js picture(); the placeholder is inlined at render). */
+.ph { display: block; background: var(--lqip, var(--shade)) center / cover no-repeat; }
+.ph > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Page transitions: cross-document View Transitions, 200 ms root crossfade (§4.4); the card photo morphs (lib/vt.js) ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 200ms var(--ease-out) both vt-out; }
+::view-transition-new(root) { animation: 200ms var(--ease-out) both vt-in; }
+::view-transition-group(photo) { animation-duration: 360ms; animation-timing-function: var(--ease-out); }
+@media (min-width: 768px) { ::view-transition-group(photo) { animation-duration: 400ms; } }
+/* the two layers of the photo morph keep one size and one crop (§4.4 A): the card photo and gallery tile 1 are both 3:2 from the top left */
+::view-transition-image-pair(photo) { overflow: hidden; }
+::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+/* Reduced motion: the finished frame of every moment. No hidden frame, no view transition, no slide. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation: none !important; }
+}
+
+/* ================= Conversion shell, in the brand's language ================= */
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); }
+html.dialog-open { overflow: hidden; }
+
+/* Trust strip = the gold band: the layout sheet's "Your Comfort, Our Priority" band, re-used for real facts. 2 x 2 on phones, one row from 768 px. */
+.trust { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none; background: var(--band); color: var(--black); }
+.trust__i { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px var(--s-3); font: 560 14px/1.25 var(--body); font-stretch: 90%; }
+.trust__i::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3L12 3.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.trust__i small { display: block; font-weight: 400; }
+@media (min-width: 768px) {
+  .trust { display: flex; }
+  .trust__i { flex: 1 1 0; justify-content: center; text-align: center; padding: 10px var(--s-4); }
+}
+
+/* Reserve bar (lib/sticky-bar.js): navy, 64-72 px, a 2 px gold rod on its top edge, price in linen, a gold Reserve. Shows at every width.
+   It sits on top of the consent bar while that shows, and is hidden until JS shows it. */
+.sbar {
+  position: fixed; inset: auto 0 0 0; z-index: var(--z-bar);
+  background: var(--black); color: var(--linen);
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform var(--t-fast) var(--ease-out), visibility 0s;
+}
+html:not(.consent-done) .sbar { bottom: var(--consent-h); }
+.sbar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--gold); transform-origin: left; }
+html.js .sbar:not(.is-on) { transform: translateY(110%); visibility: hidden; transition: transform var(--t-fast) var(--ease-out), visibility 0s var(--t-fast); }
+html.js .sbar:not(.is-on)::before { transform: scaleX(0); }
+.sbar.is-on::before { animation: rod-draw 320ms var(--ease-out) 60ms both; }
+@keyframes rod-draw { from { transform: scaleX(0); } }
+.sbar__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; min-height: 64px; padding: var(--s-2) var(--gutter); max-width: 960px; margin-inline: auto; }
+.sbar__price { font: 660 16px/1.25 var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; }
+.sbar__price small { display: block; font-weight: 400; font-size: 14px; opacity: .86; }
+.sbar .btn { min-height: 48px; padding: 0 var(--s-5); white-space: nowrap; background: var(--gold); color: var(--black); }
+.sbar .btn:hover { background: var(--gold-hi); }
+
+/* Dates pill (home after the hero, collection in flow): paper pill, navy hairline, a gold rod line under it. Docks under the header. */
+.dates-pill { position: sticky; top: var(--header-h); z-index: calc(var(--z-nav) - 1); }
+.dates-pill__in { display: flex; align-items: center; gap: var(--s-2); min-height: 48px; max-width: 720px; margin: 0 auto; padding: 0 var(--s-2) 0 var(--s-4); background: var(--paper); border: 1px solid var(--black); border-radius: var(--radius-pill); font: 560 14px/1.2 var(--body); font-stretch: 94%; }
+.dates-pill::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -3px; height: 2px; background: var(--gold); border-radius: 2px; }
+
+/* Booking drawer (lib/bag.js): a bottom sheet; the handle is the gold rod. Centred and 560 px wide from 768 px. */
+.bag { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.bag[hidden] { display: none; }
+.bag__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--black) 40%, transparent); opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.bag__panel {
+  position: absolute; inset: auto 0 0 0; max-height: 88svh; width: min(560px, 100%); margin-inline: auto; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--black); outline: none; border-radius: var(--radius-window) var(--radius-window) 0 0;
+  transform: translateY(100%); transition: transform 320ms var(--ease-out);
+}
+.bag.is-open .bag__scrim { opacity: 1; }
+.bag.is-open .bag__panel { transform: none; }
+.bag__handle { flex: none; display: grid; place-items: center; height: 24px; cursor: grab; touch-action: none; }
+.bag__handle span { width: 44px; height: 2px; background: var(--gold); border-radius: 2px; }
+.bag__top { display: flex; align-items: center; justify-content: space-between; flex: none; padding: 0 var(--s-2) 0 var(--s-4); }
+.bag__h { font: 600 var(--fs-h4)/1.2 var(--display); }
+.bag__scroll { overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--s-4); display: grid; gap: var(--s-4); }
+.bag .bag__list { margin: 0; padding: 0; }
+.bag__item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--s-3); align-items: center; padding: var(--s-2) 0; }
+.bag__thumb { display: block; width: 72px; aspect-ratio: 4 / 3; background: var(--shade); overflow: hidden; border-radius: 8px; }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bag__body { display: grid; gap: 2px; min-width: 0; }
+.bag__name { font: 600 16px/1.25 var(--body); }
+.bag__var { font: 520 14px/1.3 var(--body); font-stretch: 87%; color: var(--gold-ink); text-transform: uppercase; letter-spacing: .06em; }
+.bag__empty { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-2) 0 var(--s-4); }
+.bag__foot { display: grid; gap: var(--s-2); padding: var(--s-3) 0 calc(var(--s-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 1; background: var(--paper); } /* the Reserve foot sticks to the bottom of the scrolling drawer, so Reserve stays in view after the "Choose a rate" alert */
+.bag__lbl { font: 520 14px/1.3 var(--body); font-stretch: 94%; color: var(--black-2); }
+.bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 660 18px/1.3 var(--mono); font-stretch: 87%; font-variant-numeric: tabular-nums; }
+.bag__policy, .bag__note { font-size: 14px; line-height: 1.45; color: var(--black-2); }
+.bag__checkout { width: 100%; min-height: 52px; margin-top: var(--s-1); }
+.bag__note[role="alert"] { display: flex; gap: var(--s-2); align-items: flex-start; padding: var(--s-2) var(--s-3); border: 1px solid var(--alert); border-radius: 10px; background: color-mix(in oklab, var(--alert) 7%, var(--paper)); color: var(--alert); font-weight: 600; }
+.bag__note[role="alert"]::before { content: "!"; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--alert); color: var(--paper); font: 700 14px/20px var(--body); text-align: center; }
+.bag__checkout:disabled { opacity: .45; cursor: not-allowed; }
+.stay-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.stay-field { display: grid; gap: 4px; min-width: 0; font: 560 14px/1.2 var(--body); font-stretch: 87%; color: var(--black-2); text-transform: uppercase; letter-spacing: .06em; }
+.stay-field input { min-height: 48px; padding: 0 var(--s-3); border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: 400 16px/1 var(--body); text-transform: none; letter-spacing: 0; color: var(--black); width: 100%; }
+.stay-field input:focus-visible { outline-offset: 1px; }
+.stay-field--guests { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; }
+.sheet .stay-form .stay-field:last-child { grid-column: 1 / -1; }
+.rates { display: grid; gap: var(--s-2); border: 0; padding: 0; min-width: 0; }
+.rate { position: relative; display: grid; gap: 2px; padding: var(--s-3) var(--s-4) var(--s-3) 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); cursor: pointer; min-height: 56px; }
+.rate input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.rate::before { content: ""; position: absolute; left: 14px; top: 17px; width: 18px; height: 18px; border: 1.5px solid var(--black); border-radius: 50%; }
+.rate.is-on { border-color: var(--black); background: var(--linen); box-shadow: inset 3px 0 0 var(--gold); }
+.rate.is-on::before { background: radial-gradient(circle, var(--black) 0 5px, transparent 6px); }
+.rate:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rate__name { font: 600 16px/1.25 var(--body); }
+.rate__line { font-size: 14px; line-height: 1.45; color: var(--black-2); }
+@media (min-width: 768px) { .bag__panel { bottom: 24px; border-radius: var(--radius-window); } }
+
+/* The guests stepper (the starter's quantity stepper, kept: no quantity of homes, only guests). */
+.qty { display: inline-flex; align-items: center; justify-self: end; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--paper); }
+.qty__b { display: grid; place-items: center; width: 44px; height: 44px; font-size: 20px; line-height: 1; border-radius: 50%; }
+.qty__b:disabled { opacity: .35; cursor: not-allowed; }
+.qty__n { min-width: 32px; text-align: center; font: 600 16px/44px var(--body); font-variant-numeric: tabular-nums; color: var(--black); text-transform: none; letter-spacing: 0; }
+
+/* "Find a home" sheet (lib/search.js): same family as the booking drawer. */
+.sheet { position: fixed; inset: 0; z-index: var(--z-sheet); }
+.sheet[hidden] { display: none; }
+.sheet__scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--black) 40%, transparent); opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.sheet__panel { position: absolute; inset: auto 0 0 0; width: min(560px, 100%); margin-inline: auto; max-height: 92svh; overflow-y: auto; display: grid; gap: var(--s-3); padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom)); background: var(--shade); border-radius: var(--radius-window) var(--radius-window) 0 0; border-top: 2px solid var(--gold); outline: none; transform: translateY(100%); transition: transform 320ms var(--ease-out); }
+.sheet.is-open .sheet__scrim { opacity: 1; }
+.sheet.is-open .sheet__panel { transform: none; }
+.sheet__top { display: flex; align-items: center; justify-content: space-between; }
+.sheet__h { font: 600 var(--fs-h4)/1.2 var(--display); }
+.sheet__results { margin: 0; padding: 0; display: grid; }
+.sheet__results:empty { display: none; }
+.hit { display: grid; gap: 2px; min-height: 52px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.hit__t { font: 600 16px/1.25 var(--body); }
+.hit__m { font: 400 14px/1.3 var(--body); color: var(--black-2); }
+.hit__none { padding: 8px 4px; font-size: 14px; color: var(--black-2); }
+.sheet__go { width: 100%; min-height: 52px; }
+@media (min-width: 768px) { .sheet__panel { bottom: 24px; border-radius: var(--radius-window); } }
+@media (prefers-reduced-motion: reduce) { .bag__panel, .bag__scrim, .sheet__panel, .sheet__scrim, .sbar { transition: none !important; } .sbar.is-on::before { animation: none; } }
+
+/* Links to pages outside the preview (data.js linkAttrs): marked before the tap, so the demo has no surprise dead ends. */
+/* Marked by the ↗ glyph (ext()) and, on rail cards, one "↗ bnbmehomes.com" line; dashed gold is kept for [needs client input] tags. */
+a[data-unbuilt] { text-decoration: none; cursor: help; }
+.card__link[data-unbuilt], .card__link[data-unbuilt] * { text-decoration: none; }

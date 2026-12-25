@@ -1,0 +1,205 @@
+{
+  "name": "collection",
+  "type": "collection",
+  "url": "http://localhost:4327/collections/all-sleepwear-women/",
+  "mode": "preview",
+  "date": "2026-11-15T20:47:18.695Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"For Her: T-shirt PJs\" at 124 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "first CTA \"+ Add to bag: choose a size, Sardines, ₹1,799\" at 658 px"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Open bag\""
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "add opens the bag: line item, quantity, subtotal, checkout"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "63 tracked elements, 14 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "0 placeholder tags above the footer (1 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 8369,
+    "screens": 9.9,
+    "overflow": false,
+    "h1": {
+      "text": "For Her: T-shirt PJs",
+      "y": 124,
+      "h": 138,
+      "w": 358
+    },
+    "price": {
+      "text": "₹1,799",
+      "y": 761,
+      "h": 19,
+      "w": 169
+    },
+    "buyCta": {
+      "text": "+ Add to bag: choose a size, Sardines, ₹1,799",
+      "tracked": true,
+      "y": 658,
+      "h": 44,
+      "w": 44
+    },
+    "anyCta": {
+      "text": "+ Add to bag: choose a size, Sardines, ₹1,799",
+      "y": 658,
+      "h": 44,
+      "w": 44
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.8,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 90,
+    "tracked": {
+      "count": 63,
+      "events": [
+        "menu_whatsapp",
+        "collection_switch",
+        "collection_filter_open",
+        "collection_sort",
+        "collection_filter",
+        "collection_filter_show",
+        "collection_card_quick",
+        "collection_match_pick",
+        "collection_look_quick",
+        "collection_load_more",
+        "collection_next",
+        "collection_back_top",
+        "collection_bar_filter",
+        "footer_whatsapp"
+      ]
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Open bag",
+      "h": 64
+    },
+    "bag": {
+      "tried": true,
+      "via": "size sheet",
+      "drawerOpens": true,
+      "lineItems": 1,
+      "quantity": true,
+      "subtotal": true,
+      "checkout": true,
+      "eventPushed": true
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 6632,
+    "screens": 7.4,
+    "overflow": false,
+    "h1": {
+      "text": "For Her: T-shirt PJs",
+      "y": 142,
+      "h": 163,
+      "w": 1020
+    },
+    "price": {
+      "text": "₹1,799",
+      "y": 914,
+      "h": 19,
+      "w": 244
+    },
+    "buyCta": {
+      "text": "+ Add to bag: choose a size, Sardines, ₹1,799",
+      "tracked": true,
+      "y": 811,
+      "h": 44,
+      "w": 44
+    },
+    "anyCta": {
+      "text": "+ Add to bag: choose a size, Sardines, ₹1,799",
+      "y": 811,
+      "h": 44,
+      "w": 44
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": false,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.9,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 1,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 89,
+    "tracked": {
+      "count": 55,
+      "events": [
+        "menu_whatsapp",
+        "collection_switch",
+        "collection_filter_open",
+        "collection_sort",
+        "collection_filter",
+        "collection_filter_show",
+        "collection_card_quick",
+        "collection_look_quick",
+        "collection_load_more",
+        "collection_next",
+        "collection_back_top",
+        "collection_bar_filter",
+        "footer_whatsapp"
+      ]
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

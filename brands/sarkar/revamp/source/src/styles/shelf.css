@@ -1,0 +1,29 @@
+/* Collection shelf parts shared by the collection grids (the-four-grid, the-moves-grid, full-board-grid). */
+.shelf-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2) var(--s-5); margin-bottom: clamp(24px, 3vw, 40px); }
+.shelf-head > .t-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.shelf-head > .t-label .board-label { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line); }
+.shelf-head__title { margin: 0; }
+.shelf-head__meta { font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: right; padding-bottom: 6px; }
+.shelf-head__tools { display: flex; align-items: center; gap: var(--s-4); }
+@media (max-width: 599px) {
+  .shelf-head { grid-template-columns: minmax(0, 1fr); }
+  .shelf-head__meta { text-align: left; padding: 0; }
+}
+/* Empty-group note (shown by the filter bar when no card in the group matches) */
+.shelf-empty { padding: var(--s-6) 0; font: 400 12px/1.5 var(--mono); letter-spacing: .04em; color: var(--ink-soft); }
+.shelf-empty button { min-height: 44px; margin-left: 6px; text-decoration: underline; text-underline-offset: 4px; font: inherit; color: var(--ink); }
+[data-filter-item][hidden], [data-filter-group][hidden], .shelf-none[hidden] { display: none !important; }
+/* Anchored parts of the board land clear of the sticky header + filter bar. */
+.shelf > section, .shelf ~ section { scroll-margin-top: calc(var(--header-h) + 60px); }
+
+/* Duo composition (lib/shelf.js duoHTML): the two alpha cut-outs on a --stone square, second piece +22 % x, 0.94,
+   one shared contact shadow (as .bb__slot::after). Replaces the white-seamless duo photos. */
+.duo { position: absolute; inset: 0; display: block; background: var(--stone); overflow: visible; }
+.duo::after { /* shared contact shadow */
+  content: ""; position: absolute; left: 26%; right: 26%; bottom: 9%; height: 6%; z-index: 0;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .3), transparent 70%);
+}
+.duo__slot { position: absolute; inset: 14% 0 11%; display: block; z-index: 1; transform-origin: 50% 100%; }
+.duo__slot--a { z-index: 2; transform: translateX(-11%); }
+.duo__slot--b { transform: translateX(11%) scale(.94); }
+.duo__img { position: absolute; left: 0; right: 0; bottom: 0; margin-inline: auto; height: 100%; width: auto; max-width: none; }

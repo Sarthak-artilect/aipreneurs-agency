@@ -1,0 +1,25 @@
+{
+  "verdict": "Partly: the product page and collection sell on a phone, but the home page holds scroll, shows one product in 3 screens and runs 17.3 screens.",
+  "sells": "partly",
+  "liveBetterOn": ["6 products in first 3 screens (new: 1)", "Second product 1.4 screens down (new: 3.7)", "Home 9.6 screens long (new: 17.3)", "No scroll held before products (new: 0.5)"],
+  "previewBetterOn": ["Product page: price and buy button on screen 1", "Hero price button 0.2 screens down", "Buy bar on the product page", "Pictures painted on time, 23 of 23"],
+  "topFixes": [
+    { "fix": "Cut the held FLOW screen; play the wordmark as a short reveal that holds no scroll", "pxl": 14 },
+    { "fix": "Replace the live-site link bar with a real Add to bag bar on home and collection", "pxl": 13 },
+    { "fix": "Add a 2-up grid of four products with price and + Add right under the hero", "pxl": 11 },
+    { "fix": "Make the PERFORM, BREATHE and RECOVER photos tappable tiles with product name and price", "pxl": 10 },
+    { "fix": "Cut the home page from 17.3 screens to about 9 by folding the chapters", "pxl": 10 }
+  ],
+  "homeOrder": [
+    "Announcement bar and header · 0.15",
+    "Hero with price button · 0.85",
+    "Range grid, four products · 1.3",
+    "FLOW signature reveal, not held · 0.4",
+    "Which one is yours? guide · 0.8",
+    "Proof: Shark Tank, reviews, doctors · 0.9",
+    "Pick by need, three product tiles · 1.2",
+    "Bundles with real savings · 0.7",
+    "Reviews and FAQ · 1.3",
+    "Closing buy row and footer · 0.8"
+  ]
+}

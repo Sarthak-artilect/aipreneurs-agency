@@ -1,0 +1,39 @@
+/* FAQ: native <details> rows on paper, the heading block sticky beside them on desktop. */
+.pfaq { background: var(--paper); }
+.pfaq__grid { display: grid; gap: var(--s-4); }
+.pfaq__grid > * { min-width: 0; }
+.pfaq__h { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: var(--s-6) 0 var(--s-2); }
+.pfaq__h:first-child { margin-top: 0; }
+.pfaq__h .fn { font-size: 13px; }
+.pfaq__list { margin: 0; padding: 0; border-top: var(--rule); }
+.pfaq__i { border-bottom: var(--rule); }
+.pfaq__q { display: grid; grid-template-columns: 28px minmax(0, 1fr) 16px; gap: 10px; align-items: center; min-height: 56px; padding: 10px 0; cursor: pointer; list-style: none; font-size: var(--fs-base); line-height: 1.35; font-weight: 500; }
+.pfaq__q::-webkit-details-marker { display: none; }
+.pfaq__q:focus-visible { outline-offset: -2px; }
+.pfaq__n { font-size: var(--fs-xs); color: var(--ink-2); }
+.pfaq__plus { position: relative; width: 14px; height: 14px; }
+.pfaq__plus::before, .pfaq__plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: var(--rule); }
+.pfaq__plus::after { transform: rotate(90deg); transition: transform var(--t-fast) var(--ease-out); }
+.pfaq__d[open] .pfaq__plus::after { transform: rotate(0deg); }
+.pfaq__a { padding: 0 26px var(--s-4) 38px; font-size: var(--fs-sm); line-height: 1.55; max-width: 44rem; }
+@supports (interpolate-size: allow-keywords) {
+  .pfaq__d { interpolate-size: allow-keywords; }
+  .pfaq__d::details-content { height: 0; overflow: clip; transition: height var(--t-base) var(--ease-inout), content-visibility var(--t-base) allow-discrete; }
+  .pfaq__d[open]::details-content { height: auto; }
+}
+.pfaq__more { margin-top: var(--s-4); font: 600 var(--fs-sm)/1 var(--mono); }
+@media (min-width: 1024px) {
+  .pfaq__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-8); align-items: start; }
+  .pfaq__grid > :first-child { position: sticky; top: calc(var(--header-h) + 48px); }
+}
+@media (prefers-reduced-motion: reduce) { .pfaq__plus::after { transition: none; } .pfaq__d::details-content { transition: none; } }
+
+/* V2: the 10 live-page questions collapse to one sentence-case line; open = the plain list. */
+.pfaq__more-q { margin: 0; border-bottom: var(--rule); padding-block: 6px; } /* one more row of the list */
+.pfaq__more-q summary { cursor: pointer; list-style: none; min-height: 44px; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin: 0; font-size: var(--fs-sm); font-weight: 600; }
+.pfaq__sumt { min-width: 0; } /* text + footnote mark stay one inline run (no orphaned mark line) */
+.pfaq__sum .fn { font-size: 13px; }
+.pfaq__more-q summary::-webkit-details-marker { display: none; }
+.pfaq__more-q summary::before { content: "+"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: var(--rule); font-size: var(--fs-sm); }
+.pfaq__more-q[open] summary::before { content: "−"; }
+.pfaq__qs { margin: var(--s-3) 0 0; padding-left: 1.6em; display: grid; gap: 6px; font-size: var(--fs-sm); line-height: 1.4; max-width: 44rem; }

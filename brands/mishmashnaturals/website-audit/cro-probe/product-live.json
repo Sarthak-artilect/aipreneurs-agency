@@ -1,0 +1,235 @@
+{
+  "name": "product-live",
+  "type": "product",
+  "url": "https://www.mishmashnaturals.com/products/natural-radiance-ritual-complete-kids-face-care-combo",
+  "mode": "live",
+  "date": "2026-11-21T16:25:49.269Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Natural Radiance Makeup Combo\" at 649 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price ₹ 1,998.00 at 777 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": false,
+      "text": "buy button \"Add to bag\" at 1399 px = 1.7 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Add to bag\""
+    },
+    {
+      "item": "16",
+      "ok": false,
+      "text": "33 tap targets under 44 px, e.g. \"Go to slide 7\" 3x3, \"Go to slide 8\" 3x3, \"Go to slide 9\" 3x3"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "pop-up",
+      "ok": true,
+      "text": "no overlay within 8 s"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 10017,
+    "screens": 11.9,
+    "overflow": false,
+    "h1": {
+      "text": "Natural Radiance Makeup Combo",
+      "y": 649,
+      "h": 56,
+      "w": 358
+    },
+    "price": {
+      "text": "₹ 1,998.00",
+      "y": 777,
+      "h": 24,
+      "w": 118
+    },
+    "buyCta": {
+      "text": "Add to bag",
+      "tracked": false,
+      "y": 1399,
+      "h": 50,
+      "w": 180
+    },
+    "anyCta": {
+      "text": "Add to bag",
+      "y": 1399,
+      "h": 50,
+      "w": 180
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.7,
+    "smallTargets": {
+      "count": 33,
+      "worst": [
+        {
+          "text": "Go to slide 7",
+          "y": 530,
+          "h": 3,
+          "w": 3
+        },
+        {
+          "text": "Go to slide 8",
+          "y": 530,
+          "h": 3,
+          "w": 3
+        },
+        {
+          "text": "Go to slide 9",
+          "y": 530,
+          "h": 3,
+          "w": 3
+        },
+        {
+          "text": "Go to slide 10",
+          "y": 530,
+          "h": 3,
+          "w": 3
+        },
+        {
+          "text": "Go to slide 11",
+          "y": 530,
+          "h": 3,
+          "w": 3
+        },
+        {
+          "text": "Go to slide 12",
+          "y": 530,
+          "h": 3,
+          "w": 3
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": [],
+    "overlay": null,
+    "sticky": {
+      "text": "Add to bag",
+      "h": 61
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 9048,
+    "screens": 10.1,
+    "overflow": false,
+    "h1": {
+      "text": "Natural Radiance Makeup Combo",
+      "y": 521,
+      "h": 96,
+      "w": 698
+    },
+    "price": {
+      "text": "₹ 1,998.00",
+      "y": 699,
+      "h": 36,
+      "w": 198
+    },
+    "buyCta": {
+      "text": "Add to bag",
+      "tracked": false,
+      "y": 1306,
+      "h": 60,
+      "w": 269
+    },
+    "anyCta": {
+      "text": "Add to bag",
+      "y": 1306,
+      "h": 60,
+      "w": 269
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": false,
+      "anyCta": false
+    },
+    "screensToBuy": 1.5,
+    "smallTargets": {
+      "count": 11,
+      "worst": [
+        {
+          "text": "Meet them ›",
+          "y": 1245,
+          "h": 17,
+          "w": 90
+        },
+        {
+          "text": "Account",
+          "y": 68,
+          "h": 24,
+          "w": 20
+        },
+        {
+          "text": "Search",
+          "y": 68,
+          "h": 24,
+          "w": 24
+        },
+        {
+          "text": "0",
+          "y": 68,
+          "h": 24,
+          "w": 24
+        },
+        {
+          "text": "5 271",
+          "y": 3905,
+          "h": 37,
+          "w": 401
+        },
+        {
+          "text": "4 34",
+          "y": 3958,
+          "h": 37,
+          "w": 401
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 0,
+      "aboveFooter": 0
+    },
+    "unbuiltLinks": 0,
+    "tracked": {
+      "count": 0,
+      "events": []
+    },
+    "addButtons": 0,
+    "errors": []
+  }
+}

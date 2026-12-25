@@ -1,0 +1,55 @@
+/* "which detergent is mine?" (§5 row 5): a real table on desktop; on phones each row collapses to a bottle-card with
+   name + review count, the for-quote, per load and Add (the dose folds into a <details>). */
+.cmp { background: var(--bottle); }
+.cmp__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); max-width: 60ch; }
+.cmp__lede { font: 400 var(--fs-lg)/1.5 var(--body); color: var(--ink-soft); }
+.cmp__t { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+.cmp__t thead { display: none; }
+.cmp__t tbody { display: grid; gap: 12px; }
+.cmp__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 16px; background: var(--paper); border-radius: var(--radius-card); position: relative; overflow: hidden; }
+.cmp__row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--metal); }
+.cmp__name { grid-column: 1 / -1; text-align: left; display: grid; gap: 2px; justify-items: start; }
+.cmp__link { font: 400 var(--fs-h4)/1.1 var(--display); text-decoration: none; }
+.cmp__link[data-unbuilt] { text-decoration: none; }
+.cmp__link[data-unbuilt] .cmp__nm::after { content: "\2197"; margin-left: 4px; font: 500 14px/1 var(--body); opacity: .72; vertical-align: 0.3em; }
+.cmp__full { display: block; font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink-soft); }
+.cmp__name .card__rev { font: 500 var(--fs-sm)/1.3 var(--body); color: var(--ink); }
+.cmp__for { grid-column: 1 / -1; font: 500 var(--fs-base)/1.45 var(--body); }
+.cmp__row td[data-l]:not(.cmp__for):not(.cmp__dose)::before { content: attr(data-l); display: block; font: 500 var(--fs-xs)/1.2 var(--body); color: var(--ink-soft); margin-bottom: 2px; }
+.cmp__dose { grid-column: 2; grid-row: 3; align-self: end; font-size: var(--fs-sm); }
+.cmp__dose-d { display: none; }
+.cmp__det summary { display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--fs-sm)/1 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cmp__det p { margin: 0 0 4px; max-width: 30ch; }
+.cmp__load { grid-column: 1; grid-row: 3; font-size: var(--fs-sm); display: grid; align-content: start; gap: 2px; }
+.cmp__load:empty { display: none; }
+.cmp__v { font: 500 var(--fs-base)/1.2 var(--body); }
+.cmp__v b { font-weight: 700; }
+.cmp__s { color: var(--ink-soft); }
+.cmp__na { color: var(--ink-soft); font-style: italic; }
+.cmp__add { grid-column: 1 / -1; grid-row: 4; }
+.cmp__add .btn { width: 100%; }
+.cmp__foot { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
+.cmp__note { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--fs-sm); color: var(--ink-soft); }
+@media (min-width: 1024px) {
+  .cmp__t { display: table; border-spacing: 0; }
+  .cmp__t thead { display: table-header-group; }
+  .cmp__t tbody { display: table-row-group; }
+  .cmp__t th[scope="col"] { text-align: left; font: 650 var(--fs-sm)/1.2 var(--body); color: var(--ink-soft); padding: 0 16px 10px; }
+  .cmp__row { display: table-row; padding: 0; background: none; }
+  .cmp__row::before { display: none; }
+  .cmp__row > * { display: table-cell; vertical-align: middle; padding: 18px 16px; background: var(--paper); border-top: 6px solid var(--bottle); }
+  .cmp__row > :first-child { border-radius: var(--radius-card) 0 0 var(--radius-card); box-shadow: inset 6px 0 0 var(--metal); padding-left: 24px; }
+  .cmp__row > :last-child { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+  .cmp__row td[data-l]::before { display: none !important; }
+  .cmp__name { display: table-cell; width: 22%; }
+  .cmp__name > * { display: block; }
+  .cmp__name .cmp__link { display: inline-block; }
+  .cmp__for { width: 30%; font-size: var(--fs-sm); }
+  .cmp__dose-d { display: inline; }
+  .cmp__det { display: none; }
+  .cmp__dose { width: 18%; }
+  .cmp__load { display: table-cell; width: 20%; }
+  .cmp__load > * { display: block; }
+  .cmp__add { width: 1%; }
+  .cmp__add .btn { width: auto; white-space: nowrap; }
+}

@@ -1,0 +1,541 @@
+{
+ "home": {
+  "pageH": 9206,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://www.deluxehomes.com/properties/scenic-sea-and-hajar-mountain-views-3br-with-assistants-room-backyard-swimming-pool-and-outdoor-pergola-al-dana-island/",
+    "top": 3234,
+    "bottom": 3607,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "Scenic Sea and Hajar Mountain Views 3BR with Assistant’s Room, Backyard Swimming Pool and Outdoor Pergola, Al Dana Island Sharm / Fujairah 3"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/luxurious-coastal-living-in-a-stunning-sea-view-4br-holiday-villa-with-assistants-room-its-own-pool-garden-just-minutes-from-fujairahs-majestic-beaches-al-dana-island/",
+    "top": 3637,
+    "bottom": 4010,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "Luxurious Coastal Living in a Stunning Sea View 4BR Holiday Villa with Assistant’s Room, Its Own Pool & Garden, Just Minutes from Fujairah’s"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/luxurious-beachfront-living-in-an-exclusive-4br-villa-with-assistants-room-private-pool-garden-and-direct-beach-access-on-frond-f/",
+    "top": 4040,
+    "bottom": 4413,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "Luxurious Beachfront Living in an Exclusive 4BR Villa with Assistant’s Room, Private Pool, Garden and Direct Beach Access on Frond F Palm Ju"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/modern-5br-with-assistant-room-retreat-villa-facing-sea-and-mountain-views-bbq-and-spacious-backyard-al-dana-island/",
+    "top": 4443,
+    "bottom": 4816,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "Modern 4BR with Assistant Room Retreat Villa, Facing Sea and Mountain Views, BBQ and Spacious Backyard, Al Dana Island Sharm / Fujairah 4+ B"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/sea-and-mountain-views-4br-plus-assistant-room-with-own-kids-play-area-spacious-outdoor-lounge-and-bbq-al-dana-island/",
+    "top": 4846,
+    "bottom": 5219,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "Sea and Mountain Views 3BR Plus Assistant Room with Own Kids’ Play Area, Spacious Outdoor Lounge and BBQ, Al Dana Island Sharm / Fujairah 3+"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/facing-sea-and-mountain-4br-plus-assistant-and-drivers-room-with-own-backyard-bbq-and-spacious-layout-al-dana-island/",
+    "top": 5249,
+    "bottom": 5622,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "Facing Sea and Mountain 4BR Plus Assistant and Driver’s Room with Own Backyard, BBQ and Spacious Layout, Al Dana Island Sharm / Fujairah 4+ "
+   }
+  ],
+  "firstCardTop": 3234,
+  "controls": {
+   "dates": {
+    "top": 283,
+    "text": "Where Date Guests Search"
+   },
+   "guests": {
+    "top": 283,
+    "text": "Where Date Guests Search"
+   },
+   "bedrooms": {
+    "top": 3029,
+    "text": "1 Bedroom"
+   },
+   "price": null,
+   "area": {
+    "top": 283,
+    "text": "Where Date Guests Search"
+   },
+   "map": null,
+   "sort": null,
+   "filter": null
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 955,
+      "vtop": 955,
+      "fixed": false,
+      "text": "Choose from a variety of furnished apartments available on short-term,"
+     },
+     {
+      "top": 4284,
+      "vtop": 4284,
+      "fixed": false,
+      "text": "Luxurious Beachfront Living in an Exclusive 4BR Villa with Assistant’s"
+     },
+     {
+      "top": 9141,
+      "vtop": 9141,
+      "fixed": false,
+      "text": "Reservation Terms"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 6701,
+      "vtop": 6701,
+      "fixed": false,
+      "text": "The apartment was good and in check in we were contacted by Adel which"
+     },
+     {
+      "top": 6701,
+      "vtop": 6701,
+      "fixed": false,
+      "text": "The apartment was good and in check in we were contacted by Adel which"
+     },
+     {
+      "top": 6701,
+      "vtop": 6701,
+      "fixed": false,
+      "text": "The apartment was good and in check in we were contacted by Adel which"
+     }
+    ],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://www.deluxehomes.com/"
+ },
+ "res": {
+  "pageH": 9060,
+  "H": 844,
+  "W": 390,
+  "cards": [
+   {
+    "h": "https://www.deluxehomes.com/properties/harbourfront-views-1br-near-park-and-minutes-from-festival-city-mall-creek-palace/",
+    "top": 1261,
+    "bottom": 1681,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 553/night Harbourfront Views 1BR, Near Park and Minutes from Festival City Mall, Creek Palace Creek Palace, Dubai Creek Harbour, Dubai "
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/iconic-views-of-the-future-museum-minutes-from-metro-key-attractions-sky-gardens/",
+    "top": 1711,
+    "bottom": 2131,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 566/night Iconic Views of the Future Museum, Minutes from Metro & Key Attractions, Sky Gardens Sky Gardens, DIFC, Dubai 3 1 1 View Deta"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/skyline-level-2br-with-city-view-minutes-from-metro-museum-of-the-future-sky-gardens/",
+    "top": 2161,
+    "bottom": 2581,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 1,057/night Skyline-Level 2BR with City View, Minutes from Metro & Museum of the Future, Sky Gardens Sky Gardens, DIFC, Dubai 5 2.5 2 V"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/high-floor-skyline-view-near-safa-park-and-godolphin-stables-with-easy-access-to-dubai-mall-and-canal-aykon-city-2-tower-c/",
+    "top": 2611,
+    "bottom": 3031,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 500/night High-Floor Skyline View Near Safa Park and Godolphin Stables with Easy Access to Dubai Mall and Canal, Aykon City 2 Tower C A"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/studio-steps-from-jbr-beach-and-marina-walk-conveniently-located-near-ain-dubai-dec-towers-t2/",
+    "top": 3061,
+    "bottom": 3481,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 339/night Studio Steps from JBR Beach and Marina Walk, Conveniently located near Ain Dubai, Dec Towers T2 DEC Towers 2, Dubai Marina, D"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/studio-near-dubai-water-canal-and-bus-station-conveniently-close-to-downtown-the-scala-tower-2/",
+    "top": 3511,
+    "bottom": 3931,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 289/night Studio Near Dubai Water Canal and Bus Station, Conveniently Close to Downtown, The Scala Tower The Scala Tower, Business Bay,"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/creek-views-1br-short-drive-to-ras-al-khor-sanctuary-and-festival-city-mall-rosewater-at-creek-beach-building-3/",
+    "top": 3961,
+    "bottom": 4404,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 512/night Creek Views 1BR, Short Drive to Ras Al Khor Sanctuary and Festival City Mall, Rosewater at Creek Beach Building 3 Rosewater a"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/spacious-balcony-overlooking-community-with-burj-khalifa-glimpse-few-minutes-to-downtown-azizi-riviera-20/",
+    "top": 4434,
+    "bottom": 4854,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 464/night Spacious Balcony Overlooking Community with Burj Khalifa Glimpse, Few Minutes to Downtown, Azizi Riviera 20 Azizi Riviera 20,"
+   },
+   {
+    "h": "https://www.deluxehomes.com/properties/high-rise-2br-with-dubai-water-canal-view-quick-access-to-downtown-vera-tower/",
+    "top": 4884,
+    "bottom": 5304,
+    "w": 360,
+    "priced": false,
+    "price": null,
+    "txt": "From 555/night High-Rise 2BR with Dubai Water Canal View, Quick Access to Downtown, Vera Tower Vera Tower, Business Bay, Dubai 5 2 2 View De"
+   }
+  ],
+  "firstCardTop": 1261,
+  "controls": {
+   "dates": {
+    "top": 798,
+    "text": "Date"
+   },
+   "guests": {
+    "top": 1038,
+    "text": "Guests"
+   },
+   "bedrooms": {
+    "top": 918,
+    "text": "Bedrooms"
+   },
+   "price": {
+    "top": 918,
+    "text": "Price Range"
+   },
+   "area": {
+    "top": 858,
+    "text": "Area"
+   },
+   "map": null,
+   "sort": null,
+   "filter": {
+    "top": 1098,
+    "text": "Filter"
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 5754,
+      "vtop": 5754,
+      "fixed": false,
+      "text": "Dubai is a city where modern trends and ancient traditions meet, offer"
+     },
+     {
+      "top": 6374,
+      "vtop": 6374,
+      "fixed": false,
+      "text": "Jumeirah Beach Residence (JBR) offers a vibrant beachfront vibe. Relax"
+     },
+     {
+      "top": 8995,
+      "vtop": 8995,
+      "fixed": false,
+      "text": "Reservation Terms"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 1477,
+      "vtop": 1477,
+      "fixed": false,
+      "text": "/night"
+     },
+     {
+      "top": 1927,
+      "vtop": 1927,
+      "fixed": false,
+      "text": "/night"
+     },
+     {
+      "top": 2377,
+      "vtop": 2377,
+      "fixed": false,
+      "text": "/night"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [],
+    "fixed": []
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": []
+   },
+   "pricetxt": {
+    "inflow": [],
+    "fixed": []
+   }
+  },
+  "url": "https://www.deluxehomes.com/city/dubai/"
+ },
+ "list": {
+  "pageH": 5250,
+  "H": 844,
+  "W": 390,
+  "cards": [],
+  "f": {
+   "dates": {
+    "inflow": [],
+    "fixed": [
+     {
+      "top": 786,
+      "vtop": 786,
+      "fixed": true,
+      "text": "Select Dates"
+     },
+     {
+      "top": 807,
+      "vtop": 807,
+      "fixed": true,
+      "text": "SELECT DATES FOR PRICING"
+     }
+    ]
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": [
+     {
+      "top": 786,
+      "vtop": 786,
+      "fixed": true,
+      "text": "Select Dates"
+     },
+     {
+      "top": 807,
+      "vtop": 807,
+      "fixed": true,
+      "text": "SELECT DATES FOR PRICING"
+     }
+    ]
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "cancel": {
+    "inflow": [],
+    "fixed": []
+   },
+   "price": {
+    "inflow": [
+     {
+      "top": 1384,
+      "vtop": 1384,
+      "fixed": false,
+      "text": "Dubai Tourism Fee (AED 10 per night for the first 30 nights only)"
+     },
+     {
+      "top": 1468,
+      "vtop": 1468,
+      "fixed": false,
+      "text": "– AED 1000 for daily"
+     }
+    ],
+    "fixed": []
+   },
+   "night": {
+    "inflow": [
+     {
+      "top": 1384,
+      "vtop": 1384,
+      "fixed": false,
+      "text": "Dubai Tourism Fee (AED 10 per night for the first 30 nights only)"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "tn": {
+   "cancel": {
+    "inflow": [
+     {
+      "top": 1684,
+      "vtop": 1684,
+      "fixed": false,
+      "text": "Cancellation :"
+     }
+    ],
+    "fixed": []
+   },
+   "rating": {
+    "inflow": [],
+    "fixed": []
+   },
+   "fees": {
+    "inflow": [
+     {
+      "top": 978,
+      "vtop": 978,
+      "fixed": false,
+      "text": "Discover your ultimate retreat at Creek Palace, nestled in the vibrant"
+     },
+     {
+      "top": 1363,
+      "vtop": 1363,
+      "fixed": false,
+      "text": "5% VAT"
+     },
+     {
+      "top": 1384,
+      "vtop": 1384,
+      "fixed": false,
+      "text": "Dubai Tourism Fee (AED 10 per night for the first 30 nights only)"
+     }
+    ],
+    "fixed": []
+   },
+   "pernight": {
+    "inflow": [
+     {
+      "top": 1384,
+      "vtop": 1384,
+      "fixed": false,
+      "text": "Dubai Tourism Fee (AED 10 per night for the first 30 nights only)"
+     }
+    ],
+    "fixed": []
+   },
+   "dates": {
+    "inflow": [
+     {
+      "top": 1600,
+      "vtop": 1600,
+      "fixed": false,
+      "text": "Check-in time :"
+     },
+     {
+      "top": 1642,
+      "vtop": 1642,
+      "fixed": false,
+      "text": "Early Check-in/Late Check-out :"
+     }
+    ],
+    "fixed": [
+     {
+      "top": 784,
+      "vtop": 784,
+      "fixed": true,
+      "text": "Select Dates"
+     },
+     {
+      "top": 809,
+      "vtop": 809,
+      "fixed": true,
+      "text": "SELECT DATES FOR PRICING"
+     }
+    ]
+   },
+   "reserve": {
+    "inflow": [],
+    "fixed": [
+     {
+      "top": 784,
+      "vtop": 784,
+      "fixed": true,
+      "text": "Select Dates"
+     },
+     {
+      "top": 809,
+      "vtop": 809,
+      "fixed": true,
+      "text": "SELECT DATES FOR PRICING"
+     }
+    ]
+   },
+   "pricetxt": {
+    "inflow": [
+     {
+      "top": 1384,
+      "vtop": 1384,
+      "fixed": false,
+      "text": "Dubai Tourism Fee (AED 10 per night for the first 30 nights only)"
+     },
+     {
+      "top": 1468,
+      "vtop": 1468,
+      "fixed": false,
+      "text": "– AED 1000 for daily"
+     },
+     {
+      "top": 1489,
+      "vtop": 1489,
+      "fixed": false,
+      "text": "– AED 1500 for monthly"
+     }
+    ],
+    "fixed": []
+   }
+  },
+  "url": "https://www.deluxehomes.com/properties/harbourfront-views-1br-near-park-and-minutes-from-festival-city-mall-creek-palace/"
+ }
+}

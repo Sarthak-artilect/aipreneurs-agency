@@ -1,0 +1,379 @@
+{
+  "name": "product",
+  "type": "product",
+  "url": "http://localhost:4327/properties/1-bedroom-apartment-palm-jumeirah-dubai-c6fbb/",
+  "mode": "preview",
+  "date": "2026-11-29T23:01:34.169Z",
+  "checks": [
+    {
+      "item": "1★",
+      "ok": true,
+      "text": "headline \"Beachfront 1BR Apartment at Palm Jumeirah\" at 348 px"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "price AED 1,912 at 461 px (first screen ends at 844)"
+    },
+    {
+      "item": "14",
+      "ok": true,
+      "text": "buy button \"Reserve · AED 1,912\" at 561 px = 0.7 screens down"
+    },
+    {
+      "item": "3",
+      "ok": true,
+      "text": "sticky bar \"Reserve\" (named: data-section=reserve-bar / data-sbar)"
+    },
+    {
+      "item": "S7·P18",
+      "ok": true,
+      "text": "foot at 390x664: top of page consent 600-664 · mid-page reserve-bar 536-600 + consent 600-664 (overlap 0 px, stack 128 px tall)"
+    },
+    {
+      "item": "S7·P18",
+      "ok": true,
+      "text": "foot at 390x844: top of page consent 780-844 · mid-page reserve-bar 716-780 + consent 780-844 (overlap 0 px, stack 128 px tall)"
+    },
+    {
+      "item": "16",
+      "ok": true,
+      "text": "tap targets ≥ 44 px"
+    },
+    {
+      "item": "5·mobile",
+      "ok": true,
+      "text": "no horizontal overflow"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "stays drawer: Beachfront 1BR Apartment at Palm Jumeirah, dates, guests, price line \"AED 1,912 · 3 nights from 13 Dec\" (= stay-prices.json), policy above Reserve, currency line, Reserve"
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "Reserve toast \"Not booked in this preview\""
+    },
+    {
+      "item": "19★",
+      "ok": true,
+      "text": "59 tracked elements, 29 event names"
+    },
+    {
+      "item": "11★·draft",
+      "ok": true,
+      "text": "2 placeholder tags above the footer (3 in all)"
+    }
+  ],
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "pageHeight": 4968,
+    "screens": 5.9,
+    "overflow": false,
+    "h1": {
+      "text": "Beachfront 1BR Apartment at Palm Jumeirah",
+      "y": 348,
+      "h": 57,
+      "w": 365
+    },
+    "price": {
+      "text": "AED 1,912",
+      "y": 461,
+      "h": 28,
+      "w": 365
+    },
+    "buyCta": {
+      "text": "Reserve · AED 1,912",
+      "tracked": true,
+      "y": 561,
+      "h": 52,
+      "w": 365
+    },
+    "anyCta": {
+      "text": "Reserve · AED 1,912",
+      "y": 561,
+      "h": 52,
+      "w": 365
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.7,
+    "smallTargets": {
+      "count": 0,
+      "worst": []
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 28,
+    "tracked": {
+      "count": 59,
+      "events": [
+        "menu_dubai",
+        "menu_riyadh",
+        "menu_munich",
+        "menu_help_and_faq",
+        "menu_list_your_property",
+        "menu_about",
+        "menu_manage_my_booking",
+        "menu_whatsapp",
+        "header_whatsapp",
+        "header_search",
+        "header_stay",
+        "pdp_crumb",
+        "pdp_photos_open",
+        "pdp_reviews_link",
+        "pdp_reserve",
+        "pdp_whatsapp",
+        "pdp_reviews_all",
+        "pdp_rail_see_all",
+        "pdp_card_open",
+        "pdp_layout_open",
+        "pdp_layout_open_btn",
+        "pdp_share",
+        "pdp_bar_reserve",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_link",
+        "consent_privacy",
+        "consent_essential",
+        "consent_all"
+      ]
+    },
+    "addButtons": 2,
+    "errors": [],
+    "overlay": null,
+    "stack": {
+      "664": {
+        "top": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 600,
+              "bottom": 664,
+              "h": 64
+            }
+          ],
+          "stackTop": 600,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": 543,
+          "buyCovered": false
+        },
+        "mid": {
+          "strips": [
+            {
+              "name": "reserve-bar",
+              "top": 536,
+              "bottom": 600,
+              "h": 64
+            },
+            {
+              "name": "consent",
+              "top": 600,
+              "bottom": 664,
+              "h": 64
+            }
+          ],
+          "stackTop": 536,
+          "stackH": 128,
+          "overlap": 0,
+          "buyBottom": -1171,
+          "buyCovered": false
+        }
+      },
+      "844": {
+        "top": {
+          "strips": [
+            {
+              "name": "consent",
+              "top": 780,
+              "bottom": 844,
+              "h": 64
+            }
+          ],
+          "stackTop": 780,
+          "stackH": 64,
+          "overlap": 0,
+          "buyBottom": 613,
+          "buyCovered": false
+        },
+        "mid": {
+          "strips": [
+            {
+              "name": "reserve-bar",
+              "top": 716,
+              "bottom": 780,
+              "h": 64
+            },
+            {
+              "name": "consent",
+              "top": 780,
+              "bottom": 844,
+              "h": 64
+            }
+          ],
+          "stackTop": 716,
+          "stackH": 128,
+          "overlap": 0,
+          "buyBottom": -1126,
+          "buyCovered": false
+        }
+      }
+    },
+    "sticky": {
+      "text": "Reserve",
+      "h": 64,
+      "named": true,
+      "bottom": 780,
+      "top": 716
+    },
+    "bag": {
+      "tried": true,
+      "drawerOpens": true,
+      "stays": true,
+      "handle": "1-bedroom-apartment-palm-jumeirah-dubai-c6fbb",
+      "home": "Beachfront 1BR Apartment at Palm Jumeirah",
+      "dates": true,
+      "guests": true,
+      "priceLine": "AED 1,912 · 3 nights from 13 Dec",
+      "currencyLine": "Prices are shown in your chosen currency for convenience; the amount charged is stated in the home's currency above the payment button.",
+      "policyAboveReserve": true,
+      "reserve": true,
+      "eventPushed": true,
+      "toast": "Not booked in this preview"
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "pageHeight": 4746,
+    "screens": 5.3,
+    "overflow": false,
+    "h1": {
+      "text": "Beachfront 1BR Apartment at Palm Jumeirah",
+      "y": 72,
+      "h": 151,
+      "w": 522
+    },
+    "price": {
+      "text": "AED 1,912",
+      "y": 259,
+      "h": 28,
+      "w": 522
+    },
+    "buyCta": {
+      "text": "Reserve · AED 1,912",
+      "tracked": true,
+      "y": 359,
+      "h": 52,
+      "w": 522
+    },
+    "anyCta": {
+      "text": "Reserve · AED 1,912",
+      "y": 359,
+      "h": 52,
+      "w": 522
+    },
+    "inFirstScreen": {
+      "h1": true,
+      "price": true,
+      "buyCta": true,
+      "anyCta": true
+    },
+    "screensToBuy": 0.4,
+    "smallTargets": {
+      "count": 15,
+      "worst": [
+        {
+          "text": "Homes in Dubai",
+          "y": 4264,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Homes in Riyadh ↗",
+          "y": 4298,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Homes in Munich ↗",
+          "y": 4332,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Manage my booking ↗",
+          "y": 4366,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "Help centre ↗",
+          "y": 4400,
+          "h": 34,
+          "w": 309
+        },
+        {
+          "text": "FAQ ↗",
+          "y": 4434,
+          "h": 34,
+          "w": 309
+        }
+      ]
+    },
+    "placeholders": {
+      "total": 3,
+      "aboveFooter": 2
+    },
+    "unbuiltLinks": 28,
+    "tracked": {
+      "count": 59,
+      "events": [
+        "menu_dubai",
+        "menu_riyadh",
+        "menu_munich",
+        "menu_help_and_faq",
+        "menu_list_your_property",
+        "menu_about",
+        "menu_manage_my_booking",
+        "menu_whatsapp",
+        "header_whatsapp",
+        "header_search",
+        "header_stay",
+        "pdp_crumb",
+        "pdp_photos_open",
+        "pdp_reviews_link",
+        "pdp_reserve",
+        "pdp_whatsapp",
+        "pdp_reviews_all",
+        "pdp_rail_see_all",
+        "pdp_card_open",
+        "pdp_layout_open",
+        "pdp_layout_open_btn",
+        "pdp_share",
+        "pdp_bar_reserve",
+        "footer_whatsapp",
+        "footer_email",
+        "footer_link",
+        "consent_privacy",
+        "consent_essential",
+        "consent_all"
+      ]
+    },
+    "addButtons": 2,
+    "errors": []
+  }
+}

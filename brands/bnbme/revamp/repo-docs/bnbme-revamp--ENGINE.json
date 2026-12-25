@@ -1,0 +1,11 @@
+{
+  "engine": "Revamp-Engine",
+  "commit": "dc9f9cb",
+  "mode": "revamp",
+  "copied": "2026-11-28T04:24:40.527Z",
+  "local_changes": [
+    "engine/tools/sell-probe.js + cro-probe.js: Gulf currencies, /properties/ links, Reserve/Book now (engine working tree after dc9f9cb, not yet committed in Revamp-Engine)",
+    "engine/crawl/jsonld.js + index.js: JSON-LD catalogue for stays (same)",
+    "engine/tools/stay-prices.js: writes clients/<slug>/source/stay-prices.json, each stay page's own price line (3 nights + start date, nightly, or on request), so the preview never types a price; re-run after every crawl (bnbme only)"
+  ]
+}
