@@ -49,7 +49,7 @@ No brand is a paying client of the agency as of 2026-12-25. Outreach kits (email
 ## Outstanding blockers and open decisions
 - Rohit's approval of the hero (v4 with the rush).
 - One CTA label site-wide ("Book a free audit" vs "Book a call" vs "Book a free 30-minute call").
-- 17 agency commits unpushed before this repo's first public push; D1, D2, D4 to D8 in `LAUNCH-TRACKER.md`.
+- D1, D2, D4 to D8 in `LAUNCH-TRACKER.md` (the agency commits were pushed on 2026-12-25 with the first public version).
 - Which brand goes 1-on-1 first, and the research method for it (next phase).
 - `midnightangelsbypc-preview.vercel.app` answers 404; `usepique.io` and `rohitkhatri.ai` could not be reached from the owner's machine at the last check (`tools/url-check.txt`).
 
