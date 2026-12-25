@@ -30,7 +30,7 @@ export function mount(el) {
     const foot = document.getElementById('footer-root');
     const vis = (n, pad = 0) => { if (!n) return false; const r = n.getBoundingClientRect(); return r.bottom > pad && r.top < innerHeight - pad; };
     const heroGone = hero ? hero.getBoundingClientRect().bottom < innerHeight * 0.35 : scrollY > innerHeight;
-    const next = mq.matches && heroGone && !vis(rail, 120) && !vis(foot, 40) && !document.querySelector('dialog[open]');
+    const next = mq.matches && heroGone && !vis(rail, 120) && !vis(foot, 40) && !document.querySelector('dialog[open]') && !document.querySelector('.fn__film.is-playing');
     if (next === on) return;
     on = next;
     el.classList.toggle('is-on', on);

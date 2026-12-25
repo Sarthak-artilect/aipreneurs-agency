@@ -9,13 +9,14 @@
 | Relationship with the agency | Prospect (cold outreach, no contact recorded) |
 | What they sell (card) | Jewellery brand (from the name; the crawl did not capture a home description) |
 | Revamp preview | [kk-revamp-preview.vercel.app](https://kk-revamp-preview.vercel.app) ✅ · [kk-revamp-audit.vercel.app](https://kk-revamp-audit.vercel.app) ✅ |
-| Current status | Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first. |
-| Code (local folder · repo) | `../../../KK-revamp/` · repo `Sarthak-artilect/kk-revamp` · last commit 2026-11-11 · 2 uncommitted |
+| Current status | **Job KK-001 done 2026-12-25, REVIEW_READY** (first 1-on-1 brand): research-first refinement, the brand's own films in the preview (local build), a 6-slide founder deck. Before that: final not approved by Rohit ("fancy, but does not sell", 2026-12-08). |
+| Code (local folder · repo) | `../../../KK-revamp/` · repo `Sarthak-artilect/kk-revamp` · last commit 2026-12-25 (KK-001) · baseline tag `kk-001-base` |
 
 ## Existing work completed
 
 - Revamp preview source: `revamp/source/` (124 files; media and fonts not copied, see `revamp/README.md`)
-- Website audit: `website-audit/` (6 reports and pages)
+- Website audit: `website-audit/` (8 reports and pages)
+- Research: `research/` (4 notes)
 - Design direction: `design-references/` (3 documents)
 - Pitch deck(s): `deck/2026-11-11-growth-audit.pdf` · `deck/2026-11-26-website-concept.pdf` · `deck/2026-11-29-v5-your-pages-rebuilt-for-mobile.pdf`
 - Outreach kit drafted: `outreach/` (email, audit page, deck, storyboard, video script). **Nothing recorded as sent.**
@@ -23,7 +24,10 @@
 
 ## Research already conducted
 
-- missing
+- `research/KK-001/BLOCKERS.md`
+- `research/KK-001/CHANGE-MATRIX.md`
+- `research/KK-001/RESEARCH-2026-12-25.md`
+- `research/KK-001/SELL-CHECKLIST.md`
 
 ## Competitor research
 
@@ -37,7 +41,7 @@
 - see `website-audit/report/collection.md`
 - see `website-audit/report/home.md`
 - see `website-audit/report/product.md`
-- Why the current preview does not sell (1-on-1 plan): missing (not filled yet)
+- Why the current preview does not sell (1-on-1 plan): no founder on video anywhere; her proof (1.8M, press) sits 2+ screens below the first Add; policies and care are hidden; the catalogue in the demo is the October crawl (36 pieces) while the live store has 49 with new prices.
 
 ## Previous design decisions
 
@@ -49,19 +53,17 @@
 ## Feedback received
 
 - Rohit (co-founder), 2026-12-08, about every revamp: "fancy, but does not sell". Final versions not approved.
-- Rohit's verdict on this brand (1-on-1 plan): missing (not filled yet)
+- Rohit's verdict on this brand (1-on-1 plan): pending (REVIEW_READY).
 - Client feedback: missing (no contact recorded)
 
 ## Current status
 
-- Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first.
+- **Job KK-001 done 2026-12-25, REVIEW_READY** (first 1-on-1 brand): research-first refinement, the brand's own films in the preview (local build), a 6-slide founder deck. Before that: final not approved by Rohit ("fancy, but does not sell", 2026-12-08).
 - Last handoff of the brand repo: see `BRAND.md` ("Last handoff") and `revamp/repo-docs/`
 
 ## Missing deliverables
 
-- brand-specific research
 - competitor research
-- 1-on-1 plan (who buys, why the preview does not sell, what must change)
 
 ## Next recommended action
 

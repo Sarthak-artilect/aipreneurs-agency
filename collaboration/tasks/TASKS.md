@@ -8,7 +8,10 @@ State as of 2026-12-25. Gates named here are the project's own (`WORKFLOW.md`, `
 | 2 | Pick one CTA label site-wide ("Book a free audit" / "Book a call" / "Book a free 30-minute call") | owner | copy gate | open |
 | 3 | Review loop on the full site (critic ≥ 32/40, conversion reviewer, fact-checker) | Claude | `LAUNCH-TRACKER.md` D4–D6 | not started |
 | 4 | Port the approved hero into the green site (`clients/the-aipreneurs/preview`) | Claude | parity checks, real-phone test | not started |
-| 5 | Pick the first 1-on-1 brand and its research method | owner | `collaboration/decisions/NEXT-PHASE-brand-specific-research.md` | open |
+| 5 | Pick the first 1-on-1 brand and its research method | owner | `collaboration/decisions/NEXT-PHASE-brand-specific-research.md` | **done 2026-12-25**: Kritika Khurana Jewels, via job KK-001 (research-first) |
 | 6 | Confirm the brand classification in `brands/INDEX.md` (prospect vs direct) | owner | one line | open |
 | 7 | Decide whether the Clash Display files are purged from git history (`FONTS.md`) | owner | history rewrite with the owner present | open |
 | 8 | Restore or retire `midnightangelsbypc-preview.vercel.app` (404) | Claude, in that brand's session | URL check | open |
+| 9 | Review job KK-001: local build, deck, blockers (`collaboration/tasks/KK-001-result.md`) | owner → Rohit | Rohit's "it sells" | waiting |
+| 10 | KK: redeploy the KK-001 build to the preview link | owner decides, Claude in the KK session | URL check | open |
+| 11 | KK: re-crawl the live catalogue (49 products vs 36 in the demo) | owner decides, Claude in the KK session | fact check | open |

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-25 (night): job queue registered, KK-001 run
+- `collaboration/jobs/`: the shared ChatGPT–Claude Google Drive "Workflow" folder registered as the permanent incoming job queue (protocol in `collaboration/jobs/README.md`); `KK-001.md` saved verbatim with its Drive version.
+- `collaboration/tasks/KK-001-result.md`: the public result summary (REVIEW_READY). Brand card, `brands/INDEX.md` and the generated KK docs updated; research, matrix, checklist, blockers and the QA report synced from KK-revamp.
+- **Excluded:** `pitch/kk-001-deck/` (deck, slide renders, pitch drafts: nonpublic sales material until approved; new SKIP_DIRS rule), screenshots and the web video copies (media rule), the brand's source films (git-ignored in KK-revamp).
+
 ## 2026-12-25 (evening): Sarthak Dhama V1 synced
 - `brands/sarthak-dhama/`: card updated (V1 "the room" live at https://sarthak-dhama-v1.vercel.app, noindex), `revamp/source/` now holds the V1 room source (the store-scaffold files it replaced are gone), `design-references/v1-room/V1-ROOM.md` added (reverse-engineering table, adaptation, placeholders). Screenshots and the hero painting stay local (media rule). `brands/BRANDS.md` row and the generated docs rebuilt.
 - No new exclusion rule; secret and home-path scan of the brand folder clean.

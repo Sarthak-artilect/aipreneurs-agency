@@ -4,9 +4,9 @@ Built 2026-12-25. Read `README.md` first, then only the folder the task needs.
 
 | Folder | What is in it | Files |
 |---|---|---|
-| `research/` | brand research notes (text only) | missing |
+| `research/` | brand research notes (text only) | 4 |
 | `competitors/` | competitor research (empty = missing) | 1 |
-| `website-audit/` | audit reports and pages of the current site and of the preview | 6 |
+| `website-audit/` | audit reports and pages of the current site and of the preview | 11 |
 | `original-website/` | crawl of the current site: pages, navigation, gaps (for prospects: no copy, products or collections) | 7 |
 | `revamp/source/` | preview source code (no media, fonts or dist) | 124 |
 | `revamp/repo-docs/` | the revamp repo's own README, HANDOFF, LEARNINGS, CLAUDE.md | 4 |

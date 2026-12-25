@@ -1,0 +1,44 @@
+[
+  {
+    "name": "home",
+    "tag": "phone",
+    "url": "https://kritikakhuranajewels.in/",
+    "height": 5388,
+    "errors": []
+  },
+  {
+    "name": "home",
+    "tag": "desktop",
+    "url": "https://kritikakhuranajewels.in/",
+    "height": 4469,
+    "errors": []
+  },
+  {
+    "name": "luna",
+    "tag": "phone",
+    "url": "https://kritikakhuranajewels.in/collections/luna",
+    "height": 5814,
+    "errors": []
+  },
+  {
+    "name": "luna",
+    "tag": "desktop",
+    "url": "https://kritikakhuranajewels.in/collections/luna",
+    "height": 3676,
+    "errors": []
+  },
+  {
+    "name": "medusa",
+    "tag": "phone",
+    "url": "https://kritikakhuranajewels.in/products/medusa",
+    "height": 4066,
+    "errors": []
+  },
+  {
+    "name": "medusa",
+    "tag": "desktop",
+    "url": "https://kritikakhuranajewels.in/products/medusa",
+    "height": 6875,
+    "errors": []
+  }
+]

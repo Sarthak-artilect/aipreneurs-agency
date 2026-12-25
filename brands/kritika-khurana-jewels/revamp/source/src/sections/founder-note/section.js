@@ -1,6 +1,6 @@
 // Founder's Note as constellation. Shopify port: sections/founder-note.liquid (richtext + name + role).
 // Quote is verbatim. Words brighten in sequence while faint stars connect behind them.
-import { brand, escapeHtml } from '../../lib/data.js';
+import { brand, escapeHtml, vid } from '../../lib/data.js';
 import { gsap, prefersReduced } from '../../lib/motion.js';
 
 function words(text) {
@@ -15,6 +15,18 @@ export function render() {
   <svg class="fn__sky" aria-hidden="true" focusable="false"><g class="fn__lines"></g><g class="fn__stars"></g></svg>
   <div class="container fn__inner">
     <h2 class="eyebrow fn__title" id="fn-title">Founder’s Note · Founded by Kritika Khurana</h2>
+    <div class="fn__body">
+    <figure class="fn__film">
+      <div class="fn__frame">
+        <video class="fn__video" playsinline preload="none" poster="${vid('founder-clip-poster.jpg')}" data-src="${vid('founder-clip.mp4')}"
+          aria-label="The brand’s own film, 10 seconds"></video>
+        <button class="fn__play" type="button" aria-label="Play the film with sound, 10 seconds">
+          <span class="fn__play-disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <span class="fn__play-txt mono">Play · 0:10</span>
+        </button>
+      </div>
+      <figcaption class="fn__film-cap mono">From the brand’s own film</figcaption>
+    </figure>
     <blockquote class="fn__quote">
       ${f.paragraphs.map((p, i) => `<p>${i === 0 ? '“' : ''}${words(p)}${i === last ? '”' : ''}</p>`).join('')}
     </blockquote>
@@ -22,6 +34,7 @@ export function render() {
       <span class="fn__name">${f.name}</span>
       <span class="fn__role mono">${escapeHtml(f.role)}</span>
     </p>
+    </div>
     <p class="fn__ig">
       <a class="fn__ig-link" href="https://www.instagram.com/${escapeHtml(brand.founderHandle)}/" target="_blank" rel="noopener">
         <span class="fn__ig-num">${escapeHtml(brand.founderFollowers)}</span>
@@ -83,7 +96,22 @@ function drawSky(el) {
   svg.querySelector('.fn__stars').innerHTML = pts.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 4 === 0 ? 2.4 : 1.5}"/>`).join('');
 }
 
+/** Explicit play, sound on, native controls: the clip never autoplays and never plays sound on its own. */
+function filmPlayer(el) {
+  const v = el.querySelector('.fn__video'), b = el.querySelector('.fn__play'), f = el.querySelector('.fn__film');
+  if (!v || !b) return;
+  b.addEventListener('click', () => {
+    if (!v.src) { v.src = v.dataset.src; v.load(); }
+    v.controls = true; v.muted = false;
+    f.classList.add('is-playing'); dispatchEvent(new Event('scroll')); // the phone sticky bar re-syncs and hides while the clip plays
+    v.play().then(() => v.focus()).catch(() => { f.classList.remove('is-playing'); dispatchEvent(new Event('scroll')); });
+  });
+  v.addEventListener('ended', () => { f.classList.remove('is-playing'); v.controls = false; b.focus(); dispatchEvent(new Event('scroll')); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !v.paused) v.pause(); });
+}
+
 export function mount(el) {
+  filmPlayer(el);
   drawSky(el);
   let rt = 0, w = innerWidth;
   // Redraw only on width changes (mobile URL-bar height changes do not reflow the text).

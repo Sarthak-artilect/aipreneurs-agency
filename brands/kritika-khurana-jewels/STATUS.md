@@ -4,10 +4,10 @@
 |---|---|
 | Updated | 2026-12-25 |
 | Relationship | Prospect (cold outreach, no contact recorded) |
-| Status | Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first. |
+| Status | **Job KK-001 done 2026-12-25, REVIEW_READY** (first 1-on-1 brand): research-first refinement, the brand's own films in the preview (local build), a 6-slide founder deck. Before that: final not approved by Rohit ("fancy, but does not sell", 2026-12-08). |
 | Live site | [kritikakhuranajewels.in](https://kritikakhuranajewels.in) ✅ |
 | Revamp preview | [kk-revamp-preview.vercel.app](https://kk-revamp-preview.vercel.app) ✅ · [kk-revamp-audit.vercel.app](https://kk-revamp-audit.vercel.app) ✅ |
-| Research | missing |
+| Research | yes, 4 notes |
 | Competitor research | missing |
 | Audit | yes |
 | Design direction | yes |

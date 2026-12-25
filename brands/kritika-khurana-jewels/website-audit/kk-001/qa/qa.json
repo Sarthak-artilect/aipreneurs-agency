@@ -1,0 +1,173 @@
+[
+  {
+    "check": "page",
+    "name": "home",
+    "width": 320,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "collection",
+    "width": 320,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "product",
+    "width": 320,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "home",
+    "width": 390,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "collection",
+    "width": 390,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "product",
+    "width": 390,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "home",
+    "width": 1440,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "collection",
+    "width": 1440,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "page",
+    "name": "product",
+    "width": 1440,
+    "horizontal_overflow": false,
+    "errors": []
+  },
+  {
+    "check": "manifesto-film",
+    "width": 390,
+    "reduced": false,
+    "before": {
+      "src": true,
+      "poster": true
+    },
+    "inView": {
+      "src": "./video/brand-reel-portrait.mp4",
+      "playing": true,
+      "muted": true,
+      "time": 3.34,
+      "still": false
+    },
+    "away": {
+      "paused": true
+    }
+  },
+  {
+    "check": "manifesto-film",
+    "width": 1440,
+    "reduced": false,
+    "before": {
+      "src": true,
+      "poster": true
+    },
+    "inView": {
+      "src": "./video/brand-reel-wide.mp4",
+      "playing": true,
+      "muted": true,
+      "time": 3.38,
+      "still": false
+    },
+    "away": {
+      "paused": true
+    }
+  },
+  {
+    "check": "manifesto-film",
+    "width": 390,
+    "reduced": true,
+    "before": {
+      "src": false,
+      "poster": true
+    },
+    "inView": {
+      "src": null,
+      "playing": false,
+      "muted": true,
+      "time": 0,
+      "still": true
+    },
+    "away": {
+      "paused": true
+    }
+  },
+  {
+    "check": "founder-clip",
+    "width": 390,
+    "idle": {
+      "src": null,
+      "paused": true,
+      "controls": false,
+      "autoplay": false,
+      "poster": true
+    },
+    "focused": "fn__play",
+    "playing": {
+      "src": true,
+      "paused": false,
+      "muted": false,
+      "controls": true,
+      "time": 2.21,
+      "hasAudio": true
+    },
+    "errors": []
+  },
+  {
+    "check": "founder-clip",
+    "width": 1440,
+    "idle": {
+      "src": null,
+      "paused": true,
+      "controls": false,
+      "autoplay": false,
+      "poster": true
+    },
+    "focused": "fn__play",
+    "playing": {
+      "src": true,
+      "paused": false,
+      "muted": false,
+      "controls": true,
+      "time": 2.39,
+      "hasAudio": true
+    },
+    "errors": []
+  },
+  {
+    "check": "product-add-to-bag",
+    "hasAtc": 1,
+    "bag": {
+      "open": true,
+      "cls": "nav__bag"
+    },
+    "errors": []
+  }
+]

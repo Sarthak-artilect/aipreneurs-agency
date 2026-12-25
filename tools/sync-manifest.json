@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-25T17:16:04+0530",
+ "generated": "2026-12-25T18:28:52+0530",
  "dry_run": false,
  "brands": {
   "kritika-khurana-jewels": {
-   "files": 167,
-   "bytes": 10565735,
+   "files": 176,
+   "bytes": 10626909,
    "sources": [
     {
      "folder": "KK-revamp",
@@ -108,7 +108,7 @@
   },
   "underneat": {
    "files": 97,
-   "bytes": 580056,
+   "bytes": 586151,
    "sources": [
     {
      "folder": "Underneat-revamp",
@@ -222,7 +222,7 @@
   }
  },
  "skipped_by_reason": {
-  "image, video, audio or font binary": 17090,
+  "image, video, audio or font binary": 17120,
   "prospect's own site copy (content, products, collections)": 1242,
   "over size limit (.json)": 27,
   "other binary or unknown type": 33,
@@ -231,7 +231,7 @@
   "pdf outside pitch/outreach": 2
  },
  "total": {
-  "files": 3373,
-  "bytes": 47625460
+  "files": 3382,
+  "bytes": 47692729
  }
 }

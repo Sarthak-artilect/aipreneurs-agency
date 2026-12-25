@@ -46,7 +46,8 @@ export const sections = [
   hero,
   manifesto, // pulled up over the end of the hero runway: the eclipse flows straight into it
   // CRO: the five promises right under the hero moment, in its night sky (audit H-4: they were hidden in policy pages)
-  { section: trust, data: { sky: 'luna' } },
+  // KK-001 (matrix #9): repairs lead; Isharya and Palmonas lead with a warranty-style promise, KK's sat third.
+  { section: trust, data: { sky: 'luna', keys: ['repair', 'ship', 'dispatch', 'hand', 'pay'] } },
   // Every piece appears once on the page: hero (Eos Choker, Estelle Choker), chapters, features, portals and looks
   // each use their own pieces; the orbit rail filters out whatever is already shown (see usedHandles).
   { section: chapter, data: SOL },

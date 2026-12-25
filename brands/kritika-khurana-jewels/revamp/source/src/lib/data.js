@@ -19,6 +19,8 @@ export const needsInput = (label = '') =>
 export const ROOT = (typeof document !== 'undefined' && document.documentElement.dataset.root) || './';
 /** Public image path. Copy the file into preview/public/img/ with its original name. */
 export const img = (file) => `${ROOT}img/${file}`;
+/** Public video path (preview/public/video/). KK-001: web copies of the brand's own films from kritikakhuranajewels.in (2026-12-25). */
+export const vid = (file) => `${ROOT}video/${file}`;
 
 /** Collections with a page in this preview (vite.config.js builds the same list). */
 export const BUILT_COLLECTIONS = ['luna', 'solaris'];

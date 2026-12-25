@@ -18,12 +18,12 @@
 | Brands in the registry | 18 (12 prospects via cold outreach, 6 direct: own, partner, personal) |
 | Revamps built | 18 brand revamps + the agency's own (two preview generations) |
 | Deployed revamp previews | 10 brand previews answer 200; `midnightangelsbypc-preview.vercel.app` answers 404; 7 brand revamps exist only as local builds |
-| Pitch decks | Kritika Khurana Jewels (3), Only What's Needed (3), Sarkar (1 draft) |
+| Pitch decks | Kritika Khurana Jewels (3 + the KK-001 founder deck, local until approved), Only What's Needed (3), Sarkar (1 draft) |
 | Outreach kits drafted | Kritika Khurana Jewels, Only What's Needed, Sarkar (+ Sarthak.Work and bnbme have kit material) |
 | Outreach sent | **none recorded** (KK deck on 26 Nov: unconfirmed, tracker D5) |
 | Clients | none paying as of today |
 | Verdict on all revamps | Rohit, 2026-12-08: "fancy, but does not sell"; no final approved |
-| Next phase | one brand at a time, brand-specific research first (`collaboration/decisions/NEXT-PHASE-brand-specific-research.md`); not started |
+| Next phase | one brand at a time, brand-specific research first (`collaboration/decisions/NEXT-PHASE-brand-specific-research.md`); **started 2026-12-25 with Kritika Khurana Jewels, job KK-001, REVIEW_READY** (`collaboration/tasks/KK-001-result.md`) |
 
 ## This repository
 | Item | State |

@@ -24,7 +24,7 @@ TEXT = {'.md', '.html', '.htm', '.css', '.js', '.mjs', '.cjs', '.ts', '.txt', '.
 SIZE_LIMIT = {'.json': 300_000, '.html': 1_500_000, '.htm': 1_500_000, '.svg': 200_000, '.pdf': 8_000_000, '.csv': 500_000, '.txt': 200_000}
 PDF_OK_IN = ('pitch', 'outreach', 'deck', 'pitch-deck')
 MEDIA = {'.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.mp4', '.mov', '.webm', '.mp3', '.wav', '.m4a', '.otf', '.ttf', '.woff', '.woff2', '.eot', '.ico', '.psd', '.ai', '.zip', '.heic'}
-SKIP_DIRS = {'node_modules', 'dist', '.git', '.vercel', '.cache', 'preview-shots', 'lighthouse', 'twt', 'meta-ads', 'img', 'slides', 'shots', 'originals', 'media', 'fonts', 'video', 'videos', 'frames', 'rec',
+SKIP_DIRS = {'kk-001-deck', 'node_modules', 'dist', '.git', '.vercel', '.cache', 'preview-shots', 'lighthouse', 'twt', 'meta-ads', 'img', 'slides', 'shots', 'originals', 'media', 'fonts', 'video', 'videos', 'frames', 'rec',
              'reverse', 'captures', 'captures-v2', 'award', 'capture'}  # the last four: raw captures of other companies' websites (third-party material, tens of MB of text)
 SKIP_FILES = {'.DS_Store', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', '.env', '.env.local', '.env.production'}
 

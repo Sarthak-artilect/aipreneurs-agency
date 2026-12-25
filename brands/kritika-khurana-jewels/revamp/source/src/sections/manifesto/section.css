@@ -1,5 +1,5 @@
 /* Pinned to Luna; overlaps the end of the hero pin, fading in from transparent so the eclipse flows into it. */
-.manifesto { z-index: 1; margin-top: -28svh; padding-top: 15svh; color: var(--ink);
+.manifesto { position: relative; isolation: isolate; z-index: 1; margin-top: -28svh; padding-top: 15svh; color: var(--ink);
   background: linear-gradient(to bottom, transparent, var(--bg) 14svh);
   pointer-events: none; } /* the transparent top overlaps the hero CTAs; let taps through to them */
 .manifesto__inner { pointer-events: auto; }
@@ -12,3 +12,22 @@
 .manifesto__quote { max-width: 100%; }
 .manifesto__text { max-width: 19em; margin-inline: auto; font-family: var(--display); font-style: italic; font-weight: 400; font-variation-settings: "opsz" 72; font-size: clamp(28px, 3.4vw + 12px, 64px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
 .manifesto__by { margin-top: var(--s-6); font-size: var(--fs-mono-xs); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* KK-001: the brand film behind the quote. Starts where the section's gradient turns opaque, so the hero's runway still
+   flows into the night; a scrim keeps the quote at AA contrast whatever frame is under it. */
+.manifesto__film { position: absolute; inset: 14svh 0 0 0; z-index: -1; overflow: hidden; background: var(--luna-bg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18svh); mask-image: linear-gradient(to bottom, transparent, #000 18svh); }
+@media (min-width: 900px) { .manifesto__film { inset: 20svh 0 0 0; } }
+.hero.is-static + .manifesto .manifesto__film { inset: 0; -webkit-mask-image: none; mask-image: none; }
+.manifesto__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;
+  opacity: 0; transition: opacity 1.2s var(--ease-out); background: var(--luna-bg) center / cover no-repeat; }
+.manifesto--playing .manifesto__video, .manifesto--still .manifesto__video { opacity: .92; }
+.manifesto__video[poster] { background-image: none; }
+.manifesto__scrim { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 70% 60% at 50% 55%, rgba(7, 8, 12, .5), rgba(7, 8, 12, .7) 70%, rgba(7, 8, 12, .9)),
+  linear-gradient(to bottom, rgba(7, 8, 12, .2), transparent 30%, transparent 70%, var(--luna-bg)); }
+.manifesto__inner { min-height: 50svh; align-content: center; padding-block: var(--s-8); }
+@media (min-width: 900px) { .manifesto__inner { min-height: 68svh; } }
+/* Phones: the portrait cut is framed on the jewellery (upper third), with a deeper scrim where the quote sits. */
+@media (max-width: 899px) { .manifesto__video { object-position: 50% 22%; } .manifesto__scrim { background: radial-gradient(ellipse 80% 55% at 50% 58%, rgba(7, 8, 12, .66), rgba(7, 8, 12, .8) 70%, rgba(7, 8, 12, .92)), linear-gradient(to bottom, rgba(7, 8, 12, .2), transparent 30%, transparent 70%, var(--luna-bg)); } }
+.manifesto__text { text-shadow: 0 1px 24px rgba(7, 8, 12, .55); }
