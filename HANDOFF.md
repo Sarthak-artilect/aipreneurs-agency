@@ -1,25 +1,26 @@
 # Session Handoff — Aipreneurs Agency
-> Last updated: 2026-12-25 15:50 local · Handed off by /handoff
+> Last updated: 2026-12-25 17:35 local · Handed off by /handoff
 > Resume with: `/syncup` in this directory
 
 <!-- resume-card v1 -->
-**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-25 15:50 +05:30 · **Snapshot:** snap-20261225T102023Z-215bac
-**Task:** v4 + owner's 2nd/3rd looks live; the rejected "arrival" replaced by **the rush** (ChatGPT brief, approved): orders pour in on first scroll · **Workstream:** hero P0
-**Verified state:** https://the-aipreneurs-v3.vercel.app redeployed ~20:45 with the rush. Frames + recordings; local and live walks 30 + 29, 0 errors; loops 244–248/s; live chunk carries it.
-**Verified state (cont.):** v2, v1 and production untouched. Hero NOT approved by Rohit. Pre-existing GSAP target warnings in sections/cases (since 11 Dec), harmless.
-**Verified state (git):** `main`, v4 6b9ff03, 2nd look fbfb95f, 3rd look b1cbc0f, rush 635622a; 17 ahead of origin, not pushed; tree clean 25 Dec. Tags `hero-c-review-{1,2,3-base,4-base,5-base}`.
-**Next 3:** 1. Owner scrolls the link once from the top, desktop + phone 2. Sends to Rohit; approve or send back 3. Port into the green site via its review loop
-**Blockers:** Rohit's approval
-**Decisions pending (owner):** one CTA label site-wide · push the commits · D1, D2, D4 to D8
-**Key files:** `clients/the-aipreneurs/design/hero-lab/REFINEMENT-2026-12-23-v4.md` §6, `…/hero-lab/full-site/preview/src/sections/hero-c/run.js`, `gpt/imports/brief-today-workload-…md`
-**Verification:** live: `node tools/walk.mjs shots/live-v5 live <url> desk|phone` → 0 errors; `node tools/film.mjs rec/v5 rush-v5 desk` → recording; `loops.mjs <url> desk` → 244–248/s
-**More:** see "## State right now" and "## Open questions / blockers" below
+**Project:** Aipreneurs Agency (`aipreneurs-agency`) · **Updated:** 2026-12-25 17:35 +05:30 · **Snapshot:** snap-20261225T104624Z-8c1951
+**Task:** turn this repo into the public centralized knowledge base (owner's brief 2026-12-25); the rush on the hero stays live and unapproved by Rohit · **Workstream:** knowledge repo
+**Verified state:** commit e1356df pushed to `Sarthak-artilect/aipreneurs-agency` main (18 commits, remote sha = local). Description set. Repo still PRIVATE: the public flip was blocked.
+**Verified state (cont.):** 18 brand folders synced (3,380 files, 45 MB), `brands/INDEX.md`, root docs, decisions log, next-phase note, `tools/SYNC.md`; 0 broken links in the docs.
+**Verified state (cont.):** secret scan clean (0 keys, 0 home paths); Clash Display untracked, still in pre-25-Dec history; unauthenticated curl → 404 (private).
+**Next 3:** 1. Owner allows or runs the visibility flip (see Verification) 2. Re-run the unauthenticated checks 3. Owner confirms the prospect/direct split in `brands/INDEX.md`
+**Blockers:** repo visibility change needs the owner's permission; Rohit's approval of the hero
+**Decisions pending (owner):** purge Clash Display from history (FONTS.md) · first 1-on-1 brand · one CTA label · D1, D2, D4 to D8
+**Key files:** `CONTEXT.md`, `brands/INDEX.md`, `tools/SYNC.md`, `collaboration/decisions/NEXT-PHASE-brand-specific-research.md`, `CHANGELOG.md`
+**Verification:** `GH_TOKEN=$(gh auth token --user Sarthak-artilect) gh repo edit Sarthak-artilect/aipreneurs-agency --visibility public --accept-visibility-change-consequences` → not run (blocked)
+**More:** see "## State right now" (first bullet) and "## Open questions / blockers" below
 <!-- /resume-card -->
 
 ## What this work is about
 The goal is to launch The AiPreneurs agency site and start client acquisition. The hero is the P0. Version C ("The line") was chosen on 11 Dec and refined through v2 (12 Dec) and v3 (23 Dec: white page, 3D mark hero, pill nav). On 23 Dec evening the owner sent a targeted brief ("Final Hero, Navigation & Premium Visual Refinements"): fix the opening headline glitch, move "We put AI to work for growing brands." into the hero, add That Works' glossy text sweep, wake the logo on hover, drop the nav's picture tiles, remove the repeated intro beat, update Build/Converse copy, and run the room white → black → green. That is v4, live on the v3 link. Rohit's approval is still the gate; nothing on production changed.
 
 ## State right now
+- 2026-12-25 afternoon, knowledge repository (owner's brief "Centralized GitHub Knowledge Repository"; owner authorized publishing and asked for a final credentials/PII/licence check): `tools/sync-knowledge.py` copies publishable text from the 24 local brand/engine folders into `brands/<slug>/{research,website-audit,original-website,design-references,pitch-deck,outreach,revamp/source,revamp/repo-docs}`, `agency/website/revamp-history/`, `workflows/*/…-engine/`, `collaboration/briefs/gpt-bridge/` (media, fonts, lock/env, oversized JSON/TXT, lighthouse/twt/meta-ads with brands' Maps keys and pixel JWTs, third-party captures, prospect catalogue data all skipped; home paths redacted); `tools/build-brand-docs.py` writes each brand's README/CONTEXT/STATUS and sub-READMEs, `brands/INDEX.md` (12 prospects, 6 direct, 0 paying clients: Claude's classification, to confirm) and `sales/pipeline/PIPELINE.md`; hand-written: README, CONTEXT, AGENTS, STATUS, CHANGELOG, FONTS, `collaboration/{README,decisions/DECISIONS,decisions/NEXT-PHASE-brand-specific-research,tasks/TASKS,reviews/README}.md`, `agency/`, `research/`, `sales/`, `workflows/`, `archive/` maps, `tools/SYNC.md`, CLAUDE.md section. Clash Display (12 files) `git rm --cached` + ignored; the git-filter-repo purge was blocked, so the files remain in history before e1356df (backups: `00_System/backups/aipreneurs-agency-2026-12-25.bundle`, private mirror `aipreneurs-agency-history`). Pushed with the Sarthak-artilect token; description set; **visibility flip to public blocked** by auto mode, so unauthenticated access is still 404. URL check: 28/31 → 200; `midnightangelsbypc-preview.vercel.app` 404; `usepique.io`, `rohitkhatri.ai` unreachable from this machine.
 - 2026-12-25: owner asked for a scan list of the cold-outreach brands with a revamp (Artilect Designs and the tool brands left out); answered from `brands/BRANDS.md` and the brand cards: 6 have a deployed preview link (KK, Sarkar, OWN, ExclusiveLane, MidNight Angels, bnbme), 6 are local only (Silwer, Born Good, Mishmash, PureFlow, Recode, Underneat); no card records a sent email or a conversation. No files changed; the owner may ask to deploy private previews for the local six.
 - Done 2026-12-23 night, owner's third look (redeployed to the v3 link, report §6): FAQ and read-more back on black (restored from tag `hero-c-review-3-base`, like How it works); Build's headline "Stores and websites built for high conversion."; a first "arrival" (sequential tag → line → gate → headline, 1.7 s) built, then rejected by the owner the same night; **the rush** built in its place from the ChatGPT brief `gpt/imports/brief-today-workload-compression-20261223.md` (consult `cons-20261223T123622Z-3ce0a0`, owner-approved with Claude's trigger change): in `hero-c/run.js` `arrive()` sets `arrT` the first time `scrollY > heroTop − .3·H` (stage 70 % on screen); in `draw()` each parcel still before gate 0 is drawn `W·(1 − out3((tA − .1 − .35·dG)/.45))·settle` px left of its true place (dG = its distance to the gate as a share of the screen; settle = 1 − ss(.14,.20,p)), parcels already through only fade up (.1–.5 s); nothing else moves; reduced motion / page opened past p .12 → `arrive(true)`. Baseline tag `hero-c-review-5-base` (before the rush). Checks: 10 fps frames from `rec/v5/rush-v5-{desk,phone}.mp4` (`film.mjs rush-v5`: slow in, out and in again, fast to Build), `tools/arrival.mjs` desk + phone, walk desk 30 + phone 29 0 errors, loops 244–248/s, live chunk, live walk (`shots/live-v5/`).
 - Done 2026-12-23 later evening, owner's second look on v4 (all redeployed to the v3 link, report §6): the hero (`hero-w`) is a `data-cursor="Scroll"` zone (disc shows on the white hero, steps aside over the buttons); Build and Converse are headline-only (their supporting lines removed: "too much text"); "Meet the founder" replaces "Meet the team" (founder eyebrow in `lib/content.js`, the Company dropdown row and the phone sheet); `sections/process` (How it works) restored to its black version from tag `hero-c-review-3-base` (owner: never asked for white there). FAQ and read-more are still white: ask the owner. Checked: cursor states, hero stops, nav check, whole page desk + phone (`shots/walk-v4b/`), live HTML.
@@ -62,6 +63,8 @@ The goal is to launch The AiPreneurs agency site and start client acquisition. T
 4. Still open: one CTA label site-wide; D1, D2, D4 to D8.
 
 ## Open questions / blockers
+- **Repo visibility**: still private; the owner must allow the `gh repo edit --visibility public` call (or run it) before the repo is the public knowledge base. Then re-run: `curl -s -o /dev/null -w '%{http_code}' https://raw.githubusercontent.com/Sarthak-artilect/aipreneurs-agency/main/CONTEXT.md` → 200 expected.
+- **Clash Display in history**: purge needs the owner present (history rewrite + force push; the private mirror keeps the old history).
 - **Rohit's approval** of v4 (with the rush). Not approved.
 - CTA label: hero, offer and nav vs the sticky bar and form ("Book a free audit", `lib/brand.js`). Pick one.
 - Seventeen commits not pushed; three Vercel review projects (v1, v2, v3), all noindex.
