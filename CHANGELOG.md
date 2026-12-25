@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-25 (evening): Sarthak Dhama V1 synced
+- `brands/sarthak-dhama/`: card updated (V1 "the room" live at https://sarthak-dhama-v1.vercel.app, noindex), `revamp/source/` now holds the V1 room source (the store-scaffold files it replaced are gone), `design-references/v1-room/V1-ROOM.md` added (reverse-engineering table, adaptation, placeholders). Screenshots and the hero painting stay local (media rule). `brands/BRANDS.md` row and the generated docs rebuilt.
+- No new exclusion rule; secret and home-path scan of the brand folder clean.
+
 ## 2026-12-25: the repository becomes the public knowledge base
 - **Visibility:** private → public (owner's instruction, 2026-12-25). The full earlier history is mirrored privately in `Sarthak-artilect/aipreneurs-agency-history` and in a local bundle under `00_System/backups/`.
 - **Structure added:** `CONTEXT.md`, `AGENTS.md`, `STATUS.md`, `CHANGELOG.md`, `FONTS.md`; `agency/`, `brands/INDEX.md` + per-brand `README.md` / `CONTEXT.md` / `STATUS.md` and standard folders, `research/`, `sales/`, `workflows/`, `collaboration/`, `archive/`; `tools/sync-knowledge.py`, `tools/build-brand-docs.py`, `tools/SYNC.md`.

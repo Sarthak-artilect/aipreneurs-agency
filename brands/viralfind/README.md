@@ -8,7 +8,7 @@
 | Official website | missing |
 | Relationship with the agency | Internal product (own) |
 | What they sell (card) | "Find viral Reels in your niche, uncover what makes them stand out, and turn creative patterns into original content ideas." (home page meta description, from the crawl) |
-| Revamp preview | [viralfind-v2.vercel.app](https://viralfind-v2.vercel.app) ✅ · [viralfind-preview.vercel.app](https://viralfind-preview.vercel.app) |
+| Revamp preview | [viralfind-v2.vercel.app](https://viralfind-v2.vercel.app) ✅ · [viralfind-preview.vercel.app](https://viralfind-preview.vercel.app) ✅ |
 | Current status | Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first. |
 | Code (local folder · repo) | `../../../viralfind-revamp/` · repo `Sarthak-artilect/viralfind-revamp` · last commit 2026-12-01 · 0 uncommitted |
 

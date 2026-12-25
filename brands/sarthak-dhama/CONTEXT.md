@@ -8,9 +8,9 @@ Built 2026-12-25. Read `README.md` first, then only the folder the task needs.
 | `competitors/` | competitor research (empty = missing) | 1 |
 | `website-audit/` | audit reports and pages of the current site and of the preview | missing |
 | `original-website/` | crawl of the current site: pages, navigation, gaps (for prospects: no copy, products or collections) | 5 |
-| `revamp/source/` | preview source code (no media, fonts or dist) | 19 |
+| `revamp/source/` | preview source code (no media, fonts or dist) | 11 |
 | `revamp/repo-docs/` | the revamp repo's own README, HANDOFF, LEARNINGS, CLAUDE.md | 6 |
-| `design-references/` | design direction, rubric, measurement | 6 |
+| `design-references/` | design direction, rubric, measurement | 7 |
 | `deck/` | pitch deck PDFs, dated | missing |
 | `pitch-deck/` | pitch pack sources | missing |
 | `outreach/` | outreach kit: email, audit page, deck html, storyboard, video script | missing |

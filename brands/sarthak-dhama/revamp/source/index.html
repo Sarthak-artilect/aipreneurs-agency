@@ -1,22 +1,73 @@
 <!doctype html>
-<html lang="en-IN" data-root="./">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
-<meta name="view-transition" content="same-origin">
-<title>Sarthak Dhama — concept preview</title>
-<meta name="description" content="Concept preview for Sarthak Dhama.">
+<title>Sarthak Dhama · AI Consultant</title>
+<meta name="description" content="Sarthak Dhama is an AI consultant who builds AI systems, websites and stores, and the automations that help brands and service businesses run better.">
+<meta name="theme-color" content="#17131c">
+<meta property="og:title" content="Sarthak Dhama · AI Consultant">
+<meta property="og:description" content="I build the systems behind the business. AI systems, websites and stores, and the automations behind them.">
+<meta property="og:image" content="/img/room/room-1920.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts: replace with the Google Fonts URL from design/DESIGN-DIRECTION.md §2 -->
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="preload" as="image" href="/img/room/room.webp" imagesrcset="/img/room/room-1920.webp 1920w, /img/room/room.webp 3840w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/src/styles.css">
 </head>
-<body data-page="home">
-<a class="skip-link" href="#app">Skip to content</a>
-<div id="header-root"></div>
-<main id="app" tabindex="-1"></main>
-<div id="footer-root"></div>
+<body class="pre">
+<noscript>
+  <div class="nojs">
+    <h1>Sarthak Dhama</h1>
+    <p>AI Consultant. I build AI systems, websites and stores, and the automations that help brands and service businesses run better, from scope to launch. This page is an interactive room that needs JavaScript; the essentials are below.</p>
+    <h2>Services</h2>
+    <ul><li>AI content for founders</li><li>Websites and Shopify</li><li>WhatsApp, Instagram and voice agents</li><li>AI tool kits for teams</li><li>Dashboards and analytics</li><li>Newsletter</li><li>Ops and workflow automation</li></ul>
+    <h2>Contact</h2>
+    <p><a href="mailto:workwithsarthakdhama@gmail.com">workwithsarthakdhama@gmail.com</a></p>
+  </div>
+</noscript>
+
+<!-- The room: a painted scene with clickable objects. -->
+<section id="room" aria-label="Sarthak's room">
+  <div class="scene" id="scene">
+    <img class="art" id="art" src="/img/room/room.webp" srcset="/img/room/room-1920.webp 1920w, /img/room/room.webp 3840w" sizes="100vw" width="5504" height="3072" fetchpriority="high" decoding="async" draggable="false"
+      alt="An illustration of Sarthak's room: a desk with a monitor and a laptop, a black and red gaming chair, a pegboard with pinned cards, picture frames, a TV showing a sunset drive, a console on a shelf and a bean bag.">
+    <div class="layer" id="frames"></div>
+    <div class="layer" id="doors"></div>
+  </div>
+  <div class="cap" id="cap">
+    <h1>Sarthak Dhama</h1>
+    <p class="pitch" id="pitch"></p>
+    <p class="line" id="line"></p>
+    <p class="start" id="start"></p>
+    <p class="how" id="how"></p>
+  </div>
+  <div class="zoomer" aria-label="Zoom">
+    <button type="button" id="zout" aria-label="Zoom out">−</button>
+    <button type="button" id="zin" aria-label="Zoom in">+</button>
+  </div>
+  <button type="button" class="esc" id="escBtn" aria-label="Step back">Esc</button>
+  <nav class="corner" id="corner" aria-label="Contact"></nav>
+</section>
+
+<!-- Cards open over the room. -->
+<section id="lap" class="card" role="dialog" aria-label="Message Sarthak" tabindex="-1"></section>
+<section id="phone" class="card" role="dialog" aria-label="Sarthak" tabindex="-1"></section>
+<section id="gallery" class="card" role="dialog" aria-label="Work on the wall" tabindex="-1"></section>
+<section id="board" class="card" role="dialog" aria-label="On the desk right now" tabindex="-1"></section>
+<section id="lab" class="panel" role="dialog" aria-label="Lab" tabindex="-1"></section>
+
+<!-- The desktop inside the monitor. -->
+<div id="os" role="dialog" aria-label="Sarthak's desktop" tabindex="-1">
+  <div id="wall"></div>
+  <header class="bar" id="bar"></header>
+  <section id="home"></section>
+  <main id="desk"></main>
+  <nav id="dock" class="dock" aria-label="Apps"></nav>
+</div>
+
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

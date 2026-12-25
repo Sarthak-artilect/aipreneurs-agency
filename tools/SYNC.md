@@ -14,9 +14,9 @@ Hand-written files (never generated): `README.md`, `CONTEXT.md`, `AGENTS.md`, `S
 ```bash
 cd <this repo>
 python3 tools/sync-knowledge.py              # 1. refresh copies from the local workspace
-for u in $(grep -o 'https://[^ |)]*' brands/*/BRAND.md | sort -u); do
-  printf '%s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u")"
-done > tools/url-check.txt                   # 2. re-check deployment URLs
+for u in $(grep -oh 'https://[^ |)]*' brands/*/BRAND.md | sort -u); do
+  printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u")" "$u"
+done > tools/url-check.txt                   # 2. re-check deployment URLs ("code url", -h: no file names)
 python3 tools/build-brand-docs.py            # 3. regenerate brand docs, INDEX, PIPELINE
 # 4. by hand: BRAND.md cards, LAUNCH-TRACKER.md, STATUS.md, CHANGELOG.md, then /handoff (HANDOFF.md)
 git add -A && git commit -m "<what changed>"

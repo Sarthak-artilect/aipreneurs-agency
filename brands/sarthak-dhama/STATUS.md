@@ -4,9 +4,9 @@
 |---|---|
 | Updated | 2026-12-25 |
 | Relationship | Personal brand of the owner |
-| Status | At the owner gate since 2026-11-29: approve the sell plan, pick look A, B or C, answer 8 short questions (`sarthak-dhama-site/HANDOFF.md`). No page built, so Rohit's 2026-12-08 verdict on the revamps does not cover this site. |
+| Status | **V1 "the room" live since 2026-12-25** (owner's brief of the same day: reverse engineer the vivektiwari.com concept, adapt it to Sarthak, deploy; V2 adds the story). Owner to react; then the V2 brief. The 2026-11-29 gate (sell plan, looks A/B/C) is superseded. |
 | Live site | missing |
-| Revamp preview | [claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp](https://claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp) |
+| Revamp preview | [sarthak-dhama-v1.vercel.app](https://sarthak-dhama-v1.vercel.app) ✅ · [claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp](https://claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp) ✅ |
 | Research | yes, 2 notes |
 | Competitor research | yes |
 | Audit | missing |
