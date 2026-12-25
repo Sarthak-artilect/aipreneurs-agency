@@ -11,6 +11,7 @@ The agency's home: every brand we work on is mapped here, and the agency's own w
   | `clients/the-aipreneurs/` | The agency's own site (Development Engine; the build tools expect this path) |
   | `engine/` · `library/` | Development Engine copy (version in `ENGINE.json`) |
   | `gpt/` | ChatGPT context exports and returned briefs (`/gpt`) |
+| `collaboration/jobs/` | The shared ChatGPT→Claude job queue (Google Drive "Workflow" folder): protocol in its README; the owner says **"Run job <ID>"** and Claude fetches `<ID>.md` from Drive, saves a copy with its version, runs it in the brand's own folder, writes `collaboration/tasks/<ID>-result.md` |
 - **One brand at a time, 1-on-1** (owner, 2026-12-08). No shared recipe across brands; every page is judged on whether it sells. Each brand's code stays in its own folder and repo (paths in its card) until its 1-on-1 decides otherwise. Reading a brand folder is fine; change it only in that brand's own session.
 - **Think with ChatGPT, build with Claude:** `/gpt` writes `gpt/CHATGPT_CONTEXT.md` → owner pastes it into ChatGPT → the returned brief goes into `gpt/` → `/gpt import <file>` → owner approves → implement through the project's gates.
 - **Session start:** `/syncup` in this folder (reads `HANDOFF.md`). `/develop` only finds `*-site` folders, so it no longer opens this one.
