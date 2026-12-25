@@ -4,9 +4,9 @@
 |---|---|
 | Updated | 2026-12-25 |
 | Relationship | Personal brand of the owner |
-| Status | Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first. |
+| Status | At the owner gate since 2026-11-29: approve the sell plan, pick look A, B or C, answer 8 short questions (`sarthak-dhama-site/HANDOFF.md`). No page built, so Rohit's 2026-12-08 verdict on the revamps does not cover this site. |
 | Live site | missing |
-| Revamp preview | missing (local build only) |
+| Revamp preview | [claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp](https://claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp) |
 | Research | yes, 2 notes |
 | Competitor research | yes |
 | Audit | missing |

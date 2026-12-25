@@ -8,9 +8,9 @@
 | Official website | missing |
 | Relationship with the agency | Personal brand of the owner |
 | What they sell (card) | Sarthak's portfolio and services site |
-| Revamp preview | missing (local build only) |
-| Current status | Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first. |
-| Code (local folder · repo) | `../../../sarthak-dhama-site/` · repo `Sarthak-artilect/sarthak-dhama-site` · last commit 2026-11-29 · 1 uncommitted |
+| Revamp preview | [claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp](https://claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp) |
+| Current status | At the owner gate since 2026-11-29: approve the sell plan, pick look A, B or C, answer 8 short questions (`sarthak-dhama-site/HANDOFF.md`). No page built, so Rohit's 2026-12-08 verdict on the revamps does not cover this site. |
+| Code (local folder · repo) | `../../../sarthak-dhama-site/` · repo https://github.com/Sarthak-artilect/sarthak-dhama-site (private) · last commit 2026-11-29 (159b60f) · 1 uncommitted (`COPY.md`) |
 
 ## Existing work completed
 
@@ -50,7 +50,7 @@
 
 ## Current status
 
-- Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first.
+- At the owner gate since 2026-11-29: approve the sell plan, pick look A, B or C, answer 8 short questions (`sarthak-dhama-site/HANDOFF.md`). No page built, so Rohit's 2026-12-08 verdict on the revamps does not cover this site.
 - Last handoff of the brand repo: see `BRAND.md` ("Last handoff") and `revamp/repo-docs/`
 
 ## Missing deliverables
@@ -58,7 +58,6 @@
 - website audit report
 - pitch deck
 - outreach kit
-- deployed preview link
 - 1-on-1 plan (who buys, why the preview does not sell, what must change)
 
 ## Next recommended action
