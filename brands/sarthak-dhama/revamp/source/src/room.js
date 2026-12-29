@@ -117,7 +117,7 @@ room.addEventListener('pointerup', up); room.addEventListener('pointercancel', u
 // Keyboard activation of a door (Enter or Space) arrives as a click with no pointer.
 room.addEventListener('click', (e) => {
   const d = e.target.closest('button.door');
-  if (d && e.detail === 0 && !busy()) enter(door(d.dataset.door));
+  if (d && e.detail === 0 && (!busy() || door(d.dataset.door)?.still)) enter(door(d.dataset.door)); // a still door (the lamp) also works while the film plays
 });
 room.addEventListener('wheel', (e) => {
   if (busy()) return;

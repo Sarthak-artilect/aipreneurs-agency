@@ -36,7 +36,7 @@ const story = buildStory({ onClose: () => { home(); route(); }, onMedia });
 const lab = buildLab({
   onClose: () => { home(); route(); },
   onChange: () => route(),
-  onProject: (slug) => { lab.close(true); showOS(zoomed() ? monitorBox() : null); openApp('projects', null, slug || null); route(); },
+  onProject: async (slug) => { lab.close(true); await toMonitor(); showOS(monitorBox()); openApp('projects', null, slug || null); route(); },
 });
 function open(to, d) {
   if (to.card) { openCard(to.card, to.arg); route(); return; }
@@ -48,7 +48,9 @@ function open(to, d) {
 }
 setOpener(open);
 setTvHooks({ onEnd: () => { stopTv(); home(); route(); }, onLeave: () => { stopTv(); home(); route(); }, onPlay: () => route() });
-setCardHooks({ openProject: (slug) => { closeAllCards(); showOS(zoomed() ? monitorBox() : null); openApp('projects', null, slug || null); route(); }, onChange: route });
+setCardHooks({ openProject: async (slug) => { closeAllCards(); await toMonitor(); showOS(monitorBox()); openApp('projects', null, slug || null); route(); }, onChange: route });
+/** Before the desktop opens from somewhere else (a board card, the Lab), the camera travels to the monitor, so the window is on screen. */
+async function toMonitor() { const m = door('monitor'); if (m) await frameBox(m.box, m.fit, 500); }
 setOSHooks({ onChange: route, leave: () => { hideOS(); home(); route(); } });
 
 /** Esc: the story, then the lab, then the top card, then a window, then the desktop, then the TV, then zoom out. */
@@ -63,7 +65,7 @@ function stepBack() {
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); stepBack(); } });
 // Clicking the dimmed room (or the room around the TV while the film plays) closes what is open.
 $('room').addEventListener('click', (e) => {
-  if (e.target.closest('.cap, .zoomer, .corner, .music, .tvface')) return;
+  if (e.target.closest('.cap, .zoomer, .corner, .music, .tvface, button.switch, button.door.lamp')) return; // the lights stay switchable during the film
   if (document.body.classList.contains('open') || tvOn()) stepBack();
 }, true);
 addEventListener('resize', () => { if (osOpen() && !narrow()) { const b = monitorBox(); Object.assign($('os').style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }); } });
