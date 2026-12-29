@@ -9,7 +9,7 @@
 | Relationship with the agency | Internal: Artilect AI (artilect.ai), separate from Artilect Designs |
 | What they sell (card) | AI consultancy and technology for retail and construction (Smart Vision, AI tools for project management, Futuristic Design and Innovation Lab), plus seven Technology & AI Services from the Playbook: content, websites, customer support, custom tools, data, documents, process automation |
 | Revamp preview | missing (local build only) |
-| Current status | V1 corrected review build ready, local only (2026-12-29, job ART-AI-003 on top of 001 + 002). Live site untouched. Waiting on the owner's look |
+| Current status | V1 corrected review build ready, local only (2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look |
 | Code (local folder · repo) | `../../../artilect-ai-revamp/` · local git repo, no remote · last commit 2026-12-29 |
 
 ## Existing work completed
@@ -42,7 +42,7 @@
 
 ## Current status
 
-- V1 corrected review build ready, local only (2026-12-29, job ART-AI-003 on top of 001 + 002). Live site untouched. Waiting on the owner's look
+- V1 corrected review build ready, local only (2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look
 - Last handoff of the brand repo: see `BRAND.md` ("Last handoff") and `revamp/repo-docs/`
 
 ## Missing deliverables

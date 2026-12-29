@@ -16,7 +16,7 @@
 | Item | State |
 |---|---|
 | Brands in the registry | 19 (12 prospects via cold outreach, 7 direct: own, partner, personal) |
-| Artilect AI (artilect.ai) | V1 corrected review build ready, local only, 2026-12-29 (`collaboration/tasks/ART-AI-003-result.md`); separate from Artilect Designs; live site untouched |
+| Artilect AI (artilect.ai) | V1 corrected review build ready, local only, 2026-12-29 (`collaboration/tasks/ART-AI-004-result.md`); separate from Artilect Designs; live site untouched |
 | Revamps built | 18 brand revamps + the agency's own (two preview generations) |
 | Deployed revamp previews | 10 brand previews answer 200; `midnightangelsbypc-preview.vercel.app` answers 404; 7 brand revamps exist only as local builds |
 | Pitch decks | Kritika Khurana Jewels (3 + the KK-001 founder deck, local until approved), Only What's Needed (3), Sarkar (1 draft) |

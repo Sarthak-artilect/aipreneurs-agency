@@ -5,7 +5,7 @@
 | Group | Direct: own company. **Not Artilect Designs** (that is `brands/artilect/`): separate site, folder, record and preview |
 | Website | https://artilect.ai |
 | What they sell | AI consultancy and technology for retail and construction (Smart Vision, AI tools for project management, Futuristic Design and Innovation Lab), plus seven Technology & AI Services from the Playbook: content, websites, customer support, custom tools, data, documents, process automation |
-| Status | V1 corrected review build ready, local only (2026-12-29, job ART-AI-003 on top of 001 + 002). Live site untouched. Waiting on the owner's look |
+| Status | V1 corrected review build ready, local only (2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look |
 | Preview | none hosted: local only until the owner approves a review link |
 | Code | `../../../artilect-ai-revamp/` · local git repo, no remote · last commit 2026-12-29 |
 | Deck | none built here |
@@ -33,4 +33,4 @@ Static HTML, 22 pages: the 21 live pages at the same addresses, plus one new pag
 - Why the current preview does not sell:
 - What the site must change (ranked):
 - Rohit's verdict:
-- Decision log: 2026-12-29 keep globe, typing, type, palette, logo and composition; add evidence visuals and the seven services (job ART-AI-002); original services must stay visible everywhere, visuals show input, action, output (job ART-AI-003)
+- Decision log: 2026-12-29 keep globe, typing, type, palette, logo and composition; add evidence visuals and the seven services (job ART-AI-002); original services must stay visible everywhere, visuals show input, action, output (job ART-AI-003); floating navigation with one-line labels, support shown as live call + CRM, no stock photo (job ART-AI-004)

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 (night): job ART-AI-004 run (Artilect AI)
+- Focused pass on artilect.ai V1: floating navigation, and the support photo replaced by a live call with CRM. Job copy and `collaboration/tasks/ART-AI-004-result.md` (REVIEW_READY, local build). Queue table, STATUS, TASKS 19 to 21 and the Artilect AI record updated.
+- **Excluded from sync (existing rules):** build, before/after pictures, loops and test records stay in the local project (media rule).
+
 ## 2026-12-29 (late evening): job ART-AI-003 run (Artilect AI)
 - Correction pass on artilect.ai V1: every original service named in header, home, services and the new page; five service visuals rebuilt. Job copy and `collaboration/tasks/ART-AI-003-result.md` (REVIEW_READY, local build). Queue table, STATUS, TASKS 15, 19, 20 and the Artilect AI record updated.
 - **Excluded from sync (existing rules):** build, pictures, loops, source photos and test records stay in the local project (media rule).
