@@ -1,6 +1,7 @@
 200 https://artilect-revamp-preview.vercel.app
 200 https://artilect-revamp-preview.vercel.app.
 200 https://artilect-website.vercel.app
+200 https://artilect.ai
 200 https://bnbme-revamp-preview.vercel.app
 200 https://bnbmehomes.com
 200 https://bnbmehomes.com/

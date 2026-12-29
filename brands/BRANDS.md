@@ -23,7 +23,7 @@
 | 12 | [bnbme](bnbme/BRAND.md) | bnbmehomes.com | bnbme-revamp-preview.vercel.app | — | bnbme-revamp | 2026-11-30 |
 | 13 | [Artilect Designs](artilect/BRAND.md) | artilect-website.vercel.app | artilect-revamp-preview.vercel.app | — | artilect-revamp | 2026-11-26 |
 
-## Direct: own, partner and portfolio, not cold email (5)
+## Direct: own, partner and portfolio, not cold email (6)
 
 | # | Brand | Website | Preview | Decks | Code folder(s) | Last commit |
 |---|---|---|---|---|---|---|
@@ -32,6 +32,7 @@
 | 3 | [Rohit Khatri](rohitkhatri/BRAND.md) | rohitkhatri.ai | rohitkhatri-concepts.vercel.app | — | rohitkhatri-revamp | 2026-11-14 |
 | 4 | [Sarthak Dhama](sarthak-dhama/BRAND.md) | — | [sarthak-dhama-v1.vercel.app](https://sarthak-dhama-v1.vercel.app) · V1.1 review [sarthak-dhama-v1-review.vercel.app](https://sarthak-dhama-v1-review.vercel.app) | — | sarthak-dhama-site | 2026-12-29 |
 | 5 | [Sarthak.Work](sarthak-work/BRAND.md) | — | sarthak-work.vercel.app | — | sarthak-work-revamp, sarthak-work-site | 2026-10-31 |
+| 6 | [Artilect AI](artilect-ai/BRAND.md) | artilect.ai | local V1 build, not hosted | — | artilect-ai-revamp | 2026-12-29 |
 
 ## The agency's own site
 

@@ -15,14 +15,14 @@ ROOT = Path(__file__).resolve().parent.parent
 BR = ROOT / 'brands'
 GROUPS = {'cold': 'Prospect (cold outreach, no contact recorded)', 'direct': 'Direct'}
 RELATION = {  # from brands/BRANDS.md and AGENCY.md; the owner can correct these in BRAND.md
-    'artilect': 'Internal: Artilect Designs is the owners\' own company site', 'viralfind': 'Internal product (own)',
+    'artilect': 'Internal: Artilect Designs is the owners\' own company site', 'artilect-ai': 'Internal: Artilect AI (artilect.ai), separate from Artilect Designs', 'viralfind': 'Internal product (own)',
     'pique': 'Partner product (usepique.io)', 'rohitkhatri': 'Personal brand of the co-founder', 'sarthak-dhama': 'Personal brand of the owner',
     'sarthak-work': 'Internal tool (owner\'s work dashboard)'}
 CATEGORY = {  # the category the revamp work treated the brand as; "What they sell" in BRAND.md is the source where present
     'kritika-khurana-jewels': 'Jewellery', 'sarkar': 'Ecommerce store', 'onlywhatsneeded': 'Clean-label protein / nutrition', 'silwer': 'Silver jewellery',
     'borngood': 'Home-care / cleaning', 'exclusivelane': 'Home decor and handicrafts', 'midnightangelsbypc': 'Fashion / lingerie', 'mishmashnaturals': 'Natural beauty',
     'pureflow': 'Fitness / kinesiology tape', 'recode': 'Beauty / cosmetics', 'underneat': 'Lingerie and shapewear', 'bnbme': 'Holiday-home stays (Dubai)',
-    'artilect': 'Architecture rendering studio', 'viralfind': 'AI tool / product', 'pique': 'SaaS tool', 'rohitkhatri': 'Personal brand (product leader)',
+    'artilect': 'Architecture rendering studio', 'artilect-ai': 'AI and technology services (B2B)', 'viralfind': 'AI tool / product', 'pique': 'SaaS tool', 'rohitkhatri': 'Personal brand (product leader)',
     'sarthak-dhama': 'Personal brand', 'sarthak-work': 'Internal dashboard'}
 
 def card(slug):

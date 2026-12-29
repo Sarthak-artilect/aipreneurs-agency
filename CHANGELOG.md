@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 (evening): jobs ART-AI-001 and ART-AI-002 run together (Artilect AI)
+- New brand record `brands/artilect-ai/`, separate from `brands/artilect/` (Artilect Designs). Job copies saved with their Drive versions; result `collaboration/tasks/ART-AI-002-result.md` (REVIEW_READY, local build), 001 points to it. Queue table, BRANDS, STATUS, TASKS 15 and 16 and the generated docs updated.
+- **Excluded from sync (new rule):** for Artilect AI only the README of the local project is copied. The build, pictures, recordings, fonts, reference captures, Playbook content, claims register and asset manifest stay local.
+
 ## 2026-12-29 (afternoon): jobs SD-001 and SD-002 run (Sarthak Dhama)
 - `collaboration/jobs/SD-001.md`, `SD-002.md` saved verbatim with their Drive versions; results `collaboration/tasks/SD-001-result.md` (REVIEW_READY: V1.1 on the new private review link https://sarthak-dhama-v1-review.vercel.app, V1 production untouched, 300 Magnific credits owner-approved) and `SD-002-result.md` (PARTIAL: script, storyboard, estimate, animatic and the Story Time player; the film waits on the owner). Brand card, BRANDS row, TASKS 12 to 14, STATUS, generated docs and the synced copies updated.
 - **Excluded from sync (existing rules):** the new room painting and its sources, the film, captures, audio, screenshots (media rule); the five reels and the carousel slides stay in their own project. Nothing third-party captured: the site scroll recordings are of the owner's own and clients' sites.

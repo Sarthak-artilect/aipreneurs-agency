@@ -18,3 +18,5 @@ State as of 2026-12-25. Gates named here are the project's own (`WORKFLOW.md`, `
 | 12 | Review job SD-001: V1.1 on https://sarthak-dhama-v1-review.vercel.app; promote to V1 production or list changes (`collaboration/tasks/SD-001-result.md`) | owner | desktop + phone look | waiting |
 | 13 | SD-002 decisions: script, character design, style, budget (≈ 4,580 credits), Rohit's OK, final voice (`collaboration/tasks/SD-002-result.md`) | owner (+ Rohit) | written approval | waiting |
 | 14 | Sarthak Dhama: confirm the three LIVE statuses in writing; send the Green Soul and Amazon Ads marks and the WhatsApp number | owner | one message | open |
+| 15 | Review jobs ART-AI-001 + 002: artilect.ai V1, local build (`collaboration/tasks/ART-AI-002-result.md`) | owner | desktop + phone look | waiting |
+| 16 | Artilect AI decisions: hosted review link, older claims, home sentence, licences, Zepth / IRIS, one client proof | owner | one message | open |

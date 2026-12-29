@@ -43,6 +43,8 @@ BRANDS = {
     'underneat': ('cold', [('Underneat-revamp', 'underneat'), ('KK-revamp', 'underneat')]),
     'bnbme': ('cold', [('bnbme-revamp', 'bnbme')]),
     'artilect': ('direct', [('artilect-revamp', 'artilect')]),
+    # root docs only: the build, its pictures and its private evidence stay local (no clients/ folder there)
+    'artilect-ai': ('direct', [('artilect-ai-revamp', 'artilect-ai')]),
     'viralfind': ('direct', [('viralfind-revamp', 'viralfind'), ('viralfind-site', 'viralfind')]),
     'pique': ('direct', [('pique-revamp', 'pique')]),
     'rohitkhatri': ('direct', [('rohitkhatri-revamp', 'rohitkhatri')]),

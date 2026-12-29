@@ -23,7 +23,7 @@
 |---|---|---|
 | Agency site, home page hero review copy (v4 + the Today "rush") | `clients/the-aipreneurs/design/hero-lab/`, live at [the-aipreneurs-v3.vercel.app](https://the-aipreneurs-v3.vercel.app) | built, checked desk + phone; **waiting for Rohit's approval**; nothing on production changed |
 | Agency site, full build (Development Engine) | `clients/the-aipreneurs/`, `WORKFLOW.md`, `LAUNCH-TRACKER.md` | concept B dropped 2026-10-31; green revamp previews are the base; port of the approved hero pending |
-| Brand revamps, 18 brands | `brands/` (index below) | all built with one recipe; none approved; no outreach sent |
+| Brand revamps, 19 brands | `brands/` (index below) | all built with one recipe; none approved; no outreach sent |
 | Knowledge repository (this repo) | root docs, `tools/sync-knowledge.py`, `tools/build-brand-docs.py` | created 2026-12-25 |
 
 ## Brand registry
@@ -32,7 +32,7 @@
 | Group | Brands | Relationship |
 |---|---|---|
 | Prospects, cold outreach (12) | Kritika Khurana Jewels, Sarkar, Only What's Needed, Silwer, Born Good, ExclusiveLane, MidNight Angels by PC, Mishmash Naturals, PureFlow, Recode Studios, Underneat, bnbme | revamp built; **no contact recorded with any of them** |
-| Direct (6) | Artilect Designs (own company), Viralfind (own product), Pique (partner product), Rohit Khatri (co-founder's personal brand), Sarthak Dhama (owner's personal brand), Sarthak.Work (internal tool) | built directly, not cold email |
+| Direct (7) | Artilect Designs (own company), Artilect AI (own company, artilect.ai), Viralfind (own product), Pique (partner product), Rohit Khatri (co-founder's personal brand), Sarthak Dhama (owner's personal brand), Sarthak.Work (internal tool) | built directly, not cold email |
 
 No brand is a paying client of the agency as of 2026-12-25. Outreach kits (email, deck, audit page, video script) exist for Kritika Khurana Jewels, Sarkar and Only What's Needed; whether the KK deck was sent on 26 Nov is an open question (tracker D5).
 

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T13:02:58+0530",
+ "generated": "2026-12-29T15:33:55+0530",
  "dry_run": false,
  "brands": {
   "kritika-khurana-jewels": {
@@ -140,6 +140,16 @@
     }
    ]
   },
+  "artilect-ai": {
+   "files": 1,
+   "bytes": 1162,
+   "sources": [
+    {
+     "folder": "artilect-ai-revamp",
+     "client": "artilect-ai"
+    }
+   ]
+  },
   "viralfind": {
    "files": 278,
    "bytes": 2807512,
@@ -175,8 +185,8 @@
    ]
   },
   "sarthak-dhama": {
-   "files": 50,
-   "bytes": 623140,
+   "files": 53,
+   "bytes": 649441,
    "sources": [
     {
      "folder": "sarthak-dhama-site",
@@ -231,7 +241,7 @@
   "pdf outside pitch/outreach": 2
  },
  "total": {
-  "files": 3386,
-  "bytes": 47746383
+  "files": 3390,
+  "bytes": 47773846
  }
 }
