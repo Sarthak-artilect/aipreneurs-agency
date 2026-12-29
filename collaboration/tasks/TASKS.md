@@ -24,4 +24,4 @@ State as of 2026-12-25. Gates named here are the project's own (`WORKFLOW.md`, `
 | 18 | SD-003 consolidated optional spends: blink frame (≈ 75), Story Time retries c06-s01 / c07-s02 (≈ 240), a different premium Burj photo, a full room regeneration (≈ 300–600) only if the actual V3 still does not please | owner | pick any, or none | waiting |
 | 19 | Review job ART-AI-003: corrected artilect.ai build, local (`collaboration/tasks/ART-AI-003-result.md`) | owner | desktop + phone look, approve or list changes | replaced by 21 |
 | 20 | Artilect AI: services page pictures (originals or demos). The support photo point is closed: photo removed in ART-AI-004 | owner | one message | open |
-| 21 | Review job ART-AI-004: artilect.ai floating navigation and support picture, local (`collaboration/tasks/ART-AI-004-result.md`); say yes or no to a hosted review link | owner | desktop + phone look, approve or list changes | waiting |
+| 21 | Review job ART-AI-004: artilect.ai floating navigation and support picture on https://artilect-ai-revamp.vercel.app (`collaboration/tasks/ART-AI-004-result.md`) | owner | desktop + phone look, approve or list changes | waiting |

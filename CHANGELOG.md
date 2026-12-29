@@ -1,7 +1,7 @@
 # CHANGELOG
 
 ## 2026-12-29 (night): job ART-AI-004 run (Artilect AI)
-- Focused pass on artilect.ai V1: floating navigation, and the support photo replaced by a live call with CRM. Job copy and `collaboration/tasks/ART-AI-004-result.md` (REVIEW_READY, local build). Queue table, STATUS, TASKS 19 to 21 and the Artilect AI record updated.
+- Focused pass on artilect.ai V1: floating navigation, and the support photo replaced by a live call with CRM. Job copy and `collaboration/tasks/ART-AI-004-result.md` (REVIEW_READY). On the owner's word the build is on a new noindex review link, https://artilect-ai-revamp.vercel.app; live site untouched. Queue table, STATUS, TASKS 19 to 21 and the Artilect AI record updated.
 - **Excluded from sync (existing rules):** build, before/after pictures, loops and test records stay in the local project (media rule).
 
 ## 2026-12-29 (late evening): job ART-AI-003 run (Artilect AI)

@@ -23,4 +23,4 @@ New jobs go there only. The old public **Workflow** folder holds reference mater
 | ART-AI-001 | Artilect AI | 2026-12-29 (Drive modified 08:44 UTC) | `../tasks/ART-AI-001-result.md` · run inside ART-AI-002, which overrides its service visuals |
 | ART-AI-002 | Artilect AI | 2026-12-29 (Drive modified 08:56 UTC) | `../tasks/ART-AI-002-result.md` · REVIEW_READY (local build, nothing deployed) |
 | ART-AI-003 | Artilect AI | 2026-12-29 (Drive modified 11:40 UTC; it was in the old Workflow folder) | `../tasks/ART-AI-003-result.md` · REVIEW_READY (local build; navigation score 30/40, below target) |
-| ART-AI-004 | Artilect AI | 2026-12-29 (pasted by the owner, no Drive id) | `../tasks/ART-AI-004-result.md` · REVIEW_READY (local build, no hosted preview yet) |
+| ART-AI-004 | Artilect AI | 2026-12-29 (pasted by the owner, no Drive id) | `../tasks/ART-AI-004-result.md` · REVIEW_READY on https://artilect-ai-revamp.vercel.app |

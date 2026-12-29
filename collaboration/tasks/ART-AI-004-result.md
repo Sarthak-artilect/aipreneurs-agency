@@ -4,11 +4,11 @@
 |---|---|
 | Job | `collaboration/jobs/ART-AI-004.md` (pasted by the owner, no Drive id) |
 | Run | 2026-12-29, focused pass on the build of ART-AI-003, same folder `artilect-ai-revamp` |
-| Status | **REVIEW_READY** (local build) |
-| Deployed / sent / spent | nothing / nothing / 0 |
+| Status | **REVIEW_READY** on https://artilect-ai-revamp.vercel.app |
+| Deployed / sent / spent | review link only, on the owner's word (2026-12-29); live site untouched / nothing / 0 |
 
 ## 1. Review preview
-**No hosted URL.** The owner has not yet approved a review link for artilect.ai. Local on the owner's machine: `cd site && python3 -m http.server 4802` in `artilect-ai-revamp`, then http://localhost:4802 (support section: `/ai-services.html#support`).
+**https://artilect-ai-revamp.vercel.app** (support section: `/ai-services.html#support`). Hidden from search engines, open to anyone with the link. All 22 pages match the tested local build; checked in Chrome at desktop and phone width.
 
 ## 2. What changed
 | Area | Before | Now |
@@ -46,7 +46,7 @@ Local, in `artilect-ai-revamp/evidence/art-ai-004/`: `nav.jpg` and `support.jpg`
 | # | Decision |
 |---|---|
 | 1 | Approve, or list changes |
-| 2 | Hosted review link hidden from search engines: yes or no (the only blocker for a preview URL) |
+| 2 | Hosted review link: done |
 | 3 | One service has three names: "Project Management" in the bar, "AI Tools" in the desktop menu, "AI Tools for Project Management" in the phone menu. Keep, or use one |
 | 4 | Still open from ART-AI-003: pictures on the services page; older claims, licences, Zepth / IRIS, one client proof |
 

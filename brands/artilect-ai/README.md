@@ -9,7 +9,7 @@
 | Relationship with the agency | Internal: Artilect AI (artilect.ai), separate from Artilect Designs |
 | What they sell (card) | AI consultancy and technology for retail and construction (Smart Vision, AI tools for project management, Futuristic Design and Innovation Lab), plus seven Technology & AI Services from the Playbook: content, websites, customer support, custom tools, data, documents, process automation |
 | Revamp preview | missing (local build only) |
-| Current status | V1 corrected review build ready, local only (2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look |
+| Current status | V1 corrected review build on https://artilect-ai-revamp.vercel.app (noindex, 2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look |
 | Code (local folder · repo) | `../../../artilect-ai-revamp/` · local git repo, no remote · last commit 2026-12-29 |
 
 ## Existing work completed
@@ -42,7 +42,7 @@
 
 ## Current status
 
-- V1 corrected review build ready, local only (2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look
+- V1 corrected review build on https://artilect-ai-revamp.vercel.app (noindex, 2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look
 - Last handoff of the brand repo: see `BRAND.md` ("Last handoff") and `revamp/repo-docs/`
 
 ## Missing deliverables
@@ -58,7 +58,7 @@
 ## Next recommended action
 
 - 1. Owner looks at V1 on desktop and phone, then approves or lists changes.
-- 2. Owner decides on a hosted review link, and on the legacy claims and licences listed in the result file.
+- 2. Owner decides on the legacy claims and licences listed in the result file.
 - 3. Only after a yes: `docs/MIGRATION-ROLLBACK.md` (nothing in the V1 folder is connected to the live site).
 - Owner decision 2026-12-08: 1-on-1 rework, sell-first, starting with independent brand-specific research (see `../../collaboration/decisions/NEXT-PHASE-brand-specific-research.md`)
 
