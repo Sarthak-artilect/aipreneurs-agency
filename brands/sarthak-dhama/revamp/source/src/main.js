@@ -1,5 +1,5 @@
 // Sarthak Dhama · V2 room (SD-003). The room opens on Sarthak at his desk; every object leads somewhere.
-import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox, geo, toggleLights, setLights, lightsOff } from './room.js';
+import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox, geo, toggleLights, setLights, lightsOff, discover, hinting } from './room.js';
 import { buildCards, openCard, closeCard, closeAllCards, topCard, setCardHooks, viewingFrame } from './cards.js';
 import { buildOS, showOS, hideOS, osOpen, openApp, closeTopWindow, setOSHooks, frontApp } from './os.js';
 import { buildMusicButton } from './audio.js';
@@ -106,7 +106,7 @@ addEventListener('hashchange', () => {
 });
 
 // A small hook for the visual QA scripts (design/sd-003): frame a door without opening it.
-window.__sd = { frame: (id, fit) => frameBox(door(id).box, fit, 0), home: () => home(0), geo, lights: (off) => setLights(off), lightsOff, story };
+window.__sd = { frame: (id, fit) => frameBox(door(id).box, fit, 0), home: () => home(0), geo, lights: (off) => setLights(off), lightsOff, story, discover, hinting };
 // Developer diagnostics: ?geo=1 draws every box, quad and aperture over the painting. Off for everyone else.
 if (new URLSearchParams(location.search).get('geo') === '1') geo(true);
 

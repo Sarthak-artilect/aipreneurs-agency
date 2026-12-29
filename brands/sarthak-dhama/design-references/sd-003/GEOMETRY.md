@@ -93,3 +93,11 @@ The cut-out sits above the frames so nothing drawn on the wall can ever paint ov
 - **Lamp door**: desktop `[1300, 1040, 300, 280]`, phone `[740, 3960, 300, 300]`, both `still: true` (no camera move). No overlap with the monitor door (`x ≥ 1620` desktop, `x ≥ 1075` phone).
 - **Night layer**: `img#artNight` over `img#art`, same box; night cut-out in the same character box; `.lit` quads = monitor quad and laptop door quad. Derivation and alignment proof: `LIGHTING.md`.
 - `?geo=1` now also draws the switch box (light green).
+
+## Round 6 (2026-12-30) · the console
+Paintings move to `preview/public/img/room-v4/` (same sizes; only the console region changed: desktop px 4505–4781 × 1490–1819, phone px 1187–1853 × 3430–3651 in the tall painting). No existing door, quad, aperture, pin or camera value changed. One door added:
+
+| Door | Desktop (5468 × 3072) | Phone (3072 × 6650) | Behaviour |
+|---|---|---|---|
+| `ps5` "Turn on the console" | box `[4495, 1480, 300, 345]` (console 4518–4644 × 1503–1801, DualSense to x 4767) | box `[1185, 3420, 675, 235]` (console on a shelf 1200–1839 × 3444–3612, under the switch at y 3240–3372) | `to: { tv: true }` with `cam` = the TV door box, so the camera frames the **TV** (`enter()` uses `d.cam || d.box`) and the boot plays on the screen |
+

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Updated | 2026-12-29 |
+| Updated | 2026-12-30 |
 | Relationship | Prospect (cold outreach, no contact recorded) |
 | Status | **Job KK-001 done 2026-12-25, REVIEW_READY** (first 1-on-1 brand): research-first refinement, the brand's own films in the preview (local build), a 6-slide founder deck. Before that: final not approved by Rohit ("fancy, but does not sell", 2026-12-08). |
 | Live site | [kritikakhuranajewels.in](https://kritikakhuranajewels.in) ✅ |

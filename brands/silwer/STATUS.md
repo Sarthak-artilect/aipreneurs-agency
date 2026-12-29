@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Updated | 2026-12-29 |
+| Updated | 2026-12-30 |
 | Relationship | Prospect (cold outreach, no contact recorded) |
 | Status | Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first. |
 | Live site | [silwer.in](https://silwer.in) ✅ |

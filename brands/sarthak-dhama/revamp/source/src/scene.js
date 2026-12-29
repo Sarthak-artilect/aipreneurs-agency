@@ -8,22 +8,23 @@ import { narrow } from './lib.js';
 // which his head crossed, taken off the wall; three frames hang on the desktop, four on the phone) -----
 const desk = {
   id: 'desk', W: 5468, H: 3072,
-  src: { main: '/img/room-v3/room.webp', srcset: '/img/room-v3/room-1920.webp 1920w, /img/room-v3/room.webp 3840w' },
-  alt: 'An illustration of Sarthak sitting in his room, facing you from a black and red gaming chair: a monitor and an open laptop on the desk beside him, a steaming coffee mug, a pegboard of pinned cards, four picture frames on the wall and a large TV on the right.',
+  src: { main: '/img/room-v4/room.webp', srcset: '/img/room-v4/room-1920.webp 1920w, /img/room-v4/room.webp 3840w' }, // round 6: the same painting with the PS5 added under the TV (intake/room-v3/round6/PS5.md); every other pixel identical
+  alt: 'An illustration of Sarthak sitting in his room, facing you from a black and red gaming chair: a monitor and an open laptop on the desk beside him, a steaming coffee mug, a pegboard of pinned cards, four picture frames on the wall, and a large TV on the right with a PlayStation on the sideboard beneath it.',
   focus: { x: 2734, y: 1536 },
   doors: [
-    { id: 'monitor', label: 'Open the desktop', box: [1620, 1010, 905, 690], quad: [[1651, 1047], [2461, 1047], [2461, 1499], [1651, 1499]], to: { os: 'projects' }, fit: 0.9 },
-    { id: 'laptop', label: 'Creative Lab', box: [600, 1355, 590, 380], quad: [[625, 1382], [996, 1372], [1028, 1617], [655, 1637]], to: { lab: true }, fit: 0.7 },
-    { id: 'pegboard', label: 'On the board right now', box: [520, 475, 800, 715], to: { card: 'board' }, fit: 0.64 },
-    { id: 'frames', label: 'Work on the wall', box: [2800, 370, 860, 890], to: { card: 'gallery' }, fit: 0.62 },
+    { id: 'monitor', label: 'Open the desktop', hint: 'Explore my work', box: [1620, 1010, 905, 690], quad: [[1651, 1047], [2461, 1047], [2461, 1499], [1651, 1499]], to: { os: 'projects' }, fit: 0.9 },
+    { id: 'laptop', label: 'Creative Lab', hint: 'Discover my experiments', box: [600, 1355, 590, 380], quad: [[625, 1382], [996, 1372], [1028, 1617], [655, 1637]], to: { lab: true }, fit: 0.7 },
+    { id: 'pegboard', label: 'On the board right now', hint: 'See what I\'m building', box: [520, 475, 800, 715], to: { card: 'board' }, fit: 0.64 },
+    { id: 'frames', label: 'Work on the wall', hint: 'Explore the wall', box: [2800, 370, 860, 890], to: { card: 'gallery' }, fit: 0.62 },
     { id: 'frame4', label: 'The agency', box: [1835, 510, 480, 370], to: { card: 'gallery', arg: 'agency' }, fit: 0.5 }, // the centre frame above the monitor (outer 1845,520–2300,867): The AiPreneurs
     { id: 'lamp', label: 'Lights', box: [1300, 1040, 300, 280], to: { lights: true }, still: true }, // the desk lamp: switches the room's lights, no camera move
-    { id: 'tv', label: 'About my work · film', box: [3995, 595, 1140, 780], to: { tv: true }, fit: 0.93 },
-    { id: 'me', label: 'Hi, I am Sarthak', box: [2980, 990, 480, 900], to: { os: 'about' }, fit: 0.6 },
-    { id: 'mug', label: 'Story Time', box: [2460, 1540, 170, 160], to: { story: true }, fit: 0.35 },
+    { id: 'tv', label: 'Take a gaming break', hint: 'Take a gaming break', box: [3995, 595, 1140, 780], to: { tv: true }, fit: 0.93 },
+    { id: 'me', label: 'Hi, I am Sarthak', hint: 'Get to know me', box: [2980, 990, 480, 900], to: { os: 'about' }, fit: 0.6 },
+    { id: 'mug', label: 'Story Time', hint: 'Watch my story', box: [2460, 1540, 170, 160], to: { story: true }, fit: 0.35 },
     { id: 'phone', label: 'Say hi', box: [1225, 1660, 180, 80], to: { card: 'phone' }, fit: 0.3 },
     { id: 'notebooks', label: 'My path', box: [1460, 1640, 290, 100], to: { os: 'path' }, fit: 0.4 },
-    { id: 'beanbag', label: 'Sit and watch the film', box: [4140, 2216, 1245, 856], to: { tv: true }, fit: 0.93 },
+    { id: 'ps5', label: 'Turn on the console', hint: 'Take a gaming break', box: [4495, 1480, 300, 345], cam: [3995, 595, 1140, 780], to: { tv: true }, fit: 0.93 }, // the PS5 on the sideboard under the TV (round 6; console 4518,1503–4644,1801, controller to 4767)
+    { id: 'beanbag', label: 'Sit back and play', box: [4140, 2216, 1245, 856], to: { tv: true }, fit: 0.93 },
   ],
   tv: { quad: [[4036, 622], [5107, 622], [5107, 1351], [4036, 1351]] },
   monitor: { quad: [[1651, 1047], [2461, 1047], [2461, 1499], [1651, 1499]] },
@@ -36,7 +37,7 @@ const desk = {
   ],
   // The light switch: a plate on the bare wall between the frames and the TV, at switch height. Same coordinates in both lighting states.
   lightSwitch: [3790, 1330, 78, 122],
-  night: { src: { main: '/img/room-v3/room-night.webp', srcset: '/img/room-v3/room-night-1920.webp 1920w, /img/room-v3/room-night.webp 3840w' }, character: '/img/room-v3/character-night.webp' }, // derived from the SAME painting: light map only (design/sd-003/LIGHTING.md)
+  night: { src: { main: '/img/room-v4/room-night.webp', srcset: '/img/room-v4/room-night-1920.webp 1920w, /img/room-v4/room-night.webp 3840w' }, character: '/img/room-v4/character-night.webp' }, // derived from the SAME painting: light map only (design/sd-003/LIGHTING.md)
   pins: [
     [[600, 592], [744, 592], [744, 787], [600, 787]],
     [[850, 592], [994, 592], [994, 791], [850, 791]],
@@ -53,21 +54,22 @@ const desk = {
 // ----- Phone painting: intake/room-v3/room-phone-final.png, 3072 × 5504 -----
 const phone = {
   id: 'phone', W: 3072, H: 6650,
-  src: { main: '/img/room-v3/room-phone.webp', srcset: '/img/room-v3/room-phone-720.webp 720w, /img/room-v3/room-phone.webp 1440w' },
-  alt: 'An illustration of Sarthak sitting in his room, facing you from a black and red gaming chair beside his desk: a large TV above, four picture frames and a pegboard on the wall, a monitor, an open laptop and a steaming mug on the desk.',
+  src: { main: '/img/room-v4/room-phone.webp', srcset: '/img/room-v4/room-phone-720.webp 720w, /img/room-v4/room-phone.webp 1440w' },
+  alt: 'An illustration of Sarthak sitting in his room, facing you from a black and red gaming chair beside his desk: a large TV above with a PlayStation on a shelf beneath it, four picture frames and a pegboard on the wall, a monitor, an open laptop and a steaming mug on the desk.',
   focus: { x: 1536, y: 3300 }, // a little above centre so an upright tablet (768 × 1024) keeps the TV in view
   doors: [
-    { id: 'monitor', label: 'Open the desktop', box: [1075, 3941, 930, 665], quad: [[1095, 3958], [1990, 3958], [1990, 4443], [1095, 4443]], to: { os: 'projects' }, fit: 0.9 },
-    { id: 'laptop', label: 'Creative Lab', box: [110, 4286, 610, 400], quad: [[132, 4306], [540, 4299], [599, 4590], [163, 4615]], to: { lab: true }, fit: 0.7 },
-    { id: 'pegboard', label: 'On the board right now', box: [137, 2974, 895, 802], to: { card: 'board' }, fit: 0.64 },
-    { id: 'frames', label: 'Work on the wall', box: [1960, 2846, 945, 995], to: { card: 'gallery' }, fit: 0.62 },
-    { id: 'tv', label: 'About my work · film', box: [740, 1622, 1595, 1010], to: { tv: true }, fit: 0.93 },
-    { id: 'me', label: 'Hi, I am Sarthak', box: [2350, 3966, 650, 1000], to: { os: 'about' }, fit: 0.6 },
-    { id: 'mug', label: 'Story Time', box: [1960, 4506, 175, 145], to: { story: true }, fit: 0.35 },
+    { id: 'monitor', label: 'Open the desktop', hint: 'Explore my work', box: [1075, 3941, 930, 665], quad: [[1095, 3958], [1990, 3958], [1990, 4443], [1095, 4443]], to: { os: 'projects' }, fit: 0.9 },
+    { id: 'laptop', label: 'Creative Lab', hint: 'Discover my experiments', box: [110, 4286, 610, 400], quad: [[132, 4306], [540, 4299], [599, 4590], [163, 4615]], to: { lab: true }, fit: 0.7 },
+    { id: 'pegboard', label: 'On the board right now', hint: 'See what I\'m building', box: [137, 2974, 895, 802], to: { card: 'board' }, fit: 0.64 },
+    { id: 'frames', label: 'Work on the wall', hint: 'Explore the wall', box: [1960, 2846, 945, 995], to: { card: 'gallery' }, fit: 0.62 },
+    { id: 'tv', label: 'Take a gaming break', hint: 'Take a gaming break', box: [740, 1622, 1595, 1010], to: { tv: true }, fit: 0.93 },
+    { id: 'me', label: 'Hi, I am Sarthak', hint: 'Get to know me', box: [2350, 3966, 650, 1000], to: { os: 'about' }, fit: 0.6 },
+    { id: 'mug', label: 'Story Time', hint: 'Watch my story', box: [1960, 4506, 175, 145], to: { story: true }, fit: 0.35 },
     { id: 'lamp', label: 'Lights', box: [740, 3960, 300, 300], to: { lights: true }, still: true }, // the desk lamp: switches the room's lights, no camera move
     { id: 'phone', label: 'Say hi', box: [755, 4616, 170, 70], to: { card: 'phone' }, fit: 0.3 },
     { id: 'notebooks', label: 'My path', box: [980, 4576, 335, 115], to: { os: 'path' }, fit: 0.4 },
-    { id: 'beanbag', label: 'Sit and watch the film', box: [1741, 5758, 1331, 892], to: { tv: true }, fit: 0.93 },
+    { id: 'ps5', label: 'Turn on the console', hint: 'Take a gaming break', box: [1185, 3420, 675, 235], cam: [740, 1622, 1595, 1010], to: { tv: true }, fit: 0.93 }, // the PS5 on its wall shelf under the TV (round 6; console 1305,3444–1729,3573, shelf 1200,3561–1839,3612)
+    { id: 'beanbag', label: 'Sit back and play', box: [1741, 5758, 1331, 892], to: { tv: true }, fit: 0.93 },
   ],
   tv: { quad: [[753, 1636], [2321, 1636], [2321, 2617], [753, 2617]] },
   monitor: { quad: [[1095, 3958], [1990, 3958], [1990, 4443], [1095, 4443]] },
@@ -87,7 +89,7 @@ const phone = {
   ],
   steam: [1995, 4336, 110, 180],
   lightSwitch: [1480, 3240, 84, 132],
-  night: { src: { main: '/img/room-v3/room-phone-night.webp', srcset: '/img/room-v3/room-phone-night-720.webp 720w, /img/room-v3/room-phone-night.webp 1440w' }, character: '/img/room-v3/character-phone-night.webp' },
+  night: { src: { main: '/img/room-v4/room-phone-night.webp', srcset: '/img/room-v4/room-phone-night-720.webp 720w, /img/room-v4/room-phone-night.webp 1440w' }, character: '/img/room-v4/character-phone-night.webp' },
   character: { box: [1790, 3896, 1282, 1930], src: '/img/room-v3/character-phone.webp' }, // intake/room-v3/character-phone-cutout.png, registered to the painting (tall painting: y + 1146)
   eyes: null,
 };

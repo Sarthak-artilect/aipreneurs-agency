@@ -1,5 +1,18 @@
 # TV films · clip inventory
 
+## "Gaming break" (SD-003 round 6, 2026-12-30) · `preview/public/media/v3/tv-ps5.mp4` (+ `tv-ps5-720.mp4`, `tv-ps5-poster.jpg`)
+The TV rests on the ambient drawn canvas (no footage). Clicking the TV or the PS5 beneath it runs a **drawn console boot** on the screen (`room.js` `ambient.boot`, 2.3 s: particles gathering, a centre glow, a horizontal light line, a soft flash to black; nothing borrowed from any console maker) and then this silent **14.67 s** sequence (1920 × 1080, 8.0 MB; 720p 2.4 MB). At the end the last frame holds 1.4 s, the ambient canvas returns under the camera, and after 20 s the room comes back on its own (or at once on Escape / "Back to the room").
+
+| # | Timeline | Still (original, Flux.2 Klein 2k via Magnific, 25 credits each; `intake/film/ps5/STILLS.md`) | Move |
+|---|---|---|---|
+| 1 | 0.0–4.4 | `01-sunset-palms.png` · palm-lined avenue to a low sun over the sea, pastel art-deco blocks | slow push-in, fade in 0.8 s |
+| 2 | 3.6–8.0 | `02-neon-street.png` · rain-wet neon street at night, a vintage convertible from behind | lateral drift, dissolve 0.8 s |
+| 3 | 7.2–11.6 | `03-coast-highway.png` · coast highway at dusk (the car and a tower in it resemble generic 80s shapes; noted for the owner) | push-in, dissolve 0.8 s |
+| 4 | 10.8–14.67 | `04-skyline-moon.png` · pastel skyline under a full moon, reflections | slow rise, fade out 1.2 s |
+
+Built by `intake/film/ps5/build.sh` (ffmpeg `zoompan` + `xfade` + vignette). No trailer footage, no game logo, no studio branding, no playable UI. `data.js` → `film = { title: 'Gaming break', src, src720, poster, ambient: true, boot: 2300 }`. The round-5 "Selected work" film was removed from the deploy and moved to `intake/film/tv-selected/` (kept for the record).
+
+
 ## "Selected work" (SD-003 round 5, 2026-12-29) · `preview/public/media/v3/tv-selected.mp4` (+ `-720.mp4`, `-poster.jpg`)
 The owner did not like the earlier montage; the TV now rests on an ambient drawn canvas (no recording, no text; `room.js` `ambient`) and plays this quiet film on click: three slow scrolls of real pages, one caption line each, 1 s dissolves, fade in/out, 1920 × 1080, 30 fps, silent, **29.8 s**. Captures re-recorded 2026-12-29 with Playwright at 1440 × 900 (`qa/../scratch tvsel/rec.cjs`: 9 s eased scroll + hold), inset 1584 × 990 on a dark field with the caption below the picture. Contact sheet: `shots/round5/tv-selected-sheet.jpg`.
 

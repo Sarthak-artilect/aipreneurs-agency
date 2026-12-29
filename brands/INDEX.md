@@ -1,6 +1,6 @@
 # Brand index
 
-> The entry point for any brand discussion. Built 2026-12-29 by `tools/build-brand-docs.py` from the brand cards and the synced folders; re-run after a sync. Statuses are what the workspace records, not estimates.
+> The entry point for any brand discussion. Built 2026-12-30 by `tools/build-brand-docs.py` from the brand cards and the synced folders; re-run after a sync. Statuses are what the workspace records, not estimates.
 
 **Standing facts (owner + Rohit, 2026-12-08):** every revamp so far was built by one recipe (`/revamp`); Rohit's verdict on the finals is "fancy, but does not sell"; no final is approved; **no cold email is recorded as sent**. Next phase: one brand at a time, brand-specific research first (`../collaboration/decisions/NEXT-PHASE-brand-specific-research.md`).
 
@@ -30,7 +30,7 @@
 | Viralfind | AI tool / product | Internal product (own) | missing | [viralfind-v2.vercel.app](https://viralfind-v2.vercel.app) ✅ · [viralfind-preview.vercel.app](https://viralfind-preview.vercel.app) ✅ | yes | direction + preview | none | not started | 1. Rohit's verdict on version 2 (https://viralfind-v2.vercel.app, beside v5 at viralfind-preview.vercel.app);  | [viralfind](viralfind/README.md) |
 | Pique | SaaS tool | Partner product (usepique.io) | [usepique.io](https://usepique.io) ⚠️ 000 | local only | yes | direction | none | not started | 1. Owner review of the preview (`npm run dev -- pique`). Polish candidates from critic R2: MED lit-green hard  | [pique](pique/README.md) |
 | Rohit Khatri | Personal brand (product leader) | Personal brand of the co-founder | [rohitkhatri.ai](https://rohitkhatri.ai) ⚠️ 000 | [rohitkhatri-concepts.vercel.app](https://rohitkhatri-concepts.vercel.app) ✅ | yes | direction + preview | none | not started | (no "Next steps" section) | [rohitkhatri](rohitkhatri/README.md) |
-| Sarthak Dhama | Personal brand | Personal brand of the owner | missing | [sarthak-dhama-v1.vercel.app](https://sarthak-dhama-v1.vercel.app) ✅ · [sarthak-dhama-v1-review.vercel.app](https://sarthak-dhama-v1-review.vercel.app) ✅ · [claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp](https://claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp) ✅ | yes | direction + preview | none | not started | Open for the owner: 1. Open the review link in a fresh browser, try the lights, score round 5 against the SD-0 | [sarthak-dhama](sarthak-dhama/README.md) |
+| Sarthak Dhama | Personal brand | Personal brand of the owner | missing | [sarthak-dhama-v1.vercel.app](https://sarthak-dhama-v1.vercel.app) ✅ · [sarthak-dhama-v1-review.vercel.app](https://sarthak-dhama-v1-review.vercel.app) ✅ · [claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp](https://claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp) ✅ | yes | direction + preview | none | not started | Open for the owner: 1. Open the review link in a fresh browser (hints, PS5, lights with the console in view, m | [sarthak-dhama](sarthak-dhama/README.md) |
 | Sarthak.Work | Internal dashboard | Internal tool (owner's work dashboard) | missing | [sarthak-work.vercel.app](https://sarthak-work.vercel.app) ✅ | yes | direction + preview | none | not started | 1. Owner sets new dates: 3 rows show Past ETA on the live page since 2 Nov. | [sarthak-work](sarthak-work/README.md) |
 
 ## The agency's own site

@@ -1,6 +1,6 @@
 # bnbme
 
-> Context card built 2026-12-29 by `tools/build-brand-docs.py` from `BRAND.md` and the synced folders. Facts only; "missing" means the workspace holds nothing on it.
+> Context card built 2026-12-30 by `tools/build-brand-docs.py` from `BRAND.md` and the synced folders. Facts only; "missing" means the workspace holds nothing on it.
 
 | | |
 |---|---|

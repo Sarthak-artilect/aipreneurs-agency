@@ -39,9 +39,9 @@ const R = []; const ok = (name, pass, info = '') => { R.push({ name, pass: !!pas
   await shot('03-night-reloaded');
   // --- the TV film: starts on click, keeps playing through a light switch
   await p.evaluate(() => window.__sd.lights(false)); await p.waitForTimeout(600);
-  await p.evaluate(() => location.hash = '#film'); await p.waitForTimeout(3500);
+  await p.evaluate(() => location.hash = '#film'); await p.waitForTimeout(3500 + 2400); // round 6: the console boots for 2.3 s before the sequence
   const t1 = await p.evaluate(() => ({ film: document.getElementById('room').classList.contains('film'), t: document.querySelector('.tvface video.film')?.currentTime || 0, src: document.querySelector('.tvface video.film')?.currentSrc || '' }));
-  ok('showcase film plays on the TV', t1.film && t1.t > 1, `t=${t1.t.toFixed(1)} ${t1.src.split('/').pop()}`);
+  ok('gaming sequence plays on the TV after the boot', t1.film && t1.t > 1 && /tv-ps5/.test(t1.src), `t=${t1.t.toFixed(1)} ${t1.src.split('/').pop()}`);
   await shot('04-film');
   await p.evaluate(() => window.__sd.lights(true)); await p.waitForTimeout(1500);
   const t2 = await p.evaluate(() => document.querySelector('.tvface video.film')?.currentTime || 0);
@@ -66,7 +66,7 @@ const R = []; const ok = (name, pass, info = '') => { R.push({ name, pass: !!pas
   await shot('08-board');
   await p.evaluate(() => location.hash = '#projects/rohit-khatri-ai-content-production'); await p.waitForTimeout(2200);
   const doc = await p.evaluate(() => { const d = document.querySelector('#os .doc') || document.getElementById('os'); return { text: d.innerText.slice(0, 4000), person: !!d.querySelector('.person img'), personLoaded: d.querySelector('.person img')?.naturalWidth > 0, link: d.querySelector('a[href*="instagram.com/rohitkhatri.ai"]')?.href }; });
-  ok('Rohit page: real profile picture, title, systems, oversight, profile link', doc.person && doc.personLoaded && /AI-powered content production system/i.test(doc.text) && /ElevenLabs/.test(doc.text) && /HeyGen/.test(doc.text) && /Automated vs human/.test(doc.text) && !!doc.link, doc.link);
+  ok('Rohit page: real profile picture, title, systems, oversight, profile link', doc.person && doc.personLoaded && /AI Content Production System/i.test(doc.text) && /ElevenLabs/.test(doc.text) && /HeyGen/.test(doc.text) && /Automated vs human/.test(doc.text) && !!doc.link, doc.link);
   await shot('09-rohit');
   await p.keyboard.press('Escape'); await p.waitForTimeout(400); await p.keyboard.press('Escape'); await p.waitForTimeout(800);
   // --- Story Time: silent, autoplay, subtitle renderer with a local test track (not deployed)

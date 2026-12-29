@@ -1,6 +1,6 @@
 # Sarthak Dhama: context map
 
-Built 2026-12-29. Read `README.md` first, then only the folder the task needs.
+Built 2026-12-30. Read `README.md` first, then only the folder the task needs.
 
 | Folder | What is in it | Files |
 |---|---|---|
@@ -10,7 +10,7 @@ Built 2026-12-29. Read `README.md` first, then only the folder the task needs.
 | `original-website/` | crawl of the current site: pages, navigation, gaps (for prospects: no copy, products or collections) | 5 |
 | `revamp/source/` | preview source code (no media, fonts or dist) | 16 |
 | `revamp/repo-docs/` | the revamp repo's own README, HANDOFF, LEARNINGS, CLAUDE.md | 6 |
-| `design-references/` | design direction, rubric, measurement | 35 |
+| `design-references/` | design direction, rubric, measurement | 38 |
 | `deck/` | pitch deck PDFs, dated | missing |
 | `pitch-deck/` | pitch pack sources | missing |
 | `outreach/` | outreach kit: email, audit page, deck html, storyboard, video script | missing |

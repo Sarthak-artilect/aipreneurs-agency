@@ -80,7 +80,7 @@ function buildPhone() {
 // ----- Gallery: the pictures on the wall -----
 function buildGallery() {
   const n = $('gallery'); n.append(closeBtn('gallery'));
-  n.append(html('header', '', `<h2>Work on the wall</h2><p>Four frames: the agency, Dubai, Opus Edge and Rohit Khatri AI. Captures are captioned as captures, photographs as photographs.</p>`));
+  n.append(html('header', '', `<h2>Work on the wall</h2><p>Four frames: the agency, Dubai, Opus Edge and the content system behind Rohit Khatri AI.</p>`));
   const body = el('div', 'body');
   const grid = el('div', 'grid');
   for (const g of gallery) {
@@ -99,13 +99,12 @@ function showGallery(id) {
   if (!id) { n.classList.remove('viewing'); view.innerHTML = ''; return; }
   const g = gallery.find((x) => x.id === id); if (!g) return;
   n.classList.add('viewing');
-  const kind = { capture: 'Capture', photo: 'Photograph', illustration: 'Illustration, not a screenshot' }[g.kind] || g.kind;
   const ident = g.logo ? `<span class="ident logo ${g.logo.onLight ? 'light' : ''}"><img src="${g.logo.src}" alt="${esc(g.logo.alt || g.title)}"></span>`
     : g.avatar ? `<span class="ident avatar"><img src="${g.avatar.src}" alt="${esc(g.avatar.alt)}"><span><b>${esc(g.avatar.alt)}</b><small>${esc(g.avatar.handle)}</small></span></span>` : '';
   view.innerHTML = `<button type="button" class="chip up">‹ All pictures</button>
     ${ident}
     <div class="pic ${g.tall ? 'tall' : ''}"><img src="${g.src}" alt="${esc(g.title)}"></div>
-    <div class="meta"><b>${esc(g.title)}</b><span class="kind">${kind}</span></div>
+    <div class="meta"><b>${esc(g.title)}</b></div>
     <p class="cap">${esc(g.caption)}</p>
     ${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}
     ${g.body ? `<p class="body">${esc(g.body)}</p>` : ''}

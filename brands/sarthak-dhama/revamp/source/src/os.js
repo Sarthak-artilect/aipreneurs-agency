@@ -132,8 +132,8 @@ const glyphSVG = {
 function logoHTML(b, cls = '') {
   let l = b.logo || {};
   if (cls === 'mini' && l.mark) l = { src: l.mark };
-  if (l.src) return `<span class="logo ${l.wide ? 'wide' : ''} ${l.round ? 'round' : ''} ${l.onLight ? 'light' : ''} ${l.placeholder ? 'ph' : ''} ${cls}" ${l.placeholder ? 'title="Wordmark set in type: the official mark is not on file yet"' : ''}><img src="${l.src}" alt="${esc(b.name)}"></span>`;
-  return `<span class="logo text ${l.placeholder ? 'ph' : ''} ${cls}" ${l.placeholder ? 'title="Name set in type: the official mark is not on file yet"' : ''}>${glyphSVG[l.glyph] || ''}<span>${esc(l.text || b.name)}</span></span>`;
+  if (l.src) return `<span class="logo ${l.wide ? 'wide' : ''} ${l.round ? 'round' : ''} ${l.onLight ? 'light' : ''} ${l.placeholder ? 'ph' : ''} ${cls}"><img src="${l.src}" alt="${esc(b.name)}"></span>`;
+  return `<span class="logo text ${l.placeholder ? 'ph' : ''} ${cls}">${glyphSVG[l.glyph] || ''}<span>${esc(l.text || b.name)}</span></span>`;
 }
 const uniqStatuses = (list) => [...new Set(list.flatMap((p) => p.statuses))];
 function buildProjects() {
@@ -149,7 +149,7 @@ function buildProjects() {
   const stamps = (list) => `<span class="stamps">${uniqStatuses(list).map(stampHTML).join('')}</span>`;
   function overview() {
     last = overview; mark('all'); w.classList.remove('reading'); main.innerHTML = '';
-    main.append(html('div', 'whead', `<h1>What runs today</h1><p>Each brand with my role in it and the real status of every build. Captures are captures; nothing is staged.</p>`));
+    main.append(html('div', 'whead', `<h1>What runs today</h1><p>Each brand with my role in it and the real status of every build.</p>`));
     const grid = el('div', 'bcards');
     for (const b of brands) {
       const list = brandProjects(b.id);
@@ -179,7 +179,7 @@ function buildProjects() {
     const head = html('div', 'bhead', `<span class="top">${logoHTML(b, 'big')}</span><h1>${esc(b.name)}</h1><p class="role">${esc(b.role)}</p><p>${esc(b.what)}</p>`);
     if (b.link) { const a = el('a', 'chip', 'Open ↗'); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; head.append(a); }
     main.append(head);
-    if (b.shot) main.append(html('div', 'shot', `<img src="${b.shot}" alt="" loading="lazy"><small>${b.link ? esc(b.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + ' · capture' : 'Capture'}</small>`));
+    if (b.shot) main.append(html('div', 'shot', `<img src="${b.shot}" alt="" loading="lazy"><small>${b.link ? esc(b.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) : ''}</small>`));
     main.append(html('h2', 'rowsh', 'Builds'), rows(brandProjects(id), b.name)); main.scrollTop = 0;
   }
   function doc(slug, crumbTo) {

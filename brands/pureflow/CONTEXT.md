@@ -1,6 +1,6 @@
 # PureFlow: context map
 
-Built 2026-12-29. Read `README.md` first, then only the folder the task needs.
+Built 2026-12-30. Read `README.md` first, then only the folder the task needs.
 
 | Folder | What is in it | Files |
 |---|---|---|

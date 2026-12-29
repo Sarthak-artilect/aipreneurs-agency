@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-30: SD-003 round 6, final experience polish and PlayStation integration (Sarthak Dhama)
+- The owner's round-6 order (job copy Addendum 3): a PS5 inpainted into the same room paintings under a protected mask (new `img/room-v4/`, night pictures re-derived with the unchanged light map), TV/PS5 click → drawn console boot → a silent 14.7 s original Vice-City-flavoured sequence from four generated stills, production commentary removed from the visitor copy, Dubai and agency frames simplified, Rohit's photograph replaced with the owner's `Rohit DP.jpg` (no "Rohit latest" file existed), a new Lyria 3 Pro jazz loop with a rewritten audio engine (off by default), rotating discovery hints and an onboarding line. 645 credits (8,019 of 8,500). Deployed to the review link only (site efe4790, tag `v3-review-sd003-round6`); Gate C 27/27 + round-6 gate 34/34 on desktop and phone; independent review pass 7 verdict "Yes", its four findings fixed and redeployed. Result file, queue row, tasks 17/22, brand card, BRANDS, sync, generated docs, handoff.
+- **Excluded from sync (existing rules):** paintings, masks, diffs, stills, films, audio, screenshots and recordings (media rule); the raw masters and the wav stay local to the brand repo (git-ignored). Nothing third-party captured; the console boot and the sequence are original.
+
 ## 2026-12-29 (late night, later): SD-003 round 5c, review pass 6 (Sarthak Dhama)
 - Independent review pass 6 on the review link confirmed every pass-5 fix on desktop and phone, verdict "Yes"; its one new finding (keyboard only: Tab in a zoomed view scrolled the room and shifted the film) fixed and redeployed (site `b6267d5`, tag `v3-review-sd003-round5c`), Gate C 27/27 again. Result file (REVIEW_READY round 5c), brand card, generated docs, handoff. Story Time still open until the subtitle track lands.
 

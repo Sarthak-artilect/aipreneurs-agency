@@ -91,7 +91,7 @@ room.addEventListener('pointerdown', (e) => {
   room.setPointerCapture?.(e.pointerId);
   cancelAnimationFrame(state.anim);
   if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: state.z }; downDoor = null; }
-  room.classList.add('grabbing'); state.touched = true;
+  room.classList.add('grabbing'); state.touched = true; interrupt();
 });
 room.addEventListener('pointermove', (e) => {
   if (!pointers.has(e.pointerId)) return;
@@ -123,7 +123,7 @@ room.addEventListener('wheel', (e) => {
   if (busy()) return;
   e.preventDefault();
   const f = Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016));
-  zoomAt(state.z * f, e.clientX, e.clientY); state.touched = true;
+  zoomAt(state.z * f, e.clientX, e.clientY); state.touched = true; interrupt();
 }, { passive: false });
 room.addEventListener('dblclick', (e) => { if (!e.target.closest('button, a') && !busy()) (zoomed() ? home() : zoomAt(2.2, e.clientX, e.clientY)); });
 const zoomBy = (f) => { const z = clamp(state.z * f, 1, ZMAX); return flyTo(z, vw() / 2 - ((vw() / 2 - state.tx) / state.z) * z, vh() / 2 - ((vh() / 2 - state.ty) / state.z) * z, 400); };
@@ -133,7 +133,8 @@ $('zout').onclick = () => zoomBy(1 / 1.5);
 /** Click a door: fly to it, then open what is behind it. */
 export async function enter(d, instant) {
   if (!d) return;
-  if (!d.still) await frameBox(d.box, d.fit, instant ? 0 : 650); // a still door (the lamp) acts in place: no camera move
+  interrupt();
+  if (!d.still) await frameBox(d.cam || d.box, d.fit, instant ? 0 : 650); // a still door (the lamp) acts in place: no camera move; a door with `cam` (the PS5) frames that box instead (the TV it turns on)
   onOpen(d.to, d);
 }
 
@@ -157,11 +158,12 @@ function build() {
     const b = el('button', 'door ' + d.id); b.type = 'button'; b.dataset.door = d.id; b.setAttribute('aria-label', d.label);
     Object.assign(b.style, pct(...d.box));
     b.append(el('span', 'tag', d.label));
+    if (d.hint) { const h = el('span', 'tag h', d.hint); h.setAttribute('aria-hidden', 'true'); b.append(h); } // the discovery hint, shown once by discover()
     dl.append(b);
   }
   if (S.lightSwitch) { // the wall switch: a real control on the wall, the same plate in both lighting states
     const sw = el('button', 'switch'); sw.type = 'button'; sw.id = 'lightSwitch'; Object.assign(sw.style, pct(...S.lightSwitch));
-    sw.innerHTML = '<i class="plate"><i class="rocker"></i><i class="dot"></i></i><span class="tag"></span>';
+    sw.innerHTML = '<i class="plate"><i class="rocker"></i><i class="dot"></i></i><span class="tag"></span><span class="tag h" aria-hidden="true">Change the atmosphere</span>';
     sw.onclick = (e) => { e.stopPropagation(); toggleLights(); };
     dl.append(sw); syncSwitch();
   }
@@ -200,7 +202,7 @@ export const tvOn = () => room.classList.contains('film');
 function buildTv() {
   if (!S.tv) return;
   const face = el('div', 'tvface');
-  tvIdle = el('canvas'); tvIdle.className = 'idle'; tvIdle.width = 384; tvIdle.height = 216; tvIdle.setAttribute('aria-hidden', 'true');
+  tvIdle = el('canvas'); tvIdle.className = 'idle'; tvIdle.width = 768; tvIdle.height = 432; tvIdle.setAttribute('aria-hidden', 'true');
   tvFilm = el('video'); tvFilm.className = 'film'; tvFilm.muted = true; tvFilm.defaultMuted = true; tvFilm.playsInline = true; tvFilm.preload = 'none'; tvFilm.poster = film.poster;
   tvFilm.setAttribute('aria-label', film.title + ', a silent film'); tvFilm.setAttribute('playsinline', ''); tvFilm.setAttribute('muted', ''); tvFilm.disablePictureInPicture = true;
   const s1 = el('source'); s1.src = film.src; s1.type = 'video/mp4'; s1.media = '(min-width: 900px)';
@@ -213,7 +215,8 @@ function buildTv() {
   leave.onclick = (e) => { e.stopPropagation(); tvHooks.onLeave(); };
   face.append(tvIdle, tvFilm, play, leave);
   tv = quadBox(S.tv.quad, 'screen tv', face); $('screens').append(tv);
-  tvFilm.addEventListener('ended', () => { room.classList.add('held'); clearTimeout(holdTimer); holdTimer = setTimeout(() => tvHooks.onEnd(), 1400); });
+  // The sequence ends: the last frame holds, then the screen settles back into its ambient picture while you stay on the sofa; the room comes back on its own after a while, or on Back / Esc / a tap.
+  tvFilm.addEventListener('ended', () => { room.classList.add('held'); clearTimeout(holdTimer); holdTimer = setTimeout(() => { room.classList.remove('held'); room.classList.add('after'); ambient.resume(); holdTimer = setTimeout(() => tvHooks.onEnd(), 20000); }, 1400); });
   tvFilm.addEventListener('playing', () => { room.classList.add('rolling'); room.classList.remove('blocked'); });
   tvFilm.addEventListener('error', () => room.classList.add('tvfailed'));
   // At rest the TV shows an ambient picture drawn here (no recording, no text): slow colour fields, like a screensaver. One still frame on reduced motion.
@@ -221,7 +224,7 @@ function buildTv() {
 }
 // ----- The ambient screen: four soft colour fields drifting over a dark panel, in the same cool palette the dark room's TV glow is painted with. -----
 const ambient = (() => {
-  let cv = null, ctx = null, raf = 0, t0 = 0, last = 0;
+  let cv = null, ctx = null, raf = 0, t0 = 0, last = 0, boot = null; // boot: { t0, ms, done } while the console starts up
   const fields = [
     { c: [86, 112, 190], r: .62, ax: .34, ay: .22, fx: .11, fy: .16, px: 0.0 },
     { c: [54, 150, 170], r: .52, ax: .30, ay: .26, fx: .08, fy: .13, px: 2.1 },
@@ -243,9 +246,37 @@ const ambient = (() => {
     const v = ctx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   }
+  // The console start-up, drawn: a dark screen, a drift of particles gathering to the centre, a line of light opening across, a soft flash, then black for the sequence to fade into. No logo, no mark, no sound.
+  const frac = (x) => x - Math.floor(x);
+  function bootFrame(t) {
+    const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#04050a'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 80; i++) {
+      const a = i * 2.399 + 0.5, r0 = (0.55 + 0.45 * frac(i * 0.618)) * W * 0.62, sp = 0.7 + 0.6 * frac(i * 0.377);
+      const p = clamp((t - 0.15 - 0.55 * frac(i * 0.173)) / (1.25 / sp), 0, 1); if (p <= 0 || p >= 1) continue;
+      const e = 1 - Math.pow(1 - p, 3), r = r0 * (1 - e), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.62;
+      ctx.fillStyle = `rgba(170,200,255,${Math.sin(p * Math.PI) * 0.9})`; ctx.beginPath(); ctx.arc(x, y, 1.4 + 1.8 * (1 - p), 0, 6.283); ctx.fill();
+    }
+    const g1 = clamp((t - 0.4) / 1.2, 0, 1), out = clamp((t - 1.85) / 0.45, 0, 1);
+    const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, H * (0.14 + 0.9 * out));
+    rg.addColorStop(0, `rgba(205,222,255,${0.9 * g1 * (1 - out * 0.5)})`); rg.addColorStop(0.3, `rgba(120,150,230,${0.35 * g1})`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    const l = clamp((t - 1.05) / 0.75, 0, 1);
+    if (l > 0) { const e = 1 - Math.pow(1 - l, 3), w = W * e; const lg = ctx.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); lg.addColorStop(0, 'rgba(140,170,255,0)'); lg.addColorStop(0.5, `rgba(230,240,255,${0.85 * (1 - out)})`); lg.addColorStop(1, 'rgba(140,170,255,0)'); ctx.fillStyle = lg; ctx.fillRect(cx - w / 2, cy - 1.5 - 7 * e, w, 3 + 14 * e); }
+    ctx.globalCompositeOperation = 'source-over';
+    if (out > 0) { ctx.fillStyle = `rgba(190,205,240,${0.6 * Math.sin(out * Math.PI)})`; ctx.fillRect(0, 0, W, H); }
+    if (t > 2.15) { ctx.fillStyle = `rgba(4,5,10,${clamp((t - 2.15) / 0.15, 0, 1)})`; ctx.fillRect(0, 0, W, H); }
+  }
   function loop(now) {
     raf = 0;
-    if (!cv || document.hidden || room.classList.contains('film')) return;
+    if (!cv || document.hidden) return;
+    if (boot) {
+      const t = (now - boot.t0) / 1000; bootFrame(t);
+      if (t * 1000 >= boot.ms) { const d = boot.done; boot = null; d(); return; }
+      raf = requestAnimationFrame(loop); return;
+    }
+    if (room.classList.contains('film') && !room.classList.contains('after')) return;
     if (now - last > 40) { last = now; frame(now); }
     raf = requestAnimationFrame(loop);
   }
@@ -254,10 +285,12 @@ const ambient = (() => {
   return {
     start(c) { cv = c; ctx = c.getContext('2d'); t0 = performance.now() - 20000; frame(performance.now()); if (!reduce) resume(); },
     resume,
+    boot(ms, done) { if (!cv) { done(); return; } boot = { t0: performance.now(), ms, done }; if (!raf) raf = requestAnimationFrame(loop); },
+    cancelBoot() { boot = null; },
   };
 })();
 function startFilm() {
-  room.classList.add('film'); room.classList.remove('held', 'rolling', 'blocked');
+  room.classList.add('film'); room.classList.remove('held', 'rolling', 'blocked', 'after', 'boot');
   try { tvFilm.load(); } catch {}
   tvFilm.currentTime = 0; tvFilm.muted = true;
   const p = tvFilm.play(); if (p?.catch) p.catch(() => room.classList.add('blocked'));
@@ -266,13 +299,16 @@ function startFilm() {
 /** Tune in: the camera is already on the TV (enter() framed it); the film starts on the screen itself. */
 export function playTv() {
   if (!tv) return;
-  room.classList.add('film');
+  room.classList.add('film'); room.classList.remove('after', 'held');
   if (reduce) { room.classList.add('blocked'); tv.querySelector('.tvplay')?.focus({ preventScroll: true }); return; } // a plain Play on the screen, no autoplay
-  startFilm();
+  // The console boots on the screen first (drawn, film.boot ms); the sequence buffers meanwhile and fades in when the boot ends.
+  room.classList.add('boot'); try { tvFilm.load(); } catch {}
+  ambient.boot(film.boot || 2300, () => { if (!room.classList.contains('boot')) return; startFilm(); });
+  tvHooks.onPlay();
 }
 export function stopTv() {
-  clearTimeout(holdTimer);
-  room.classList.remove('film', 'held', 'rolling', 'blocked');
+  clearTimeout(holdTimer); ambient.cancelBoot();
+  room.classList.remove('film', 'held', 'rolling', 'blocked', 'boot', 'after');
   if (tvFilm) { try { tvFilm.pause(); } catch {} }
   ambient.resume();
 }
@@ -296,7 +332,7 @@ export function setLights(off, silent) {
   try { sessionStorage.setItem(LIGHTS_KEY, off ? 'off' : 'on'); } catch {}
   syncSwitch();
 }
-export function toggleLights() { setLights(!lightsOff()); }
+export function toggleLights() { interrupt(); setLights(!lightsOff()); }
 
 // ----- Scene switching (desktop painting ↔ phone painting) -----
 function setArt() {
@@ -317,26 +353,44 @@ export function init() {
   // The caption's "how" line depends on the pointer.
   const touch = coarse && !matchMedia('(hover:hover)').matches;
   room.classList.toggle('touch', touch); if (touch) { const e = $('escBtn'); e.textContent = '‹ Back'; e.setAttribute('aria-label', 'Back to the room'); }
-  setTimeout(glint, 2400);
-  $('doors').addEventListener('focusin', (e) => { const b = e.target.closest('button.door'); if (b) keepTagInside(b); });
+  // Discovery starts once the painting is on screen and the room is interactive; anything you do stops it.
+  const go = () => setTimeout(() => discover(1800), 200);
+  if (art.complete && art.naturalWidth) go(); else art.addEventListener('load', go, { once: true });
+  $('doors').addEventListener('focusin', (e) => { const b = e.target.closest('button.door, button.switch'); if (b) { interrupt(); keepTagInside(b); } });
+  $('doors').addEventListener('pointerover', (e) => { if (e.target.closest('button.door, button.switch')) interrupt(); });
+  addEventListener('keydown', interrupt);
 }
 
-/** A single, gentle pass of light over the objects you can open: each one lights up once, with its label, in reading order. Never again after that, never on reduced motion. */
-function glint() {
-  if (state.touched || busy() || reduce) return;
-  const order = ['monitor', 'phone', 'pegboard', 'frames', 'laptop', 'me', 'frame4', 'mug', 'tv', 'lamp', 'notebooks'].filter((id) => door(id)); // neighbours never light together
-  order.forEach((id, i) => setTimeout(() => {
-    if (state.touched || busy() || state.z > 1.05) return;
-    const b = $('doors').querySelector('.door.' + id); if (!b) return;
-    b.classList.add('lit'); keepTagInside(b);
-    const tr = b.querySelector('.tag')?.getBoundingClientRect(), cr = $('cap').getBoundingClientRect();
-    if (tr && tr.bottom > cr.top && tr.top < cr.bottom && tr.right > cr.left && tr.left < cr.right) { b.classList.remove('lit'); return; } // it would sit on the caption: skip this one
-    setTimeout(() => b.classList.remove('lit'), 950);
-  }, i * 540));
+// ----- Discovery: when you arrive, the room points at what opens, one object at a time, with a soft light and a short line.
+// One pass (eight objects, ~26 s), then quiet; one more pass only after a long stretch of doing nothing, at most twice more.
+// Anything you do (press, drag, scroll, hover a door, focus, a key, the lights, opening something) stops it at once. It never moves the camera, never opens anything. -----
+const HINTS = ['me', 'monitor', 'laptop', 'mug', 'pegboard', 'frames', 'ps5', 'switch'];
+const HINT_SHOW = 2800, HINT_GAP = 400, IDLE_AGAIN = 45000, MAX_RUNS = 3;
+let hintTimer = 0, hintEl = null, hintRuns = 0, idleTimer = 0, hintActive = false;
+const hintTarget = (id) => (id === 'switch' ? $('lightSwitch') : $('doors').querySelector('.door.' + id));
+function clearHint() { clearTimeout(hintTimer); hintTimer = 0; if (hintEl) { hintEl.classList.remove('hint'); hintEl = null; } hintActive = false; }
+export function discover(delay = 1800) {
+  clearHint(); if (busy() || zoomed() || hintRuns >= MAX_RUNS) return;
+  const list = HINTS.map(hintTarget).filter(Boolean); let i = 0; hintActive = true; hintRuns++;
+  const show = () => {
+    if (!hintActive || busy() || zoomed()) { clearHint(); return; }
+    if (i >= list.length) { clearHint(); armIdle(); return; }
+    const b = list[i++];
+    b.classList.add('hint'); keepTagInside(b, '.tag.h'); hintEl = b;
+    const tr = b.querySelector('.tag.h')?.getBoundingClientRect(), cr = $('cap').getBoundingClientRect(), R = room.getBoundingClientRect();
+    const onCap = tr && tr.bottom > cr.top && tr.top < cr.bottom && tr.right > cr.left && tr.left < cr.right; // it would sit on the caption
+    const out = !tr || tr.top < R.top + 4 || tr.bottom > R.bottom - 4; // or off the screen
+    if (onCap || out) { b.classList.remove('hint'); hintEl = null; hintTimer = setTimeout(show, 0); return; }
+    hintTimer = setTimeout(() => { b.classList.remove('hint'); hintEl = null; hintTimer = setTimeout(show, HINT_GAP); }, HINT_SHOW);
+  };
+  hintTimer = setTimeout(show, delay);
 }
+function armIdle() { clearTimeout(idleTimer); if (hintRuns >= MAX_RUNS) return; idleTimer = setTimeout(() => { if (!busy() && !zoomed()) discover(0); }, IDLE_AGAIN); }
+function interrupt() { if (hintActive) clearHint(); armIdle(); }
+export const hinting = () => (hintEl ? hintEl.dataset.door || 'switch' : null);
 /** A door's label stays inside the room: shift it when it would run off the left or right edge. */
-function keepTagInside(b) {
-  const tag = b.querySelector('.tag'); if (!tag) return;
+function keepTagInside(b, sel = '.tag') {
+  const tag = b.querySelector(sel); if (!tag) return;
   tag.style.marginLeft = '0px';
   const r = tag.getBoundingClientRect(), R = room.getBoundingClientRect(), pad = 8;
   const shift = r.left < R.left + pad ? R.left + pad - r.left : r.right > R.right - pad ? R.right - pad - r.right : 0;

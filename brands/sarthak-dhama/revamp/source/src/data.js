@@ -17,7 +17,7 @@ export const hero = {
   line: 'AI Consultant · AI systems, websites and stores, automations.',
   positioning:
     'I build AI systems, websites and stores, and the automations that help brands and service businesses run better, from scope to launch.',
-  how: { mouse: 'Scroll to zoom · drag to look around · click anything · Esc steps back', touch: 'Drag to look around · pinch to zoom · tap anything' },
+  how: { mouse: 'Make yourself at home. Everything has a story.', touch: 'Make yourself at home. Everything has a story.' },
 };
 
 export const meta = {
@@ -39,9 +39,9 @@ export const projects = [
     built: 'A section-based design system, product and cart pages, and motion.', systems: 'Shopify theme (Liquid), reusable sections, GSAP motion.',
     role: 'Scoped and built by me, with Rohit Khatri as co-founder of the brand.', service: 'website-and-shopify-development',
     links: { live: 'https://www.theaipreneurs.school/' },
-    shot: { src: '/img/work/aipreneurs-home-full.jpg', alt: 'The full AiPreneurs School home page, from the headline down to the footer', label: 'theaipreneurs.school · capture of the live store' },
+    shot: { src: '/img/work/aipreneurs-home-full.jpg', alt: 'The full AiPreneurs School home page, from the headline down to the footer', label: 'theaipreneurs.school' },
     flowTitle: 'How the store is put together', flow: ['Section design system', 'Collection pages', 'Product page', 'Cart', 'Motion layer'],
-    state: 'Live at theaipreneurs.school. The home page shown here was captured from the public site. The school programme itself is in pilot.',
+    state: 'Live at theaipreneurs.school. The school programme itself is in pilot.',
   },
   {
     slug: 'artilect-studio-website', brand: 'artilect', category: 'web', client: 'Artilect Designs', title: 'Studio website', statuses: ['LIVE'],
@@ -49,7 +49,7 @@ export const projects = [
     built: 'Built in Next.js with 3D, scroll motion and project films; reviewed with the studio round by round.', systems: 'Next.js and React, GSAP scroll motion, 3D in the browser.', role: 'Scoped and built by me, for the studio as a client.',
     note: 'Live on its hosting address while the studio moves its own domain over.', service: 'website-and-shopify-development',
     links: { live: 'https://artilect-website.vercel.app/' },
-    shot: { src: '/img/captures/artilect-full.jpg', alt: 'The Artilect Designs studio website home page, captured from the live site', label: 'artilect-website.vercel.app · capture of the live site' },
+    shot: { src: '/img/captures/artilect-full.jpg', alt: 'The Artilect Designs studio website home page', label: 'artilect-website.vercel.app' },
     flowTitle: 'What the site carries', flow: ['Film hero', 'Work index', 'Project pages', 'Process', 'Contact'],
     state: 'Live, reviewed with the studio. Its own domain is pending on their side.',
   },
@@ -74,19 +74,19 @@ export const projects = [
   },
   {
     slug: 'rohit-khatri-ai-content-production', brand: 'rohit', category: 'ai', client: 'Rohit Khatri AI',
-    title: 'AI-powered content production system', statuses: ['LIVE'],
-    avatar: { src: '/img/brands/rohit-dp.jpg', alt: 'Rohit Khatri', handle: '@rohitkhatri.ai' },
+    title: 'AI Content Production System', statuses: ['LIVE'],
+    avatar: { src: '/img/brands/rohit-dp-2.jpg', alt: 'Rohit Khatri', handle: '@rohitkhatri.ai' },
     problem: 'A founder with a voice and no time to research, script, record, edit and publish every piece by hand.',
-    built: 'An AI-powered production workflow that connects research, scripting, voice generation, an AI avatar, scene generation, editing and content assembly into one streamlined system. A carousel engine beside it turns one approved prompt into branded slides.',
+    built: 'An AI-powered content production pipeline connecting research, voice generation, avatars, video creation and automated editing, in one streamlined system. A carousel engine beside it turns one approved prompt into branded slides.',
     role: 'Scoped and built by me. Rohit is the face and the voice of the channel; I run the system with a small human team.',
     systems: 'Claude Code agents and MCP servers for research, drafting and quality checks · ElevenLabs for the voice · HeyGen for the avatar · image and video models for the scenes · ffmpeg for the cut-by-cut assembly.',
     oversight: 'Automated: research, idea and angle tables, the first draft, the voice and avatar takes, scene generation, visual QA, captions and covers. Human: every stage passes a named approval gate, and a person edits and publishes.',
     service: 'ai-content-production',
     links: { live: 'https://www.instagram.com/rohitkhatri.ai/' },
-    shot: { src: '/img/work/rohit-khatri-ai-page.jpg', alt: 'Six real reel and carousel covers from the Rohit Khatri AI Instagram page', label: 'instagram.com/rohitkhatri.ai · real covers from the page' },
+    shot: { src: '/img/work/rohit-khatri-ai-page-2.jpg', alt: 'Reel and carousel covers from the Rohit Khatri AI Instagram page', label: 'instagram.com/rohitkhatri.ai' },
     flowTitle: 'From topic to published piece', flow: ['Research', 'Script', 'Voice · ElevenLabs', 'Avatar · HeyGen', 'Scenes and edit', 'Captions and cover', 'Approval gate', 'Publish'],
     state: 'Live: the system produces the channel today. Reels made on it, a carousel set and the production tooling are in the Creative Lab on the laptop.',
-    evidence: 'Real covers from the page above; five reels and a carousel set in the Creative Lab.',
+    evidence: 'The covers above; five reels and a carousel set in the Creative Lab.',
   },
   {
     slug: 'artilect-client-approvals', brand: 'artilect', category: 'operations', client: 'Artilect Designs',
@@ -123,8 +123,8 @@ export const projects = [
     role: 'Built by me, with Rohit Khatri. The agency is an upcoming effort, not a list of paying clients.', service: 'website-and-shopify-development',
     systems: 'Vite and vanilla JavaScript, a 3D mark in WebGL, GSAP scroll motion; the brand-preview engine runs on Claude Code agents.',
     links: { preview: 'https://the-aipreneurs-v3.vercel.app/' },
-    shot: { src: '/img/work/agency-home.jpg', alt: 'The AiPreneurs agency home page, captured from its latest preview build', label: 'the-aipreneurs-v3.vercel.app · preview build' },
-    note: 'In build. A preview, not a launched site.',
+    shot: { src: '/img/work/agency-home.jpg', alt: 'The AiPreneurs agency home page', label: 'the-aipreneurs-v3.vercel.app' },
+    note: 'In build.',
   },
   {
     slug: 'claude-to-cad-bridge', brand: 'tooling', category: 'ai', client: 'AI tooling', title: 'Claude-to-CAD bridge', statuses: ['PROTOTYPE'],
@@ -136,7 +136,7 @@ export const projects = [
     slug: 'opus-edge-brand-to-store-theme', brand: 'shopify', category: 'web', client: 'Opus Edge', title: 'Brand strategy to store theme', statuses: ['PROTOTYPE'],
     problem: 'A brand idea with no strategy, design system or store behind it yet.',
     built: 'Strategy, a design system and a full store theme. Not a launched brand.', role: 'Scoped and built by me.',
-    note: 'A preview store. Its photos are stock and its products, prices and reviews are samples.',
+    note: 'A preview store: products, prices and reviews are samples.',
     service: 'website-and-shopify-development', links: { preview: 'https://opusedge.in/' },
     shot: { src: '/img/work/opus-edge-home-full.jpg', alt: 'The full Opus Edge preview store home page, from the headline down to the footer', label: 'opusedge.in · preview store' },
   },
@@ -185,9 +185,9 @@ export const brands = [
     shot: '/img/captures/school-viewport.jpg', link: 'https://www.theaipreneurs.school/',
   },
   {
-    id: 'rohit', name: 'Rohit Khatri AI', logo: { src: '/img/brands/rohit-dp.jpg', round: true },
+    id: 'rohit', name: 'Rohit Khatri AI', logo: { src: '/img/brands/rohit-dp-2.jpg', round: true },
     role: 'Founder client and collaborator', what: 'The AI-powered production system behind the Instagram page: research to published reels and carousels, with a human gate at every stage.',
-    shot: '/img/work/rohit-khatri-ai-page.jpg', link: 'https://www.instagram.com/rohitkhatri.ai/',
+    shot: '/img/work/rohit-khatri-ai-page-2.jpg', link: 'https://www.instagram.com/rohitkhatri.ai/',
   },
   {
     id: 'amazon', name: 'Amazon Ads', logo: { src: '/img/brands/amazon-ads.svg', wide: true, placeholder: true },
@@ -211,12 +211,12 @@ export const board = {
   title: 'On the board right now',
   sub: 'What is built and running today, with its real status. Each card opens the build behind it.',
   pins: [
-    { slug: 'artilect-studio-website', label: 'Studio website', does: 'Artilect Designs: 3D, motion and project films, live on its hosting address.', tag: 'LIVE', shot: '/img/captures/artilect-viewport.jpg', shotKind: 'Capture of the live site' },
-    { slug: 'rohit-khatri-ai-content-production', label: 'Content production system', does: 'Research to published reel: voice, avatar, scenes and cut, with a human gate at every stage.', tag: 'LIVE', shot: '/img/work/rohit-khatri-ai-page.jpg', shotKind: 'Real covers from the page' },
+    { slug: 'artilect-studio-website', label: 'Studio website', does: 'Artilect Designs: 3D, motion and project films, live on its hosting address.', tag: 'LIVE', shot: '/img/captures/artilect-viewport.jpg' },
+    { slug: 'rohit-khatri-ai-content-production', label: 'Content production system', does: 'Research to published reel: voice, avatar, scenes and cut, with a human gate at every stage.', tag: 'LIVE', shot: '/img/work/rohit-khatri-ai-page-2.jpg' },
     { slug: 'green-soul-voice-and-support-agents', label: 'Support voice agent', does: 'Answers support calls from approved information and hands off to the helpdesk when a person is needed.', tag: 'LIVE' },
     { slug: 'green-soul-voice-and-support-agents', label: 'Support chat agent', does: 'The shopping assistant on WhatsApp, Instagram and the site, on the same helpdesk.', tag: 'LIVE' },
     { slug: 'green-soul-voice-and-support-agents', label: 'Cart-recovery agent', does: 'Calls shoppers who left a cart behind; the same voice agent, a different script.', tag: 'LIVE' },
-    { slug: 'green-soul-support-operation', label: 'Ticket-to-order flow', does: 'Spare-part orders raised inside the support ticket; progress written back to it.', tag: 'LIVE', shot: '/img/work/stop-04.jpg', shotKind: 'Illustration, not a screenshot' },
+    { slug: 'green-soul-support-operation', label: 'Ticket-to-order flow', does: 'Spare-part orders raised inside the support ticket; progress written back to it.', tag: 'LIVE', shot: '/img/work/stop-04.jpg', shotKind: 'Illustration' },
   ],
 };
 
@@ -337,18 +337,14 @@ export const path = [
   { when: '2020 to 2023', what: "Bachelor's in Computer Science", detail: 'Degree. [institution name pending owner approval]', projects: [] },
 ];
 
-// The TV: a short silent film about the work, cut from real captures, real outputs and real reels. It plays on the TV itself.
+// The TV: a gaming break. The console (the PS5 under the TV) boots on the screen itself, then a short original
+// cinematic sequence plays, silent: four stills made for it (intake/film/ps5/STILLS.md), slow camera moves, cross-fades.
+// Nothing borrowed: no game footage, no console branding, no text. At rest the TV shows an ambient picture drawn in the browser.
 export const film = {
-  title: 'Selected work',
-  sub: 'Three sites I built, scrolled slowly. Nothing else on the screen.',
-  src: '/media/v3/tv-selected.mp4', src720: '/media/v3/tv-selected-720.mp4', poster: '/media/v3/tv-selected-poster.jpg',
-  ambient: true, // the idle picture is drawn in the browser (room.js tvAmbient): no video file, no loading, no captions
-  note: 'The three sites are captures of the real pages. Nothing was staged.',
-  chapters: [
-    { at: 0, name: 'AiPreneurs School store · live' },
-    { at: 10, name: 'Artilect Designs studio site · live' },
-    { at: 20, name: 'The AiPreneurs agency · preview build' },
-  ],
+  title: 'Gaming break',
+  src: '/media/v3/tv-ps5.mp4', src720: '/media/v3/tv-ps5-720.mp4', poster: '/media/v3/tv-ps5-poster.jpg',
+  ambient: true, // the idle picture is drawn in the browser (room.js ambient): no video file, no loading, no captions
+  boot: 2300, // ms of the console start-up drawn on the screen before the sequence fades in
 };
 
 export const story = {
@@ -377,34 +373,34 @@ export const lab = [
   { id: 'maps', kind: 'reel', title: 'Tutorial reel, automated map render', line: 'The map sequence was rendered by a script, not animated by hand.', src: '/media/lab/reel-maps.mp4', poster: '/media/lab/reel-maps.jpg', source: 'Reel, produced on the pipeline', project: 'rohit-khatri-ai-content-production' },
   { id: 'travel', kind: 'tool', tall: true, title: 'Travel-recap renderer', line: 'A renderer that turns a season of trips into a short film. Shown with example data.', src: '/media/lab/travel-recap.mp4', poster: '/media/lab/travel-recap.jpg', source: 'Tool output · example data' },
   { id: 'carousel', kind: 'slides', title: 'Carousel engine', line: 'One prompt to a set of branded slides, reviewed before posting.', images: ['/img/lab/carousel-01.jpg', '/img/lab/carousel-02.jpg', '/img/lab/carousel-03.jpg', '/img/lab/carousel-06.jpg'], poster: '/img/lab/carousel-01.jpg', source: 'Published carousel slides', project: 'rohit-khatri-ai-content-production' },
-  { id: 'cad', kind: 'build', title: 'Claude-to-CAD bridge', line: 'An MCP server that lets an AI write real DXF drawings and round-trip them through CAD software.', images: ['/img/lab/cad-bridge.jpg'], poster: '/img/lab/cad-bridge.jpg', source: 'Prototype · illustration, not a screenshot', project: 'claude-to-cad-bridge' },
+  { id: 'cad', kind: 'build', title: 'Claude-to-CAD bridge', line: 'An MCP server that lets an AI write real DXF drawings and round-trip them through CAD software.', images: ['/img/lab/cad-bridge.jpg'], poster: '/img/lab/cad-bridge.jpg', source: 'Prototype · illustration', project: 'claude-to-cad-bridge' },
 ];
 
-// The wall frames: a photograph is captioned as a photograph, a capture as a capture.
+// The wall frames. Captions are for visitors: what the frame is, in a line. Provenance and licences live in the project records.
 export const gallery = [
   { id: 'agency', src: '/img/work/agency-home.jpg', frame: '/img/work/frame-agency.jpg', title: 'The AiPreneurs', kind: 'capture', project: 'aipreneurs-agency-site',
-    caption: 'Capture of the agency site, latest preview build. The agency I build with Rohit Khatri; in build, upcoming.',
+    caption: 'The agency I build with Rohit Khatri. In build.',
     logo: { src: '/img/brands/aipreneurs-wordmark.svg', onLight: true, alt: 'The AiPreneurs' },
     lead: 'An AI services agency for growing brands: we build the store or site, automate the manual work behind it, put AI agents on WhatsApp, chat and calls, and produce content on a pipeline.',
     list: { title: 'What it builds', items: ['Websites and Shopify stores', 'Workflow automation and custom workflow builds', 'WhatsApp, chat and AI calling agents', 'AI content production and video ads', 'Analytics, email flows and performance marketing', 'App development, on request'] },
-    link: { href: 'https://the-aipreneurs-v3.vercel.app/', label: 'Open the preview build ↗' } },
+    link: { href: 'https://the-aipreneurs-v3.vercel.app/', label: 'Open the site ↗' } },
   { id: 'burj', src: '/img/work/burj-dusk.jpg', frame: '/img/work/frame-burj.jpg', title: 'Dubai', kind: 'photo', tall: true,
-    caption: 'Photograph, licensed stock. Not a trip, not a milestone: a place I am working towards.',
-    lead: 'A place I haven\'t stopped working towards.',
-    body: 'Not a trip and not a milestone. The frame is the reminder; the work is the way in.' },
+    caption: 'The next chapter.',
+    lead: 'A place I\'m working towards.',
+    body: 'The frame is the reminder; the work is the way in.' },
   { id: 'opus', src: '/img/work/opus-edge-home-full.jpg', frame: '/img/work/frame-opus.jpg', title: 'Opus Edge', kind: 'capture', project: 'opus-edge-brand-to-store-theme', tall: true,
-    caption: 'Capture of the preview store. Photos are stock; products, prices and reviews are samples.',
+    caption: 'A furniture brand taken to a full Shopify store theme. Preview store; products, prices and reviews are samples.',
     logo: { src: '/img/brands/opus-edge.svg', alt: 'Opus Edge' },
     lead: 'A furniture brand taken from idea to brand foundation to a full Shopify store theme. Prototype: the store is a preview, not a launched brand.',
     list: { title: 'What I built', items: ['Brand strategy and positioning', 'A design system for the store', 'A full Shopify theme, home to checkout', 'Preview store with sample catalogue'] } },
-  { id: 'rohit-page', src: '/img/work/rohit-khatri-ai-page.jpg', frame: '/img/work/frame-rohit.jpg', title: 'Rohit Khatri AI', kind: 'capture', project: 'rohit-khatri-ai-content-production', tall: true,
-    caption: 'Real reel and carousel covers from the page my production system makes.',
-    avatar: { src: '/img/brands/rohit-dp.jpg', alt: 'Rohit Khatri', handle: '@rohitkhatri.ai' },
-    lead: 'An AI-powered content production system: research, script, voice, avatar, scenes, cut and cover on one pipeline, with a human approval gate at every stage.',
+  { id: 'rohit-page', src: '/img/work/rohit-khatri-ai-page-2.jpg', frame: '/img/work/frame-rohit-2.jpg', title: 'AI Content Production System', kind: 'capture', project: 'rohit-khatri-ai-content-production', tall: true,
+    caption: 'Reels and carousels for Rohit Khatri AI, produced on the system I built.',
+    avatar: { src: '/img/brands/rohit-dp-2.jpg', alt: 'Rohit Khatri', handle: '@rohitkhatri.ai' },
+    lead: 'An AI-powered content production pipeline connecting research, voice generation, avatars, video creation and automated editing. I designed and built it; a person approves every stage and publishes.',
     link: { href: 'https://www.instagram.com/rohitkhatri.ai/', label: 'Open the page ↗' } },
 ];
 
-export const audio = { music: '/media/room-jazz.mp3' };
+export const audio = { music: '/media/v3/room-jazz-v2.mp3' }; // round 6: a late-night jazz bed (intake/audio/round6/MUSIC.md); the procedural v1 bed stays in intake/audio
 
 export const contact = {
   headline: 'Tell me what you want built.',
