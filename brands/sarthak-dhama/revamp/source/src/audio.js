@@ -1,5 +1,5 @@
-// Sound in the room: an optional jazz bed (off until you switch it on) and a short original chime for the console.
-// Both files are original procedural compositions (intake/audio/README.md). Nothing plays before a click.
+// Sound in the room: an optional jazz bed, off until you switch it on. An original procedural composition
+// (intake/audio/README.md). Nothing plays before a click; the films are silent and pause the bed anyway.
 import { $, el } from './lib.js';
 import { audio } from './data.js';
 
@@ -14,12 +14,6 @@ export const musicOn = () => on;
 export function duck(hold) {
   if (hold) { ducked++; bed?.pause(); }
   else { ducked = Math.max(0, ducked - 1); if (!ducked && on) bed?.play().catch(() => {}); }
-}
-export function chime() {
-  const c = new Audio(audio.chime); c.volume = 0.7;
-  duck(true); c.addEventListener('ended', () => duck(false), { once: true }); c.addEventListener('error', () => duck(false), { once: true });
-  c.play().catch(() => duck(false));
-  return c;
 }
 export function buildMusicButton(host) {
   btn = el('button', 'music'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');

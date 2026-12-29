@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
-<link rel="preload" as="image" href="/img/room/room.webp" imagesrcset="/img/room/room-1920.webp 1920w, /img/room/room.webp 3840w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 761px)" href="/img/room/room.webp" imagesrcset="/img/room/room-1920.webp 1920w, /img/room/room.webp 3840w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 760px)" href="/img/room/room-phone.webp" imagesrcset="/img/room/room-phone-720.webp 720w, /img/room/room-phone.webp 1440w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body class="pre">
@@ -32,9 +33,10 @@
 <!-- The room: a painted scene with clickable objects. -->
 <section id="room" aria-label="Sarthak's room">
   <div class="scene" id="scene">
-    <img class="art" id="art" src="/img/room/room.webp" srcset="/img/room/room-1920.webp 1920w, /img/room/room.webp 3840w" sizes="100vw" width="5504" height="3072" fetchpriority="high" decoding="async" draggable="false"
-      alt="An illustration of Sarthak's room, facing the desk: a monitor and a laptop, a coffee mug, a black and red gaming chair, a pegboard with pinned cards, four picture frames, a TV showing a sunset drive, a console on a shelf and a bean bag.">
+    <img class="art" id="art" src="/img/room/room.webp" srcset="/img/room/room-1920.webp 1920w, /img/room/room.webp 3840w" sizes="100vw" width="5468" height="3072" fetchpriority="high" decoding="async" draggable="false"
+      alt="An illustration of Sarthak in his room, facing you from his desk.">
     <div class="layer" id="frames"></div>
+    <div class="layer" id="life"></div>
     <div class="layer" id="screens"></div>
     <div class="layer" id="doors"></div>
   </div>
@@ -58,8 +60,8 @@
 <section id="phone" class="card" role="dialog" aria-label="Sarthak" tabindex="-1"></section>
 <section id="gallery" class="card" role="dialog" aria-label="Work on the wall" tabindex="-1"></section>
 <section id="board" class="card" role="dialog" aria-label="On the desk right now" tabindex="-1"></section>
-<section id="storycard" class="card" role="dialog" aria-label="Story Time" tabindex="-1"></section>
-<section id="film" class="panel" role="dialog" aria-label="About my work, a short film" tabindex="-1"></section>
+<!-- The Creative Lab opens out of the laptop. Story Time (the mug) builds its own overlay. -->
+<section id="lab" role="dialog" aria-label="Creative Lab" tabindex="-1" hidden></section>
 
 <!-- The desktop inside the monitor. -->
 <div id="os" role="dialog" aria-label="Sarthak's desktop" tabindex="-1">

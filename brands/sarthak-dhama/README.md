@@ -9,14 +9,14 @@
 | Relationship with the agency | Personal brand of the owner |
 | What they sell (card) | Sarthak's portfolio and services site |
 | Revamp preview | [sarthak-dhama-v1.vercel.app](https://sarthak-dhama-v1.vercel.app) ✅ · [sarthak-dhama-v1-review.vercel.app](https://sarthak-dhama-v1-review.vercel.app) ✅ · [claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp](https://claude.ai/artifact/GuB8VhyFAYphyBm8vyG2qp) ✅ |
-| Current status | **V1.1 (job SD-001) ready for review on a separate link since 2026-12-29**: new room art facing the viewer, Work dashboard by brand, silent About-my-work film, PS5 intro, optional jazz, four real frames, Story Time wired to the mug. V1 "the room" (2026-12-25) stays on production until the owner promotes V1.1. **Job SD-002 (Story Time film) is PARTIAL**: script, storyboard, estimate (≈ 4,580 credits) and animatic delivered; the film waits on the owner's approval. |
-| Code (local folder · repo) | `../../../sarthak-dhama-site/` · repo https://github.com/Sarthak-artilect/sarthak-dhama-site (private) · last commit 2026-12-29 (213da47), pushed · baseline tag `v1-room-live` |
+| Current status | **V3 (job SD-003) ready for review on the review link since 2026-12-29**: new front-facing painting with Sarthak seated in the gaming chair (plus a phone painting), geometry measured from scratch, Creative Lab on the laptop (PS5 gone), TV idle loop + re-cut 47.8 s silent film, dusk Burj in a frame, Story Time as a 109 s silent animated short from the mug. SD-003 supersedes SD-001 and SD-002. V1 "the room" (2026-12-25) stays on production until the owner promotes V3. 7,374 Magnific credits spent of the 8,500 cap. |
+| Code (local folder · repo) | `../../../sarthak-dhama-site/` · repo https://github.com/Sarthak-artilect/sarthak-dhama-site (private) · last commit 2026-12-29 (74be17f), pushed · tags `v1-room-live` (production), `v1.1-review-sd001`, `v3-review-sd003` |
 
 ## Existing work completed
 
-- Revamp preview source: `revamp/source/` (13 files; media and fonts not copied, see `revamp/README.md`)
+- Revamp preview source: `revamp/source/` (15 files; media and fonts not copied, see `revamp/README.md`)
 - Research: `research/` (2 notes)
-- Design direction: `design-references/` (7 documents)
+- Design direction: `design-references/` (10 documents)
 
 ## Research already conducted
 
@@ -40,6 +40,9 @@
 - `design-references/MEASUREMENT.md`
 - `design-references/RUBRIC.md`
 - `design-references/SELL-PLAN.md`
+- `design-references/sd-003/GEOMETRY.md`
+- `design-references/sd-003/PLAN.md`
+- `design-references/sd-003/SD-003.md`
 - `design-references/v1-room/SD-001.md`
 - `design-references/v1-room/V1-ROOM.md`
 - Agency-wide decisions: `../../collaboration/decisions/DECISIONS.md`
@@ -52,7 +55,7 @@
 
 ## Current status
 
-- **V1.1 (job SD-001) ready for review on a separate link since 2026-12-29**: new room art facing the viewer, Work dashboard by brand, silent About-my-work film, PS5 intro, optional jazz, four real frames, Story Time wired to the mug. V1 "the room" (2026-12-25) stays on production until the owner promotes V1.1. **Job SD-002 (Story Time film) is PARTIAL**: script, storyboard, estimate (≈ 4,580 credits) and animatic delivered; the film waits on the owner's approval.
+- **V3 (job SD-003) ready for review on the review link since 2026-12-29**: new front-facing painting with Sarthak seated in the gaming chair (plus a phone painting), geometry measured from scratch, Creative Lab on the laptop (PS5 gone), TV idle loop + re-cut 47.8 s silent film, dusk Burj in a frame, Story Time as a 109 s silent animated short from the mug. SD-003 supersedes SD-001 and SD-002. V1 "the room" (2026-12-25) stays on production until the owner promotes V3. 7,374 Magnific credits spent of the 8,500 cap.
 - Last handoff of the brand repo: see `BRAND.md` ("Last handoff") and `revamp/repo-docs/`
 
 ## Missing deliverables
@@ -64,7 +67,7 @@
 
 ## Next recommended action
 
-- Open for the owner: 1. Review V1.1 on the review link, promote or list changes 2. SD-002 film decisions (script, character, style, budget, Rohit's OK, voice) 3. Confirm the three LIVE statuses in writing 4. Green Soul and Amazon Ads marks, WhatsApp number, "88 point"
+- Open for the owner: 1. Review V3 on the review link against the SD-003 rubric, then promote or list changes 2. Optional spends: blink frame, two Story Time retries 3. Confirm the three LIVE statuses in writing 4. Green Soul and Amazon Ads marks, WhatsApp number, "88 point"
 - Owner decision 2026-12-08: 1-on-1 rework, sell-first, starting with independent brand-specific research (see `../../collaboration/decisions/NEXT-PHASE-brand-specific-research.md`)
 
 ## Files

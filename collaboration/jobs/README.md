@@ -1,6 +1,8 @@
 # Job queue (ChatGPT → Claude)
 
-The shared Google Drive folder **Workflow** is the permanent incoming job queue: https://drive.google.com/drive/folders/1eXgD491qeIM2N9l7VKM7Oyg24RFrPx_r
+The private Google Drive folder **Workflow Jobs (private)** is the incoming job queue since 2026-12-29: https://drive.google.com/drive/folders/1OIxdaICEj72cXjBznaIXJk50u-12r88O
+
+New jobs go there only. The old public **Workflow** folder holds reference material. Until the owner has moved the earlier job files, if a named job is not in the private folder, fetch it by its Drive file id (ids do not change on a move) or look in the old folder: https://drive.google.com/drive/folders/1eXgD491qeIM2N9l7VKM7Oyg24RFrPx_r
 
 | Rule | How |
 |---|---|
@@ -15,7 +17,8 @@ The shared Google Drive folder **Workflow** is the permanent incoming job queue:
 | Job | Brand | Received | Result |
 |---|---|---|---|
 | KK-001 | Kritika Khurana Jewels | 2026-12-25 (Drive modified 12:22 UTC) | `../tasks/KK-001-result.md` · REVIEW_READY |
-| SD-001 | Sarthak Dhama | 2026-12-29 (Drive modified 06:36 UTC) | `../tasks/SD-001-result.md` · REVIEW_READY (review link, 300 credits owner-approved) |
-| SD-002 | Sarthak Dhama | 2026-12-29 (Drive modified 06:45 UTC) | `../tasks/SD-002-result.md` · PARTIAL (animatic + player; film waits on approval) |
+| SD-001 | Sarthak Dhama | 2026-12-29 (Drive modified 06:36 UTC) | `../tasks/SD-001-result.md` · REVIEW_READY, superseded by SD-003 |
+| SD-002 | Sarthak Dhama | 2026-12-29 (Drive modified 06:45 UTC) | `../tasks/SD-002-result.md` · PARTIAL, superseded by SD-003 |
+| SD-003 | Sarthak Dhama | 2026-12-29 (pasted into the session; no Drive id) | `../tasks/SD-003-result.md` · REVIEW_READY (V3 on the review link; supersedes SD-001 and SD-002; 7,374 credits, cap 8,500) |
 | ART-AI-001 | Artilect AI | 2026-12-29 (Drive modified 08:44 UTC) | `../tasks/ART-AI-001-result.md` · run inside ART-AI-002, which overrides its service visuals |
 | ART-AI-002 | Artilect AI | 2026-12-29 (Drive modified 08:56 UTC) | `../tasks/ART-AI-002-result.md` · REVIEW_READY (local build, nothing deployed) |

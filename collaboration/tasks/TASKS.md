@@ -15,8 +15,10 @@ State as of 2026-12-25. Gates named here are the project's own (`WORKFLOW.md`, `
 | 9 | Review job KK-001: local build, deck, blockers (`collaboration/tasks/KK-001-result.md`) | owner → Rohit | Rohit's "it sells" | waiting |
 | 10 | KK: redeploy the KK-001 build to the preview link | owner decides, Claude in the KK session | URL check | **done 2026-12-29** (owner asked to see it on Vercel) |
 | 11 | KK: re-crawl the live catalogue (49 products vs 36 in the demo) | owner decides, Claude in the KK session | fact check | open |
-| 12 | Review job SD-001: V1.1 on https://sarthak-dhama-v1-review.vercel.app; promote to V1 production or list changes (`collaboration/tasks/SD-001-result.md`) | owner | desktop + phone look | waiting |
-| 13 | SD-002 decisions: script, character design, style, budget (≈ 4,580 credits), Rohit's OK, final voice (`collaboration/tasks/SD-002-result.md`) | owner (+ Rohit) | written approval | waiting |
+| 12 | ~~Review job SD-001~~ superseded by SD-003 (task 17) | — | — | closed |
+| 13 | ~~SD-002 decisions~~ superseded by SD-003: the film was made under the consolidated approval (task 17) | — | — | closed |
 | 14 | Sarthak Dhama: confirm the three LIVE statuses in writing; send the Green Soul and Amazon Ads marks and the WhatsApp number | owner | one message | open |
 | 15 | Review jobs ART-AI-001 + 002: artilect.ai V1, local build (`collaboration/tasks/ART-AI-002-result.md`) | owner | desktop + phone look | waiting |
 | 16 | Artilect AI decisions: hosted review link, older claims, home sentence, licences, Zepth / IRIS, one client proof | owner | one message | open |
+| 17 | Review job SD-003: V3 on https://sarthak-dhama-v1-review.vercel.app against the rubric; say "promote" to replace V1 on production (`collaboration/tasks/SD-003-result.md`) | owner (+ Rohit for his frame and reels) | rubric score, promote or a new job | waiting |
+| 18 | SD-003 optional spends: blink frame (≈ 75 credits), Story Time retries of c06-s01 / c07-s02 | owner | yes / no | waiting |

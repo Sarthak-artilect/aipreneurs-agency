@@ -83,13 +83,13 @@ body.pre #room .cap { opacity: 0; translate: 0 16px; }
 body.pre #room .scene { scale: 1.04; }
 
 /* ---------- Cards and panels over the room ---------- */
-#os, .panel, .card { position: fixed; z-index: 40; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .3s, scale .4s var(--ease), translate .4s var(--ease), visibility 0s .3s; }
-:is(#os, .panel, .card).on { visibility: visible; opacity: 1; scale: 1; pointer-events: auto; transition-delay: 0s; }
-:is(#os, .panel, .card):focus { outline: 0; }
+#os, .card { position: fixed; z-index: 40; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .3s, scale .4s var(--ease), translate .4s var(--ease), visibility 0s .3s; }
+:is(#os, .card).on { visibility: visible; opacity: 1; scale: 1; pointer-events: auto; transition-delay: 0s; }
+:is(#os, .card):focus { outline: 0; }
 .card { left: 50%; top: 50%; translate: -50% -46%; scale: .94; width: min(94vw, 760px); max-height: min(88dvh, 820px); display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgb(30 30 34 / .86); backdrop-filter: blur(40px) saturate(1.8); box-shadow: var(--rim), 0 50px 120px rgb(0 0 0 / .65); color: #e8e4dc; font-size: 15px; line-height: 1.55; }
 .card.on { translate: -50% -50%; }
-.card .x, .panel .x { position: absolute; right: 12px; top: 12px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .1); font-size: 16px; line-height: 34px; text-align: center; }
-.card .x:hover, .panel .x:hover { background: rgb(255 255 255 / .2); }
+.card .x { position: absolute; right: 12px; top: 12px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .1); font-size: 16px; line-height: 34px; text-align: center; }
+.card .x:hover { background: rgb(255 255 255 / .2); }
 .card header { flex: none; padding: 20px 24px 12px; }
 .card header h2 { margin: 0; font: 800 22px/1.15 var(--display); letter-spacing: -.02em; }
 .card header p { margin: 6px 0 0; color: #b8b3aa; font-size: 14px; }
@@ -277,53 +277,49 @@ body.pre .dock { transform: translate(-50%, 140%); }
 @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
 body.open:not(.os) #room .music { opacity: 0; pointer-events: none; }
 
-/* The TV as a screen: the console intro */
-#room #screens { pointer-events: none; }
-#room .screen { position: absolute; pointer-events: none; overflow: visible; }
-#room .screen .quad { background: #05060a; opacity: 0; transition: opacity .6s; }
-#room .screen.on .quad { opacity: 1; pointer-events: auto; }
-#room.intro #doors { pointer-events: none; }
-.ps5 { position: absolute; inset: 0; overflow: hidden; color: #eaf2ff; font-family: var(--display); background: radial-gradient(120% 90% at 50% 115%, #0b1a3a, #05060a 60%); }
-.ps5 i { position: absolute; display: block; }
-.ps5 .glow { left: -20%; right: -20%; bottom: -45%; height: 85%; background: radial-gradient(closest-side, rgb(80 140 255 / .55), transparent); filter: blur(30px); animation: glow 4s ease-in-out infinite alternate; }
-.ps5 .sweep { top: 0; bottom: 0; width: 30%; left: -45%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .14), transparent); transform: skewX(-18deg); }
-.screen.on .ps5 .sweep { animation: sweep 2.4s cubic-bezier(.4, 0, .2, 1) .4s 1 both; }
-.ps5 .grain { inset: 0; background-image: radial-gradient(rgb(255 255 255 / .08) 1px, transparent 1px); background-size: 6px 6px; opacity: .35; }
-.ps5 .mono { position: absolute; left: 50%; top: 40%; translate: -50% -50%; text-align: center; opacity: 0; }
-.screen.on .ps5 .mono { animation: rise 1.4s var(--ease) .9s both; }
-.ps5 .mono b { display: block; font-size: 170px; font-weight: 800; letter-spacing: -.06em; line-height: 1; background: linear-gradient(180deg, #fff, #9cc2ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgb(120 170 255 / .5)); }
-.ps5 .mono span { display: block; margin-top: 14px; font-size: 28px; letter-spacing: .3em; text-transform: uppercase; color: #9cb4e8; }
-.ps5 .ln { position: absolute; left: 8%; right: 8%; top: 64%; margin: 0; text-align: center; font-size: 30px; color: #c9d6f5; opacity: 0; transition: opacity .6s; }
-.ps5 .acts { position: absolute; left: 0; right: 0; bottom: 8%; display: flex; justify-content: center; gap: 20px; opacity: 0; translate: 0 10px; transition: opacity .5s, translate .5s var(--ease); }
-.screen.ready .ps5 .ln, .screen.ready .ps5 .acts { opacity: 1; translate: 0 0; }
-.ps5 .acts button { padding: 18px 34px; border-radius: 99px; font: 700 28px var(--display); background: #fff; color: #0b1a3a; }
-.ps5 .acts .back { background: rgb(255 255 255 / .12); color: #eaf2ff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .25); }
-.ps5 .acts button:focus-visible { outline: 4px solid var(--lamp); outline-offset: 4px; }
-@keyframes sweep { to { left: 115%; } }
-@keyframes rise { from { opacity: 0; translate: -50% -40%; filter: blur(8px); } to { opacity: 1; translate: -50% -50%; filter: blur(0); } }
-@keyframes glow { to { transform: translateY(-12%) scale(1.1); } }
-
-/* Film: the TV, full screen */
-.panel { inset: 0; background: black; color: white; }
-#film .back { position: absolute; z-index: 3; left: 18px; top: 18px; padding: 8px 16px; border-radius: 99px; background: rgb(30 30 36 / .8); backdrop-filter: blur(10px); font: 600 13px var(--display); }
-#film .inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: clamp(62px, 8vh, 84px) clamp(16px, 4vw, 56px) clamp(16px, 4vh, 36px); overflow: auto; }
-#film .head { width: min(100%, 1100px); }
-#film h2 { margin: 0; font: 800 clamp(24px, 3.2vw, 40px)/1.05 var(--display); letter-spacing: -.03em; }
-#film .sub { margin: 6px 0 0; max-width: 70ch; color: #c9c5bd; }
-#film .stage { position: relative; flex: none; width: min(100%, 1100px, calc((100dvh - 250px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b0c0f; box-shadow: 0 30px 90px rgb(0 0 0 / .6), var(--rim); }
-#film video { width: 100%; height: 100%; display: block; background: #000; }
-#film .big { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--lamp); color: #1c1a2b; box-shadow: 0 10px 40px rgb(0 0 0 / .5); transition: scale .2s var(--ease), opacity .3s; }
-#film .big:hover { scale: 1.06; }
-#film .big svg { width: 36px; height: 36px; margin-left: 4px; }
-#film .stage.playing .big { opacity: 0; pointer-events: none; }
-#film .sound { position: absolute; left: 14px; top: 14px; z-index: 2; background: rgb(0 0 0 / .55); backdrop-filter: blur(10px); color: #d9d4ca; font-size: 12px; pointer-events: none; }
-#film .chapters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-#film .cap { margin: 0; max-width: 72ch; text-align: center; font-size: 12px; color: #8f8a82; }
-
-/* Story Time: the mug */
-#storycard { width: min(94vw, 540px); }
-#storycard .lead { margin: 4px 0 16px; font-size: 16px; color: #e8e4dc; }
-#storycard .links { display: flex; flex-wrap: wrap; gap: 10px; }
+/* ---------- Life on the painting: the TV screen, the character, the steam, the monitor sheen ---------- */
+#room #screens, #room #life { pointer-events: none; }
+#room .screen, #room .breath, #room .blink, #room .steam, #room .glow { position: absolute; pointer-events: none; overflow: visible; }
+#room .screen .quad { background: #05060a; overflow: hidden; }
+#room .tvface { position: absolute; inset: 0; background: #05060a; }
+#room .tvface video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #05060a; transition: opacity .6s; }
+#room .tvface .idle { opacity: .92; }
+#room .tvface .film { opacity: 0; }
+#room.film .tvface .film { opacity: 1; }
+#room.film .tvface .idle { opacity: 0; }
+#room.film .screen.tv .quad { pointer-events: auto; }
+#room.film #doors { pointer-events: none; }
+#room.film .art { filter: brightness(.62) saturate(.9); transition: filter .8s; }
+#room .art { transition: filter .8s; }
+#room.film.held .tvface .film { filter: brightness(.7); transition: opacity .6s, filter 1.2s; }
+#room .tvface button { position: absolute; z-index: 2; display: none; border-radius: 999px; font: 700 34px/1 var(--display); letter-spacing: .04em; color: #f4efe6; background: rgb(20 18 28 / .62); box-shadow: inset 0 0 0 3px rgb(255 255 255 / .16); backdrop-filter: blur(10px); padding: 26px 54px; }
+#room .tvface .tvplay { left: 50%; top: 50%; translate: -50% -50%; background: var(--lamp); color: #1c1a2b; box-shadow: 0 20px 60px rgb(0 0 0 / .5); }
+#room.film.blocked .tvface .tvplay { display: block; }
+#room .tvface .tvleave { right: 4%; bottom: 6%; padding: 18px 36px; font-size: 26px; opacity: 0; }
+#room.film .tvface .tvleave { display: block; animation: tvleave .6s var(--ease) 1.6s both; }
+#room.film.held .tvface .tvleave, #room.film.blocked .tvface .tvleave { opacity: 1; animation: none; }
+#room .tvface .tvleave:hover { background: rgb(20 18 28 / .85); }
+#room .tvface button:focus-visible { outline: 6px solid var(--lamp); outline-offset: 4px; }
+@keyframes tvleave { from { opacity: 0; translate: 0 10px; } to { opacity: .75; translate: 0 0; } }
+#room.tvfailed .tvface .film { opacity: 0; }
+/* Breathing: the cut-out of Sarthak over his painted self, a hair taller every few seconds. */
+#room .breath img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; animation: breath 5.2s ease-in-out infinite; }
+@keyframes breath { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.007); } }
+/* Blink: the eyes-closed patch, shown for a tenth of a second. */
+#room .blink img { display: block; width: 100%; height: 100%; opacity: 0; animation: blink 6.4s steps(1, end) infinite; }
+@keyframes blink { 0%, 100% { opacity: 0; } 41%, 42.6% { opacity: 1; } 42.7%, 71% { opacity: 0; } 71.1%, 72.6% { opacity: 1; } 72.7% { opacity: 0; } }
+/* Steam off the mug. */
+#room .steam i { position: absolute; left: 30%; bottom: 0; width: 36%; height: 55%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 246 232 / .55), rgb(255 246 232 / .18) 55%, transparent 72%); filter: blur(calc(6px * var(--k, 1))); opacity: 0; animation: steam 3.8s ease-out infinite; }
+#room .steam i:nth-child(2) { left: 42%; animation-delay: 1.3s; animation-duration: 4.3s; }
+#room .steam i:nth-child(3) { left: 20%; animation-delay: 2.5s; animation-duration: 3.4s; }
+@keyframes steam { 0% { transform: translateY(0) scale(.55); opacity: 0; } 22% { opacity: .8; } 100% { transform: translateY(-115%) translateX(12%) scale(1.25) rotate(10deg); opacity: 0; } }
+/* A slow sheen across the monitor: the screen is on. */
+#room .glow .quad { background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .05) 50%, transparent 62%); background-size: 320% 100%; animation: sheen 11s linear infinite; mix-blend-mode: screen; }
+@keyframes sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+/* Hung pictures: cover the aperture exactly, with a hair of inner shadow where the mat meets the glass. */
+#room .hung .quad::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .18), inset 0 6px 18px rgb(0 0 0 / .22); pointer-events: none; }
+#room .hung img { object-position: center; }
+body.story-open #room, body.story-open .card, body.story-open #os { visibility: hidden; }
 
 /* Work: the dashboard in the monitor */
 .win .main.work { padding: 18px 22px 24px; }
@@ -367,8 +363,6 @@ body.open:not(.os) #room .music { opacity: 0; pointer-events: none; }
   #room .corner { display: none; }
   #room .music { top: calc(60px + env(safe-area-inset-top)); right: 12px; padding: 0 10px; } #room .music span { display: none; }
   #lap .body { display: block; } #lap .threads { display: none; } #lap .chips { display: flex; } #lap .pane { padding: 4px 16px 16px; }
-  #film .inner { justify-content: flex-start; padding: calc(64px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); }
-  #film .stage { width: 100%; } #film .big { width: 68px; height: 68px; }
   .bcards { grid-template-columns: 1fr; } .bcard .thumb { height: 96px; }
   .rows button { flex-wrap: wrap; } .rows .stamps { justify-content: flex-start; }
   .win .side .logo.mini { display: none; }

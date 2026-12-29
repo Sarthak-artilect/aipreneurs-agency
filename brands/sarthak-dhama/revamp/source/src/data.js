@@ -331,11 +331,12 @@ export const path = [
   { when: '2020 to 2023', what: "Bachelor's in Computer Science", detail: 'Degree. [institution name pending owner approval]', projects: [] },
 ];
 
-// The TV: a short film about the work, cut from real captures, real outputs and real reels. Silent until you unmute.
+// The TV: a short silent film about the work, cut from real captures, real outputs and real reels. It plays on the TV itself.
 export const film = {
   title: 'About my work',
   sub: 'Websites and stores, tools and AI systems, content produced on a pipeline. Cut from real captures and real outputs.',
   src: '/media/work-film.mp4', src720: '/media/work-film-720.mp4', poster: '/media/work-film-poster.jpg',
+  idle: '/media/tv-idle.mp4', idlePoster: '/media/tv-idle.jpg',
   note: 'Everything in the film is a capture of a live page, a real output of a tool, or a reel that was produced on the pipeline. Nothing was staged.',
   chapters: [
     { at: 4, name: 'Websites and stores' },
@@ -344,24 +345,45 @@ export const film = {
   ],
 };
 
-// The console: a short original intro on the TV. Nothing in it is copied from a console maker.
-export const consoleIntro = { title: 'Off the clock', line: 'The console is where the evenings go. Press start to watch the work film instead.' };
-
-// The coffee mug: Story Time. Nothing here is invented; the film arrives when Sarthak has written and approved it.
+// The coffee mug: Story Time, a silent animated short (SD-003). Facts from story/SCRIPT.md only; the transcript is the
+// written version for anyone who cannot watch it. Media paths are filled by the production step (story/film/).
 export const story = {
   title: 'Story Time',
-  placeholder: 'The story behind the work goes here once Sarthak has written and approved it. Nothing on this page is invented, so until then the mug just holds coffee.',
+  src: '/media/story/story-film.mp4', src720: '/media/story/story-film-720.mp4', poster: '/media/story/story-poster.jpg',
+  transcript: [
+    'Sarthak Dhama grew up in Meerut, curious about how things work. School there, then college.',
+    'His first job was as a customer experience analyst, on a team that did a lot of its work by hand.',
+    'He learned the CRM, found its APIs and built small automations for himself, then for his teammates. Automation became a habit.',
+    'He moved into the core product team and kept asking the same question across marketing, supply chain and sales: why does anyone do this by hand?',
+    'In 2025 AI changed how he worked. Workflows became agents and experiments became systems.',
+    'With Rohit Khatri, a mentor, he started rohitkhatri.ai: an AI content channel with a highly automated pipeline, a person still calling every cut.',
+    'At Green Soul he helped the customer experience team with voice agents and chatbots, and built an AI assistant with a colleague in marketing.',
+    'A lawyer asked for help, so he built an ITR filing pilot. A LinkedIn conversation led to Artilect, an architecture studio: AI for their workflows and a new website.',
+    'With Rohit he built The AiPreneurs School from scratch, and now The AiPreneurs Agency. The journey continues, one day at a time.',
+  ],
 };
+
+// The laptop: the Creative Lab. Real reels, real tool outputs and real builds; every item says what it is.
+export const lab = [
+  { id: 'ramayana', kind: 'reel', title: '15 animation styles, one scene', line: 'One Ramayana scene, drawn fifteen ways. Produced on the content pipeline.', src: '/media/lab/reel-ramayana.mp4', poster: '/media/lab/reel-ramayana.jpg', source: 'Reel, produced on the pipeline', project: 'rohit-khatri-ai-content-production' },
+  { id: 'animation', kind: 'reel', title: 'Animation-style reel', line: 'A toy-3D character built in code, cut into a reel.', src: '/media/lab/reel-animation.mp4', poster: '/media/lab/reel-animation.jpg', source: 'Reel, produced on the pipeline', project: 'rohit-khatri-ai-content-production' },
+  { id: 'cinematic', kind: 'reel', title: 'Cinematic reel', line: 'A map film opened the reel; the rest ran in a terminal.', src: '/media/lab/reel-cinematic.mp4', poster: '/media/lab/reel-cinematic.jpg', source: 'Reel, produced on the pipeline · posted', project: 'rohit-khatri-ai-content-production' },
+  { id: 'mcp', kind: 'reel', title: 'Explainer with an AI avatar', line: 'An explainer reel with an AI avatar, used with the person\'s consent.', src: '/media/lab/reel-mcp.mp4', poster: '/media/lab/reel-mcp.jpg', source: 'Reel, produced on the pipeline · posted', project: 'rohit-khatri-ai-content-production' },
+  { id: 'maps', kind: 'reel', title: 'Tutorial reel, automated map render', line: 'The map sequence was rendered by a script, not animated by hand.', src: '/media/lab/reel-maps.mp4', poster: '/media/lab/reel-maps.jpg', source: 'Reel, produced on the pipeline', project: 'rohit-khatri-ai-content-production' },
+  { id: 'travel', kind: 'tool', title: 'Travel-recap renderer', line: 'A renderer that turns a season of trips into a short film. Shown with example data.', src: '/media/lab/travel-recap.mp4', poster: '/media/lab/travel-recap.jpg', source: 'Tool output · example data' },
+  { id: 'carousel', kind: 'slides', title: 'Carousel engine', line: 'One prompt to a set of branded slides, reviewed before posting.', images: ['/img/lab/carousel-01.jpg', '/img/lab/carousel-02.jpg', '/img/lab/carousel-03.jpg', '/img/lab/carousel-06.jpg'], poster: '/img/lab/carousel-01.jpg', source: 'Published carousel slides', project: 'rohit-khatri-ai-content-production' },
+  { id: 'cad', kind: 'build', title: 'Claude-to-CAD bridge', line: 'An MCP server that lets an AI write real DXF drawings and round-trip them through CAD software.', images: ['/img/lab/cad-bridge.jpg'], poster: '/img/lab/cad-bridge.jpg', source: 'Prototype · illustration, not a screenshot', project: 'claude-to-cad-bridge' },
+];
 
 // The wall frames: a photograph is captioned as a photograph, a capture as a capture.
 export const gallery = [
-  { id: 'burj', src: '/img/work/burj.jpg', title: 'The tower', caption: 'Photograph, licensed stock.', kind: 'photo', tall: true },
-  { id: 'rohit-page', src: '/img/work/rohit-khatri-ai-page.jpg', title: 'The Rohit Khatri AI page', caption: 'Real reel and carousel covers from the page my content pipeline produces.', kind: 'capture', project: 'rohit-khatri-ai-content-production', tall: true },
-  { id: 'opus', src: '/img/work/opus-edge-home-full.jpg', title: 'Opus Edge preview store', caption: 'Capture of the preview store. Photos are stock; products, prices and reviews are samples.', kind: 'capture', project: 'opus-edge-brand-to-store-theme', tall: true },
-  { id: 'aipreneurs', src: '/img/work/aipreneurs-home-full.jpg', title: 'AiPreneurs School store', caption: 'Capture of the live store, theaipreneurs.school', kind: 'capture', project: 'aipreneurs-school-shopify-store', tall: true },
+  { id: 'burj', src: '/img/work/burj-dusk.jpg', frame: '/img/work/frame-burj.jpg', title: 'The tower', caption: 'Photograph, licensed stock.', kind: 'photo', tall: true },
+  { id: 'rohit-page', src: '/img/work/rohit-khatri-ai-page.jpg', frame: '/img/work/frame-rohit.jpg', title: 'The Rohit Khatri AI page', caption: 'Real reel and carousel covers from the page my content pipeline produces.', kind: 'capture', project: 'rohit-khatri-ai-content-production', tall: true },
+  { id: 'opus', src: '/img/work/opus-edge-home-full.jpg', frame: '/img/work/frame-opus.jpg', title: 'Opus Edge preview store', caption: 'Capture of the preview store. Photos are stock; products, prices and reviews are samples.', kind: 'capture', project: 'opus-edge-brand-to-store-theme', tall: true },
+  { id: 'aipreneurs', src: '/img/work/aipreneurs-home-full.jpg', frame: '/img/work/frame-aipreneurs.jpg', title: 'AiPreneurs School store', caption: 'Capture of the live store, theaipreneurs.school', kind: 'capture', project: 'aipreneurs-school-shopify-store', tall: true },
 ];
 
-export const audio = { music: '/media/room-jazz.mp3', chime: '/media/ps5-chime.mp3' };
+export const audio = { music: '/media/room-jazz.mp3' };
 
 export const contact = {
   headline: 'Tell me what you want built.',

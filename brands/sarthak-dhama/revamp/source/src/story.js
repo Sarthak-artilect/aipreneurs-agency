@@ -1,155 +1,102 @@
-// Story Time: the short film behind the coffee mug. A self-contained overlay with its own player.
-// Lazy: nothing is built or fetched until open() is first called. Only ./lib.js is imported from the site.
-// Media: /media/story/story-animatic.mp4 (animatic for now), story-poster.jpg, story.vtt. See clients/sarthak-dhama/story/.
+// Story Time: the silent animated short behind the coffee mug. No player chrome: the film opens out of the mug,
+// plays on its own, holds its last frame and returns you to the room. Esc, or the small Leave button, leaves early.
+// Lazy: nothing is built or fetched until open() is first called. Media and the written story come from data.js.
 import { el, html, reduce } from './lib.js';
+import { story } from './data.js';
 
-const MEDIA = '/media/story/';
-const TRANSCRIPT = [
-  'Meet Sarthak Dhama. An ambitious kid from Meerut, with one thing he could never switch off: curiosity.',
-  'School in Meerut, then college, then a first job as a customer experience analyst.',
-  "The team he joined wasn't a tech team, and a lot of its work was done by hand. So he learned the CRM, found its APIs, and built small ways to make the repetitive stuff easier, for himself, then for his teammates. That's when automation stopped being a task and became a habit.",
-  'He moved into the core product team, and the same question followed him to marketing, supply chain and sales: why does anyone have to do this by hand?',
-  'Then came 2025, and AI changed how he worked. Workflows became agents. Experiments became systems. And he wanted to help others build with it too.',
-  'Along the way he met Rohit Khatri, a mentor who opened doors. Together they started rohitkhatri.ai: an AI content channel with a highly automated pipeline. Voice, avatar and AI-assisted editing, with a person still calling every cut.',
-  "At Green Soul, he helped the customer experience team spend less time on repetitive work, with voice agents and chatbots. With a colleague in marketing, he built an AI assistant that helps the team think through decisions. It supports the judgement; it doesn't replace it.",
-  'The opportunities kept coming. A lawyer asked for help, so Sarthak built an ITR filing pilot, end to end. A LinkedIn conversation led to Artilect, an architecture studio: AI for their workflows, and a new website.',
-  'With Rohit, he built The AiPreneurs School from scratch. The store is live; the programme is still a pilot. And now, The AiPreneurs Agency: an upcoming effort to make the technical side easier for growing brands.',
-  "And that's where I am today. Still curious. Still hustling. Still figuring out how far this goes. I don't have the whole story yet, but I'm building it, one day at a time.",
-];
-
-const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
-const icon = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">${d}</svg>`;
-const I = {
-  play: icon('<path d="M8 5v14l11-7z"/>'),
-  pause: icon('<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'),
-  sound: icon('<path d="M4 9v6h4l5 4V5L8 9zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/>'),
-  muted: icon('<path d="M4 9v6h4l5 4V5L8 9zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/>'),
-  replay: icon('<path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>'),
-  close: icon('<path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L12 13.4l-6.3 6.3-1.4-1.4L10.6 12 4.3 5.7l1.4-1.4L12 10.6l6.3-6.3z"/>'),
-};
+const X = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L12 13.4l-6.3 6.3-1.4-1.4L10.6 12 4.3 5.7l1.4-1.4L12 10.6l6.3-6.3z"/></svg>';
 
 /**
- * buildStory({ onClose, onMedia }) → { open(), close(), isOpen() }
- * onMedia(true) when playback starts, onMedia(false) on pause, end and close (the room pauses its jazz on true).
+ * buildStory({ onClose, onMedia }) → { open(origin), close(), isOpen() }
+ * origin = { x, y } in screen px: the mug, where the picture irises out from.
+ * onMedia(true) while the film rolls, onMedia(false) when it stops (the room pauses its jazz on true).
  */
 export function buildStory({ onClose, onMedia } = {}) {
-  let root = null, video = null, ui = null, last = null, opened = false, ccOn = true, sync = () => {};
+  let root = null, video = null, exit = null, alt = null, opened = false, last = null, holdT = 0, hideT = 0;
   const media = (on) => { try { onMedia?.(on); } catch {} };
 
   function loadCSS() {
-    if ([...document.styleSheets].some((sh) => /story(\.|-)/.test(sh.href || ''))) return; // already on the page
-    if (import.meta.env) { import('./story.css').catch(() => {}); return; } // Vite (dev and build): split, loaded on demand
-    const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./story.css', import.meta.url).href; document.head.append(l); // plain module page
+    if ([...document.styleSheets].some((sh) => /story(\.|-)/.test(sh.href || ''))) return;
+    if (import.meta.env) { import('./story.css').catch(() => {}); return; }
+    const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./story.css', import.meta.url).href; document.head.append(l);
   }
   function build() {
     loadCSS();
     root = el('section', 'story' + (reduce ? ' still' : ''));
-    root.id = 'story'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Story Time'); root.hidden = true;
-    const back = el('div', 'back'); back.addEventListener('click', close);
-    const panel = el('div', 'sheet'); panel.tabIndex = -1;
+    root.id = 'story'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Story Time, a silent short film'); root.hidden = true;
 
-    const head = el('header', 'head');
-    const titles = el('div', 'titles');
-    titles.append(el('h2', 'title', 'Story Time'), el('p', 'sub', 'A short film about Sarthak Dhama'));
-    const tag = el('span', 'chip tag', 'Animatic · scratch voice, not Sarthak');
-    const x = html('button', 'x', I.close); x.type = 'button'; x.setAttribute('aria-label', 'Close Story Time'); x.addEventListener('click', close);
-    head.append(titles, tag, x);
-
-    const stage = el('div', 'stage');
-    video = el('video'); video.preload = 'none'; video.playsInline = true; video.setAttribute('playsinline', ''); video.poster = MEDIA + 'story-poster.jpg';
-    video.setAttribute('aria-label', 'Story Time, animatic with captions');
-    const src = el('source'); src.src = MEDIA + 'story-animatic.mp4'; src.type = 'video/mp4';
-    const track = el('track'); track.kind = 'captions'; track.src = MEDIA + 'story.vtt'; track.srclang = 'en'; track.label = 'English'; track.default = true;
-    video.append(src, track);
-    const big = html('button', 'big', I.play + '<span>Play</span>'); big.type = 'button'; big.setAttribute('aria-label', 'Play Story Time');
-    big.addEventListener('click', () => toggle());
-    stage.append(video, big);
-
-    const bar = el('div', 'controls');
-    const play = html('button', 'ctl play', I.play); play.type = 'button'; play.setAttribute('aria-label', 'Play'); play.addEventListener('click', () => toggle());
-    const mute = html('button', 'ctl mute', I.sound); mute.type = 'button'; mute.setAttribute('aria-label', 'Mute'); mute.setAttribute('aria-pressed', 'false');
-    mute.addEventListener('click', () => { video.muted = !video.muted; sync(); });
-    const seek = el('input', 'seek'); seek.type = 'range'; seek.min = 0; seek.max = 1000; seek.step = 1; seek.value = 0; seek.setAttribute('aria-label', 'Seek');
-    seek.addEventListener('input', () => { if (video.duration) video.currentTime = (seek.value / 1000) * video.duration; });
-    const time = el('span', 'time', '0:00 / 0:00');
-    const cc = html('button', 'ctl cc', '<b>CC</b>'); cc.type = 'button'; cc.setAttribute('aria-label', 'Captions'); cc.setAttribute('aria-pressed', 'true');
-    cc.addEventListener('click', () => { ccOn = !ccOn; applyCC(); });
-    const replay = html('button', 'ctl replay', I.replay); replay.type = 'button'; replay.setAttribute('aria-label', 'Replay from the start');
-    replay.addEventListener('click', () => { video.currentTime = 0; video.play().catch(() => {}); });
-    bar.append(play, mute, seek, time, cc, replay);
-
-    const details = el('details', 'transcript');
-    details.append(el('summary', '', 'Transcript'));
-    const body = el('div', 'tbody');
-    body.append(el('p', 'note', 'Third-person opening, first-person close. The voice in the animatic is a scratch computer voice, not Sarthak.'));
-    TRANSCRIPT.forEach((t) => body.append(el('p', '', t)));
-    details.append(body);
-
-    panel.append(head, stage, bar, details);
-    root.append(back, panel);
-    document.body.append(root);
-    ui = { panel, big, play, mute, seek, time, cc, x };
-
-    // Player state → controls
-    sync = () => {
-      const playing = !video.paused && !video.ended;
-      play.innerHTML = playing ? I.pause : I.play; play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      root.classList.toggle('playing', playing); root.classList.toggle('started', video.currentTime > 0 || playing);
-      mute.innerHTML = video.muted ? I.muted : I.sound; mute.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute'); mute.setAttribute('aria-pressed', String(video.muted));
-    };
-    video.addEventListener('play', () => { sync(); media(true); });
-    video.addEventListener('pause', () => { sync(); media(false); });
-    video.addEventListener('ended', () => { sync(); root.classList.add('ended'); media(false); });
-    video.addEventListener('volumechange', sync);
-    video.addEventListener('timeupdate', () => { if (video.duration) seek.value = Math.round((video.currentTime / video.duration) * 1000); time.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`; });
-    video.addEventListener('loadedmetadata', () => { time.textContent = `0:00 / ${fmt(video.duration)}`; applyCC(); });
+    video = el('video'); video.muted = true; video.defaultMuted = true; video.playsInline = true; video.preload = 'none'; video.poster = story.poster;
+    video.setAttribute('playsinline', ''); video.setAttribute('muted', ''); video.disablePictureInPicture = true; video.disableRemotePlayback = true;
+    video.setAttribute('aria-label', 'Story Time, a silent animated film about Sarthak Dhama');
+    const s1 = el('source'); s1.src = story.src; s1.type = 'video/mp4'; s1.media = '(min-width: 900px)';
+    const s2 = el('source'); s2.src = story.src720; s2.type = 'video/mp4';
+    video.append(s1, s2);
+    s2.addEventListener('error', () => root.classList.add('failed')); // with <source> children the failure lands on the last source
+    video.addEventListener('playing', () => { root.classList.add('rolling'); root.classList.remove('blocked', 'paused'); media(true); });
+    video.addEventListener('pause', () => { if (!video.ended) { root.classList.add('paused'); media(false); } });
+    video.addEventListener('ended', () => { root.classList.add('held'); media(false); clearTimeout(holdT); holdT = setTimeout(() => close(), 1700); });
     video.addEventListener('error', () => { root.classList.add('failed'); });
-    video.textTracks?.addEventListener?.('addtrack', applyCC);
-    sync();
-  }
+    // A click on the picture rests it or lets it go on. No buttons for that; it is the one gesture a film needs.
+    video.addEventListener('click', () => { if (video.ended) return; if (video.paused) video.play().catch(() => {}); else video.pause(); });
 
-  function applyCC() {
-    const t = video?.textTracks?.[0]; if (t) t.mode = ccOn ? 'showing' : 'hidden';
-    root.classList.toggle('cc-off', !ccOn); ui.cc.setAttribute('aria-pressed', String(ccOn));
-  }
-  function toggle() {
-    if (video.paused || video.ended) { root.classList.remove('ended'); video.play().catch(() => { root.classList.add('blocked'); }); }
-    else video.pause();
-  }
+    const tap = el('button', 'tap', 'Tap to begin'); tap.type = 'button'; tap.onclick = () => video.play().catch(() => {}); // only if autoplay was refused
+    exit = html('button', 'exit', X + '<span>Leave</span>'); exit.type = 'button'; exit.setAttribute('aria-label', 'Leave Story Time'); exit.onclick = () => close();
 
-  // Keyboard: Esc closes (and goes no further, so the room does not also step back); Tab stays inside.
+    // Reduced motion, or no video: the film waits, and the written story is a click away.
+    alt = el('div', 'alt');
+    alt.append(el('p', 'lead', 'Story Time is a silent animated short. Your system asks for less motion, so it waits for you.'));
+    const play = el('button', 'btn', 'Play the film'); play.type = 'button'; play.onclick = () => { root.classList.remove('still'); video.play().catch(() => root.classList.add('blocked')); };
+    const read = el('details', 'read'); read.append(el('summary', '', 'Read the story instead'));
+    story.transcript.forEach((t) => read.append(el('p', '', t)));
+    alt.append(play, read);
+
+    const sr = el('p', 'srtext'); sr.id = 'story-sr'; sr.textContent = story.transcript.join(' ');
+    root.setAttribute('aria-describedby', 'story-sr');
+    root.append(video, tap, exit, alt, sr);
+    document.body.append(root);
+    root.addEventListener('pointermove', wake); root.addEventListener('pointerdown', wake);
+  }
+  function wake() { if (!root) return; root.classList.add('awake'); clearTimeout(hideT); hideT = setTimeout(() => root.classList.remove('awake'), 2600); }
   function onKey(e) {
     if (!opened) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); close(); return; }
     if (e.key === 'Tab') {
-      const f = [...root.querySelectorAll('button, input, summary, [tabindex="0"]')].filter((n) => !n.disabled && n.offsetParent !== null);
-      if (!f.length) return;
+      const f = [...root.querySelectorAll('button, summary')].filter((n) => n.offsetParent !== null || n === exit);
       const first = f[0], lastEl = f[f.length - 1];
       if (e.shiftKey && (document.activeElement === first || !root.contains(document.activeElement))) { e.preventDefault(); lastEl.focus(); }
       else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+      wake();
     }
+    if (e.key === ' ' && document.activeElement === exit) return; // Space on the button activates it
+    if (e.key === ' ' || e.key.toLowerCase() === 'k') { e.preventDefault(); video.click(); }
   }
-  function onFocus(e) { if (opened && root && !root.contains(e.target)) ui.big.focus(); }
 
-  function open() {
+  function open(origin) {
     if (opened) return;
     if (!root) build();
     opened = true; last = document.activeElement;
+    const x = origin?.x ?? innerWidth / 2, y = origin?.y ?? innerHeight / 2;
+    root.style.setProperty('--ox', Math.round(x) + 'px'); root.style.setProperty('--oy', Math.round(y) + 'px');
+    root.classList.remove('held', 'rolling', 'paused', 'blocked', 'failed', 'on');
     root.hidden = false; document.body.classList.add('story-open');
-    requestAnimationFrame(() => root.classList.add('on'));
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('on')));
     document.addEventListener('keydown', onKey, true);
-    document.addEventListener('focusin', onFocus);
-    (ui.big.offsetParent ? ui.big : ui.sheet).focus({ preventScroll: true });
+    wake();
+    video.preload = 'auto';
+    try { video.load(); } catch {}
+    try { video.currentTime = 0; } catch {}
+    video.muted = true;
+    if (!reduce) { const p = video.play(); if (p?.catch) p.catch(() => root.classList.add('blocked')); }
+    setTimeout(() => (reduce ? alt.querySelector('.btn') : exit).focus({ preventScroll: true }), 90);
   }
   function close() {
     if (!opened) return;
-    opened = false;
+    opened = false; clearTimeout(holdT);
     try { video.pause(); } catch {}
     document.removeEventListener('keydown', onKey, true);
-    document.removeEventListener('focusin', onFocus);
     root.classList.remove('on'); document.body.classList.remove('story-open');
-    const hide = () => { if (!opened) root.hidden = true; };
-    if (reduce) hide(); else setTimeout(hide, 260);
+    const hide = () => { if (!opened) { root.hidden = true; root.classList.remove('held', 'rolling', 'paused'); } };
+    if (reduce) hide(); else setTimeout(hide, 560);
     media(false);
     if (last && typeof last.focus === 'function' && document.contains(last)) last.focus({ preventScroll: true });
     last = null;

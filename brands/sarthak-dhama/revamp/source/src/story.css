@@ -1,67 +1,46 @@
-/* Story Time: the film overlay behind the coffee mug. Tokens come from styles.css (--display, --ui, --lamp, --ink, --rim, --lens); fallbacks here. */
-.story { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; color: var(--ink, #f4efe6); font-family: var(--ui, system-ui, sans-serif); opacity: 0; transition: opacity .25s; }
+/* Story Time: the film irises out of the mug and fills the screen. No player chrome; one small Leave button that
+   only shows itself when the pointer moves. Tokens come from styles.css (--display, --ui, --lamp, --ink, --ease). */
+.story { position: fixed; inset: 0; z-index: 60; background: #0b0a0f; color: var(--ink, #f4efe6); font-family: var(--ui, system-ui, sans-serif);
+  opacity: 0; clip-path: circle(0px at var(--ox, 50%) var(--oy, 50%));
+  transition: clip-path .95s cubic-bezier(.22, 1, .36, 1), opacity .45s; }
 .story[hidden] { display: none; }
-.story.on { opacity: 1; }
-.story .back { position: absolute; inset: 0; background: rgb(14 11 18 / .78); backdrop-filter: var(--lens, blur(22px) saturate(1.6)); }
-.story .sheet { position: relative; width: min(94vw, 1080px); max-height: calc(100dvh - 24px); overflow: auto; border-radius: 22px; background: #17131c; box-shadow: var(--rim, inset 0 0 0 1px rgb(255 255 255 / .09)), 0 50px 120px rgb(0 0 0 / .7); scale: .97; translate: 0 8px; transition: scale .35s var(--ease, ease), translate .35s var(--ease, ease); scrollbar-width: thin; }
-.story.on .sheet { scale: 1; translate: 0 0; }
-.story .sheet:focus { outline: 0; }
+.story.on { opacity: 1; clip-path: circle(165vmax at var(--ox, 50%) var(--oy, 50%)); }
+/* The steam: a warm bloom that opens with the picture and fades as the film settles. */
+.story::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(55vmax 55vmax at var(--ox, 50%) var(--oy, 50%), rgb(255 232 200 / .92), rgb(255 232 200 / .35) 35%, transparent 70%); opacity: 1; transition: opacity 1.6s .25s; }
+.story.on::before { opacity: 0; }
+.story video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b0a0f; display: block; cursor: default; transition: filter 1.4s; }
+.story.held video { filter: brightness(.7); }
+.story.paused:not(.held) video { filter: brightness(.6); }
 
-.story .head { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 12px; }
-.story .titles { flex: 1; min-width: 0; }
-.story .title { margin: 0; font: 800 clamp(22px, 2.4vw, 30px)/1.1 var(--display, 'Manrope', system-ui, sans-serif); letter-spacing: -.02em; }
-.story .sub { margin: 4px 0 0; color: #b8b3aa; font-size: 14px; }
-.story .tag { align-self: center; color: #ffcf85; background: rgb(255 179 64 / .14); white-space: nowrap; }
-.story .x { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); box-shadow: var(--rim, inset 0 0 0 1px rgb(255 255 255 / .09)); color: var(--ink, #f4efe6); }
-.story .x:hover { background: rgb(255 255 255 / .2); }
+.story .exit { position: absolute; z-index: 3; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); height: 40px; padding: 0 14px 0 11px; border-radius: 99px; display: inline-flex; align-items: center; gap: 8px;
+  background: rgb(20 18 28 / .55); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); color: var(--ink, #f4efe6); font: 700 12px/1 var(--display, 'Manrope', system-ui, sans-serif); letter-spacing: .06em; text-transform: uppercase;
+  opacity: 0; translate: 0 -4px; transition: opacity .35s, translate .35s, background .15s; }
+.story.awake .exit, .story.paused .exit, .story.held .exit, .story.blocked .exit, .story.still .exit, .story.failed .exit, .story .exit:focus-visible { opacity: 1; translate: 0 0; }
+.story .exit:hover { background: rgb(20 18 28 / .8); }
+.story .exit:focus-visible { outline: 3px solid var(--lamp, #ffd9a8); outline-offset: 2px; }
 
-.story .stage { position: relative; aspect-ratio: 16 / 9; background: #0e0b12; overflow: hidden; }
-.story video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0e0b12; }
-.story video::cue { font: 600 clamp(14px, 1.9vw, 22px)/1.35 var(--display, 'Manrope', system-ui, sans-serif); color: #f4efe6; background: rgb(12 10 16 / .82); }
-.story .big { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px 0 20px; border-radius: 99px; background: var(--lamp, #ffd9a8); color: #1c1a2b; font: 800 17px/1 var(--display, 'Manrope', system-ui, sans-serif); box-shadow: 0 12px 40px rgb(0 0 0 / .5); transition: scale .15s var(--ease, ease), opacity .2s; }
-.story .big:hover { scale: 1.04; } .story .big:active { scale: .97; }
-.story.playing .big { opacity: 0; pointer-events: none; }
-.story.ended .big span::after, .story.blocked .big span::after { content: ' again'; }
-.story.failed .stage::after { content: 'The film could not load. The transcript below has the whole story.'; position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 10px 14px; border-radius: 12px; background: rgb(12 10 16 / .85); font-size: 14px; text-align: center; }
+/* If a browser refuses even a muted autoplay, one quiet line in the middle, and a tap starts it. */
+.story .tap { display: none; position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; padding: 14px 26px; border-radius: 99px; background: rgb(20 18 28 / .6); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); color: var(--ink, #f4efe6); font: 700 15px/1 var(--display, 'Manrope', system-ui, sans-serif); }
+.story.blocked:not(.still) .tap { display: block; }
 
-.story .controls { display: flex; align-items: center; gap: 6px; padding: 10px 12px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-.story .ctl { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink, #f4efe6); background: rgb(255 255 255 / .08); box-shadow: var(--rim, inset 0 0 0 1px rgb(255 255 255 / .09)); transition: background .15s; }
-.story .ctl:hover { background: rgb(255 255 255 / .16); }
-.story .ctl.play { background: var(--lamp, #ffd9a8); color: #1c1a2b; }
-.story .ctl.play:hover { background: #ffe3bd; }
-.story .ctl b { font: 800 13px/1 var(--display, 'Manrope', system-ui, sans-serif); letter-spacing: .04em; }
-.story .ctl[aria-pressed="false"].cc { color: #8d887f; } .story .ctl[aria-pressed="false"].cc b { text-decoration: line-through; }
-.story .time { flex: none; min-width: 7.5ch; text-align: center; font: 600 13px/1 var(--display, 'Manrope', system-ui, sans-serif); color: #b8b3aa; font-variant-numeric: tabular-nums; }
-.story .seek { flex: 1; min-width: 60px; height: 44px; margin: 0 4px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
-.story .seek::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: rgb(255 255 255 / .14); }
-.story .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--lamp, #ffd9a8); box-shadow: 0 2px 8px rgb(0 0 0 / .4); }
-.story .seek::-moz-range-track { height: 6px; border-radius: 99px; background: rgb(255 255 255 / .14); }
-.story .seek::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--lamp, #ffd9a8); }
-.story :is(button, input, summary):focus-visible { outline: 3px solid var(--lamp, #ffd9a8); outline-offset: 2px; }
+/* Reduced motion or a failed load: the poster stays, and the film is one click away, with the written story. */
+.story .alt { display: none; }
+.story.still .alt, .story.failed .alt { display: grid; position: absolute; z-index: 3; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); translate: -50% 0; width: min(92vw, 560px); gap: 12px; padding: 18px 20px; border-radius: 18px; background: rgb(14 12 18 / .86); backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
+.story.failed .alt .btn { display: none; }
+.story.failed .alt .lead::after { content: ' The film could not load; the written story is below.'; }
+.story .alt .lead { margin: 0; font-size: 14px; color: #d9d4ca; }
+.story .alt .btn { justify-self: start; }
+.story .read summary { cursor: pointer; font: 700 13px var(--display, 'Manrope', system-ui, sans-serif); color: var(--lamp, #ffd9a8); min-height: 32px; display: flex; align-items: center; }
+.story .read p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #e8e4dc; }
+.story .read[open] { max-height: 42vh; overflow: auto; }
+.story .srtext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+.story.failed video { opacity: .5; }
 
-.story .transcript { margin: 0 20px 18px; border-radius: 14px; background: rgb(255 255 255 / .05); box-shadow: var(--rim, inset 0 0 0 1px rgb(255 255 255 / .09)); }
-.story .transcript summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font: 700 14px/1 var(--display, 'Manrope', system-ui, sans-serif); }
-.story .transcript summary::-webkit-details-marker { display: none; }
-.story .transcript summary::before { content: '▸'; color: var(--lamp, #ffd9a8); transition: rotate .2s; }
-.story .transcript[open] summary::before { rotate: 90deg; }
-.story .tbody { padding: 0 16px 14px; font-size: 15px; line-height: 1.55; color: #e8e4dc; }
-.story .tbody p { margin: 0 0 10px; }
-.story .tbody .note { color: #a59db0; font-size: 13px; }
+/* Phones: the film fills the width; keep contain so nothing is cropped off a 9:16 screen. */
+@media (max-width: 760px) { .story .exit span { display: none; } .story .exit { width: 40px; padding: 0; justify-content: center; } }
 
-/* Phones: full-bleed sheet, safe areas, 44 px targets. Fits 390 and 320 wide. */
-@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
-  .story .sheet { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top); display: flex; flex-direction: column; }
-  .story .head { padding: 12px 12px 10px; flex-wrap: wrap; }
-  .story .titles { flex-basis: calc(100% - 56px); }
-  .story .tag { order: 3; font-size: 12px; padding: 6px 10px; white-space: normal; }
-  .story .stage { flex: none; }
-  .story .controls { gap: 4px; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); }
-  .story .time { min-width: 0; font-size: 12px; }
-  .story .transcript { margin: 0 12px calc(14px + env(safe-area-inset-bottom)); }
-}
-@media (max-width: 359px) { .story .time { display: none; } .story .sub { display: none; } }
-
-/* Reduced motion: no transitions, no scale. */
-.story.still, .story.still .sheet, .story.still .big, .story.still .ctl { transition: none !important; }
-.story.still .sheet { scale: 1; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .story, .story .sheet, .story .big, .story .ctl, .story .transcript summary::before { transition: none !important; } }
+/* Reduced motion: no iris, no bloom. */
+.story.still, .story.still::before, .story.still video { transition: none !important; }
+.story.still { clip-path: none; }
+.story.still::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .story, .story::before, .story video, .story .exit { transition: none !important; } .story { clip-path: none; } .story::before { opacity: 0; } }
