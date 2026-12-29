@@ -4,7 +4,7 @@ import { sceneFor } from './scene.js';
 import { $, el, html, reduce, coarse, narrow, ease, clamp, quadMatrix } from './lib.js';
 import { gallery, board, projectBySlug, film } from './data.js';
 
-const room = $('room'), sceneEl = $('scene'), art = $('art');
+const room = $('room'), sceneEl = $('scene'), art = $('art'), artNight = $('artNight');
 let S = sceneFor(narrow());
 export const current = () => S;
 export const door = (id) => S.doors.find((d) => d.id === id);
@@ -85,7 +85,7 @@ const pointers = new Map();
 let pinch = null, moved = 0, downDoor = null;
 const busy = () => document.body.classList.contains('open') || room.classList.contains('film');
 room.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.cap, .zoomer, .corner, .esc, .music, .tvface button')) return; // real controls: let them click
+  if (e.target.closest('.cap, .zoomer, .corner, .esc, .music, .tvface button, button.switch')) return; // real controls: let them click
   downDoor = e.target.closest('button.door'); moved = 0;
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
   room.setPointerCapture?.(e.pointerId);
@@ -133,7 +133,7 @@ $('zout').onclick = () => zoomBy(1 / 1.5);
 /** Click a door: fly to it, then open what is behind it. */
 export async function enter(d, instant) {
   if (!d) return;
-  await frameBox(d.box, d.fit, instant ? 0 : 650);
+  if (!d.still) await frameBox(d.box, d.fit, instant ? 0 : 650); // a still door (the lamp) acts in place: no camera move
   onOpen(d.to, d);
 }
 
@@ -159,6 +159,12 @@ function build() {
     b.append(el('span', 'tag', d.label));
     dl.append(b);
   }
+  if (S.lightSwitch) { // the wall switch: a real control on the wall, the same plate in both lighting states
+    const sw = el('button', 'switch'); sw.type = 'button'; sw.id = 'lightSwitch'; Object.assign(sw.style, pct(...S.lightSwitch));
+    sw.innerHTML = '<i class="plate"><i class="rocker"></i><i class="dot"></i></i><span class="tag"></span>';
+    sw.onclick = (e) => { e.stopPropagation(); toggleLights(); };
+    dl.append(sw); syncSwitch();
+  }
   for (const f of S.frames) {
     const g = gallery.find((x) => x.id === f.gallery); if (!g) continue;
     const img = el('img'); img.src = g.frame || g.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
@@ -171,10 +177,18 @@ function build() {
     fl.append(quadBox(q, 'pinned', note));
   });
   // Idle life: the character breathing and blinking (cut-outs over the painting), steam off the mug, a sheen on the monitor.
-  if (S.character?.src) { const b = el('div', 'breath'); Object.assign(b.style, pct(...S.character.box)); const im = el('img'); im.src = S.character.src; im.alt = ''; im.decoding = 'async'; b.append(im); ll.append(b); }
+  if (S.character?.src) {
+    const b = el('div', 'breath'); Object.assign(b.style, pct(...S.character.box));
+    const im = el('img'); im.src = S.character.src; im.alt = ''; im.decoding = 'async'; b.append(im);
+    if (S.night?.character) { const nm = el('img', 'night'); nm.src = S.night.character; nm.alt = ''; nm.decoding = 'async'; b.append(nm); } // the same cut-out, lit for the dark room: same box, same breath
+    ll.append(b);
+  }
   if (S.eyes?.src) { const b = el('div', 'blink'); Object.assign(b.style, pct(...S.eyes.box)); const im = el('img'); im.src = S.eyes.src; im.alt = ''; im.decoding = 'async'; b.append(im); ll.append(b); }
   if (S.steam) { const s = el('div', 'steam'); Object.assign(s.style, pct(...S.steam)); s.append(el('i'), el('i'), el('i')); ll.append(s); }
   if (S.monitor?.quad) ll.append(quadBox(S.monitor.quad, 'glow', el('i')));
+  // In the dark the screens are the light: a soft screen-light on the monitor face and the laptop face (same quads as the doors; nothing in the painting moves).
+  if (S.monitor?.quad) ll.append(quadBox(S.monitor.quad, 'lit monitorlit', el('i')));
+  const lap = S.doors.find((d) => d.id === 'laptop'); if (lap?.quad) ll.append(quadBox(lap.quad, 'lit laptoplit', el('i')));
   buildTv();
 }
 
@@ -186,8 +200,7 @@ export const tvOn = () => room.classList.contains('film');
 function buildTv() {
   if (!S.tv) return;
   const face = el('div', 'tvface');
-  tvIdle = el('video'); tvIdle.className = 'idle'; tvIdle.muted = true; tvIdle.defaultMuted = true; tvIdle.loop = true; tvIdle.playsInline = true; tvIdle.preload = 'none';
-  tvIdle.poster = film.idlePoster; tvIdle.setAttribute('aria-hidden', 'true'); tvIdle.setAttribute('playsinline', ''); tvIdle.setAttribute('muted', '');
+  tvIdle = el('canvas'); tvIdle.className = 'idle'; tvIdle.width = 384; tvIdle.height = 216; tvIdle.setAttribute('aria-hidden', 'true');
   tvFilm = el('video'); tvFilm.className = 'film'; tvFilm.muted = true; tvFilm.defaultMuted = true; tvFilm.playsInline = true; tvFilm.preload = 'none'; tvFilm.poster = film.poster;
   tvFilm.setAttribute('aria-label', film.title + ', a silent film'); tvFilm.setAttribute('playsinline', ''); tvFilm.setAttribute('muted', ''); tvFilm.disablePictureInPicture = true;
   const s1 = el('source'); s1.src = film.src; s1.type = 'video/mp4'; s1.media = '(min-width: 900px)';
@@ -203,15 +216,48 @@ function buildTv() {
   tvFilm.addEventListener('ended', () => { room.classList.add('held'); clearTimeout(holdTimer); holdTimer = setTimeout(() => tvHooks.onEnd(), 1400); });
   tvFilm.addEventListener('playing', () => { room.classList.add('rolling'); room.classList.remove('blocked'); });
   tvFilm.addEventListener('error', () => room.classList.add('tvfailed'));
-  // The idle loop starts once the page is calm; never with reduced motion.
-  if (!reduce) {
-    const go = () => { tvIdle.src = film.idle; tvIdle.play().catch(() => {}); };
-    if (document.readyState === 'complete') setTimeout(go, 900); else addEventListener('load', () => setTimeout(go, 900), { once: true });
-  }
+  // At rest the TV shows an ambient picture drawn here (no recording, no text): slow colour fields, like a screensaver. One still frame on reduced motion.
+  ambient.start(tvIdle);
 }
+// ----- The ambient screen: four soft colour fields drifting over a dark panel, in the same cool palette the dark room's TV glow is painted with. -----
+const ambient = (() => {
+  let cv = null, ctx = null, raf = 0, t0 = 0, last = 0;
+  const fields = [
+    { c: [86, 112, 190], r: .62, ax: .34, ay: .22, fx: .11, fy: .16, px: 0.0 },
+    { c: [54, 150, 170], r: .52, ax: .30, ay: .26, fx: .08, fy: .13, px: 2.1 },
+    { c: [168, 118, 96], r: .40, ax: .28, ay: .20, fx: .13, fy: .09, px: 4.0 },
+    { c: [120, 90, 172], r: .46, ax: .36, ay: .24, fx: .06, fy: .11, px: 1.3 },
+  ];
+  function frame(now) {
+    if (!ctx) return;
+    const t = (now - t0) / 1000, W = cv.width, H = cv.height;
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#07080d'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const f of fields) {
+      const x = W * (.5 + f.ax * Math.sin(t * f.fx + f.px)), y = H * (.5 + f.ay * Math.cos(t * f.fy + f.px * .7)), r = H * f.r * (1 + .08 * Math.sin(t * .07 + f.px));
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${f.c[0]},${f.c[1]},${f.c[2]},.34)`); g.addColorStop(.55, `rgba(${f.c[0]},${f.c[1]},${f.c[2]},.10)`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    const v = ctx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  }
+  function loop(now) {
+    raf = 0;
+    if (!cv || document.hidden || room.classList.contains('film')) return;
+    if (now - last > 40) { last = now; frame(now); }
+    raf = requestAnimationFrame(loop);
+  }
+  const resume = () => { if (cv && !raf && !reduce) raf = requestAnimationFrame(loop); };
+  addEventListener('visibilitychange', resume);
+  return {
+    start(c) { cv = c; ctx = c.getContext('2d'); t0 = performance.now() - 20000; frame(performance.now()); if (!reduce) resume(); },
+    resume,
+  };
+})();
 function startFilm() {
   room.classList.add('film'); room.classList.remove('held', 'rolling', 'blocked');
-  tvIdle?.pause();
   try { tvFilm.load(); } catch {}
   tvFilm.currentTime = 0; tvFilm.muted = true;
   const p = tvFilm.play(); if (p?.catch) p.catch(() => room.classList.add('blocked'));
@@ -221,24 +267,52 @@ function startFilm() {
 export function playTv() {
   if (!tv) return;
   room.classList.add('film');
-  if (reduce) { room.classList.add('blocked'); tvIdle?.pause(); tv.querySelector('.tvplay')?.focus({ preventScroll: true }); return; } // a plain Play on the screen, no autoplay
+  if (reduce) { room.classList.add('blocked'); tv.querySelector('.tvplay')?.focus({ preventScroll: true }); return; } // a plain Play on the screen, no autoplay
   startFilm();
 }
 export function stopTv() {
   clearTimeout(holdTimer);
   room.classList.remove('film', 'held', 'rolling', 'blocked');
   if (tvFilm) { try { tvFilm.pause(); } catch {} }
-  if (tvIdle && !reduce) tvIdle.play().catch(() => {});
+  ambient.resume();
 }
+
+// ----- The lights: one painting, two lighting states. The dark state is the same picture under a different light map (never a new image), so every edge stays where it is. -----
+const LIGHTS_KEY = 'sd-lights';
+export const lightsOff = () => room.classList.contains('dark');
+function syncSwitch() {
+  const sw = $('lightSwitch'); if (!sw) return;
+  const off = lightsOff();
+  sw.setAttribute('aria-pressed', off ? 'true' : 'false'); sw.setAttribute('aria-label', off ? 'Lights: off. Turn the lights on' : 'Lights: on. Turn the lights off');
+  sw.querySelector('.tag').textContent = off ? 'Lights on' : 'Lights off';
+  document.querySelectorAll('#doors .door.lamp').forEach((b) => { b.setAttribute('aria-label', off ? 'Desk lamp: turn the lights on' : 'Desk lamp: turn the lights off'); const t = b.querySelector('.tag'); if (t) t.textContent = off ? 'Lights on' : 'Lights off'; });
+}
+function loadNight() { if (!S.night || artNight.dataset.for === S.id) return; artNight.dataset.for = S.id; artNight.src = S.night.src.main; artNight.srcset = S.night.src.srcset || ''; artNight.sizes = '100vw'; }
+export function setLights(off, silent) {
+  if (off) loadNight();
+  if (silent) room.classList.add('nofade');
+  room.classList.toggle('dark', !!off); document.body.classList.toggle('dark', !!off);
+  if (silent) requestAnimationFrame(() => room.classList.remove('nofade'));
+  try { sessionStorage.setItem(LIGHTS_KEY, off ? 'off' : 'on'); } catch {}
+  syncSwitch();
+}
+export function toggleLights() { setLights(!lightsOff()); }
 
 // ----- Scene switching (desktop painting ↔ phone painting) -----
 function setArt() {
   art.src = S.src.main; art.srcset = S.src.srcset || ''; art.width = S.W; art.height = S.H; art.alt = S.alt;
+  artNight.removeAttribute('src'); artNight.removeAttribute('srcset'); delete artNight.dataset.for; artNight.width = S.W; artNight.height = S.H;
+  if (lightsOff()) loadNight();
 }
 function switchScene(next) { S = next; setArt(); build(); layout(false); if (geoOn) geo(true); }
 
 export function init() {
+  let off = false; try { off = sessionStorage.getItem(LIGHTS_KEY) === 'off'; } catch {}
+  if (off) setLights(true, true);
   setArt(); build(); layout(false);
+  // The dark painting is fetched once the page is calm, so the first switch is a fade and not a wait.
+  const warm = () => setTimeout(loadNight, 1500);
+  if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
   addEventListener('resize', () => { const n = sceneFor(narrow()); if (n !== S) switchScene(n); else layout(true); });
   // The caption's "how" line depends on the pointer.
   const touch = coarse && !matchMedia('(hover:hover)').matches;
@@ -250,7 +324,7 @@ export function init() {
 /** A single, gentle pass of light over the objects you can open: each one lights up once, with its label, in reading order. Never again after that, never on reduced motion. */
 function glint() {
   if (state.touched || busy() || reduce) return;
-  const order = ['monitor', 'phone', 'pegboard', 'frames', 'laptop', 'me', 'frame4', 'mug', 'tv', 'notebooks'].filter((id) => door(id)); // neighbours never light together
+  const order = ['monitor', 'phone', 'pegboard', 'frames', 'laptop', 'me', 'frame4', 'mug', 'tv', 'lamp', 'notebooks'].filter((id) => door(id)); // neighbours never light together
   order.forEach((id, i) => setTimeout(() => {
     if (state.touched || busy() || state.z > 1.05) return;
     const b = $('doors').querySelector('.door.' + id); if (!b) return;
@@ -290,6 +364,7 @@ export function geo(on = true) {
   S.pins.forEach((q, i) => poly(q, '#ff5', 'pin' + i));
   if (S.tv) poly(S.tv.quad, '#f55', 'tv');
   if (S.character) box(S.character.box, '#fa5', 'character');
+  if (S.lightSwitch) box(S.lightSwitch, '#8f8', 'switch');
   if (S.steam) box(S.steam, '#fff', 'steam');
   add('line', { x1: S.focus.x - fs * 2, y1: S.focus.y, x2: S.focus.x + fs * 2, y2: S.focus.y, stroke: '#fff', 'stroke-width': sw });
   add('line', { x1: S.focus.x, y1: S.focus.y - fs * 2, x2: S.focus.x, y2: S.focus.y + fs * 2, stroke: '#fff', 'stroke-width': sw });

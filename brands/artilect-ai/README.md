@@ -8,7 +8,7 @@
 | Official website | [artilect.ai](https://artilect.ai) ✅ |
 | Relationship with the agency | Internal: Artilect AI (artilect.ai), separate from Artilect Designs |
 | What they sell (card) | AI consultancy and technology for retail and construction (Smart Vision, AI tools for project management, Futuristic Design and Innovation Lab), plus seven Technology & AI Services from the Playbook: content, websites, customer support, custom tools, data, documents, process automation |
-| Revamp preview | missing (local build only) |
+| Revamp preview | [artilect-ai-revamp.vercel.app](https://artilect-ai-revamp.vercel.app) ✅ |
 | Current status | V1 corrected review build on https://artilect-ai-revamp.vercel.app (noindex, 2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look |
 | Code (local folder · repo) | `../../../artilect-ai-revamp/` · local git repo, no remote · last commit 2026-12-29 |
 
@@ -52,7 +52,6 @@
 - website audit report
 - pitch deck
 - outreach kit
-- deployed preview link
 - 1-on-1 plan (who buys, why the preview does not sell, what must change)
 
 ## Next recommended action

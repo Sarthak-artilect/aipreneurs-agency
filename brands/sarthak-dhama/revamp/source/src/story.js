@@ -13,6 +13,7 @@ const X = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fi
  */
 export function buildStory({ onClose, onMedia } = {}) {
   let root = null, video = null, exit = null, alt = null, opened = false, last = null, holdT = 0, hideT = 0;
+  let subs = null, cues = [], cueI = -1, subsLoaded = false; // narrative subtitles (WebVTT), drawn by us: no native track UI
   const media = (on) => { try { onMedia?.(on); } catch {} };
 
   function loadCSS() {
@@ -52,9 +53,35 @@ export function buildStory({ onClose, onMedia } = {}) {
 
     const sr = el('p', 'srtext'); sr.id = 'story-sr'; sr.textContent = story.transcript.join(' ');
     root.setAttribute('aria-describedby', 'story-sr');
-    root.append(video, tap, exit, alt, sr);
+    subs = el('div', 'subs'); subs.setAttribute('aria-live', 'off'); subs.append(el('span'));
+    root.append(video, tap, exit, alt, sr, subs);
+    video.addEventListener('timeupdate', showCue); video.addEventListener('seeked', showCue);
+    if (story.subtitles) loadSubs(story.subtitles);
     document.body.append(root);
     root.addEventListener('pointermove', wake); root.addEventListener('pointerdown', wake);
+  }
+  // ----- Subtitles: a WebVTT file, parsed here and shown as two quiet lines that fade in and out -----
+  function parseVTT(text) {
+    const t = (v) => v.trim().split(':').reduce((a, b) => a * 60 + parseFloat(b), 0);
+    const out = []; const blocks = text.replace(/\r/g, '').split(/\n\n+/);
+    for (const b of blocks) {
+      const lines = b.split('\n').filter(Boolean); const i = lines.findIndex((l) => l.includes('-->')); if (i < 0) continue;
+      const [a, z] = lines[i].split('-->'); const body = lines.slice(i + 1).join('\n').replace(/<[^>]+>/g, '').trim();
+      if (body) out.push({ start: t(a), end: t(z.split(' ')[0] || z), text: body });
+    }
+    return out.sort((x, y) => x.start - y.start);
+  }
+  function loadSubs(url) {
+    fetch(url).then((r) => (r.ok ? r.text() : '')).then((txt) => { cues = txt ? parseVTT(txt) : []; subsLoaded = cues.length > 0; root.classList.toggle('subtitled', subsLoaded); showCue(); }).catch(() => {});
+  }
+  function showCue() {
+    if (!subsLoaded || !video) return;
+    const t = video.currentTime; let i = cues.findIndex((c) => t >= c.start && t < c.end);
+    if (i === cueI) return; cueI = i;
+    const span = subs.firstChild;
+    if (i < 0) { subs.classList.remove('on'); return; }
+    span.innerHTML = cues[i].text.split('\n').slice(0, 2).map((l) => l.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))).join('<br>');
+    subs.classList.add('on');
   }
   function wake() { if (!root) return; root.classList.add('awake'); clearTimeout(hideT); hideT = setTimeout(() => root.classList.remove('awake'), 2600); }
   function onKey(e) {
@@ -102,5 +129,5 @@ export function buildStory({ onClose, onMedia } = {}) {
     last = null;
     try { onClose?.(); } catch {}
   }
-  return { open, close, isOpen: () => opened };
+  return { open, close, isOpen: () => opened, subtitles: (url) => { if (!root) build(); loadSubs(url); } };
 }

@@ -19,7 +19,7 @@ New jobs go there only. The old public **Workflow** folder holds reference mater
 | KK-001 | Kritika Khurana Jewels | 2026-12-25 (Drive modified 12:22 UTC) | `../tasks/KK-001-result.md` · REVIEW_READY |
 | SD-001 | Sarthak Dhama | 2026-12-29 (Drive modified 06:36 UTC) | `../tasks/SD-001-result.md` · REVIEW_READY, superseded by SD-003 |
 | SD-002 | Sarthak Dhama | 2026-12-29 (Drive modified 06:45 UTC) | `../tasks/SD-002-result.md` · PARTIAL, superseded by SD-003 |
-| SD-003 | Sarthak Dhama | 2026-12-29 (pasted into the session; no Drive id) | `../tasks/SD-003-result.md` · REVIEW_READY (rework) (V3 reworked on the review link after the owner's rejection: root cause a stale browser cache; supersedes SD-001 and SD-002; 7,374 credits, 0 in the rework) |
+| SD-003 | Sarthak Dhama | 2026-12-29 (pasted into the session; no Drive id) | `../tasks/SD-003-result.md` · REVIEW_READY (round 5: lights on/off from the same painting, frames, TV, Story Time re-cut; Story Time open until the subtitle track lands) (supersedes SD-001 and SD-002; 7,374 credits, 0 in the rework and round 5) |
 | ART-AI-001 | Artilect AI | 2026-12-29 (Drive modified 08:44 UTC) | `../tasks/ART-AI-001-result.md` · run inside ART-AI-002, which overrides its service visuals |
 | ART-AI-002 | Artilect AI | 2026-12-29 (Drive modified 08:56 UTC) | `../tasks/ART-AI-002-result.md` · REVIEW_READY (local build, nothing deployed) |
 | ART-AI-003 | Artilect AI | 2026-12-29 (Drive modified 11:40 UTC; it was in the old Workflow folder) | `../tasks/ART-AI-003-result.md` · REVIEW_READY (local build; navigation score 30/40, below target) |

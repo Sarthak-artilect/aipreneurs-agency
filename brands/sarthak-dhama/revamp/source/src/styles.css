@@ -417,3 +417,62 @@ body.story-open #room, body.story-open .card, body.story-open #os { visibility: 
 @media (max-height: 640px) { #room .cap h1 { font-size: 26px; } #room .cap .pitch { font-size: 14px; } #room .cap .line, #room .cap .how { display: none; } #room .cap .start { margin: 8px 0 0; } }
 @media (max-width: 360px) { #room .cap h1 { font-size: 28px; } #room .cap .pitch { font-size: 15px; } #room .start a, #room .start button { padding: 7px 11px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0s !important; } }
+
+/* ---------- The lights: the same painting under a second light map. Nothing moves; only the picture under the overlays cross-fades. ---------- */
+#room .art.night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; background: none; pointer-events: none; }
+#room.dark .art.night { opacity: 1; }
+#room .breath img.night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+#room.dark .breath img.night { opacity: 1; }
+#room #frames { transition: filter 1.1s ease; }
+#room.dark #frames { filter: brightness(.42) saturate(.78) contrast(1.04); } /* pictures and pinned cards sit in the dark room: lit only by the screens */
+#room .lit { position: absolute; pointer-events: none; }
+#room .lit .quad { opacity: 0; transition: opacity 1.1s ease; mix-blend-mode: screen; background: radial-gradient(ellipse 70% 60% at 50% 46%, rgb(168 192 255 / .42), rgb(110 140 220 / .20) 55%, rgb(60 80 140 / .06) 100%); }
+#room .lit.laptoplit .quad { background: radial-gradient(ellipse 72% 62% at 50% 50%, rgb(190 205 255 / .40), rgb(120 150 225 / .18) 58%, rgb(60 80 140 / .05) 100%); }
+#room.dark .lit .quad { opacity: 1; }
+#room.nofade .lit .quad { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { #room .lit .quad { transition: none; } }
+#room.nofade .art.night, #room.nofade .breath img.night, #room.nofade #frames { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { #room .art.night, #room .breath img.night, #room #frames { transition: none; } }
+/* The wall switch: a plate on the wall, drawn in CSS so it is the same object in both states. */
+#room button.switch { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; outline: 0; }
+#room button.switch .plate { position: absolute; inset: 0; display: block; border-radius: 12% / 8%; background: linear-gradient(170deg, #efe9df, #d9d2c6); box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 0 0 1px rgb(0 0 0 / .12), inset 0 1px 0 rgb(255 255 255 / .6); transition: background .9s, box-shadow .9s; }
+#room button.switch .rocker { position: absolute; left: 22%; right: 22%; top: 14%; height: 72%; display: block; border-radius: 10% / 6%; background: linear-gradient(180deg, #f7f3ec 0 46%, #cfc7bb 46% 54%, #e6dfd4 54%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14), 0 1px 1px rgb(0 0 0 / .18); transition: background .35s; }
+#room.dark button.switch .rocker { background: linear-gradient(180deg, #e6dfd4 0 46%, #cfc7bb 46% 54%, #f7f3ec 54%); }
+#room button.switch .dot { position: absolute; left: 50%; bottom: 7%; width: 14%; height: 5%; translate: -50% 0; border-radius: 99px; background: #9aa; opacity: 0; transition: opacity .9s, box-shadow .9s; }
+#room.dark button.switch .plate { background: linear-gradient(170deg, #8d8a86, #6d6b68); box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 0 0 1px rgb(0 0 0 / .3); }
+#room.dark button.switch .dot { opacity: 1; background: #b9f0d8; box-shadow: 0 0 6px 2px rgb(150 255 210 / .55); } /* the little locator light every real switch has in the dark */
+#room button.switch::before { content: ''; position: absolute; inset: -14%; border-radius: 20%; transition: box-shadow .4s, background .4s; }
+@media (hover: hover) { #room button.switch:hover::before { box-shadow: 0 0 0 1.5px rgb(255 217 168 / .65), 0 0 26px 5px rgb(255 217 168 / .2); } }
+#room button.switch:focus-visible::before { box-shadow: 0 0 0 2px rgb(255 217 168 / .8), 0 0 28px 6px rgb(255 217 168 / .26); }
+#room button.switch .tag { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 4px; padding: 6px 12px; border-radius: 99px; background: rgb(20 18 28 / .78); backdrop-filter: var(--lens); box-shadow: var(--rim); font: 600 12px/1.2 var(--display); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .2s, translate .2s; pointer-events: none; }
+@media (hover: hover) { #room button.switch:hover .tag { opacity: 1; translate: -50% 0; } }
+#room button.switch:focus-visible .tag { opacity: 1; translate: -50% 0; }
+#room.film button.switch, body.open #room button.switch { pointer-events: none; }
+/* The ambient canvas fills the panel like the films do (16:9 on the painted screen). */
+#room .tvface canvas.idle { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .94; transition: opacity .6s; }
+#room.film .tvface canvas.idle { opacity: 0; }
+/* The caption reads on the dark room too. */
+body.dark #room .cap { text-shadow: 0 1px 2px rgb(0 0 0 / .7), 0 0 24px rgb(0 0 0 / .5); }
+
+/* ---------- The frame experience: what hangs on the wall, opened ---------- */
+#gallery .view .ident { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+#gallery .view .ident.logo img { height: 34px; width: auto; display: block; }
+#gallery .view .ident.logo.light { padding: 8px 14px; border-radius: 10px; background: #f4f1ea; }
+#gallery .view .ident.avatar img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; box-shadow: var(--rim); }
+#gallery .view .ident.avatar b { display: block; font: 800 16px var(--display); } #gallery .view .ident.avatar small { color: #a19c93; font-size: 12px; }
+#gallery .view .pic.tall { max-height: 56dvh; }
+#gallery .view .cap { margin: 6px 0 0; color: #b8b3aa; font-size: 13.5px; }
+#gallery .view .lead { margin: 16px 0 0; font: 600 clamp(18px, 2vw, 22px)/1.35 var(--display); }
+#gallery .view .body { margin: 10px 0 0; color: #d8d3ca; line-height: 1.55; max-width: 62ch; }
+#gallery .view h3 { margin: 18px 0 6px; font: 700 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: #a19c93; }
+#gallery .view ul.what { margin: 0; padding: 0 0 0 18px; color: #d8d3ca; line-height: 1.55; columns: 2; column-gap: 28px; }
+#gallery .view ul.what li { break-inside: avoid; }
+#gallery .view .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+@media (max-width: 640px) { #gallery .view ul.what { columns: 1; } }
+/* The board: what each system does, under its name */
+#board .pin .does { color: #4e463f; font-size: 12.5px; line-height: 1.4; }
+/* The project page: the person behind the channel */
+.doc .person { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.doc .person img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: var(--rim); }
+.doc .person b { display: block; font: 700 15px var(--display); } .doc .person small { color: #a19c93; font-size: 12px; }
+.logo.round img { border-radius: 50%; object-fit: cover; }

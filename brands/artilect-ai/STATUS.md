@@ -6,7 +6,7 @@
 | Relationship | Internal: Artilect AI (artilect.ai), separate from Artilect Designs |
 | Status | V1 corrected review build on https://artilect-ai-revamp.vercel.app (noindex, 2026-12-29, jobs ART-AI-001 to 004; 004 = floating navigation and new support picture). Live site untouched. Waiting on the owner's look |
 | Live site | [artilect.ai](https://artilect.ai) ✅ |
-| Revamp preview | missing (local build only) |
+| Revamp preview | [artilect-ai-revamp.vercel.app](https://artilect-ai-revamp.vercel.app) ✅ |
 | Research | missing |
 | Competitor research | missing |
 | Audit | missing |

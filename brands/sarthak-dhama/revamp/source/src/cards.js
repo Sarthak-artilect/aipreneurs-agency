@@ -80,7 +80,7 @@ function buildPhone() {
 // ----- Gallery: the pictures on the wall -----
 function buildGallery() {
   const n = $('gallery'); n.append(closeBtn('gallery'));
-  n.append(html('header', '', `<h2>Work on the wall</h2><p>Captures are captioned as captures, photographs as photographs.</p>`));
+  n.append(html('header', '', `<h2>Work on the wall</h2><p>Four frames: the agency, Dubai, Opus Edge and Rohit Khatri AI. Captures are captioned as captures, photographs as photographs.</p>`));
   const body = el('div', 'body');
   const grid = el('div', 'grid');
   for (const g of gallery) {
@@ -91,16 +91,30 @@ function buildGallery() {
   const view = el('div', 'view');
   body.append(grid, view); n.append(body);
 }
+let galleryItem = null;
+export const viewingFrame = () => (document.getElementById('gallery')?.classList.contains('on') && galleryItem) || null;
 function showGallery(id) {
+  galleryItem = id || null;
   const n = $('gallery'), view = n.querySelector('.view');
   if (!id) { n.classList.remove('viewing'); view.innerHTML = ''; return; }
   const g = gallery.find((x) => x.id === id); if (!g) return;
   n.classList.add('viewing');
   const kind = { capture: 'Capture', photo: 'Photograph', illustration: 'Illustration, not a screenshot' }[g.kind] || g.kind;
-  view.innerHTML = `<button type="button" class="chip up">‹ All pictures</button><div class="pic"><img src="${g.src}" alt="${esc(g.title)}"></div>
-    <div class="meta"><b>${esc(g.title)}</b><span class="kind">${kind}</span></div><p style="margin:6px 0 0;color:#b8b3aa">${esc(g.caption)}</p>`;
+  const ident = g.logo ? `<span class="ident logo ${g.logo.onLight ? 'light' : ''}"><img src="${g.logo.src}" alt="${esc(g.logo.alt || g.title)}"></span>`
+    : g.avatar ? `<span class="ident avatar"><img src="${g.avatar.src}" alt="${esc(g.avatar.alt)}"><span><b>${esc(g.avatar.alt)}</b><small>${esc(g.avatar.handle)}</small></span></span>` : '';
+  view.innerHTML = `<button type="button" class="chip up">‹ All pictures</button>
+    ${ident}
+    <div class="pic ${g.tall ? 'tall' : ''}"><img src="${g.src}" alt="${esc(g.title)}"></div>
+    <div class="meta"><b>${esc(g.title)}</b><span class="kind">${kind}</span></div>
+    <p class="cap">${esc(g.caption)}</p>
+    ${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}
+    ${g.body ? `<p class="body">${esc(g.body)}</p>` : ''}
+    ${g.list ? `<h3>${esc(g.list.title)}</h3><ul class="what">${g.list.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   view.querySelector('.up').onclick = () => showGallery(null);
-  if (g.project) { const b = el('button', 'btn ghost', 'Open the project'); b.type = 'button'; b.style.marginTop = '12px'; b.onclick = () => hooks.openProject(g.project); view.append(b); }
+  const acts = el('div', 'acts');
+  if (g.project) { const b = el('button', 'btn', 'Open the project'); b.type = 'button'; b.onclick = () => hooks.openProject(g.project); acts.append(b); }
+  if (g.link) { const a = el('a', 'btn ghost', g.link.label); a.href = g.link.href; a.target = '_blank'; a.rel = 'noopener'; acts.append(a); }
+  if (acts.childNodes.length) view.append(acts);
   n.querySelector('.body').scrollTop = 0;
 }
 
@@ -112,7 +126,7 @@ function buildBoard() {
   board.pins.forEach((pin, i) => {
     const p = projectBySlug(pin.slug); if (!p) return;
     const b = el('button', 'pin' + (i >= 4 ? ' sticky' : '') + (pin.shot ? ' shot' : '')); b.type = 'button';
-    b.innerHTML = `${pin.shot ? `<span class="thumb"><img src="${pin.shot}" alt="" loading="lazy"><small>${esc(pin.shotKind || '')}</small></span>` : ''}<b>${esc(p.title)}</b><small>${esc(p.client)}</small><span class="stamps">${p.statuses.map(stampHTML).join('')}</span>`;
+    b.innerHTML = `${pin.shot ? `<span class="thumb"><img src="${pin.shot}" alt="" loading="lazy"><small>${esc(pin.shotKind || '')}</small></span>` : ''}<b>${esc(pin.label || p.title)}</b><small>${esc(p.client)}</small>${pin.does ? `<span class="does">${esc(pin.does)}</span>` : ''}<span class="stamps">${stampHTML(pin.tag || p.statuses[0])}</span>`;
     b.onclick = () => hooks.openProject(p.slug); pins.append(b);
   });
   body.append(pins); n.append(body);

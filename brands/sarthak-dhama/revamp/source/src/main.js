@@ -1,6 +1,6 @@
 // Sarthak Dhama · V2 room (SD-003). The room opens on Sarthak at his desk; every object leads somewhere.
-import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox, geo } from './room.js';
-import { buildCards, openCard, closeCard, closeAllCards, topCard, setCardHooks } from './cards.js';
+import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox, geo, toggleLights, setLights, lightsOff } from './room.js';
+import { buildCards, openCard, closeCard, closeAllCards, topCard, setCardHooks, viewingFrame } from './cards.js';
 import { buildOS, showOS, hideOS, osOpen, openApp, closeTopWindow, setOSHooks, frontApp } from './os.js';
 import { buildMusicButton } from './audio.js';
 import { buildStory } from './story.js';
@@ -40,6 +40,7 @@ const lab = buildLab({
 });
 function open(to, d) {
   if (to.card) { openCard(to.card, to.arg); route(); return; }
+  if (to.lights) { toggleLights(); return; }
   if (to.tv) { playTv(); route(); return; }
   if (to.story) { story.open(mugPoint()); route(); return; }
   if (to.lab) { lab.open(d?.quad ? laptopBox() : null, to.item); route(); return; }
@@ -77,7 +78,7 @@ function route() {
   const c = topCard();
   if (story.isOpen()) h = 'story';
   else if (lab.isOpen()) h = 'lab' + (lab.current() ? '/' + lab.current() : '');
-  else if (c) h = Object.keys(cardRoutes).find((k) => cardRoutes[k] === c) || '';
+  else if (c) { h = Object.keys(cardRoutes).find((k) => cardRoutes[k] === c) || ''; if (h === 'gallery' && viewingFrame()) h += '/' + viewingFrame(); }
   else if (osOpen()) h = frontApp() || 'desk';
   else if (tvOn()) h = 'film';
   const want = h ? '#' + h : location.pathname + location.search;
@@ -91,7 +92,7 @@ function fromHash() {
   else if (key === 'film') enter(door('tv'), true);
   else if (key === 'lab') enter({ ...door('laptop'), to: { lab: true, item: labItems.some((x) => x.id === item) ? item : undefined } }, true);
   else if (key === 'ask') openCard('lap');
-  else if (cardDoor[key]) enter(door(cardDoor[key]), true);
+  else if (cardDoor[key]) { const d = door(cardDoor[key]); enter(key === 'gallery' && item ? { ...d, to: { ...d.to, arg: item } } : d, true); }
   else if (apps[key] || key === 'desk') enter({ ...door('monitor'), to: { os: key, item } }, true);
   routing = false;
 }
@@ -103,7 +104,7 @@ addEventListener('hashchange', () => {
 });
 
 // A small hook for the visual QA scripts (design/sd-003): frame a door without opening it.
-window.__sd = { frame: (id, fit) => frameBox(door(id).box, fit, 0), home: () => home(0), geo };
+window.__sd = { frame: (id, fit) => frameBox(door(id).box, fit, 0), home: () => home(0), geo, lights: (off) => setLights(off), lightsOff, story };
 // Developer diagnostics: ?geo=1 draws every box, quad and aperture over the painting. Off for everyone else.
 if (new URLSearchParams(location.search).get('geo') === '1') geo(true);
 

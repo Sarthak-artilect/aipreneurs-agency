@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 (late night): SD-003 round 5, the owner's consolidated order (Sarthak Dhama)
+- Lights on/off from the exact same painting (a procedural light map, no regeneration; wall switch + desk lamp; alignment proven on the deployed link), centre frame = the agency, top right = Opus Edge, Dubai as an aspiration, Rohit Khatri AI with the real profile picture and the actual pipeline described, ambient TV at rest + a 29.8 s "Selected work" film, six LIVE board cards, Story Time re-cut without chapter cards (99.2 s) with a WebVTT subtitle renderer; the shot-by-shot reference package for ChatGPT's subtitles is in the private Drive folder "SD-003 Story Time Reference (2026-12-29)". 0 credits. Order appended to the job copy, result file (REVIEW_READY round 5; Story Time open until the subtitle track lands), queue table, tasks 17/22, brand card, BRANDS row, generated docs, handoff.
+- **Excluded from sync (existing rules):** paintings, light maps, films, captures, screenshots and recordings (media rule); the reference package stays in the brand repo and the private Drive folder. Nothing third-party captured.
+
 ## 2026-12-29 (night): job ART-AI-004 run (Artilect AI)
 - Focused pass on artilect.ai V1: floating navigation, and the support photo replaced by a live call with CRM. Job copy and `collaboration/tasks/ART-AI-004-result.md` (REVIEW_READY). On the owner's word the build is on a new noindex review link, https://artilect-ai-revamp.vercel.app; live site untouched. Queue table, STATUS, TASKS 19 to 21 and the Artilect AI record updated.
 - **Excluded from sync (existing rules):** build, before/after pictures, loops and test records stay in the local project (media rule).

@@ -16,7 +16,8 @@ const desk = {
     { id: 'laptop', label: 'Creative Lab', box: [600, 1355, 590, 380], quad: [[625, 1382], [996, 1372], [1028, 1617], [655, 1637]], to: { lab: true }, fit: 0.7 },
     { id: 'pegboard', label: 'On the board right now', box: [520, 475, 800, 715], to: { card: 'board' }, fit: 0.64 },
     { id: 'frames', label: 'Work on the wall', box: [2800, 370, 860, 890], to: { card: 'gallery' }, fit: 0.62 },
-    { id: 'frame4', label: 'Work on the wall', box: [1835, 510, 480, 370], to: { card: 'gallery', arg: 'opus' }, fit: 0.5 }, // the frame above the monitor (outer 1845,520–2300,867)
+    { id: 'frame4', label: 'The agency', box: [1835, 510, 480, 370], to: { card: 'gallery', arg: 'agency' }, fit: 0.5 }, // the centre frame above the monitor (outer 1845,520–2300,867): The AiPreneurs
+    { id: 'lamp', label: 'Lights', box: [1300, 1040, 300, 280], to: { lights: true }, still: true }, // the desk lamp: switches the room's lights, no camera move
     { id: 'tv', label: 'About my work · film', box: [3995, 595, 1140, 780], to: { tv: true }, fit: 0.93 },
     { id: 'me', label: 'Hi, I am Sarthak', box: [2980, 990, 480, 900], to: { os: 'about' }, fit: 0.6 },
     { id: 'mug', label: 'Story Time', box: [2460, 1540, 170, 160], to: { story: true }, fit: 0.35 },
@@ -28,11 +29,14 @@ const desk = {
   monitor: { quad: [[1651, 1047], [2461, 1047], [2461, 1499], [1651, 1499]] },
   // Mat apertures, measured. Tall ≈ 0.65, landscape ≈ 1.44; the frame assets are cut to those shapes.
   frames: [
-    { gallery: 'opus', quad: [[1933, 597], [2218, 597], [2218, 793], [1933, 793]] }, // above the monitor: aperture 285×196, same mat as the top-right frame
+    { gallery: 'agency', quad: [[1933, 597], [2218, 597], [2218, 793], [1933, 793]] }, // centre, above the monitor: aperture 285×196 · The AiPreneurs agency
     { gallery: 'burj', quad: [[2883, 454], [3082, 454], [3082, 761], [2883, 761]] },
-    { gallery: 'aipreneurs', quad: [[3294, 443], [3579, 443], [3579, 639], [3294, 639]] },
+    { gallery: 'opus', quad: [[3294, 443], [3579, 443], [3579, 639], [3294, 639]] }, // top right: Opus Edge (was the School store)
     { gallery: 'rohit-page', quad: [[3386, 851], [3591, 851], [3591, 1168], [3386, 1168]] },
   ],
+  // The light switch: a plate on the bare wall between the frames and the TV, at switch height. Same coordinates in both lighting states.
+  lightSwitch: [3790, 1330, 78, 122],
+  night: { src: { main: '/img/room-v3/room-night.webp', srcset: '/img/room-v3/room-night-1920.webp 1920w, /img/room-v3/room-night.webp 3840w' }, character: '/img/room-v3/character-night.webp' }, // derived from the SAME painting: light map only (design/sd-003/LIGHTING.md)
   pins: [
     [[600, 592], [744, 592], [744, 787], [600, 787]],
     [[850, 592], [994, 592], [994, 791], [850, 791]],
@@ -60,6 +64,7 @@ const phone = {
     { id: 'tv', label: 'About my work · film', box: [740, 1622, 1595, 1010], to: { tv: true }, fit: 0.93 },
     { id: 'me', label: 'Hi, I am Sarthak', box: [2350, 3966, 650, 1000], to: { os: 'about' }, fit: 0.6 },
     { id: 'mug', label: 'Story Time', box: [1960, 4506, 175, 145], to: { story: true }, fit: 0.35 },
+    { id: 'lamp', label: 'Lights', box: [740, 3960, 300, 300], to: { lights: true }, still: true }, // the desk lamp: switches the room's lights, no camera move
     { id: 'phone', label: 'Say hi', box: [755, 4616, 170, 70], to: { card: 'phone' }, fit: 0.3 },
     { id: 'notebooks', label: 'My path', box: [980, 4576, 335, 115], to: { os: 'path' }, fit: 0.4 },
     { id: 'beanbag', label: 'Sit and watch the film', box: [1741, 5758, 1331, 892], to: { tv: true }, fit: 0.93 },
@@ -68,7 +73,7 @@ const phone = {
   monitor: { quad: [[1095, 3958], [1990, 3958], [1990, 4443], [1095, 4443]] },
   frames: [
     { gallery: 'burj', quad: [[2045, 2939], [2272, 2939], [2272, 3291], [2045, 3291]] },
-    { gallery: 'aipreneurs', quad: [[2501, 2927], [2824, 2927], [2824, 3150], [2501, 3150]] },
+    { gallery: 'agency', quad: [[2501, 2927], [2824, 2927], [2824, 3150], [2501, 3150]] }, // The AiPreneurs agency (was the School store)
     { gallery: 'opus', quad: [[2057, 3529], [2375, 3529], [2375, 3754], [2057, 3754]] },
     { gallery: 'rohit-page', quad: [[2608, 3391], [2831, 3391], [2831, 3738], [2608, 3738]] },
   ],
@@ -81,6 +86,8 @@ const phone = {
     [[764, 3465], [917, 3465], [917, 3674], [764, 3674]],
   ],
   steam: [1995, 4336, 110, 180],
+  lightSwitch: [1480, 3240, 84, 132],
+  night: { src: { main: '/img/room-v3/room-phone-night.webp', srcset: '/img/room-v3/room-phone-night-720.webp 720w, /img/room-v3/room-phone-night.webp 1440w' }, character: '/img/room-v3/character-phone-night.webp' },
   character: { box: [1790, 3896, 1282, 1930], src: '/img/room-v3/character-phone.webp' }, // intake/room-v3/character-phone-cutout.png, registered to the painting (tall painting: y + 1146)
   eyes: null,
 };

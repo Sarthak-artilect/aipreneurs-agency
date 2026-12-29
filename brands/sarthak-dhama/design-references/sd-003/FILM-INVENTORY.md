@@ -1,4 +1,22 @@
-# "About my work" · TV film · clip inventory (SD-003 rework, 2026-12-29)
+# TV films · clip inventory
+
+## "Selected work" (SD-003 round 5, 2026-12-29) · `preview/public/media/v3/tv-selected.mp4` (+ `-720.mp4`, `-poster.jpg`)
+The owner did not like the earlier montage; the TV now rests on an ambient drawn canvas (no recording, no text; `room.js` `ambient`) and plays this quiet film on click: three slow scrolls of real pages, one caption line each, 1 s dissolves, fade in/out, 1920 × 1080, 30 fps, silent, **29.8 s**. Captures re-recorded 2026-12-29 with Playwright at 1440 × 900 (`qa/../scratch tvsel/rec.cjs`: 9 s eased scroll + hold), inset 1584 × 990 on a dark field with the caption below the picture. Contact sheet: `shots/round5/tv-selected-sheet.jpg`.
+
+| # | Timeline | Source page | Caption | Note |
+|---|---|---|---|---|
+| 1 | 0.0–10.6 | https://www.theaipreneurs.school/ (200) | The AiPreneurs School · Online store · live | fade in 0.8 s |
+| 2 | 9.6–20.2 | https://artilect-website.vercel.app/ (200) | Artilect · Studio website · live | dissolve 1 s at 9.6 |
+| 3 | 19.2–29.8 | https://the-aipreneurs-v3.vercel.app/ (200) | The AiPreneurs · Agency website · preview build | dissolve 1 s at 19.2, fade out 1.2 s |
+
+`data.js` → `film = { title: 'Selected work', src, src720, poster, ambient: true }`. The previous film (`work-film.mp4`, inventory below) and the idle loop (`tv-idle.mp4`) were removed from the deploy (404).
+
+## Story Time (round 5) · `preview/public/media/v3/story/story-film-v2.mp4` (+ `-v2-720.mp4`, `story-poster-v2.jpg`, `story-sheet-v2.jpg`)
+The same 21 shots as the SD-002/SD-003 film, **without the nine chapter cards**: continuous cut, 0.4 s dissolves, 1.5 s end hold, **99.233 s** (2977 frames), silent, no on-screen text, the mentor never named. Built by `story/film/build.py` with `EDL=story/film/EDL-nocards.json` (segments reused, 0 credits). Shot-by-shot timestamps measured on the exported file: `story/reference-package/Shot_Timeline.md` (the package sent to the subtitle writer). The subtitle track is **not integrated yet**: `story.subtitles = null`; the renderer (`story.js`, WebVTT, ≤ 2 lines, fades, safe margins) is in place and was verified locally with a test track that is not deployed.
+
+---
+
+# "About my work" · previous TV film (SD-003 rework; replaced in round 5, kept for the record)
 
 Built from `intake/film/EDL.json` (the edit decision list `intake/film/build.py` assembles). Timeline seconds on the 1920×1080, 30 fps, silent output `preview/public/media/v3/work-film.mp4`; starts overlap the previous shot by the transition length. Sources are repository paths (`clients/sarthak-dhama/…`) or the content-pipeline output folder named in the EDL.
 

@@ -132,7 +132,7 @@ const glyphSVG = {
 function logoHTML(b, cls = '') {
   let l = b.logo || {};
   if (cls === 'mini' && l.mark) l = { src: l.mark };
-  if (l.src) return `<span class="logo ${l.wide ? 'wide' : ''} ${l.onLight ? 'light' : ''} ${l.placeholder ? 'ph' : ''} ${cls}" ${l.placeholder ? 'title="Wordmark set in type: the official mark is not on file yet"' : ''}><img src="${l.src}" alt="${esc(b.name)}"></span>`;
+  if (l.src) return `<span class="logo ${l.wide ? 'wide' : ''} ${l.round ? 'round' : ''} ${l.onLight ? 'light' : ''} ${l.placeholder ? 'ph' : ''} ${cls}" ${l.placeholder ? 'title="Wordmark set in type: the official mark is not on file yet"' : ''}><img src="${l.src}" alt="${esc(b.name)}"></span>`;
   return `<span class="logo text ${l.placeholder ? 'ph' : ''} ${cls}" ${l.placeholder ? 'title="Name set in type: the official mark is not on file yet"' : ''}>${glyphSVG[l.glyph] || ''}<span>${esc(l.text || b.name)}</span></span>`;
 }
 const uniqStatuses = (list) => [...new Set(list.flatMap((p) => p.statuses))];
@@ -190,8 +190,9 @@ function buildProjects() {
     const crumb = el('button', 'crumb', `‹ ${crumbTo || (b ? b.name : 'Overview')}`); crumb.type = 'button'; crumb.onclick = () => last(); d.append(crumb);
     d.append(html('h1', '', esc(p.title)), html('div', 'client', `${b ? logoHTML(b, 'mini') : ''}<span>${esc(p.client)} · ${esc(CATEGORY_LABEL[p.category])}</span>`));
     d.append(html('div', 'stamps', p.statuses.map(stampHTML).join('')));
+    if (p.avatar) d.append(html('div', 'person', `<img src="${p.avatar.src}" alt="${esc(p.avatar.alt)}" width="56" height="56"><span><b>${esc(p.avatar.alt)}</b><small>${esc(p.avatar.handle)} · the face and voice of the channel</small></span>`));
     if (p.shot) d.append(html('div', 'shot', `<img src="${p.shot.src}" alt="${esc(p.shot.alt)}" loading="lazy"><small>${esc(p.shot.label)}</small>`));
-    d.append(html('dl', '', `<dt>The problem</dt><dd>${esc(p.problem)}</dd><dt>What I built</dt><dd>${esc(p.built)}</dd><dt>My role</dt><dd>${esc(p.role)}</dd>${p.note ? `<dt>Note</dt><dd class="note">${esc(p.note)}</dd>` : ''}`));
+    d.append(html('dl', '', `<dt>The problem</dt><dd>${esc(p.problem)}</dd><dt>What I built</dt><dd>${esc(p.built)}</dd><dt>My role</dt><dd>${esc(p.role)}</dd>${p.systems ? `<dt>Systems</dt><dd>${esc(p.systems)}</dd>` : ''}${p.oversight ? `<dt>Automated vs human</dt><dd>${esc(p.oversight)}</dd>` : ''}${p.evidence ? `<dt>What you can look at</dt><dd>${esc(p.evidence)}</dd>` : ''}${p.note ? `<dt>Note</dt><dd class="note">${esc(p.note)}</dd>` : ''}`));
     if (p.flow) { d.append(html('h2', '', esc(p.flowTitle || 'How it runs'))); d.append(html('div', 'flow', p.flow.map((s) => `<span>${esc(s)}</span>`).join(''))); }
     if (p.state) d.append(html('p', '', `<b>Status today.</b> ${esc(p.state)}`));
     const links = el('div', 'links');
