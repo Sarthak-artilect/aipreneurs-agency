@@ -18,7 +18,9 @@ State as of 2026-12-25. Gates named here are the project's own (`WORKFLOW.md`, `
 | 12 | ~~Review job SD-001~~ superseded by SD-003 (task 17) | — | — | closed |
 | 13 | ~~SD-002 decisions~~ superseded by SD-003: the film was made under the consolidated approval (task 17) | — | — | closed |
 | 14 | Sarthak Dhama: confirm the three LIVE statuses in writing; send the Green Soul and Amazon Ads marks and the WhatsApp number | owner | one message | open |
-| 15 | Review jobs ART-AI-001 + 002: artilect.ai V1, local build (`collaboration/tasks/ART-AI-002-result.md`) | owner | desktop + phone look | waiting |
+| 15 | Review jobs ART-AI-001 + 002: artilect.ai V1, local build (`collaboration/tasks/ART-AI-002-result.md`) | owner | desktop + phone look | replaced by 19 |
 | 16 | Artilect AI decisions: hosted review link, older claims, home sentence, licences, Zepth / IRIS, one client proof | owner | one message | open |
 | 17 | Review the **reworked** SD-003 V3 on https://sarthak-dhama-v1-review.vercel.app **in a fresh browser or after a hard reload** (the first look was a stale-cache hybrid) against the rubric; say "promote" to replace V1 on production (`collaboration/tasks/SD-003-result.md`) | owner (+ Rohit for his frame and reels) | rubric score, promote or a new job | waiting |
 | 18 | SD-003 consolidated optional spends: blink frame (≈ 75), Story Time retries c06-s01 / c07-s02 (≈ 240), a different premium Burj photo, a full room regeneration (≈ 300–600) only if the actual V3 still does not please | owner | pick any, or none | waiting |
+| 19 | Review job ART-AI-003: corrected artilect.ai build, local (`collaboration/tasks/ART-AI-003-result.md`) | owner | desktop + phone look, approve or list changes | waiting |
+| 20 | Artilect AI: services page pictures (originals or demos), support photo without a model release | owner | one message | open |

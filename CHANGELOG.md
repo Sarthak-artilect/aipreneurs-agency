@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 (late evening): job ART-AI-003 run (Artilect AI)
+- Correction pass on artilect.ai V1: every original service named in header, home, services and the new page; five service visuals rebuilt. Job copy and `collaboration/tasks/ART-AI-003-result.md` (REVIEW_READY, local build). Queue table, STATUS, TASKS 15, 19, 20 and the Artilect AI record updated.
+- **Excluded from sync (existing rules):** build, pictures, loops, source photos and test records stay in the local project (media rule).
+
 ## 2026-12-29 (late night): SD-003 rework after the owner's rejection (Sarthak Dhama)
 - The owner rejected the first SD-003 delivery from a screenshot (two chairs, PS5, video outside the TV…). Root cause confirmed and reproduced: the SD-003 deploy overwrote the SD-001 asset URLs that browsers held with a one-year `immutable` cache, so the owner saw the old painting under the new overlays. Assets are now versioned, old URLs 404, `/img` + `/media` `must-revalidate`. Four rounds of fixes on the deployed site (fourth frame, repainted wall panel, taller phone painting, no dots, diagnostics overlay, TV film to the exact screen quad, Lab viewer, touch Back pill), each checked by an independent reviewer agent; 0 credits. Result file rewritten (REVIEW_READY (rework)), rework order appended to the job copy, queue table, tasks 17/18, brand card, BRANDS row, generated docs, handoff.
 - **Excluded from sync (existing rules):** paintings and sources, films, Lab media, screenshots and recordings (media rule); the review agent's working captures stay in the brand repo. Nothing third-party captured.

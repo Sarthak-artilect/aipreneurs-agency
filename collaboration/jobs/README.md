@@ -22,3 +22,4 @@ New jobs go there only. The old public **Workflow** folder holds reference mater
 | SD-003 | Sarthak Dhama | 2026-12-29 (pasted into the session; no Drive id) | `../tasks/SD-003-result.md` · REVIEW_READY (rework) (V3 reworked on the review link after the owner's rejection: root cause a stale browser cache; supersedes SD-001 and SD-002; 7,374 credits, 0 in the rework) |
 | ART-AI-001 | Artilect AI | 2026-12-29 (Drive modified 08:44 UTC) | `../tasks/ART-AI-001-result.md` · run inside ART-AI-002, which overrides its service visuals |
 | ART-AI-002 | Artilect AI | 2026-12-29 (Drive modified 08:56 UTC) | `../tasks/ART-AI-002-result.md` · REVIEW_READY (local build, nothing deployed) |
+| ART-AI-003 | Artilect AI | 2026-12-29 (Drive modified 11:40 UTC; it was in the old Workflow folder) | `../tasks/ART-AI-003-result.md` · REVIEW_READY (local build; navigation score 30/40, below target) |
