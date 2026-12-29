@@ -15,3 +15,5 @@ The shared Google Drive folder **Workflow** is the permanent incoming job queue:
 | Job | Brand | Received | Result |
 |---|---|---|---|
 | KK-001 | Kritika Khurana Jewels | 2026-12-25 (Drive modified 12:22 UTC) | `../tasks/KK-001-result.md` · REVIEW_READY |
+| SD-001 | Sarthak Dhama | 2026-12-29 (Drive modified 06:36 UTC) | `../tasks/SD-001-result.md` · REVIEW_READY (review link, 300 credits owner-approved) |
+| SD-002 | Sarthak Dhama | 2026-12-29 (Drive modified 06:45 UTC) | `../tasks/SD-002-result.md` · PARTIAL (animatic + player; film waits on approval) |

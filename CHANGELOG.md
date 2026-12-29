@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 (afternoon): jobs SD-001 and SD-002 run (Sarthak Dhama)
+- `collaboration/jobs/SD-001.md`, `SD-002.md` saved verbatim with their Drive versions; results `collaboration/tasks/SD-001-result.md` (REVIEW_READY: V1.1 on the new private review link https://sarthak-dhama-v1-review.vercel.app, V1 production untouched, 300 Magnific credits owner-approved) and `SD-002-result.md` (PARTIAL: script, storyboard, estimate, animatic and the Story Time player; the film waits on the owner). Brand card, BRANDS row, TASKS 12 to 14, STATUS, generated docs and the synced copies updated.
+- **Excluded from sync (existing rules):** the new room painting and its sources, the film, captures, audio, screenshots (media rule); the five reels and the carousel slides stay in their own project. Nothing third-party captured: the site scroll recordings are of the owner's own and clients' sites.
+
 ## 2026-12-29: KK-001 build on the preview link
 - The owner asked to see the KK-001 build on Vercel; the frozen `dist` was deployed to the existing `kk-revamp-preview` project (same URL, previous deployment kept for rollback). Card, result summary, tasks and status updated. No new URL, nothing sent.
 

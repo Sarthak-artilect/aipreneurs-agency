@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T12:05:51+0530",
+ "generated": "2026-12-29T13:02:58+0530",
  "dry_run": false,
  "brands": {
   "kritika-khurana-jewels": {
@@ -175,8 +175,8 @@
    ]
   },
   "sarthak-dhama": {
-   "files": 46,
-   "bytes": 569444,
+   "files": 50,
+   "bytes": 623140,
    "sources": [
     {
      "folder": "sarthak-dhama-site",
@@ -222,7 +222,7 @@
   }
  },
  "skipped_by_reason": {
-  "image, video, audio or font binary": 17120,
+  "image, video, audio or font binary": 17149,
   "prospect's own site copy (content, products, collections)": 1242,
   "over size limit (.json)": 27,
   "other binary or unknown type": 33,
@@ -231,7 +231,7 @@
   "pdf outside pitch/outreach": 2
  },
  "total": {
-  "files": 3382,
-  "bytes": 47692687
+  "files": 3386,
+  "bytes": 47746383
  }
 }

@@ -1,6 +1,6 @@
 // The desktop inside the monitor: a menu bar, windows, a dock; on phones a home screen with full-screen sheets.
 import { $, el, html, narrow, reduce, copyText, statusTone } from './lib.js';
-import { person, apps, projects, services, about, toolkit, path, contact, audit, pricingLine, mailto, bookCall, CATEGORY_LABEL, projectBySlug } from './data.js';
+import { person, apps, services, about, toolkit, path, contact, audit, pricingLine, mailto, bookCall, CATEGORY_LABEL, projectBySlug, brands, brandById, brandProjects, shown } from './data.js';
 import { stampHTML, esc } from './cards.js';
 
 const os = $('os'), desk = $('desk'), dock = $('dock'), bar = $('bar'), homeEl = $('home');
@@ -23,8 +23,6 @@ const glyphs = {
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
 };
 const appTile = (a) => { const t = tile(apps[a].name, apps[a].tint); t.innerHTML = glyphs[a]; return t; };
-const projTint = { web: '#2f6df6', ai: '#a855f7', operations: '#0ea5a0' };
-const initials = (p) => p.client.split(/[\s,]+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
 // ----- Windows -----
 function spot(a, w, h) {
@@ -124,43 +122,73 @@ function notes(a, title, items, emptyText) {
   return w;
 }
 
-// ----- Projects: a files window -----
+// ----- Work: the dashboard. Brands in the owner's order, each with its real logo, my role and its projects. -----
+const glyphSVG = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>',
+  shopify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0" stroke-linecap="round"/></svg>',
+  sd: '<b class="sdmark">SD</b>',
+  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
+};
+function logoHTML(b, cls = '') {
+  let l = b.logo || {};
+  if (cls === 'mini' && l.mark) l = { src: l.mark };
+  if (l.src) return `<span class="logo ${l.wide ? 'wide' : ''} ${l.onLight ? 'light' : ''} ${l.placeholder ? 'ph' : ''} ${cls}" ${l.placeholder ? 'title="Wordmark set in type: the official mark is not on file yet"' : ''}><img src="${l.src}" alt="${esc(b.name)}"></span>`;
+  return `<span class="logo text ${l.placeholder ? 'ph' : ''} ${cls}" ${l.placeholder ? 'title="Name set in type: the official mark is not on file yet"' : ''}>${glyphSVG[l.glyph] || ''}<span>${esc(l.text || b.name)}</span></span>`;
+}
+const uniqStatuses = (list) => [...new Set(list.flatMap((p) => p.statuses))];
 function buildProjects() {
-  const { w, body } = chrome('projects', 'Projects');
-  const side = el('nav', 'side'), main = el('div', 'main');
-  const filters = [
-    { key: 'all', label: 'All projects', test: () => true },
-    { key: 'live', label: 'Live', test: (p) => p.statuses.includes('LIVE') },
-    { key: 'building', label: 'In build or pilot', test: (p) => p.statuses.some((s) => /IN BUILD|PILOT|PARTLY|IN USE/.test(s)) },
-    { key: 'proto', label: 'Prototypes and concepts', test: (p) => p.statuses.some((s) => /PROTOTYPE|CONCEPT/.test(s)) },
-  ];
-  side.append(el('h3', '', 'Status'));
-  for (const f of filters) { const b = el('button', '', f.label); b.type = 'button'; b.dataset.f = f.key; b.onclick = () => show(f.key); side.append(b); }
-  side.append(el('h3', '', 'Kind'));
-  for (const c of Object.keys(CATEGORY_LABEL)) { const b = el('button'); b.type = 'button'; b.dataset.f = c; b.innerHTML = `<i style="--c:${projTint[c]}"></i>${esc(CATEGORY_LABEL[c])}`; b.onclick = () => show(c); side.append(b); }
-  let cur = 'all';
-  function show(key) {
-    cur = key; w.classList.remove('reading');
-    side.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === key));
-    const f = filters.find((x) => x.key === key);
-    const list = projects.filter(f ? f.test : (p) => p.category === key);
-    main.innerHTML = ''; const grid = el('div', 'icons');
-    for (const p of list) {
-      const b = el('button'); b.type = 'button';
-      const t = tile(p.client, projTint[p.category], initials(p)); t.style.fontSize = '16px';
-      b.append(t, html('span', '', `<b>${esc(p.client)}</b><small>${esc(p.title)}</small>`));
-      b.onclick = () => doc(p.slug); grid.append(b);
+  const { w, body } = chrome('projects', 'Work');
+  const side = el('nav', 'side'), main = el('div', 'main work');
+  side.append(el('h3', '', 'Work'));
+  const views = [{ key: 'all', label: 'Overview' }, { key: 'live', label: 'Live now' }];
+  for (const v of views) { const b = el('button', '', v.label); b.type = 'button'; b.dataset.f = v.key; b.onclick = () => (v.key === 'all' ? overview() : live()); side.append(b); }
+  side.append(el('h3', '', 'Brands'));
+  for (const b of brands) { const t = el('button'); t.type = 'button'; t.dataset.f = b.id; t.innerHTML = `${logoHTML(b, 'mini')}<span>${esc(b.name)}</span>`; t.onclick = () => brand(b.id); side.append(t); }
+  const mark = (key) => side.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === key));
+  let last = () => overview();
+  const stamps = (list) => `<span class="stamps">${uniqStatuses(list).map(stampHTML).join('')}</span>`;
+  function overview() {
+    last = overview; mark('all'); w.classList.remove('reading'); main.innerHTML = '';
+    main.append(html('div', 'whead', `<h1>What runs today</h1><p>Each brand with my role in it and the real status of every build. Captures are captures; nothing is staged.</p>`));
+    const grid = el('div', 'bcards');
+    for (const b of brands) {
+      const list = brandProjects(b.id);
+      const c = el('button', 'bcard' + (b.shot ? ' has-shot' : '')); c.type = 'button';
+      c.innerHTML = `${b.shot ? `<span class="thumb"><img src="${b.shot}" alt="" loading="lazy"></span>` : ''}<span class="top">${logoHTML(b)}</span><b>${esc(b.name)}</b><small class="role">${esc(b.role)}</small><span class="what">${esc(b.what)}</span>${stamps(list)}`;
+      c.onclick = () => brand(b.id); grid.append(c);
     }
     main.append(grid); main.scrollTop = 0;
   }
-  function doc(slug) {
+  function rows(list, crumbTo) {
+    const r = el('div', 'rows');
+    for (const p of list) {
+      const b = el('button'); b.type = 'button';
+      b.innerHTML = `<span><b>${esc(p.title)}</b><small>${esc(p.client)} · ${esc(CATEGORY_LABEL[p.category])}</small></span><span class="stamps">${p.statuses.map(stampHTML).join('')}</span>`;
+      b.onclick = () => doc(p.slug, crumbTo); r.append(b);
+    }
+    return r;
+  }
+  function live() {
+    last = live; mark('live'); w.classList.remove('reading'); main.innerHTML = '';
+    main.append(html('div', 'whead', `<h1>Live now</h1><p>Builds that run today. Each one opens with what it does and where it stands.</p>`));
+    main.append(rows(shown().filter((p) => p.statuses.includes('LIVE')), 'Live now')); main.scrollTop = 0;
+  }
+  function brand(id) {
+    const b = brandById(id); if (!b) return;
+    last = () => brand(id); mark(id); w.classList.remove('reading'); main.innerHTML = '';
+    const head = html('div', 'bhead', `<span class="top">${logoHTML(b, 'big')}</span><h1>${esc(b.name)}</h1><p class="role">${esc(b.role)}</p><p>${esc(b.what)}</p>`);
+    if (b.link) { const a = el('a', 'chip', 'Open ↗'); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; head.append(a); }
+    main.append(head);
+    if (b.shot) main.append(html('div', 'shot', `<img src="${b.shot}" alt="" loading="lazy"><small>${b.link ? esc(b.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + ' · capture' : 'Capture'}</small>`));
+    main.append(html('h2', 'rowsh', 'Builds'), rows(brandProjects(id), b.name)); main.scrollTop = 0;
+  }
+  function doc(slug, crumbTo) {
     const p = projectBySlug(slug); if (!p) return;
-    w.classList.add('reading');
-    main.innerHTML = '';
+    const b = brandById(p.brand);
+    w.classList.add('reading'); main.innerHTML = '';
     const d = el('article', 'doc');
-    const crumb = el('button', 'crumb', '‹ All projects'); crumb.type = 'button'; crumb.onclick = () => show(cur);
-    d.append(crumb);
-    d.append(html('h1', '', esc(p.title)), html('div', 'client', `${esc(p.client)} · ${esc(CATEGORY_LABEL[p.category])}`));
+    const crumb = el('button', 'crumb', `‹ ${crumbTo || (b ? b.name : 'Overview')}`); crumb.type = 'button'; crumb.onclick = () => last(); d.append(crumb);
+    d.append(html('h1', '', esc(p.title)), html('div', 'client', `${b ? logoHTML(b, 'mini') : ''}<span>${esc(p.client)} · ${esc(CATEGORY_LABEL[p.category])}</span>`));
     d.append(html('div', 'stamps', p.statuses.map(stampHTML).join('')));
     if (p.shot) d.append(html('div', 'shot', `<img src="${p.shot.src}" alt="${esc(p.shot.alt)}" loading="lazy"><small>${esc(p.shot.label)}</small>`));
     d.append(html('dl', '', `<dt>The problem</dt><dd>${esc(p.problem)}</dd><dt>What I built</dt><dd>${esc(p.built)}</dd><dt>My role</dt><dd>${esc(p.role)}</dd>${p.note ? `<dt>Note</dt><dd class="note">${esc(p.note)}</dd>` : ''}`));
@@ -168,16 +196,16 @@ function buildProjects() {
     if (p.state) d.append(html('p', '', `<b>Status today.</b> ${esc(p.state)}`));
     const links = el('div', 'links');
     if (p.links?.live) { const a = el('a', 'chip', 'Open the live site ↗'); a.href = p.links.live; a.target = '_blank'; a.rel = 'noopener'; links.append(a); }
-    if (p.links?.preview) { const a = el('a', 'chip', 'Open the preview store ↗'); a.href = p.links.preview; a.target = '_blank'; a.rel = 'noopener'; links.append(a); }
+    if (p.links?.preview) { const a = el('a', 'chip', 'Open the preview ↗'); a.href = p.links.preview; a.target = '_blank'; a.rel = 'noopener'; links.append(a); }
     const svc = services.find((s) => s.slug === p.service);
-    if (svc) { const b = el('button', 'chip', `Service: ${svc.name}`); b.type = 'button'; b.onclick = () => openApp('services', null, svc.slug); links.append(b); }
+    if (svc) { const c = el('button', 'chip', `Service: ${svc.name}`); c.type = 'button'; c.onclick = () => openApp('services', null, svc.slug); links.append(c); }
     d.append(links);
     const cta = el('div', 'cta'); const a = el('a', 'btn', 'Discuss a build like this'); a.href = mailto(`A build like: ${p.title}`); const c = el('a', 'btn ghost', 'Book a call'); c.href = bookCall(); cta.append(a, c, el('span', 'price', pricingLine)); d.append(cta);
     main.append(d); main.scrollTop = 0;
   }
   body.append(side, main);
-  w.pick = (slug) => (slug ? doc(slug) : show('all'));
-  show('all');
+  w.pick = (slug) => (slug ? doc(slug) : overview());
+  overview();
 }
 
 // ----- Services -----

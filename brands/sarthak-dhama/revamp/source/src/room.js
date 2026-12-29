@@ -73,7 +73,7 @@ export const zoomed = () => state.z > 1.05;
 const pointers = new Map();
 let pinch = null, moved = 0, downDoor = null;
 room.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.cap, .zoomer, .corner, .esc')) return; // real controls: let them click
+  if (e.target.closest('.cap, .zoomer, .corner, .esc, .music, .screen')) return; // real controls: let them click
   downDoor = e.target.closest('button.door'); moved = 0;
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
   room.setPointerCapture?.(e.pointerId);
@@ -128,7 +128,7 @@ export async function enter(door, instant) {
 
 // Build the overlays: doors, frames (pictures hung in the wall frames) and pins (cards on the pegboard).
 function pct(x, y, w, h) { return { left: (x / W) * 100 + '%', top: (y / H) * 100 + '%', width: (w / W) * 100 + '%', height: (h / H) * 100 + '%' }; }
-function quadBox(quad, cls, inner) {
+export function quadBox(quad, cls, inner) {
   // A box of the quad's bounding size, mapped onto the quad with a projective transform.
   const xs = quad.map((p) => p[0]), ys = quad.map((p) => p[1]);
   const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
@@ -159,6 +159,34 @@ export function build() {
     fl.append(quadBox(q, 'pinned', note));
   });
 }
+
+// ----- The TV as a screen: an original console-style intro drawn on the painted TV, glued to it while you pan. -----
+let tvScreen = null, introTimer = 0;
+const introHooks = { play: () => {}, back: () => {} };
+export const setIntroHooks = (h) => Object.assign(introHooks, h);
+export const introOn = () => !!tvScreen?.classList.contains('on');
+function buildTvScreen() {
+  const tv = doors.find((d) => d.id === 'tv');
+  const face = html('div', 'ps5', `<i class="glow"></i><i class="sweep"></i><i class="grain"></i>
+    <div class="mono"><b>SD</b><span>systems · sites · stores</span></div>
+    <p class="ln"></p>
+    <div class="acts"><button type="button" class="play">▶ Play the work film</button><button type="button" class="back">Back to the room</button></div>`);
+  face.querySelector('.play').onclick = () => introHooks.play();
+  face.querySelector('.back').onclick = () => introHooks.back();
+  tvScreen = quadBox(tv.quad, 'screen', face);
+  $('screens').append(tvScreen);
+}
+export async function showTvIntro(line) {
+  if (!tvScreen) buildTvScreen();
+  clearTimeout(introTimer);
+  const tv = doors.find((d) => d.id === 'tv');
+  tvScreen.querySelector('.ln').textContent = line || '';
+  tvScreen.classList.remove('on', 'ready'); void tvScreen.offsetWidth;
+  await frameBox(tv.box, 0.9, 650);
+  tvScreen.classList.add('on'); room.classList.add('intro');
+  introTimer = setTimeout(() => { tvScreen.classList.add('ready'); tvScreen.querySelector('.play')?.focus({ preventScroll: true }); }, reduce ? 0 : 2600);
+}
+export function hideTvIntro() { clearTimeout(introTimer); tvScreen?.classList.remove('on', 'ready'); room.classList.remove('intro'); }
 
 export function init() {
   build(); layout(false);

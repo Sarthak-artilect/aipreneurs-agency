@@ -1,6 +1,6 @@
 // Every word the room shows comes from clients/sarthak-dhama/intake (site.ts, projects.ts, services.ts,
-// timeline.md, newsletter.md) and BRIEF.md. No number appears unless the brief lists it as cleared.
-// Sarthak's city is never shown; "Remote" is the word.
+// timeline.md, newsletter.md), BRIEF.md and the owner's decisions recorded in SD-001 (2026-12-29).
+// No number appears unless the brief lists it as cleared. Sarthak's city is never shown; "Remote" is the word.
 
 export const person = {
   name: 'Sarthak Dhama',
@@ -27,91 +27,107 @@ export const meta = {
 };
 
 export const CATEGORY_LABEL = { web: 'Websites and stores', ai: 'AI', operations: 'Operations' };
-export const QUALIFIERS = ['PARTLY LIVE', 'IN USE, PARTLY MANUAL'];
+export const QUALIFIERS = ['PARTLY LIVE', 'IN USE, PARTLY MANUAL', 'SOME STEPS BY HAND'];
 
-// Order = order on the page. Live work first. Statuses are honest labels and are never upgraded.
+// Order = order on the page. Live work first. Statuses are honest labels. The three changes of 2026-12-29
+// (studio site, content production and the Green Soul agents to LIVE) are the owner's, as the operator of each.
 export const projects = [
   {
-    slug: 'aipreneurs-school-shopify-store', category: 'web', client: 'AiPreneurs School',
+    slug: 'aipreneurs-school-shopify-store', brand: 'school', category: 'web', client: 'AiPreneurs School',
     title: 'Shopify store with its own section system', statuses: ['LIVE'],
     problem: 'A storefront the brand could keep extending section by section, without a rebuild each time.',
     built: 'A section-based design system, product and cart pages, and motion.',
-    role: 'Scoped and built by me.', service: 'website-and-shopify-development',
+    role: 'Scoped and built by me, with Rohit Khatri as co-founder of the brand.', service: 'website-and-shopify-development',
     links: { live: 'https://www.theaipreneurs.school/' },
     shot: { src: '/img/work/aipreneurs-home-full.jpg', alt: 'The full AiPreneurs School home page, from the headline down to the footer', label: 'theaipreneurs.school · capture of the live store' },
     flowTitle: 'How the store is put together', flow: ['Section design system', 'Collection pages', 'Product page', 'Cart', 'Motion layer'],
-    state: 'Live at theaipreneurs.school. The home page shown here was captured from the public site.',
+    state: 'Live at theaipreneurs.school. The home page shown here was captured from the public site. The school programme itself is in pilot.',
   },
   {
-    slug: 'artilect-studio-website', category: 'web', client: 'Artilect, Dubai', title: 'Studio website', statuses: ['IN BUILD'],
-    problem: 'A studio site that had to carry 3D, motion and a project film.',
-    built: 'Built in Next.js with 3D, scroll motion and a project film.', role: 'Scoped and built by me.',
-    note: 'In build. Not launched yet.', service: 'website-and-shopify-development',
+    slug: 'artilect-studio-website', brand: 'artilect', category: 'web', client: 'Artilect Designs', title: 'Studio website', statuses: ['LIVE'],
+    problem: 'A studio site that had to carry 3D, motion and project films.',
+    built: 'Built in Next.js with 3D, scroll motion and project films; reviewed with the studio round by round.', role: 'Scoped and built by me, for the studio as a client.',
+    note: 'Live on its hosting address while the studio moves its own domain over.', service: 'website-and-shopify-development',
+    links: { live: 'https://artilect-website.vercel.app/' },
+    shot: { src: '/img/captures/artilect-full.jpg', alt: 'The Artilect Designs studio website home page, captured from the live site', label: 'artilect-website.vercel.app · capture of the live site' },
+    flowTitle: 'What the site carries', flow: ['Film hero', 'Work index', 'Project pages', 'Process', 'Contact'],
+    state: 'Live, reviewed with the studio. Its own domain is pending on their side.',
   },
   {
-    slug: 'green-soul-support-operation', category: 'operations', client: 'Green Soul',
+    slug: 'green-soul-support-operation', brand: 'greensoul', category: 'operations', client: 'Green Soul',
     title: 'A support operation built around the ticket', statuses: ['LIVE'],
     problem: 'Spare-part and assembly orders raised outside the support ticket, so the ticket never knew where the order was.',
     built: 'Agents raise spare-part and assembly orders from the support ticket. The order goes from ticket to draft order, payment and warehouse, and its progress comes back to the same ticket.',
-    role: 'Scoped and built by me. Vendor-owned parts are identified.', note: 'Paused once for a warehouse-sync failure; live again.',
+    role: 'Scoped and built by me, in-house. Vendor-owned parts are identified.', note: 'Paused once for a warehouse-sync failure; live again.',
     service: 'business-process-automation',
     flowTitle: 'The path of one order', flow: ['Support ticket', 'Draft order', 'Payment', 'Warehouse', 'Back to the ticket'],
     state: 'Live. The flow was paused once after a warehouse-sync failure and is running again. Parts owned by a vendor are identified as theirs.',
   },
   {
-    slug: 'artilect-client-approvals', category: 'operations', client: 'Artilect, Dubai',
+    slug: 'green-soul-voice-and-support-agents', brand: 'greensoul', category: 'ai', client: 'Green Soul',
+    title: 'AI agents for support and cart recovery', statuses: ['LIVE'],
+    problem: 'Support and abandoned-cart calls made by hand, and the same shopper questions arriving on WhatsApp, Instagram and the site.',
+    built: 'A voice agent for support and abandoned-cart calls, and a shopping assistant on WhatsApp, Instagram and the site. Both hand off to the same helpdesk.',
+    role: 'Scoped and built by me, in-house.', service: 'ai-voice-and-support-agents',
+    flowTitle: 'Two agents, one helpdesk', flow: ['Call or chat arrives', 'Agent answers', 'Needs a person?', 'Helpdesk ticket', 'Human agent'],
+    state: 'Live. A person is always reachable from any conversation. No call recordings or customer details are shown here.',
+  },
+  {
+    slug: 'rohit-khatri-ai-content-production', brand: 'rohit', category: 'ai', client: 'Rohit Khatri AI',
+    title: 'AI content production for founders', statuses: ['LIVE', 'SOME STEPS BY HAND'],
+    problem: 'A founder with a voice and no time to research, script, record, edit and publish every piece by hand.',
+    built: 'One repeatable pipeline: research, script, voice and avatar, edit and thumbnail. It runs the Rohit Khatri AI channel today, alongside a carousel engine that turns one prompt into branded slides.',
+    role: 'Scoped and built by me; run with Rohit Khatri, who reviews every piece.', service: 'ai-content-production',
+    links: { live: 'https://www.instagram.com/rohitkhatri.ai' },
+    shot: { src: '/img/work/rohit-khatri-ai-page.jpg', alt: 'Six real reel and carousel covers from the Rohit Khatri AI Instagram page', label: 'rohitkhatri.ai · real covers from the page' },
+    flowTitle: 'From topic to finished piece', flow: ['Research', 'Script', 'Voice and avatar', 'Edit', 'Thumbnail', 'Rohit reviews', 'Post'],
+    state: 'Live: it produces the channel today. A few steps are still done by hand, and a person approves every piece before it goes out.',
+  },
+  {
+    slug: 'artilect-client-approvals', brand: 'artilect', category: 'operations', client: 'Artilect Designs',
     title: 'Client approvals with a recorded decision trail', statuses: ['IN BUILD'],
     problem: 'Approvals given in messages, with no record of who agreed to which version.',
-    built: 'Stage gates, link-based client approval and an audit trail.', role: 'Scoped and built by me.',
+    built: 'Stage gates, link-based client approval and an audit trail.', role: 'Scoped and built by me, for the studio.',
     note: 'In build. The portal is not live yet.', service: 'ai-tools-for-teams',
   },
   {
-    slug: 'green-soul-attribution-checks', category: 'operations', client: 'Green Soul',
+    slug: 'green-soul-attribution-checks', brand: 'greensoul', category: 'operations', client: 'Green Soul',
     title: 'Checking attribution against the underlying orders', statuses: ['LIVE'],
     problem: 'Channel reports that did not agree with the orders underneath them.',
     built: 'Store, web analytics, ad platform and checkout data in one warehouse, with reconciliation tests.',
-    role: 'Scoped and built by me.', service: 'data-analytics-and-reporting',
+    role: 'Scoped and built by me, in-house.', service: 'data-analytics-and-reporting',
   },
   {
-    slug: 'amazon-ads-recommendations', category: 'operations', client: 'Amazon ads',
-    title: 'Amazon ads recommendations with human approval', statuses: ['LIVE'],
+    slug: 'amazon-ads-recommendations', brand: 'amazon', category: 'operations', client: 'Amazon Ads',
+    title: 'Amazon Ads recommendations with human approval', statuses: ['LIVE'],
     problem: 'Too many possible ad actions, with no ranking of which ones mattered.',
     built: 'Ranks actions by money at stake. A person approves every recommendation.',
-    role: 'Scoped and built by me.', service: 'data-analytics-and-reporting',
+    role: 'Scoped and built by me for a seller account. Amazon is the platform, not a client.', service: 'data-analytics-and-reporting',
   },
   {
-    slug: 'rohit-khatri-ai-content-production', category: 'ai', client: 'Rohit Khatri AI',
-    title: 'AI content production for founders', statuses: ['IN USE, PARTLY MANUAL'],
-    problem: 'A founder with a voice and no time to research, script, record, edit and publish every piece by hand.',
-    built: 'One repeatable pipeline: research, script, voice and avatar, edit and thumbnail. It runs the Rohit Khatri AI channel today, alongside a carousel engine that turns one prompt into branded slides.',
-    role: 'Scoped and built by me.', service: 'ai-content-production',
-    flowTitle: 'From topic to finished piece', flow: ['Research', 'Script', 'Voice and avatar', 'Edit', 'Thumbnail'],
-    state: 'In use, partly manual: some of its steps are still done by hand. A carousel engine that turns one prompt into branded slides runs alongside it.',
-  },
-  {
-    slug: 'green-soul-voice-and-support-agents', category: 'ai', client: 'Green Soul',
-    title: 'AI agents for support and cart recovery', statuses: ['PILOT', 'PARTLY LIVE'],
-    problem: 'Support and abandoned-cart calls made by hand, and the same shopper questions arriving on WhatsApp, Instagram and the site.',
-    built: 'A voice agent for support and abandoned-cart calls, in pilot, and a shopping assistant on WhatsApp, Instagram and the site, partly live. Both hand off to the same helpdesk.',
-    role: 'Scoped and built by me.', service: 'ai-voice-and-support-agents',
-    flowTitle: 'Two agents, one helpdesk', flow: ['Call or chat arrives', 'Agent answers', 'Needs a person?', 'Helpdesk ticket', 'Human agent'],
-    state: 'The voice agent is in pilot. The shopping assistant on WhatsApp, Instagram and the site is partly live. No call recordings or customer details are shown here.',
-  },
-  {
-    slug: 'artilect-rendering-with-input-gates', category: 'ai', client: 'Artilect, Dubai',
+    slug: 'artilect-rendering-with-input-gates', brand: 'artilect', category: 'ai', client: 'Artilect Designs',
     title: 'Plain-English rendering with input gates', statuses: ['IN BUILD'],
     problem: 'Studio staff asking for renders in plain English, with incomplete briefs reaching the image model.',
     built: 'A gatekeeper agent checks the inputs, an image model renders, and every delivery is versioned.',
-    role: 'Scoped and built by me.', note: 'In build. Not in use at the studio yet.', service: 'ai-tools-for-teams',
+    role: 'Scoped and built by me, for the studio.', note: 'In build. Not in use at the studio yet.', service: 'ai-tools-for-teams',
   },
   {
-    slug: 'claude-to-cad-bridge', category: 'ai', client: 'AI tooling', title: 'Claude-to-CAD bridge', statuses: ['PROTOTYPE'],
+    slug: 'aipreneurs-agency-site', brand: 'agency', category: 'web', client: 'The AiPreneurs', title: 'Agency site and offer', statuses: ['IN BUILD'],
+    problem: 'An agency that needed its offer, its page and its proof laid out before it speaks to brands.',
+    built: 'The agency page, its service structure and the engine that builds every brand preview we show.',
+    role: 'Built by me, with Rohit Khatri. The agency is an upcoming effort, not a list of paying clients.', service: 'website-and-shopify-development',
+    links: { preview: 'https://the-aipreneurs-green.vercel.app/' },
+    shot: { src: '/img/captures/agency-full.jpg', alt: 'The AiPreneurs agency page, captured from its preview', label: 'the-aipreneurs-green.vercel.app · preview' },
+    note: 'In build. A preview, not a launched site.',
+  },
+  {
+    slug: 'claude-to-cad-bridge', brand: 'tooling', category: 'ai', client: 'AI tooling', title: 'Claude-to-CAD bridge', statuses: ['PROTOTYPE'],
     problem: 'An AI can describe a drawing, but CAD software needs a real file it can open and send back.',
     built: 'An MCP server that lets an AI write real DXF drawings and round-trip them through CAD software.',
-    role: 'Scoped and built by me.', service: 'ai-tools-for-teams',
+    role: 'My own project.', service: 'ai-tools-for-teams',
   },
   {
-    slug: 'opus-edge-brand-to-store-theme', category: 'web', client: 'Opus Edge', title: 'Brand strategy to store theme', statuses: ['PROTOTYPE'],
+    slug: 'opus-edge-brand-to-store-theme', brand: 'shopify', category: 'web', client: 'Opus Edge', title: 'Brand strategy to store theme', statuses: ['PROTOTYPE'],
     problem: 'A brand idea with no strategy, design system or store behind it yet.',
     built: 'Strategy, a design system and a full store theme. Not a launched brand.', role: 'Scoped and built by me.',
     note: 'A preview store. Its photos are stock and its products, prices and reviews are samples.',
@@ -119,66 +135,111 @@ export const projects = [
     shot: { src: '/img/work/opus-edge-home-full.jpg', alt: 'The full Opus Edge preview store home page, from the headline down to the footer', label: 'opusedge.in · preview store' },
   },
   {
-    slug: 'shopify-theme-rebuild', category: 'web', client: 'Shopify theme', title: 'A Shopify theme rebuilt under a deadline', statuses: ['PROTOTYPE'],
+    slug: 'shopify-theme-rebuild', brand: 'shopify', category: 'web', client: 'Shopify theme', title: 'A Shopify theme rebuilt under a deadline', statuses: ['PROTOTYPE'],
     problem: 'An existing theme that had to be rebuilt cleanly, page for page, against a deadline.',
     built: 'A clean-room rebuild, checked page by page with automated visual diffs.', role: 'Scoped and built by me.',
     service: 'website-and-shopify-development',
   },
   {
-    slug: 'urbanfiling-services-website', category: 'web', client: 'UrbanFiling', title: 'Services website', statuses: ['PROTOTYPE'],
+    slug: 'urbanfiling-services-website', brand: null, hide: true, category: 'web', client: 'UrbanFiling', title: 'Services website', statuses: ['PROTOTYPE'],
     problem: 'A services site that an audit found wanting, with enquiries that needed somewhere to land.',
     built: 'A static site rebuilt after an audit, with forms wired to a spreadsheet.', role: 'Scoped and built by me.',
     service: 'website-and-shopify-development',
   },
   {
-    slug: 'green-soul-website-revamp', category: 'web', client: 'Green Soul', title: 'Website revamp', statuses: ['CONCEPT'],
+    slug: 'green-soul-website-revamp', brand: 'greensoul', category: 'web', client: 'Green Soul', title: 'Website revamp', statuses: ['CONCEPT'],
     problem: "The brand's site needed a position and a design direction before a new theme made sense.",
     built: 'Positioning, competitor teardowns, a design direction and a new theme. Proposed work.',
     role: 'Scoped and drafted by me. Proposed, not yet commissioned.', service: 'website-and-shopify-development',
   },
 ];
 export const projectBySlug = (s) => projects.find((p) => p.slug === s);
+export const shown = () => projects.filter((p) => !p.hide);
+
+// The work dashboard in the monitor: one card per brand, in the owner's priority order. The role line says
+// what I am to each brand, so no card reads as ownership of, or endorsement by, the brand.
+export const brands = [
+  {
+    id: 'artilect', name: 'Artilect Designs', logo: { src: '/img/brands/artilect.svg', wide: true },
+    role: 'Client · a design studio', what: 'Their website, a client-approvals portal and a rendering tool with input gates.',
+    shot: '/img/captures/artilect-viewport.jpg', link: 'https://artilect-website.vercel.app/',
+  },
+  {
+    id: 'agency', name: 'The AiPreneurs', logo: { src: '/img/brands/aipreneurs-wordmark.svg', wide: true, onLight: true },
+    role: 'The agency I build with Rohit Khatri', what: 'Website and store builds, workflow automation, WhatsApp, chat and voice agents, AI content and growth for D2C brands. Upcoming.',
+    shot: '/img/captures/agency-viewport.jpg', link: 'https://the-aipreneurs-green.vercel.app/',
+  },
+  {
+    id: 'greensoul', name: 'Green Soul', logo: { glyph: 'leaf', text: 'Green Soul', placeholder: true },
+    role: 'In-house · a D2C ergonomic furniture brand', what: 'A support operation built around the ticket, voice and chat agents, and reconciled reporting.',
+  },
+  {
+    id: 'school', name: 'The AiPreneurs School', logo: { src: '/img/brands/school-wordmark.svg', wide: true, mark: '/img/brands/school-mark.svg' },
+    role: 'Sister brand of the agency, built with Rohit Khatri', what: 'Its Shopify store, built section by section. The programme is in pilot.',
+    shot: '/img/captures/school-viewport.jpg', link: 'https://www.theaipreneurs.school/',
+  },
+  {
+    id: 'rohit', name: 'Rohit Khatri AI', logo: { glyph: 'instagram', text: 'rohitkhatri.ai' },
+    role: 'Founder client and collaborator', what: 'The content pipeline behind the Instagram page: research to finished reels and carousels, reviewed before every post.',
+    shot: '/img/work/rohit-khatri-ai-page.jpg', link: 'https://www.instagram.com/rohitkhatri.ai',
+  },
+  {
+    id: 'amazon', name: 'Amazon Ads', logo: { src: '/img/brands/amazon-ads.svg', wide: true, placeholder: true },
+    role: 'Platform · a tool for a seller account', what: 'Ranks ad actions by money at stake; a person approves every recommendation.',
+  },
+  {
+    id: 'shopify', name: 'Shopify theme work', logo: { glyph: 'shopify', text: 'Shopify themes' },
+    role: 'Theme builds for stores', what: 'A theme rebuilt page for page under a deadline, and a brand-to-store preview theme.',
+    shot: '/img/work/opus-edge-home-full.jpg', link: 'https://opusedge.in/',
+  },
+  {
+    id: 'tooling', name: 'AI tooling', logo: { glyph: 'sd', text: 'Own projects' },
+    role: 'My own prototypes', what: 'An MCP bridge that lets an AI write real CAD drawings.',
+  },
+];
+export const brandById = (id) => brands.find((b) => b.id === id);
+export const brandProjects = (id) => shown().filter((p) => p.brand === id);
 
 // The pegboard: what is on the desk right now. Each pin points at a project card.
 export const board = {
   title: 'On the desk right now',
   sub: 'Pinned to the board: what I am building or running at the moment, with its real status.',
   pins: [
-    { slug: 'artilect-studio-website', label: 'Studio site · Artilect', tag: 'IN BUILD' },
+    { slug: 'artilect-studio-website', label: 'Studio site · Artilect', tag: 'LIVE', shot: '/img/captures/artilect-viewport.jpg', shotKind: 'Capture of the live site' },
     { slug: 'artilect-client-approvals', label: 'Approvals portal', tag: 'IN BUILD' },
     { slug: 'artilect-rendering-with-input-gates', label: 'Render gates', tag: 'IN BUILD' },
-    { slug: 'green-soul-voice-and-support-agents', label: 'Voice + chat agents', tag: 'PILOT' },
-    { slug: 'rohit-khatri-ai-content-production', label: 'Content pipeline', tag: 'IN USE' },
-    { slug: 'green-soul-support-operation', label: 'Ticket-to-order flow', tag: 'LIVE' },
+    { slug: 'green-soul-voice-and-support-agents', label: 'Voice + chat agents', tag: 'LIVE', shot: '/img/work/stop-03.jpg', shotKind: 'Illustration, not a screenshot' },
+    { slug: 'rohit-khatri-ai-content-production', label: 'Content pipeline', tag: 'LIVE', shot: '/img/work/rohit-khatri-ai-page.jpg', shotKind: 'Real covers from the page' },
+    { slug: 'green-soul-support-operation', label: 'Ticket-to-order flow', tag: 'LIVE', shot: '/img/work/stop-04.jpg', shotKind: 'Illustration, not a screenshot' },
   ],
 };
 
 // Services, in the owner's order (BRIEF D2). No prices: every card is scoped before priced.
 export const services = [
   {
-    slug: 'ai-content-production', name: 'AI content for founders', status: 'In use, partly manual',
+    slug: 'ai-content-production', name: 'AI content for founders', status: 'Live, some steps by hand',
     promise: 'Run your content end to end on one repeatable pipeline, from research to finished posts and video.',
     who: 'For founders and creators with a voice and no time to produce.',
     flow: ['Research', 'Script', 'Voice and avatar', 'Edit', 'Thumbnail', 'Your review', 'You publish'],
-    experience: "My working example runs one channel today and is labelled 'in use, partly manual'. It is not a fully automatic system, and I will not sell it as one.",
+    experience: 'My working example produces one channel today. A few of its steps are still done by hand, and a person approves every piece. It is not a hands-off system, and I will not sell it as one.',
     safeguards: ['Nothing is published without your approval.', "Voice and avatar likeness are used only with the person's consent.", 'I point out where a platform asks for AI-generated content to be labelled. The labelling decision stays with you.'],
     proof: ['rohit-khatri-ai-content-production'],
   },
   {
-    slug: 'website-and-shopify-development', name: 'Websites and Shopify', status: '1 live, others in build or prototype',
+    slug: 'website-and-shopify-development', name: 'Websites and Shopify', status: 'Live sites; others in build or prototype',
     promise: 'Build a maintainable storefront or service site around its buying journey.',
     who: 'For brands and service firms with a rebuild or a launch.',
     flow: ['Page map and buying journey', 'Design system and sections', 'Templates: collection, product, cart', 'Content and motion', 'Phone and desktop checks', 'Launch and handover'],
-    experience: 'One store is live. A studio site is in build and not launched yet. Three more builds are prototypes or concepts, and each is labelled that way.',
+    experience: 'A store and a studio site are live. The agency page is in build. Two more builds are prototypes and one is a concept, and each is labelled that way.',
     safeguards: ['Your live store is not changed until you approve the launch.', 'I work through a staff or collaborator account, never your owner login.', 'You keep ownership of the theme, the code and every account.'],
-    proof: ['aipreneurs-school-shopify-store', 'artilect-studio-website', 'opus-edge-brand-to-store-theme', 'shopify-theme-rebuild', 'urbanfiling-services-website'],
+    proof: ['aipreneurs-school-shopify-store', 'artilect-studio-website', 'aipreneurs-agency-site', 'opus-edge-brand-to-store-theme', 'shopify-theme-rebuild'],
   },
   {
-    slug: 'ai-voice-and-support-agents', name: 'WhatsApp, Instagram and voice agents', status: 'Pilot, partly live',
+    slug: 'ai-voice-and-support-agents', name: 'WhatsApp, Instagram and voice agents', status: 'Live',
     promise: 'Answer repeat questions by voice and chat, and hand off to your team when a person is needed.',
     who: 'For stores and service teams with the same support questions every day.',
     flow: ['Customer calls or messages', 'Agent answers from approved information', 'Can it finish?', 'Helpdesk ticket with the conversation', 'Human agent'],
-    experience: 'My working example is at Green Soul: the voice agent is in pilot and the shopping assistant is partly live. A pilot is not a finished rollout, and I label it that way.',
+    experience: 'My working example is at Green Soul: a voice agent for support and abandoned-cart calls and a shopping assistant on WhatsApp, Instagram and the site, both live and both handing off to the same helpdesk.',
     safeguards: ['A person is always reachable from any conversation.', 'Recordings and transcripts stay in your accounts. None are shown on this site.', 'The agent answers only from information you have approved.'],
     proof: ['green-soul-voice-and-support-agents'],
   },
@@ -196,7 +257,7 @@ export const services = [
     promise: 'Reconcile business data and make the next action inspectable.',
     who: 'For founders questioning channel reports or ad decisions.',
     flow: ['Store, analytics, ads, checkout', 'One warehouse', 'Reconciliation tests', 'Dashboards', 'Ranked actions', 'Person approves'],
-    experience: 'Two examples are live: attribution checked against orders at Green Soul, and Amazon ads recommendations where a person approves every action.',
+    experience: 'Two examples are live: attribution checked against orders at Green Soul, and Amazon Ads recommendations where a person approves every action.',
     safeguards: ['A person approves every recommendation.', 'The warehouse runs on accounts you own.', 'Sources are connected with read access wherever that is enough.'],
     proof: ['green-soul-attribution-checks', 'amazon-ads-recommendations'],
   },
@@ -246,7 +307,7 @@ export const about = {
     { name: 'Verify', body: 'Duplicate and retry rules, logs and an acceptance check come before go-live.' },
     { name: 'Hand over', body: 'You get a runbook and a walkthrough, so your team can run it without me.' },
   ],
-  says: ['I would rather show you a working system than describe one.', 'Everything on this site carries its real status.', 'It is not a fully automatic system, and I will not sell it as one.'],
+  says: ['I would rather show you a working system than describe one.', 'Everything on this site carries its real status.', 'It is not a hands-off system, and I will not sell it as one.'],
 };
 
 export const toolkit = [
@@ -261,7 +322,7 @@ export const toolkit = [
 export const path = [
   {
     when: '2026 to now', what: 'Independent builds', detail: 'Independent builds for a small set of clients and my own projects.',
-    projects: ['aipreneurs-school-shopify-store', 'artilect-studio-website', 'artilect-client-approvals', 'artilect-rendering-with-input-gates', 'rohit-khatri-ai-content-production', 'claude-to-cad-bridge', 'opus-edge-brand-to-store-theme'],
+    projects: ['aipreneurs-school-shopify-store', 'artilect-studio-website', 'artilect-client-approvals', 'artilect-rendering-with-input-gates', 'rohit-khatri-ai-content-production', 'aipreneurs-agency-site', 'claude-to-cad-bridge', 'opus-edge-brand-to-store-theme'],
   },
   {
     when: 'June 2024 to now', what: 'Green Soul', detail: 'Three areas of work: servicing and conversational AI · automation and operations · growth, data and reporting to the founders.',
@@ -270,29 +331,37 @@ export const path = [
   { when: '2020 to 2023', what: "Bachelor's in Computer Science", detail: 'Degree. [institution name pending owner approval]', projects: [] },
 ];
 
-// Creative lab. Every picture is an illustration of the idea, never a sample of the piece itself.
-export const lab = {
-  title: 'Lab',
-  sub: 'Things I made because I wanted to. Each picture is an illustration of the idea, not a sample of the piece itself.',
-  items: [
-    { id: 'micro-films', title: 'AI micro-films', caption: 'Short films made end to end with AI tools.', stamp: 'SPEC WORK', proves: 'Storyboard to finished cut', img: '/img/lab/micro-films.jpg' },
-    { id: 'product-ad', title: 'A product ad', caption: 'A product ad produced entirely with AI tools.', stamp: 'SPEC WORK', proves: 'Concept, shots, edit', img: '/img/lab/product-ad.jpg' },
-    { id: 'carousel-engine', title: 'The carousel engine', caption: 'One prompt in, a branded carousel out. Part of the content pipeline.', stamp: 'LIVE', proves: 'Prompt to branded slides', img: '/img/lab/carousel-engine.jpg', project: 'rohit-khatri-ai-content-production' },
-    { id: 'document-engine', title: 'The document engine', caption: 'Long documents drafted and formatted from a short brief.', stamp: 'LIVE', proves: 'Brief to formatted pages', img: '/img/lab/document-engine.jpg' },
-    { id: 'linkedin-pipeline', title: 'Work-to-LinkedIn pipeline', caption: "Finds the week's real wins and drafts posts from them. Nothing goes out unapproved.", stamp: 'PROTOTYPE', proves: 'Draft, approve, then post', img: '/img/lab/linkedin-pipeline.jpg' },
-    { id: 'cad-bridge', title: 'The CAD bridge', caption: 'An AI writes a real DXF drawing and CAD software opens it.', stamp: 'PROTOTYPE', proves: 'Prompt to a real drawing file', img: '/img/lab/cad-bridge.jpg', project: 'claude-to-cad-bridge' },
+// The TV: a short film about the work, cut from real captures, real outputs and real reels. Silent until you unmute.
+export const film = {
+  title: 'About my work',
+  sub: 'Websites and stores, tools and AI systems, content produced on a pipeline. Cut from real captures and real outputs.',
+  src: '/media/work-film.mp4', src720: '/media/work-film-720.mp4', poster: '/media/work-film-poster.jpg',
+  note: 'Everything in the film is a capture of a live page, a real output of a tool, or a reel that was produced on the pipeline. Nothing was staged.',
+  chapters: [
+    { at: 4, name: 'Websites and stores' },
+    { at: 21, name: 'Tools and AI systems' },
+    { at: 34, name: 'Content, produced on a pipeline' },
   ],
 };
 
-// The wall frames: real captures are captioned as captures, illustrations as illustrations.
+// The console: a short original intro on the TV. Nothing in it is copied from a console maker.
+export const consoleIntro = { title: 'Off the clock', line: 'The console is where the evenings go. Press start to watch the work film instead.' };
+
+// The coffee mug: Story Time. Nothing here is invented; the film arrives when Sarthak has written and approved it.
+export const story = {
+  title: 'Story Time',
+  placeholder: 'The story behind the work goes here once Sarthak has written and approved it. Nothing on this page is invented, so until then the mug just holds coffee.',
+};
+
+// The wall frames: a photograph is captioned as a photograph, a capture as a capture.
 export const gallery = [
-  { id: 'aipreneurs', src: '/img/work/aipreneurs-home-full.jpg', title: 'AiPreneurs School store', caption: 'Capture of the live store, theaipreneurs.school', kind: 'capture', project: 'aipreneurs-school-shopify-store', tall: true },
+  { id: 'burj', src: '/img/work/burj.jpg', title: 'The tower', caption: 'Photograph, licensed stock.', kind: 'photo', tall: true },
+  { id: 'rohit-page', src: '/img/work/rohit-khatri-ai-page.jpg', title: 'The Rohit Khatri AI page', caption: 'Real reel and carousel covers from the page my content pipeline produces.', kind: 'capture', project: 'rohit-khatri-ai-content-production', tall: true },
   { id: 'opus', src: '/img/work/opus-edge-home-full.jpg', title: 'Opus Edge preview store', caption: 'Capture of the preview store. Photos are stock; products, prices and reviews are samples.', kind: 'capture', project: 'opus-edge-brand-to-store-theme', tall: true },
-  { id: 'stop-02', src: '/img/work/stop-02.jpg', title: 'AI content studio', caption: 'Illustration, not a screenshot', kind: 'illustration', project: 'rohit-khatri-ai-content-production' },
-  { id: 'stop-03', src: '/img/work/stop-03.jpg', title: 'Voice and support agents', caption: 'Illustration, not a screenshot', kind: 'illustration', project: 'green-soul-voice-and-support-agents' },
-  { id: 'stop-04', src: '/img/work/stop-04.jpg', title: 'Operations and workflow automation', caption: 'Illustration, not a screenshot', kind: 'illustration', project: 'green-soul-support-operation' },
-  { id: 'stop-05', src: '/img/work/stop-05.jpg', title: 'AI prototypes and applied tools', caption: 'Illustration, not a screenshot', kind: 'illustration', project: 'claude-to-cad-bridge' },
+  { id: 'aipreneurs', src: '/img/work/aipreneurs-home-full.jpg', title: 'AiPreneurs School store', caption: 'Capture of the live store, theaipreneurs.school', kind: 'capture', project: 'aipreneurs-school-shopify-store', tall: true },
 ];
+
+export const audio = { music: '/media/room-jazz.mp3', chime: '/media/ps5-chime.mp3' };
 
 export const contact = {
   headline: 'Tell me what you want built.',
@@ -318,7 +387,7 @@ export const bookCall = () =>
 
 // OS apps, in dock order.
 export const apps = {
-  projects: { name: 'Projects', tint: '#3b82f6' },
+  projects: { name: 'Work', tint: '#3b82f6' },
   services: { name: 'Services', tint: '#10b981' },
   about: { name: 'About', tint: '#f59e0b' },
   path: { name: 'My path', tint: '#8b5cf6' },

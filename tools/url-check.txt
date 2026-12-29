@@ -18,6 +18,7 @@
 200 https://rohitkhatri-concepts.vercel.app
 000 https://rohitkhatri.ai
 200 https://sarkar-revamp-preview.vercel.app
+200 https://sarthak-dhama-v1-review.vercel.app
 200 https://sarthak-dhama-v1.vercel.app
 200 https://sarthak-work.vercel.app
 200 https://shop.recodestudios.com
