@@ -23,7 +23,7 @@
 | Outreach sent | **none recorded** (KK deck on 26 Nov: unconfirmed, tracker D5) |
 | Clients | none paying as of today |
 | Verdict on all revamps | Rohit, 2026-12-08: "fancy, but does not sell"; no final approved |
-| Next phase | one brand at a time, brand-specific research first (`collaboration/decisions/NEXT-PHASE-brand-specific-research.md`); **started 2026-12-25 with Kritika Khurana Jewels, job KK-001, REVIEW_READY** (`collaboration/tasks/KK-001-result.md`) |
+| Next phase | one brand at a time, brand-specific research first (`collaboration/decisions/NEXT-PHASE-brand-specific-research.md`); **started 2026-12-25 with Kritika Khurana Jewels, job KK-001, REVIEW_READY** (`collaboration/tasks/KK-001-result.md`); the KK-001 build is on https://kk-revamp-preview.vercel.app since 2026-12-29 |
 
 ## This repository
 | Item | State |

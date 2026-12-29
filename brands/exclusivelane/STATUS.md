@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Updated | 2026-12-25 |
+| Updated | 2026-12-29 |
 | Relationship | Prospect (cold outreach, no contact recorded) |
 | Status | Final site not approved by Rohit: "fancy, but does not sell" (owner, 2026-12-08). Next: 1-on-1 rework, sell-first. |
 | Live site | [exclusivelane.com](https://exclusivelane.com) ✅ |

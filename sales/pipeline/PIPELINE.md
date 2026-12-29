@@ -1,6 +1,6 @@
 # Pipeline
 
-Built 2026-12-25 from the brand index. One truth: nothing has been sent to any prospect yet; every revamp waits for the 1-on-1 sell-first rework.
+Built 2026-12-29 from the brand index. One truth: nothing has been sent to any prospect yet; every revamp waits for the 1-on-1 sell-first rework.
 
 | Stage | Brands |
 |---|---|

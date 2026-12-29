@@ -1,6 +1,6 @@
 # Brand index
 
-> The entry point for any brand discussion. Built 2026-12-25 by `tools/build-brand-docs.py` from the brand cards and the synced folders; re-run after a sync. Statuses are what the workspace records, not estimates.
+> The entry point for any brand discussion. Built 2026-12-29 by `tools/build-brand-docs.py` from the brand cards and the synced folders; re-run after a sync. Statuses are what the workspace records, not estimates.
 
 **Standing facts (owner + Rohit, 2026-12-08):** every revamp so far was built by one recipe (`/revamp`); Rohit's verdict on the finals is "fancy, but does not sell"; no final is approved; **no cold email is recorded as sent**. Next phase: one brand at a time, brand-specific research first (`../collaboration/decisions/NEXT-PHASE-brand-specific-research.md`).
 

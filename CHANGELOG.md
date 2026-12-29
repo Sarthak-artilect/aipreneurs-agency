@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-29: KK-001 build on the preview link
+- The owner asked to see the KK-001 build on Vercel; the frozen `dist` was deployed to the existing `kk-revamp-preview` project (same URL, previous deployment kept for rollback). Card, result summary, tasks and status updated. No new URL, nothing sent.
+
 ## 2026-12-25 (night): job queue registered, KK-001 run
 - `collaboration/jobs/`: the shared ChatGPT–Claude Google Drive "Workflow" folder registered as the permanent incoming job queue (protocol in `collaboration/jobs/README.md`); `KK-001.md` saved verbatim with its Drive version.
 - `collaboration/tasks/KK-001-result.md`: the public result summary (REVIEW_READY). Brand card, `brands/INDEX.md` and the generated KK docs updated; research, matrix, checklist, blockers and the QA report synced from KK-revamp.

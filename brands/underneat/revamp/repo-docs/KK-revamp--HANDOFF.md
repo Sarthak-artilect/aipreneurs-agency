@@ -7,10 +7,10 @@
 **Task:** Job KK-001 (ChatGPT brief, owner command): research-first home refinement with the brand's own films + 6-slide founder deck · **Workstream:** first 1-on-1 brand
 **Verified state:** local build has the brand film behind the manifesto (muted, lazy, poster under reduced motion) and the brand clip in the Founder's Note (explicit Play, sound on tap)
 **Verified state (cont.):** QA 15/15 (320/390/1440, 0 errors), critic 33/40, CRO 19/20, fact check fixed; sell-probe: first product 2.6 screens, no-buy stretch 3.0 (pre-existing fails)
-**Verified state (cont.):** deck rendered and inspected (6 slides, PDF); nothing deployed, nothing sent, nothing spent; public preview still shows the November build
-**Next 3:** 1. Sarthak + Rohit review the local build, deck and `research/KK-001/BLOCKERS.md` 2. Decide the redeploy of `preview/dist` 3. Decide the catalogue re-sync (49 live vs 36)
+**Verified state (cont.):** deck rendered and inspected (6 slides, PDF); redeployed to kk-revamp-preview.vercel.app on 2026-12-29 at the owner’s request; nothing sent, nothing spent
+**Next 3:** 1. Sarthak + Rohit review https://kk-revamp-preview.vercel.app, the deck and `research/KK-001/BLOCKERS.md` 2. Decide the catalogue re-sync (49 live vs 36) 3. Decide the send
 **Blockers:** no spoken founder video exists on authorized channels (brand clip used, labelled); live footer WhatsApp number differs from the brief; see BLOCKERS.md (6 items)
-**Decisions pending (owner):** redeploy to kk-revamp-preview (yes/no) · re-crawl catalogue (yes/no) · send the deck (needs Rohit's "it sells") · founder identity in the clip (confirm)
+**Decisions pending (owner):** re-crawl catalogue (yes/no) · send the deck (needs Rohit's "it sells") · founder identity in the clip (confirm)
 **Key files:** `clients/kritika-khurana-jewels/research/KK-001/`, `clients/kritika-khurana-jewels/audit/kk-001/QA-2026-12-25.md`, `clients/kritika-khurana-jewels/pitch/kk-001-deck/`
 **Verification:** `node engine/tools/kk001-qa.mjs` 15/15 PASS · `snap.js kritika-khurana-jewels home` 0 errors · sell-probe home: 2 gate fails (pre-existing) · critic 33/40 · CRO 19/20
 **More:** see "## KK-001 (2026-12-25)" below

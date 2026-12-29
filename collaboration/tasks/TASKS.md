@@ -13,5 +13,5 @@ State as of 2026-12-25. Gates named here are the project's own (`WORKFLOW.md`, `
 | 7 | Decide whether the Clash Display files are purged from git history (`FONTS.md`) | owner | history rewrite with the owner present | open |
 | 8 | Restore or retire `midnightangelsbypc-preview.vercel.app` (404) | Claude, in that brand's session | URL check | open |
 | 9 | Review job KK-001: local build, deck, blockers (`collaboration/tasks/KK-001-result.md`) | owner → Rohit | Rohit's "it sells" | waiting |
-| 10 | KK: redeploy the KK-001 build to the preview link | owner decides, Claude in the KK session | URL check | open |
+| 10 | KK: redeploy the KK-001 build to the preview link | owner decides, Claude in the KK session | URL check | **done 2026-12-29** (owner asked to see it on Vercel) |
 | 11 | KK: re-crawl the live catalogue (49 products vs 36 in the demo) | owner decides, Claude in the KK session | fact check | open |

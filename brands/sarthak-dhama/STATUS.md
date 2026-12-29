@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Updated | 2026-12-25 |
+| Updated | 2026-12-29 |
 | Relationship | Personal brand of the owner |
 | Status | **V1 "the room" live since 2026-12-25** (owner's brief of the same day: reverse engineer the vivektiwari.com concept, adapt it to Sarthak, deploy; V2 adds the story). Owner to react; then the V2 brief. The 2026-11-29 gate (sell plan, looks A/B/C) is superseded. |
 | Live site | missing |

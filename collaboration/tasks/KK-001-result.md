@@ -6,7 +6,7 @@
 | Run | 2026-12-25, Claude Code, on the owner's command |
 | Status | **REVIEW_READY** (with blockers listed below) |
 | Reviewers | Sarthak and Rohit, before any external pitch |
-| Deployed / sent / spent | nothing, nothing, nothing. The public preview still shows the November build |
+| Deployed / sent / spent | **2026-12-29: the KK-001 build was redeployed to the already-authorized preview link https://kk-revamp-preview.vercel.app at the owner's request** (noindex, not connected to the store). Nothing sent, nothing spent |
 
 ## Top 3 findings
 1. **The founder is the brand's whole proof, and she was absent from the demo.** 1.8M people follow her; the brand account has 23.8K. The live site runs her films in the hero and under the Founder's Note; the November demo had neither. No spoken founder message exists on any authorized channel, only text interviews, so the brand's own film is used and labelled as such.
@@ -28,7 +28,7 @@ Media: posters, `preload="none"`, intersection-based attach, reduced-motion fall
 `clients/kritika-khurana-jewels/audit/kk-001/` → `before/`, `after/`, `live-2026-12-25/` (live site at 390 and 1440), `qa/`, `sell-probe/`, `QA-2026-12-25.md`. Screenshots stay local (media rule); the written QA report is synced to `brands/kritika-khurana-jewels/website-audit/kk-001/QA-2026-12-25.md`.
 
 ## Review path
-Local only, by design: in `KK-revamp`, `node engine/tools/preview.js build kritika-khurana-jewels`, then serve `clients/kritika-khurana-jewels/preview/dist` on a local port. The already-authorized link https://kk-revamp-preview.vercel.app was **not** redeployed (brief §6).
+https://kk-revamp-preview.vercel.app (the already-authorized review link; redeployed with this build on 2026-12-29 after the owner asked to see it there). Local: in `KK-revamp`, `node engine/tools/preview.js build kritika-khurana-jewels`, then serve `clients/kritika-khurana-jewels/preview/dist`.
 
 ## Deck
 `KK-revamp/clients/kritika-khurana-jewels/pitch/kk-001-deck/` → `index.html` (editable source) + `KK-001-Proposal-AiPreneurs.pdf` (6 slides, 1920×1080, every page rendered and inspected). Slides: understanding the brand · what the current site misses · before/after (three real phone pairs) · how it helps the shopper · what AiPreneurs can deliver · demo link + free 30-minute call. No technical tables, no revenue or uplift claims, no pricing, no endorsements, no Microsoft affiliation, not presented as approved or paying work. Pitch drafts (email, WhatsApp) written, **not sent**. Deck and drafts stay local until approved (nonpublic sales material).
@@ -52,12 +52,11 @@ Local only, by design: in `KK-revamp`, `node engine/tools/preview.js build kriti
 2. The live founder clip carries a "PREVIEW" strip; cropped out, the crop should be confirmed with the owner.
 3. The person in the clip is assumed to be the founder; unverified.
 4. Catalogue drift (36 → 49 products) and a new footer WhatsApp number on the live site.
-5. The public preview link still shows the November build.
+5. ~~The public preview link still shows the November build.~~ Cleared 2026-12-29: redeployed.
 6. Rights: assets are the brand's; use is limited to a private review build until the brand agrees.
 
 ## Next decision (owner)
 | Decision | Options |
 |---|---|
-| Redeploy the KK-001 build to the existing preview link | yes / no |
 | Re-crawl the live catalogue before any pitch | yes / no |
 | Send the deck | after Rohit's "it sells", and after blockers 3 and 6 are cleared |

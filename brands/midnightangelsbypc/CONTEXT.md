@@ -1,6 +1,6 @@
 # MidNight Angels by PC: context map
 
-Built 2026-12-25. Read `README.md` first, then only the folder the task needs.
+Built 2026-12-29. Read `README.md` first, then only the folder the task needs.
 
 | Folder | What is in it | Files |
 |---|---|---|
