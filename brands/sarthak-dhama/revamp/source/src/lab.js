@@ -26,7 +26,7 @@ export function buildLab({ onClose, onChange, onProject } = {}) {
     head.append(x);
     rail = el('div', 'rail'); rail.setAttribute('role', 'listbox'); rail.setAttribute('aria-label', 'Lab pieces');
     tiles = items.map((it, i) => {
-      const t = el('button', 'ltile ' + it.kind); t.type = 'button'; t.dataset.id = it.id; t.setAttribute('role', 'option'); t.tabIndex = i ? -1 : 0;
+      const t = el('button', 'ltile ' + it.kind + (it.tall ? ' tall' : '')); t.type = 'button'; t.dataset.id = it.id; t.setAttribute('role', 'option'); t.tabIndex = i ? -1 : 0;
       t.innerHTML = `<img src="${it.poster}" alt="" loading="lazy" decoding="async"><span class="cap"><b>${esc(it.title)}</b><small>${esc(it.source)}</small></span>`;
       t.addEventListener('click', () => show(it.id));
       t.addEventListener('focus', () => focusTile(i));
@@ -47,11 +47,11 @@ export function buildLab({ onClose, onChange, onProject } = {}) {
   }
   function show(id) {
     const i = items.findIndex((x) => x.id === id); if (i < 0) return;
-    const it = items[i]; cur = id; focusTile(i);
+    const it = items[i]; cur = id; focusTile(i); tiles[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
     viewer.querySelectorAll('video').forEach((v) => v.pause());
     viewer.innerHTML = '';
     const up = el('button', 'chip up', '‹ All pieces'); up.type = 'button'; up.onclick = () => back();
-    const stage = el('div', 'vstage ' + it.kind);
+    const stage = el('div', 'vstage ' + (it.tall ? 'reel' : it.kind)); // a tall piece takes the portrait box whatever its kind
     if (it.src) {
       const v = el('video'); v.src = it.src; v.poster = it.poster; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.disablePictureInPicture = true;
       v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-label', it.title + ', silent');
@@ -76,7 +76,7 @@ export function buildLab({ onClose, onChange, onProject } = {}) {
   /** One step out: the viewer closes first, then the lab. */
   function back() {
     if (!opened) return false;
-    if (cur) { cur = null; viewer.querySelectorAll('video').forEach((v) => v.pause()); viewer.hidden = true; root.classList.remove('viewing'); tiles[focusIdx]?.focus({ preventScroll: true }); change(); return true; }
+    if (cur) { cur = null; viewer.querySelectorAll('video').forEach((v) => v.pause()); viewer.hidden = true; root.classList.remove('viewing'); tiles[focusIdx]?.focus({ preventScroll: true }); tiles[focusIdx]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); change(); return true; }
     close(); return true;
   }
   function onKey(e) {

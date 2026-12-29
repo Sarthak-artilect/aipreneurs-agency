@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+const URL = process.env.URL || 'http://127.0.0.1:4532/'; const out = process.env.OUT || '.';
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const shot = async (w, h, name, fn) => { const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w < 800 ? 2 : 1, isMobile: w < 800, hasTouch: w < 800 }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message)); await page.goto(URL, { waitUntil: 'load' }); await page.waitForTimeout(2000); if (fn) await fn(page); await page.screenshot({ path: `${out}/${name}.jpg`, quality: 85 }); if (errs.length) console.log(name, 'ERRORS', errs); await ctx.close(); };
+  const lab = async (p) => { await p.$eval('button.door.laptop', (b) => b.click()); await p.waitForTimeout(3600); };
+  const viewer = async (p) => { await lab(p); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter'); await p.waitForTimeout(2500); console.log('viewer', await p.evaluate(() => { const v = document.querySelector('#lab .vstage video'), s = document.querySelector('#lab .vstage'); const a = v.getBoundingClientRect(), b = s.getBoundingClientRect(); return { video: [a.left, a.top, a.width, a.height].map(Math.round), stage: [b.left, b.top, b.width, b.height].map(Math.round), inside: a.bottom <= b.bottom + 1 && a.top >= b.top }; })); };
+  await shot(390, 844, 'p390-rest', async (p) => { await p.waitForTimeout(8000); console.log('390 doors', await p.evaluate(() => [...document.querySelectorAll('button.door')].map((b) => b.className.split(' ')[1] + ':' + Math.round(b.getBoundingClientRect().left) + '..' + Math.round(b.getBoundingClientRect().right)).join(' '))); });
+  await shot(320, 568, 'p320-rest', async (p) => p.waitForTimeout(6000));
+  await shot(768, 1024, 'p768-rest', async (p) => p.waitForTimeout(8000));
+  await shot(1024, 768, 'p1024x768-rest', async (p) => p.waitForTimeout(8000));
+  await shot(1920, 1080, 'd1920-rest', async (p) => p.waitForTimeout(9000));
+  await shot(1440, 900, 'lab-grid-1440', lab);
+  await shot(1440, 900, 'lab-viewer-1440', viewer);
+  await shot(1280, 720, 'lab-viewer-1280', viewer);
+  await shot(1920, 1080, 'lab-viewer-1920', viewer);
+  await shot(390, 844, 'p390-lab-viewer', viewer);
+  await shot(390, 844, 'p390-story', async (p) => { await p.$eval('button.door.mug', (b) => b.click()); await p.waitForTimeout(6000); });
+  await shot(390, 844, 'p390-tv', async (p) => { await p.$eval('button.door.tv', (b) => b.click()); await p.waitForTimeout(5000); });
+  await shot(390, 844, 'p390-geo', async (p) => { await p.evaluate(() => window.__sd.geo(true)); await p.waitForTimeout(800); });
+  await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 3000))]); process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });

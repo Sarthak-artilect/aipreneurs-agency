@@ -29,6 +29,7 @@ function apply() {
   state.ty = clamp(state.ty, vh() - S.H * s, 0);
   sceneEl.style.transform = `translate3d(${state.tx}px,${state.ty}px,0) scale(${state.z})`;
   room.classList.toggle('zoomed', state.z > 1.18);
+  geoEl?.upd();
 }
 
 function layout(keepView) {
@@ -90,7 +91,7 @@ room.addEventListener('pointerdown', (e) => {
   room.setPointerCapture?.(e.pointerId);
   cancelAnimationFrame(state.anim);
   if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: state.z }; downDoor = null; }
-  room.classList.add('grabbing'); state.touched = true; document.body.classList.remove('hint');
+  room.classList.add('grabbing'); state.touched = true;
 });
 room.addEventListener('pointermove', (e) => {
   if (!pointers.has(e.pointerId)) return;
@@ -122,7 +123,7 @@ room.addEventListener('wheel', (e) => {
   if (busy()) return;
   e.preventDefault();
   const f = Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016));
-  zoomAt(state.z * f, e.clientX, e.clientY); state.touched = true; document.body.classList.remove('hint');
+  zoomAt(state.z * f, e.clientX, e.clientY); state.touched = true;
 }, { passive: false });
 room.addEventListener('dblclick', (e) => { if (!e.target.closest('button, a') && !busy()) (zoomed() ? home() : zoomAt(2.2, e.clientX, e.clientY)); });
 const zoomBy = (f) => { const z = clamp(state.z * f, 1, ZMAX); return flyTo(z, vw() / 2 - ((vw() / 2 - state.tx) / state.z) * z, vh() / 2 - ((vh() / 2 - state.ty) / state.z) * z, 400); };
@@ -132,7 +133,6 @@ $('zout').onclick = () => zoomBy(1 / 1.5);
 /** Click a door: fly to it, then open what is behind it. */
 export async function enter(d, instant) {
   if (!d) return;
-  document.body.classList.remove('hint');
   await frameBox(d.box, d.fit, instant ? 0 : 650);
   onOpen(d.to, d);
 }
@@ -156,7 +156,7 @@ function build() {
   for (const d of S.doors) {
     const b = el('button', 'door ' + d.id); b.type = 'button'; b.dataset.door = d.id; b.setAttribute('aria-label', d.label);
     Object.assign(b.style, pct(...d.box));
-    b.append(el('span', 'tag', d.label), el('span', 'dot'));
+    b.append(el('span', 'tag', d.label));
     dl.append(b);
   }
   for (const f of S.frames) {
@@ -167,7 +167,7 @@ function build() {
   S.pins.forEach((q, i) => {
     const pin = board.pins[i]; if (!pin) return;
     const p = projectBySlug(pin.slug);
-    const note = html('div', 'note' + (i >= 4 ? ' sticky' : ''), `<b>${pin.label}</b><i>${pin.tag}</i>${i < 4 && p ? `<s>${p.client}</s>` : ''}`);
+    const note = html('div', 'note', `<b>${pin.label}</b><i>${pin.tag}</i>${p ? `<s>${p.client}</s>` : ''}`); // six cards, one style
     fl.append(quadBox(q, 'pinned', note));
   });
   // Idle life: the character breathing and blinking (cut-outs over the painting), steam off the mug, a sheen on the monitor.
@@ -235,13 +235,67 @@ export function stopTv() {
 function setArt() {
   art.src = S.src.main; art.srcset = S.src.srcset || ''; art.width = S.W; art.height = S.H; art.alt = S.alt;
 }
-function switchScene(next) { S = next; setArt(); build(); layout(false); }
+function switchScene(next) { S = next; setArt(); build(); layout(false); if (geoOn) geo(true); }
 
 export function init() {
   setArt(); build(); layout(false);
   addEventListener('resize', () => { const n = sceneFor(narrow()); if (n !== S) switchScene(n); else layout(true); });
   // The caption's "how" line depends on the pointer.
   const touch = coarse && !matchMedia('(hover:hover)').matches;
-  room.classList.toggle('touch', touch);
-  setTimeout(() => { if (!state.touched && !busy()) document.body.classList.add('hint'); }, 2200);
+  room.classList.toggle('touch', touch); if (touch) { const e = $('escBtn'); e.textContent = '‹ Back'; e.setAttribute('aria-label', 'Back to the room'); }
+  setTimeout(glint, 2400);
+  $('doors').addEventListener('focusin', (e) => { const b = e.target.closest('button.door'); if (b) keepTagInside(b); });
+}
+
+/** A single, gentle pass of light over the objects you can open: each one lights up once, with its label, in reading order. Never again after that, never on reduced motion. */
+function glint() {
+  if (state.touched || busy() || reduce) return;
+  const order = ['monitor', 'phone', 'pegboard', 'frames', 'laptop', 'me', 'frame4', 'mug', 'tv', 'notebooks'].filter((id) => door(id)); // neighbours never light together
+  order.forEach((id, i) => setTimeout(() => {
+    if (state.touched || busy() || state.z > 1.05) return;
+    const b = $('doors').querySelector('.door.' + id); if (!b) return;
+    b.classList.add('lit'); keepTagInside(b);
+    const tr = b.querySelector('.tag')?.getBoundingClientRect(), cr = $('cap').getBoundingClientRect();
+    if (tr && tr.bottom > cr.top && tr.top < cr.bottom && tr.right > cr.left && tr.left < cr.right) { b.classList.remove('lit'); return; } // it would sit on the caption: skip this one
+    setTimeout(() => b.classList.remove('lit'), 950);
+  }, i * 540));
+}
+/** A door's label stays inside the room: shift it when it would run off the left or right edge. */
+function keepTagInside(b) {
+  const tag = b.querySelector('.tag'); if (!tag) return;
+  tag.style.marginLeft = '0px';
+  const r = tag.getBoundingClientRect(), R = room.getBoundingClientRect(), pad = 8;
+  const shift = r.left < R.left + pad ? R.left + pad - r.left : r.right > R.right - pad ? R.right - pad - r.right : 0;
+  if (shift) tag.style.marginLeft = shift + 'px';
+}
+
+// ----- Developer diagnostics (?geo=1 or window.__sd.geo(true)): every layer's geometry, drawn from the one image coordinate system -----
+let geoOn = false, geoEl = null;
+export function geo(on = true) {
+  geoOn = on; geoEl?.remove(); geoEl = null; document.body.classList.toggle('geo', on);
+  if (!on) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${S.W} ${S.H}`); svg.setAttribute('class', 'layer geo'); svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, attrs, text) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; svg.append(n); return n; };
+  const fs = Math.round(S.W / 170), sw = fs / 8;
+  const label = (x, y, t, c) => add('text', { x, y, fill: c, 'font-size': fs, 'font-family': 'ui-monospace, Menlo, monospace', 'font-weight': 700, 'paint-order': 'stroke', stroke: '#000', 'stroke-width': fs / 5 }, t);
+  const poly = (q, c, name) => {
+    add('polygon', { points: q.map((p) => p.join(',')).join(' '), fill: c, 'fill-opacity': .08, stroke: c, 'stroke-width': sw });
+    q.forEach(([x, y], i) => { add('circle', { cx: x, cy: y, r: fs / 4, fill: c }); label(i % 3 === 0 ? x - fs * 4.2 : x + fs / 3, i < 2 ? y - fs / 2 : y + fs * 1.1, `${x},${y}`, c); });
+    if (name) label(q[0][0], q[0][1] - fs * 1.6, name, c);
+  };
+  const box = ([x, y, w, h], c, name) => { add('rect', { x, y, width: w, height: h, fill: 'none', stroke: c, 'stroke-width': sw, 'stroke-dasharray': `${fs / 2} ${fs / 3}` }); label(x + fs / 3, y + h - fs / 2, `${name} ${x},${y} ${w}×${h}`, c); };
+  for (const d of S.doors) { box(d.box, '#3cf', 'door:' + d.id); if (d.quad) poly(d.quad, '#f6f', 'screen:' + d.id); }
+  S.frames.forEach((f) => poly(f.quad, '#5f9', 'frame:' + f.gallery));
+  S.pins.forEach((q, i) => poly(q, '#ff5', 'pin' + i));
+  if (S.tv) poly(S.tv.quad, '#f55', 'tv');
+  if (S.character) box(S.character.box, '#fa5', 'character');
+  if (S.steam) box(S.steam, '#fff', 'steam');
+  add('line', { x1: S.focus.x - fs * 2, y1: S.focus.y, x2: S.focus.x + fs * 2, y2: S.focus.y, stroke: '#fff', 'stroke-width': sw });
+  add('line', { x1: S.focus.x, y1: S.focus.y - fs * 2, x2: S.focus.x, y2: S.focus.y + fs * 2, stroke: '#fff', 'stroke-width': sw });
+  label(S.focus.x + fs, S.focus.y - fs, `camera home ${S.focus.x},${S.focus.y}`, '#fff');
+  sceneEl.append(svg);
+  const info = el('div', 'geoinfo');
+  const upd = () => { info.textContent = `GEO · ${narrow() ? 'phone' : 'desk'} painting ${S.W}×${S.H} · viewport ${vw()}×${vh()} · k ${state.k.toFixed(4)} · z ${state.z.toFixed(2)} · ${S.doors.length} doors · ${S.frames.length} frames · ${S.pins.length} pins · cyan door box · magenta screen quad · green frame aperture · yellow pin · red tv · orange character`; };
+  upd(); room.append(info); geoEl = { upd, remove: () => { svg.remove(); info.remove(); } };
 }

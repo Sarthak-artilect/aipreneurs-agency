@@ -1,14 +1,58 @@
-# SD-003 result: Sarthak Dhama portfolio, complete visual reconstruction and cinematic experience
+# SD-003 result: Sarthak Dhama portfolio, complete visual reconstruction and cinematic experience (reworked)
 
 | | |
 |---|---|
-| Job | `collaboration/jobs/SD-003.md` (pasted by the owner into the Claude session on 2026-12-29; no Drive file id) |
-| Run | 2026-12-29, Claude Code, in `sarthak-dhama-site` (the brand's own folder); three agents in parallel (room painting, TV film re-cut, Story Time) under one consolidated credit approval |
-| Supersedes | **SD-001 and SD-002.** Their conflicting requirements (three-quarter painting, PS5 console, 64 s film, animatic Story Time) are withdrawn; their result files stay as history |
-| Status | **REVIEW_READY** (no mandatory visual requirement left open; the optional items are listed below) |
+| Job | `collaboration/jobs/SD-003.md` (pasted by the owner into the Claude session on 2026-12-29; no Drive file id), then the owner's rework order "SD-003 — CRITICAL VISUAL FAILURE / IMMEDIATE REWORK" the same evening (pasted; appended to the job copy) |
+| Run | 2026-12-29, Claude Code, in `sarthak-dhama-site` (the brand's own folder); first delivery with three agents under one consolidated credit approval, then the rework in four rounds, each checked by an independent reviewer agent on the deployed site |
+| Supersedes | **SD-001 and SD-002.** Their result files stay as history |
+| Status | ****REVIEW_READY (rework)** — the independent reviewer signed off on the deployed round-4 build after four passes; the owner's rubric score decides** |
 | Reviewers | Sarthak (rubric owner); Rohit for the Rohit Khatri AI frame and the reels in the TV film and the Creative Lab |
-| Deployed / sent / spent | **Review link only:** https://sarthak-dhama-v1-review.vercel.app (private Vercel project `sarthak-dhama-v1-review`, `X-Robots-Tag: noindex, nofollow`). **Production untouched:** https://sarthak-dhama-v1.vercel.app. **7,374 Magnific credits** (balance 42,375 → 35,004 + 3 pending; owner-approved cap 8,500: "All three, cap 8,500"). Nothing sent, no domain, no production change |
-| Commits | site `Sarthak-artilect/sarthak-dhama-site` **74be17f** (tag `v3-review-sd003`; checkpoint before the job `v1.1-review-sd001` = 213da47) |
+| Deployed / sent / spent | **Review link only:** https://sarthak-dhama-v1-review.vercel.app (private Vercel project `sarthak-dhama-v1-review`, `X-Robots-Tag: noindex, nofollow`). **Production untouched:** https://sarthak-dhama-v1.vercel.app. **7,374 Magnific credits** in the first delivery (cap 8,500, owner-approved); **0 credits in the rework**. Nothing sent, no domain, no production change |
+| Commits | site `Sarthak-artilect/sarthak-dhama-site`: first delivery **74be17f** (tag `v3-review-sd003`), rework **68f9336** (tag `v3-review-sd003-rework`); checkpoint before the job `v1.1-review-sd001` = 213da47 |
+
+## The rejection and its root cause (confirmed)
+The owner rejected the first delivery from a screenshot: two chairs, PS5 and controller, TV footage over a GTA wallpaper, video outside the TV, the Burj outside its frame, screenshots floating on the wall, empty frames, statuses on a window, several dots on the monitor, a blank monitor, text over the laptop.
+
+**Root cause: a stale browser cache, not the delivered painting.** SD-001 had served the painting and film at `/img/room/…` and `/media/…` with `Cache-Control: public, max-age=31536000, immutable`. SD-003 overwrote the same URLs. The owner's browser therefore kept the SD-001 painting (three-quarter room, PS5, GTA TV) and SD-001 film under the new V3 overlays, hotspots and frames, which produced every item on the list. Reproduced pixel for pixel by loading the V3 build over the old assets: `sarthak-dhama-site/clients/sarthak-dhama/design/sd-003/shots/root-cause-stale-cache.jpg` (next to the actual V3: `before-after-rework.jpg`). Evidence that the same paths were served before: `git ls-tree -r 213da47`.
+
+**Fix.** Every changed asset lives in a versioned folder (`/img/room-v3/`, `/media/v3/`, `/media/v3/story/`); the old URLs are deleted (404); `vercel.json` keeps `immutable` for the hashed `/assets/` only and sends `max-age=0, must-revalidate` for `/img` and `/media`. The owner's first look at the review link should be a fresh browser or a hard reload.
+
+## What the rework changed (0 credits)
+| Owner's section | Done |
+|---|---|
+| §2 cache / asset versions | confirmed and fixed as above; deploy headers verified on the live site |
+| §3 room artwork | the V3 painting itself passes Gate A (one chair, no PS5, straight-on, Sarthak seated). Local edits only: a fourth frame composited onto the desktop painting (now four frames with subjects), the light wall panel beside the monitor and a pegboard sticker repainted, the phone painting extended to 3072 × 6650 so a 390 or 320 phone shows the whole room width |
+| §4 artwork vs dynamic content | every screen, frame, pin and status is an overlay on measured geometry; nothing is painted twice |
+| §5 geometry + diagnostics | `scene.js` rebuilt per painting; `?geo=1` (developer only) draws every door box, screen quad with four corner coordinates, frame aperture, pin, TV quad, character box and camera home |
+| §6 TV film | clip inventory with timestamps and sources `design/sd-003/FILM-INVENTORY.md` (14 shots; AI agents / automation have no genuine recording and are not faked); the video element now equals the screen quad exactly (measured 152,60 · 1149 × 782 on the recording), `object-fit: contain`, no controls, silent, ends → idle loop |
+| §7 frames | dusk Burj Khalifa re-cut into its aperture; four frames filled (Burj, AiPreneurs page, Rohit Khatri AI page, Opus Edge page); apertures measured by flood fill |
+| §8 pegboard | six statuses in one card style, inside the board region, readable at zoom |
+| §9 typography | caption pinned bottom-left with a max width and height steps; never over the laptop or desk at any tested size |
+| §10 indicators | yellow dots removed; hover / focus outline + glow, a one-time glint pass with labels after load (skips the caption area), keyboard focus labels, touch "‹ Back" pill |
+| §11 laptop | PS5 gone; the Creative Lab viewer sizes portrait and landscape pieces inside its stage at every size; rail labels under the tiles, right-edge fade |
+| §12 Story Time | unchanged: 109 s silent animated short, autoplay, no controls, discreet exit; end → room verified on the deployment |
+| §13 gates | A raw artwork, B interactive, C deployed in fresh browser contexts: desktop + phone screenshots, TV playback recording, interaction recordings, phone tour; an independent reviewer agent inspected the actual deployed screenshots in four passes |
+| §14 credits | 0 spent; one consolidated optional request below |
+
+## Independent review (reviewer agent, fresh contexts, its own captures)
+| Pass | Result |
+|---|---|
+| 1 | the owner's 18 complaints: 15 absent, 1 by design (dark monitor at rest), 1 mild (bean bag at the painting's edge), 1 partly (composition). Own findings: 2 blockers (TV picture cropped by the cover fit, Lab viewer cutting portrait reels), 6 should-fixes, 8 nits. "Not yet, but close" |
+| 2 | everything fixed but the Lab viewer; four new points (rail labels, 390 cutting the board, glint while zoomed, an orphan word) |
+| 3 | Lab viewer fixed. **"Yes, would show this to a demanding client as the corrected version"**, with the phone Back chip and the travel-recap portrait fixed first (both fixed) |
+| 4 | round-4 deployment: a–d each PASS with measurements on the live site (Back pill 78 × 44; travel-recap 299 × 531 at 1280 and 314 × 559 at 390 inside the panel; 72 px rail fade; no label over the 768 caption in 0–10 s); openings at 1920 and 390 without regression. **Final verdict: "Yes — this deployed build is the corrected SD-003 I would show a demanding client."** Captures: `shots/review-pass4/` |
+
+## Evidence (all in `sarthak-dhama-site/clients/sarthak-dhama/design/sd-003/`)
+| Item | File |
+|---|---|
+| Root cause | `shots/root-cause-stale-cache.jpg`, `shots/before-after-rework.jpg`, `shots/before-after-phone.jpg` |
+| Raw artwork | `shots/raw-painting-rework-1920.jpg`, `shots/raw-phone-painting-rework-1080.jpg`, `shots/painting-3-vs-4-frames.jpg`, enlarged crops `shots/enlarged-*.jpg` |
+| Deployed opening views | `shots/open-{1920x1080,1440x900,1280x720,768x1024,390x844,320x568}.jpg` |
+| Frame alignment | `shots/geo/` (diagnostics overlay at three sizes + six zooms), `shots/zoom-frames.jpg`, `GEOMETRY.md` |
+| TV playback | `recordings/tv-playback.mp4` (65 s, click → film → room), `tv-playback-sheet.jpg`, `tv-playback-last-frame.jpg` |
+| Interaction | `recordings/interactions.mp4`, `laptop.mp4`, `phone-tour.mp4` (+ sheets) |
+| Round fixes | `shots/fixes/` |
+| Report | `SD-003.md` (§7 root cause, §8–8d rounds, §9 Gate C table, §10 review, §11 spend request), `FILM-INVENTORY.md`, QA scripts `qa/` |
 
 ## Delivered against the job
 | Area | Delivered |
@@ -34,17 +78,25 @@
 | C · 20 stills + 21 clips, 2 retries | 4,815 |
 | Account balance moved | **7,374** (ledgers sum to 7,521; Magnific charged a few items under the simulated cost) |
 
-## Open points (none blocks the review)
+## Open points and accepted items
 | Item | State |
 |---|---|
 | Blink | eyes-closed frame not produced (≈ 75 credits if wanted) |
-| Story Time shots c06-s01, c07-s02 | scored 7/10 by the agent's QA (speech bubbles with illegible glyphs; light motif reads as a glow); retry optional |
-| 320 × 568 | the hero copy covers most of the room at that height (CSS tweak if the owner cares) |
-| Opus Edge | store answered HTTP 402 at record time; absent from the TV film; its page hangs in a frame on the phone painting only |
+| Story Time shots c06-s01, c07-s02 | scored 7/10 (illegible speech-bubble glyphs; light motif reads as a glow); retry optional |
+| Accepted as is | 1024 × 768 landscape shows the wide painting with its sides cut; ≈ 24 % wall above the TV in the 390 opening (the tall painting's price for the whole room width); faint pin ghosts; the film's own captions; the 1920 Lab viewer's spare column |
+| Opus Edge | store answered HTTP 402 at record time; absent from the TV film; its page hangs in the fourth frame |
 | Real devices | iOS Safari / Android Chrome not testable from this machine |
 | Records carried from SD-001 | three LIVE statuses on the owner's word; "88 point" unexplained; official Green Soul / Amazon Ads marks and WhatsApp number still missing |
 
+## Consolidated optional spend request (nothing was needed for the corrections)
+| Option | Credits |
+|---|---|
+| Blink frame | ≈ 75 |
+| Story Time retries c06-s01 + c07-s02 | ≈ 240 |
+| A different premium Burj photograph | Freepik Premium download, priced at search time |
+| Full room regeneration | ≈ 300–600, only if the actual V3 in a fresh browser still does not please |
+
 ## Review path
-1. Open https://sarthak-dhama-v1-review.vercel.app on a desktop (1440+) and a phone; wait for the room, click the TV, the laptop, the mug, the frames, the pegboard, the monitor, Sarthak.
-2. Score against the SD-003 rubric; anything under the bar goes back as a new job (or a note here).
+1. Open https://sarthak-dhama-v1-review.vercel.app in a **fresh browser or after a hard reload**, desktop (1440+) and phone; wait for the room, click the TV, the laptop, the mug, the frames, the pegboard, the monitor, Sarthak.
+2. Score against the SD-003 rubric; anything under the bar goes back as a note here or a new job.
 3. Say "promote" to replace V1 on production; nothing moves without that word.

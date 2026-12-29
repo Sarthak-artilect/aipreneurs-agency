@@ -9,7 +9,7 @@ export const el = (tag, cls, text) => {
 export const html = (tag, cls, inner) => { const n = el(tag, cls); n.innerHTML = inner; return n; };
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const coarse = matchMedia('(pointer: coarse)').matches;
-export const narrow = () => innerWidth < 761 || (innerHeight < 501 && coarse);
+export const narrow = () => innerWidth < 761 || (innerHeight < 501 && coarse) || (innerWidth < 1100 && innerHeight > innerWidth * 1.08); // phones, and tablets held upright: the tall painting fits them
 export const ease = (t) => 1 - Math.pow(1 - t, 3);
 
 /** CSS matrix3d that maps a w × h box onto the quad [TL, TR, BR, BL] (a projective transform). */

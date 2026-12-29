@@ -1,5 +1,5 @@
 // Sarthak Dhama · V2 room (SD-003). The room opens on Sarthak at his desk; every object leads somewhere.
-import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox } from './room.js';
+import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox, geo } from './room.js';
 import { buildCards, openCard, closeCard, closeAllCards, topCard, setCardHooks } from './cards.js';
 import { buildOS, showOS, hideOS, osOpen, openApp, closeTopWindow, setOSHooks, frontApp } from './os.js';
 import { buildMusicButton } from './audio.js';
@@ -11,7 +11,7 @@ import './lab.css';
 
 // ----- Caption and room controls -----
 $('pitch').textContent = hero.headline;
-$('line').innerHTML = `${hero.line} <a href="${mailto('Hello')}">${person.email}</a>`;
+$('line').innerHTML = `${person.title} · <a href="${mailto('Hello')}">${person.email}</a>`;
 const start = $('start');
 const see = el('button', '', 'See my work'); see.type = 'button'; see.onclick = () => enter(door('monitor'));
 const svc = el('button', '', 'Services'); svc.type = 'button'; svc.onclick = () => enter({ ...door('monitor'), to: { os: 'services' } });
@@ -103,7 +103,9 @@ addEventListener('hashchange', () => {
 });
 
 // A small hook for the visual QA scripts (design/sd-003): frame a door without opening it.
-window.__sd = { frame: (id, fit) => frameBox(door(id).box, fit, 0), home: () => home(0) };
+window.__sd = { frame: (id, fit) => frameBox(door(id).box, fit, 0), home: () => home(0), geo };
+// Developer diagnostics: ?geo=1 draws every box, quad and aperture over the painting. Off for everyone else.
+if (new URLSearchParams(location.search).get('geo') === '1') geo(true);
 
 // ----- Start -----
 buildCards(); buildOS(); roomInit();

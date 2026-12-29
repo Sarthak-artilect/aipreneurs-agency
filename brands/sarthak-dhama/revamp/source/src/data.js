@@ -202,10 +202,10 @@ export const brandProjects = (id) => shown().filter((p) => p.brand === id);
 
 // The pegboard: what is on the desk right now. Each pin points at a project card.
 export const board = {
-  title: 'On the desk right now',
+  title: 'On the board right now',
   sub: 'Pinned to the board: what I am building or running at the moment, with its real status.',
   pins: [
-    { slug: 'artilect-studio-website', label: 'Studio site · Artilect', tag: 'LIVE', shot: '/img/captures/artilect-viewport.jpg', shotKind: 'Capture of the live site' },
+    { slug: 'artilect-studio-website', label: 'Artilect studio site', tag: 'LIVE', shot: '/img/captures/artilect-viewport.jpg', shotKind: 'Capture of the live site' },
     { slug: 'artilect-client-approvals', label: 'Approvals portal', tag: 'IN BUILD' },
     { slug: 'artilect-rendering-with-input-gates', label: 'Render gates', tag: 'IN BUILD' },
     { slug: 'green-soul-voice-and-support-agents', label: 'Voice + chat agents', tag: 'LIVE', shot: '/img/work/stop-03.jpg', shotKind: 'Illustration, not a screenshot' },
@@ -335,8 +335,8 @@ export const path = [
 export const film = {
   title: 'About my work',
   sub: 'Websites and stores, tools and AI systems, content produced on a pipeline. Cut from real captures and real outputs.',
-  src: '/media/work-film.mp4', src720: '/media/work-film-720.mp4', poster: '/media/work-film-poster.jpg',
-  idle: '/media/tv-idle.mp4', idlePoster: '/media/tv-idle.jpg',
+  src: '/media/v3/work-film.mp4', src720: '/media/v3/work-film-720.mp4', poster: '/media/v3/work-film-poster.jpg',
+  idle: '/media/v3/tv-idle.mp4', idlePoster: '/media/v3/tv-idle.jpg',
   note: 'Everything in the film is a capture of a live page, a real output of a tool, or a reel that was produced on the pipeline. Nothing was staged.',
   chapters: [
     { at: 4, name: 'Websites and stores' },
@@ -349,7 +349,7 @@ export const film = {
 // written version for anyone who cannot watch it. Media paths are filled by the production step (story/film/).
 export const story = {
   title: 'Story Time',
-  src: '/media/story/story-film.mp4', src720: '/media/story/story-film-720.mp4', poster: '/media/story/story-poster.jpg',
+  src: '/media/v3/story/story-film.mp4', src720: '/media/v3/story/story-film-720.mp4', poster: '/media/v3/story/story-poster.jpg',
   transcript: [
     'Sarthak Dhama grew up in Meerut, curious about how things work. School there, then college.',
     'His first job was as a customer experience analyst, on a team that did a lot of its work by hand.',
@@ -370,7 +370,7 @@ export const lab = [
   { id: 'cinematic', kind: 'reel', title: 'Cinematic reel', line: 'A map film opened the reel; the rest ran in a terminal.', src: '/media/lab/reel-cinematic.mp4', poster: '/media/lab/reel-cinematic.jpg', source: 'Reel, produced on the pipeline · posted', project: 'rohit-khatri-ai-content-production' },
   { id: 'mcp', kind: 'reel', title: 'Explainer with an AI avatar', line: 'An explainer reel with an AI avatar, used with the person\'s consent.', src: '/media/lab/reel-mcp.mp4', poster: '/media/lab/reel-mcp.jpg', source: 'Reel, produced on the pipeline · posted', project: 'rohit-khatri-ai-content-production' },
   { id: 'maps', kind: 'reel', title: 'Tutorial reel, automated map render', line: 'The map sequence was rendered by a script, not animated by hand.', src: '/media/lab/reel-maps.mp4', poster: '/media/lab/reel-maps.jpg', source: 'Reel, produced on the pipeline', project: 'rohit-khatri-ai-content-production' },
-  { id: 'travel', kind: 'tool', title: 'Travel-recap renderer', line: 'A renderer that turns a season of trips into a short film. Shown with example data.', src: '/media/lab/travel-recap.mp4', poster: '/media/lab/travel-recap.jpg', source: 'Tool output · example data' },
+  { id: 'travel', kind: 'tool', tall: true, title: 'Travel-recap renderer', line: 'A renderer that turns a season of trips into a short film. Shown with example data.', src: '/media/lab/travel-recap.mp4', poster: '/media/lab/travel-recap.jpg', source: 'Tool output · example data' },
   { id: 'carousel', kind: 'slides', title: 'Carousel engine', line: 'One prompt to a set of branded slides, reviewed before posting.', images: ['/img/lab/carousel-01.jpg', '/img/lab/carousel-02.jpg', '/img/lab/carousel-03.jpg', '/img/lab/carousel-06.jpg'], poster: '/img/lab/carousel-01.jpg', source: 'Published carousel slides', project: 'rohit-khatri-ai-content-production' },
   { id: 'cad', kind: 'build', title: 'Claude-to-CAD bridge', line: 'An MCP server that lets an AI write real DXF drawings and round-trip them through CAD software.', images: ['/img/lab/cad-bridge.jpg'], poster: '/img/lab/cad-bridge.jpg', source: 'Prototype · illustration, not a screenshot', project: 'claude-to-cad-bridge' },
 ];

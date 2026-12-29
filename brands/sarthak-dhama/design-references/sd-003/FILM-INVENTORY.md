@@ -1,0 +1,34 @@
+# "About my work" · TV film · clip inventory (SD-003 rework, 2026-12-29)
+
+Built from `intake/film/EDL.json` (the edit decision list `intake/film/build.py` assembles). Timeline seconds on the 1920×1080, 30 fps, silent output `preview/public/media/v3/work-film.mp4`; starts overlap the previous shot by the transition length. Sources are repository paths (`clients/sarthak-dhama/…`) or the content-pipeline output folder named in the EDL.
+
+| # | Timeline | Movement | Shot type | Source · in–out (s) | Caption on screen | Origin |
+|---|---|---|---|---|---|---|
+| 00 | 0.0–2.8 (2.8 s) | open | flicker | `pipeline output: 2026-12-18-ramayana-15-styles-reel/edit/v4_no_music.mp4` 0.0–4.5 | Sarthak Dhama / builds things that run | Ramayana reel 0–4.5 s at 1.6x: the hero frame changes style four times in 2.8 s; clip sits right of centre, title on the left |
+| 01 | 2.8–7.2 (4.4 s) | 1 · sites and stores | scroll | `intake/captures/school-scroll.mp4` 2.0–6.4 | theaipreneurs.school · live Shopify store | https://www.theaipreneurs.school/ (200), 1440x900, recorded 2026-12-29; in-point 2.0 s so the page is already scrolling on the cut |
+| 02 | 6.9–10.0 (3.1 s) | 1 · sites and stores | scroll | `intake/captures/artilect-scroll.mp4` 3.3–6.4 | Artilect Designs · studio website | https://artilect-website.vercel.app/ (200); the page only starts moving at ~3.5 s of the recording |
+| 03 | 9.7–13.1 (3.4 s) | 1 · sites and stores | scroll | `intake/captures/agency-scroll.mp4` 1.9–5.3 | The AiPreneurs · agency website | https://the-aipreneurs-green.vercel.app/ (200); 3D chevrons → CTA → 'Stay three steps ahead' |
+| 04 | 13.1–16.7 (3.6 s) | 1 · sites and stores | split | `intake/captures/school-scroll.mp4 · intake/captures/agency-scroll.mp4`  | theaipreneurs.school / The AiPreneurs | two site scrolls side by side, both running; 952x800 panels (page scaled to 1280 wide, left-aligned crop) slide in from each edge; captions sit on the band below |
+| 05 | 16.3–22.3 (6.0 s) | 2 · tools and systems | portrait | `travel-recap renderer output: Travel_Wrapped_asset.mp4` 18.0–24.0 | Travel-recap renderer · animated route map | renderer output with anonymous example data; slow push-in |
+| 06 | 22.0–27.5 (5.5 s) | 2 · tools and systems | kenburns | `pipeline output: 2026-12-02-executive-photoshoot-carousel/slides/01.png · 2026-12-02-executive-photoshoot-carousel/slides/02.png · 2026-12-02-executive-photoshoot-carousel/slides/03.png · 2026-12-02-executive-photoshoot-carousel/slides/06.png`  | Carousel engine · one prompt to branded slides |  |
+| 07 | 27.2–29.7 (2.5 s) | 3 · content on a pipeline | reelslide | `pipeline output: 2026-12-13-animation-repos-reel/edit/final_v5.mp4` 8.0–10.5 | animation-tools reel |  |
+| 08 | 29.7–32.2 (2.5 s) | 3 · content on a pipeline | reelslide | `pipeline output: 2026-12-19-mcp-explained-reel/edit/final_v2_no_music.mp4` 2.0–4.5 | MCP explainer reel |  |
+| 09 | 32.2–34.7 (2.5 s) | 3 · content on a pipeline | reelslide | `pipeline output: 2026-12-28-maps-timeline-tutorial-reel/edit/final_no_music.mp4` 3.5–6.0 | Travel-recap tutorial reel |  |
+| 10 | 34.7–37.2 (2.5 s) | 3 · content on a pipeline | reelslide | `pipeline output: 2026-12-18-ramayana-15-styles-reel/edit/v4_no_music.mp4` 5.5–8.0 | 15 animation styles reel |  |
+| 11 | 37.2–39.7 (2.5 s) | 3 · content on a pipeline | reelslide | `pipeline output: 2026-12-13-cinematic-skill-reel/edit/final_v4.mp4` 4.5–7.0 | documentary-style reel |  |
+| 12 | 39.7–44.7 (5.0 s) | 3 · content on a pipeline | reelwall | `pipeline output: 2026-12-18-ramayana-15-styles-reel/edit/v4_no_music.mp4 · 2026-12-13-cinematic-skill-reel/edit/final_v4.mp4 · 2026-12-28-maps-timeline-tutorial-reel/edit/final_no_music.mp4`  | reels, produced on the pipeline | three phones fan out from the centre; centre = documentary reel from its first frame, sides at 0.82 scale |
+| 13 | 44.2–47.8 (3.6 s) | close | endcard | `intake/film/cards/card-close-bg.png`  | Scoped before priced. / workwithsarthakdhama@gmail.com |  |
+
+Total: 47.8 s.
+
+## Coverage against the brief
+| Theme the brief names | In the film | Evidence |
+|---|---|---|
+| Artilect (studio website) | Yes, shot 02 full-bleed scroll | `intake/captures/artilect-scroll.mp4`, recorded from artilect-website.vercel.app |
+| Website / commerce builds | Yes, shots 01, 03, 04 (school store, agency site, split screen) | `intake/captures/school-scroll.mp4`, `agency-scroll.mp4` |
+| AI agents / automation | **Only indirectly**: the travel-recap renderer (05) and the carousel engine (06) are tool outputs. No screen recording of a voice/chat agent, a ticket flow or an automation exists in `intake/` (the only captures are the three site scrolls; the Green Soul work is illustrated, not recorded). | `intake/captures/` listing |
+| Rohit Khatri AI content | Yes, shots 00 and 07–12 (five reels, phone wall) | pipeline output folder named in the EDL |
+| Creative outputs | Yes, shots 05–06 and the reels | as above |
+| AiPreneurs (school + agency) | Yes, shots 01, 03, 04 | captures |
+
+What would close the automation gap without inventing anything: a screen recording of a real agent conversation or automation run from the owner (or a consented client), added as a `scroll`/`clip` segment in movement 2.

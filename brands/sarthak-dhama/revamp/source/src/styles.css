@@ -35,37 +35,42 @@ body.os #room .scene { filter: brightness(.82); }
 #room .layer { position: absolute; inset: 0; }
 #room button.door { position: absolute; border-radius: 2%; cursor: pointer; outline: 0; }
 #room button.door::before { content: ''; position: absolute; inset: -1%; border-radius: inherit; box-shadow: 0 0 0 0 rgb(255 217 168 / 0); transition: box-shadow .25s; }
-@media (hover: hover) { #room button.door:hover::before { box-shadow: 0 0 0 2px rgb(255 217 168 / .85), 0 0 30px 6px rgb(255 217 168 / .35); } }
-#room button.door:focus-visible::before { box-shadow: 0 0 0 3px var(--lamp); }
+#room button.door::before { transition: box-shadow .4s, background .4s; }
+@media (hover: hover) { #room button.door:hover::before { box-shadow: 0 0 0 1.5px rgb(255 217 168 / .65), 0 0 26px 5px rgb(255 217 168 / .2); background: rgb(255 217 168 / .07); } }
+#room button.door:focus-visible::before, #room button.door.lit::before { box-shadow: 0 0 0 2px rgb(255 217 168 / .8), 0 0 28px 6px rgb(255 217 168 / .26); background: rgb(255 217 168 / .09); }
 #room .door .tag { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 4px; padding: 6px 12px; border-radius: 99px; background: rgb(20 18 28 / .78); backdrop-filter: var(--lens); box-shadow: var(--rim); font: 600 12px/1.2 var(--display); white-space: nowrap; opacity: 0; transition: opacity .2s, translate .2s; pointer-events: none; }
 @media (hover: hover) { #room .door:hover .tag { opacity: 1; translate: -50% 0; } }
-#room .door .dot { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 4px rgb(255 217 168 / .35), 0 2px 10px rgb(0 0 0 / .4); opacity: 0; transition: opacity .4s; pointer-events: none; }
-body.hint #room .door .dot { opacity: 1; animation: breathe 1.8s ease-in-out infinite; }
-body.hint #room .door:nth-child(2n) .dot { animation-delay: .6s; }
-@keyframes breathe { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px rgb(255 217 168 / .35); } 50% { transform: scale(1.25); box-shadow: 0 0 0 12px rgb(255 217 168 / 0); } }
+#room .door:focus-visible .tag, #room .door.lit .tag { opacity: 1; translate: -50% 0; }
+#room .door.mug .tag, #room .door.phone .tag, #room .door.notebooks .tag { bottom: auto; top: calc(100% + 8px); translate: -50% -4px; }
+#room .door.mug:is(:hover, :focus-visible, .lit) .tag, #room .door.phone:is(:hover, :focus-visible, .lit) .tag, #room .door.notebooks:is(:hover, :focus-visible, .lit) .tag { translate: -50% 0; }
+/* Developer diagnostics (?geo=1): geometry drawn in painting coordinates, scaled with the scene. */
+#room .layer.geo { width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#room .geoinfo { position: absolute; left: 12px; bottom: 12px; z-index: 6; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 6px; background: rgb(0 0 0 / .72); color: #3cf; font: 600 11px/1.4 ui-monospace, Menlo, monospace; pointer-events: none; }
+body.geo #room .cap { opacity: .35; }
 #room .hung, #room .pinned { position: absolute; pointer-events: none; overflow: visible; }
 #room .quad { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--k, 1)) var(--m); overflow: hidden; }
 #room .hung img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: saturate(.92) brightness(.96) contrast(.98); }
 #room .hung .quad { box-shadow: inset 0 0 40px rgb(60 30 10 / .25); }
-#room .pinned .note { width: 100%; height: 100%; padding: 10% 9%; display: flex; flex-direction: column; gap: 3%; color: #3a3028; font-family: var(--display); background: transparent; }
-#room .pinned .note b { font-size: 26px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
+#room .pinned .note { width: 100%; height: 100%; padding: 15% 8% 9%; display: flex; flex-direction: column; gap: 3%; color: #3a3028; font-family: var(--display); background: rgb(235 229 218 / .96); box-shadow: inset 0 0 0 1px rgb(120 90 60 / .18); } /* opaque paper over the painted blank cards */
+#room .pinned .note b { font-size: 23px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
 #room .pinned .note i { font-style: normal; font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #8a5a2a; margin-top: auto; }
 #room .pinned .note s { text-decoration: none; font-size: 17px; color: #6b5e52; }
 #room .pinned .sticky b { font-size: 15px; font-weight: 700; } #room .pinned .sticky i { font-size: 11px; color: #7a5a10; }
 
-#room .cap { position: absolute; left: clamp(18px, 4vw, 48px); bottom: clamp(18px, 5vh, 44px); max-width: 560px; font-family: var(--display); text-shadow: 0 1px 12px rgb(20 12 20 / .75); pointer-events: none; transition: opacity .3s, translate .5s var(--ease); isolation: isolate; }
-#room .cap::before { content: ''; position: absolute; z-index: -1; inset: -120px -180px -70px -70px; background: radial-gradient(closest-side, rgb(26 14 22 / .66) 30%, transparent); }
-#room .cap h1 { margin: 0; font-size: clamp(36px, 4.4vw, 64px); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
-#room .cap p { margin: 8px 0 0; font-size: 15px; }
-#room .cap .pitch { max-width: 19em; margin-top: 12px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 600; line-height: 1.35; text-wrap: balance; }
-#room .cap .line { opacity: .9; }
+/* The caption sits on the floor, over the rug, left of the chair: the desk, the laptop and the screens stay clear. */
+#room .cap { position: absolute; left: clamp(24px, 10vw, 210px); bottom: clamp(14px, 2.4vh, 26px); max-width: 540px; font-family: var(--display); text-shadow: 0 1px 10px rgb(20 12 20 / .7); pointer-events: none; transition: opacity .3s, translate .5s var(--ease); isolation: isolate; }
+#room .cap::before { content: ''; position: absolute; z-index: -1; inset: -36px -110px -30px -60px; background: radial-gradient(closest-side, rgb(26 14 22 / .5) 25%, transparent); }
+#room .cap h1 { margin: 0; font-size: clamp(30px, 2.5vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+#room .cap p { margin: 6px 0 0; font-size: 13px; }
+#room .cap .pitch { max-width: 30em; margin-top: 8px; font-size: clamp(15px, 1.05vw, 19px); font-weight: 600; line-height: 1.3; }
+#room .cap .line { opacity: .88; }
 #room .cap .line a { text-underline-offset: 3px; text-decoration-color: rgb(255 217 168 / .6); pointer-events: auto; }
-#room .cap .start { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 14px; pointer-events: auto; }
-#room .start a, #room .start button { padding: 10px 18px; border-radius: 99px; background: rgb(28 28 30 / .55); backdrop-filter: var(--lens); box-shadow: var(--rim), 0 4px 14px rgb(0 0 0 / .3); font-weight: 700; font-size: 15px; text-decoration: none; text-shadow: none; transition: scale .14s var(--ease), background .15s; }
+#room .cap .start { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; pointer-events: auto; }
+#room .start a, #room .start button { padding: 8px 15px; border-radius: 99px; background: rgb(28 28 30 / .55); backdrop-filter: var(--lens); box-shadow: var(--rim), 0 4px 14px rgb(0 0 0 / .3); font-weight: 700; font-size: 14px; text-decoration: none; text-shadow: none; transition: scale .14s var(--ease), background .15s; }
 #room .start :first-child { background: var(--lamp); color: #1c1a2b; }
 #room .start :is(a, button):hover { background: rgb(28 28 30 / .75); } #room .start :first-child:hover { background: #ffe3bd; }
 #room .start :is(a, button):active { scale: .97; }
-#room .cap .how { opacity: .8; font-size: 13px; }
+#room .cap .how { opacity: .75; font-size: 12px; }
 #room.zoomed .cap, body.open #room .cap, body.tour #room .cap .how { opacity: 0; }
 #room.zoomed .cap { translate: 0 10px; pointer-events: none; }
 #room .zoomer { position: absolute; right: 18px; top: 18px; display: flex; gap: 6px; transition: opacity .3s; }
@@ -282,7 +287,7 @@ body.open:not(.os) #room .music { opacity: 0; pointer-events: none; }
 #room .screen, #room .breath, #room .blink, #room .steam, #room .glow { position: absolute; pointer-events: none; overflow: visible; }
 #room .screen .quad { background: #05060a; overflow: hidden; }
 #room .tvface { position: absolute; inset: 0; background: #05060a; }
-#room .tvface video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #05060a; transition: opacity .6s; }
+#room .tvface video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: #05060a; transition: opacity .6s; } /* 16:9 films letterboxed on the painted panel: nothing of the picture is cut */
 #room .tvface .idle { opacity: .92; }
 #room .tvface .film { opacity: 0; }
 #room.film .tvface .film { opacity: 1; }
@@ -295,12 +300,14 @@ body.open:not(.os) #room .music { opacity: 0; pointer-events: none; }
 #room .tvface button { position: absolute; z-index: 2; display: none; border-radius: 999px; font: 700 34px/1 var(--display); letter-spacing: .04em; color: #f4efe6; background: rgb(20 18 28 / .62); box-shadow: inset 0 0 0 3px rgb(255 255 255 / .16); backdrop-filter: blur(10px); padding: 26px 54px; }
 #room .tvface .tvplay { left: 50%; top: 50%; translate: -50% -50%; background: var(--lamp); color: #1c1a2b; box-shadow: 0 20px 60px rgb(0 0 0 / .5); }
 #room.film.blocked .tvface .tvplay { display: block; }
-#room .tvface .tvleave { right: 4%; bottom: 6%; padding: 18px 36px; font-size: 26px; opacity: 0; }
+#room .tvface .tvleave { right: 3%; bottom: 4%; padding: 12px 22px; font-size: 20px; opacity: 0; background: rgb(20 18 28 / .5); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .12); }
 #room.film .tvface .tvleave { display: block; animation: tvleave .6s var(--ease) 1.6s both; }
 #room.film.held .tvface .tvleave, #room.film.blocked .tvface .tvleave { opacity: 1; animation: none; }
 #room .tvface .tvleave:hover { background: rgb(20 18 28 / .85); }
+#room.touch .tvface .tvleave { display: none !important; } /* touch: the Back pill (44 px) leaves the film instead */
+#room.touch .esc { padding: 0 16px; font-size: 13px; height: 44px; line-height: 44px; }
 #room .tvface button:focus-visible { outline: 6px solid var(--lamp); outline-offset: 4px; }
-@keyframes tvleave { from { opacity: 0; translate: 0 10px; } to { opacity: .75; translate: 0 0; } }
+@keyframes tvleave { from { opacity: 0; translate: 0 10px; } to { opacity: .55; translate: 0 0; } }
 #room.tvfailed .tvface .film { opacity: 0; }
 /* Breathing: the cut-out of Sarthak over his painted self, a hair taller every few seconds. */
 #room .breath img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; animation: breath 5.2s ease-in-out infinite; }
@@ -357,9 +364,10 @@ body.story-open #room, body.story-open .card, body.story-open #os { visibility: 
 
 /* Phone-size: the desktop becomes a home screen, windows become sheets, cards fill the screen. */
 @media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
-  #room .cap { left: 16px; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); max-width: none; }
-  #room .cap h1 { font-size: 40px; } #room .cap .pitch { font-size: 18px; }
-  #room .cap .start { gap: 8px; } #room .start a, #room .start button { padding: 10px 15px; font-size: 14px; }
+  #room .cap { left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: none; }
+  #room .cap::before { inset: -28px -24px -20px -24px; }
+  #room .cap h1 { font-size: 32px; } #room .cap .pitch { font-size: 16px; max-width: 22em; } #room .cap .line { font-size: 12px; } #room .cap .how { font-size: 11px; }
+  #room .cap .start { gap: 6px; margin: 10px 0 6px; } #room .start a, #room .start button { padding: 8px 13px; font-size: 13px; }
   #room .corner { display: none; }
   #room .music { top: calc(60px + env(safe-area-inset-top)); right: 12px; padding: 0 10px; } #room .music span { display: none; }
   #lap .body { display: block; } #lap .threads { display: none; } #lap .chips { display: flex; } #lap .pane { padding: 4px 16px 16px; }
@@ -405,5 +413,7 @@ body.story-open #room, body.story-open .card, body.story-open #os { visibility: 
   .win .done { display: none; }
   .win.reading .nback { display: inline; }
 }
-@media (max-height: 640px) { #room .cap h1 { font-size: 34px; } #room .cap .pitch { font-size: 16px; } #room .cap .how { display: none; } }
+@media (max-height: 760px) { #room .cap h1 { font-size: 32px; } #room .cap .pitch { font-size: 15px; } #room .cap .how { display: none; } }
+@media (max-height: 640px) { #room .cap h1 { font-size: 26px; } #room .cap .pitch { font-size: 14px; } #room .cap .line, #room .cap .how { display: none; } #room .cap .start { margin: 8px 0 0; } }
+@media (max-width: 360px) { #room .cap h1 { font-size: 28px; } #room .cap .pitch { font-size: 15px; } #room .start a, #room .start button { padding: 7px 11px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0s !important; } }

@@ -14,7 +14,7 @@ Nothing was carried over from the V2 painting.
 
 Scripts: `/private/tmp/…/scratchpad/qa/{grid.py,measure.py}` at the time of the job; both are short and reproducible (see this file's numbers).
 
-## Desktop painting · `intake/room-v3/room-final-3frames.png` · 5468 × 3072
+## Desktop painting · `intake/room-v3/room-final-4frames.png` · 5468 × 3072 (rework; `room-final-3frames.png` was the first delivery)
 `room-final.png` is the generated painting (4 frames). His head crossed the lower-left frame (the only mandatory gate the painting failed),
 so that frame was taken off the wall in `room-final-3frames.png`: a harmonic fill of the frame and its shadow with the wall's own grain,
 touching no character pixel (the cut-out's alpha was the keep-mask). 0 credits. Three frames hang on the desktop painting, four on the phone.
@@ -42,7 +42,7 @@ touching no character pixel (the cut-out's alpha was the keep-mask). 0 credits. 
 | Bean bag | 4140, 2216, 1245 × 856 | second door to the TV film |
 | Focus | 2734, 1536 | the painting is 16:9, so it shows whole on a 16:9 screen |
 
-## Phone painting · `intake/room-v3/room-phone-final.png` · 3072 × 5504
+## Phone painting · `intake/room-v3/room-phone-final-tall.png` · 3072 × 6650 (rework: 1,146 px of wall inserted at y = 215, under the cornice; every coordinate below is in the original 5504-tall painting and sits 1,146 px lower in the tall one, as `scene.js` has it)
 | Element | Measured | Notes |
 |---|---|---|
 | TV screen | 753, 490, 1568 × 981 | door box 740, 476, 1595 × 1010 |
@@ -71,3 +71,18 @@ Each is mapped onto its aperture with the same projective `matrix3d` as the scre
 ## Layers (front to back)
 doors → screens (TV) → life (character cut-out breathing, steam, monitor sheen) → frames (hung pictures, pinned cards) → the painting.
 The cut-out sits above the frames so nothing drawn on the wall can ever paint over him.
+
+## Rework (2026-12-29, evening) · what changed in the geometry
+
+| Item | Value | How |
+|---|---|---|
+| Fourth frame, desktop painting | outer **1845,520 – 2300,867** (455 × 347) · aperture **1933,597 · 285 × 196** | The top-right frame (measured outer 3206,366 – 3661,713, scan of lum < 70 along y = 541 and x = 3436) copied with its mat and its soft shadow (right/bottom band carried as a darkening ratio over the destination wall) to the wall above the monitor, centred on the monitor's x (2072), bottom 143 px above the bezel top (1010). `scratchpad qa/frame4.py`; output `room-final-4frames.png`. |
+| Door `frame4` | box **1835,510 · 480 × 370** · `to: { card: 'gallery', arg: 'opus' }` · fit 0.5 | Hangs the Opus Edge capture (`frame-opus.jpg`, 900 × 625, same 1.45 ratio as the aperture). The phone painting already had four frames; unchanged. |
+| Asset paths | `/img/room-v3/*`, `/media/v3/*`, `/media/v3/story/*` | Every file whose content changed under a name the SD-001 deploy had served (`room.webp`, `room-1920.webp`, `work-film*.mp4`, `work-film-poster.jpg`, `story-poster.jpg`) now lives under a versioned folder; the old names are gone (404). `vercel.json`: `immutable` only for `/assets/` (Vite hashes those); `/img` and `/media` are `max-age=0, must-revalidate`. |
+| Caption | bottom-left over the rug: `left clamp(24px, 10vw, 210px)`, `bottom clamp(14px, 2.4vh, 26px)`, h1 `clamp(30px, 2.5vw, 44px)` | Clears the desk, the laptop and the plant at 1920 × 1080, 1440 × 900, 1280 × 720 and 768 × 1024; phone sizes in `styles.css` (≤ 760 px, ≤ 360 px, ≤ 640 px tall). |
+| Indicators | no dots | Hover / focus-visible / one-time `.lit` pass: 1.5–2 px warm outline + soft glow + the small label. The pass runs once, 2.4 s after load, 420 ms apart, never after the first touch, never under reduced motion. |
+| Diagnostics | `?geo=1` or `window.__sd.geo(true)` | An SVG in painting coordinates inside the scene (so it pans and zooms with it): cyan door boxes, magenta screen quads with the four corner coordinates, green frame apertures, yellow pins, red TV quad, orange character box, the camera home point, and an info strip (painting size, viewport, k, z, counts). Off unless asked for. Shots: `shots/geo/`. |
+| Film inside the TV (deployed) | video rect = screen quad rect = `152,60 · 1149 × 782` at 1440 × 900 | `recordings/tv-playback.mp4`, log of `tv-record.cjs`. |
+| Upright tablets | `narrow()` is also true when the viewport is taller than 1.08 × its width and narrower than 1100 px | 768 × 1024 takes the tall painting; the phone painting's home focus is (1536, 2450) so the TV stays in view at that aspect. |
+| Wall repaint | desktop x 2478–2618 · y 1085–1548; phone x 1972–2102 · y 2870–3352; pegboard sticker x 1150–1182 · y 1138–1178 | harmonic fill from the border plus the wall's own grain (`qa/wallfix.py`); nothing else changed |
+| Tall phone painting | `room-phone-final-tall.png` 3072 × 6650 | A 1,146 px band of wall inserted at y = 215 (a vertical blend between the seam rows plus the wall's grain), so the painting's aspect (0.462) matches a 390 × 844 phone and nothing is cut at the sides; every phone-scene y in `scene.js` is the measured value + 1146; home focus (1536, 3300). |
