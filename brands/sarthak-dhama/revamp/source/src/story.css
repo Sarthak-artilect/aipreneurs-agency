@@ -17,6 +17,13 @@
   opacity: 0; translate: 0 -4px; transition: opacity .35s, translate .35s, background .15s; }
 .story.awake .exit, .story.paused .exit, .story.held .exit, .story.blocked .exit, .story.still .exit, .story.failed .exit, .story .exit:focus-visible { opacity: 1; translate: 0 0; }
 .story .exit:hover { background: rgb(20 18 28 / .8); }
+/* the background music button sits beside Leave; it fades with the rest of the chrome */
+.story .sound { position: absolute; z-index: 3; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 100px); height: 40px; padding: 0 14px 0 11px; border-radius: 99px; display: inline-flex; align-items: center; gap: 8px; border: 0; background: rgb(20 18 28 / .55); color: var(--ink, #f4efe6); font: 700 12px/1 var(--display, 'Manrope', system-ui, sans-serif); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); opacity: 0; translate: 0 -4px; transition: opacity .35s, translate .35s, background .2s; }
+.story.awake .sound, .story.paused .sound, .story.held .sound, .story.blocked .sound, .story.still .sound, .story .sound:focus-visible { opacity: 1; translate: 0 0; }
+.story .sound:hover { background: rgb(20 18 28 / .8); }
+.story .sound:focus-visible { outline: 3px solid var(--lamp, #ffd9a8); outline-offset: 2px; }
+.story .sound.off svg { opacity: .45; } .story .sound.off::after { content: ''; position: absolute; left: 12px; top: 50%; width: 18px; height: 2px; background: #fff; rotate: -40deg; border-radius: 2px; }
+@media (max-width: 760px) { .story .sound span { display: none; } .story .sound { width: 40px; padding: 0; justify-content: center; right: calc(max(16px, env(safe-area-inset-right)) + 50px); } .story .sound.off::after { left: 11px; } }
 .story .exit:focus-visible { outline: 3px solid var(--lamp, #ffd9a8); outline-offset: 2px; }
 
 /* If a browser refuses even a muted autoplay, one quiet line in the middle, and a tap starts it. */
@@ -49,5 +56,5 @@
 .story .subs { position: absolute; z-index: 3; left: 50%; bottom: max(7vh, calc(env(safe-area-inset-bottom) + 28px)); translate: -50% 0; width: min(78vw, 880px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .32s ease; }
 .story .subs.on { opacity: 1; }
 .story .subs span { display: inline-block; padding: 8px 18px; border-radius: 10px; color: #f6f1e8; font: 500 clamp(17px, 1.55vw, 26px)/1.35 var(--ui, system-ui, sans-serif); letter-spacing: .005em; text-shadow: 0 1px 2px rgb(0 0 0 / .85), 0 0 18px rgb(0 0 0 / .55); background: linear-gradient(rgb(8 8 12 / .0), rgb(8 8 12 / .22)); }
-@media (max-width: 760px) { .story .subs { width: 92vw; bottom: max(9vh, calc(env(safe-area-inset-bottom) + 22px)); } .story .subs span { font-size: 15px; padding: 6px 12px; } }
+@media (max-width: 760px) { .story .subs { width: 92vw; bottom: max(9vh, calc(env(safe-area-inset-bottom) + 22px)); } .story .subs span { font-size: 16px; padding: 6px 12px; } }
 @media (prefers-reduced-motion: reduce) { .story .subs { transition: none; } }

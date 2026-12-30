@@ -22,7 +22,7 @@ const BAD = /licensed stock|stock image|stock photograph|not a trip|not a person
   const h1 = await hinting(); ok('a discovery hint shows about 2.5 s after the room appears', !!h1, String(h1)); await shot('01-hint-1');
   await p.waitForTimeout(3200); const h2 = await hinting(); ok('the hint moves on to the next object', h2 && h2 !== h1, `${h1} → ${h2}`); await shot('02-hint-2');
   ok('one hint at a time', await p.evaluate(() => document.querySelectorAll('#doors .hint').length === 1));
-  ok('hint label inside the viewport', await p.evaluate(() => { const t = document.querySelector('#doors .hint .tag.h'); if (!t) return false; const r = t.getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && getComputedStyle(t).opacity === '1'; }));
+  ok('hint label inside the viewport', await p.evaluate(() => { const t = document.querySelector('#doors .hint .tag'); if (!t) return false; const r = t.getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && getComputedStyle(t).opacity === '1'; }));
   await press(40, 300); await p.waitForTimeout(350);
   ok('a press on the room stops the hints', !(await hinting()) && await p.evaluate(() => !document.querySelector('#doors .hint')));
   await p.waitForTimeout(3600); ok('hints stay off after that press', !(await hinting()));
@@ -56,19 +56,22 @@ const BAD = /licensed stock|stock image|stock photograph|not a trip|not a person
   await p.evaluate(() => (location.hash = '')); await p.keyboard.press('Escape'); await p.waitForTimeout(900);
   await p.evaluate(() => document.querySelector('#doors .door.ps5').click()); await p.waitForTimeout(950);
   const boot = await p.evaluate(() => { const r = document.getElementById('room'), v = document.querySelector('.tvface video.film'), c = document.querySelector('.tvface canvas.idle'); const q = document.querySelector('.screen.tv .quad').getBoundingClientRect(); return { film: r.classList.contains('film'), boot: r.classList.contains('boot'), vPlaying: v && !v.paused && v.currentTime > 0, idleOp: getComputedStyle(c).opacity, hash: location.hash, tvW: Math.round(q.width / innerWidth * 100), tvOn: q.left >= -4 && q.right <= innerWidth + 4 && q.top >= -4 && q.bottom <= innerHeight + 4 }; });
-  ok('PS5 click: camera on the TV, console boot drawn first (no video yet)', boot.film && boot.boot && !boot.vPlaying && boot.idleOp === '1' && boot.hash === '#film' && boot.tvOn && boot.tvW >= 60, JSON.stringify(boot)); await shot('05-boot');
+  ok('PS5 click: camera on the TV, console boot drawn first (no video yet)', boot.film && boot.boot && !boot.vPlaying && boot.idleOp === '1' && (boot.hash === '#film' || boot.hash === '#arcade') && boot.tvOn && boot.tvW >= 60, JSON.stringify(boot)); await shot('05-boot');
   await p.waitForTimeout(3200);
+  const menu = await p.evaluate(() => { const a = document.getElementById('arcade'), q = document.querySelector('.screen.tv .quad').getBoundingClientRect(), ar = a.getBoundingClientRect(); return { boot: document.getElementById('room').classList.contains('boot'), open: window.__sd.arcade.isOpen(), mode: window.__sd.arcade.mode(), hash: location.hash, onScreen: a.classList.contains('full') || (Math.abs(ar.left - q.left) < 3 && Math.abs(ar.top - q.top) < 3 && Math.abs(ar.width - q.width) < 3 && Math.abs(ar.height - q.height) < 3), tiles: a.querySelectorAll('.atile').length }; });
+  ok('after the boot the After Hours menu opens on the screen (round 7)', !menu.boot && menu.open && menu.mode === 'menu' && menu.hash === '#arcade' && menu.onScreen && menu.tiles === 2, JSON.stringify(menu)); await shot('05b-menu');
+  await p.evaluate(() => document.querySelector('#arcade .atile.film').click()); await p.waitForTimeout(2500);
   const seq = await p.evaluate(() => { const r = document.getElementById('room'), v = document.querySelector('.tvface video.film'); const vr = v.getBoundingClientRect(), q = document.querySelector('.screen.tv .quad').getBoundingClientRect(); return { boot: r.classList.contains('boot'), playing: !v.paused && v.currentTime > 0.5, muted: v.muted, controls: v.hasAttribute('controls'), src: v.currentSrc.split('/').pop(), inside: vr.left >= q.left - 2 && vr.top >= q.top - 2 && vr.right <= q.right + 2 && vr.bottom <= q.bottom + 2, t: v.currentTime }; });
-  ok('after the boot the sequence plays: silent, no controls, inside the screen', !seq.boot && seq.playing && seq.muted && !seq.controls && /tv-ps5/.test(seq.src) && seq.inside, JSON.stringify(seq)); await shot('06-sequence');
+  ok('Watch Cinematic: the sequence plays: silent, no controls, inside the screen', !seq.boot && seq.playing && seq.muted && !seq.controls && /tv-ps5/.test(seq.src) && seq.inside, JSON.stringify(seq)); await shot('06-sequence');
   await p.evaluate(() => window.__sd.lights(true)); await p.waitForTimeout(1400);
   const dur = await p.evaluate(() => { const v = document.querySelector('.tvface video.film'); return { t: v.currentTime, playing: !v.paused, dark: document.getElementById('room').classList.contains('dark') }; });
   ok('lights off during the sequence: it keeps playing', dur.dark && dur.playing && dur.t > seq.t + 0.8, JSON.stringify(dur)); await shot('07-sequence-dark');
   await p.evaluate(() => { const v = document.querySelector('.tvface video.film'); v.currentTime = Math.max(0, v.duration - 0.4); }); await p.waitForTimeout(3200);
-  const after = await p.evaluate(() => { const r = document.getElementById('room'), c = document.querySelector('.tvface canvas.idle'); return { film: r.classList.contains('film'), after: r.classList.contains('after'), idleOp: +getComputedStyle(c).opacity, hash: location.hash, leave: getComputedStyle(document.querySelector('.tvface .tvleave')).opacity }; });
-  ok('sequence end: the screen settles into the ambient picture, camera stays on the TV', after.film && after.after && after.idleOp > 0.5 && after.hash === '#film', JSON.stringify(after)); await shot('08-after');
-  ok('ambient picture is moving again after the sequence', await p.evaluate(async () => { const c = document.querySelector('.tvface canvas.idle'); const a = c.toDataURL(); await new Promise((r) => setTimeout(r, 500)); return c.toDataURL() !== a; }));
+  const after = await p.evaluate(() => { const r = document.getElementById('room'), q = document.querySelector('.screen.tv .quad').getBoundingClientRect(); return { film: r.classList.contains('film'), showing: r.classList.contains('showing'), mode: window.__sd.arcade.mode(), hash: location.hash, tvOn: q.left >= -4 && q.right <= innerWidth + 4 && q.top >= -4 && q.bottom <= innerHeight + 4 }; });
+  ok('sequence end: back to the After Hours menu, camera stays on the TV (round 7)', after.film && !after.showing && after.mode === 'menu' && after.hash === '#arcade' && after.tvOn, JSON.stringify(after)); await shot('08-after');
+  ok('the menu is interactive again after the sequence', await p.evaluate(() => document.querySelectorAll('#arcade .atile').length === 2 && !document.getElementById('arcade').classList.contains('filming')));
   await p.keyboard.press('Escape'); await p.waitForTimeout(1200);
-  ok('Escape returns to the room', await p.evaluate(() => !document.getElementById('room').classList.contains('film') && !document.getElementById('room').classList.contains('after') && location.hash === ''));
+  ok('Escape returns to the room', await p.evaluate(() => !document.getElementById('room').classList.contains('film') && !window.__sd.arcade.isOpen() && location.hash === ''));
   await p.evaluate(() => window.__sd.lights(false)); await p.waitForTimeout(500);
   // --- music: off by default, on after a click, remembered for the session, off again
   ok('music off by default', await p.evaluate(() => document.querySelector('button.music').getAttribute('aria-pressed') === 'false' && !document.querySelector('audio')));
@@ -84,9 +87,9 @@ const BAD = /licensed stock|stock image|stock photograph|not a trip|not a person
   // --- reduced motion: hints still readable (no fades), TV offers a plain Play
   await ctx.close(); ctx = await mk({ reducedMotion: 'reduce' }); p = await ctx.newPage(); wire(p);
   await p.goto(URL_, { waitUntil: 'load' }); await p.waitForTimeout(2900);
-  ok('reduced motion: hint shows without animation', !!(await hinting()) && await p.evaluate(() => getComputedStyle(document.querySelector('#doors .hint .tag.h')).transitionDuration === '0s'));
+  ok('reduced motion: hint shows without animation', !!(await hinting()) && await p.evaluate(() => getComputedStyle(document.querySelector('#doors .hint .tag')).transitionDuration === '0s'));
   await p.evaluate(() => document.querySelector('#doors .door.ps5').click()); await p.waitForTimeout(900);
-  ok('reduced motion: PS5 click offers a plain Play, no boot animation', await p.evaluate(() => { const r = document.getElementById('room'); return r.classList.contains('film') && r.classList.contains('blocked') && !r.classList.contains('boot') && getComputedStyle(document.querySelector('.tvface .tvplay')).display !== 'none'; })); await shot('09-reduced-play');
+  ok('reduced motion: PS5 click opens the console menu at once, no boot animation (round 7)', await p.evaluate(() => { const r = document.getElementById('room'); return r.classList.contains('film') && !r.classList.contains('boot') && window.__sd.arcade.isOpen() && window.__sd.arcade.mode() === 'menu'; })); await shot('09-reduced-menu');
   ok('no page errors overall', errs.length === 0, errs.join(' | ').slice(0, 300));
   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(R, null, 1));
   console.log(`\n${R.filter((r) => r.pass).length}/${R.length} passed`);

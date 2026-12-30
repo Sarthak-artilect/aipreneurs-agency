@@ -215,7 +215,7 @@ function buildServices() {
     key: s.slug, title: s.name, sub: s.status,
     render: () => {
       const d = el('article', 'doc');
-      d.append(html('h1', '', esc(s.name)), html('div', 'stamps', `<span class="stamp ${statusTone(s.status.toUpperCase())}${/partly|pilot/i.test(s.status) ? ' q' : ''}">${esc(s.status)}</span>${s.draft ? '<span class="stamp">Draft copy, owner to confirm</span>' : ''}`));
+      d.append(html('h1', '', esc(s.name)), html('div', 'stamps', `<span class="stamp ${statusTone(s.status.toUpperCase())}${/partly|pilot/i.test(s.status) ? ' q' : ''}">${esc(s.status)}</span>`));
       d.append(html('p', '', `<b style="color:white">${esc(s.promise)}</b>`), html('p', 'client', esc(s.who)));
       d.append(html('h2', '', 'How it runs'), html('div', 'flow', s.flow.map((x) => `<span>${esc(x)}</span>`).join('')));
       d.append(html('h2', '', 'Where it stands'), html('p', '', esc(s.experience)));
@@ -250,7 +250,8 @@ function buildPath() {
     key: r.what, title: r.what, sub: r.when,
     render: () => {
       const d = el('article', 'doc'); d.append(html('h1', '', esc(r.what)), html('div', 'client', esc(r.when)), html('p', '', esc(r.detail)));
-      if (r.projects.length) { d.append(html('h2', '', 'Work from this time')); const links = el('div', 'links'); for (const s of r.projects) { const p = projectBySlug(s); if (!p) continue; const b = el('button', 'chip'); b.type = 'button'; b.innerHTML = `${esc(p.title)} ${stampHTML(p.statuses[0])}`; b.onclick = () => openApp('projects', null, s); links.append(b); } d.append(links); }
+      // Round 7: the path reads as a journey, not a status board: each build by name, its maturity in the project page itself (the Work app and the board keep their stamps).
+      if (r.projects.length) { d.append(html('h2', '', 'Work from this time')); const links = el('div', 'links'); for (const s of r.projects) { const p = projectBySlug(s); if (!p) continue; const b = el('button', 'chip'); b.type = 'button'; b.textContent = p.title; b.onclick = () => openApp('projects', null, s); links.append(b); } d.append(links); }
       return d;
     },
   })), 'Pick a time.');

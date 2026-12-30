@@ -102,7 +102,7 @@ room.addEventListener('pointermove', (e) => {
     zoomAt(pinch.z * (d / pinch.d), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); moved += 4; return;
   }
   const dx = e.clientX - last[0], dy = e.clientY - last[1]; moved += Math.abs(dx) + Math.abs(dy);
-  if (moved > 3) { state.tx += dx; state.ty += dy; apply(); }
+  if (moved > 3 && !busy()) { state.tx += dx; state.ty += dy; apply(); } // nothing pans while something sits on the screen (the console, a card)
 });
 const up = (e) => {
   const wasDown = pointers.delete(e.pointerId);
@@ -153,25 +153,31 @@ export function quadBox(quad, cls, inner) {
 }
 function build() {
   const dl = $('doors'), fl = $('frames'), ll = $('life'), sl = $('screens');
-  dl.innerHTML = ''; fl.innerHTML = ''; ll.innerHTML = ''; sl.innerHTML = ''; tv = null;
+  dl.innerHTML = ''; fl.innerHTML = ''; ll.innerHTML = ''; sl.innerHTML = ''; tv = null; liveFrames = [];
   for (const d of S.doors) {
-    const b = el('button', 'door ' + d.id); b.type = 'button'; b.dataset.door = d.id; b.setAttribute('aria-label', d.label);
+    const b = el('button', 'door ' + d.id); b.type = 'button'; b.dataset.door = d.id; b.setAttribute('aria-label', d.aria || d.label);
     Object.assign(b.style, pct(...d.box));
-    b.append(el('span', 'tag', d.label));
-    if (d.hint) { const h = el('span', 'tag h', d.hint); h.setAttribute('aria-hidden', 'true'); b.append(h); } // the discovery hint, shown once by discover()
+    b.append(el('span', 'tag', d.label)); // one short label: the pointer, the keyboard and the discovery pass all show this one (round 7)
     dl.append(b);
   }
   if (S.lightSwitch) { // the wall switch: a real control on the wall, the same plate in both lighting states
     const sw = el('button', 'switch'); sw.type = 'button'; sw.id = 'lightSwitch'; Object.assign(sw.style, pct(...S.lightSwitch));
-    sw.innerHTML = '<i class="plate"><i class="rocker"></i><i class="dot"></i></i><span class="tag"></span><span class="tag h" aria-hidden="true">Change the atmosphere</span>';
+    sw.innerHTML = '<i class="plate"><i class="rocker"></i><i class="dot"></i></i><span class="tag"></span>';
     sw.onclick = (e) => { e.stopPropagation(); toggleLights(); };
     dl.append(sw); syncSwitch();
   }
   for (const f of S.frames) {
     const g = gallery.find((x) => x.id === f.gallery); if (!g) continue;
     const img = el('img'); img.src = g.frame || g.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-    const box = quadBox(f.quad, 'hung', img); box.title = g.title; fl.append(box);
+    const inner = el('div', 'pic'); inner.append(img);
+    if (g.live && !reduce) { // round 7: the agency's home page scrolls inside its frame (a recording of the live site; lazy, paused when out of view or in a hidden tab)
+      const v = el('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true;
+      v.dataset.src = g.live.srcSmall || g.live.src; v.className = 'live'; inner.append(v); liveFrames.push(v);
+      v.addEventListener('playing', () => inner.classList.add('rolling'), { once: true });
+    }
+    const box = quadBox(f.quad, 'hung' + (g.live ? ' livehung' : ''), inner); box.title = g.title; fl.append(box);
   }
+  watchLiveFrames();
   S.pins.forEach((q, i) => {
     const pin = board.pins[i]; if (!pin) return;
     const p = projectBySlug(pin.slug);
@@ -194,9 +200,31 @@ function build() {
   buildTv();
 }
 
+// ----- Live frames: the recording in the agency frame plays only while its frame is on screen and the tab is visible; it starts once the page is calm. -----
+let liveFrames = [], liveIO = null, liveArmed = false;
+function liveSync() {
+  for (const v of liveFrames) {
+    const want = liveArmed && !document.hidden && v.dataset.seen === '1';
+    if (want) { if (!v.src) { v.src = v.dataset.src; } if (v.paused) v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }
+}
+function watchLiveFrames() {
+  liveIO?.disconnect(); liveIO = null;
+  if (!liveFrames.length) return;
+  if ('IntersectionObserver' in window) {
+    liveIO = new IntersectionObserver((es) => { for (const e of es) e.target.dataset.seen = e.isIntersecting ? '1' : '0'; liveSync(); }, { root: room, threshold: 0.01 });
+    liveFrames.forEach((v) => liveIO.observe(v));
+  } else liveFrames.forEach((v) => { v.dataset.seen = '1'; });
+  if (!liveArmed) { const arm = () => setTimeout(() => { liveArmed = true; liveSync(); }, 2200); if (document.readyState === 'complete') arm(); else addEventListener('load', arm, { once: true }); }
+}
+addEventListener('visibilitychange', () => liveSync());
+
 // ----- The TV: a screen on the painting. Idle loop at rest; the work film plays on it, silent, when you click it. -----
 let tv = null, tvFilm = null, tvIdle = null, holdTimer = 0;
-const tvHooks = { onEnd: () => {}, onLeave: () => {}, onPlay: () => {} };
+const tvHooks = { onEnd: () => {}, onLeave: () => {}, onPlay: () => {}, onBooted: () => {}, onFilmEnd: () => {} };
+export const tvRect = () => (S.tv ? rectOf(S.tv.quad) : null); // the screen's rectangle on the page: the console interface sits exactly on it
+export const filmOn = () => room.classList.contains('rolling') || room.classList.contains('held');
 export const setTvHooks = (h) => Object.assign(tvHooks, h);
 export const tvOn = () => room.classList.contains('film');
 function buildTv() {
@@ -215,8 +243,8 @@ function buildTv() {
   leave.onclick = (e) => { e.stopPropagation(); tvHooks.onLeave(); };
   face.append(tvIdle, tvFilm, play, leave);
   tv = quadBox(S.tv.quad, 'screen tv', face); $('screens').append(tv);
-  // The sequence ends: the last frame holds, then the screen settles back into its ambient picture while you stay on the sofa; the room comes back on its own after a while, or on Back / Esc / a tap.
-  tvFilm.addEventListener('ended', () => { room.classList.add('held'); clearTimeout(holdTimer); holdTimer = setTimeout(() => { room.classList.remove('held'); room.classList.add('after'); ambient.resume(); holdTimer = setTimeout(() => tvHooks.onEnd(), 20000); }, 1400); });
+  // The sequence ends: the last frame holds, then the console's menu comes back on the screen (round 7); Back / Esc / a tap leave as before.
+  tvFilm.addEventListener('ended', () => { room.classList.add('held'); clearTimeout(holdTimer); holdTimer = setTimeout(() => { room.classList.remove('held', 'rolling'); tvHooks.onFilmEnd(); }, 1400); });
   tvFilm.addEventListener('playing', () => { room.classList.add('rolling'); room.classList.remove('blocked'); });
   tvFilm.addEventListener('error', () => room.classList.add('tvfailed'));
   // At rest the TV shows an ambient picture drawn here (no recording, no text): slow colour fields, like a screensaver. One still frame on reduced motion.
@@ -290,25 +318,29 @@ const ambient = (() => {
   };
 })();
 function startFilm() {
-  room.classList.add('film'); room.classList.remove('held', 'rolling', 'blocked', 'after', 'boot');
-  try { tvFilm.load(); } catch {}
+  room.classList.add('film', 'showing'); room.classList.remove('held', 'rolling', 'blocked', 'after', 'boot');
+  if (tvFilm.networkState === 0 || tvFilm.error) { try { tvFilm.load(); } catch {} } // only when nothing is loaded: a second load() would abort the fetch in flight
   tvFilm.currentTime = 0; tvFilm.muted = true;
   const p = tvFilm.play(); if (p?.catch) p.catch(() => room.classList.add('blocked'));
   tvHooks.onPlay();
 }
-/** Tune in: the camera is already on the TV (enter() framed it); the film starts on the screen itself. */
+/** Watch Cinematic (from the console's menu): the sequence plays on the screen itself. */
+export function showFilm() { if (tv) startFilm(); }
+/** The film is put away (back to the console's menu): the screen goes dark under the interface. */
+export function hideFilm() { clearTimeout(holdTimer); room.classList.remove('showing', 'held', 'rolling', 'blocked', 'after'); if (tvFilm) { try { tvFilm.pause(); } catch {} } }
+/** Turn on: the camera is already on the TV (enter() framed it); the console boots on the screen (drawn), then hands over to the After Hours interface (round 7). */
 export function playTv() {
   if (!tv) return;
-  room.classList.add('film'); room.classList.remove('after', 'held');
-  if (reduce) { room.classList.add('blocked'); tv.querySelector('.tvplay')?.focus({ preventScroll: true }); return; } // a plain Play on the screen, no autoplay
-  // The console boots on the screen first (drawn, film.boot ms); the sequence buffers meanwhile and fades in when the boot ends.
-  room.classList.add('boot'); try { tvFilm.load(); } catch {}
-  ambient.boot(film.boot || 2300, () => { if (!room.classList.contains('boot')) return; startFilm(); });
+  room.classList.add('film'); room.classList.remove('after', 'held', 'showing', 'rolling', 'blocked');
   tvHooks.onPlay();
+  if (reduce) { tvHooks.onBooted(); return; } // no start-up animation: straight to the menu
+  room.classList.add('boot'); if (tvFilm.networkState === 0) { try { tvFilm.load(); } catch {} }
+  ambient.boot(film.boot || 2300, () => { if (!room.classList.contains('boot')) return; room.classList.remove('boot'); tvHooks.onBooted(); });
 }
+export const booting = () => room.classList.contains('boot');
 export function stopTv() {
   clearTimeout(holdTimer); ambient.cancelBoot();
-  room.classList.remove('film', 'held', 'rolling', 'blocked', 'boot', 'after');
+  room.classList.remove('film', 'held', 'rolling', 'blocked', 'boot', 'after', 'showing');
   if (tvFilm) { try { tvFilm.pause(); } catch {} }
   ambient.resume();
 }
@@ -354,18 +386,19 @@ export function init() {
   const touch = coarse && !matchMedia('(hover:hover)').matches;
   room.classList.toggle('touch', touch); if (touch) { const e = $('escBtn'); e.textContent = '‹ Back'; e.setAttribute('aria-label', 'Back to the room'); }
   // Discovery starts once the painting is on screen and the room is interactive; anything you do stops it.
-  const go = () => setTimeout(() => discover(1800), 200);
+  const go = () => setTimeout(() => discover(1200), 200); // round 7: the first hint ~1.4 s after the painting (the order asks for 1–2 s after landing)
   if (art.complete && art.naturalWidth) go(); else art.addEventListener('load', go, { once: true });
   $('doors').addEventListener('focusin', (e) => { const b = e.target.closest('button.door, button.switch'); if (b) { interrupt(); keepTagInside(b); } });
   $('doors').addEventListener('pointerover', (e) => { if (e.target.closest('button.door, button.switch')) interrupt(); });
   addEventListener('keydown', interrupt);
+  room.addEventListener('touchstart', interrupt, { passive: true }); // a finger anywhere on the room (the caption included) ends the discovery
 }
 
-// ----- Discovery: when you arrive, the room points at what opens, one object at a time, with a soft light and a short line.
-// One pass (eight objects, ~26 s), then quiet; one more pass only after a long stretch of doing nothing, at most twice more.
+// ----- Discovery: when you arrive, the room shows what opens, one object at a time, with the same light and label the pointer gives it (round 7: no separate hint text).
+// One pass (ten objects, ~30 s), then quiet; one more pass only after a long stretch of doing nothing, at most twice more.
 // Anything you do (press, drag, scroll, hover a door, focus, a key, the lights, opening something) stops it at once. It never moves the camera, never opens anything. -----
-const HINTS = ['me', 'monitor', 'laptop', 'mug', 'pegboard', 'frames', 'ps5', 'switch'];
-const HINT_SHOW = 2800, HINT_GAP = 400, IDLE_AGAIN = 45000, MAX_RUNS = 3;
+const HINTS = ['monitor', 'laptop', 'mug', 'tv', 'me', 'pegboard', 'frames', 'beanbag', 'notebooks', 'switch'];
+const HINT_SHOW = 2600, HINT_GAP = 420, IDLE_AGAIN = 45000, MAX_RUNS = 3;
 let hintTimer = 0, hintEl = null, hintRuns = 0, idleTimer = 0, hintActive = false;
 const hintTarget = (id) => (id === 'switch' ? $('lightSwitch') : $('doors').querySelector('.door.' + id));
 function clearHint() { clearTimeout(hintTimer); hintTimer = 0; if (hintEl) { hintEl.classList.remove('hint'); hintEl = null; } hintActive = false; }
@@ -376,8 +409,8 @@ export function discover(delay = 1800) {
     if (!hintActive || busy() || zoomed()) { clearHint(); return; }
     if (i >= list.length) { clearHint(); armIdle(); return; }
     const b = list[i++];
-    b.classList.add('hint'); keepTagInside(b, '.tag.h'); hintEl = b;
-    const tr = b.querySelector('.tag.h')?.getBoundingClientRect(), cr = $('cap').getBoundingClientRect(), R = room.getBoundingClientRect();
+    b.classList.add('hint'); keepTagInside(b); hintEl = b;
+    const tr = b.querySelector('.tag')?.getBoundingClientRect(), cr = $('cap').getBoundingClientRect(), R = room.getBoundingClientRect();
     const onCap = tr && tr.bottom > cr.top && tr.top < cr.bottom && tr.right > cr.left && tr.left < cr.right; // it would sit on the caption
     const out = !tr || tr.top < R.top + 4 || tr.bottom > R.bottom - 4; // or off the screen
     if (onCap || out) { b.classList.remove('hint'); hintEl = null; hintTimer = setTimeout(show, 0); return; }

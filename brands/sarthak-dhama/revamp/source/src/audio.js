@@ -1,4 +1,4 @@
-// Sound in the room: an optional jazz bed, off until you switch it on. A late-night instrumental loop (intake/audio/round6/MUSIC.md).
+// Sound in the room: an optional jazz bed, off until you switch it on. The owner's late-night jazz track, cut into a seamless loop (intake/audio/round7/MUSIC.md).
 // Nothing plays before a click. Web Audio plays the loop gaplessly and fades it in and out; a plain <audio> takes over if decoding is not possible.
 // Story Time (and anything else that says so through the sd:media event) holds the bed and brings it back after. The choice is kept for the session.
 import { $, el } from './lib.js';
@@ -8,7 +8,7 @@ const KEY = 'sd-music', VOL = 0.5, FADE = 1.1;
 let ctx = null, buf = null, src = null, gain = null, loading = null, plain = null;
 let on = false, ducked = 0, btn = null, armed = false;
 
-function paint() { if (!btn) return; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.querySelector('span').textContent = on ? 'Music on' : 'Music'; btn.title = on ? 'Mute the jazz' : 'Play some jazz (quiet)'; }
+function paint() { document.dispatchEvent(new CustomEvent('sd:music', { detail: { on } })); if (!btn) return; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.querySelector('span').textContent = on ? 'Music on' : 'Music'; btn.title = on ? 'Mute the jazz' : 'Play some jazz (quiet)'; }
 const remember = () => { try { sessionStorage.setItem(KEY, on ? 'on' : 'off'); } catch {} };
 
 async function decode() {

@@ -48,8 +48,8 @@ const R = []; const ok = (name, pass, info = '') => { R.push({ name, pass: !!pas
   ok('film did not restart when the lights changed', t2 > t1.t + 1, `t=${t2.toFixed(1)}`);
   await shot('05-film-dark');
   ok('no visible player controls', await p.evaluate(() => !document.querySelector('.tvface video[controls]')));
-  await p.keyboard.press('Escape'); await p.waitForTimeout(1200);
-  ok('Escape leaves the film', await p.evaluate(() => !document.getElementById('room').classList.contains('film')));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(600); await p.keyboard.press('Escape'); await p.waitForTimeout(1200); // round 7: Esc returns to the console menu first, a second Esc leaves the TV
+  ok('Escape leaves the film (two steps since round 7: menu, then room)', await p.evaluate(() => !document.getElementById('room').classList.contains('film')));
   await p.evaluate(() => window.__sd.lights(false)); await p.waitForTimeout(800);
   // --- frames
   for (const id of ['agency', 'burj', 'opus', 'rohit-page']) {
@@ -73,13 +73,13 @@ const R = []; const ok = (name, pass, info = '') => { R.push({ name, pass: !!pas
   await p.evaluate(() => location.hash = '#story'); await p.waitForTimeout(2500);
   const st = await p.evaluate(() => { const v = document.querySelector('.story video'); return { playing: v && !v.paused && v.currentTime > 0, muted: v?.muted, controls: v?.hasAttribute('controls'), src: v?.currentSrc.split('/').pop(), subs: !!document.querySelector('.story .subs') }; });
   ok('Story Time: v2 film autoplays silent, no controls, subtitle layer present', st.playing && st.muted && !st.controls && /story-film-v2/.test(st.src) && st.subs, st.src);
-  await p.evaluate(() => window.__sd.story.subtitles('/test-subs.vtt')); await p.waitForTimeout(600);
+  // round 7: the owner's English track is served with the film (/media/v3/story/story-en.vtt); the real cues are checked
   await p.evaluate(() => { const v = document.querySelector('.story video'); v.pause(); v.currentTime = 2; }); await p.waitForTimeout(700);
   const cue = await p.evaluate(() => { const s = document.querySelector('.story .subs'); return { on: s.classList.contains('on'), text: s.textContent, lines: s.querySelector('span').innerHTML.split('<br>').length, op: getComputedStyle(s).opacity }; });
   ok('subtitle cue renders (two lines, visible)', cue.on && /Meerut/.test(cue.text) && cue.lines === 2 && +cue.op > .9, JSON.stringify(cue));
   await shot('10-story-subs');
-  await p.evaluate(() => { document.querySelector('.story video').currentTime = 5.5; }); await p.waitForTimeout(700);
-  ok('subtitle hides between cues', await p.evaluate(() => !document.querySelector('.story .subs').classList.contains('on')));
+  await p.evaluate(() => { document.querySelector('.story video').currentTime = 4.75; }); await p.waitForTimeout(700);
+  ok('subtitle hides between cues (4.65 → 4.85 s)', await p.evaluate(() => !document.querySelector('.story .subs').classList.contains('on')));
   await p.keyboard.press('Escape'); await p.waitForTimeout(800);
   ok('no page errors overall', errs.length === 0, errs.join(' | ').slice(0, 300));
   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(R, null, 1));

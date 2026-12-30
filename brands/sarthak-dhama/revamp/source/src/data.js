@@ -327,14 +327,14 @@ export const toolkit = [
 // My path: only the dated rows of the CV that may be shown (intake/timeline.md). The institution names are not cleared.
 export const path = [
   {
-    when: '2026 to now', what: 'Independent builds', detail: 'Independent builds for a small set of clients and my own projects.',
+    when: '2026 to now', what: 'Independent builds', detail: 'Independent builds for a small set of clients and my own projects: stores and sites, an AI content pipeline, approval and rendering tools, and a CAD bridge of my own.',
     projects: ['aipreneurs-school-shopify-store', 'artilect-studio-website', 'artilect-client-approvals', 'artilect-rendering-with-input-gates', 'rohit-khatri-ai-content-production', 'aipreneurs-agency-site', 'claude-to-cad-bridge', 'opus-edge-brand-to-store-theme'],
   },
   {
-    when: 'June 2024 to now', what: 'Green Soul', detail: 'Three areas of work: servicing and conversational AI · automation and operations · growth, data and reporting to the founders.',
+    when: 'June 2024 to now', what: 'Green Soul', detail: 'In-house at a D2C ergonomic furniture brand. Three areas of work: servicing and conversational AI · automation and operations · growth, data and reporting to the founders.',
     projects: ['green-soul-support-operation', 'green-soul-attribution-checks', 'green-soul-voice-and-support-agents', 'green-soul-website-revamp'],
   },
-  { when: '2020 to 2023', what: "Bachelor's in Computer Science", detail: 'Degree. [institution name pending owner approval]', projects: [] },
+  { when: '2020 to 2023', what: "Bachelor's in Computer Science", detail: 'A computer science degree, and the first small programs that made a repetitive job shorter.', projects: [] },
 ];
 
 // The TV: a gaming break. The console (the PS5 under the TV) boots on the screen itself, then a short original
@@ -350,18 +350,23 @@ export const film = {
 export const story = {
   title: 'Story Time',
   src: '/media/v3/story/story-film-v2.mp4', src720: '/media/v3/story/story-film-v2-720.mp4', poster: '/media/v3/story/story-poster-v2.jpg',
-  // Narrative subtitles (WebVTT) arrive from the owner's writer after the reference review; null = no subtitles yet.
-  subtitles: null,
+  // Narrative subtitles: the owner's English track (story/subtitles/Story_Time_EN.vtt, 21 cues timed to the 21 shots of story-film-v2), drawn by story.js; no player menu.
+  subtitles: '/media/v3/story/story-en.vtt',
+  // Background music (round 7, the owner's file ~/Downloads/the_mountain-life-story-149913.mp3 → intake/audio/round7/MUSIC.md): a soft piano bed under the silent film, extended to the film's length, −18 LUFS; a speaker button mutes it.
+  bed: '/media/v3/story/story-bed-v1.mp3',
+  // The same words, for the written version and screen readers (first person, as the subtitles are).
   transcript: [
-    'Sarthak Dhama grew up in Meerut, curious about how things work. School there, then college.',
-    'His first job was as a customer experience analyst, on a team that did a lot of its work by hand.',
-    'He learned the CRM, found its APIs and built small automations for himself, then for his teammates. Automation became a habit.',
-    'He moved into the core product team and kept asking the same question across marketing, supply chain and sales: why does anyone do this by hand?',
-    'In 2025 AI changed how he worked. Workflows became agents and experiments became systems.',
-    'A mentor opened doors and encouraged him to explore AI. Together they started an AI content channel with a highly automated pipeline, a person still calling every cut.',
-    'At Green Soul he helped the customer experience team with voice agents and chatbots, and built an AI assistant with a colleague in marketing.',
-    'A lawyer asked for help, so he built an ITR filing pilot. A LinkedIn conversation led to Artilect, an architecture studio: AI for their workflows and a new website.',
-    'With his mentor he built The AiPreneurs School from scratch, and now The AiPreneurs Agency. The journey continues, one day at a time.',
+    'I grew up in Meerut, a curious kid with big dreams. I was always looking beyond what was right in front of me.',
+    'School was where that curiosity first began to take shape. College came next. Then it was time to find my own way.',
+    'My first job was as a customer experience analyst. So much work was done by hand. I wondered if there was a better way.',
+    'I learned the CRM, explored its APIs and built my first automations. What helped me work better soon helped my teammates, too.',
+    'In product, I automated work across marketing, supply chain and sales.',
+    'Then came 2025. AI opened up a whole new way to build. Workflows became agents. I wanted to help others build with AI, too.',
+    'A mentor guided me deeper into AI and opened doors I hadn\'t imagined. We built an AI content pipeline. Humans still chose every cut.',
+    'At Green Soul, I built voice and chat agents to ease repetitive work. With a colleague, I built AI to help marketing make informed decisions.',
+    'A lawyer needed help with tax filing. I built an end-to-end pilot. A LinkedIn connection led to Artilect: AI for architecture and a new website.',
+    'Together with my mentor, I built The AiPreneurs School from scratch. Now, The AiPreneurs Agency aims to make tech easier for growing brands.',
+    'And here I am, still curious, still learning, still building. I don\'t have the whole story yet. I\'m building it, one day at a time.',
   ],
 };
 
@@ -379,8 +384,9 @@ export const lab = [
 // The wall frames. Captions are for visitors: what the frame is, in a line. Provenance and licences live in the project records.
 export const gallery = [
   { id: 'agency', src: '/img/work/agency-home.jpg', frame: '/img/work/frame-agency.jpg', title: 'The AiPreneurs', kind: 'capture', project: 'aipreneurs-agency-site',
-    caption: 'The agency I build with Rohit Khatri. In build.',
-    logo: { src: '/img/brands/aipreneurs-wordmark.svg', onLight: true, alt: 'The AiPreneurs' },
+    // Round 7: the whole home page, not the hero. A recording of one slow scroll through the live site plays in the frame; opened, the real site is embedded (the-aipreneurs-v3.vercel.app allows framing) with the recording as the fallback.
+    live: { url: 'https://the-aipreneurs-v3.vercel.app/', src: '/media/v3/agency/agency-scroll-960.mp4', srcSmall: '/media/v3/agency/agency-scroll-480.mp4', poster: '/media/v3/agency/agency-poster.jpg', label: 'the-aipreneurs-v3.vercel.app', seconds: 48 },
+    caption: 'The agency I build with Rohit Khatri. The site is being built now.',
     lead: 'An AI services agency for growing brands: we build the store or site, automate the manual work behind it, put AI agents on WhatsApp, chat and calls, and produce content on a pipeline.',
     list: { title: 'What it builds', items: ['Websites and Shopify stores', 'Workflow automation and custom workflow builds', 'WhatsApp, chat and AI calling agents', 'AI content production and video ads', 'Analytics, email flows and performance marketing', 'App development, on request'] },
     link: { href: 'https://the-aipreneurs-v3.vercel.app/', label: 'Open the site ↗' } },
@@ -400,7 +406,7 @@ export const gallery = [
     link: { href: 'https://www.instagram.com/rohitkhatri.ai/', label: 'Open the page ↗' } },
 ];
 
-export const audio = { music: '/media/v3/room-jazz-v2.mp3' }; // round 6: a late-night jazz bed (intake/audio/round6/MUSIC.md); the procedural v1 bed stays in intake/audio
+export const audio = { music: '/media/v3/room-jazz-v3.mp3', title: 'Jazz, by andriih', line: 'A quiet jazz loop for the room. Off until you switch it on.' }; // round 7: the owner's track (intake/audio/round7/MUSIC.md), cut into a 116 s seamless loop at −20 LUFS; v2 (Lyria) stays in intake/audio/round6
 
 export const contact = {
   headline: 'Tell me what you want built.',
@@ -432,4 +438,26 @@ export const apps = {
   path: { name: 'My path', tint: '#8b5cf6' },
   toolkit: { name: 'Toolkit', tint: '#64748b' },
   mail: { name: 'Mail', tint: '#2563eb' },
+};
+
+// ----- Round 7: the lounge behind the beanbag and the arcade on the TV -----
+// Off the Clock: the personal side of the room, made only of what is already in it (the music, the console, the Dubai frame, the film, the three lines he says). No hobbies or preferences are claimed that are not on file.
+export const lounge = {
+  title: 'Off the Clock',
+  line: 'The side of the room that isn\'t work.',
+  tiles: [
+    { id: 'music', kind: 'music', title: 'Late-night jazz', line: 'A quiet loop for the room. On while you look around, off when you say so.' },
+    { id: 'arcade', kind: 'arcade', title: 'After Hours', line: 'The console under the TV: a short drive through a neon city, or a cinematic.' },
+    { id: 'dubai', kind: 'frame', arg: 'burj', title: 'Dubai, the next chapter', line: 'A place I\'m working towards. The frame is the reminder.' },
+    { id: 'story', kind: 'story', title: 'Story Time', line: 'How I got here, in ninety-nine silent seconds.' },
+  ],
+  saysTitle: 'Things I say',
+};
+
+// After Hours: the console interface on the TV. Original names and copy; nothing borrowed from a console maker or a game studio.
+export const arcade = {
+  title: 'After Hours',
+  sub: 'Sarthak\'s personal arcade.',
+  game: { id: 'midnight-run', title: 'Midnight Run', tagline: 'The city is yours after dark.', line: 'A late-night drive through a neon city. Steer, slip past the traffic, see how far you get.', action: 'Play Game', controls: { desk: '← → or A D steer · Space boost · P pause · Esc back', touch: 'Hold left or right to steer · Boost button · Tap to pause' }, over: 'Another night. Another run.' },
+  film: { title: 'Gaming break', action: 'Watch Cinematic', line: 'The original neon-city sequence, silent, fifteen seconds.' },
 };
