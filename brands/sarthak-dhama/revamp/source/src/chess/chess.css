@@ -1,0 +1,58 @@
+/* Chess on the console. Warm ivory and charcoal, one lamp-coloured accent; the same words and shapes as the library around it. */
+.chess { --bl: #e9ddc7; --bd: #8d7661; --lampy: var(--lamp, #ffd9a8); position: absolute; inset: 0; color: var(--ink, #f4efe6); font-family: var(--display); background: #14121a; user-select: none; -webkit-user-select: none; }
+.chess p, .chess h2, .chess h3 { margin: 0; }
+.chess button, .chess a.quiet { font-family: inherit; }
+.chess .cback { position: absolute; right: clamp(12px, 2.4cqw, 28px); top: clamp(10px, 2.6cqh, 22px); padding: 8px 2px; font: 600 13px/1 var(--display); color: rgb(244 239 230 / .72); } .chess .cback:hover { color: #fff; }
+.chess :is(button, a, input):focus-visible { outline: 3px solid var(--lampy); outline-offset: 2px; }
+.chess .cta, .chess .quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: 99px; font: 700 14px/1 var(--display); text-decoration: none; transition: background .15s, scale .14s var(--ease); }
+.chess .cta { background: #f7f1e8; color: #14131c; } .chess .cta:hover { background: #fff; } .chess .quiet { background: rgb(255 255 255 / .1); color: inherit; } .chess .quiet:hover { background: rgb(255 255 255 / .18); } .chess :is(.cta, .quiet):active { scale: .97; } .chess button:disabled { opacity: .55; }
+/* The start: the picture keeps the right side, the choices stand on the left */
+.chess .lobby { position: absolute; inset: 0; display: flex; align-items: center; padding: clamp(16px, 5cqh, 48px) clamp(18px, 5cqw, 64px); background: linear-gradient(90deg, rgb(8 8 18 / .86), rgb(8 8 18 / .2) 70%), url("/img/screens-v1/chess.webp") 70% 50% / cover; overflow: auto; }
+.chess .panel { width: min(100%, 400px); display: grid; gap: clamp(12px, 2.8cqh, 22px); margin: auto 0; }
+.chess .panel h2 { font: 800 clamp(30px, 8cqh, 54px)/1 var(--display); letter-spacing: -.04em; }
+.chess .panel .top p { margin-top: 10px; font: 500 15px/1.5 var(--display); color: rgb(244 239 230 / .84); } .chess .panel .top .note { color: var(--lampy); }
+.chess .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 13px; background: rgb(255 255 255 / .09); }
+.chess .times button { height: 38px; border-radius: 10px; font: 700 14px/1 var(--display); font-variant-numeric: tabular-nums; color: rgb(244 239 230 / .75); transition: background .2s, color .2s; } .chess .times [aria-checked=true] { background: #f7f1e8; color: #14131c; }
+.chess .ways { display: grid; gap: 8px; }
+.chess .way { display: grid; gap: 3px; padding: clamp(9px, 1.9cqh, 14px) 16px; border-radius: 14px; text-align: left; background: rgb(255 255 255 / .09); transition: background .15s, translate .2s var(--ease); } .chess .way:hover { background: rgb(255 255 255 / .17); translate: 3px 0; }
+.chess .way b { font: 700 16px/1.2 var(--display); letter-spacing: -.01em; } .chess .way small { font: 500 13px/1.35 var(--display); color: rgb(244 239 230 / .72); }
+.chess .way.main { background: var(--lampy); color: #1c1a2b; } .chess .way.main small { color: rgb(28 26 43 / .78); } .chess .way.main:hover { background: #ffe3bd; }
+.chess .fine { font: 500 12.5px/1.5 var(--display); color: rgb(244 239 230 / .68); } .chess .fine a, .chess .fine button { color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; } .chess .fine b { color: #fff; }
+.chess .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.chess .wait > .quiet { justify-self: start; }
+.chess .since { font-variant-numeric: tabular-nums; }
+.chess .seeker { display: block; width: 46px; height: 46px; margin-bottom: 18px; border-radius: 9px; background: conic-gradient(var(--bl) 25%, var(--bd) 0 50%, var(--bl) 0 75%, var(--bd) 0); animation: seeker 2.8s cubic-bezier(.65, 0, .35, 1) infinite; } @keyframes seeker { 50% { rotate: 90deg; } 100% { rotate: 180deg; } }
+.chess .link { display: flex; gap: 8px; } .chess .link input { flex: 1; min-width: 0; height: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .12); color: #fff; font: 600 14px var(--display); user-select: text; -webkit-user-select: text; }
+.chess > .loading { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font: 600 15px/1 var(--display); color: rgb(244 239 230 / .8); }
+/* The table */
+.chess .table { --pad: clamp(12px, 3cqh, 28px); --b: min(calc(100cqh - 2 * var(--pad)), 62cqw); position: absolute; inset: 0; display: grid; grid-template-columns: var(--b) minmax(200px, 330px); gap: clamp(16px, 3cqw, 40px); justify-content: center; align-content: center; padding: var(--pad); background: radial-gradient(70% 80% at 32% 40%, #2c2530, #14121a); }
+.chess .slot { width: var(--b); height: var(--b); }
+.chess .board { position: relative; width: 100%; height: 100%; touch-action: none; border-radius: 6px; box-shadow: 0 30px 70px rgb(0 0 0 / .5); }
+.chess .board.mine { cursor: pointer; }
+.chess .sqs { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); border-radius: inherit; overflow: hidden; }
+.chess .sq { position: relative; padding: 0; border-radius: 0; cursor: inherit; } .chess .sq.l { background: var(--bl); color: #7d6650; } .chess .sq.d { background: var(--bd); color: #f0e5d2; } .chess .sq:focus-visible { outline: none; box-shadow: inset 0 0 0 4px #2f6df6; z-index: 1; }
+.chess .sq[data-f]::before, .chess .sq[data-r]::after { position: absolute; font: 700 clamp(8px, 1.7cqh, 12px)/1 var(--display); } .chess .sq[data-f]::before { content: attr(data-f); right: 5%; bottom: 5%; } .chess .sq[data-r]::after { content: attr(data-r); left: 5%; top: 5%; }
+.chess .sq.last { background-image: linear-gradient(rgb(255 200 110 / .42), rgb(255 200 110 / .42)); } .chess .sq.sel { background-image: linear-gradient(rgb(255 176 70 / .62), rgb(255 176 70 / .62)); } .chess .sq.check { background-image: radial-gradient(closest-side, rgb(205 50 30 / .95), rgb(205 50 30 / .35) 75%, transparent); }
+.chess .sq.to { background-image: radial-gradient(circle, rgb(40 28 24 / .42) 17%, transparent 18.5%); } .chess .sq.hit { background-image: radial-gradient(circle, transparent 56%, rgb(40 28 24 / .42) 57.5%); } .chess .sq.over { background-image: linear-gradient(rgb(40 28 24 / .3), rgb(40 28 24 / .3)); }
+.chess .men { position: absolute; inset: 0; pointer-events: none; }
+.chess .man { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; transition: transform .19s cubic-bezier(.3, .8, .3, 1), opacity .16s; } .chess .man svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 .3cqh .4cqh rgb(30 18 10 / .35)); } .chess .man.jump { transition: none; } .chess .man.held { transition: none; z-index: 5; } .chess .man.held svg { filter: drop-shadow(0 1.4cqh 1.2cqh rgb(30 18 10 / .45)); } .chess .man.taken { opacity: 0; }
+.chess .promo { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgb(16 12 18 / .5); border-radius: inherit; } .chess .promo div { display: flex; gap: 6px; padding: 8px; border-radius: 16px; background: #f1e7d5; box-shadow: 0 20px 50px rgb(0 0 0 / .5); } .chess .promo button { width: clamp(48px, 11cqh, 84px); aspect-ratio: 1; border-radius: 10px; } .chess .promo button:hover { background: rgb(141 118 97 / .3); }
+.chess .side { display: flex; flex-direction: column; gap: clamp(8px, 1.8cqh, 16px); height: var(--b); padding-top: 34px; min-width: 0; }
+.chess .seat { flex: none; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 8px 0 14px; border-radius: 13px; background: rgb(255 255 255 / .06); transition: background .25s; } .chess .seat.turn { background: rgb(255 255 255 / .15); }
+.chess .pc { flex: none; width: 11px; height: 11px; border-radius: 50%; } .chess .pc.w { background: #f6ecd9; } .chess .pc.b { background: #26211f; box-shadow: 0 0 0 1.5px #b9aa94; }
+.chess .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 14.5px/1.2 var(--display); }
+.chess .ck { min-width: 74px; padding: 8px 9px; border-radius: 9px; text-align: right; font: 700 20px/1 var(--display); font-variant-numeric: tabular-nums; } .chess .ck:empty { display: none; } .chess .turn .ck { background: #f7f1e8; color: #14131c; } .chess .ck.low { background: #c0432c; color: #fff; }
+.chess .moves { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: 30px 1fr 1fr; grid-auto-rows: 27px; align-items: center; font: 600 14px/1 var(--display); scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .2) transparent; } .chess .moves em { font-style: normal; color: rgb(244 239 230 / .5); font-variant-numeric: tabular-nums; } .chess .moves .on { color: var(--lampy); }
+.chess .msg { flex: none; min-height: 21px; font: 600 14.5px/1.45 var(--display); color: rgb(244 239 230 / .92); } .chess[data-over] .msg { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--lampy); }
+.chess .side .acts { flex: none; min-height: 40px; }
+.chess .sheet { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgb(10 8 14 / .66); } .chess .sheet > div { width: min(100%, 400px); padding: 24px; border-radius: 20px; background: #26212c; box-shadow: 0 30px 80px rgb(0 0 0 / .6); } .chess .sheet h3 { font: 800 22px/1.2 var(--display); letter-spacing: -.02em; } .chess .sheet p { margin: 8px 0 18px; font: 500 14.5px/1.5 var(--display); color: rgb(244 239 230 / .84); }
+/* Upright: them, the board, you */
+@container (max-aspect-ratio: 1/1) {
+  .chess .lobby { align-items: flex-end; padding: calc(64px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgb(8 8 18 / .96) 45%, rgb(8 8 18 / .1)), url("/img/screens-v1/chess.webp") 84% 0 / auto 62% no-repeat #080812; }
+  .chess .panel { width: 100%; margin: auto 0 0; }
+  .chess .cback { left: 16px; right: auto; top: calc(12px + env(safe-area-inset-top)); min-height: 40px; font-size: 14px; z-index: 2; }
+  .chess .table { --b: min(calc(100cqw - 20px), calc(100cqh - 300px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: calc(56px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom)); }
+  .chess .side { display: contents; } .chess .seat, .chess .moves, .chess .msg, .chess .side .acts { width: var(--b); } .chess .seat { order: 1; } .chess .slot { order: 2; flex: none; } .chess .seat.mine { order: 3; } .chess .msg { order: 4; text-align: center; } .chess .side .acts { order: 5; justify-content: center; }
+  .chess .moves { order: 6; flex: none; display: flex; gap: 9px; height: 24px; white-space: nowrap; scrollbar-width: none; } .chess .moves em { margin-left: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .chess *, .chess .seeker { transition: none !important; animation: none !important; } }

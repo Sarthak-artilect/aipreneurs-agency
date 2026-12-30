@@ -101,3 +101,6 @@ Paintings move to `preview/public/img/room-v4/` (same sizes; only the console re
 |---|---|---|---|
 | `ps5` "Turn on the console" | box `[4495, 1480, 300, 345]` (console 4518–4644 × 1503–1801, DualSense to x 4767) | box `[1185, 3420, 675, 235]` (console on a shelf 1200–1839 × 3444–3612, under the switch at y 3240–3372) | `to: { tv: true }` with `cam` = the TV door box, so the camera frames the **TV** (`enter()` uses `d.cam || d.box`) and the boot plays on the screen |
 
+
+## Round 8: phone monitor quad corrected
+The painting is unchanged. The outline of the monitor glass in the phone painting (3072 × 6650) was slightly off its bezel; before round 8 it only carried a glow, now it carries the lock screen. New quad, in `scene.js` (two places): `(1110,3973) (1951,3973) (1951,4444) (1110,4444)`. No other coordinate changed.

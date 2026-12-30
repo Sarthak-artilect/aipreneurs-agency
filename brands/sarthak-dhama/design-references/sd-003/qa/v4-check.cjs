@@ -27,7 +27,7 @@ const R = []; const ok = (name, pass, info = '') => { R.push({ name, pass: !!pas
   ok('camera did not move', JSON.stringify(g1.scene) === JSON.stringify(g2.scene), g1.scene);
   ok('overlay geometry identical (tv, monitor, character, frame, switch, doors)', JSON.stringify({ ...g1, scene: 0 }) === JSON.stringify({ ...g2, scene: 0 }));
   ok('night art has the same box as the day art', await p.evaluate(() => { const a = document.getElementById('art').getBoundingClientRect(), n = document.getElementById('artNight').getBoundingClientRect(); return Math.abs(a.x - n.x) < .5 && Math.abs(a.y - n.y) < .5 && Math.abs(a.width - n.width) < .5 && Math.abs(a.height - n.height) < .5; }));
-  ok('ambient canvas still running in the dark', await p.evaluate(async () => { const c = document.querySelector('.tvface canvas.idle'); const a = c.toDataURL(); await new Promise((r) => setTimeout(r, 400)); return c.toDataURL() !== a; }));
+  ok('the console home still shows on the TV in the dark (round 8)', await p.evaluate(() => { const h = document.querySelector('.tvhome'); return !!h && getComputedStyle(h).opacity === '1' && h.querySelectorAll('.arts i.on').length === 1; }));
   // --- the lamp as a natural control (keyboard): lights back on
   await p.focus('#doors .door.lamp'); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
   ok('lamp (Enter) turns the lights on again, no camera move', await p.evaluate(() => !document.getElementById('room').classList.contains('dark')) && JSON.stringify((await geo()).scene) === JSON.stringify(g1.scene));
@@ -62,7 +62,7 @@ const R = []; const ok = (name, pass, info = '') => { R.push({ name, pass: !!pas
   // --- the board and the Rohit project page
   await p.evaluate(() => location.hash = '#board'); await p.waitForTimeout(1600);
   const bd = await p.evaluate(() => [...document.querySelectorAll('#board .pin')].map((x) => [x.querySelector('b')?.textContent, x.querySelector('.stamp')?.textContent, !!x.querySelector('.does')]));
-  ok('board: six cards, all LIVE, each with a line on what it does', bd.length === 6 && bd.every((x) => /LIVE/.test(x[1]) && x[2]), JSON.stringify(bd));
+  ok('board: six cards, no badges, each with a line on what it does (round 8)', bd.length === 6 && bd.every((x) => !x[1] && x[2]), JSON.stringify(bd));
   await shot('08-board');
   await p.evaluate(() => location.hash = '#projects/rohit-khatri-ai-content-production'); await p.waitForTimeout(2200);
   const doc = await p.evaluate(() => { const d = document.querySelector('#os .doc') || document.getElementById('os'); return { text: d.innerText.slice(0, 4000), person: !!d.querySelector('.person img'), personLoaded: d.querySelector('.person img')?.naturalWidth > 0, link: d.querySelector('a[href*="instagram.com/rohitkhatri.ai"]')?.href }; });

@@ -74,7 +74,7 @@ function buildPhone() {
   const n = $('phone');
   const scr = el('div', 'scr');
   const v = el('video'); v.src = '/media/portrait.mp4'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.poster = '/img/portrait.jpg'; v.setAttribute('aria-label', 'A moving portrait of Sarthak');
-  const sb = html('div', 'sb', `<span>${person.handle}</span><span>●●●</span>`);
+  const sb = html('div', 'sb', `<span>${person.handle}</span>`);
   const who = html('div', 'who', `<b>${person.name}</b><span>${person.title} · Remote</span>`);
   const a = el('a', 'btn', 'Say hi'); a.href = mailto('Hi Sarthak'); who.append(a);
   scr.append(v, sb, who); n.append(closeBtn('phone'), scr);
@@ -141,10 +141,10 @@ function buildBoard() {
   const n = $('board'); n.append(closeBtn('board'));
   n.append(html('header', '', `<h2>${esc(board.title)}</h2><p>${esc(board.sub)}</p>`));
   const body = el('div', 'body'), pins = el('div', 'pins');
-  board.pins.forEach((pin, i) => {
+  board.pins.forEach((pin) => {
     const p = projectBySlug(pin.slug); if (!p) return;
-    const b = el('button', 'pin' + (i >= 4 ? ' sticky' : '') + (pin.shot ? ' shot' : '')); b.type = 'button';
-    b.innerHTML = `${pin.shot ? `<span class="thumb"><img src="${pin.shot}" alt="" loading="lazy"><small>${esc(pin.shotKind || '')}</small></span>` : ''}<b>${esc(pin.label || p.title)}</b><small>${esc(p.client)}</small>${pin.does ? `<span class="does">${esc(pin.does)}</span>` : ''}<span class="stamps">${stampHTML(pin.tag || p.statuses[0])}</span>`;
+    const b = el('button', 'pin ' + pin.id); b.type = 'button';
+    b.innerHTML = `<span class="thumb">${pin.pic ? `<img src="${pin.pic}" alt="">` : pin.icon}</span><b>${esc(pin.label)}</b><span class="does">${esc(pin.does)}</span>`;
     b.onclick = () => hooks.openProject(p.slug); pins.append(b);
   });
   body.append(pins); n.append(body);

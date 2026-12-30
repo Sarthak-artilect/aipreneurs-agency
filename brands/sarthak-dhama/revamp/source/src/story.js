@@ -65,7 +65,7 @@ export function buildStory({ onClose, onMedia } = {}) {
     const sr = el('p', 'srtext'); sr.id = 'story-sr'; sr.textContent = story.transcript.join(' ');
     root.setAttribute('aria-describedby', 'story-sr');
     subs = el('div', 'subs'); subs.setAttribute('aria-live', 'off'); subs.append(el('span'));
-    video.addEventListener('loadedmetadata', placeSubs); addEventListener('resize', placeSubs);
+    video.addEventListener('loadedmetadata', placeSubs); addEventListener('resize', placeSubs); if (window.ResizeObserver) new ResizeObserver(placeSubs).observe(root); // the cue follows the picture, whatever the height was when the film opened
     root.append(video, tap, exit, alt, sr, subs); if (bed) root.append(bed, sound); paintSound();
     video.addEventListener('timeupdate', showCue); video.addEventListener('seeked', showCue);
     if (story.subtitles) loadSubs(story.subtitles);
@@ -100,7 +100,7 @@ export function buildStory({ onClose, onMedia } = {}) {
     if (!subs || !root) return;
     const W = root.clientWidth, H = root.clientHeight, vw = video.videoWidth || 16, vh = video.videoHeight || 9;
     const ph = Math.min(H, W * vh / vw), gap = (H - ph) / 2; // the letterbox above and below the picture
-    if (gap > 60) { subs.style.top = Math.round(H - gap + 14) + 'px'; subs.style.bottom = 'auto'; } else { subs.style.top = ''; subs.style.bottom = ''; }
+    if (gap > 60) { subs.style.top = `calc(50% + ${Math.round(ph / 2) + 14}px)`; subs.style.bottom = 'auto'; } else { subs.style.top = ''; subs.style.bottom = ''; }
   }
   function paintSound() { if (!sound) return; sound.classList.toggle('off', !soundOn); sound.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); sound.querySelector('span').textContent = soundOn ? 'Sound' : 'Muted'; sound.title = soundOn ? 'Mute the background music' : 'Turn the background music on'; }
   /** The bed follows the film: plays when the film plays (and sound is on), rests when it rests, at the film's time. */

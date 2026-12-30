@@ -1,5 +1,5 @@
 // Sarthak Dhama · V2 room (SD-003). The room opens on Sarthak at his desk; every object leads somewhere.
-import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox, geo, toggleLights, setLights, lightsOff, discover, hinting, showFilm, hideFilm, tvRect, filmOn, booting } from './room.js';
+import { init as roomInit, setOpener, enter, home, zoomed, toScreen, rectOf, door, playTv, stopTv, tvOn, setTvHooks, frameBox, geo, toggleLights, setLights, lightsOff, discover, hinting, showFilm, hideFilm, tvRect, filmOn, booting, painted } from './room.js';
 import { buildArcade } from './arcade.js';
 import { buildCards, openCard, closeCard, closeAllCards, topCard, setCardHooks, viewingFrame } from './cards.js';
 import { buildOS, showOS, hideOS, osOpen, openApp, closeTopWindow, setOSHooks, frontApp } from './os.js';
@@ -9,6 +9,7 @@ import { buildLab } from './lab.js';
 import { $, el, narrow } from './lib.js';
 import { person, hero, bookCall, mailto, apps, lab as labItems } from './data.js';
 import './lab.css';
+import './screens.css';
 
 // ----- Caption and room controls -----
 $('pitch').textContent = hero.headline;
@@ -37,19 +38,19 @@ const story = buildStory({ onClose: () => { home(); route(); }, onMedia });
 const lab = buildLab({
   onClose: () => { home(); route(); },
   onChange: () => route(),
-  onProject: async (slug) => { lab.close(true); await toMonitor(); showOS(monitorBox()); openApp('projects', null, slug || null); route(); },
+  onProject: async (slug) => { lab.close(true); await toMonitor(); showOS(monitorBox(), true); openApp('projects', null, slug || null); route(); },
 });
 // After Hours (round 7): the console interface on the TV. The TV/PS5 click boots the console (room.js), then the interface opens on the screen.
 let tvStart = 'menu'; // what the console opens with after the boot: 'menu', 'game' (#arcade/midnight-run) or 'film' (#film)
 const arcade = buildArcade({ rect: tvRect, onClose: () => { stopTv(); home(); route(); }, onCinematic: () => { showFilm(); route(); }, onChange: () => route() });
-function open(to, d) {
+function open(to, d, instant) {
   if (to.card) { openCard(to.card, to.arg); route(); return; }
   if (to.lights) { toggleLights(); return; }
   if (to.lounge) { openCard('lounge'); route(); return; }
-  if (to.tv) { tvStart = to.start || 'menu'; playTv(); route(); return; }
+  if (to.tv) { tvStart = to.start || 'menu'; arcade.preload(); playTv(); route(); return; }
   if (to.story) { story.open(mugPoint()); route(); return; }
   if (to.lab) { lab.open(d?.quad ? laptopBox() : null, to.item); route(); return; }
-  if (to.os) { showOS(d?.quad ? monitorBox() : null); if (to.os !== 'desk') openApp(to.os, null, to.item); route(); }
+  if (to.os) { showOS(d?.quad ? monitorBox() : null, !!d?.quad && !instant); if (to.os !== 'desk') openApp(to.os, null, to.item); route(); }
 }
 setOpener(open);
 setTvHooks({
@@ -60,7 +61,7 @@ setTvHooks({
   onFilmEnd: () => { hideFilm(); arcade.menu(); route(); },
 });
 setCardHooks({
-  openProject: async (slug) => { closeAllCards(); await toMonitor(); showOS(monitorBox()); openApp('projects', null, slug || null); route(); },
+  openProject: async (slug) => { closeAllCards(); await toMonitor(); showOS(monitorBox(), true); openApp('projects', null, slug || null); route(); },
   onChange: route,
   openArcade: () => enter(door('ps5') || door('tv')),
   openStory: () => enter(door('mug')),
@@ -84,12 +85,12 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(
 // Clicking the dimmed room (or the room around the TV while the film plays) closes what is open.
 $('room').addEventListener('click', (e) => {
   if (e.target.closest('.cap, .zoomer, .corner, .music, .tvface, button.switch, button.door.lamp')) return; // the lights stay switchable during the film
-  if (arcade.isOpen() && arcade.mode() === 'game') return; // a stray click beside the screen does not interrupt a game; Esc and the buttons do
+  if (arcade.isOpen() && ['game', 'chess'].includes(arcade.mode())) return; // a stray click beside the screen does not interrupt a game; Esc and the buttons do
   if (document.body.classList.contains('open') || tvOn()) stepBack();
 }, true);
 addEventListener('resize', () => { if (osOpen() && !narrow()) { const b = monitorBox(); Object.assign($('os').style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }); } });
 
-// ----- Routes: #projects, #projects/slug, #services/slug, #about, #path, #toolkit, #mail, #ask, #me, #gallery, #board, #lounge, #arcade, #arcade/midnight-run, #film, #story, #lab, #lab/id -----
+// ----- Routes: #projects, #projects/slug, #services/slug, #about, #path, #toolkit, #mail, #ask, #me, #gallery, #board, #lounge, #arcade, #arcade/midnight-run, #arcade/chess, #film, #story, #lab, #lab/id -----
 const cardRoutes = { ask: 'lap', me: 'phone', gallery: 'gallery', board: 'board', lounge: 'lounge' };
 const cardDoor = { me: 'phone', gallery: 'frames', board: 'pegboard', lounge: 'beanbag' };
 let routing = false, ready = false; // ready: the start hash has been applied; before that, nothing may rewrite it
@@ -101,7 +102,7 @@ function route() {
   else if (lab.isOpen()) h = 'lab' + (lab.current() ? '/' + lab.current() : '');
   else if (c) { h = Object.keys(cardRoutes).find((k) => cardRoutes[k] === c) || ''; if (h === 'gallery' && viewingFrame()) h += '/' + viewingFrame(); }
   else if (osOpen()) h = frontApp() || 'desk';
-  else if (arcade.isOpen() && arcade.mode() !== 'film') h = 'arcade' + (arcade.mode() === 'game' ? '/midnight-run' : '');
+  else if (arcade.isOpen() && arcade.mode() !== 'film') h = 'arcade' + ({ game: '/midnight-run', chess: '/chess' }[arcade.mode()] || '');
   else if (tvOn()) h = booting() ? 'arcade' : 'film'; // a reload during the boot lands on the console, not straight in the film
   const want = h ? '#' + h : location.pathname + location.search;
   if (location.hash !== (h ? '#' + h : '')) history.replaceState(null, '', want);
@@ -112,7 +113,7 @@ function fromHash() {
   routing = true;
   if (key === 'story') enter(door('mug'), true);
   else if (key === 'film') enter({ ...door('tv'), to: { tv: true, start: 'film' } }, true);
-  else if (key === 'arcade') { if (arcade.isOpen()) arcade.open(item === 'midnight-run' ? 'game' : 'menu'); else enter({ ...door('tv'), to: { tv: true, start: item === 'midnight-run' ? 'game' : 'menu' } }, true); } // the console already on: switch between the menu and the game in place
+  else if (key === 'arcade') { const start = { 'midnight-run': 'game', chess: 'chess' }[item] || 'menu'; if (arcade.isOpen()) arcade.open(start); else enter({ ...door('tv'), to: { tv: true, start } }, true); } // the console already on: switch in place
   else if (key === 'lab') enter({ ...door('laptop'), to: { lab: true, item: labItems.some((x) => x.id === item) ? item : undefined } }, true);
   else if (key === 'ask') openCard('lap');
   else if (cardDoor[key]) { const d = door(cardDoor[key]); enter(key === 'gallery' && item ? { ...d, to: { ...d.to, arg: item } } : d, true); }
@@ -132,6 +133,15 @@ window.__sd = { frame: (id, fit) => frameBox(door(id).box, fit, 0), home: () => 
 if (new URLSearchParams(location.search).get('geo') === '1') geo(true);
 
 // ----- Start -----
-buildCards(); buildOS(); roomInit();
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('pre')));
-setTimeout(() => { if (location.hash) fromHash(); ready = true; route(); }, 60);
+// Back from signing in to Lichess (chess/lichess.js): keep the answer for the chess screen, clean the address, open the board.
+{ const q = new URLSearchParams(location.search); if (q.get('state') && (q.get('code') || q.get('error'))) { window.__sdAuth = { code: q.get('code'), state: q.get('state'), error: q.get('error') }; history.replaceState(null, '', location.pathname + '#arcade/chess'); } }
+// Safari runs this script without waiting for the stylesheet. Measured then, the room is an unstyled page thousands of pixels tall and stays that size (round 8):
+// so nothing is built or measured before the styles are in place.
+const styled = () => getComputedStyle($('room')).position === 'fixed';
+const stylesReady = new Promise((done) => { const t0 = performance.now(), look = () => (styled() || performance.now() - t0 > 15000 ? done() : setTimeout(look, 8)); look(); });
+stylesReady.then(() => {
+  buildCards(); buildOS(); roomInit();
+  if (location.hash) fromHash(); // a deep link is in place before the room is shown: no camera jump
+  setTimeout(() => { ready = true; route(); }, 60);
+  painted().then(() => document.body.classList.remove('pre'));
+});

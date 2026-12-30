@@ -1,8 +1,14 @@
 # Handoff — Sarthak Dhama (portfolio and services site)
 
-_Last updated: 2026-12-30 evening (SD-003 round 7: automatic discovery, agency frame that scrolls, Off the Clock, My Path copy, Story Time subtitles, After Hours console + Midnight Run, the owner's jazz)_
+_Last updated: 2026-12-30 night (SD-003 round 8: Level One final polish; before it round 7: automatic discovery, agency frame that scrolls, Off the Clock, My Path copy, Story Time subtitles, After Hours console + Midnight Run, the owner's jazz)_
 
 ## Where we are
+**V3 round 8 (job SD-003 "Level One final polish") is on the review link:** https://sarthak-dhama-v1-review.vercel.app (script `assets/home-CA6XlftY.js`, `dpl_8vhgqFW8UyNg65fKqTdJeMef56rS`). **V1 production untouched.** 75 credits, total 8,094 of 8,500. Full record: `clients/sarthak-dhama/design/sd-003/SD-003.md` §15.
+- New: `src/screens.js/.css` (lock screen, TV home), `src/chess/` (Lichess client, board, practice worker), library redesign in `arcade.js`, board "Currently Building", one-frame first paint (`painted()` in `room.js`, head script in `index.html`), `stylesReady` in `main.js` (Safari).
+- Traps: `#arcade .<class>` rules reach the chess screens (use chess-only class names); judge loading with `qa/pixel-load`, not only `reload-trace`; test in WebKit too; `chess-check` runs against a stand-in, never call it a real Lichess game.
+- Open for the owner: two people sign in and play one game; browser Back; grid pattern in the phone wall; then "promote" or a list. Level 2 ideas: `design/sd-003/LEVEL-2-ROADMAP.md`.
+
+### Before that (round 7)
 **V3 round 7 (job SD-003 "interaction discovery, immersive experiences & final polish") is on the review link:** https://sarthak-dhama-v1-review.vercel.app (private, noindex, Vercel project `sarthak-dhama-v1-review`, script `assets/home-kgJ3b1qh.js`, `dpl_8tYr1zwU2LjFHTTPnevmgp7DPBgR`). **V1 production untouched:** https://sarthak-dhama-v1.vercel.app (tag `v1-room-live`). Round 7 (0 credits): the room highlights its objects by itself after landing (same illumination and short label as hover: My Work, Creative Lab, Story Time, Play, About Me, What's Live, Explore, Off the Clock, My Path, Lights), the agency frame plays a full-length scrolling recording of the real home page with the live site in a sandboxed frame on request, the beanbag opens "Off the Clock", My Path lost its PM stamps, Story Time carries the owner's English cues (21, verified in sync) and, from the owner's later request, his "life story" piano piece as background music (Sound/Muted button), the TV boots into the original "After Hours" console with the approved cinematic and **Midnight Run** (an original canvas driving game, lazy-loaded), and the room music is the owner's jazz file as a seamless loop. Record: `clients/sarthak-dhama/design/sd-003/SD-003.md` §14; gates `design/sd-003/qa/r7-check.cjs` (+ r6/v4/tab/lights reruns); recordings `design/sd-003/recordings/round7/`. **Story Time is closed** (the subtitle track landed and is integrated). Waiting for the owner's word "promote" or a list of changes.
 
 | Piece | Where |

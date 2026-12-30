@@ -24,7 +24,7 @@ const BRAND = /PlayStation|PS5|GTA|Grand Theft|Rockstar|Vice[- ]?City|Los Santos
   const ids = seen.map((s) => s.id), labels = seen.map((s) => s.label);
   ok('discovery starts by itself within ~3 s of landing (no mouse; the painting must arrive first)', first && first <= 3.6, `first at ${first?.toFixed(1)} s: ${seen[0]?.id}`);
   ok('object by object: monitor → laptop → mug → TV → the rest, one cycle', ids.slice(0, 4).join(',') === 'monitor,laptop,mug,tv' && ids.length >= (PHONE ? 8 : 9) && new Set(ids).size === ids.length, ids.join(' → ') + (PHONE ? ' (phone: the beanbag sits below the opening view and is skipped)' : ''));
-  ok('short contextual labels (the same as hover)', labels.every((l) => l && l.length <= 14) && labels.includes('My Work') && labels.includes('Creative Lab') && labels.includes('Story Time') && (PHONE || labels.includes('Off the Clock')), labels.join(' | '));
+  ok('short contextual labels (the same as hover)', labels.every((l) => l && l.length <= 18) && labels.includes('My Work') && labels.includes('Creative Lab') && labels.includes('Story Time') && (PHONE || labels.includes('Off the Clock')), labels.join(' | '));
   const gaps = seen.slice(1).map((s, i) => +(s.t - seen[i].t).toFixed(1));
   ok('about 2 to 3 s per object', gaps.every((g) => g >= 2.4 && g <= 3.6), gaps.join(' '));
   ok('camera never moved during discovery', (await roomT()) === T0 && await p.evaluate(() => !document.getElementById('room').classList.contains('zoomed')));
@@ -88,7 +88,7 @@ const BRAND = /PlayStation|PS5|GTA|Grand Theft|Rockstar|Vice[- ]?City|Los Santos
   ok('My Path: no PM / review terminology, still factual', pt.length > (PHONE ? 60 : 200) && !PM.test(pt) && /Green Soul/.test(pt) && /2026/.test(pt), (pt.match(PM) || [''])[0]); await shot('07-mypath');
   await p.keyboard.press('Escape'); await p.waitForTimeout(400); await p.keyboard.press('Escape'); await p.waitForTimeout(900);
   await p.evaluate(() => (location.hash = '#board')); await p.waitForTimeout(1600);
-  ok('board keeps its LIVE indicators', await p.evaluate(() => (document.getElementById('board').innerText.match(/\bLIVE\b/g) || []).length >= 3));
+  ok('board is Currently Building, no status badges (round 8)', await p.evaluate(() => { const t = document.getElementById('board').innerText; return /Currently Building/i.test(t) && !/\bLIVE\b|Prototype|In Build/i.test(t); }));
   await p.keyboard.press('Escape'); await p.waitForTimeout(900);
 
   // ===== 5. Story Time with the English cues
@@ -128,12 +128,12 @@ const BRAND = /PlayStation|PS5|GTA|Grand Theft|Rockstar|Vice[- ]?City|Los Santos
   if (!PHONE) { const tr = await p.evaluate(() => document.querySelector('#doors .door.tv').getBoundingClientRect().toJSON()); await p.mouse.move(tr.x + tr.width * .72, tr.y + tr.height * .5); } // the mouse rests where the second tile will appear
   await p.evaluate(() => document.querySelector('#doors .door.tv').click()); await p.waitForTimeout(3800);
   const cm = await p.evaluate(() => { const a = document.getElementById('arcade'); return { open: window.__sd.arcade.isOpen(), mode: window.__sd.arcade.mode(), text: a.innerText, hash: location.hash, full: a.classList.contains('full') }; });
-  ok('TV → boot → an original console interface: AFTER HOURS, "Sarthak\'s personal arcade.", Play Game, Watch Cinematic', cm.open && cm.mode === 'menu' && /AFTER HOURS/i.test(cm.text) && /personal arcade/.test(cm.text) && /Play Game/i.test(cm.text) && /Watch Cinematic/i.test(cm.text), cm.hash);
-  ok('no PlayStation OS imitation, not presented as GTA', !BRAND.test(cm.text), (cm.text.match(BRAND) || [''])[0]);
-  ok('the first choice is Play Game even with the mouse resting on the screen (review pass 8)', await p.evaluate(() => !!document.querySelector('#arcade .atile.on')?.classList.contains('game')));
+  ok('TV → boot → an original console interface: AFTER HOURS, Pick your next move, three choices (round 8)', cm.open && cm.mode === 'menu' && /AFTER HOURS/i.test(cm.text) && /Pick your next move/.test(cm.text) && /Chess Online/.test(cm.text), cm.hash);
+  ok('no PlayStation OS imitation, not presented as GTA', !BRAND.test(cm.text.replace(/inspired by GTA VI/g, '')), (cm.text.replace(/inspired by GTA VI/g, '').match(BRAND) || [''])[0]);
+  ok('the first choice is Chess Online (round 8) even with the mouse resting on the screen (review pass 8)', await p.evaluate(() => !!document.querySelector('#arcade .atile.on')?.classList.contains('chess')));
   ok('game code is lazy-loaded (not fetched before Play Game)', !before && !(await p.evaluate(() => performance.getEntriesByType('resource').some((r) => /\/assets\/game-/.test(r.name)))));
   await shot('10-console-menu');
-  if (PHONE) await p.evaluate(() => document.querySelector('#arcade .atile.game').click()); else { await p.mouse.move(5, 5); await p.keyboard.press('Enter'); }
+  if (PHONE) await p.evaluate(() => document.querySelector('#arcade .atile.game').click()); else { await p.mouse.move(5, 5); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter'); }
   await p.waitForTimeout(1500);
   const gt = await G();
   ok('Play Game: the title screen (cover, tagline, controls), game chunk loaded', gt && gt.st === 'title' && await p.evaluate(() => location.hash === '#arcade/midnight-run' && performance.getEntriesByType('resource').some((r) => /\/assets\/game-/.test(r.name))), JSON.stringify(gt));

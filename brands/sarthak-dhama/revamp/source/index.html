@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
+<script>
+// Before anything is drawn: which painting, in which light. Requests exactly that file (phones no longer fetch the desktop painting first) and hands it to room.js.
+// The rule matches narrow() in src/lib.js and the paths match src/scene.js.
+(function () {
+  var w = innerWidth, h = innerHeight, c = matchMedia('(pointer: coarse)').matches, off = false;
+  var phone = w < 761 || (h < 501 && c) || (w < 1100 && h > w * 1.08);
+  try { off = sessionStorage.getItem('sd-lights') === 'off'; } catch (e) {}
+  document.documentElement.className = 'loading ' + (phone ? 's-phone' : 's-desk') + (off ? ' s-dark' : '');
+  function get(night) {
+    var b = '/img/room-v4/room' + (phone ? '-phone' : '') + (night ? '-night' : ''), i = new Image();
+    i.decoding = 'sync'; i.fetchPriority = 'high'; i.sizes = '100vw';
+    i.srcset = phone ? b + '-720.webp 720w, ' + b + '.webp 1440w' : b + '-1920.webp 1920w, ' + b + '.webp 3840w';
+    i.src = b + '.webp'; return i;
+  }
+  window.__boot = { scene: phone ? 'phone' : 'desk', art: get(false), night: off ? get(true) : null, t0: performance.now() };
+})();
+</script>
 <title>Sarthak Dhama · AI Consultant</title>
 <meta name="description" content="Sarthak Dhama is an AI consultant who builds AI systems, websites and stores, and the automations that help brands and service businesses run better.">
 <meta name="theme-color" content="#17131c">
@@ -14,8 +31,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
-<link rel="preload" as="image" media="(min-width: 761px)" href="/img/room-v4/room.webp" imagesrcset="/img/room-v4/room-1920.webp 1920w, /img/room-v4/room.webp 3840w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" as="image" media="(max-width: 760px)" href="/img/room-v4/room-phone.webp" imagesrcset="/img/room-v4/room-phone-720.webp 720w, /img/room-v4/room-phone.webp 1440w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body class="pre">
@@ -33,9 +48,7 @@
 <!-- The room: a painted scene with clickable objects. -->
 <section id="room" aria-label="Sarthak's room">
   <div class="scene" id="scene">
-    <img class="art" id="art" src="/img/room-v4/room.webp" srcset="/img/room-v4/room-1920.webp 1920w, /img/room-v4/room.webp 3840w" sizes="100vw" width="5468" height="3072" fetchpriority="high" decoding="async" draggable="false"
-      alt="An illustration of Sarthak in his room, facing you from his desk.">
-    <img class="art night" id="artNight" alt="" aria-hidden="true" decoding="async" draggable="false">
+    <!-- the painting (#art) and its night version (#artNight) are put here by room.js, from the images the head script already asked for -->
     <div class="layer" id="frames"></div>
     <div class="layer" id="life"></div>
     <div class="layer" id="screens"></div>
@@ -60,7 +73,7 @@
 <section id="lap" class="card" role="dialog" aria-label="Message Sarthak" tabindex="-1"></section>
 <section id="phone" class="card" role="dialog" aria-label="Sarthak" tabindex="-1"></section>
 <section id="gallery" class="card" role="dialog" aria-label="Work on the wall" tabindex="-1"></section>
-<section id="board" class="card" role="dialog" aria-label="On the desk right now" tabindex="-1"></section>
+<section id="board" class="card" role="dialog" aria-label="Currently building" tabindex="-1"></section>
 <section id="lounge" class="card" role="dialog" aria-label="Off the clock" tabindex="-1"></section>
 <!-- After Hours: the console interface, built when the TV is first turned on; it sits exactly on the screen. -->
 <section id="arcade" role="dialog" aria-label="After Hours, the console" tabindex="-1" hidden></section>

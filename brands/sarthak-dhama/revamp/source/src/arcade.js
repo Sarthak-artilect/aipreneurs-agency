@@ -1,9 +1,9 @@
 // After Hours: the console interface on the television (round 7). The console boots on the screen (room.js), then this
-// interface sits exactly on the screen's rectangle (full screen on phones) and offers two things: Midnight Run, an
+// interface sits exactly on the screen's rectangle (full screen on phones) and offers Chess (chess/, real opponents through Lichess), Midnight Run, an
 // original browser game (game.js, loaded only when chosen), and the original cinematic sequence (the room's film).
 // Nothing borrowed: no console maker's system, no studio's marks. Silent. Esc steps back one level at a time.
 import { $, el, html, narrow, reduce, coarse } from './lib.js';
-import { arcade, film } from './data.js';
+import { arcade } from './data.js';
 
 /**
  * buildArcade({ rect, onClose, onCinematic, onChange }) → { open(start), close(silent), back(), menu(), isOpen(), mode(), place() }
@@ -11,7 +11,7 @@ import { arcade, film } from './data.js';
  */
 export function buildArcade({ rect, onClose, onCinematic, onChange } = {}) {
   const root = $('arcade');
-  let built = false, opened = false, mode = null, game = null, last = null, sel = 0, tiles = [], menuEl, stage, gameHost, coverRaf = 0;
+  let built = false, opened = false, mode = null, game = null, last = null, sel = 0, tiles = [], arts, hero, menuEl, stage, gameHost, coverRaf = 0;
   const change = () => { try { onChange?.(); } catch {} };
   const touch = coarse && !matchMedia('(hover:hover)').matches;
 
@@ -24,26 +24,27 @@ export function buildArcade({ rect, onClose, onCinematic, onChange } = {}) {
     built = true; loadCSS();
     root.innerHTML = '';
     menuEl = el('div', 'amenu');
-    const head = html('header', 'ahead', `<p class="eyebrow">${touch ? 'Tap to choose' : '← → choose · Enter select · Esc back'}</p><h2>${esc(arcade.title)}</h2><p class="sub">${esc(arcade.sub)}</p>`);
+    // Round 8: a library. The chosen title fills the screen; the covers sit in a row under it.
+    arts = el('div', 'arts'); arts.setAttribute('aria-hidden', 'true');
+    const head = html('header', 'ahead', `<h2>${esc(arcade.title)}</h2><p class="sub">${esc(arcade.sub)}</p>`);
+    hero = html('div', 'ahero', '<b class="ttl"></b><p class="line"></p><button type="button" class="go" tabindex="-1"><i></i><span></span></button>');
+    hero.querySelector('.go').onclick = () => choose(arcade.items[sel].key);
     const list = el('div', 'atiles'); list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Entertainment options');
-    const items = [
-      { key: 'game', title: arcade.game.title, line: arcade.game.tagline, action: arcade.game.action, cover: 'canvas' },
-      { key: 'film', title: arcade.film.title, line: arcade.film.line, action: arcade.film.action, cover: film.poster },
-    ];
-    tiles = items.map((it, i) => {
-      const t = el('button', 'atile ' + it.key); t.type = 'button'; t.setAttribute('role', 'option'); t.tabIndex = i ? -1 : 0;
+    tiles = arcade.items.map((it, i) => {
+      const bg = el('i'); bg.style.backgroundImage = `url("${it.art}.webp")`; arts.append(bg);
+      const t = el('button', 'atile ' + it.key); t.type = 'button'; t.setAttribute('role', 'option'); t.setAttribute('aria-label', `${it.title}. ${it.line} ${it.action}`); t.tabIndex = i ? -1 : 0;
       const cov = el('span', 'cover');
-      if (it.cover === 'canvas') { const c = el('canvas'); c.width = 640; c.height = 400; c.setAttribute('aria-hidden', 'true'); cov.append(c); }
-      else { const im = el('img'); im.src = it.cover; im.alt = ''; im.decoding = 'async'; cov.append(im); }
-      t.append(cov, html('span', 'txt', `<b>${esc(it.title)}</b><small>${esc(it.line)}</small><span class="act">${esc(it.action)}</span>`));
-      t.addEventListener('click', () => choose(it.key));
+      if (it.key === 'game') { const c = el('canvas'); c.width = 640; c.height = 400; c.setAttribute('aria-hidden', 'true'); cov.append(c); } // the approved Midnight Run cover, drawn live
+      else { const im = el('img'); im.src = it.art + '-800.webp'; im.alt = ''; im.decoding = 'async'; cov.append(im); }
+      t.append(cov, html('span', 'txt', `<b>${esc(it.title)}</b><small>${esc(it.line)}</small>`));
+      t.addEventListener('click', () => { select(i, false); choose(it.key); });
       t.addEventListener('focus', () => select(i, false));
       t.addEventListener('pointermove', (e) => { if (!touch && (e.movementX || e.movementY) && sel !== i) select(i, false); }); // a real mouse move selects; a pointer merely resting where a tile appears does not
       list.append(t); return t;
     });
-    const foot = html('footer', 'afoot', `<button type="button" class="aback">${touch ? '‹ Back to the room' : 'Esc · Back to the room'}</button><span class="hint">Original work. Silent.</span>`);
+    const foot = html('footer', 'afoot', `<button type="button" class="aback">${touch ? '‹ Back to the room' : 'Esc · Back to the room'}</button>${touch ? '' : '<span class="hint">← → to browse · Enter to start</span>'}`);
     foot.querySelector('.aback').onclick = () => close();
-    menuEl.append(head, list, foot);
+    menuEl.append(arts, head, hero, list, foot);
     stage = el('div', 'astage'); stage.hidden = true;
     gameHost = el('div', 'ghost'); stage.append(gameHost);
     root.append(menuEl, stage);
@@ -75,19 +76,19 @@ export function buildArcade({ rect, onClose, onCinematic, onChange } = {}) {
   }
   function coverLoop() {
     cancelAnimationFrame(coverRaf);
-    const c = tiles[0]?.querySelector('canvas'); if (!c) return;
+    const c = tiles.map((t) => t.querySelector('canvas')).find(Boolean); if (!c) return;
     const t0 = performance.now();
     const step = (now) => { if (!opened || mode !== 'menu' || document.hidden) { coverRaf = 0; return; } drawCover(c, (now - t0) / 1000); coverRaf = requestAnimationFrame(step); };
     drawCover(c, 0); if (!reduce) coverRaf = requestAnimationFrame(step);
   }
 
-  function select(i, focus = true) { sel = i; tiles.forEach((t, j) => { t.classList.toggle('on', j === i); t.tabIndex = j === i ? 0 : -1; t.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); if (focus) tiles[i].focus({ preventScroll: true }); }
-  function choose(key) { if (key === 'game') playGame(); else cinematic(); }
+  function select(i, focus = true) { sel = i; tiles.forEach((t, j) => { t.classList.toggle('on', j === i); t.tabIndex = j === i ? 0 : -1; t.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); [...arts.children].forEach((a, j) => a.classList.toggle('on', j === i)); const it = arcade.items[i]; if (hero.dataset.key !== it.key) { hero.dataset.key = it.key; hero.querySelector('.ttl').textContent = it.title; hero.querySelector('.line').textContent = it.line; hero.querySelector('.go span').textContent = it.action; if (!reduce) hero.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); } if (focus) tiles[i].focus({ preventScroll: true }); }
+  function choose(key) { if (key === 'game') playGame(); else if (key === 'chess') playChess(); else cinematic(); }
   function onKey(e) {
     if (!opened || mode !== 'menu') return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select((sel + 1) % tiles.length); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select((sel - 1 + tiles.length) % tiles.length); }
-    else if (e.key === 'Enter' || e.key === ' ') { if (!e.target.closest('button') || e.target.closest('.atile')) { e.preventDefault(); choose(sel === 0 ? 'game' : 'film'); } }
+    else if (e.key === 'Enter' || e.key === ' ') { if (!e.target.closest('button') || e.target.closest('.atile')) { e.preventDefault(); choose(arcade.items[sel].key); } }
   }
 
   /** Fixed over the TV screen on wide viewports; the whole viewport on phones (a landscape panel is too small to play on). */
@@ -102,13 +103,16 @@ export function buildArcade({ rect, onClose, onCinematic, onChange } = {}) {
     if (!opened) { opened = true; last = document.activeElement; root.hidden = false; document.body.classList.add('arcade-open'); }
     place();
     requestAnimationFrame(() => root.classList.add('on'));
-    if (start === 'game') playGame(); else if (start === 'film') { menu(); cinematic(); } else menu();
+    if (start === 'game') { sel = keyAt('game'); playGame(); } else if (start === 'chess') { sel = keyAt('chess'); playChess(); } else if (start === 'film') { menu(); cinematic(); } else menu();
     change();
   }
+  const keyAt = (k) => arcade.items.findIndex((x) => x.key === k);
+  /** Ahead of the first opening (while the console boots): the styles and the covers, so the library arrives finished. */
+  function preload() { loadCSS(); for (const it of arcade.items) { new Image().src = it.art + '-800.webp'; if (!narrow()) new Image().src = it.art + '.webp'; } }
   function menu() {
     if (!built) build();
     if (game) { game.destroy(); game = null; }
-    mode = 'menu'; stage.hidden = true; menuEl.hidden = false; root.classList.remove('ingame', 'filming');
+    mode = 'menu'; stage.hidden = true; menuEl.hidden = false; root.classList.remove('ingame', 'filming', 'inchess');
     select(sel, false); coverLoop();
     setTimeout(() => { if (opened && mode === 'menu') tiles[sel]?.focus({ preventScroll: true }); }, 60);
     change();
@@ -124,15 +128,24 @@ export function buildArcade({ rect, onClose, onCinematic, onChange } = {}) {
     }).catch(() => { wait.textContent = 'The game could not load. Press Esc to go back.'; });
     change();
   }
+  /** Chess (round 8): its own chunk, loaded only when chosen; nothing talks to Lichess before the visitor asks for an online game. */
+  function playChess() {
+    mode = 'chess'; cancelAnimationFrame(coverRaf); if (game) { game.destroy(); game = null; }
+    menuEl.hidden = true; stage.hidden = false; root.classList.add('ingame', 'inchess'); root.classList.remove('filming');
+    gameHost.innerHTML = ''; const wait = el('p', 'loading', 'Setting the board…'); gameHost.append(wait);
+    import('./chess/index.js').then((m) => { if (mode !== 'chess') return; gameHost.innerHTML = ''; game = m.createChess(gameHost, { touch, reduce, onExit: () => menu(), onLeave: () => close() }); game.start(); })
+      .catch(() => { wait.textContent = 'The board could not load. Press Esc to go back.'; });
+    change();
+  }
   function cinematic() {
-    mode = 'film'; cancelAnimationFrame(coverRaf); root.classList.add('filming'); // the interface steps aside: the sequence plays on the screen itself
+    sel = keyAt('film'); mode = 'film'; cancelAnimationFrame(coverRaf); root.classList.add('filming'); // the interface steps aside: the sequence plays on the screen itself
     try { onCinematic?.(); } catch {}
     change();
   }
   /** One step back: a running game pauses, a paused game leaves, the film returns to the menu, the menu closes. Returns false when there was nothing to step back from. */
   function back() {
     if (!opened) return false;
-    if (mode === 'game') { if (game && game.back()) return true; menu(); return true; }
+    if (mode === 'game' || mode === 'chess') { if (game && game.back()) return true; menu(); return true; }
     if (mode === 'film') { menu(); return true; }
     close(); return true;
   }
@@ -140,13 +153,13 @@ export function buildArcade({ rect, onClose, onCinematic, onChange } = {}) {
     if (!opened) return;
     opened = false; mode = null; cancelAnimationFrame(coverRaf);
     if (game) { game.destroy(); game = null; }
-    root.classList.remove('on', 'ingame', 'filming'); document.body.classList.remove('arcade-open');
+    root.classList.remove('on', 'ingame', 'filming', 'inchess'); document.body.classList.remove('arcade-open');
     setTimeout(() => { if (!opened) { root.hidden = true; } }, reduce ? 0 : 260);
     if (last && typeof last.focus === 'function' && document.contains(last)) last.focus({ preventScroll: true });
     last = null;
     if (!silent) { try { onClose?.(); } catch {} }
     change();
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) game?.pause?.(); else if (opened && mode === 'menu') coverLoop(); }); // a hidden tab pauses a running game
-  return { open, close, back, menu, isOpen: () => opened, mode: () => mode, place, game: () => game };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'game') game?.pause?.(); } else if (opened && mode === 'menu') coverLoop(); }); // a hidden tab pauses a running game
+  return { open, close, back, menu, preload, isOpen: () => opened, mode: () => mode, place, game: () => game };
 }

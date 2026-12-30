@@ -14,7 +14,7 @@ const desk = {
   doors: [
     { id: 'monitor', label: 'My Work', aria: 'My work: open the desktop', box: [1620, 1010, 905, 690], quad: [[1651, 1047], [2461, 1047], [2461, 1499], [1651, 1499]], to: { os: 'projects' }, fit: 0.9 },
     { id: 'laptop', label: 'Creative Lab', aria: 'Creative Lab: reels, tools and builds', box: [600, 1355, 590, 380], quad: [[625, 1382], [996, 1372], [1028, 1617], [655, 1637]], to: { lab: true }, fit: 0.7 },
-    { id: 'pegboard', label: 'What\'s Live', aria: 'What is live: the board', box: [520, 475, 800, 715], to: { card: 'board' }, fit: 0.64 },
+    { id: 'pegboard', label: 'Currently Building', aria: 'Currently building: the board', box: [520, 475, 800, 715], to: { card: 'board' }, fit: 0.64 },
     { id: 'frames', label: 'Explore', aria: 'Explore the pictures on the wall', box: [2800, 370, 860, 890], to: { card: 'gallery' }, fit: 0.62 },
     { id: 'frame4', label: 'The Agency', aria: 'The AiPreneurs agency', box: [1835, 510, 480, 370], to: { card: 'gallery', arg: 'agency' }, fit: 0.5 }, // the centre frame above the monitor (outer 1845,520–2300,867): The AiPreneurs
     { id: 'lamp', label: 'Lights', box: [1300, 1040, 300, 280], to: { lights: true }, still: true }, // the desk lamp: switches the room's lights, no camera move
@@ -58,9 +58,9 @@ const phone = {
   alt: 'An illustration of Sarthak sitting in his room, facing you from a black and red gaming chair beside his desk: a large TV above with a PlayStation on a shelf beneath it, four picture frames and a pegboard on the wall, a monitor, an open laptop and a steaming mug on the desk.',
   focus: { x: 1536, y: 3300 }, // a little above centre so an upright tablet (768 × 1024) keeps the TV in view
   doors: [
-    { id: 'monitor', label: 'My Work', aria: 'My work: open the desktop', box: [1075, 3941, 930, 665], quad: [[1095, 3958], [1990, 3958], [1990, 4443], [1095, 4443]], to: { os: 'projects' }, fit: 0.9 },
+    { id: 'monitor', label: 'My Work', aria: 'My work: open the desktop', box: [1075, 3941, 930, 665], quad: [[1110, 3973], [1951, 3973], [1951, 4444], [1110, 4444]], to: { os: 'projects' }, fit: 0.9 },
     { id: 'laptop', label: 'Creative Lab', aria: 'Creative Lab: reels, tools and builds', box: [110, 4286, 610, 400], quad: [[132, 4306], [540, 4299], [599, 4590], [163, 4615]], to: { lab: true }, fit: 0.7 },
-    { id: 'pegboard', label: 'What\'s Live', aria: 'What is live: the board', box: [137, 2974, 895, 802], to: { card: 'board' }, fit: 0.64 },
+    { id: 'pegboard', label: 'Currently Building', aria: 'Currently building: the board', box: [137, 2974, 895, 802], to: { card: 'board' }, fit: 0.64 },
     { id: 'frames', label: 'Explore', aria: 'Explore the pictures on the wall', box: [1960, 2846, 945, 995], to: { card: 'gallery' }, fit: 0.62 },
     { id: 'tv', label: 'Play', aria: 'Play: turn on the television', box: [740, 1622, 1595, 1010], to: { tv: true }, fit: 0.93 },
     { id: 'me', label: 'About Me', aria: 'About me', box: [2350, 3966, 650, 1000], to: { os: 'about' }, fit: 0.6 },
@@ -72,7 +72,7 @@ const phone = {
     { id: 'beanbag', label: 'Off the Clock', aria: 'Off the clock: the personal side of the room', box: [1741, 5758, 1331, 892], to: { lounge: true }, fit: 0.72 },
   ],
   tv: { quad: [[753, 1636], [2321, 1636], [2321, 2617], [753, 2617]] },
-  monitor: { quad: [[1095, 3958], [1990, 3958], [1990, 4443], [1095, 4443]] },
+  monitor: { quad: [[1110, 3973], [1951, 3973], [1951, 4444], [1110, 4444]] },
   frames: [
     { gallery: 'burj', quad: [[2045, 2939], [2272, 2939], [2272, 3291], [2045, 3291]] },
     { gallery: 'agency', quad: [[2501, 2927], [2824, 2927], [2824, 3150], [2501, 3150]] }, // The AiPreneurs agency (was the School store)

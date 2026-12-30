@@ -207,16 +207,17 @@ export const brandById = (id) => brands.find((b) => b.id === id);
 export const brandProjects = (id) => shown().filter((p) => p.brand === id);
 
 // The pegboard: what is on the desk right now. Each pin points at a project card.
+// Round 8: what he is working on, not a status list. Each card is an area of work on file and opens the project behind it (that project keeps its honest status there).
 export const board = {
-  title: 'On the board right now',
-  sub: 'What is built and running today, with its real status. Each card opens the build behind it.',
+  title: 'Currently Building',
+  sub: 'What\'s on my desk these days. Pick a card to see the work behind it.',
   pins: [
-    { slug: 'artilect-studio-website', label: 'Studio website', does: 'Artilect Designs: 3D, motion and project films, live on its hosting address.', tag: 'LIVE', shot: '/img/captures/artilect-viewport.jpg' },
-    { slug: 'rohit-khatri-ai-content-production', label: 'Content production system', does: 'Research to published reel: voice, avatar, scenes and cut, with a human gate at every stage.', tag: 'LIVE', shot: '/img/work/rohit-khatri-ai-page-2.jpg' },
-    { slug: 'green-soul-voice-and-support-agents', label: 'Support voice agent', does: 'Answers support calls from approved information and hands off to the helpdesk when a person is needed.', tag: 'LIVE' },
-    { slug: 'green-soul-voice-and-support-agents', label: 'Support chat agent', does: 'The shopping assistant on WhatsApp, Instagram and the site, on the same helpdesk.', tag: 'LIVE' },
-    { slug: 'green-soul-voice-and-support-agents', label: 'Cart-recovery agent', does: 'Calls shoppers who left a cart behind; the same voice agent, a different script.', tag: 'LIVE' },
-    { slug: 'green-soul-support-operation', label: 'Ticket-to-order flow', does: 'Spare-part orders raised inside the support ticket; progress written back to it.', tag: 'LIVE', shot: '/img/work/stop-04.jpg', shotKind: 'Illustration' },
+    { id: 'agents', slug: 'green-soul-voice-and-support-agents', label: 'AI Agents & Automation', does: 'Agents that answer the calls and messages a team repeats all day, and know when to bring in a person.', icon: '<svg viewBox="0 0 96 68" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 12h50a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H34L22 56V46h-8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/><path d="M24 25v8M34 21v16M44 24v10M54 27v4"/><path d="M78 26h4a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-2v8l-9-8H52" opacity=".55"/></svg>' },
+    { id: 'creative', slug: 'rohit-khatri-ai-content-production', label: 'Creative AI Production', does: 'Research, voice, avatar and edit, joined into one line that turns a topic into a finished reel.', pic: '/img/board-v1/creative.webp' },
+    { id: 'digital', slug: 'artilect-studio-website', label: 'Digital Experiences', does: 'Websites with film, 3D and motion in them. This room is one too.', pic: '/img/board-v1/digital.webp' },
+    { id: 'commerce', slug: 'aipreneurs-school-shopify-store', label: 'E-commerce Systems', does: 'Shopify stores that grow section by section, and the order flows that run behind them.', pic: '/img/board-v1/commerce.webp' },
+    { id: 'agency', slug: 'aipreneurs-agency-site', label: 'The AiPreneurs Agency', does: 'Building an agency with Rohit Khatri, beginning with its own site and offer.', pic: '/img/board-v1/agency.webp' },
+    { id: 'lab', slug: 'claude-to-cad-bridge', label: 'New Experiments', does: 'Getting an AI to draw real CAD files, then seeing what else it can make.', pic: '/img/board-v1/lab.webp' },
   ],
 };
 
@@ -341,7 +342,7 @@ export const path = [
 // cinematic sequence plays, silent: four stills made for it (intake/film/ps5/STILLS.md), slow camera moves, cross-fades.
 // Nothing borrowed: no game footage, no console branding, no text. At rest the TV shows an ambient picture drawn in the browser.
 export const film = {
-  title: 'Gaming break',
+  title: 'Neon Coast',
   src: '/media/v3/tv-ps5.mp4', src720: '/media/v3/tv-ps5-720.mp4', poster: '/media/v3/tv-ps5-poster.jpg',
   ambient: true, // the idle picture is drawn in the browser (room.js ambient): no video file, no loading, no captions
   boot: 2300, // ms of the console start-up drawn on the screen before the sequence fades in
@@ -447,17 +448,20 @@ export const lounge = {
   line: 'The side of the room that isn\'t work.',
   tiles: [
     { id: 'music', kind: 'music', title: 'Late-night jazz', line: 'A quiet loop for the room. On while you look around, off when you say so.' },
-    { id: 'arcade', kind: 'arcade', title: 'After Hours', line: 'The console under the TV: a short drive through a neon city, or a cinematic.' },
+    { id: 'arcade', kind: 'arcade', title: 'After Hours', line: 'The console under the TV: chess with real people, a drive through a neon city, or a cinematic.' },
     { id: 'dubai', kind: 'frame', arg: 'burj', title: 'Dubai, the next chapter', line: 'A place I\'m working towards. The frame is the reminder.' },
     { id: 'story', kind: 'story', title: 'Story Time', line: 'How I got here, in ninety-nine silent seconds.' },
   ],
   saysTitle: 'Things I say',
 };
 
-// After Hours: the console interface on the TV. Original names and copy; nothing borrowed from a console maker or a game studio.
+// After Hours: the console's library. `art` is a path without its ending (-800.webp for small, .webp for large).
 export const arcade = {
   title: 'After Hours',
-  sub: 'Sarthak\'s personal arcade.',
-  game: { id: 'midnight-run', title: 'Midnight Run', tagline: 'The city is yours after dark.', line: 'A late-night drive through a neon city. Steer, slip past the traffic, see how far you get.', action: 'Play Game', controls: { desk: '← → or A D steer · Space boost · P pause · Esc back', touch: 'Hold left or right to steer · Boost button · Tap to pause' }, over: 'Another night. Another run.' },
-  film: { title: 'Gaming break', action: 'Watch Cinematic', line: 'The original neon-city sequence, silent, fifteen seconds.' },
+  sub: 'Pick your next move.',
+  items: [
+    { key: 'chess', title: 'Chess Online', line: 'Real opponents, live. Or send a friend the link.', action: 'Play', art: '/img/screens-v1/chess' },
+    { key: 'game', title: 'Midnight Run', line: 'The city is yours after dark.', action: 'Play', art: '/img/screens-v1/run' },
+    { key: 'film', title: 'Neon Coast', line: 'A short cinematic inspired by GTA VI. Original scenes, nothing to play.', action: 'Watch', art: '/img/screens-v1/film' },
+  ],
 };

@@ -2,9 +2,16 @@
 // The TV is a real screen on the painting: an idle loop at rest, the work film when you click it.
 import { sceneFor } from './scene.js';
 import { $, el, html, reduce, coarse, narrow, ease, clamp, quadMatrix } from './lib.js';
-import { gallery, board, projectBySlug, film } from './data.js';
+import { gallery, board, film } from './data.js';
+import { lockFace, tvHome, screenArt } from './screens.js';
 
-const room = $('room'), sceneEl = $('scene'), art = $('art'), artNight = $('artNight');
+const room = $('room'), sceneEl = $('scene');
+// The painting: the images the head script already asked for (index.html), put into the scene. A second request, or a second src on the same element, would flash.
+const boot0 = window.__boot || {};
+const art = boot0.art || new Image(), artNight = boot0.night || new Image();
+art.id = 'art'; art.className = 'art'; art.draggable = false; artNight.id = 'artNight'; artNight.className = 'art night'; artNight.alt = ''; artNight.draggable = false; artNight.setAttribute('aria-hidden', 'true');
+if (boot0.art) art.dataset.for = boot0.scene; if (boot0.night) artNight.dataset.for = boot0.scene;
+sceneEl.prepend(art, artNight);
 let S = sceneFor(narrow());
 export const current = () => S;
 export const door = (id) => S.doors.find((d) => d.id === id);
@@ -75,6 +82,7 @@ export function frameBox([x, y, w, h], fit = 0.8, ms) {
   return flyTo(z, tx, ty, ms);
 }
 export const home = (ms = 650) => {
+  room.classList.remove('waking');
   const k = state.k;
   return flyTo(1, clamp(vw() / 2 - S.focus.x * k, vw() - S.W * k, 0), clamp(vh() / 2 - S.focus.y * k, vh() - S.H * k, 0), ms);
 };
@@ -134,8 +142,9 @@ $('zout').onclick = () => zoomBy(1 / 1.5);
 export async function enter(d, instant) {
   if (!d) return;
   interrupt();
+  room.classList.toggle('waking', d.id === 'monitor'); // the display wakes while the camera travels to it
   if (!d.still) await frameBox(d.cam || d.box, d.fit, instant ? 0 : 650); // a still door (the lamp) acts in place: no camera move; a door with `cam` (the PS5) frames that box instead (the TV it turns on)
-  onOpen(d.to, d);
+  onOpen(d.to, d, !!instant);
 }
 
 // ----- Overlays on the painting: doors, hung pictures, pinned cards, the TV screen, the idle motion -----
@@ -168,7 +177,7 @@ function build() {
   }
   for (const f of S.frames) {
     const g = gallery.find((x) => x.id === f.gallery); if (!g) continue;
-    const img = el('img'); img.src = g.frame || g.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    const img = el('img'); img.src = g.frame || g.src; img.alt = ''; img.decoding = 'async';
     const inner = el('div', 'pic'); inner.append(img);
     if (g.live && !reduce) { // round 7: the agency's home page scrolls inside its frame (a recording of the live site; lazy, paused when out of view or in a hidden tab)
       const v = el('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true;
@@ -180,11 +189,11 @@ function build() {
   watchLiveFrames();
   S.pins.forEach((q, i) => {
     const pin = board.pins[i]; if (!pin) return;
-    const p = projectBySlug(pin.slug);
-    const note = html('div', 'note', `<b>${pin.label}</b><i>${pin.tag}</i>${p ? `<s>${p.client}</s>` : ''}`); // six cards, one style
+    const note = html('div', 'note ' + pin.id, `<span class="pv">${pin.pic ? `<img src="${pin.pic}" alt="">` : pin.icon}</span><b>${pin.label}</b>`); // a small picture and a heading; the words are on the board itself
     fl.append(quadBox(q, 'pinned', note));
   });
   // Idle life: the character breathing and blinking (cut-outs over the painting), steam off the mug, a sheen on the monitor.
+  if (S.monitor?.quad) ll.append(quadBox(S.monitor.quad, 'mon', lockFace())); // the monitor's lock screen (round 8), behind him: his shoulder may cross it
   if (S.character?.src) {
     const b = el('div', 'breath'); Object.assign(b.style, pct(...S.character.box));
     const im = el('img'); im.src = S.character.src; im.alt = ''; im.decoding = 'async'; b.append(im);
@@ -241,39 +250,18 @@ function buildTv() {
   play.onclick = (e) => { e.stopPropagation(); startFilm(); };
   const leave = el('button', 'tvleave', 'Back to the room'); leave.type = 'button';
   leave.onclick = (e) => { e.stopPropagation(); tvHooks.onLeave(); };
-  face.append(tvIdle, tvFilm, play, leave);
+  face.append(tvIdle, tvFilm, tvHome(), play, leave);
   tv = quadBox(S.tv.quad, 'screen tv', face); $('screens').append(tv);
   // The sequence ends: the last frame holds, then the console's menu comes back on the screen (round 7); Back / Esc / a tap leave as before.
   tvFilm.addEventListener('ended', () => { room.classList.add('held'); clearTimeout(holdTimer); holdTimer = setTimeout(() => { room.classList.remove('held', 'rolling'); tvHooks.onFilmEnd(); }, 1400); });
   tvFilm.addEventListener('playing', () => { room.classList.add('rolling'); room.classList.remove('blocked'); });
   tvFilm.addEventListener('error', () => room.classList.add('tvfailed'));
-  // At rest the TV shows an ambient picture drawn here (no recording, no text): slow colour fields, like a screensaver. One still frame on reduced motion.
+  // At rest the TV shows the console's home screen (screens.js, round 8); the canvas under it only draws the start-up.
   ambient.start(tvIdle);
 }
-// ----- The ambient screen: four soft colour fields drifting over a dark panel, in the same cool palette the dark room's TV glow is painted with. -----
+// ----- The start-up canvas: dark at rest (the home screen is over it), drawn only while the console boots. -----
 const ambient = (() => {
-  let cv = null, ctx = null, raf = 0, t0 = 0, last = 0, boot = null; // boot: { t0, ms, done } while the console starts up
-  const fields = [
-    { c: [86, 112, 190], r: .62, ax: .34, ay: .22, fx: .11, fy: .16, px: 0.0 },
-    { c: [54, 150, 170], r: .52, ax: .30, ay: .26, fx: .08, fy: .13, px: 2.1 },
-    { c: [168, 118, 96], r: .40, ax: .28, ay: .20, fx: .13, fy: .09, px: 4.0 },
-    { c: [120, 90, 172], r: .46, ax: .36, ay: .24, fx: .06, fy: .11, px: 1.3 },
-  ];
-  function frame(now) {
-    if (!ctx) return;
-    const t = (now - t0) / 1000, W = cv.width, H = cv.height;
-    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#07080d'; ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-    for (const f of fields) {
-      const x = W * (.5 + f.ax * Math.sin(t * f.fx + f.px)), y = H * (.5 + f.ay * Math.cos(t * f.fy + f.px * .7)), r = H * f.r * (1 + .08 * Math.sin(t * .07 + f.px));
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, `rgba(${f.c[0]},${f.c[1]},${f.c[2]},.34)`); g.addColorStop(.55, `rgba(${f.c[0]},${f.c[1]},${f.c[2]},.10)`); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    }
-    ctx.globalCompositeOperation = 'source-over';
-    const v = ctx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
-    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-  }
+  let cv = null, ctx = null, raf = 0, boot = null; // boot: { t0, ms, done } while the console starts up
   // The console start-up, drawn: a dark screen, a drift of particles gathering to the centre, a line of light opening across, a soft flash, then black for the sequence to fade into. No logo, no mark, no sound.
   const frac = (x) => x - Math.floor(x);
   function bootFrame(t) {
@@ -304,14 +292,11 @@ const ambient = (() => {
       if (t * 1000 >= boot.ms) { const d = boot.done; boot = null; d(); return; }
       raf = requestAnimationFrame(loop); return;
     }
-    if (room.classList.contains('film') && !room.classList.contains('after')) return;
-    if (now - last > 40) { last = now; frame(now); }
-    raf = requestAnimationFrame(loop);
   }
-  const resume = () => { if (cv && !raf && !reduce) raf = requestAnimationFrame(loop); };
+  const resume = () => { if (cv && boot && !raf) raf = requestAnimationFrame(loop); };
   addEventListener('visibilitychange', resume);
   return {
-    start(c) { cv = c; ctx = c.getContext('2d'); t0 = performance.now() - 20000; frame(performance.now()); if (!reduce) resume(); },
+    start(c) { cv = c; ctx = c.getContext('2d'); ctx.fillStyle = '#05060a'; ctx.fillRect(0, 0, c.width, c.height); },
     resume,
     boot(ms, done) { if (!cv) { done(); return; } boot = { t0: performance.now(), ms, done }; if (!raf) raf = requestAnimationFrame(loop); },
     cancelBoot() { boot = null; },
@@ -355,12 +340,12 @@ function syncSwitch() {
   sw.querySelector('.tag').textContent = off ? 'Lights on' : 'Lights off';
   document.querySelectorAll('#doors .door.lamp').forEach((b) => { b.setAttribute('aria-label', off ? 'Desk lamp: turn the lights on' : 'Desk lamp: turn the lights off'); const t = b.querySelector('.tag'); if (t) t.textContent = off ? 'Lights on' : 'Lights off'; });
 }
-function loadNight() { if (!S.night || artNight.dataset.for === S.id) return; artNight.dataset.for = S.id; artNight.src = S.night.src.main; artNight.srcset = S.night.src.srcset || ''; artNight.sizes = '100vw'; }
+function loadNight() { if (!S.night || artNight.dataset.for === S.id) return; artNight.dataset.for = S.id; artNight.sizes = '100vw'; artNight.srcset = S.night.src.srcset || ''; artNight.src = S.night.src.main; }
 export function setLights(off, silent) {
   if (off) loadNight();
   if (silent) room.classList.add('nofade');
   room.classList.toggle('dark', !!off); document.body.classList.toggle('dark', !!off);
-  if (silent) requestAnimationFrame(() => room.classList.remove('nofade'));
+  if (silent) setTimeout(() => room.classList.remove('nofade'), 60);
   try { sessionStorage.setItem(LIGHTS_KEY, off ? 'off' : 'on'); } catch {}
   syncSwitch();
 }
@@ -368,8 +353,9 @@ export function toggleLights() { interrupt(); setLights(!lightsOff()); }
 
 // ----- Scene switching (desktop painting ↔ phone painting) -----
 function setArt() {
-  art.src = S.src.main; art.srcset = S.src.srcset || ''; art.width = S.W; art.height = S.H; art.alt = S.alt;
-  artNight.removeAttribute('src'); artNight.removeAttribute('srcset'); delete artNight.dataset.for; artNight.width = S.W; artNight.height = S.H;
+  art.width = artNight.width = S.W; art.height = artNight.height = S.H; art.alt = S.alt;
+  if (art.dataset.for !== S.id) { art.dataset.for = S.id; art.sizes = '100vw'; art.srcset = S.src.srcset || ''; art.src = S.src.main; }
+  if (artNight.dataset.for && artNight.dataset.for !== S.id) { artNight.removeAttribute('srcset'); artNight.removeAttribute('src'); delete artNight.dataset.for; }
   if (lightsOff()) loadNight();
 }
 function switchScene(next) { S = next; setArt(); build(); layout(false); if (geoOn) geo(true); }
@@ -386,12 +372,29 @@ export function init() {
   const touch = coarse && !matchMedia('(hover:hover)').matches;
   room.classList.toggle('touch', touch); if (touch) { const e = $('escBtn'); e.textContent = '‹ Back'; e.setAttribute('aria-label', 'Back to the room'); }
   // Discovery starts once the painting is on screen and the room is interactive; anything you do stops it.
-  const go = () => setTimeout(() => discover(1200), 200); // round 7: the first hint ~1.4 s after the painting (the order asks for 1–2 s after landing)
-  if (art.complete && art.naturalWidth) go(); else art.addEventListener('load', go, { once: true });
+  painted().then(() => setTimeout(() => discover(1200), 200)); // round 7: the first hint ~1.4 s after the painting (the order asks for 1–2 s after landing)
   $('doors').addEventListener('focusin', (e) => { const b = e.target.closest('button.door, button.switch'); if (b) { interrupt(); keepTagInside(b); } });
   $('doors').addEventListener('pointerover', (e) => { if (e.target.closest('button.door, button.switch')) interrupt(); });
   addEventListener('keydown', interrupt);
   room.addEventListener('touchstart', interrupt, { passive: true }); // a finger anywhere on the room (the caption included) ends the discovery
+}
+
+// ----- First paint (round 8): the room appears once, finished. The painting must be decoded, with its night version when the lights are off; the small things on it
+// (his cut-out, the hung pictures, the two screens, the typeface) get a moment to be ready too, but never hold the room back for long. -----
+let paintedP = null;
+export function painted() {
+  if (paintedP) return paintedP;
+  const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
+  const pre = (src) => { const i = new Image(); i.src = src; return i.decode(); };
+  // Drawn in the same frame as everything on top of them: with asynchronous decoding Chrome shows the screens and cards first and the painting a frame or more later.
+  [art, artNight, ...document.querySelectorAll('#scene img')].forEach((i) => { i.decoding = 'sync'; });
+  const main = [art.decode()]; if (lightsOff()) main.push(artNight.decode());
+  const small = [...document.querySelectorAll('#frames img, #life .breath img')].map((i) => i.decode().catch(() => {})).concat(screenArt().map((s) => pre(s).catch(() => {})), document.fonts?.load('700 20px Manrope') || []);
+  paintedP = within(Promise.all(main), 20000).then(() => within(Promise.all(small), 450)).then(() => {
+    const h = document.documentElement; if (performance.now() - (boot0.t0 || 0) > 420) h.classList.add('fadein'); // the stand-in was on screen: fade from it; otherwise simply be there
+    h.classList.remove('loading'); setTimeout(() => h.classList.remove('fadein'), 900);
+  });
+  return paintedP;
 }
 
 // ----- Discovery: when you arrive, the room shows what opens, one object at a time, with the same light and label the pointer gives it (round 7: no separate hint text).

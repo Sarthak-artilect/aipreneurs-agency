@@ -2,6 +2,7 @@
 import { $, el, html, narrow, reduce, copyText, statusTone } from './lib.js';
 import { person, apps, services, about, toolkit, path, contact, audit, pricingLine, mailto, bookCall, CATEGORY_LABEL, projectBySlug, brands, brandById, brandProjects, shown } from './data.js';
 import { stampHTML, esc } from './cards.js';
+import { lockFace } from './screens.js';
 
 const os = $('os'), desk = $('desk'), dock = $('dock'), bar = $('bar'), homeEl = $('home');
 const wins = {}, opened = [], rect = {}; let focused = null, z = 10;
@@ -56,7 +57,7 @@ function fly(w, from, out) {
   if (reduce) return Promise.resolve();
   const r = w.getBoundingClientRect(), f = from?.getBoundingClientRect?.();
   const far = f ? `translate(${f.x + f.width / 2 - r.x - r.width / 2}px,${f.y + f.height / 2 - r.y - r.height / 2}px) scale(${Math.max(.05, f.width / r.width)})` : 'scale(.9)';
-  const anim = w.animate(out ? [{ transform: 'none', opacity: 1 }, { transform: far, opacity: 0 }] : [{ transform: far, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: out ? 260 : 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+  const anim = w.animate(out ? [{ transform: 'none', opacity: 1 }, { transform: far, opacity: 0 }] : [{ transform: far, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: out ? 260 : 420, easing: 'cubic-bezier(.22,1,.36,1)', delay: !out && os.classList.contains('locked') ? 230 : 0, fill: 'backwards' });
   return anim.finished.catch(() => {});
 }
 export function openApp(a, from, item) {
@@ -336,14 +337,22 @@ export function buildOS() {
   addEventListener('resize', layout);
 }
 
-/** Show the desktop in a screen rectangle (null = the whole viewport). */
-export function showOS(box) {
+/** Show the desktop in a screen rectangle (null = the whole viewport). `unlock`: it comes in under the monitor's lock screen, which then lifts away (round 8). */
+let lockTimer = 0;
+function dropLock() { clearTimeout(lockTimer); $('oslock')?.remove(); os.classList.remove('locked'); }
+export function showOS(box, unlock) {
+  dropLock();
+  if (unlock && !reduce && !osOpen()) {
+    const l = el('div'); l.id = 'oslock'; l.append(lockFace()); os.append(l); os.classList.add('locked');
+    lockTimer = setTimeout(() => { l.classList.add('open'); lockTimer = setTimeout(dropLock, 660); }, 90);
+  }
   if (box && !narrow()) Object.assign(os.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', right: 'auto', bottom: 'auto' });
   else Object.assign(os.style, { left: 0, top: 0, width: '100%', height: '100%' });
   os.classList.add('on'); document.body.classList.add('open', 'os'); document.body.classList.remove('pre');
   layout(); setTimeout(() => os.focus({ preventScroll: true }), 50);
 }
 export function hideOS() {
+  dropLock();
   os.classList.remove('on');
   document.body.classList.remove('one', 'os');
   if (!document.querySelector('.card.on, .panel.on')) document.body.classList.remove('open');
